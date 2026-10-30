@@ -126,7 +126,13 @@ class Maker:
         if key in self.seen:
             return False
         if self.mc_rate and isinstance(answer, int) and not isinstance(answer, bool) and self.crng.random() < self.mc_rate:
-            ok = self.mc(diff, stem, answer, self._auto_wrongs(answer), expl, stimulus=stimulus, verified=verified)
+            # Draw the answer position from crng so converting an item never shifts the main stream:
+            # item numbering stays identical to the typed-only bank that reviewers already saw.
+            main_rng, self.rng = self.rng, self.crng
+            try:
+                ok = self.mc(diff, stem, answer, self._auto_wrongs(answer), expl, stimulus=stimulus, verified=verified)
+            finally:
+                self.rng = main_rng
             if ok:
                 self.items[-1]["validation_results"]["distractors"] = "auto-generated numeric slips; not item-specific"
             return ok

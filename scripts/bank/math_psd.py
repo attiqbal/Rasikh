@@ -137,8 +137,10 @@ def psd03_stats(m: Maker):
         return
     shuffled = data[:]
     m.rng.shuffle(shuffled)
-    m.spr(2, f"What is the {which} of the data set {', '.join(map(str, shuffled))}?", int(val),
-          f"Ordered: {', '.join(map(str, data))}. The {which} is {int(val)}.")
+    work = {"mean": f"The sum is {' + '.join(map(str, shuffled))} = {sum(data)}. Divided by {n_} values: {int(val)}.",
+            "median": f"Ordered: {', '.join(map(str, data))}. The median is {int(val)}.",
+            "range": f"Ordered: {', '.join(map(str, data))}. The range is {data[-1]} - {data[0]} = {int(val)}."}[which]
+    m.spr(2, f"What is the {which} of the data set {', '.join(map(str, shuffled))}?", int(val), work)
 
 
 def psd03_add_value(m: Maker):
@@ -181,8 +183,16 @@ def psd03_outlier(m: Maker):
 def psd04_line(m: Maker):
     sl, ic = R(m, 2, 9), R(m, 5, 60)
     x0 = R(m, 5, 25)
-    thing = m.rng.choice([("study hours", "test score"), ("hours of sunlight", "plant height in centimeters"), ("minutes of practice", "free throws made")])
-    m.spr(3, f"A scatterplot shows {thing[0]} (x) and {thing[1]} (y) for several students. The line of best fit is y = {sl}x + {ic}. According to the line of best fit, what is the predicted {thing[1]} for x = {x0}?", sl * x0 + ic,
+    thing = m.rng.choice([("study hours", "test score", "students", 100), ("hours of sunlight per day", "plant height in centimeters", "plants", 150),
+                          ("minutes of practice", "free throws made", "students", 80)])
+    # Keep the prediction realistic for the context (a score cannot pass 100) without drawing more random numbers.
+    if thing[1] == "free throws made":
+        sl, ic = (sl - 1) % 3 + 1, 5 + ic % 20
+    while sl * x0 + ic > thing[3] and x0 > 1:
+        x0 -= 1
+    if thing[0].startswith("hours of sunlight"):
+        x0 = min(x0, 12)
+    m.spr(3, f"A scatterplot shows {thing[0]} (x) and {thing[1]} (y) for several {thing[2]}. The line of best fit is y = {sl}x + {ic}. According to the line of best fit, what is the predicted {thing[1]} for x = {x0}?", sl * x0 + ic,
           f"Substitute x = {x0}: {sl}({x0}) + {ic} = {sl * x0 + ic}.")
 
 
@@ -200,7 +210,7 @@ def psd04_rate(m: Maker):
     r = R(m, 3, 15)
     v1 = R(m, 10, 60)
     v2 = v1 + r * (t2 - t1)
-    m.spr(3, f"The table gives the water level in a tank at two times. At {t1} hours the level is {v1} cm, and at {t2} hours it is {v2} cm. What is the average rate of change of the water level, in centimeters per hour, from {t1} to {t2} hours?", r,
+    m.spr(3, f"The water level in a tank is {v1} cm at {t1} hours and {v2} cm at {t2} hours. What is the average rate of change of the water level, in centimeters per hour, from {t1} to {t2} hours?", r,
           f"({v2} - {v1}) / ({t2} - {t1}) = {v2 - v1}/{t2 - t1} = {r}.")
 
 
@@ -242,9 +252,12 @@ def psd05_cond(m: Maker):
 def psd05_percent(m: Maker):
     p = m.rng.choice([10, 20, 25, 30, 40, 60])
     n_ = R(m, 3, 12) * 20
-    m.spr(3, f"In a town of {n_} households, {p}% own a pet. If one household is chosen at random, the probability it owns a pet is p. How many households would be expected to own a pet?" if False else
-          f"A survey found that {p}% of the {n_} households in a neighborhood own a pet. How many of the households own a pet?", Fraction(p * n_, 100) if (p * n_) % 100 else (p * n_) // 100,
-          f"{p}% of {n_} is {fmt(Fraction(p * n_, 100))}.")
+    own = p * n_ // 100
+    prob = Fraction(own, n_)
+    dec = f"{p / 100:g}"
+    m.spr(3, f"{own} of the {n_} households in a neighborhood own a pet. If one household is chosen at random, what is the probability that it owns a pet?",
+          prob, f"The probability is the number of households that own a pet divided by the total: {own}/{n_} = {fmt(prob)}.",
+          extra=(dec, dec.lstrip("0"), f"{own}/{n_}"))
 
 
 # ---------------- PSD-06 inference
@@ -270,10 +283,10 @@ def psd06_moe(m: Maker):
 
 # ---------------- PSD-07 study design
 DESIGNS = [
-    ("random sample", "{n} students were selected at random from all {pop} students at a school and surveyed about lunch.", "The results can reasonably be generalized to all {pop} students at the school", ["The results can be generalized to all students in the country", "The results show that the cafeteria menu causes students' preferences", "The results apply only to the {n} students and to no others"]),
-    ("volunteers", "A website invited visitors to take a poll about online privacy, and {n} visitors chose to respond.", "The results may not represent all internet users because respondents chose themselves", ["The results can be generalized to all internet users because the sample is large", "The results prove that most internet users care about privacy", "The sample is random because anyone could respond"]),
-    ("random assignment", "{n} volunteers with trouble sleeping were randomly assigned to follow a new bedtime routine or to keep their usual routine. The routine group reported better sleep.", "The routine likely caused better sleep among volunteers like these", ["The routine would improve sleep for every person in the world", "Random assignment cannot support any conclusion about cause", "The result applies to people who did not have trouble sleeping"]),
-    ("observational", "A study of {n} adults found that those who drank more coffee also reported more headaches. Participants were not assigned to any treatment.", "The study shows an association but cannot show that coffee causes headaches", ["The study proves that coffee causes headaches", "The study proves that headaches cause people to drink coffee", "The study shows that there is no relationship"]),
+    ("random sample", "{n} students were selected at random from all {pop} students at a school and surveyed about lunch.", "The results can reasonably be generalized to all {pop} students at the school", ["The results can likely be generalized to all students in the country", "The results probably show that the cafeteria menu causes students' preferences", "The results likely apply only to the {n} students and to no others"]),
+    ("volunteers", "A website invited visitors to take a poll about online privacy, and {n} visitors chose to respond.", "The results may not represent all internet users because respondents chose themselves", ["The results likely represent all internet users because the sample is large", "The results likely show that most internet users care about privacy", "The sample is probably random because anyone could respond"]),
+    ("random assignment", "{n} volunteers with trouble sleeping were randomly assigned to follow a new bedtime routine or to keep their usual routine. The routine group reported better sleep.", "The routine likely caused better sleep among volunteers like these", ["The routine likely improves sleep for all adults everywhere", "Random assignment cannot support any conclusion about cause", "The result likely applies to people who sleep well"]),
+    ("observational", "A study of {n} adults found that those who drank more coffee also reported more headaches. Participants were not assigned to any treatment.", "The study shows an association but cannot show that coffee causes headaches", ["The study likely shows that coffee causes headaches", "The study likely shows that headaches cause people to drink coffee", "The study shows that coffee and headaches are unrelated"]),
 ]
 
 

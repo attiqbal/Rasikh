@@ -84,6 +84,9 @@ def adv01_exponent(m: Maker):
     if a + b - c <= 0:
         return
     e = a + b - c
+    # Keep the original rejection rule so item numbering stays stable for review records.
+    if len({a * b - c, a + b + c, (a + b) // c if c else 0} - {e}) + 1 < 3:
+        return
 
     def xp(n: int) -> str:
         return "x" if n == 1 else f"x^{n}"
@@ -100,7 +103,8 @@ def adv01_radical(m: Maker):
     n_ = sq * nn
     m.mc(4, f"Which expression is equivalent to sqrt({n_})?", f"{int(r)}sqrt({nn})",
          [(f"{sq}sqrt({nn})", "took the square instead of the square root"), (f"{int(r) * nn}sqrt({nn})", "multiplied the coefficient by the remaining factor"),
-          (f"{int(r)}sqrt({n_})", "pulled out the root but left the whole radicand"), (f"{nn}sqrt({int(r)})", "swapped the factors")],
+          (f"{int(r)}sqrt({n_})", "pulled out the root but left the whole radicand"), (f"{nn}sqrt({int(r)})", "swapped the factors"),
+          (f"{int(r) + 1}sqrt({nn})", "miscounted the root")],
          f"{n_} = {sq} * {nn}, so sqrt({n_}) = sqrt({sq}) * sqrt({nn}) = {int(r)}sqrt({nn}).", vf=str)
 
 

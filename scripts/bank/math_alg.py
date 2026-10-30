@@ -28,7 +28,7 @@ def alg01_context(m: Maker):
     sol = sp.solve(f + r * h - total, h)[0]
     assert sol == q
     m.spr(2, f"A {biz} charges a {fee} of ${f} plus ${r} {per}. {nm} paid a total of ${total}. How many {unit} did {nm} pay for?",
-          q, f"The total is {f} + {r}h. Solving {f} + {r}h = {total} gives h = {q}.")
+          q, f"Let {unit[0]} be the number of {unit}. The total is {f} + {r}{unit[0]}. Solving {f} + {r}{unit[0]} = {total} gives {r}{unit[0]} = {total - f}, so {unit[0]} = {q}.")
 
 
 def alg01_solve_mc(m: Maker):
@@ -91,12 +91,12 @@ def alg02_two_points(m: Maker):
 
 def alg02_interpret(m: Maker):
     rate, base = R(m, 5, 45), R(m, 20, 150)
-    what = m.rng.choice([("C", "the total cost, in dollars, of a camp", "n", "campers"), ("T", "the total amount, in dollars, a club collects", "n", "members"),
-                         ("P", "the total price, in dollars, of a catering order", "n", "guests")])
-    var, desc, nv, unit = what
+    what = m.rng.choice([("C", "the total cost, in dollars, of a camp", "n", "campers", "cost"), ("T", "the total amount, in dollars, a club collects", "n", "members", "amount collected"),
+                         ("P", "the total price, in dollars, of a catering order", "n", "guests", "price")])
+    var, desc, nv, unit, noun = what
     m.mc(3, f"The equation {var} = {rate}{nv} + {base} gives {desc} for {nv} {unit}. What does {rate} represent in the equation?",
-         f"The cost for each additional one of the {unit}",
-         [(f"The cost when there are 0 {unit}", "confused the slope with the intercept"), (f"The total cost for all of the {unit}", "read the rate as a total"),
+         f"The {noun} per {unit[:-1]}",
+         [(f"The {noun} when there are 0 {unit}", "confused the slope with the intercept"), (f"The total {noun} for all {unit}", "read the rate as a total"),
           (f"The number of {unit}", "confused the coefficient with the variable"), ("The fixed charge that does not depend on the number", "described the constant term")],
          f"{rate} multiplies {nv}, so it is the change in {var} for each 1-unit increase in {nv}: the per-unit cost.", vf=str)
 
@@ -147,9 +147,11 @@ def alg03_perp(m: Maker):
     if p == q:
         return
     b = R(m, 1, 9)
-    m.mc(5, f"Line s is y = ({p}/{q})x + {b}. A second line is perpendicular to s. What is the second line's slope?", sp.Rational(-q, p),
+    sl = sp.Rational(p, q)
+    shown = fmt(sl) if sl.q == 1 else f"({fmt(sl)})"
+    m.mc(5, f"Line s is y = {shown}x + {b}. A second line is perpendicular to s. What is the second line's slope?", sp.Rational(-q, p),
          [(sp.Rational(q, p), "reciprocal without the sign change"), (sp.Rational(-p, q), "negative without taking the reciprocal"), (sp.Rational(p, q), "used the slope of line s"), (-b, "used the intercept")],
-         f"Perpendicular slopes multiply to -1, so the slope of line t is the negative reciprocal of {p}/{q}, which is {fmt(sp.Rational(-q, p))}.", vf=lambda v: fmt(sp.nsimplify(v)))
+         f"Perpendicular slopes multiply to -1, so the second line's slope is the negative reciprocal of {fmt(sl)}, which is {fmt(sp.Rational(-q, p))}.", vf=lambda v: fmt(sp.nsimplify(v)))
 
 
 def alg03_function(m: Maker):

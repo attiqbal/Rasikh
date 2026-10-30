@@ -44,7 +44,7 @@ def geo01_circle(m: Maker):
         m.mc(2, f"A circle has a radius of {r}. What is its area?", f"{r * r}pi", [(f"{2 * r}pi", "used the circumference formula"), (f"{r}pi", "forgot to square the radius"), (f"{r * r * 2}pi", "doubled the area"), (f"{4 * r * r}pi", "used the diameter squared")],
              f"Area = pi * r^2 = {r * r}pi.", vf=str, verified="formula")
     else:
-        m.mc(2, f"A circle has a diameter of {2 * r}. What is its circumference?", f"{2 * r}pi", [(f"{r * r}pi", "used the area formula"), (f"{r}pi", "used the radius as the circumference factor"), (f"{4 * r}pi", "doubled the diameter"), (f"{r * 2 * r}pi", "used the diameter in the area formula")],
+        m.mc(2, f"A circle has a diameter of {2 * r}. What is its circumference?", f"{2 * r}pi", [(f"{r * r}pi", "used the area formula"), (f"{r}pi", "used the radius as the circumference factor"), (f"{4 * r}pi", "doubled the diameter"), (f"{4 * r * r}pi", "used the diameter in the area formula")],
              f"Circumference = pi * d = {2 * r}pi.", vf=str, verified="formula")
 
 
@@ -63,8 +63,12 @@ def geo01_composite(m: Maker):
     s, r = R(m, 6, 20), R(m, 1, 4)
     if 2 * r >= s:
         return
+    if 4 * math.pi * r * r < s * s:
+        diam_slip, diam_why = f"{s * s} - {4 * r * r}pi", "used the diameter as the radius of the hole"
+    else:
+        diam_slip, diam_why = f"{s * s} - {2 * r * r}pi", "doubled the area of the hole"
     m.mc(4, f"A square with a side length of {s} has a circular hole of radius {r} cut out of its center. What is the area of the remaining region?", f"{s * s} - {r * r}pi",
-         [(f"{s * s} - {2 * r}pi", "used the circumference of the hole"), (f"{s * s} + {r * r}pi", "added instead of subtracting"), (f"{s} - {r * r}pi", "used the side instead of the square's area"), (f"{s * s} - {r}pi", "forgot to square the radius")],
+         [(f"{s * s} - {2 * r}pi", "used the circumference of the hole"), (f"{s * s} + {r * r}pi", "added instead of subtracting"), (diam_slip, diam_why), (f"{s * s} - {r}pi", "forgot to square the radius")],
          f"Square area {s * s} minus circle area {r * r}pi.", vf=str, verified="formula")
 
 
@@ -166,6 +170,11 @@ def geo04_equation(m: Maker):
           f"In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = ({h}, {k}) and r = sqrt({r * r}) = {r}.")
 
 
+def sq(var: str, c: int) -> str:
+    """Square of (var - c) written without double signs."""
+    return f"{var}^2" if c == 0 else f"({var} {'-' if c > 0 else '+'} {abs(c)})^2"
+
+
 def geo04_complete(m: Maker):
     h, k, r = R(m, -6, 6), R(m, -6, 6), R(m, 2, 9)
     if h == 0 and k == 0:
@@ -174,8 +183,9 @@ def geo04_complete(m: Maker):
     D = h * h + k * k - r * r
     def t(c, v): return "" if c == 0 else f" {'+' if c > 0 else '-'} {abs(c)}{v}"
     eq = f"x^2 + y^2{t(B, 'x')}{t(C, 'y')}{t(D, '') if D != 0 else ''} = 0"
+    dterm = "" if D == 0 else f" {'-' if D > 0 else '+'} {abs(D)}"
     m.spr(5, f"The equation {eq} defines a circle in the xy-plane. What is the radius of the circle?", r,
-          f"Complete the square: (x - {h})^2 + (y - {k})^2 = {r * r}, so the radius is {r}.")
+          f"Complete the square: {sq('x', h)} + {sq('y', k)} = {h * h} + {k * k}{dterm} = {r * r}, so the radius is {r}.")
 
 
 def geo04_arc(m: Maker):
