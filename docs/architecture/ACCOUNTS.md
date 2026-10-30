@@ -1,0 +1,31 @@
+# Accounts, sessions and consent (identity module)
+
+Implements the guardian-owned model in `BUILD_PLAN.md` and the promises in `docs/legal/`.
+
+## Flow
+1. **Register** (`POST /api/v1/auth/register`): an adult guardian gives email and password, confirms they are 18+ and accept the Terms and Privacy Policy (recorded as consent records with the document version). A verification link is emailed. An email that already has an account gets the same 202 response plus an "you already have an account" email, so nobody can probe which addresses exist.
+2. **Verify email** (`POST /auth/verify-email`): single-use link, 2 days. Sign-in is refused until verified.
+3. **Sign in** (`POST /auth/login`): sets an opaque `examutor_session` cookie (HttpOnly, SameSite=Lax, Secure outside development) and returns a CSRF token. Only SHA-256 hashes of the session and CSRF tokens are stored, so a database leak cannot be replayed. Sessions last 30 days, 7 days idle, and can be revoked (logout, password reset).
+4. **Create a student** (`POST /students`, needs `Idempotency-Key`): nickname, age band (13-15, 16-17, 18+), optional month they turn 18, optional timing profile. The guardian then gets a **consent email**; until `guardian_consent` is confirmed the student has no saved data and optional consents cannot be switched on.
+5. **Confirm consent** (`POST /students/consent/confirm`): the emailed one-time link (7 days) records `guardian_consent` with method `email_link`.
+6. **Optional switches** (`PUT /students/{id}/consents/{ai_tutor|research|marketing}`): default off, each change appended to the consent history, AI tutor requires guardian consent first.
+7. **Export / delete** (`GET /students/{id}/export`, `DELETE /students/{id}`): export contains the profile and consent history (no guardian email); delete removes the profile and all exam data and keeps the append-only consent history as proof.
+8. **Password reset**: request always answers 202; the link works once for an hour; a weak new password does not use up the link; success revokes every session.
+
+## Security controls (tests in `backend/tests/test_accounts.py`)
+- Argon2id (46 MiB, t=1, p=1); 15+ character passwords, Unicode and spaces allowed, common-password blocklist, no composition rules, no rotation. A breached-password lookup is a follow-up (it needs an outside service decision).
+- Same error for wrong password and unknown user; a missing user still costs one hash.
+- CSRF token required on every signed-in state-changing call; `Origin` must be in `EXAMUTOR_ALLOWED_ORIGINS`.
+- Rate limits (memory backend now, Redis backend ready): register 10/h per IP, login 30/15 min per IP and 10/15 min per email, reset 10/h per IP and 5/h per email, consent emails 20/day per guardian. Keys are hashes, never raw emails or IPs.
+- Ownership (invariant 7): learner resources are fetched through `IdentityService.owned_profile`; someone else's student looks exactly like a missing one (404).
+- Idempotency (invariant 6): `POST /students` replays the stored response for the same key and request, and returns 409 if the key is reused for a different request.
+- Logs and email: the console sender logs recipient and subject only; audit events carry no tokens or message bodies (invariant 8).
+- Email goes through `EmailSender` (`console`, `postmark`, fake for tests), chosen by `EXAMUTOR_EMAIL_PROVIDER`; the Postmark token is read from the environment only.
+
+## Not in this PR
+- A student aged 16+ signing in with their own login and a teen-initiated sign-up that asks a guardian to confirm by email. The schema supports it (`login_user_id`); the flow comes with the web app.
+- Account closure for the guardian, 18th-birthday handover, MFA, breached-password check, Redis limiter wiring in deployment.
+- Web screens for any of this (next PRs).
+
+## Schema changes in this PR (migration 0002)
+Consent records get a strictly increasing `seq` (timestamps tie inside one transaction), and consent history and audit events lose their foreign keys so a deleted profile or user can never be blocked by, or alter, an immutable record.

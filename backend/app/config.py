@@ -1,3 +1,5 @@
+from functools import lru_cache
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -8,6 +10,28 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+psycopg://examutor:examutor@localhost:5432/examutor"
     redis_url: str = "redis://localhost:6379/0"
 
+    # Web app address (used in emailed links) and the origins allowed to call the API.
+    public_base_url: str = "http://localhost:3000"
+    allowed_origins: list[str] = ["http://localhost:3000"]
 
+    # Sessions
+    session_cookie_name: str = "examutor_session"
+    session_ttl_days: int = 30
+    session_idle_days: int = 7
+
+    # Email: "console" prints to the log (development), "postmark" sends for real.
+    email_provider: str = "console"
+    email_from: str = "Examutor <no-reply@mail.examutor.com>"
+    postmark_server_token: str = ""  # secret: set only through the environment, never committed
+
+    # Rate limiting: "memory" (single process, dev/tests) or "redis".
+    rate_limit_backend: str = "memory"
+
+    @property
+    def cookie_secure(self) -> bool:
+        return self.env != "development"
+
+
+@lru_cache
 def get_settings() -> Settings:
     return Settings()

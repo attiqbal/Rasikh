@@ -11,11 +11,13 @@ from datetime import date, datetime
 from typing import Any
 
 from sqlalchemy import (
+    BigInteger,
     Boolean,
     CheckConstraint,
     Date,
     DateTime,
     ForeignKey,
+    Identity,
     Index,
     String,
     Uuid,
@@ -48,7 +50,7 @@ Index("uq_identity_users_email_lower", func.lower(User.email), unique=True)
 
 
 class StudentProfile(Base):
-    """One learner. Only an age band and the date they turn 18 are stored, never a birth date."""
+    """One learner. Only an age band and the month they turn 18 are stored, never a birth date."""
 
     __tablename__ = "identity_student_profiles"
     __table_args__ = (
@@ -137,12 +139,14 @@ class ConsentRecord(Base):
     )
 
     id: Mapped[uuid.UUID] = uuid_pk()
+    # Strictly increasing order of events. Timestamps can tie inside one transaction.
+    seq: Mapped[int] = mapped_column(BigInteger, Identity(always=True), unique=True)
     guardian_user_id: Mapped[uuid.UUID] = mapped_column(
         Uuid, ForeignKey("identity_users.id"), index=True
     )
-    student_profile_id: Mapped[uuid.UUID | None] = mapped_column(
-        Uuid, ForeignKey("identity_student_profiles.id", ondelete="CASCADE"), index=True
-    )
+    # No foreign key on purpose: the history is append-only and outlives a deleted profile
+    # (kept as proof of consent for the retention period), so the profile row may disappear.
+    student_profile_id: Mapped[uuid.UUID | None] = mapped_column(Uuid, index=True)
     kind: Mapped[str] = mapped_column(String(24))
     document_version: Mapped[str] = mapped_column(String(32))
     granted: Mapped[bool] = mapped_column(Boolean)

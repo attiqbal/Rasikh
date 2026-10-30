@@ -20,7 +20,7 @@ Not yet modelled (added with their PRs): practice sets and learner skill evidenc
 - **Idempotent saves (inv. 6):** one `assessment_responses` row per (module attempt, question version), with a revision counter; `core_idempotency_keys` stores the first result of each keyed request per user.
 - **Ownership (inv. 7):** all learner data reaches a user through `identity_student_profiles` (`guardian_user_id` or `login_user_id`); a profile must have at least one owner. Deleting a profile cascades to its attempts, responses and reports.
 - **Versioned grading (inv. 3):** module attempts store `routing_policy_version` and inputs; score reports store the score, routing, parameter-set, anchors and SPR-normaliser versions. Only one parameter set can be `active`, and it needs a named approver and time.
-- **Minimal personal data:** profiles hold an age band and the date they turn 18, never a birth date; sessions store a token hash, not the token.
+- **Minimal personal data:** profiles hold an age band and the month they turn 18, never a birth date; sessions store a token hash, not the token.
 
 ## Importing the bank
 `uv run python -m app.modules.question_bank.importer` loads `content/sat/items/*.json` (idempotent). Draft versions are refreshed if the file changed; frozen versions are never touched, and a changed frozen item fails the import until its `version` is bumped.

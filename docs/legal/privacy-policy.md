@@ -18,7 +18,7 @@ Guardians, students, and visitors. Students are 13 to 17 (with guardian consent)
 | --- | --- | --- | --- |
 | Guardian name (optional), email, password hash | Create and secure the account; consent and billing contact | Contract; legal obligation (consent records) | Yes |
 | Student first name or nickname | Show in the app | Contract | Yes (nickname allowed) |
-| Age band (13-15, 16-17, 18+) and the date they turn 18 | Apply the right rules; end guardian control at 18 | Legal obligation; legitimate interests | Yes |
+| Age band (13-15, 16-17, 18+) and the month and year they turn 18 | Apply the right rules; end guardian control at 18 | Legal obligation; legitimate interests | Yes |
 | Target score, test date, weekly study time, timezone | Personalise the plan | Contract | Optional |
 | Answers, timing, flags, notes, highlights, eliminated options | Run practice and mocks, mark, score, show reports | Contract | Yes |
 | Scores and reports (with the method version used) | Show progress | Contract | Yes |
