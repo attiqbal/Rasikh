@@ -87,6 +87,38 @@ Guardrails: minimum sample sizes before any parameter moves; no individual respo
 
 Schema consequence (PR 2): `response` events are append-only; `item_stats`, `item_parameter_set`, `calibration_run`, `scoring_candidate` and `item_flag` tables live in `assessment`/`question_bank` with a clear owner each.
 
+## 3B. AI tutor design
+
+Principle (invariant 1): the tutor **explains and coaches; it never decides** an answer key, score, route, timer or entitlement. Those come from deterministic code and reviewed content.
+
+**What it does for a student**
+1. **Explain a question after answering.** Walks through the approved explanation in simpler words or a different style; explains why the student's chosen option is wrong using the stored distractor rationales.
+2. **Hint ladder before answering (practice only).** Level 1 nudge, level 2 method, level 3 near-complete step; the key is never shown until the student submits or asks to reveal.
+3. **Study plan wording.** The planner picks tasks with fixed rules from skill evidence; the tutor only phrases the reasons ("you missed 4 of 6 on linear equations").
+4. **Short follow-up questions** about the current question or its skill. Off-topic requests get a polite refusal.
+
+**Grounding and correctness**
+- Input is only: the approved item (stem, options, key, stored explanation, distractor rationales), the student's answer, the hint level, and the student's typed message. Draft or unreviewed items get the stored explanation only, no generated text.
+- Output must match a JSON schema. A verifier compares any key or final answer the tutor states with the stored key (letter or normalised value). On mismatch, schema failure, timeout or budget stop, the student sees the stored human-written explanation instead.
+- The prompt tells the model to say "I'm not sure" rather than guess, and to cite the stored explanation. Student text is treated as data, not instructions; the model has no tools, no web access and no access to other users' data.
+- Release gate: the golden set in `docs/ai/EVALUATION_POLICY.md` runs on every prompt or model change; zero contradictions of a stored key.
+
+**Where it is off**
+- Never during a mock exam. The exam API refuses tutor calls, and the tutor endpoint refuses while the user has an open mock attempt. Because `ai_gateway` may not import `assessment`, the check sits in an application-layer tutor service that asks `assessment` first and only then calls the gateway.
+- Never without consent: the guardian (or an adult student) switches it on; the flag is checked server-side on every request; default off. Under-16s can only be switched on by a guardian.
+
+**Data**
+- To the provider: the item content, the student's typed message and a random session id. Not sent: name, email, account id, age, scores, other answers. Obvious emails and phone numbers are masked before sending. Contract must forbid training on the data.
+- Stored by us: tutor conversations for [90] days (retention policy), prompt version, model, token counts, outcome (served / fell back), guardrail trips. Message bodies are never in application logs.
+- Safety: messages about self-harm, abuse or danger get a fixed supportive response and trusted-adult/crisis pointers, not a generated conversation; flagged for human follow-up policy (**LAWYER** and child-safety review before launch).
+
+**Cost control**
+- Explanations for an item and a chosen option are cached after first generation (reviewed) so repeated requests cost nothing.
+- Per-student daily and monthly turn caps and a global monthly budget in the gateway; at the cap the stored explanation is shown.
+- Rough size: one turn is about 1,500 tokens in and 300 out. At illustrative prices of USD 3 per million input and 15 per million output tokens that is about USD 0.009 a turn, so 100 turns a month is about USD 0.90 per student. Prices are an assumption to replace with the chosen provider's real rates.
+
+**Build order**: gateway interface with a stub provider and the fallback path ships with the practice engine (PR 4), including consent flag and exam-active check and tests; the practice UI (PR 7) adds the hint and explain buttons; a real provider is switched on only after a provider is chosen, a data processing agreement is signed, and the golden set passes.
+
 ## 4. Decisions
 
 ### Decided by Atif (2026-10-30)
