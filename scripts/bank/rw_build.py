@@ -34,8 +34,8 @@ TRAPS = {
 
 
 class Entries:
-    def __init__(self, skill_id: str, tag: str, seed: int):
-        self.skill_id, self.tag = skill_id, tag
+    def __init__(self, skill_id: str, tag: str, seed: int, start: int = 0):
+        self.skill_id, self.tag, self.start = skill_id, tag, start
         self.skill = SKILLS[skill_id]
         self.rng = random.Random(seed)
         self.items: list[dict] = []
@@ -56,7 +56,7 @@ class Entries:
                 rats[LETTERS[i]] = TRAPS[wrongs[wi][1]]
                 wi += 1
         d = dict(
-            question_id=f"EX-{self.tag}-{len(self.items) + 1:04d}", version=1, status="draft", tier="exam_grade_candidate",
+            question_id=f"EX-{self.tag}-{self.start + len(self.items) + 1:04d}", version=1, status="draft", tier="exam_grade_candidate",
             section=self.skill["section"], domain=self.skill["domain"], skill_id=self.skill_id, difficulty_initial=diff,
             answer_type="multiple_choice", stem=stem, correct_answer=LETTERS[pos], explanation=expl,
             options=[f"{LETTERS[i]}) {o}" for i, o in enumerate(opts)], distractor_rationales=rats,
