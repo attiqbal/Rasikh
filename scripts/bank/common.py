@@ -1,0 +1,135 @@
+"""Shared helpers for deterministic, machine-verified item generators.
+
+Every generated item records how its key was verified. Generators are seeded, so
+re-running them reproduces the committed JSON exactly (checked in tests).
+"""
+from __future__ import annotations
+
+import json
+import random
+from fractions import Fraction
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SKILLS = {
+    s["skill_id"]: s
+    for s in json.loads((ROOT / "content/sat/blueprint/skills.json").read_text())["skills"]
+}
+DECL = "Original Examutor item generated from a parametric template. Not copied from any College Board item."
+NOW = "2026-10-30"
+LETTERS = "ABCD"
+
+NAMES = [
+    "Maria", "Devon", "Priya", "Samir", "Lena", "Omar", "Chloe", "Tariq", "Hana", "Mateo",
+    "Noor", "Elijah", "Aiko", "Bruno", "Zara", "Felix", "Imani", "Jonas", "Leila", "Mina",
+    "Nikhil", "Olivia", "Pablo", "Quinn", "Rosa", "Sven", "Tess", "Uma", "Victor", "Wren",
+]
+
+
+def fmt(v: object) -> str:
+    if isinstance(v, Fraction):
+        return str(v.numerator) if v.denominator == 1 else f"{v.numerator}/{v.denominator}"
+    if isinstance(v, float):
+        return f"{v:.2f}".rstrip("0").rstrip(".")
+    return str(v)
+
+
+def cf(c: int) -> str:
+    """Coefficient string: 1 -> '', -1 -> '-'."""
+    return "" if c == 1 else "-" if c == -1 else str(c)
+
+
+def money(v: object) -> str:
+    x = float(v)  # type: ignore[arg-type]
+    return f"${x:,.0f}" if abs(x - round(x)) < 1e-9 else f"${x:,.2f}"
+
+
+class Maker:
+    """Builds items for one skill and tracks a running counter and stems seen."""
+
+    def __init__(self, skill_id: str, tag: str, seed: int):
+        self.skill_id = skill_id
+        self.skill = SKILLS[skill_id]
+        self.tag = tag
+        self.rng = random.Random(seed)
+        self.items: list[dict] = []
+        self.seen: set[str] = set()
+
+    def _base(self, diff: int, atype: str, stem: str, correct: str, expl: str, stimulus: str | None):
+        d = dict(
+            question_id=f"EX-{self.tag}-{len(self.items) + 1:04d}", version=1, status="draft",
+            section=self.skill["section"], domain=self.skill["domain"], skill_id=self.skill_id,
+            difficulty_initial=diff, answer_type=atype, stem=stem, correct_answer=correct,
+            explanation=expl, provenance="original_ai_assisted", copyright_declaration=DECL,
+            author="Claude (AI-assisted, machine-verified)", estimated_time_seconds=60 + 15 * (diff // 2),
+            created_at=NOW, updated_at=NOW, tier="drill",
+        )
+        if stimulus:
+            d["stimulus"] = stimulus
+        if self.skill["section"] == "math":
+            d["calculator_allowed"] = True
+        return d
+
+    def mc(self, diff, stem, correct, wrongs, expl, vf=fmt, stimulus=None, verified="sympy"):
+        """wrongs: list of (value, rationale). Returns True if added."""
+        key = (stimulus or "") + "|" + stem
+        c = vf(correct)
+        seen_vals = {c}
+        picked = []
+        for v, why in wrongs:
+            s = vf(v)
+            if s not in seen_vals:
+                seen_vals.add(s)
+                picked.append((s, why))
+            if len(picked) == 3:
+                break
+        if key in self.seen or len(picked) < 3:
+            return False
+        self.seen.add(key)
+        pos = self.rng.randrange(4)
+        opts = [p[0] for p in picked]
+        opts.insert(pos, c)
+        d = self._base(diff, "multiple_choice", stem, LETTERS[pos], expl, stimulus)
+        d["options"] = [f"{LETTERS[i]}) {o}" for i, o in enumerate(opts)]
+        rats = {}
+        wi = 0
+        for i in range(4):
+            if i != pos:
+                rats[LETTERS[i]] = picked[wi][1]
+                wi += 1
+        d["distractor_rationales"] = rats
+        d["validation_results"] = {"key_verified_by": verified}
+        self.items.append(d)
+        return True
+
+    def spr(self, diff, stem, answer, expl, extra=(), stimulus=None, verified="sympy"):
+        key = (stimulus or "") + "|" + stem
+        if key in self.seen:
+            return False
+        self.seen.add(key)
+        a = fmt(answer)
+        d = self._base(diff, "student_produced_response", stem, a, expl, stimulus)
+        acc = [a, *extra]
+        if isinstance(answer, int):
+            acc.append(f"{answer}.0")
+        d["accepted_answers"] = list(dict.fromkeys(acc))
+        d["validation_results"] = {"key_verified_by": verified}
+        self.items.append(d)
+        return True
+
+    def run(self, templates: list, target: int):
+        """Cycle through templates until target items exist (bounded attempts)."""
+        n = len(templates)
+        attempts = 0
+        while len(self.items) < target and attempts < target * 60:
+            templates[attempts % n](self)
+            attempts += 1
+        if len(self.items) < target:
+            raise RuntimeError(f"{self.skill_id}: only {len(self.items)}/{target} unique items")
+        del self.items[target:]
+        return self.items
+
+
+def write_batch(path: Path, batch: str, items: list[dict], note: str) -> None:
+    path.write_text(json.dumps(dict(batch=batch, status="draft_ai_assisted", note=note, items=items),
+                               indent=1, ensure_ascii=False))

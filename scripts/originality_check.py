@@ -1,6 +1,6 @@
 """Flag draft items that overlap a reference text (e.g. a private copy of practice tests).
 
-Usage: python scripts/originality_check.py content/sat/items/batch-001.json REF.txt [REF2.txt ...]
+Usage: python scripts/originality_check.py [--shingle N] content/sat/items/batch-001.json REF.txt [REF2.txt ...]
 The reference texts are never committed. Standard task prompts are ignored. Exit code 1 if any item
 shares a run of SHINGLE or more consecutive words with a reference.
 """
@@ -8,7 +8,7 @@ import json
 import re
 import sys
 
-SHINGLE = 7
+SHINGLE = 7  # overridden by --shingle N
 
 # Standard task wording used across the whole test; reusing it is not copying content.
 STANDARD_PROMPTS = [
@@ -36,6 +36,11 @@ def shingles(ws: list[str]) -> set[tuple[str, ...]]:
 
 
 def main(argv: list[str]) -> int:
+    global SHINGLE
+    if "--shingle" in argv:
+        i = argv.index("--shingle")
+        SHINGLE = int(argv[i + 1])
+        del argv[i : i + 2]
     batch = json.load(open(argv[1]))
     ref: set[tuple[str, ...]] = set()
     for path in argv[2:]:
