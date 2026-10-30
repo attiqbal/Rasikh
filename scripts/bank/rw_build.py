@@ -1,0 +1,74 @@
+"""Builder for hand-written Reading and Writing items.
+
+Data modules call `Entries(skill_id, tag)` and add items with the helpers below. Each wrong option
+carries a short trap code that expands to a distractor rationale.
+"""
+from __future__ import annotations
+
+import random
+
+from common import DECL, LETTERS, NOW, SKILLS
+
+TRAPS = {
+    "opp": "Means the opposite of what the context requires.",
+    "tone": "Wrong tone or degree for the context.",
+    "ovr": "Overstates what the text supports.",
+    "und": "Understates or hedges more than the text does.",
+    "irr": "Not connected to the text or the question.",
+    "det": "A true detail from the text, but not what the question asks for.",
+    "scope": "Too broad or too narrow for the text.",
+    "rev": "Reverses a relationship stated in the text.",
+    "unsup": "Not supported by anything stated in the text.",
+    "rel": "Signals a different logical relationship than the one in the text.",
+    "agr": "Subject and verb (or pronoun and antecedent) do not agree.",
+    "tense": "Inconsistent or incorrect verb tense or form.",
+    "punct": "Incorrect punctuation for the boundary between these parts.",
+    "par": "Breaks parallel structure.",
+    "mod": "The modifier does not logically attach to the right noun.",
+    "word": "Wrong word choice for the meaning needed.",
+    "goal": "Accurate but does not accomplish the stated goal.",
+    "data": "True according to the data, but does not address the claim.",
+    "part": "Describes only part of the text.",
+    "fig": "Takes a figurative expression literally or vice versa.",
+}
+
+
+class Entries:
+    def __init__(self, skill_id: str, tag: str, seed: int):
+        self.skill_id, self.tag = skill_id, tag
+        self.skill = SKILLS[skill_id]
+        self.rng = random.Random(seed)
+        self.items: list[dict] = []
+
+    def add(self, diff: int, stem: str, correct: str, wrongs: list[tuple[str, str]], expl: str,
+            stimulus: str | None = None) -> None:
+        assert len(wrongs) == 3, (self.tag, stem[:40], wrongs)
+        texts = [correct] + [w[0] for w in wrongs]
+        assert len(set(texts)) == 4, f"duplicate options in {self.tag}: {texts}"
+        for _, code in wrongs:
+            assert code in TRAPS, code
+        pos = self.rng.randrange(4)
+        opts = [w[0] for w in wrongs]
+        opts.insert(pos, correct)
+        rats, wi = {}, 0
+        for i in range(4):
+            if i != pos:
+                rats[LETTERS[i]] = TRAPS[wrongs[wi][1]]
+                wi += 1
+        d = dict(
+            question_id=f"EX-{self.tag}-{len(self.items) + 1:04d}", version=1, status="draft", tier="exam_grade_candidate",
+            section=self.skill["section"], domain=self.skill["domain"], skill_id=self.skill_id, difficulty_initial=diff,
+            answer_type="multiple_choice", stem=stem, correct_answer=LETTERS[pos], explanation=expl,
+            options=[f"{LETTERS[i]}) {o}" for i, o in enumerate(opts)], distractor_rationales=rats,
+            provenance="original_ai_assisted", copyright_declaration=DECL.replace("generated from a parametric template", "written for Examutor"),
+            author="Claude (AI-assisted)", estimated_time_seconds=45 + 15 * (diff // 2), created_at=NOW, updated_at=NOW,
+            validation_results={"key_verified_by": "author-check; needs independent blind solve"},
+        )
+        if stimulus:
+            d["stimulus"] = stimulus
+        self.items.append(d)
+
+
+WIC = "Which choice completes the text with the most logical and precise word or phrase?"
+TRN = "Which choice completes the text with the most logical transition?"
+CONV = "Which choice completes the text so that it conforms to the conventions of Standard English?"

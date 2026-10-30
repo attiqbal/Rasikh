@@ -1,0 +1,72 @@
+import json
+import sys
+from pathlib import Path
+
+import jsonschema
+
+REPO = Path(__file__).resolve().parents[2]
+ITEMS_DIR = REPO / "content" / "sat" / "items"
+SCHEMA = json.loads((REPO / "content/sat/blueprint/question.schema.json").read_text())
+
+
+def load(pattern: str) -> list[dict]:
+    items: list[dict] = []
+    for f in sorted(ITEMS_DIR.glob(pattern)):
+        items += json.loads(f.read_text())["items"]
+    return items
+
+
+ITEMS = load("rw-candidate-*.json")
+ALL = load("*.json")
+
+
+def test_every_item_is_a_valid_unapproved_candidate() -> None:
+    assert len(ITEMS) >= 250
+    for it in ITEMS:
+        jsonschema.validate(it, SCHEMA)
+        assert it["status"] == "draft"
+        assert it["tier"] == "exam_grade_candidate"
+        assert it["section"] == "reading_writing"
+        assert "independent blind solve" in it["validation_results"]["key_verified_by"]
+
+
+def test_multiple_choice_structure() -> None:
+    for it in ITEMS:
+        assert it["answer_type"] == "multiple_choice"
+        texts = [o[3:] for o in it["options"]]
+        assert len(set(texts)) == 4, it["question_id"]
+        assert it["correct_answer"] in "ABCD"
+        assert set(it["distractor_rationales"]) == set("ABCD") - {it["correct_answer"]}
+        assert all(it["distractor_rationales"].values())
+
+
+def test_ids_and_questions_are_unique_across_the_whole_bank() -> None:
+    ids, keys = set(), set()
+    for it in ALL:
+        assert it["question_id"] not in ids, it["question_id"]
+        ids.add(it["question_id"])
+        key = (it.get("stimulus", ""), it["stem"], tuple(it.get("options", [])))
+        assert key not in keys, it["question_id"]
+        keys.add(key)
+
+
+def test_blank_present_where_a_completion_is_asked() -> None:
+    for it in ITEMS:
+        if it["skill_id"] in {"RW-EOI-01", "RW-SEC-01", "RW-SEC-02", "RW-CAS-01"}:
+            assert "_______" in it["stimulus"], it["question_id"]
+
+
+def test_answer_positions_are_balanced() -> None:
+    counts = {k: 0 for k in "ABCD"}
+    for it in ITEMS:
+        counts[it["correct_answer"]] += 1
+    assert min(counts.values()) > len(ITEMS) * 0.15, counts
+
+
+def test_generation_is_reproducible() -> None:
+    sys.path.insert(0, str(REPO / "scripts" / "bank"))
+    import gen_rw  # type: ignore[import-not-found]
+
+    fresh = [it for items in gen_rw.build().values() for it in items]
+    key = lambda i: i["question_id"]  # noqa: E731
+    assert sorted(fresh, key=key) == sorted(ITEMS, key=key)
