@@ -14,6 +14,7 @@ import rw_b2b  # noqa: E402
 import rw_b2c  # noqa: E402
 import rw_b3a  # noqa: E402
 import rw_b3b  # noqa: E402
+import rw_b4  # noqa: E402
 import rw_cas1  # noqa: E402
 import rw_eoi1  # noqa: E402
 import rw_pass1  # noqa: E402
@@ -42,6 +43,8 @@ def build() -> dict[str, list[dict]]:
         rw_b2b.cas2(), rw_b2c.cas3(), rw_b2b.iai1(), rw_b2c.iai2(), rw_b2c.iai3(), rw_b2b.iai4(),
         # batch 3
         rw_b3a.sec1(), rw_b3a.sec2(), rw_b3b.eoi1(), rw_b3b.cas1(),
+        # batch 4
+        rw_b4.iai4(), rw_b4.iai1(), rw_b4.cas2(), rw_b4.iai2(), rw_b4.iai3(), rw_b4.cas3(), rw_b4.eoi2(),
     ]
     out: dict[str, list[dict]] = {d: [] for d in FILES}
     for items in parts:
