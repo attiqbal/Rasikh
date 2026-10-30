@@ -74,6 +74,29 @@ def test_correct_option_is_not_systematically_the_longest() -> None:
     assert longest / len(ITEMS) < 0.40
 
 
+# Known debt from the stress test against the official practice tests: the key is much
+# longer than every other option. The ratchet may only go down; rewrite items and lower it.
+EXTREME_KEY_LENGTH_ALLOWED = 51
+
+
+def test_extreme_key_length_debt_does_not_grow() -> None:
+    extreme = 0
+    for it in ITEMS:
+        opts = [o[3:] for o in it["options"]]
+        c = "ABCD".index(it["correct_answer"])
+        if len(opts[c]) > 1.5 * max(len(o) for i, o in enumerate(opts) if i != c):
+            extreme += 1
+    assert extreme <= EXTREME_KEY_LENGTH_ALLOWED, extreme
+
+
+def test_synthesis_items_use_full_sentence_options() -> None:
+    synth = [it for it in ITEMS if it["skill_id"] == "RW-EOI-02"]
+    assert len(synth) >= 28
+    for it in synth:
+        assert all(len(o[3:].split()) >= 15 for o in it["options"]), it["question_id"]
+        assert it["stimulus"].count("\n- ") >= 3, it["question_id"]
+
+
 def test_generation_is_reproducible() -> None:
     sys.path.insert(0, str(REPO / "scripts" / "bank"))
     import gen_rw  # type: ignore[import-not-found]
