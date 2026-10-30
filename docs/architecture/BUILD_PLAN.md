@@ -117,6 +117,10 @@ Principle (invariant 1): the tutor **explains and coaches; it never decides** an
 - Per-student daily and monthly turn caps and a global monthly budget in the gateway; at the cap the stored explanation is shown.
 - Rough size: one turn is about 1,500 tokens in and 300 out. At illustrative prices of USD 3 per million input and 15 per million output tokens that is about USD 0.009 a turn, so 100 turns a month is about USD 0.90 per student. Prices are an assumption to replace with the chosen provider's real rates.
 
+**Paid add-on and consent (Atif, 2026-10-30)**: the tutor is a paid add-on. Payment and consent are separate and both must hold: the server checks the `ai_tutor` entitlement (billing) **and** the latest `ai_tutor` consent record (identity). At checkout the guardian ticks an unticked box for the tutor consent; paying never counts as consent, and withdrawing consent stops the tutor even if paid. Refund and cooling-off terms for the add-on are a **LAWYER** item.
+
+**Training the tutor properly (Atif, 2026-10-30)**: no model retraining at first. Quality comes from (1) grounding in reviewed items and a per-skill tutor guide (common mistakes, hint ladder wording) written and reviewed by us; (2) the golden evaluation set run on every prompt or model change; (3) a feedback loop: students and guardians can rate or flag a reply, flagged replies go to a review queue, and each confirmed fix becomes a new golden case; (4) fallback-rate and contradiction monitoring. Fine-tuning is considered later only with enough reviewed examples and a provider that allows it, and student conversations are not used for it without the separate research opt-in.
+
 **Build order**: gateway interface with a stub provider and the fallback path ships with the practice engine (PR 4), including consent flag and exam-active check and tests; the practice UI (PR 7) adds the hint and explain buttons; a real provider is switched on only after a provider is chosen, a data processing agreement is signed, and the golden set passes.
 
 ## 4. Decisions

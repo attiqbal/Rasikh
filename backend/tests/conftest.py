@@ -1,0 +1,65 @@
+"""Database fixtures. Each test session gets a fresh database built by the real migrations.
+
+Needs PostgreSQL 16. Locally: EXAMUTOR_TEST_DATABASE_URL (default: the docker-compose database).
+If the server is unreachable the DB tests skip locally, and fail in CI (CI=true) so a missing
+service can never make the suite silently green.
+"""
+
+import os
+import uuid
+from collections.abc import Iterator
+
+import pytest
+from alembic import command
+from alembic.config import Config
+from sqlalchemy import create_engine, text
+from sqlalchemy.engine import Engine, make_url
+from sqlalchemy.exc import OperationalError
+from sqlalchemy.orm import Session
+
+ADMIN_URL = os.environ.get(
+    "EXAMUTOR_TEST_DATABASE_URL", "postgresql+psycopg://examutor:examutor@localhost:5432/postgres"
+)
+
+
+def _alembic(url: str) -> Config:
+    cfg = Config("alembic.ini")
+    cfg.set_main_option("sqlalchemy.url", url)
+    return cfg
+
+
+@pytest.fixture(scope="session")
+def db_url() -> Iterator[str]:
+    admin = create_engine(ADMIN_URL, isolation_level="AUTOCOMMIT")
+    name = f"examutor_test_{uuid.uuid4().hex[:8]}"
+    try:
+        with admin.connect() as conn:
+            conn.execute(text(f'CREATE DATABASE "{name}"'))
+    except OperationalError:
+        if os.environ.get("CI"):
+            raise
+        pytest.skip("PostgreSQL not reachable; DB tests skipped")
+    url = make_url(ADMIN_URL).set(database=name).render_as_string(hide_password=False)
+    command.upgrade(_alembic(url), "head")
+    yield url
+    with admin.connect() as conn:
+        conn.execute(text(f'DROP DATABASE "{name}" WITH (FORCE)'))
+
+
+@pytest.fixture(scope="session")
+def engine(db_url: str) -> Iterator[Engine]:
+    eng = create_engine(db_url)
+    yield eng
+    eng.dispose()
+
+
+@pytest.fixture
+def session(engine: Engine) -> Iterator[Session]:
+    """A session whose work is rolled back after each test."""
+    conn = engine.connect()
+    trans = conn.begin()
+    sess = Session(bind=conn, join_transaction_mode="create_savepoint")
+    yield sess
+    sess.close()
+    trans.rollback()
+    conn.close()
