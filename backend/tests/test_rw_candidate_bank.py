@@ -56,6 +56,16 @@ def test_blank_present_where_a_completion_is_asked() -> None:
             assert "_______" in it["stimulus"], it["question_id"]
 
 
+def test_complete_the_statement_stems_have_a_statement_to_complete() -> None:
+    asked = [it for it in ITEMS if "complete the statement" in it["stem"]]
+    assert asked
+    for it in asked:
+        assert "_______" in it["stimulus"], it["question_id"]
+        starts = [o[3:].split()[0] for o in it["options"]]
+        capitalised = {"The", "A", "An", "In", "On", "After", "Although"}
+        assert not capitalised & set(starts), it["question_id"]
+
+
 def test_answer_positions_are_balanced() -> None:
     counts = {k: 0 for k in "ABCD"}
     for it in ITEMS:

@@ -17,6 +17,7 @@ import rw_b3b  # noqa: E402
 import rw_b4  # noqa: E402
 import rw_cas1  # noqa: E402
 import rw_eoi1  # noqa: E402
+import rw_iai3_fix  # noqa: E402
 import rw_pass1  # noqa: E402
 import rw_pass2  # noqa: E402
 import rw_sec1  # noqa: E402
@@ -50,7 +51,7 @@ def build() -> dict[str, list[dict]]:
     out: dict[str, list[dict]] = {d: [] for d in FILES}
     for items in parts:
         for it in items:
-            out[it["domain"]].append(it)
+            out[it["domain"]].append(rw_iai3_fix.add_lead_in(it))
     return out
 
 
