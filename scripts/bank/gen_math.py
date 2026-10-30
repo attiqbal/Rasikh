@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import math_adv as V  # noqa: E402
 import math_alg as A  # noqa: E402
 import math_geo as G  # noqa: E402
+import math_hard as H  # noqa: E402
 import math_psd as P  # noqa: E402
 from common import ROOT, Maker, apply_versions, write_batch  # noqa: E402
 
@@ -22,9 +23,14 @@ PLAN = [
     ("MATH-PSD-01", "M-PSD01", P.PSD01, 60), ("MATH-PSD-02", "M-PSD02", P.PSD02, 60), ("MATH-PSD-03", "M-PSD03", P.PSD03, 60),
     ("MATH-PSD-04", "M-PSD04", P.PSD04, 50), ("MATH-PSD-05", "M-PSD05", P.PSD05, 50), ("MATH-PSD-06", "M-PSD06", P.PSD06, 35),
     ("MATH-PSD-07", "M-PSD07", P.PSD07, 35),
+    ("MATH-ADV-02", "M-ADV02H", H.HARD_ADV02, 150), ("MATH-ADV-03", "M-ADV03H", H.HARD_ADV03, 30),
+    ("MATH-ALG-03", "M-ALG03H", H.HARD_ALG03, 30),
     ("MATH-GEO-01", "M-GEO01", G.GEO01, 80), ("MATH-GEO-02", "M-GEO02", G.GEO02, 70), ("MATH-GEO-03", "M-GEO03", G.GEO03, 60),
     ("MATH-GEO-04", "M-GEO04", G.GEO04, 40),
 ]
+# Share of integer-answer typed items emitted as multiple choice. The official tests are about 28% typed;
+# the first bank was 60% typed, so about half of those items become multiple choice with generic numeric distractors.
+MC_RATE = 0.6
 NOTE = ("Drill tier: parametric items with machine-verified keys. Repetitive by design; not exam-grade. "
         "Need human review before any student sees them.")
 
@@ -33,6 +39,7 @@ def build(strict: bool = True) -> dict[str, list[dict]]:
     out: dict[str, list[dict]] = {}
     for skill, tag, tpls, n in PLAN:
         m = Maker(skill, tag, sum(map(ord, tag)) * 7919)
+        m.mc_rate = MC_RATE
         try:
             items = m.run(tpls, n)
         except RuntimeError:

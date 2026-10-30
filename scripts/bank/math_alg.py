@@ -49,7 +49,7 @@ def alg01_both_sides(m: Maker):
     if sol.q != 1 or sol <= 0:
         return
     m.spr(3, f"{a}x + {b} = {c}x + {d + int(sol) * (a - c)}\n\nWhat is the solution to the given equation?" if False else
-          f"If {a}x + {b} = {c}x + {int(a * sol + b - c * sol)}, what is the value of x?", int(sol),
+          f"If {cf(a)}x + {b} = {cf(c)}x + {int(a * sol + b - c * sol)}, what is the value of x?", int(sol),
           f"Subtract {c}x and {b} from both sides: {a - c}x = {int(a * sol + b - c * sol) - b}, so x = {int(sol)}.")
 
 
