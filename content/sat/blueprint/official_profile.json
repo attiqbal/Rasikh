@@ -1,0 +1,132 @@
+{
+ "source_note": "Counts from College Board linear practice tests; no text stored.",
+ "tests": 7,
+ "rw": {
+  "mc_blocks_found_per_test": [
+   64,
+   66,
+   66,
+   66,
+   66,
+   66,
+   66
+  ],
+  "passage_words": {
+   "n": 460,
+   "p10": 3,
+   "median": 44.0,
+   "p90": 119
+  },
+  "stem_words": {
+   "n": 460,
+   "p10": 10,
+   "median": 14.0,
+   "p90": 20
+  },
+  "option_words": {
+   "n": 1840,
+   "p10": 1,
+   "median": 11.0,
+   "p90": 38
+  },
+  "task_type_share": {
+   "conventions": 0.228,
+   "words_in_context": 0.137,
+   "transitions": 0.109,
+   "rhetorical_synthesis": 0.109,
+   "function_structure": 0.072,
+   "textual_evidence": 0.065,
+   "other": 0.065,
+   "inference": 0.063,
+   "quantitative_evidence": 0.057,
+   "detail": 0.035,
+   "purpose": 0.026,
+   "main_idea": 0.02,
+   "cross_text": 0.015
+  },
+  "by_type_median_words": {
+   "conventions": {
+    "text_and_stem": 21,
+    "option": 2.0
+   },
+   "cross_text": {
+    "text_and_stem": 159,
+    "option": 19.0
+   },
+   "detail": {
+    "text_and_stem": 103.0,
+    "option": 10.0
+   },
+   "function_structure": {
+    "text_and_stem": 104,
+    "option": 14.0
+   },
+   "inference": {
+    "text_and_stem": 109,
+    "option": 15.0
+   },
+   "main_idea": {
+    "text_and_stem": 102,
+    "option": 19.5
+   },
+   "other": {
+    "text_and_stem": 69.5,
+    "option": 9.5
+   },
+   "purpose": {
+    "text_and_stem": 74.0,
+    "option": 12.0
+   },
+   "quantitative_evidence": {
+    "text_and_stem": 141.5,
+    "option": 17.0
+   },
+   "rhetorical_synthesis": {
+    "text_and_stem": 106.5,
+    "option": 18.0
+   },
+   "textual_evidence": {
+    "text_and_stem": 73.5,
+    "option": 24.5
+   },
+   "transitions": {
+    "text_and_stem": 16.0,
+    "option": 2.0
+   },
+   "words_in_context": {
+    "text_and_stem": 19,
+    "option": 1.0
+   }
+  }
+ },
+ "math": {
+  "questions_per_test": 54,
+  "mc_found_per_test": [
+   39,
+   39,
+   38,
+   39,
+   39,
+   39,
+   39
+  ],
+  "spr_share_estimate": 0.28,
+  "option_words": {
+   "n": 1086,
+   "p10": 1,
+   "median": 3.0,
+   "p90": 29
+  }
+ },
+ "keys": {
+  "keys_found": 742,
+  "position_share": {
+   "A": 0.255,
+   "B": 0.253,
+   "C": 0.221,
+   "D": 0.271
+  },
+  "rw_key_is_longest_share": 0.25,
+  "rw_items_paired": 396
+ }
+}

@@ -1,0 +1,240 @@
+{
+ "version": "official-anchors-2026-10-30",
+ "note": "Public numbers used to anchor Examutor's score estimate. Derived values only; no College Board question content.",
+ "section_population": {
+  "source": "College Board, SAT Suite of Assessments Annual Report 2025 (total group), https://reports.collegeboard.org/media/pdf/2025-total-group-sat-suite-of-assessments-annual-report%20ADA-v0.2.pdf",
+  "reading_writing": {
+   "mean": 521,
+   "sd": 121,
+   "p25": 430,
+   "p50": 520,
+   "p75": 610
+  },
+  "math": {
+   "mean": 508,
+   "sd": 126,
+   "p25": 410,
+   "p50": 490,
+   "p75": 600
+  }
+ },
+ "skills_insight_bands": {
+  "source": "College Board, Skills Insight for the Digital SAT Suite, https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf",
+  "reading_writing": [
+   [
+    200,
+    360
+   ],
+   [
+    370,
+    410
+   ],
+   [
+    420,
+    480
+   ],
+   [
+    490,
+    540
+   ],
+   [
+    550,
+    600
+   ],
+   [
+    610,
+    670
+   ],
+   [
+    680,
+    800
+   ]
+  ],
+  "math": [
+   [
+    200,
+    360
+   ],
+   [
+    370,
+    410
+   ],
+   [
+    420,
+    460
+   ],
+   [
+    470,
+    540
+   ],
+   [
+    550,
+    600
+   ],
+   [
+    610,
+    670
+   ],
+   [
+    680,
+    800
+   ]
+  ]
+ },
+ "routing": {
+  "source": "College Board, Assessment Framework for the Digital SAT Suite, p. 12, https://satsuite.collegeboard.org/media/pdf/assessment-framework-for-digital-sat-suite.pdf",
+  "statement": "routing break point is near the median section score (about half of students take each Module 2)"
+ },
+ "linear_form_conversion_midpoints": {
+  "source": "Average of section-score range midpoints in College Board scoring guides for SAT Practice Tests 5-11 (nondigital format), e.g. https://satsuite.collegeboard.org/media/pdf/scoring-sat-practice-test-5-digital.pdf. Derived averages only; used to fit and validate the model.",
+  "tests": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "reading_writing_raw_0_to_66": [
+   200,
+   211,
+   211,
+   211,
+   211,
+   216,
+   224,
+   229,
+   238,
+   244,
+   254,
+   262,
+   272,
+   281,
+   289,
+   299,
+   311,
+   326,
+   336,
+   346,
+   353,
+   360,
+   369,
+   377,
+   383,
+   390,
+   397,
+   403,
+   411,
+   421,
+   430,
+   439,
+   444,
+   451,
+   461,
+   471,
+   481,
+   490,
+   499,
+   507,
+   516,
+   524,
+   536,
+   546,
+   556,
+   566,
+   576,
+   587,
+   600,
+   611,
+   621,
+   631,
+   641,
+   656,
+   666,
+   676,
+   689,
+   701,
+   711,
+   724,
+   734,
+   746,
+   756,
+   766,
+   776,
+   789,
+   799
+  ],
+  "math_raw_0_to_54": [
+   200,
+   212,
+   214,
+   217,
+   222,
+   228,
+   236,
+   249,
+   264,
+   281,
+   302,
+   321,
+   334,
+   344,
+   354,
+   362,
+   371,
+   376,
+   382,
+   392,
+   398,
+   405,
+   411,
+   421,
+   429,
+   439,
+   448,
+   458,
+   468,
+   481,
+   494,
+   504,
+   515,
+   525,
+   538,
+   548,
+   561,
+   571,
+   582,
+   592,
+   606,
+   618,
+   632,
+   642,
+   658,
+   674,
+   686,
+   705,
+   722,
+   737,
+   752,
+   767,
+   784,
+   790,
+   798
+  ]
+ },
+ "community_estimates": {
+  "note": "Unverified claims from prep sites and student forums; used only as a sanity check.",
+  "routing_cut_module1_correct": {
+   "reading_writing": "about 17-18 of 27",
+   "math": "about 12-13 of 22"
+  },
+  "easier_module2_ceiling": "about 560-650 per section",
+  "sources": [
+   "https://blogs.learnq.ai/sat-score-ceiling/",
+   "https://realsatscorecalculator.com/",
+   "https://satcalculator.co/digital-sat-score-calculator",
+   "https://www.northamericantutors.com/blogs/the-module-2-cliff-why-your-sat-score-dropped-80-points-despite-acing-module-1"
+  ]
+ }
+}

@@ -13,8 +13,9 @@ Source: https://satsuite.collegeboard.org/scores/what-scores-mean/how-scores-cal
 
 ## What Examutor does (and does not) do
 - No official conversion table exists publicly. Examutor will not publish one or imply equivalence.
-- Version 1 reports: number correct per module and domain, per-skill evidence with "not enough evidence" warnings, and difficulty-aware breakdowns. No 400-1600 number.
-- A provisional estimate is allowed only after: (1) a defined method (for example a simple 2-parameter IRT fit to Examutor's own pilot data), (2) calibrated item parameters from at least a few hundred responses per item, (3) psychometric review, (4) a labelled range with uncertainty, never a single number.
+- Reports always show number correct per module and domain and per-skill evidence with "not enough evidence" warnings.
+- Decided 2026-10-30 (Atif): no extra student data is collected for scoring (no self-reported official scores). Mock exams on fully reviewed forms show an estimated 200-800 range per section and a total range, from the method in `SCORING_MODEL.md`, labelled "Examutor estimate, not an official SAT score". Diagnostics and practice sets show no scaled number.
+- The estimate is anchored to public College Board data (Skills Insight bands, practice-test conversion tables, annual report) and is refined with Examutor's own response data over time. It is always a labelled range, never a single number.
 - Every scoring method is versioned and stored with each report; every change ships with fixture tests.
 - Practice adaptation and exam-module routing stay separate code paths.
 - Unscored pretest items are modelled in Examutor's mock exams as "field-test" items: delivered, recorded for statistics, excluded from the score.
