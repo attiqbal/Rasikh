@@ -1,0 +1,41 @@
+{
+  "rule": "A source is usable only when its licence text, publisher and provenance are recorded here and permit commercial reuse.",
+  "sources": [
+    {
+      "source": "College Board official pages and PDFs",
+      "url": "https://satsuite.collegeboard.org/",
+      "status": "reference_only",
+      "detail": "Used for test design facts, paraphrased. No College Board question text is stored. Do not use logos or imply endorsement."
+    },
+    {
+      "source": "OpenSAT database",
+      "url": "https://github.com/Anas099X/OpenSAT",
+      "status": "blocked_pending_provenance",
+      "detail": "LICENSE.md allows commercial use of the database but forbids commercial use of the code and use of the name. The origin of the questions is not stated; the author may not own rights if they were copied from College Board. Needs written confirmation of provenance before any use."
+    },
+    {
+      "source": "ib729/SAT-Question-Bank",
+      "url": "https://github.com/ib729/SAT-Question-Bank",
+      "status": "prohibited",
+      "detail": "Described as exports of College Board's official question bank: copyrighted."
+    },
+    {
+      "source": "OpenExamPrep",
+      "url": "https://open-exam-prep.com/practice/sat-math",
+      "status": "prohibited",
+      "detail": "All rights reserved; no reuse terms."
+    },
+    {
+      "source": "Open Practice Tests",
+      "url": "https://openpracticetests.org/",
+      "status": "prohibited",
+      "detail": "All rights reserved; no source or reuse terms."
+    },
+    {
+      "source": "OpenStax math textbooks",
+      "url": "https://openstax.org/",
+      "status": "unconfirmed",
+      "detail": "Licence not confirmed from the page fetched. Confirm exact licence and attribution wording before use; useful only as skill content for Math, not SAT-format items."
+    }
+  ]
+}

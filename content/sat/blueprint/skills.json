@@ -1,0 +1,1398 @@
+{
+  "spec_version": "cb-2026-10-30",
+  "source": "https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf",
+  "note": "Skill names, grouping and wording are Examutor's own paraphrase of the official Skills Insight document; authoring notes are Examutor guidance, not official.",
+  "skills": [
+    {
+      "skill_id": "RW-IAI-01",
+      "section": "reading_writing",
+      "domain": "Information and Ideas",
+      "name": "Central ideas and details",
+      "description": "Identify the main idea of a short text and locate explicit or implied details.",
+      "prerequisites": [],
+      "question_format": "multiple_choice",
+      "official_difficulty_bands": [
+        {
+          "band": 2,
+          "note": "explicit and implied details, middle-grade text"
+        },
+        {
+          "band": 3,
+          "note": "main idea, middle-grade text; details at high-school level"
+        },
+        {
+          "band": 4,
+          "note": "main idea, high-school text"
+        },
+        {
+          "band": 5,
+          "note": "details, early-college text"
+        },
+        {
+          "band": 6,
+          "note": "main idea, early-college text"
+        }
+      ],
+      "authoring": {
+        "item_shape": "Short single passage (about 25-150 words) and one stem asking for the main idea or a stated or implied detail.",
+        "common_distractor_patterns": [
+          "detail true in the passage but not the main point",
+          "too broad or too narrow summary",
+          "claim the passage does not make",
+          "reverses a stated relationship"
+        ],
+        "difficulty_levers": [
+          "text grade level",
+          "how explicit the idea is",
+          "amount of competing information in the passage"
+        ]
+      },
+      "sources": [
+        "https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf"
+      ],
+      "spec_version": "cb-2026-10-30"
+    },
+    {
+      "skill_id": "RW-IAI-02",
+      "section": "reading_writing",
+      "domain": "Information and Ideas",
+      "name": "Command of evidence: textual",
+      "description": "Choose the quotation or finding that best supports, or challenges, a stated claim.",
+      "prerequisites": [],
+      "question_format": "multiple_choice",
+      "official_difficulty_bands": [
+        {
+          "band": 1,
+          "note": "literary quotation supports a claim; direct and literal link, middle grades"
+        },
+        {
+          "band": 2,
+          "note": "literary quotation, high school; indirect link or figurative language"
+        },
+        {
+          "band": 3,
+          "note": "best evidence for a claim, middle grades and some high school"
+        },
+        {
+          "band": 6,
+          "note": "evidence supporting or challenging a claim; direct and explicit; early college for some"
+        },
+        {
+          "band": 7,
+          "note": "supporting or challenging evidence that is complex or subtle, early college"
+        }
+      ],
+      "authoring": {
+        "item_shape": "A passage (literary or research summary) followed by a claim; options are quotations or findings.",
+        "common_distractor_patterns": [
+          "true statement unrelated to the claim",
+          "supports the opposite claim",
+          "partly relevant but misses the key condition",
+          "matches keywords but not the logic"
+        ],
+        "difficulty_levers": [
+          "indirectness of the link",
+          "figurative language",
+          "whether the task is to support or to challenge"
+        ]
+      },
+      "sources": [
+        "https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf"
+      ],
+      "spec_version": "cb-2026-10-30"
+    },
+    {
+      "skill_id": "RW-IAI-03",
+      "section": "reading_writing",
+      "domain": "Information and Ideas",
+      "name": "Command of evidence: quantitative",
+      "description": "Read a table, bar graph or line graph and use its data to complete or support a claim.",
+      "prerequisites": [],
+      "question_format": "multiple_choice",
+      "official_difficulty_bands": [
+        {
+          "band": 1,
+          "note": "find simple, explicitly signalled data"
+        },
+        {
+          "band": 2,
+          "note": "locate data in a somewhat complex, indirectly signalled graphic"
+        },
+        {
+          "band": 4,
+          "note": "compare data in graphics"
+        },
+        {
+          "band": 5,
+          "note": "compare data to complete an example or support a straightforward claim"
+        },
+        {
+          "band": 6,
+          "note": "interpret and integrate data to support or challenge a claim"
+        },
+        {
+          "band": 7,
+          "note": "interpret and integrate data in early-college contexts"
+        }
+      ],
+      "authoring": {
+        "item_shape": "A short text plus a small table or graph, and a sentence to complete with the data-supported option.",
+        "common_distractor_patterns": [
+          "correct numbers but wrong comparison",
+          "uses a different row or series",
+          "matches the text but not the graphic",
+          "overgeneralises from one data point"
+        ],
+        "difficulty_levers": [
+          "number of series or categories",
+          "explicit vs implied labelling",
+          "whether data must be combined"
+        ]
+      },
+      "sources": [
+        "https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf"
+      ],
+      "spec_version": "cb-2026-10-30"
+    },
+    {
+      "skill_id": "RW-IAI-04",
+      "section": "reading_writing",
+      "domain": "Information and Ideas",
+      "name": "Inferences",
+      "description": "Draw a conclusion that the text logically supports.",
+      "prerequisites": [],
+      "question_format": "multiple_choice",
+      "official_difficulty_bands": [
+        {
+          "band": 2,
+          "note": "simple inferences"
+        },
+        {
+          "band": 4,
+          "note": "moderately complex inferences, high school"
+        },
+        {
+          "band": 5,
+          "note": "complex inferences, high school"
+        },
+        {
+          "band": 6,
+          "note": "complex inferences, high school and some early college"
+        },
+        {
+          "band": 7,
+          "note": "highly complex inferences, early college"
+        }
+      ],
+      "authoring": {
+        "item_shape": "A short passage with the last sentence missing; the correct option completes the logical thought.",
+        "common_distractor_patterns": [
+          "goes beyond what the text supports",
+          "contradicts a detail",
+          "true in general but not entailed",
+          "reverses cause and effect"
+        ],
+        "difficulty_levers": [
+          "how many steps of reasoning",
+          "how implicit the support is",
+          "text complexity"
+        ]
+      },
+      "sources": [
+        "https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf"
+      ],
+      "spec_version": "cb-2026-10-30"
+    },
+    {
+      "skill_id": "RW-CAS-01",
+      "section": "reading_writing",
+      "domain": "Craft and Structure",
+      "name": "Words in context",
+      "description": "Choose the word or phrase that is most logical and precise in context, or give the meaning of a word as used.",
+      "prerequisites": [],
+      "question_format": "multiple_choice",
+      "official_difficulty_bands": [
+        {
+          "band": 1,
+          "note": "most logical, precise word; simple contexts, frequent words"
+        },
+        {
+          "band": 3,
+          "note": "word meaning in literary text, middle grades"
+        },
+        {
+          "band": 4,
+          "note": "meaning including the literal sense of a figure of speech, high school"
+        },
+        {
+          "band": 5,
+          "note": "figurative senses, early college"
+        },
+        {
+          "band": 6,
+          "note": "complex contexts, early college"
+        },
+        {
+          "band": 7,
+          "note": "highly complex contexts, early college"
+        }
+      ],
+      "authoring": {
+        "item_shape": "One or two sentences with a blank; four candidate words.",
+        "common_distractor_patterns": [
+          "common meaning that does not fit the context",
+          "right tone but wrong logic",
+          "word close in sound or form",
+          "too strong or too weak in degree"
+        ],
+        "difficulty_levers": [
+          "word frequency",
+          "context clues explicit vs subtle",
+          "figurative use"
+        ]
+      },
+      "sources": [
+        "https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf"
+      ],
+      "spec_version": "cb-2026-10-30"
+    },
+    {
+      "skill_id": "RW-CAS-02",
+      "section": "reading_writing",
+      "domain": "Craft and Structure",
+      "name": "Text structure and purpose",
+      "description": "Describe the main purpose, overall structure, or the function of a sentence or phrase within a text.",
+      "prerequisites": [],
+      "question_format": "multiple_choice",
+      "official_difficulty_bands": [
+        {
+          "band": 1,
+          "note": "main purpose, direct and simple"
+        },
+        {
+          "band": 2,
+          "note": "overall structure; function of a sentence, basic context"
+        },
+        {
+          "band": 3,
+          "note": "implicit and complex purpose, middle grades"
+        },
+        {
+          "band": 5,
+          "note": "implicit purpose, high school"
+        },
+        {
+          "band": 6,
+          "note": "complex or unfamiliar structure, early college; function in the whole passage"
+        }
+      ],
+      "authoring": {
+        "item_shape": "A passage with a stem asking what the text does, how it is organised, or what an underlined part does.",
+        "common_distractor_patterns": [
+          "describes content rather than function",
+          "correct for one part, not the whole",
+          "wrong rhetorical verb (argues vs describes)",
+          "reverses the order of ideas"
+        ],
+        "difficulty_levers": [
+          "implicit vs stated purpose",
+          "familiar vs unfamiliar structure",
+          "how much context is needed"
+        ]
+      },
+      "sources": [
+        "https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf"
+      ],
+      "spec_version": "cb-2026-10-30"
+    },
+    {
+      "skill_id": "RW-CAS-03",
+      "section": "reading_writing",
+      "domain": "Craft and Structure",
+      "name": "Cross-text connections",
+      "description": "Relate two short texts on a similar topic.",
+      "prerequisites": [
+        "RW-IAI-01"
+      ],
+      "question_format": "multiple_choice",
+      "official_difficulty_bands": [
+        {
+          "band": 5,
+          "note": "text-supported connection, middle grades and some high school"
+        },
+        {
+          "band": 6,
+          "note": "connection between two passages, high school"
+        },
+        {
+          "band": 7,
+          "note": "subtle connection, early college"
+        }
+      ],
+      "authoring": {
+        "item_shape": "Two short passages (Text 1 and Text 2) and a stem asking how the second author would respond or how they relate.",
+        "common_distractor_patterns": [
+          "describes only one text",
+          "reverses agreement and disagreement",
+          "overstates how much the authors disagree",
+          "brings in an idea neither text states"
+        ],
+        "difficulty_levers": [
+          "subtlety of the relationship",
+          "topic familiarity",
+          "text level"
+        ]
+      },
+      "sources": [
+        "https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf"
+      ],
+      "spec_version": "cb-2026-10-30"
+    },
+    {
+      "skill_id": "RW-EOI-01",
+      "section": "reading_writing",
+      "domain": "Expression of Ideas",
+      "name": "Transitions",
+      "description": "Choose the transition word or phrase that matches the logical relationship between sentences.",
+      "prerequisites": [],
+      "question_format": "multiple_choice",
+      "official_difficulty_bands": [
+        {
+          "band": 1,
+          "note": "contrast, example, cause and consequence; simple and explicit"
+        },
+        {
+          "band": 2,
+          "note": "comparison, sequence; moderately complex or implicit"
+        },
+        {
+          "band": 4,
+          "note": "additive transitions, high school"
+        },
+        {
+          "band": 5,
+          "note": "illustrative, specifying or restrictive"
+        },
+        {
+          "band": 6,
+          "note": "emphasis, clarification, concession"
+        },
+        {
+          "band": 7,
+          "note": "elaborative or additive, complex"
+        }
+      ],
+      "authoring": {
+        "item_shape": "A short passage with one blank at the start of a sentence; four transitions.",
+        "common_distractor_patterns": [
+          "opposite relationship",
+          "correct category but wrong direction",
+          "a transition that fits grammar but not logic",
+          "a near-synonym that changes the meaning"
+        ],
+        "difficulty_levers": [
+          "how implicit the relationship is",
+          "the number of possible categories",
+          "sentence complexity"
+        ]
+      },
+      "sources": [
+        "https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf"
+      ],
+      "spec_version": "cb-2026-10-30"
+    },
+    {
+      "skill_id": "RW-EOI-02",
+      "section": "reading_writing",
+      "domain": "Expression of Ideas",
+      "name": "Rhetorical synthesis",
+      "description": "Combine given notes into a sentence that meets a stated rhetorical goal.",
+      "prerequisites": [],
+      "question_format": "multiple_choice",
+      "official_difficulty_bands": [
+        {
+          "band": 3,
+          "note": "synthesise simple statements to stress a similarity or difference"
+        },
+        {
+          "band": 4,
+          "note": "identify or describe, moderately complex statements"
+        },
+        {
+          "band": 5,
+          "note": "make a point to an audience"
+        },
+        {
+          "band": 6,
+          "note": "summarise steps, such as an experiment"
+        },
+        {
+          "band": 7,
+          "note": "make a generalisation or present a specific study result"
+        }
+      ],
+      "authoring": {
+        "item_shape": "A bulleted list of notes and a goal such as 'emphasise the difference' or 'introduce the study to an audience new to the topic'.",
+        "common_distractor_patterns": [
+          "accurate but ignores the goal",
+          "uses facts not in the notes",
+          "emphasises the wrong aspect",
+          "includes the right facts for the wrong audience"
+        ],
+        "difficulty_levers": [
+          "number of notes",
+          "how specific the goal is",
+          "complexity of the content"
+        ]
+      },
+      "sources": [
+        "https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf"
+      ],
+      "spec_version": "cb-2026-10-30"
+    },
+    {
+      "skill_id": "RW-SEC-01",
+      "section": "reading_writing",
+      "domain": "Standard English Conventions",
+      "name": "Boundaries",
+      "description": "Use end punctuation, commas, semicolons, colons and dashes correctly to join and separate clauses and phrases.",
+      "prerequisites": [],
+      "question_format": "multiple_choice",
+      "official_difficulty_bands": [
+        {
+          "band": 1,
+          "note": "no punctuation between a preposition and its object"
+        },
+        {
+          "band": 2,
+          "note": "end punctuation, period or question mark"
+        },
+        {
+          "band": 4,
+          "note": "indirect question; comma before supplementary phrase; semicolon between related clauses"
+        },
+        {
+          "band": 5,
+          "note": "commas around nonessential elements"
+        },
+        {
+          "band": 6,
+          "note": "remove unnecessary punctuation; colon to elaborate; semicolon with conjunctive adverb"
+        },
+        {
+          "band": 7,
+          "note": "colon introducing an independent clause; restrictive vs nonrestrictive elements"
+        }
+      ],
+      "authoring": {
+        "item_shape": "A sentence with an underlined portion and four punctuation variants.",
+        "common_distractor_patterns": [
+          "comma splice",
+          "fused sentence",
+          "unneeded comma between subject and verb",
+          "colon after an incomplete clause"
+        ],
+        "difficulty_levers": [
+          "sentence length and embedded phrases",
+          "number of boundaries in one sentence",
+          "nonessential vs essential elements"
+        ]
+      },
+      "sources": [
+        "https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf"
+      ],
+      "spec_version": "cb-2026-10-30"
+    },
+    {
+      "skill_id": "RW-SEC-02",
+      "section": "reading_writing",
+      "domain": "Standard English Conventions",
+      "name": "Form, structure and sense",
+      "description": "Choose the correct verb form, agreement, tense, possessive or plural, and modifier placement.",
+      "prerequisites": [],
+      "question_format": "multiple_choice",
+      "official_difficulty_bands": [
+        {
+          "band": 1,
+          "note": "simple agreement, such as simple past"
+        },
+        {
+          "band": 2,
+          "note": "verb forms; past progressive"
+        },
+        {
+          "band": 3,
+          "note": "tense agreement across times; possessive and plural nouns"
+        },
+        {
+          "band": 4,
+          "note": "subject-verb agreement with several nouns between"
+        },
+        {
+          "band": 5,
+          "note": "modifier must apply to the right subject; several nouns and verbs between subject and verb"
+        },
+        {
+          "band": 7,
+          "note": "agreement when the subject's number is subtle and many words intervene"
+        }
+      ],
+      "authoring": {
+        "item_shape": "A sentence with an underlined portion and four grammatical variants.",
+        "common_distractor_patterns": [
+          "agrees with the nearest noun, not the subject",
+          "tense shift",
+          "dangling or misplaced modifier",
+          "apostrophe in the wrong place"
+        ],
+        "difficulty_levers": [
+          "distance between subject and verb",
+          "subtlety of subject number",
+          "number of grammar points tested"
+        ]
+      },
+      "sources": [
+        "https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf"
+      ],
+      "spec_version": "cb-2026-10-30"
+    },
+    {
+      "skill_id": "MATH-ALG-01",
+      "section": "math",
+      "domain": "Algebra",
+      "name": "Linear equations in one variable",
+      "description": "Solve and build linear equations in one variable, including with context.",
+      "prerequisites": [],
+      "question_format": "multiple_choice_or_spr",
+      "official_difficulty_bands": [
+        {
+          "band": 1,
+          "note": "one-step equation; simple one-variable equation in context"
+        },
+        {
+          "band": 5,
+          "note": "linear equation from a situation"
+        },
+        {
+          "band": 6,
+          "note": "count solutions to a multistep equation (SAT only)"
+        },
+        {
+          "band": 7,
+          "note": "find coefficients from a situation, or create/solve with symbolic constants"
+        }
+      ],
+      "authoring": {
+        "item_shape": "A short equation or word problem; multiple choice, or a typed answer.",
+        "common_distractor_patterns": [
+          "sign error",
+          "solves for the wrong quantity",
+          "forgets to distribute",
+          "number of solutions confused with a value"
+        ],
+        "difficulty_levers": [
+          "steps to solve",
+          "context",
+          "symbolic constants",
+          "number-of-solutions reasoning"
+        ]
+      },
+      "sources": [
+        "https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf"
+      ],
+      "spec_version": "cb-2026-10-30"
+    },
+    {
+      "skill_id": "MATH-ALG-02",
+      "section": "math",
+      "domain": "Algebra",
+      "name": "Linear equations in two variables",
+      "description": "Create, interpret and use linear equations in two variables.",
+      "prerequisites": [],
+      "question_format": "multiple_choice_or_spr",
+      "official_difficulty_bands": [
+        {
+          "band": 3,
+          "note": "create a linear equation or inequality for possible values"
+        },
+        {
+          "band": 4,
+          "note": "interpret part of a linear equation in context"
+        },
+        {
+          "band": 5,
+          "note": "equation from two input-output pairs, a table, or parallel/perpendicular features"
+        },
+        {
+          "band": 6,
+          "note": "interpret slope or intercept in a complex context"
+        }
+      ],
+      "authoring": {
+        "item_shape": "A real-world scenario with two quantities; asks for the model or the meaning of a term.",
+        "common_distractor_patterns": [
+          "swaps slope and intercept",
+          "wrong unit interpretation",
+          "uses total instead of rate",
+          "sign error in the model"
+        ],
+        "difficulty_levers": [
+          "context complexity",
+          "information given as pairs, table or words"
+        ]
+      },
+      "sources": [
+        "https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf"
+      ],
+      "spec_version": "cb-2026-10-30"
+    },
+    {
+      "skill_id": "MATH-ALG-03",
+      "section": "math",
+      "domain": "Algebra",
+      "name": "Linear functions",
+      "description": "Work with graphs, equations and key features of linear functions.",
+      "prerequisites": [],
+      "question_format": "multiple_choice_or_spr",
+      "official_difficulty_bands": [
+        {
+          "band": 2,
+          "note": "coordinates, intercepts from a graph; use slope, intercepts or input-output values"
+        },
+        {
+          "band": 3,
+          "note": "key feature of a graphed linear function"
+        },
+        {
+          "band": 4,
+          "note": "parallel and perpendicular lines"
+        },
+        {
+          "band": 6,
+          "note": "connect tables, equations, graphs and solutions"
+        },
+        {
+          "band": 7,
+          "note": "connect representations with symbolic constants"
+        }
+      ],
+      "authoring": {
+        "item_shape": "A graph, table or equation of a line and a question about slope, intercept, or a value.",
+        "common_distractor_patterns": [
+          "reads the wrong axis",
+          "uses reciprocal slope",
+          "intercept confused with a point",
+          "wrong sign on slope"
+        ],
+        "difficulty_levers": [
+          "number of representations linked",
+          "symbolic constants",
+          "perpendicular or parallel reasoning"
+        ]
+      },
+      "sources": [
+        "https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf"
+      ],
+      "spec_version": "cb-2026-10-30"
+    },
+    {
+      "skill_id": "MATH-ALG-04",
+      "section": "math",
+      "domain": "Algebra",
+      "name": "Systems of two linear equations",
+      "description": "Create and solve systems of two linear equations, including how many solutions they have.",
+      "prerequisites": [],
+      "question_format": "multiple_choice_or_spr",
+      "official_difficulty_bands": [
+        {
+          "band": 2,
+          "note": "coordinates of a solution from the graph of a system"
+        },
+        {
+          "band": 5,
+          "note": "model a situation with a system; solve; decide the number of solutions"
+        },
+        {
+          "band": 6,
+          "note": "complex systems; connect forms and graphs"
+        },
+        {
+          "band": 7,
+          "note": "create or solve a system, or identify coefficients, from a situation"
+        }
+      ],
+      "authoring": {
+        "item_shape": "Two relationships from a scenario or two equations; asks for a solution, a value, or the number of solutions.",
+        "common_distractor_patterns": [
+          "solves for one variable only",
+          "elimination arithmetic slip",
+          "claims one solution when lines are parallel",
+          "mismatched variables"
+        ],
+        "difficulty_levers": [
+          "scenario complexity",
+          "whether the answer is a single value or a count of solutions"
+        ]
+      },
+      "sources": [
+        "https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf"
+      ],
+      "spec_version": "cb-2026-10-30"
+    },
+    {
+      "skill_id": "MATH-ALG-05",
+      "section": "math",
+      "domain": "Algebra",
+      "name": "Linear inequalities",
+      "description": "Create and solve linear inequalities in one or two variables.",
+      "prerequisites": [],
+      "question_format": "multiple_choice_or_spr",
+      "official_difficulty_bands": [
+        {
+          "band": 2,
+          "note": "write a simple one-variable inequality"
+        },
+        {
+          "band": 3,
+          "note": "inequality in one or two variables for possible values"
+        },
+        {
+          "band": 7,
+          "note": "inequalities with symbolic constants (SAT)"
+        }
+      ],
+      "authoring": {
+        "item_shape": "A constraint scenario or inequality; asks which statement or solution works.",
+        "common_distractor_patterns": [
+          "flips the sign wrongly",
+          "strict vs non-strict",
+          "wrong direction of the shaded region",
+          "tests a point that is on the boundary"
+        ],
+        "difficulty_levers": [
+          "number of variables",
+          "context",
+          "symbolic constants"
+        ]
+      },
+      "sources": [
+        "https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf"
+      ],
+      "spec_version": "cb-2026-10-30"
+    },
+    {
+      "skill_id": "MATH-ADV-01",
+      "section": "math",
+      "domain": "Advanced Math",
+      "name": "Equivalent expressions",
+      "description": "Rewrite and combine algebraic expressions into equivalent forms.",
+      "prerequisites": [],
+      "question_format": "multiple_choice_or_spr",
+      "official_difficulty_bands": [
+        {
+          "band": 1,
+          "note": "combine like terms"
+        },
+        {
+          "band": 2,
+          "note": "factor out a GCF; distributive property"
+        },
+        {
+          "band": 3,
+          "note": "add polynomials; solve for a variable of interest"
+        },
+        {
+          "band": 5,
+          "note": "equivalent radical or rational expressions"
+        },
+        {
+          "band": 7,
+          "note": "rewrite complex expressions; choose the most suitable form (SAT)"
+        }
+      ],
+      "authoring": {
+        "item_shape": "An expression and four candidate equivalents, or a formula to solve for one variable.",
+        "common_distractor_patterns": [
+          "sign error when distributing",
+          "adds exponents instead of multiplying",
+          "incomplete factoring",
+          "cancels a term instead of a factor"
+        ],
+        "difficulty_levers": [
+          "degree and number of terms",
+          "radicals or rational forms",
+          "complexity of the form to choose"
+        ]
+      },
+      "sources": [
+        "https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf"
+      ],
+      "spec_version": "cb-2026-10-30"
+    },
+    {
+      "skill_id": "MATH-ADV-02",
+      "section": "math",
+      "domain": "Advanced Math",
+      "name": "Nonlinear equations in one variable and systems",
+      "description": "Solve quadratic, absolute-value, rational and radical equations and linear-nonlinear systems.",
+      "prerequisites": [],
+      "question_format": "multiple_choice_or_spr",
+      "official_difficulty_bands": [
+        {
+          "band": 2,
+          "note": "simple quadratic, absolute value, rational and radical equations"
+        },
+        {
+          "band": 4,
+          "note": "solve by factoring; radical and rational equations; linear-nonlinear systems"
+        },
+        {
+          "band": 5,
+          "note": "linear-quadratic systems"
+        },
+        {
+          "band": 7,
+          "note": "nonlinear equations to find an unknown constant"
+        }
+      ],
+      "authoring": {
+        "item_shape": "An equation or a system; asks for a solution, the number of solutions, or a constant.",
+        "common_distractor_patterns": [
+          "forgets the negative root",
+          "extraneous solution from squaring",
+          "only one of two intersection points",
+          "factoring error"
+        ],
+        "difficulty_levers": [
+          "equation type",
+          "need to reject extraneous solutions",
+          "unknown constants"
+        ]
+      },
+      "sources": [
+        "https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf"
+      ],
+      "spec_version": "cb-2026-10-30"
+    },
+    {
+      "skill_id": "MATH-ADV-03",
+      "section": "math",
+      "domain": "Advanced Math",
+      "name": "Nonlinear functions",
+      "description": "Use, interpret and graph quadratic, exponential and other nonlinear functions.",
+      "prerequisites": [],
+      "question_format": "multiple_choice_or_spr",
+      "official_difficulty_bands": [
+        {
+          "band": 1,
+          "note": "key feature of a nonlinear function"
+        },
+        {
+          "band": 3,
+          "note": "evaluate a nonlinear function"
+        },
+        {
+          "band": 4,
+          "note": "quadratic or exponential equation for a relationship; interpret its parts"
+        },
+        {
+          "band": 5,
+          "note": "create and use quadratic or exponential equations; connect equations, graphs and tables"
+        },
+        {
+          "band": 6,
+          "note": "interpret key graph features in context; connect algebraic forms to graphs"
+        },
+        {
+          "band": 7,
+          "note": "solve complex formulas for a variable"
+        }
+      ],
+      "authoring": {
+        "item_shape": "A function description, graph or table, in context or abstract; asks for a value, a feature, or the best model.",
+        "common_distractor_patterns": [
+          "linear model used for exponential growth",
+          "growth factor vs rate confusion",
+          "vertex vs intercept confusion",
+          "wrong direction of a shift"
+        ],
+        "difficulty_levers": [
+          "context",
+          "number of representations",
+          "translation or transformation effects"
+        ]
+      },
+      "sources": [
+        "https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf"
+      ],
+      "spec_version": "cb-2026-10-30"
+    },
+    {
+      "skill_id": "MATH-PSD-01",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "name": "Ratios, rates, proportions and units",
+      "description": "Solve problems with ratios, rates, proportional relationships and unit conversion.",
+      "prerequisites": [],
+      "question_format": "multiple_choice_or_spr",
+      "official_difficulty_bands": [
+        {
+          "band": 2,
+          "note": "unit rates and unit conversions"
+        },
+        {
+          "band": 4,
+          "note": "ratios, proportions and rates, including equivalent forms"
+        },
+        {
+          "band": 5,
+          "note": "proportional relationships, with or without context"
+        },
+        {
+          "band": 6,
+          "note": "multistep problems with derived units"
+        }
+      ],
+      "authoring": {
+        "item_shape": "A scenario with rates or conversions; asks for a quantity.",
+        "common_distractor_patterns": [
+          "inverts the ratio",
+          "unit not converted",
+          "adds instead of scales",
+          "uses the wrong base quantity"
+        ],
+        "difficulty_levers": [
+          "number of conversion steps",
+          "derived units"
+        ]
+      },
+      "sources": [
+        "https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf"
+      ],
+      "spec_version": "cb-2026-10-30"
+    },
+    {
+      "skill_id": "MATH-PSD-02",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "name": "Percentages",
+      "description": "Solve problems involving percents, percent change and percent of a quantity.",
+      "prerequisites": [
+        "MATH-PSD-01"
+      ],
+      "question_format": "multiple_choice_or_spr",
+      "official_difficulty_bands": [
+        {
+          "band": 1,
+          "note": "simple percentage problems"
+        },
+        {
+          "band": 2,
+          "note": "percentages in basic problems"
+        },
+        {
+          "band": 4,
+          "note": "percentages with ratios in multistep problems"
+        },
+        {
+          "band": 6,
+          "note": "multistep percentage problems"
+        }
+      ],
+      "authoring": {
+        "item_shape": "A short scenario with a percent increase, decrease or share.",
+        "common_distractor_patterns": [
+          "percent of the wrong base",
+          "adds percent changes instead of compounding",
+          "percent vs percentage points",
+          "rounds too early"
+        ],
+        "difficulty_levers": [
+          "number of steps",
+          "successive changes"
+        ]
+      },
+      "sources": [
+        "https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf"
+      ],
+      "spec_version": "cb-2026-10-30"
+    },
+    {
+      "skill_id": "MATH-PSD-03",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "name": "One-variable data: center and spread",
+      "description": "Compare and interpret distributions using mean, median, range and standard deviation.",
+      "prerequisites": [],
+      "question_format": "multiple_choice_or_spr",
+      "official_difficulty_bands": [
+        {
+          "band": 1,
+          "note": "median of an ordered list; simple graph or frequency table"
+        },
+        {
+          "band": 3,
+          "note": "calculate and compare mean, median and range"
+        },
+        {
+          "band": 4,
+          "note": "compare data sets using mean, median and standard deviation (SAT)"
+        },
+        {
+          "band": 6,
+          "note": "effect of outliers; compare distributions"
+        },
+        {
+          "band": 7,
+          "note": "effect of changing a data set on mean, median and range"
+        }
+      ],
+      "authoring": {
+        "item_shape": "A list, histogram, dot plot or frequency table; asks for a statistic or a comparison.",
+        "common_distractor_patterns": [
+          "mean used where median is needed",
+          "outlier effect misjudged",
+          "range confused with spread",
+          "uses frequency instead of value"
+        ],
+        "difficulty_levers": [
+          "data size",
+          "need to reason about effects without computing"
+        ]
+      },
+      "sources": [
+        "https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf"
+      ],
+      "spec_version": "cb-2026-10-30"
+    },
+    {
+      "skill_id": "MATH-PSD-04",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "name": "Two-variable data: models and scatterplots",
+      "description": "Interpret tables, scatterplots and line graphs, and fit or use a model.",
+      "prerequisites": [],
+      "question_format": "multiple_choice_or_spr",
+      "official_difficulty_bands": [
+        {
+          "band": 2,
+          "note": "compare and interpret a bar graph or frequency table"
+        },
+        {
+          "band": 3,
+          "note": "interpret a two-way table; fit a linear model to a scatterplot"
+        },
+        {
+          "band": 4,
+          "note": "interpret line graphs or scatterplots that model a relationship"
+        },
+        {
+          "band": 6,
+          "note": "average rate of change from a graph"
+        }
+      ],
+      "authoring": {
+        "item_shape": "A scatterplot, table or line graph with a fitted model; asks for a prediction or interpretation.",
+        "common_distractor_patterns": [
+          "misreads axes",
+          "interpolation vs extrapolation",
+          "reads slope as total instead of rate",
+          "wrong category from a two-way table"
+        ],
+        "difficulty_levers": [
+          "model type",
+          "use of rate of change"
+        ]
+      },
+      "sources": [
+        "https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf"
+      ],
+      "spec_version": "cb-2026-10-30"
+    },
+    {
+      "skill_id": "MATH-PSD-05",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "name": "Probability and conditional probability",
+      "description": "Compute simple and conditional probabilities from tables or scenarios.",
+      "prerequisites": [
+        "MATH-PSD-02"
+      ],
+      "question_format": "multiple_choice_or_spr",
+      "official_difficulty_bands": [
+        {
+          "band": 1,
+          "note": "simple probability"
+        },
+        {
+          "band": 2,
+          "note": "probability from a frequency table, two-way table or scenario"
+        },
+        {
+          "band": 6,
+          "note": "conditional probability, including from a two-way table"
+        }
+      ],
+      "authoring": {
+        "item_shape": "A two-way table or a scenario; asks for a probability.",
+        "common_distractor_patterns": [
+          "wrong denominator",
+          "joint vs conditional confusion",
+          "uses total instead of the condition group",
+          "adds probabilities that should be multiplied"
+        ],
+        "difficulty_levers": [
+          "conditioning",
+          "number of categories"
+        ]
+      },
+      "sources": [
+        "https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf"
+      ],
+      "spec_version": "cb-2026-10-30"
+    },
+    {
+      "skill_id": "MATH-PSD-06",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "name": "Inference from sample statistics and margin of error",
+      "description": "Judge which population values are plausible given a sample statistic and its margin of error.",
+      "prerequisites": [],
+      "question_format": "multiple_choice",
+      "official_difficulty_bands": [
+        {
+          "band": 5,
+          "note": "choose plausible population values given a sample statistic and margin of error (SAT)"
+        }
+      ],
+      "authoring": {
+        "item_shape": "A survey result with a margin of error; asks which statement is supported.",
+        "common_distractor_patterns": [
+          "treats the sample statistic as exact",
+          "ignores the margin",
+          "claims certainty",
+          "misuses the interval endpoints"
+        ],
+        "difficulty_levers": [
+          "wording of the claim",
+          "need to interpret the interval"
+        ]
+      },
+      "sources": [
+        "https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf"
+      ],
+      "spec_version": "cb-2026-10-30"
+    },
+    {
+      "skill_id": "MATH-PSD-07",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "name": "Evaluating statistical claims",
+      "description": "Decide what conclusion a study design can support and to which population it extends.",
+      "prerequisites": [],
+      "question_format": "multiple_choice",
+      "official_difficulty_bands": [
+        {
+          "band": 7,
+          "note": "identify the population to which a study's results can reasonably extend (SAT)"
+        }
+      ],
+      "authoring": {
+        "item_shape": "A description of a study (sample, selection, assignment); asks what can be concluded.",
+        "common_distractor_patterns": [
+          "generalises beyond the sampled group",
+          "claims cause from an observational study",
+          "ignores random assignment",
+          "confuses sample size with representativeness"
+        ],
+        "difficulty_levers": [
+          "subtlety of the design flaw"
+        ]
+      },
+      "sources": [
+        "https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf"
+      ],
+      "spec_version": "cb-2026-10-30"
+    },
+    {
+      "skill_id": "MATH-GEO-01",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "name": "Area and volume",
+      "description": "Use area, perimeter, surface area and volume formulas for plane and solid figures.",
+      "prerequisites": [],
+      "question_format": "multiple_choice_or_spr",
+      "official_difficulty_bands": [
+        {
+          "band": 1,
+          "note": "simple rectangle perimeter and side length"
+        },
+        {
+          "band": 2,
+          "note": "perimeter, area and side length of plane figures"
+        },
+        {
+          "band": 3,
+          "note": "area and volume problems"
+        },
+        {
+          "band": 5,
+          "note": "multistep area, volume, circumference and perimeter; prism surface area and volume"
+        },
+        {
+          "band": 7,
+          "note": "missing values in 2D and 3D shapes"
+        }
+      ],
+      "authoring": {
+        "item_shape": "A figure or a description with some measurements; asks for a missing measure.",
+        "common_distractor_patterns": [
+          "uses the wrong formula",
+          "mixes units",
+          "perimeter vs area",
+          "forgets a face in surface area"
+        ],
+        "difficulty_levers": [
+          "number of figures combined",
+          "unit changes"
+        ]
+      },
+      "sources": [
+        "https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf"
+      ],
+      "spec_version": "cb-2026-10-30"
+    },
+    {
+      "skill_id": "MATH-GEO-02",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "name": "Lines, angles and triangles",
+      "description": "Use angle relationships, triangle theorems, congruence and similarity.",
+      "prerequisites": [],
+      "question_format": "multiple_choice_or_spr",
+      "official_difficulty_bands": [
+        {
+          "band": 1,
+          "note": "triangle angle sum; vertical angles"
+        },
+        {
+          "band": 2,
+          "note": "parallel lines cut by a transversal (SAT)"
+        },
+        {
+          "band": 3,
+          "note": "angle measures from definitions and theorems"
+        },
+        {
+          "band": 4,
+          "note": "multistep with scale factors, congruence and similarity"
+        },
+        {
+          "band": 6,
+          "note": "right-triangle similarity and scale-factor effects on perimeter, area and volume"
+        }
+      ],
+      "authoring": {
+        "item_shape": "A diagram with labelled angles or sides; asks for an angle or length.",
+        "common_distractor_patterns": [
+          "supplementary vs complementary confusion",
+          "wrong corresponding side",
+          "scale factor applied to area as if linear",
+          "assumes an unmarked angle is right"
+        ],
+        "difficulty_levers": [
+          "number of theorems chained",
+          "scale-factor reasoning"
+        ]
+      },
+      "sources": [
+        "https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf"
+      ],
+      "spec_version": "cb-2026-10-30"
+    },
+    {
+      "skill_id": "MATH-GEO-03",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "name": "Right triangles and trigonometry",
+      "description": "Use the Pythagorean theorem, right-triangle trigonometry and radian measure.",
+      "prerequisites": [
+        "MATH-GEO-02"
+      ],
+      "question_format": "multiple_choice_or_spr",
+      "official_difficulty_bands": [
+        {
+          "band": 3,
+          "note": "Pythagorean theorem for a hypotenuse"
+        },
+        {
+          "band": 4,
+          "note": "a side length with the Pythagorean theorem; right-triangle trigonometry (SAT)"
+        },
+        {
+          "band": 6,
+          "note": "multistep with the Pythagorean theorem"
+        },
+        {
+          "band": 7,
+          "note": "sine-cosine of complementary angles; degrees to radians (SAT)"
+        }
+      ],
+      "authoring": {
+        "item_shape": "A right triangle in a figure or scenario; asks for a side, a ratio, or an angle value.",
+        "common_distractor_patterns": [
+          "opposite/adjacent swapped",
+          "sine used where cosine is needed",
+          "treats a leg as the hypotenuse",
+          "degree/radian mix-up"
+        ],
+        "difficulty_levers": [
+          "embedding in a larger figure",
+          "complementary-angle reasoning"
+        ]
+      },
+      "sources": [
+        "https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf"
+      ],
+      "spec_version": "cb-2026-10-30"
+    },
+    {
+      "skill_id": "MATH-GEO-04",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "name": "Circles",
+      "description": "Use circle equations and the properties of radii, tangents, arcs and sectors.",
+      "prerequisites": [
+        "MATH-GEO-02"
+      ],
+      "question_format": "multiple_choice_or_spr",
+      "official_difficulty_bands": [
+        {
+          "band": 5,
+          "note": "center, radius or diameter from a circle equation in the xy-plane (SAT)"
+        },
+        {
+          "band": 7,
+          "note": "circle properties: radii, tangents, arcs, sectors (SAT)"
+        }
+      ],
+      "authoring": {
+        "item_shape": "A circle in the coordinate plane or a diagram; asks for a measure or equation term.",
+        "common_distractor_patterns": [
+          "radius squared taken as radius",
+          "sign error in the centre",
+          "arc length vs sector area",
+          "chord and tangent mixed up"
+        ],
+        "difficulty_levers": [
+          "completing the square",
+          "combining arcs and angles"
+        ]
+      },
+      "sources": [
+        "https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf"
+      ],
+      "spec_version": "cb-2026-10-30"
+    }
+  ]
+}
