@@ -54,6 +54,9 @@ class Maker:
         self.rng = random.Random(seed)
         self.items: list[dict] = []
         self.seen: set[str] = set()
+        # Share of integer-answer typed items emitted as multiple choice instead (set per skill by the runner).
+        self.mc_rate = 0.0
+        self.crng = random.Random(seed * 7919 + 13)
 
     def _base(self, diff: int, atype: str, stem: str, correct: str, expl: str, stimulus: str | None):
         d = dict(
@@ -102,10 +105,31 @@ class Maker:
         self.items.append(d)
         return True
 
+    def _auto_wrongs(self, a: int) -> list[tuple[int, str]]:
+        """Plausible numeric distractors for an integer key (generic slips, not item-specific)."""
+        c: list[tuple[int, str]] = [
+            (a + 1, "Off by one: a small arithmetic slip."), (a - 1, "Off by one: a small arithmetic slip."),
+            (a + 2, "Off by two: an arithmetic slip."), (a - 2, "Off by two: an arithmetic slip."),
+            (2 * a, "Double the correct value: skipped a division by 2."),
+        ]
+        if a != 0:
+            c.append((-a, "Right size, wrong sign."))
+        if a % 2 == 0 and a != 0:
+            c.append((a // 2, "Half the correct value: divided one time too many."))
+        if a not in (0, 1, -1):
+            c.append((a * a, "Squared the answer instead of stopping."))
+        self.crng.shuffle(c)
+        return c
+
     def spr(self, diff, stem, answer, expl, extra=(), stimulus=None, verified="sympy"):
         key = (stimulus or "") + "|" + stem
         if key in self.seen:
             return False
+        if self.mc_rate and isinstance(answer, int) and not isinstance(answer, bool) and self.crng.random() < self.mc_rate:
+            ok = self.mc(diff, stem, answer, self._auto_wrongs(answer), expl, stimulus=stimulus, verified=verified)
+            if ok:
+                self.items[-1]["validation_results"]["distractors"] = "auto-generated numeric slips; not item-specific"
+            return ok
         self.seen.add(key)
         a = fmt(answer)
         d = self._base(diff, "student_produced_response", stem, a, expl, stimulus)
