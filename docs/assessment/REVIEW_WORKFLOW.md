@@ -19,7 +19,15 @@ The reviewer is not named yet. The workflow works in two staffing modes; the res
 | Throughput | About 20 h/week per hire | Assume 6-8 h/week |
 | Weakness | Cost; needs onboarding and a calibration set | One person's blind spots; slower; mock-grade items stay "provisional" until pilot statistics confirm them |
 
-**Recommendation:** hybrid. Atif is the approver, and one paid solver does the blind solves (cheap, high value: the blind solve is what catches wrong keys and two-answer items). Add a hired subject reviewer when throughput becomes the bottleneck.
+### 1.1 Decided 2026-10-30: ChatGPT review, Atif approves
+Atif will review the bank with ChatGPT. Because Claude wrote the items, ChatGPT is a genuinely independent model, which is useful. It is still an LLM, so under invariant 1 it cannot decide a key or approve an item. The process:
+1. `scripts/review/chatgpt_export.py` writes 37 batches of up to 50 items. Each batch has a blind-solve file (no keys) and a check file (keys, explanations, the checklist from section 5). The steps for Atif are in the packet's `HOW_TO.md`.
+2. ChatGPT answers each batch blind, then checks it in the same chat. Atif saves its two CSV replies.
+3. `scripts/review/chatgpt_import.py` stores ChatGPT's answers as advisory `ai_review` records (`content/sat/reviews/chatgpt-reviews.json`) and writes `TRIAGE.md`. An item goes on the triage list when ChatGPT's blind answer differs from the key, it calls the item ambiguous, any checklist line is N, its verdict is fix or reject, or its difficulty differs from the author's by more than one band.
+4. Atif decides every triaged item (fix, reject or keep, with a reason). Clean items are approved in bulk after Atif spot-checks 5 random items per batch; one problem in the spot-check sends the whole batch to item-by-item review.
+5. Items approved this way are recorded with `review_mode: chatgpt_plus_owner`. Mock-exam items approved this way stay provisional until response statistics confirm them (section 9). This mode does not meet the MVP rule of two human reviewers, so that rule needs Atif's explicit sign-off before launch.
+
+**Earlier recommendation (still valid if a person is added later):** hybrid. Atif is the approver, and one paid solver does the blind solves (cheap, high value: the blind solve is what catches wrong keys and two-answer items). Add a hired subject reviewer when throughput becomes the bottleneck.
 
 ## 2. Roles
 | Role | Does | Must not |
