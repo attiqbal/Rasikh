@@ -162,3 +162,29 @@ def test_hard_items_are_reverified_from_their_stems() -> None:
             assert sp.simplify(r1**2 + r2**2 - _key_int(it)) == 0, it["question_id"]
             seen["squares"] += 1
     assert all(v > 5 for v in seen.values()), seen
+
+
+ARTEFACTS = [r"- -\d", r"\+ -\d", r"\(\w - -", r"(?<![\w.^])1x\b", r"\+ 0(?![.\d])", r"\^1(?!\d)"]
+
+
+def test_no_template_artefacts_in_what_students_see() -> None:
+    """Signs like '(x - -8)', '+ (-5)', '1x', '+ 0' and 'x^10/1' are generator slips."""
+    for it in ITEMS:
+        shown = [it.get("stimulus", ""), it["stem"], *it.get("options", []), it["explanation"]]
+        text = "\n".join([*shown, *it.get("distractor_rationales", {}).values()])
+        for pat in ARTEFACTS:
+            assert not re.search(pat, text), (it["question_id"], pat)
+        assert not re.search(r"\+ \(-\d+\)", it["explanation"]), it["question_id"]
+        options = it.get("options", [])
+        assert not any(re.search(r"x\^\d+/\d+", o) for o in options), it["question_id"]
+        if "line t" in it["explanation"]:
+            assert "line t" in it["stem"], it["question_id"]
+
+
+def test_square_minus_circle_options_are_never_negative() -> None:
+    for it in ITEMS:
+        if it["skill_id"] == "MATH-GEO-01" and "hole" in it["stem"]:
+            for opt in it["options"]:
+                m = re.fullmatch(r"[A-D]\) (\d+) - (\d+)pi", opt)
+                if m:
+                    assert int(m.group(1)) - int(m.group(2)) * 3.1416 > 0, (it["question_id"], opt)

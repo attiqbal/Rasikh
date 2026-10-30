@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import sympy as sp
-from common import NAMES, Maker, cf, fmt, money
+from common import NAMES, Maker, cf, fmt, money, par
 
 x, y, k, h, n = sp.symbols("x y k h n")
 CONTEXTS = [
@@ -131,7 +131,7 @@ def alg03_slope(m: Maker):
     x2, y2 = x1 + dx, y1 + sl * dx
     m.mc(2, f"What is the slope of the line in the xy-plane that passes through the points ({x1}, {y1}) and ({x2}, {y2})?", sl,
          [(-sl, "sign error"), (sp.Rational(1, sl), "inverted run over rise"), (sl * dx, "forgot to divide by the change in x"), (sl + 1, "arithmetic slip")],
-         f"Slope = ({y2} - {y1}) / ({x2} - {x1}) = {sl * dx} / {dx} = {sl}.", vf=lambda v: fmt(sp.nsimplify(v)))
+         f"Slope = ({y2} - {par(y1)}) / ({x2} - {par(x1)}) = {sl * dx} / {dx} = {sl}.", vf=lambda v: fmt(sp.nsimplify(v)))
 
 
 def alg03_intercept(m: Maker):
@@ -160,7 +160,7 @@ def alg03_function(m: Maker):
     x1, x2 = R(m, 1, 5), R(m, 6, 10)
     xt = R(m, 11, 20)
     m.spr(3, f"The linear function f satisfies f({x1}) = {a * x1 + b} and f({x2}) = {a * x2 + b}. What is the value of f({xt})?", a * xt + b,
-          f"The slope is ({a * x2 + b} - {a * x1 + b}) / ({x2} - {x1}) = {a}. Then f({xt}) = f({x1}) + {a}({xt} - {x1}) = {a * xt + b}.")
+          f"The slope is ({a * x2 + b} - {par(a * x1 + b)}) / ({x2} - {x1}) = {a}. Then f({xt}) = {par(a * x1 + b)} + {a}({xt} - {x1}) = {a * xt + b}.")
 
 
 # ---------------- ALG-04 systems
@@ -242,7 +242,7 @@ def alg05_point(m: Maker):
             ws.append(p)
     m.mc(4, f"Which of the following ordered pairs (x, y) is a solution to the inequality {cf(a)}x + {cf(b)}y < {c}?", g,
          [(p, f"gives {a * p[0] + b * p[1]}, which is not less than {c}") for p in ws],
-         f"For {g}, {a}({g[0]}) + {b}({g[1]}) = {a * g[0] + b * g[1]}, which is less than {c}. The others give values of {c} or more.", vf=lambda v: f"({v[0]}, {v[1]})")
+         f"For {g}, {cf(a)}({g[0]}) + {cf(b)}({g[1]}) = {a * g[0] + b * g[1]}, which is less than {c}. The others give values of {c} or more.", vf=lambda v: f"({v[0]}, {v[1]})")
 
 
 ALG01 = [alg01_context, alg01_solve_mc, alg01_both_sides, alg01_structure, alg01_no_solution, alg01_no_sol_mc]

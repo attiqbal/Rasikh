@@ -5,7 +5,7 @@
  "items": [
   {
    "question_id": "EX-M-GEO01-0001",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -36,12 +36,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0002",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -72,7 +73,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -107,7 +109,8 @@
     "D": "doubled the area"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -135,7 +138,8 @@
     "198.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -170,17 +174,18 @@
     "C": "left out the height"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO01-0006",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A square with a side length of 19 has a circular hole of radius 2 cut out of its center. What is the area of the remaining region?",
    "correct_answer": "C",
@@ -205,7 +210,9 @@
     "D": "forgot to square the radius"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -233,7 +240,8 @@
     "8.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -261,12 +269,13 @@
     "352.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0009",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -296,12 +305,13 @@
     "D": "used the diameter in the area formula"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO01-0010",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -332,7 +342,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -367,17 +378,18 @@
     "C": "left out the height"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0012",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A square with a side length of 13 has a circular hole of radius 2 cut out of its center. What is the area of the remaining region?",
    "correct_answer": "C",
@@ -402,12 +414,14 @@
     "D": "forgot to square the radius"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO01-0013",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -438,7 +452,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -466,7 +481,8 @@
     "144.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -501,7 +517,8 @@
     "D": "doubled the diameter"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -529,7 +546,8 @@
     "176.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -564,17 +582,18 @@
     "C": "left out the height"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0018",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A square with a side length of 18 has a circular hole of radius 3 cut out of its center. What is the area of the remaining region?",
    "correct_answer": "A",
@@ -599,7 +618,9 @@
     "D": "used the diameter as the radius of the hole"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -627,12 +648,13 @@
     "22.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0020",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -663,7 +685,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -698,12 +721,13 @@
     "D": "doubled the diameter"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0022",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -734,7 +758,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -769,12 +794,13 @@
     "D": "doubled the volume"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO01-0024",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -805,7 +831,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -833,7 +860,8 @@
     "85.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -868,12 +896,13 @@
     "C": "doubled the area"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0027",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -904,7 +933,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -939,12 +969,13 @@
     "D": "left out the height"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0029",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -974,12 +1005,13 @@
     "D": "forgot to square the radius"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0030",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -1010,12 +1042,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0031",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -1046,7 +1079,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1081,17 +1115,18 @@
     "D": "doubled the diameter"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO01-0033",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
-   "difficulty_initial": 2,
+   "difficulty_initial": 1,
    "answer_type": "multiple_choice",
    "stem": "A rectangular box has a length of 4, a width of 3, and a height of 8. What is its volume?",
    "correct_answer": "D",
@@ -1117,7 +1152,9 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_author": 2,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -1152,12 +1189,13 @@
     "D": "doubled the volume"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0035",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -1187,12 +1225,13 @@
     "D": "used the diameter as the radius of the hole"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0036",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -1223,7 +1262,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1258,17 +1298,18 @@
     "D": "doubled the area"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0038",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
-   "difficulty_initial": 2,
+   "difficulty_initial": 1,
    "answer_type": "student_produced_response",
    "stem": "A rectangular box has a length of 3, a width of 9, and a height of 7. What is its volume?",
    "correct_answer": "189",
@@ -1286,7 +1327,9 @@
     "189.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 2,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -1321,7 +1364,8 @@
     "D": "left out the height"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1349,7 +1393,8 @@
     "380.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1377,7 +1422,8 @@
     "220.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1412,7 +1458,8 @@
     "D": "used the diameter squared"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1440,7 +1487,8 @@
     "448.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1475,12 +1523,13 @@
     "D": "left out the height"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0045",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -1510,7 +1559,8 @@
     "D": "used the diameter as the radius of the hole"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1538,7 +1588,8 @@
     "26.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1566,7 +1617,8 @@
     "168.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1601,12 +1653,13 @@
     "C": "doubled the diameter"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO01-0049",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -1637,7 +1690,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1672,17 +1726,18 @@
     "D": "doubled the volume"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0051",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A square with a side length of 8 has a circular hole of radius 2 cut out of its center. What is the area of the remaining region?",
    "correct_answer": "D",
@@ -1707,12 +1762,14 @@
     "C": "forgot to square the radius"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO01-0052",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -1743,7 +1800,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1771,12 +1829,13 @@
     "342.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0054",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -1807,7 +1866,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1842,12 +1902,13 @@
     "D": "left out the height"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0056",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -1877,7 +1938,8 @@
     "C": "used the diameter as the radius of the hole"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1905,12 +1967,13 @@
     "13.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0058",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -1941,7 +2004,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1976,7 +2040,8 @@
     "D": "doubled the diameter"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2004,7 +2069,8 @@
     "32.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2039,12 +2105,13 @@
     "D": "left out the height"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0062",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -2074,12 +2141,13 @@
     "D": "used the diameter as the radius of the hole"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0063",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -2110,12 +2178,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0064",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -2146,7 +2215,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2181,12 +2251,13 @@
     "C": "doubled the diameter"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0066",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -2217,7 +2288,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2252,12 +2324,13 @@
     "D": "left out the height"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0068",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -2287,12 +2360,13 @@
     "C": "used the diameter as the radius of the hole"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0069",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -2323,12 +2397,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO01-0070",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -2359,12 +2434,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO01-0071",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -2395,7 +2471,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2430,17 +2507,18 @@
     "C": "left out the height"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0073",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A square with a side length of 6 has a circular hole of radius 2 cut out of its center. What is the area of the remaining region?",
    "correct_answer": "C",
@@ -2465,7 +2543,9 @@
     "D": "forgot to square the radius"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -2493,12 +2573,13 @@
     "12.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0075",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -2529,7 +2610,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2564,12 +2646,13 @@
     "D": "doubled the diameter"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0077",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -2600,7 +2683,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2635,12 +2719,13 @@
     "C": "doubled the volume"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0079",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -2670,7 +2755,8 @@
     "C": "doubled the area of the hole"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2698,7 +2784,8 @@
     "24.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2726,7 +2813,8 @@
     "91.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2754,7 +2842,8 @@
     "76.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2782,12 +2871,13 @@
     "30.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0004",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -2818,12 +2908,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0005",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -2854,12 +2945,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0006",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -2890,12 +2982,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0007",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -2926,12 +3019,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0008",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -2962,12 +3056,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0009",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -2998,12 +3093,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0010",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -3034,12 +3130,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0011",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -3070,12 +3167,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0012",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -3106,7 +3204,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3134,7 +3233,8 @@
     "63.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -3162,12 +3262,13 @@
     "108.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0015",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -3198,7 +3299,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -3226,12 +3328,13 @@
     "13.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0017",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -3262,12 +3365,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0018",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -3298,12 +3402,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO02-0019",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -3334,17 +3439,18 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0020",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
-   "difficulty_initial": 3,
+   "difficulty_initial": 2,
    "answer_type": "multiple_choice",
    "stem": "Lines p and q are parallel and are cut by a transversal. Angle 1 is formed at line p and measures 140 degrees. Angle 2 is the corresponding angle formed at line q. What is the measure, in degrees, of angle 2?",
    "correct_answer": "D",
@@ -3370,12 +3476,14 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_author": 3,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO02-0021",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -3406,12 +3514,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0022",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -3442,12 +3551,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO02-0023",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -3478,12 +3588,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0024",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -3514,7 +3625,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3542,7 +3654,8 @@
     "136.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3570,7 +3683,8 @@
     "32.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3598,7 +3712,8 @@
     "29.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3626,7 +3741,8 @@
     "52.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3654,12 +3770,13 @@
     "108.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO02-0030",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -3690,12 +3807,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0031",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -3726,12 +3844,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0032",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -3762,12 +3881,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0033",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -3798,12 +3918,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0034",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -3834,12 +3955,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0035",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -3870,7 +3992,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3898,17 +4021,18 @@
     "64.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0037",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
-   "difficulty_initial": 3,
+   "difficulty_initial": 2,
    "answer_type": "student_produced_response",
    "stem": "Lines p and q are parallel and are cut by a transversal. Angle 1 is formed at line p and measures 136 degrees. Angle 2 is the corresponding angle formed at line q. What is the measure, in degrees, of angle 2?",
    "correct_answer": "136",
@@ -3926,7 +4050,9 @@
     "136.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 3,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -3954,7 +4080,8 @@
     "25.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3982,12 +4109,13 @@
     "27.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0040",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -4018,7 +4146,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -4046,7 +4175,8 @@
     "118.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4074,12 +4204,13 @@
     "75.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0043",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -4110,12 +4241,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0044",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -4146,7 +4278,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4174,7 +4307,8 @@
     "46.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4202,12 +4336,13 @@
     "48.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0047",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -4238,7 +4373,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -4266,12 +4402,13 @@
     "87.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0049",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -4302,12 +4439,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0050",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -4338,12 +4476,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0051",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -4374,12 +4513,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO02-0052",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -4410,7 +4550,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4438,7 +4579,8 @@
     "83.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4466,12 +4608,13 @@
     "76.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0055",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -4502,12 +4645,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0056",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -4538,7 +4682,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4566,12 +4711,13 @@
     "375.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO02-0058",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -4602,12 +4748,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0059",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -4638,17 +4785,18 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0060",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
-   "difficulty_initial": 3,
+   "difficulty_initial": 2,
    "answer_type": "multiple_choice",
    "stem": "Lines p and q are parallel and are cut by a transversal. Angle 1 is formed at line p and measures 53 degrees. Angle 2 is the corresponding angle formed at line q. What is the measure, in degrees, of angle 2?",
    "correct_answer": "B",
@@ -4674,7 +4822,9 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_author": 3,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -4702,12 +4852,13 @@
     "20.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0062",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -4738,7 +4889,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4766,12 +4918,13 @@
     "81.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0064",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -4802,12 +4955,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO02-0065",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -4838,12 +4992,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO02-0066",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -4874,12 +5029,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0067",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -4910,12 +5066,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0068",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -4946,7 +5103,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4974,7 +5132,8 @@
     "105.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5002,7 +5161,8 @@
     "47.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5030,17 +5190,18 @@
     "29.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO03-0002",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Triangle ABC has a right angle at C, with AC = 21, BC = 20, and AB = 29. Find cos A.",
    "correct_answer": "D",
@@ -5065,7 +5226,9 @@
     "C": "swapped legs"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -5093,7 +5256,8 @@
     "67.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5128,7 +5292,8 @@
     "D": "used the wrong side ratio"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5163,7 +5328,8 @@
     "D": "conversion factor inverted or wrong"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5191,7 +5357,8 @@
     "5.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5226,12 +5393,13 @@
     "D": "swapped legs"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO03-0008",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -5262,7 +5430,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5297,12 +5466,13 @@
     "D": "used the wrong side ratio"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO03-0010",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -5333,7 +5503,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5368,7 +5539,8 @@
     "D": "swapped legs"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5396,17 +5568,18 @@
     "15.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO03-0013",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "In a 30-60-90 right triangle, the shorter leg has length 4. What is the length of the hypotenuse?",
    "correct_answer": "C",
@@ -5431,7 +5604,9 @@
     "D": "used the wrong side ratio"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -5466,7 +5641,8 @@
     "D": "conversion factor inverted or wrong"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5494,7 +5670,8 @@
     "40.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5529,7 +5706,8 @@
     "C": "swapped legs"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5557,7 +5735,8 @@
     "44.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -5592,7 +5771,8 @@
     "D": "used the wrong side ratio"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5627,7 +5807,8 @@
     "C": "conversion factor inverted or wrong"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5655,7 +5836,8 @@
     "13.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5690,12 +5872,13 @@
     "D": "swapped legs"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO03-0022",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -5726,7 +5909,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5761,7 +5945,8 @@
     "D": "used the wrong side ratio"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5796,12 +5981,13 @@
     "D": "conversion factor inverted or wrong"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO03-0025",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -5832,7 +6018,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5867,12 +6054,13 @@
     "D": "swapped legs"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO03-0027",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -5903,12 +6091,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO03-0028",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -5939,7 +6128,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5974,12 +6164,13 @@
     "D": "swapped legs"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO03-0030",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -6010,7 +6201,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -6045,17 +6237,18 @@
     "D": "used the wrong side ratio"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO03-0032",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Triangle ABC has a right angle at C, with AC = 40, BC = 9, and AB = 41. Find sin A.",
    "correct_answer": "D",
@@ -6080,7 +6273,9 @@
     "C": "swapped legs"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -6108,7 +6303,8 @@
     "16.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -6143,7 +6339,8 @@
     "D": "used the wrong side ratio"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -6171,12 +6368,13 @@
     "45.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO03-0036",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -6207,17 +6405,18 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO03-0037",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "An angle measures 135 degrees. What is the measure of the angle in radians?",
    "correct_answer": "D",
@@ -6242,12 +6441,14 @@
     "C": "conversion factor inverted or wrong"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO03-0038",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -6278,12 +6479,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO03-0039",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -6314,17 +6516,18 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO03-0040",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "In a 30-60-90 right triangle, the shorter leg has length 12. What is the length of the hypotenuse?",
    "correct_answer": "A",
@@ -6349,7 +6552,9 @@
     "D": "used the wrong side ratio"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -6384,7 +6589,8 @@
     "C": "swapped legs"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -6412,7 +6618,8 @@
     "21.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -6447,7 +6654,8 @@
     "D": "used the wrong side ratio"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -6482,12 +6690,13 @@
     "D": "swapped legs"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO03-0045",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -6518,7 +6727,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -6553,7 +6763,8 @@
     "D": "used the wrong side ratio"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -6581,7 +6792,8 @@
     "75.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -6609,7 +6821,8 @@
     "28.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -6644,7 +6857,8 @@
     "C": "conversion factor inverted or wrong"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -6672,12 +6886,13 @@
     "123.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO03-0051",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -6708,17 +6923,18 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO03-0052",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A 45-45-90 right triangle has legs of length 5. What is the length of its hypotenuse?",
    "correct_answer": "C",
@@ -6743,12 +6959,14 @@
     "D": "used the wrong side ratio"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO03-0053",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -6779,7 +6997,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -6807,17 +7026,18 @@
     "62.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO03-0055",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "An angle measures 120 degrees. What is the measure of the angle in radians?",
    "correct_answer": "D",
@@ -6842,12 +7062,14 @@
     "C": "conversion factor inverted or wrong"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO03-0056",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -6878,7 +7100,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -6913,7 +7136,8 @@
     "D": "swapped legs"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -6941,7 +7165,8 @@
     "35.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -6976,12 +7201,13 @@
     "D": "used the wrong side ratio"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO03-0060",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7012,12 +7238,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0001",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7048,12 +7275,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0002",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7084,17 +7312,18 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0003",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A circle has a radius of 3. What is the length of an arc that measures 60 degrees?",
    "correct_answer": "C",
@@ -7119,17 +7348,19 @@
     "D": "inverted the fraction of the circle"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO04-0004",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A circle has a radius of 4. What is the area of a sector with a central angle of 120 degrees?",
    "correct_answer": "A",
@@ -7154,12 +7385,14 @@
     "D": "inverted the fraction of the circle"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO04-0005",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7190,12 +7423,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO04-0006",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7226,7 +7460,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -7261,17 +7496,18 @@
     "C": "inverted the fraction of the circle"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0008",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A circle has a radius of 8. What is the area of a sector with a central angle of 60 degrees?",
    "correct_answer": "B",
@@ -7296,12 +7532,14 @@
     "D": "inverted the fraction of the circle"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO04-0009",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7332,12 +7570,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0010",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7368,7 +7607,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -7403,7 +7643,8 @@
     "D": "inverted the fraction of the circle"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -7438,12 +7679,13 @@
     "D": "inverted the fraction of the circle"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0013",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7474,12 +7716,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0014",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7510,17 +7753,18 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0015",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A circle has a radius of 8. What is the length of an arc that measures 45 degrees?",
    "correct_answer": "A",
@@ -7545,12 +7789,14 @@
     "D": "inverted the fraction of the circle"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO04-0016",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7581,12 +7827,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0017",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7609,17 +7856,18 @@
     "2.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO04-0018",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A circle has a radius of 10. What is the length of an arc that measures 120 degrees?",
    "correct_answer": "D",
@@ -7644,7 +7892,9 @@
     "C": "inverted the fraction of the circle"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -7679,12 +7929,13 @@
     "C": "inverted the fraction of the circle"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0020",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7715,12 +7966,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0021",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7751,7 +8003,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -7786,7 +8039,8 @@
     "D": "inverted the fraction of the circle"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -7821,12 +8075,13 @@
     "D": "inverted the fraction of the circle"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0024",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7857,12 +8112,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0025",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7893,7 +8149,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -7928,7 +8185,8 @@
     "C": "inverted the fraction of the circle"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -7963,12 +8221,13 @@
     "D": "inverted the fraction of the circle"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0028",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7999,12 +8258,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0029",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -8027,7 +8287,8 @@
     "2.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -8062,7 +8323,8 @@
     "D": "inverted the fraction of the circle"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -8097,12 +8359,13 @@
     "D": "inverted the fraction of the circle"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0032",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -8133,12 +8396,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0033",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -8169,7 +8433,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -8204,7 +8469,8 @@
     "C": "inverted the fraction of the circle"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -8239,12 +8505,13 @@
     "C": "inverted the fraction of the circle"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0036",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -8275,12 +8542,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0037",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -8311,7 +8579,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -8346,12 +8615,13 @@
     "D": "inverted the fraction of the circle"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0039",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -8382,12 +8652,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0040",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -8410,7 +8681,8 @@
     "5.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   }
  ]

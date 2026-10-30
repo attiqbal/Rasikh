@@ -177,3 +177,18 @@ def apply_versions(items: list[dict]) -> list[dict]:
     for it in items:
         it["version"] = max(it["version"], pinned.get(it["question_id"], 0))
     return items
+
+
+def par(v: int) -> str:
+    """A number as an operand: negatives in parentheses, so subtraction never prints '- -3'."""
+    return f"({v})" if v < 0 else str(v)
+
+
+def quad(b: int, c: int) -> str:
+    """x^2 + bx + c without zero terms, unit coefficients or double signs."""
+    out = "x^2"
+    if b:
+        out += f" {'+' if b > 0 else '-'} {'' if abs(b) == 1 else abs(b)}x"
+    if c:
+        out += f" {'+' if c > 0 else '-'} {abs(c)}"
+    return out

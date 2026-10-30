@@ -1,6 +1,6 @@
 """Record a new version for every item whose content changed since a baseline git ref.
 
-Usage (repo root): python scripts/bank/bump_versions.py <baseline-ref>
+Usage (repo root): python scripts/bank/bump_versions.py <reading-writing-baseline-ref> [<math-baseline-ref>]
 
 Run it after regenerating the banks. Items whose content differs from the baseline get
 baseline version + 1 in item_versions.json; the generators then stamp that version on every build,
@@ -23,14 +23,19 @@ VOLATILE = {"version", "created_at", "updated_at"}
 
 
 def content(item: dict) -> str:
-    return json.dumps({k: v for k, v in item.items() if k not in VOLATILE}, sort_keys=True)
+    """Item text and metadata that a student or reviewer sees; provenance bookkeeping does not need a new version."""
+    kept = {k: v for k, v in item.items() if k not in VOLATILE}
+    kept["validation_results"] = {k: v for k, v in item.get("validation_results", {}).items() if k != "difficulty_basis"}
+    return json.dumps(kept, sort_keys=True)
 
 
-def baseline_items(ref: str) -> dict[str, dict]:
+def baseline_items(ref: str, prefix: str) -> dict[str, dict]:
     out: dict[str, dict] = {}
     names = subprocess.run(["git", "ls-tree", "--name-only", ref, "content/sat/items/"],
                            cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
     for name in names:
+        if not Path(name).name.startswith(prefix):
+            continue
         raw = subprocess.run(["git", "show", f"{ref}:{name}"], cwd=ROOT, capture_output=True,
                              text=True, check=True).stdout
         for it in json.loads(raw)["items"]:
@@ -38,8 +43,8 @@ def baseline_items(ref: str) -> dict[str, dict]:
     return out
 
 
-def main(ref: str) -> None:
-    base = baseline_items(ref)
+def main(rw_ref: str, math_ref: str) -> None:
+    base = {**baseline_items(rw_ref, "rw-"), **baseline_items(math_ref, "math-")}
     pinned = json.loads(VERSIONS_FILE.read_text()) if VERSIONS_FILE.exists() else {}
     fresh = [it for items in [*gen_rw.build().values(), *gen_math.build().values()] for it in items]
     bumped = 0
@@ -56,4 +61,4 @@ def main(ref: str) -> None:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else sys.argv[1])

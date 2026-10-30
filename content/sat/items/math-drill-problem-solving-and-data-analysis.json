@@ -5,7 +5,7 @@
  "items": [
   {
    "question_id": "EX-M-PSD01-0001",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -36,7 +36,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -71,17 +72,18 @@
     "D": "divided instead of multiplying by time"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD01-0003",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "student_produced_response",
    "stem": "Machine A makes 20 parts per hour and machine B makes 30 parts per hour. Working together at these rates, how many hours will it take them to make 200 parts?",
    "correct_answer": "4",
@@ -99,7 +101,9 @@
     "4.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -127,7 +131,8 @@
     "24.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -162,7 +167,8 @@
     "D": "divided instead of multiplying by time"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -190,12 +196,13 @@
     "2.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD01-0007",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -226,12 +233,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD01-0008",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -262,7 +270,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -297,12 +306,13 @@
     "D": "divided instead of multiplying by time"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD01-0010",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -333,7 +343,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -361,7 +372,8 @@
     "72.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -389,7 +401,8 @@
     "8.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -424,12 +437,13 @@
     "D": "divided instead of multiplying by time"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD01-0014",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -460,7 +474,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -488,12 +503,13 @@
     "32.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-PSD01-0016",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -524,7 +540,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -559,7 +576,8 @@
     "C": "divided instead of multiplying by time"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -587,17 +605,18 @@
     "3.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD01-0019",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-01",
-   "difficulty_initial": 3,
+   "difficulty_initial": 2,
    "answer_type": "student_produced_response",
    "stem": "On a map, 10 centimeters represent 20 kilometers. Two towns are 5 centimeters apart on the map. What is the actual distance, in kilometers, between the towns?",
    "correct_answer": "10",
@@ -615,12 +634,14 @@
     "10.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 3,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-PSD01-0020",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -651,7 +672,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -686,12 +708,13 @@
     "D": "divided instead of multiplying by time"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD01-0022",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -722,7 +745,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -750,7 +774,8 @@
     "13.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -785,12 +810,13 @@
     "D": "divided instead of multiplying by time"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-PSD01-0025",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -821,12 +847,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD01-0026",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -857,7 +884,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -892,7 +920,8 @@
     "D": "divided instead of multiplying by time"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -920,12 +949,13 @@
     "4.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD01-0029",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -956,7 +986,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -984,7 +1015,8 @@
     "15.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -1019,12 +1051,13 @@
     "C": "divided instead of multiplying by time"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-PSD01-0032",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -1055,7 +1088,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1083,12 +1117,13 @@
     "95.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD01-0034",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -1119,7 +1154,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -1154,17 +1190,18 @@
     "D": "divided instead of multiplying by time"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD01-0036",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 2,
    "answer_type": "multiple_choice",
    "stem": "Machine A makes 10 parts per hour and machine B makes 10 parts per hour. Working together at these rates, how many hours will it take them to make 100 parts?",
    "correct_answer": "B",
@@ -1190,12 +1227,14 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-PSD01-0037",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -1226,7 +1265,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1261,7 +1301,8 @@
     "D": "divided instead of multiplying by time"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1289,7 +1330,8 @@
     "2.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1317,7 +1359,8 @@
     "20.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -1345,7 +1388,8 @@
     "18.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1380,12 +1424,13 @@
     "C": "divided instead of multiplying by time"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD01-0043",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -1416,7 +1461,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1444,12 +1490,13 @@
     "30.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD01-0045",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -1480,12 +1527,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD01-0046",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -1516,7 +1564,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1551,12 +1600,13 @@
     "D": "divided instead of multiplying by time"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD01-0048",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -1587,12 +1637,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD01-0049",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -1623,12 +1674,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD01-0050",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -1659,7 +1711,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1694,17 +1747,18 @@
     "D": "divided instead of multiplying by time"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD01-0052",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Machine A makes 15 parts per hour and machine B makes 30 parts per hour. Working together at these rates, how many hours will it take them to make 180 parts?",
    "correct_answer": "C",
@@ -1730,12 +1784,14 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-PSD01-0053",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -1766,7 +1822,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -1794,12 +1851,13 @@
     "6.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD01-0055",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -1830,7 +1888,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1865,12 +1924,13 @@
     "D": "divided instead of multiplying by time"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD01-0057",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -1901,7 +1961,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1929,7 +1990,8 @@
     "54.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1964,12 +2026,13 @@
     "D": "divided instead of multiplying by time"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD01-0060",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -2000,7 +2063,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2028,7 +2092,8 @@
     "216.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2063,12 +2128,13 @@
     "D": "gave the dollar change as a percent"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD02-0003",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -2099,12 +2165,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD02-0004",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -2135,7 +2202,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2170,12 +2238,13 @@
     "D": "gave the dollar change as a percent"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD02-0006",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -2206,12 +2275,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD02-0007",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -2242,7 +2312,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2277,12 +2348,13 @@
     "D": "gave the dollar change as a percent"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD02-0009",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -2313,12 +2385,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD02-0010",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -2349,7 +2422,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -2384,7 +2458,8 @@
     "C": "gave the dollar change as a percent"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2412,12 +2487,13 @@
     "250.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD02-0013",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -2448,7 +2524,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2483,7 +2560,8 @@
     "D": "ignored the discount"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2511,12 +2589,13 @@
     "280.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-PSD02-0016",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -2547,7 +2626,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2582,7 +2662,8 @@
     "D": "gave the dollar change as a percent"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2617,7 +2698,8 @@
     "D": "ignored the discount"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2645,7 +2727,8 @@
     "46.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2680,12 +2763,13 @@
     "D": "gave the dollar change as a percent"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD02-0021",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -2716,12 +2800,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD02-0022",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -2752,7 +2837,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2787,7 +2873,8 @@
     "C": "ignored the discount"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -2815,7 +2902,8 @@
     "260.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2843,7 +2931,8 @@
     "60.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2871,7 +2960,8 @@
     "16.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2906,7 +2996,8 @@
     "D": "gave the dollar change as a percent"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -2934,7 +3025,8 @@
     "51.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2969,7 +3061,8 @@
     "D": "gave the dollar change as a percent"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2997,7 +3090,8 @@
     "72.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3032,12 +3126,13 @@
     "D": "gave the dollar change as a percent"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD02-0032",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -3068,7 +3163,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3096,7 +3192,8 @@
     "102.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3131,7 +3228,8 @@
     "C": "gave the dollar change as a percent"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3166,7 +3264,8 @@
     "C": "ignored the discount"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3194,7 +3293,8 @@
     "23.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -3229,7 +3329,8 @@
     "C": "gave the dollar change as a percent"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3264,12 +3365,13 @@
     "D": "ignored the discount"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-PSD02-0039",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -3300,7 +3402,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -3328,7 +3431,8 @@
     "72.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3363,7 +3467,8 @@
     "D": "gave the dollar change as a percent"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3398,7 +3503,8 @@
     "D": "ignored the discount"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3426,12 +3532,13 @@
     "210.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-PSD02-0044",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -3462,7 +3569,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -3497,12 +3605,13 @@
     "D": "ignored the discount"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-PSD02-0046",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -3533,12 +3642,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD02-0047",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -3569,7 +3679,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3604,7 +3715,8 @@
     "D": "gave the dollar change as a percent"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -3639,12 +3751,13 @@
     "D": "ignored the discount"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD02-0050",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -3675,12 +3788,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD02-0051",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -3711,7 +3825,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -3746,7 +3861,8 @@
     "D": "ignored the discount"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3774,12 +3890,13 @@
     "280.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD02-0054",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -3810,7 +3927,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3845,7 +3963,8 @@
     "D": "gave the dollar change as a percent"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3880,7 +3999,8 @@
     "D": "ignored the discount"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3908,7 +4028,8 @@
     "50.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3936,7 +4057,8 @@
     "20.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3971,12 +4093,13 @@
     "D": "gave the dollar change as a percent"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD02-0060",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -4007,12 +4130,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD03-0001",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -4043,12 +4167,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-PSD03-0002",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -4079,12 +4204,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD03-0003",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -4115,7 +4241,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4150,12 +4277,13 @@
     "D": "wrong direction for the mean"
    },
    "validation_results": {
-    "key_verified_by": "computed"
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD03-0005",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -4186,12 +4314,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-PSD03-0006",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -4222,12 +4351,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD03-0007",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -4258,7 +4388,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4293,12 +4424,13 @@
     "D": "wrong direction for the mean"
    },
    "validation_results": {
-    "key_verified_by": "computed"
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD03-0009",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -4329,12 +4461,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-PSD03-0010",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -4365,12 +4498,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD03-0011",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -4401,7 +4535,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -4436,12 +4571,13 @@
     "D": "wrong direction for the mean"
    },
    "validation_results": {
-    "key_verified_by": "computed"
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD03-0013",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -4472,12 +4608,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD03-0014",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -4508,12 +4645,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD03-0015",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -4544,7 +4682,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4579,12 +4718,13 @@
     "C": "wrong direction for the mean"
    },
    "validation_results": {
-    "key_verified_by": "computed"
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD03-0017",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -4615,12 +4755,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD03-0018",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -4651,7 +4792,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4686,12 +4828,13 @@
     "D": "wrong direction for the mean"
    },
    "validation_results": {
-    "key_verified_by": "computed"
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD03-0020",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -4714,12 +4857,13 @@
     "32.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD03-0021",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -4750,7 +4894,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4785,7 +4930,8 @@
     "C": "wrong direction for the mean"
    },
    "validation_results": {
-    "key_verified_by": "computed"
+    "key_verified_by": "computed",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -4813,7 +4959,8 @@
     "9.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -4841,7 +4988,8 @@
     "29.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4869,7 +5017,8 @@
     "66.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4904,7 +5053,8 @@
     "D": "wrong direction for the mean"
    },
    "validation_results": {
-    "key_verified_by": "computed"
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4932,7 +5082,8 @@
     "20.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -4967,12 +5118,13 @@
     "C": "wrong direction for the mean"
    },
    "validation_results": {
-    "key_verified_by": "computed"
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD03-0029",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -4995,7 +5147,8 @@
     "25.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5023,12 +5176,13 @@
     "38.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD03-0031",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -5059,7 +5213,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -5094,12 +5249,13 @@
     "C": "wrong direction for the mean"
    },
    "validation_results": {
-    "key_verified_by": "computed"
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD03-0033",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -5122,12 +5278,13 @@
     "27.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD03-0034",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -5158,7 +5315,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5186,7 +5344,8 @@
     "51.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5221,12 +5380,13 @@
     "C": "wrong direction for the mean"
    },
    "validation_results": {
-    "key_verified_by": "computed"
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD03-0037",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -5249,12 +5409,13 @@
     "18.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD03-0038",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -5285,12 +5446,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD03-0039",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -5321,7 +5483,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5356,12 +5519,13 @@
     "C": "wrong direction for the mean"
    },
    "validation_results": {
-    "key_verified_by": "computed"
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD03-0041",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -5392,7 +5556,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5420,7 +5585,8 @@
     "17.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5448,7 +5614,8 @@
     "80.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5483,12 +5650,13 @@
     "D": "wrong direction for the mean"
    },
    "validation_results": {
-    "key_verified_by": "computed"
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD03-0045",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -5519,12 +5687,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD03-0046",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -5555,7 +5724,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -5583,7 +5753,8 @@
     "60.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5618,12 +5789,13 @@
     "D": "wrong direction for the mean"
    },
    "validation_results": {
-    "key_verified_by": "computed"
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD03-0049",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -5654,12 +5826,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD03-0050",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -5690,12 +5863,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD03-0051",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -5726,7 +5900,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5761,12 +5936,13 @@
     "D": "wrong direction for the mean"
    },
    "validation_results": {
-    "key_verified_by": "computed"
+    "key_verified_by": "computed",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-PSD03-0053",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -5789,12 +5965,13 @@
     "22.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD03-0054",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -5825,12 +6002,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-PSD03-0055",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -5861,7 +6039,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5896,12 +6075,13 @@
     "D": "wrong direction for the mean"
    },
    "validation_results": {
-    "key_verified_by": "computed"
+    "key_verified_by": "computed",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-PSD03-0057",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -5932,12 +6112,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD03-0058",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -5968,12 +6149,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD03-0059",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -6004,7 +6186,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -6039,12 +6222,13 @@
     "D": "wrong direction for the mean"
    },
    "validation_results": {
-    "key_verified_by": "computed"
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD04-0001",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -6075,7 +6259,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -6110,12 +6295,13 @@
     "C": "read the slope as a value of y"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD04-0003",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -6138,7 +6324,8 @@
     "4.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -6174,12 +6361,13 @@
     "D": "gave the share of all students who take the bus"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-PSD04-0005",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -6210,7 +6398,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -6245,12 +6434,13 @@
     "D": "read the slope as a value of y"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-PSD04-0007",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -6281,7 +6471,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -6317,12 +6508,13 @@
     "C": "gave the fraction who walk"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD04-0009",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -6353,7 +6545,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -6388,12 +6581,13 @@
     "D": "read the slope as a value of y"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD04-0011",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -6424,7 +6618,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -6460,12 +6655,13 @@
     "C": "gave the fraction who walk"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD04-0013",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -6496,7 +6692,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -6531,12 +6728,13 @@
     "D": "read the slope as a value of y"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD04-0015",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -6567,7 +6765,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -6603,12 +6802,13 @@
     "D": "gave the fraction who walk"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD04-0017",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -6631,7 +6831,8 @@
     "94.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -6666,12 +6867,13 @@
     "D": "read the slope as a value of y"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-PSD04-0019",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -6702,7 +6904,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -6738,12 +6941,13 @@
     "D": "gave the fraction who walk"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-PSD04-0021",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -6766,7 +6970,8 @@
     "95.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -6801,12 +7006,13 @@
     "C": "read the slope as a value of y"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD04-0023",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -6829,7 +7035,8 @@
     "15.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -6865,12 +7072,13 @@
     "D": "gave the fraction who walk"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD04-0025",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -6901,7 +7109,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -6936,12 +7145,13 @@
     "C": "read the slope as a value of y"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD04-0027",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -6972,7 +7182,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -7008,12 +7219,13 @@
     "C": "gave the fraction who walk"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD04-0029",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -7044,7 +7256,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -7079,12 +7292,13 @@
     "D": "read the slope as a value of y"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD04-0031",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -7107,7 +7321,8 @@
     "13.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -7143,12 +7358,13 @@
     "D": "gave the fraction who walk"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD04-0033",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -7179,7 +7395,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -7214,12 +7431,13 @@
     "D": "read the slope as a value of y"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD04-0035",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -7250,7 +7468,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -7286,12 +7505,13 @@
     "D": "gave the fraction who walk"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD04-0037",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -7322,12 +7542,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD04-0038",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -7358,7 +7579,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -7394,12 +7616,13 @@
     "C": "gave the fraction who walk"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD04-0040",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -7422,7 +7645,8 @@
     "97.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -7457,12 +7681,13 @@
     "D": "read the slope as a value of y"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD04-0042",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -7493,7 +7718,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -7529,12 +7755,13 @@
     "D": "gave the fraction who walk"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD04-0044",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -7565,7 +7792,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -7600,12 +7828,13 @@
     "D": "read the slope as a value of y"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD04-0046",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -7628,7 +7857,8 @@
     "10.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -7664,12 +7894,13 @@
     "D": "gave the fraction who walk"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD04-0048",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -7700,7 +7931,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -7735,12 +7967,13 @@
     "D": "read the slope as a value of y"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-PSD04-0050",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -7771,7 +8004,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -7806,7 +8040,8 @@
     "D": "gave the complement"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -7842,17 +8077,18 @@
     "D": "conditioned on age instead of choice"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD05-0003",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-05",
-   "difficulty_initial": 3,
+   "difficulty_initial": 2,
    "answer_type": "student_produced_response",
    "stem": "20 of the 80 households in a neighborhood own a pet. If one household is chosen at random, what is the probability that it owns a pet?",
    "correct_answer": "1/4",
@@ -7872,7 +8108,9 @@
     "20/80"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 3,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -7907,7 +8145,8 @@
     "D": "gave the complement"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -7943,12 +8182,13 @@
     "C": "gave the other age group"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD05-0006",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -7973,7 +8213,8 @@
     "8/80"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -8008,7 +8249,8 @@
     "D": "gave the complement"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -8044,17 +8286,18 @@
     "D": "gave the other age group"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD05-0009",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-05",
-   "difficulty_initial": 3,
+   "difficulty_initial": 2,
    "answer_type": "student_produced_response",
    "stem": "6 of the 60 households in a neighborhood own a pet. If one household is chosen at random, what is the probability that it owns a pet?",
    "correct_answer": "1/10",
@@ -8074,7 +8317,9 @@
     "6/60"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 3,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -8109,7 +8354,8 @@
     "D": "gave the complement"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -8145,12 +8391,13 @@
     "D": "gave the other age group"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD05-0012",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -8175,7 +8422,8 @@
     "12/120"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -8210,7 +8458,8 @@
     "D": "gave the complement"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -8246,12 +8495,13 @@
     "D": "gave the other age group"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD05-0015",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -8276,7 +8526,8 @@
     "20/100"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -8312,12 +8563,13 @@
     "C": "gave the other age group"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD05-0017",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -8342,7 +8594,8 @@
     "50/200"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -8377,7 +8630,8 @@
     "D": "gave the complement"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -8413,12 +8667,13 @@
     "D": "gave the other age group"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD05-0020",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -8443,7 +8698,8 @@
     "24/240"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -8478,7 +8734,8 @@
     "D": "gave the complement"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -8514,17 +8771,18 @@
     "D": "gave the other age group"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-PSD05-0023",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-05",
-   "difficulty_initial": 3,
+   "difficulty_initial": 2,
    "answer_type": "student_produced_response",
    "stem": "24 of the 60 households in a neighborhood own a pet. If one household is chosen at random, what is the probability that it owns a pet?",
    "correct_answer": "2/5",
@@ -8544,7 +8802,9 @@
     "24/60"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 3,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -8579,7 +8839,8 @@
     "D": "gave the complement"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -8615,12 +8876,13 @@
     "C": "gave the other age group"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-PSD05-0026",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -8645,7 +8907,8 @@
     "96/240"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -8680,7 +8943,8 @@
     "D": "gave the complement"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -8716,12 +8980,13 @@
     "D": "gave the other age group"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD05-0029",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -8746,7 +9011,8 @@
     "36/60"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -8781,7 +9047,8 @@
     "C": "gave the complement"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -8817,12 +9084,13 @@
     "D": "gave the other age group"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD05-0032",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -8847,7 +9115,8 @@
     "25/100"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -8882,7 +9151,8 @@
     "D": "gave the complement"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -8918,12 +9188,13 @@
     "D": "gave the other age group"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD05-0035",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -8948,7 +9219,8 @@
     "30/100"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -8983,7 +9255,8 @@
     "C": "gave the complement"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -9019,7 +9292,8 @@
     "D": "gave the other age group"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -9054,7 +9328,8 @@
     "D": "gave the complement"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -9090,12 +9365,13 @@
     "D": "gave the other age group"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD05-0040",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -9120,7 +9396,8 @@
     "16/160"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -9155,7 +9432,8 @@
     "D": "gave the complement"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -9191,12 +9469,13 @@
     "C": "gave the other age group"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD05-0043",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -9221,7 +9500,8 @@
     "80/200"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -9256,7 +9536,8 @@
     "D": "gave the complement"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -9292,17 +9573,18 @@
     "D": "gave the other age group"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-PSD05-0046",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-05",
-   "difficulty_initial": 3,
+   "difficulty_initial": 2,
    "answer_type": "student_produced_response",
    "stem": "24 of the 120 households in a neighborhood own a pet. If one household is chosen at random, what is the probability that it owns a pet?",
    "correct_answer": "1/5",
@@ -9322,7 +9604,9 @@
     "24/120"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 3,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -9357,7 +9641,8 @@
     "C": "gave the complement"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -9393,12 +9678,13 @@
     "D": "gave the other age group"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD05-0049",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -9423,7 +9709,8 @@
     "72/240"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -9458,12 +9745,13 @@
     "C": "gave the complement"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD06-0001",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -9494,12 +9782,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD06-0002",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -9530,7 +9819,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -9565,12 +9855,13 @@
     "D": "outside the interval"
    },
    "validation_results": {
-    "key_verified_by": "computed"
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD06-0004",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -9601,7 +9892,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -9636,12 +9928,13 @@
     "D": "outside the interval"
    },
    "validation_results": {
-    "key_verified_by": "computed"
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD06-0006",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -9672,7 +9965,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -9707,7 +10001,8 @@
     "D": "outside the interval"
    },
    "validation_results": {
-    "key_verified_by": "computed"
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -9735,7 +10030,8 @@
     "3000.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -9770,12 +10066,13 @@
     "C": "outside the interval"
    },
    "validation_results": {
-    "key_verified_by": "computed"
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD06-0010",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -9806,7 +10103,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -9834,7 +10132,8 @@
     "320.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -9869,7 +10168,8 @@
     "D": "outside the interval"
    },
    "validation_results": {
-    "key_verified_by": "computed"
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -9897,7 +10197,8 @@
     "4860.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -9932,7 +10233,8 @@
     "D": "outside the interval"
    },
    "validation_results": {
-    "key_verified_by": "computed"
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -9960,7 +10262,8 @@
     "1235.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -9995,7 +10298,8 @@
     "D": "outside the interval"
    },
    "validation_results": {
-    "key_verified_by": "computed"
+    "key_verified_by": "computed",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -10023,7 +10327,8 @@
     "3190.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -10058,7 +10363,8 @@
     "D": "outside the interval"
    },
    "validation_results": {
-    "key_verified_by": "computed"
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -10086,12 +10392,13 @@
     "330.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD06-0020",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -10122,7 +10429,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -10157,12 +10465,13 @@
     "D": "outside the interval"
    },
    "validation_results": {
-    "key_verified_by": "computed"
+    "key_verified_by": "computed",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-PSD06-0022",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -10193,7 +10502,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -10228,12 +10538,13 @@
     "D": "outside the interval"
    },
    "validation_results": {
-    "key_verified_by": "computed"
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD06-0024",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -10264,7 +10575,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -10299,7 +10611,8 @@
     "D": "outside the interval"
    },
    "validation_results": {
-    "key_verified_by": "computed"
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -10327,7 +10640,8 @@
     "900.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -10362,7 +10676,8 @@
     "D": "outside the interval"
    },
    "validation_results": {
-    "key_verified_by": "computed"
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -10390,7 +10705,8 @@
     "4250.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -10425,7 +10741,8 @@
     "D": "outside the interval"
    },
    "validation_results": {
-    "key_verified_by": "computed"
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -10453,7 +10770,8 @@
     "350.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -10488,12 +10806,13 @@
     "D": "outside the interval"
    },
    "validation_results": {
-    "key_verified_by": "computed"
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD06-0032",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -10524,7 +10843,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -10559,7 +10879,8 @@
     "D": "outside the interval"
    },
    "validation_results": {
-    "key_verified_by": "computed"
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -10594,7 +10915,8 @@
     "D": "outside the interval"
    },
    "validation_results": {
-    "key_verified_by": "computed"
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -10622,12 +10944,13 @@
     "2200.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-PSD07-0001",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -10657,12 +10980,13 @@
     "D": "overreaches what the design supports"
    },
    "validation_results": {
-    "key_verified_by": "logic-template"
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD07-0002",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -10692,12 +11016,13 @@
     "C": "overreaches what the design supports"
    },
    "validation_results": {
-    "key_verified_by": "logic-template"
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD07-0003",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -10727,12 +11052,13 @@
     "D": "overreaches what the design supports"
    },
    "validation_results": {
-    "key_verified_by": "logic-template"
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD07-0004",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -10762,12 +11088,13 @@
     "D": "overreaches what the design supports"
    },
    "validation_results": {
-    "key_verified_by": "logic-template"
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD07-0005",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -10797,12 +11124,13 @@
     "D": "overreaches what the design supports"
    },
    "validation_results": {
-    "key_verified_by": "logic-template"
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD07-0006",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -10832,17 +11160,18 @@
     "D": "overreaches what the design supports"
    },
    "validation_results": {
-    "key_verified_by": "logic-template"
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD07-0007",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-07",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "200 students were selected at random from all 1200 students at a school and surveyed about lunch.\n\nWhich conclusion is best supported by the study design?",
    "correct_answer": "C",
@@ -10867,17 +11196,19 @@
     "D": "overreaches what the design supports"
    },
    "validation_results": {
-    "key_verified_by": "logic-template"
+    "key_verified_by": "logic-template",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-PSD07-0008",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-07",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "170 volunteers with trouble sleeping were randomly assigned to follow a new bedtime routine or to keep their usual routine. The routine group reported better sleep.\n\nWhich conclusion is best supported by the study design?",
    "correct_answer": "D",
@@ -10902,12 +11233,14 @@
     "C": "overreaches what the design supports"
    },
    "validation_results": {
-    "key_verified_by": "logic-template"
+    "key_verified_by": "logic-template",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-PSD07-0009",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -10937,12 +11270,13 @@
     "D": "overreaches what the design supports"
    },
    "validation_results": {
-    "key_verified_by": "logic-template"
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD07-0010",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -10972,12 +11306,13 @@
     "D": "overreaches what the design supports"
    },
    "validation_results": {
-    "key_verified_by": "logic-template"
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD07-0011",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11007,12 +11342,13 @@
     "D": "overreaches what the design supports"
    },
    "validation_results": {
-    "key_verified_by": "logic-template"
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD07-0012",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11042,12 +11378,13 @@
     "C": "overreaches what the design supports"
    },
    "validation_results": {
-    "key_verified_by": "logic-template"
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD07-0013",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11077,12 +11414,13 @@
     "D": "overreaches what the design supports"
    },
    "validation_results": {
-    "key_verified_by": "logic-template"
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD07-0014",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11112,12 +11450,13 @@
     "C": "overreaches what the design supports"
    },
    "validation_results": {
-    "key_verified_by": "logic-template"
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD07-0015",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11147,17 +11486,18 @@
     "D": "overreaches what the design supports"
    },
    "validation_results": {
-    "key_verified_by": "logic-template"
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD07-0016",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-07",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A website invited visitors to take a poll about online privacy, and 100 visitors chose to respond.\n\nWhich conclusion is best supported by the study design?",
    "correct_answer": "B",
@@ -11182,12 +11522,14 @@
     "D": "overreaches what the design supports"
    },
    "validation_results": {
-    "key_verified_by": "logic-template"
+    "key_verified_by": "logic-template",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-PSD07-0017",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11217,12 +11559,13 @@
     "C": "overreaches what the design supports"
    },
    "validation_results": {
-    "key_verified_by": "logic-template"
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD07-0018",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11252,17 +11595,18 @@
     "D": "overreaches what the design supports"
    },
    "validation_results": {
-    "key_verified_by": "logic-template"
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD07-0019",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-07",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "290 volunteers with trouble sleeping were randomly assigned to follow a new bedtime routine or to keep their usual routine. The routine group reported better sleep.\n\nWhich conclusion is best supported by the study design?",
    "correct_answer": "B",
@@ -11287,12 +11631,14 @@
     "D": "overreaches what the design supports"
    },
    "validation_results": {
-    "key_verified_by": "logic-template"
+    "key_verified_by": "logic-template",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-PSD07-0020",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11322,12 +11668,13 @@
     "D": "overreaches what the design supports"
    },
    "validation_results": {
-    "key_verified_by": "logic-template"
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD07-0021",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11357,12 +11704,13 @@
     "D": "overreaches what the design supports"
    },
    "validation_results": {
-    "key_verified_by": "logic-template"
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD07-0022",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11392,17 +11740,18 @@
     "D": "overreaches what the design supports"
    },
    "validation_results": {
-    "key_verified_by": "logic-template"
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD07-0023",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-07",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A study of 260 adults found that those who drank more coffee also reported more headaches. Participants were not assigned to any treatment.\n\nWhich conclusion is best supported by the study design?",
    "correct_answer": "B",
@@ -11427,12 +11776,14 @@
     "D": "overreaches what the design supports"
    },
    "validation_results": {
-    "key_verified_by": "logic-template"
+    "key_verified_by": "logic-template",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-PSD07-0024",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11462,12 +11813,13 @@
     "C": "overreaches what the design supports"
    },
    "validation_results": {
-    "key_verified_by": "logic-template"
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD07-0025",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11497,12 +11849,13 @@
     "D": "overreaches what the design supports"
    },
    "validation_results": {
-    "key_verified_by": "logic-template"
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD07-0026",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11532,17 +11885,18 @@
     "C": "overreaches what the design supports"
    },
    "validation_results": {
-    "key_verified_by": "logic-template"
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD07-0027",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-07",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "60 students were selected at random from all 2300 students at a school and surveyed about lunch.\n\nWhich conclusion is best supported by the study design?",
    "correct_answer": "C",
@@ -11567,12 +11921,14 @@
     "D": "overreaches what the design supports"
    },
    "validation_results": {
-    "key_verified_by": "logic-template"
+    "key_verified_by": "logic-template",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-PSD07-0028",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11602,12 +11958,13 @@
     "D": "overreaches what the design supports"
    },
    "validation_results": {
-    "key_verified_by": "logic-template"
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD07-0029",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11637,12 +11994,13 @@
     "D": "overreaches what the design supports"
    },
    "validation_results": {
-    "key_verified_by": "logic-template"
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD07-0030",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11672,12 +12030,13 @@
     "D": "overreaches what the design supports"
    },
    "validation_results": {
-    "key_verified_by": "logic-template"
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD07-0031",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11707,12 +12066,13 @@
     "D": "overreaches what the design supports"
    },
    "validation_results": {
-    "key_verified_by": "logic-template"
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD07-0032",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11742,12 +12102,13 @@
     "C": "overreaches what the design supports"
    },
    "validation_results": {
-    "key_verified_by": "logic-template"
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD07-0033",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11777,17 +12138,18 @@
     "C": "overreaches what the design supports"
    },
    "validation_results": {
-    "key_verified_by": "logic-template"
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-PSD07-0034",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-07",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "230 volunteers with trouble sleeping were randomly assigned to follow a new bedtime routine or to keep their usual routine. The routine group reported better sleep.\n\nWhich conclusion is best supported by the study design?",
    "correct_answer": "D",
@@ -11812,12 +12174,14 @@
     "C": "overreaches what the design supports"
    },
    "validation_results": {
-    "key_verified_by": "logic-template"
+    "key_verified_by": "logic-template",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-PSD07-0035",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11847,7 +12211,8 @@
     "D": "overreaches what the design supports"
    },
    "validation_results": {
-    "key_verified_by": "logic-template"
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
    }
   }
  ]

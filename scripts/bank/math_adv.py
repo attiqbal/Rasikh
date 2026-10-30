@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import sympy as sp
-from common import NAMES, Maker, cf, fmt
+from common import NAMES, Maker, cf, fmt, par
 
 x, k, t = sp.symbols("x k t")
 
@@ -208,8 +208,9 @@ def adv03_eval(m: Maker):
     a, b, c = R(m, 1, 5), R(m, -9, 9), R(m, -9, 9)
     v = R(m, -4, 6)
     f = a * v * v + b * v + c
+    tail = "".join(f" {'+' if t > 0 else '-'} {abs(t)}" for t in (b * v, c) if t)
     m.spr(2, f"For f(x) = {poly(a * x**2 + b * x + c)}, find f({v}).", f,
-          f"Substitute {v}: {a}({v})^2 + {b}({v}) + {c} = {f}.")
+          f"Substitute x = {v}: {cf(a)}({v})^2 = {a * v * v}, so f({v}) = {a * v * v}{tail} = {f}.")
 
 
 def adv03_exp_growth(m: Maker):
@@ -239,7 +240,9 @@ def adv03_vertex(m: Maker):
     a = R(m, 1, 4)
     sign = m.rng.choice([1, -1])
     which = m.rng.choice(["x", "y"])
-    eq = f"y = {'-' if sign < 0 else ''}{a if a != 1 else ''}(x {'-' if h > 0 else '+'} {abs(h)})^2 {'+' if kk >= 0 else '-'} {abs(kk)}" if h != 0 else f"y = {'-' if sign < 0 else ''}{a if a != 1 else ''}x^2 {'+' if kk >= 0 else '-'} {abs(kk)}"
+    lead = f"{'-' if sign < 0 else ''}{a if a != 1 else ''}"
+    shift = f"(x {'-' if h > 0 else '+'} {abs(h)})^2" if h != 0 else "x^2"
+    eq = f"y = {lead}{shift}" + (f" {'+' if kk >= 0 else '-'} {abs(kk)}" if kk else "")
     kind = "maximum" if sign < 0 else "minimum"
     ans = h if which == "x" else kk
     m.spr(3, f"The graph of {eq} in the xy-plane has a {kind} point. What is the {which}-coordinate of this point?", ans,

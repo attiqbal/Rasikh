@@ -9,6 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import bands  # noqa: E402
 import math_adv as V  # noqa: E402
 import math_alg as A  # noqa: E402
 import math_geo as G  # noqa: E402
@@ -48,6 +49,8 @@ def build(strict: bool = True) -> dict[str, list[dict]]:
             items = m.items
         out.setdefault(m.skill["domain"], []).extend(items)
     for items in out.values():
+        for it in items:
+            bands.apply_band(it)
         apply_versions(items)
     return out
 

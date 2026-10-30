@@ -7,7 +7,7 @@ from __future__ import annotations
 import math
 
 import sympy as sp
-from common import Maker
+from common import Maker, par, quad
 
 x, y, k = sp.symbols("x y k")
 
@@ -34,8 +34,8 @@ def h_tangent_parabola(m: Maker):
     sol = sp.solve(sp.Eq(sp.discriminant(x**2 + (b - mm) * x + (c - k), x), 0), k)
     assert len(sol) == 1
     ans = int(sol[0])
-    m.spr(6, f"The line y = {'-' if mm < 0 else ''}{'' if abs(mm) == 1 else abs(mm)}x + k and the parabola y = x^2 {lt(b)} {sgn(c)} intersect at exactly one point in the xy-plane. What is the value of k?",
-          ans, f"Set the expressions equal: x^2 + {b - mm}x + {c} = k, so x^2 + {b - mm}x + ({c} - k) = 0. One solution means the discriminant is 0: {(b - mm) ** 2} - 4({c} - k) = 0, so k = {ans}.")
+    m.spr(6, f"The line y = {'-' if mm < 0 else ''}{'' if abs(mm) == 1 else abs(mm)}x + k and the parabola y = {quad(b, c)} intersect at exactly one point in the xy-plane. What is the value of k?",
+          ans, f"Set the expressions equal: {quad(b - mm, c)} = k, so {quad(b - mm, c)} - k = 0. One solution means the discriminant is 0: {(b - mm) ** 2} - 4({c} - k) = 0, so k = {ans}.")
 
 
 def h_no_real_roots(m: Maker):
@@ -45,8 +45,8 @@ def h_no_real_roots(m: Maker):
         return
     vmin = sp.Rational(4 * q - p * p, 4)
     ans = int(sp.ceiling(vmin) - 1)
-    m.spr(7, f"For the equation x^2 {lt(p)} {sgn(q)} = k, where k is a constant, what is the greatest integer value of k for which the equation has no real solutions?",
-          ans, f"The parabola's minimum value is {q} - {p}^2/4 = {vmin}. The equation has no real solution only when k is below this minimum, so the greatest integer k is {ans}.")
+    m.spr(7, f"For the equation {quad(p, q)} = k, where k is a constant, what is the greatest integer value of k for which the equation has no real solutions?",
+          ans, f"The parabola's minimum value is {q} - {par(p)}^2/4 = {vmin}. The equation has no real solution only when k is below this minimum, so the greatest integer k is {ans}.")
 
 
 def h_tangent_circle(m: Maker):

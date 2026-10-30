@@ -5,7 +5,7 @@
  "items": [
   {
    "question_id": "EX-M-ALG01-0001",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -36,7 +36,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -71,12 +72,13 @@
     "D": "forgot to divide by a"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0003",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -107,12 +109,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0004",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -143,17 +146,18 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0005",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "9x + 12 = 9x + c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
    "correct_answer": "B",
@@ -178,12 +182,14 @@
     "D": "multiplied the constant by a"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG01-0006",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -214,7 +220,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -249,12 +256,13 @@
     "D": "forgot to divide by a"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0008",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -285,7 +293,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -313,7 +322,8 @@
     "8.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -348,12 +358,13 @@
     "C": "multiplied the constant by a"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0011",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -384,17 +395,18 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0012",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 1,
+   "difficulty_initial": 2,
    "answer_type": "multiple_choice",
    "stem": "What value of x satisfies the equation 5x + 6 = 52?",
    "correct_answer": "B",
@@ -419,7 +431,9 @@
     "D": "forgot to divide by a"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 1,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -447,7 +461,8 @@
     "117.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -475,7 +490,8 @@
     "12.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -510,12 +526,13 @@
     "C": "multiplied the constant by a"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0016",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -538,7 +555,8 @@
     "24.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -573,7 +591,8 @@
     "C": "forgot to divide by a"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -601,12 +620,13 @@
     "123.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0019",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -637,7 +657,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -672,12 +693,13 @@
     "D": "multiplied the constant by a"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0021",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -700,7 +722,8 @@
     "5.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -735,12 +758,13 @@
     "D": "forgot to divide by a"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0023",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -771,12 +795,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0024",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -807,17 +832,18 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0025",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "8x + 15 = 8x + c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
    "correct_answer": "B",
@@ -842,12 +868,14 @@
     "D": "multiplied the constant by a"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG01-0026",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -878,7 +906,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -913,7 +942,8 @@
     "D": "forgot to divide by a"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -941,7 +971,8 @@
     "272.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -969,7 +1000,8 @@
     "10.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1004,12 +1036,13 @@
     "D": "multiplied the constant by a"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0031",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -1032,17 +1065,18 @@
     "4.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0032",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 1,
+   "difficulty_initial": 2,
    "answer_type": "multiple_choice",
    "stem": "What value of x satisfies the equation 7x + 14 = 59?",
    "correct_answer": "C",
@@ -1067,12 +1101,14 @@
     "D": "forgot to divide by a"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 1,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG01-0033",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -1103,17 +1139,18 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG01-0034",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "student_produced_response",
    "stem": "8(x + k) = 8x + 56\n\nIn the given equation, k is a constant. If the equation has infinitely many solutions, what is the value of k?",
    "correct_answer": "7",
@@ -1131,7 +1168,9 @@
     "7.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -1166,12 +1205,13 @@
     "D": "multiplied the constant by a"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0036",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -1194,7 +1234,8 @@
     "29.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1229,12 +1270,13 @@
     "D": "forgot to divide by a"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0038",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -1265,12 +1307,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0039",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -1301,17 +1344,18 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0040",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "9x + 8 = 9x + c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
    "correct_answer": "D",
@@ -1336,12 +1380,14 @@
     "C": "multiplied the constant by a"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG01-0041",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -1372,7 +1418,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1407,7 +1454,8 @@
     "D": "forgot to divide by a"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1435,7 +1483,8 @@
     "136.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1463,17 +1512,18 @@
     "3.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0045",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "9x + 11 = 9x + c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
    "correct_answer": "B",
@@ -1498,12 +1548,14 @@
     "D": "multiplied the constant by a"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG01-0046",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -1526,7 +1578,8 @@
     "7.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1561,12 +1614,13 @@
     "C": "forgot to divide by a"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0048",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -1597,7 +1651,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1625,7 +1680,8 @@
     "8.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1660,12 +1716,13 @@
     "C": "multiplied the constant by a"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0051",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -1696,7 +1753,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1731,7 +1789,8 @@
     "C": "forgot to divide by a"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1759,12 +1818,13 @@
     "75.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0054",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -1795,17 +1855,18 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0055",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "4x + 13 = 4x + c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
    "correct_answer": "D",
@@ -1830,12 +1891,14 @@
     "C": "multiplied the constant by a"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG01-0056",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -1866,7 +1929,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1901,12 +1965,13 @@
     "D": "forgot to divide by a"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0058",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -1937,12 +2002,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0059",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -1973,7 +2039,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2008,12 +2075,13 @@
     "C": "multiplied the constant by a"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0061",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -2044,7 +2112,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2079,12 +2148,13 @@
     "D": "forgot to divide by a"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0063",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -2115,12 +2185,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0064",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -2151,12 +2222,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0065",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -2187,17 +2259,18 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0066",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 1,
+   "difficulty_initial": 2,
    "answer_type": "multiple_choice",
    "stem": "What value of x satisfies the equation 2x + 17 = 20?",
    "correct_answer": "B",
@@ -2222,7 +2295,9 @@
     "D": "forgot to divide by a"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 1,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -2250,17 +2325,18 @@
     "64.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0068",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "3(x + k) = 3x + 33\n\nIn the given equation, k is a constant. If the equation has infinitely many solutions, what is the value of k?",
    "correct_answer": "A",
@@ -2286,7 +2362,9 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -2321,12 +2399,13 @@
     "C": "multiplied the constant by a"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0070",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -2357,7 +2436,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2392,12 +2472,13 @@
     "D": "forgot to divide by a"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0072",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -2428,7 +2509,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2456,7 +2538,8 @@
     "6.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2491,12 +2574,13 @@
     "D": "multiplied the constant by a"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0075",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -2519,7 +2603,8 @@
     "15.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -2554,12 +2639,13 @@
     "C": "forgot to divide by a"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0077",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -2590,17 +2676,18 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0078",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "student_produced_response",
    "stem": "9(x + k) = 9x + 63\n\nIn the given equation, k is a constant. If the equation has infinitely many solutions, what is the value of k?",
    "correct_answer": "7",
@@ -2618,7 +2705,9 @@
     "7.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -2653,12 +2742,13 @@
     "D": "multiplied the constant by a"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0080",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -2681,7 +2771,8 @@
     "26.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2716,7 +2807,8 @@
     "C": "forgot to divide by a"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2744,17 +2836,18 @@
     "160.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0083",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "6(x + k) = 6x + 36\n\nIn the given equation, k is a constant. If the equation has infinitely many solutions, what is the value of k?",
    "correct_answer": "C",
@@ -2780,17 +2873,19 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG01-0084",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "2x + 14 = 2x + c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
    "correct_answer": "D",
@@ -2815,12 +2910,14 @@
     "C": "multiplied the constant by a"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG01-0085",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -2851,7 +2948,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2886,12 +2984,13 @@
     "C": "forgot to divide by a"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0087",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -2922,12 +3021,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0088",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -2958,12 +3058,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG01-0089",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -2994,7 +3095,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3029,12 +3131,13 @@
     "C": "forgot to divide by a"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0001",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -3065,12 +3168,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0002",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -3100,7 +3204,8 @@
     "C": "confused the coefficient with the variable"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -3135,12 +3240,13 @@
     "D": "treated every ticket as the same price"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0004",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -3171,12 +3277,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0005",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -3207,12 +3314,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0006",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -3242,7 +3350,8 @@
     "C": "confused the coefficient with the variable"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -3277,12 +3386,13 @@
     "D": "treated every ticket as the same price"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0008",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -3313,7 +3423,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3341,12 +3452,13 @@
     "20.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0010",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -3376,17 +3488,18 @@
     "D": "confused the coefficient with the variable"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0011",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Tickets to a school play cost $14 for adults and $4 for students. A total of $101 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
    "correct_answer": "C",
@@ -3411,12 +3524,14 @@
     "D": "treated every ticket as the same price"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG02-0012",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -3447,12 +3562,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG02-0013",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -3483,12 +3599,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0014",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -3518,7 +3635,8 @@
     "C": "confused the coefficient with the variable"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3553,12 +3671,13 @@
     "C": "treated every ticket as the same price"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0016",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -3589,7 +3708,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3617,12 +3737,13 @@
     "12.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0018",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -3652,17 +3773,18 @@
     "C": "confused the coefficient with the variable"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0019",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Tickets to a school play cost $12 for adults and $5 for students. A total of $225 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
    "correct_answer": "A",
@@ -3687,12 +3809,14 @@
     "D": "treated every ticket as the same price"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG02-0020",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -3723,12 +3847,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG02-0021",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -3759,12 +3884,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0022",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -3794,7 +3920,8 @@
     "D": "confused the coefficient with the variable"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3829,7 +3956,8 @@
     "C": "treated every ticket as the same price"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3857,12 +3985,13 @@
     "89.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0025",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -3893,12 +4022,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0026",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -3928,7 +4058,8 @@
     "D": "confused the coefficient with the variable"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3963,12 +4094,13 @@
     "D": "treated every ticket as the same price"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0028",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -3999,7 +4131,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4027,12 +4160,13 @@
     "32.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0030",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -4062,7 +4196,8 @@
     "C": "confused the coefficient with the variable"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4097,7 +4232,8 @@
     "D": "treated every ticket as the same price"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4125,12 +4261,13 @@
     "55.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0033",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -4161,12 +4298,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0034",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -4196,7 +4334,8 @@
     "D": "confused the coefficient with the variable"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4231,7 +4370,8 @@
     "D": "treated every ticket as the same price"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4259,12 +4399,13 @@
     "64.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0037",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -4295,12 +4436,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0038",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -4330,7 +4472,8 @@
     "D": "confused the coefficient with the variable"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -4365,12 +4508,13 @@
     "D": "treated every ticket as the same price"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0040",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -4401,12 +4545,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0041",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -4437,12 +4582,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0042",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -4472,17 +4618,18 @@
     "D": "confused the coefficient with the variable"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0043",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Tickets to a school play cost $17 for adults and $10 for students. A total of $100 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
    "correct_answer": "B",
@@ -4507,12 +4654,14 @@
     "D": "treated every ticket as the same price"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG02-0044",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -4543,7 +4692,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4571,12 +4721,13 @@
     "18.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0046",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -4606,17 +4757,18 @@
     "D": "confused the coefficient with the variable"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0047",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Tickets to a school play cost $19 for adults and $7 for students. A total of $306 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
    "correct_answer": "B",
@@ -4641,12 +4793,14 @@
     "D": "treated every ticket as the same price"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG02-0048",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -4677,12 +4831,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG02-0049",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -4713,12 +4868,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG02-0050",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -4748,7 +4904,8 @@
     "D": "confused the coefficient with the variable"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4783,12 +4940,13 @@
     "D": "treated every ticket as the same price"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0052",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -4819,12 +4977,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0053",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -4855,12 +5014,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0054",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -4890,17 +5050,18 @@
     "D": "confused the coefficient with the variable"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0055",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Tickets to a school play cost $19 for adults and $12 for students. A total of $379 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
    "correct_answer": "D",
@@ -4925,12 +5086,14 @@
     "C": "treated every ticket as the same price"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG02-0056",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -4961,12 +5124,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0057",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -4997,7 +5161,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5032,12 +5197,13 @@
     "D": "treated every ticket as the same price"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0059",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -5068,12 +5234,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG02-0060",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -5104,12 +5271,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0061",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -5139,7 +5307,8 @@
     "D": "confused the coefficient with the variable"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -5174,12 +5343,13 @@
     "D": "treated every ticket as the same price"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0063",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -5210,12 +5380,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0064",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -5246,12 +5417,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0065",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -5281,7 +5453,8 @@
     "D": "confused the coefficient with the variable"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5316,7 +5489,8 @@
     "D": "treated every ticket as the same price"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5344,12 +5518,13 @@
     "80.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0068",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -5380,12 +5555,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG02-0069",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -5415,7 +5591,8 @@
     "D": "confused the coefficient with the variable"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5450,12 +5627,13 @@
     "D": "treated every ticket as the same price"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0071",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -5486,12 +5664,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0072",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -5522,12 +5701,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0073",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -5557,7 +5737,8 @@
     "D": "confused the coefficient with the variable"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5592,12 +5773,13 @@
     "D": "attached each price to the wrong variable"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0075",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -5628,12 +5810,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0076",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -5664,12 +5847,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0077",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -5699,17 +5883,18 @@
     "D": "confused the coefficient with the variable"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG02-0078",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Tickets to a school play cost $22 for adults and $5 for students. A total of $276 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
    "correct_answer": "B",
@@ -5734,12 +5919,14 @@
     "D": "treated every ticket as the same price"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG02-0079",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -5770,7 +5957,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5798,12 +5986,13 @@
     "8.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0001",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -5812,7 +6001,7 @@
    "answer_type": "multiple_choice",
    "stem": "What is the slope of the line in the xy-plane that passes through the points (-2, -3) and (3, -33)?",
    "correct_answer": "B",
-   "explanation": "Slope = (-33 - -3) / (3 - -2) = -30 / 5 = -6.",
+   "explanation": "Slope = (-33 - (-3)) / (3 - (-2)) = -30 / 5 = -6.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -5833,12 +6022,13 @@
     "D": "forgot to divide by the change in x"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0002",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -5869,12 +6059,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0003",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -5904,12 +6095,13 @@
     "D": "used the slope of line s"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0004",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -5918,7 +6110,7 @@
    "answer_type": "student_produced_response",
    "stem": "The linear function f satisfies f(4) = 22 and f(6) = 34. What is the value of f(19)?",
    "correct_answer": "112",
-   "explanation": "The slope is (34 - 22) / (6 - 4) = 6. Then f(19) = f(4) + 6(19 - 4) = 112.",
+   "explanation": "The slope is (34 - 22) / (6 - 4) = 6. Then f(19) = 22 + 6(19 - 4) = 112.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -5932,12 +6124,13 @@
     "112.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0005",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -5946,7 +6139,7 @@
    "answer_type": "multiple_choice",
    "stem": "What is the slope of the line in the xy-plane that passes through the points (-2, -8) and (0, 2)?",
    "correct_answer": "B",
-   "explanation": "Slope = (2 - -8) / (0 - -2) = 10 / 2 = 5.",
+   "explanation": "Slope = (2 - (-8)) / (0 - (-2)) = 10 / 2 = 5.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -5967,12 +6160,13 @@
     "D": "forgot to divide by the change in x"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0006",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -6003,12 +6197,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG03-0007",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -6038,12 +6233,13 @@
     "C": "used the slope of line s"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0008",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -6052,7 +6248,7 @@
    "answer_type": "multiple_choice",
    "stem": "The linear function f satisfies f(1) = 4 and f(7) = 16. What is the value of f(19)?",
    "correct_answer": "B",
-   "explanation": "The slope is (16 - 4) / (7 - 1) = 2. Then f(19) = f(1) + 2(19 - 1) = 40.",
+   "explanation": "The slope is (16 - 4) / (7 - 1) = 2. Then f(19) = 4 + 2(19 - 1) = 40.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -6074,7 +6270,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -6109,12 +6306,13 @@
     "C": "forgot to divide by the change in x"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG03-0010",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -6145,12 +6343,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0011",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -6180,12 +6379,13 @@
     "D": "used the slope of line s"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0012",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -6194,7 +6394,7 @@
    "answer_type": "multiple_choice",
    "stem": "The linear function f satisfies f(2) = 16 and f(8) = 58. What is the value of f(18)?",
    "correct_answer": "A",
-   "explanation": "The slope is (58 - 16) / (8 - 2) = 7. Then f(18) = f(2) + 7(18 - 2) = 128.",
+   "explanation": "The slope is (58 - 16) / (8 - 2) = 7. Then f(18) = 16 + 7(18 - 2) = 128.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -6216,12 +6416,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0013",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -6230,7 +6431,7 @@
    "answer_type": "multiple_choice",
    "stem": "What is the slope of the line in the xy-plane that passes through the points (-4, 1) and (0, -7)?",
    "correct_answer": "A",
-   "explanation": "Slope = (-7 - 1) / (0 - -4) = -8 / 4 = -2.",
+   "explanation": "Slope = (-7 - 1) / (0 - (-4)) = -8 / 4 = -2.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -6251,7 +6452,8 @@
     "D": "forgot to divide by the change in x"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -6279,12 +6481,13 @@
     "8.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0015",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -6314,12 +6517,13 @@
     "D": "used the slope of line s"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0016",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -6328,7 +6532,7 @@
    "answer_type": "student_produced_response",
    "stem": "The linear function f satisfies f(4) = 34 and f(7) = 61. What is the value of f(17)?",
    "correct_answer": "151",
-   "explanation": "The slope is (61 - 34) / (7 - 4) = 9. Then f(17) = f(4) + 9(17 - 4) = 151.",
+   "explanation": "The slope is (61 - 34) / (7 - 4) = 9. Then f(17) = 34 + 9(17 - 4) = 151.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -6342,12 +6546,13 @@
     "151.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0017",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -6356,7 +6561,7 @@
    "answer_type": "multiple_choice",
    "stem": "What is the slope of the line in the xy-plane that passes through the points (-5, 7) and (1, 25)?",
    "correct_answer": "B",
-   "explanation": "Slope = (25 - 7) / (1 - -5) = 18 / 6 = 3.",
+   "explanation": "Slope = (25 - 7) / (1 - (-5)) = 18 / 6 = 3.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -6377,12 +6582,13 @@
     "D": "forgot to divide by the change in x"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG03-0018",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -6413,17 +6619,18 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0019",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Line s is y = (1/2)x + 1. A second line is perpendicular to s. What is the second line's slope?",
    "correct_answer": "C",
@@ -6448,12 +6655,14 @@
     "D": "used the slope of line s"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG03-0020",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -6462,7 +6671,7 @@
    "answer_type": "multiple_choice",
    "stem": "The linear function f satisfies f(4) = 37 and f(8) = 73. What is the value of f(11)?",
    "correct_answer": "D",
-   "explanation": "The slope is (73 - 37) / (8 - 4) = 9. Then f(11) = f(4) + 9(11 - 4) = 100.",
+   "explanation": "The slope is (73 - 37) / (8 - 4) = 9. Then f(11) = 37 + 9(11 - 4) = 100.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -6484,12 +6693,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG03-0021",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -6498,7 +6708,7 @@
    "answer_type": "multiple_choice",
    "stem": "What is the slope of the line in the xy-plane that passes through the points (-1, 3) and (3, 15)?",
    "correct_answer": "A",
-   "explanation": "Slope = (15 - 3) / (3 - -1) = 12 / 4 = 3.",
+   "explanation": "Slope = (15 - 3) / (3 - (-1)) = 12 / 4 = 3.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -6519,12 +6729,13 @@
     "D": "forgot to divide by the change in x"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0022",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -6555,12 +6766,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0023",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -6590,12 +6802,13 @@
     "D": "used the slope of line s"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0024",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -6604,7 +6817,7 @@
    "answer_type": "multiple_choice",
    "stem": "The linear function f satisfies f(1) = 20 and f(8) = 62. What is the value of f(13)?",
    "correct_answer": "B",
-   "explanation": "The slope is (62 - 20) / (8 - 1) = 6. Then f(13) = f(1) + 6(13 - 1) = 92.",
+   "explanation": "The slope is (62 - 20) / (8 - 1) = 6. Then f(13) = 20 + 6(13 - 1) = 92.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -6626,7 +6839,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -6654,17 +6868,18 @@
     "6.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG03-0026",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Line s is y = 2x + 6. A second line is perpendicular to s. What is the second line's slope?",
    "correct_answer": "D",
@@ -6689,12 +6904,14 @@
     "C": "used the slope of line s"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG03-0027",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -6703,7 +6920,7 @@
    "answer_type": "student_produced_response",
    "stem": "The linear function f satisfies f(2) = 29 and f(6) = 65. What is the value of f(12)?",
    "correct_answer": "119",
-   "explanation": "The slope is (65 - 29) / (6 - 2) = 9. Then f(12) = f(2) + 9(12 - 2) = 119.",
+   "explanation": "The slope is (65 - 29) / (6 - 2) = 9. Then f(12) = 29 + 9(12 - 2) = 119.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -6717,12 +6934,13 @@
     "119.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG03-0028",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -6731,7 +6949,7 @@
    "answer_type": "multiple_choice",
    "stem": "What is the slope of the line in the xy-plane that passes through the points (-3, -4) and (1, -20)?",
    "correct_answer": "C",
-   "explanation": "Slope = (-20 - -4) / (1 - -3) = -16 / 4 = -4.",
+   "explanation": "Slope = (-20 - (-4)) / (1 - (-3)) = -16 / 4 = -4.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -6752,7 +6970,8 @@
     "D": "forgot to divide by the change in x"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -6780,12 +6999,13 @@
     "12.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0030",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -6794,7 +7014,7 @@
    "answer_type": "multiple_choice",
    "stem": "The linear function f satisfies f(2) = 16 and f(8) = 46. What is the value of f(20)?",
    "correct_answer": "D",
-   "explanation": "The slope is (46 - 16) / (8 - 2) = 5. Then f(20) = f(2) + 5(20 - 2) = 106.",
+   "explanation": "The slope is (46 - 16) / (8 - 2) = 5. Then f(20) = 16 + 5(20 - 2) = 106.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -6816,12 +7036,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0031",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -6830,7 +7051,7 @@
    "answer_type": "multiple_choice",
    "stem": "What is the slope of the line in the xy-plane that passes through the points (-1, 3) and (3, 27)?",
    "correct_answer": "A",
-   "explanation": "Slope = (27 - 3) / (3 - -1) = 24 / 4 = 6.",
+   "explanation": "Slope = (27 - 3) / (3 - (-1)) = 24 / 4 = 6.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -6851,7 +7072,8 @@
     "D": "forgot to divide by the change in x"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -6879,12 +7101,13 @@
     "6.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0033",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -6914,12 +7137,13 @@
     "D": "used the slope of line s"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0034",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -6928,7 +7152,7 @@
    "answer_type": "multiple_choice",
    "stem": "The linear function f satisfies f(3) = 18 and f(10) = 46. What is the value of f(17)?",
    "correct_answer": "A",
-   "explanation": "The slope is (46 - 18) / (10 - 3) = 4. Then f(17) = f(3) + 4(17 - 3) = 74.",
+   "explanation": "The slope is (46 - 18) / (10 - 3) = 4. Then f(17) = 18 + 4(17 - 3) = 74.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -6950,12 +7174,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0035",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -6964,7 +7189,7 @@
    "answer_type": "multiple_choice",
    "stem": "What is the slope of the line in the xy-plane that passes through the points (-3, -6) and (-1, -14)?",
    "correct_answer": "C",
-   "explanation": "Slope = (-14 - -6) / (-1 - -3) = -8 / 2 = -4.",
+   "explanation": "Slope = (-14 - (-6)) / (-1 - (-3)) = -8 / 2 = -4.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -6985,7 +7210,8 @@
     "D": "forgot to divide by the change in x"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -7013,12 +7239,13 @@
     "5.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0037",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -7048,12 +7275,13 @@
     "C": "used the slope of line s"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0038",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -7062,7 +7290,7 @@
    "answer_type": "student_produced_response",
    "stem": "The linear function f satisfies f(5) = 41 and f(10) = 81. What is the value of f(11)?",
    "correct_answer": "89",
-   "explanation": "The slope is (81 - 41) / (10 - 5) = 8. Then f(11) = f(5) + 8(11 - 5) = 89.",
+   "explanation": "The slope is (81 - 41) / (10 - 5) = 8. Then f(11) = 41 + 8(11 - 5) = 89.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -7076,12 +7304,13 @@
     "89.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG03-0039",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -7090,7 +7319,7 @@
    "answer_type": "multiple_choice",
    "stem": "What is the slope of the line in the xy-plane that passes through the points (-4, 6) and (1, 1)?",
    "correct_answer": "C",
-   "explanation": "Slope = (1 - 6) / (1 - -4) = -5 / 5 = -1.",
+   "explanation": "Slope = (1 - 6) / (1 - (-4)) = -5 / 5 = -1.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -7111,12 +7340,13 @@
     "D": "arithmetic slip"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0040",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -7147,17 +7377,18 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0041",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Line s is y = (4/3)x + 5. A second line is perpendicular to s. What is the second line's slope?",
    "correct_answer": "B",
@@ -7182,12 +7413,14 @@
     "D": "used the slope of line s"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG03-0042",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -7196,7 +7429,7 @@
    "answer_type": "multiple_choice",
    "stem": "The linear function f satisfies f(3) = 2 and f(7) = 10. What is the value of f(18)?",
    "correct_answer": "B",
-   "explanation": "The slope is (10 - 2) / (7 - 3) = 2. Then f(18) = f(3) + 2(18 - 3) = 32.",
+   "explanation": "The slope is (10 - 2) / (7 - 3) = 2. Then f(18) = 2 + 2(18 - 3) = 32.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -7218,12 +7451,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0043",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -7232,7 +7466,7 @@
    "answer_type": "multiple_choice",
    "stem": "What is the slope of the line in the xy-plane that passes through the points (-5, -8) and (0, -33)?",
    "correct_answer": "B",
-   "explanation": "Slope = (-33 - -8) / (0 - -5) = -25 / 5 = -5.",
+   "explanation": "Slope = (-33 - (-8)) / (0 - (-5)) = -25 / 5 = -5.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -7253,12 +7487,13 @@
     "D": "forgot to divide by the change in x"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0044",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -7289,12 +7524,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0045",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -7303,7 +7539,7 @@
    "answer_type": "multiple_choice",
    "stem": "The linear function f satisfies f(3) = 4 and f(8) = 14. What is the value of f(14)?",
    "correct_answer": "B",
-   "explanation": "The slope is (14 - 4) / (8 - 3) = 2. Then f(14) = f(3) + 2(14 - 3) = 26.",
+   "explanation": "The slope is (14 - 4) / (8 - 3) = 2. Then f(14) = 4 + 2(14 - 3) = 26.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -7325,12 +7561,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0046",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -7339,7 +7576,7 @@
    "answer_type": "multiple_choice",
    "stem": "What is the slope of the line in the xy-plane that passes through the points (-4, -7) and (1, 8)?",
    "correct_answer": "B",
-   "explanation": "Slope = (8 - -7) / (1 - -4) = 15 / 5 = 3.",
+   "explanation": "Slope = (8 - (-7)) / (1 - (-4)) = 15 / 5 = 3.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -7360,12 +7597,13 @@
     "D": "forgot to divide by the change in x"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0047",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -7396,12 +7634,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0048",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -7410,7 +7649,7 @@
    "answer_type": "multiple_choice",
    "stem": "The linear function f satisfies f(1) = 1 and f(10) = 82. What is the value of f(16)?",
    "correct_answer": "A",
-   "explanation": "The slope is (82 - 1) / (10 - 1) = 9. Then f(16) = f(1) + 9(16 - 1) = 136.",
+   "explanation": "The slope is (82 - 1) / (10 - 1) = 9. Then f(16) = 1 + 9(16 - 1) = 136.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -7432,7 +7671,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -7467,7 +7707,8 @@
     "C": "forgot to divide by the change in x"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -7495,12 +7736,13 @@
     "8.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0051",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -7530,12 +7772,13 @@
     "D": "used the slope of line s"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0052",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -7544,7 +7787,7 @@
    "answer_type": "multiple_choice",
    "stem": "The linear function f satisfies f(1) = 11 and f(8) = 32. What is the value of f(19)?",
    "correct_answer": "A",
-   "explanation": "The slope is (32 - 11) / (8 - 1) = 3. Then f(19) = f(1) + 3(19 - 1) = 65.",
+   "explanation": "The slope is (32 - 11) / (8 - 1) = 3. Then f(19) = 11 + 3(19 - 1) = 65.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -7566,12 +7809,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0053",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -7580,7 +7824,7 @@
    "answer_type": "multiple_choice",
    "stem": "What is the slope of the line in the xy-plane that passes through the points (1, -4) and (4, 2)?",
    "correct_answer": "D",
-   "explanation": "Slope = (2 - -4) / (4 - 1) = 6 / 3 = 2.",
+   "explanation": "Slope = (2 - (-4)) / (4 - 1) = 6 / 3 = 2.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -7601,12 +7845,13 @@
     "C": "forgot to divide by the change in x"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0054",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -7637,12 +7882,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0055",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -7672,12 +7918,13 @@
     "C": "used the slope of line s"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0056",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -7686,7 +7933,7 @@
    "answer_type": "multiple_choice",
    "stem": "The linear function f satisfies f(1) = 3 and f(8) = 66. What is the value of f(16)?",
    "correct_answer": "D",
-   "explanation": "The slope is (66 - 3) / (8 - 1) = 9. Then f(16) = f(1) + 9(16 - 1) = 138.",
+   "explanation": "The slope is (66 - 3) / (8 - 1) = 9. Then f(16) = 3 + 9(16 - 1) = 138.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -7708,7 +7955,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -7743,7 +7991,8 @@
     "C": "arithmetic slip"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -7771,12 +8020,13 @@
     "3.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0059",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -7806,12 +8056,13 @@
     "C": "used the slope of line s"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0060",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -7820,7 +8071,7 @@
    "answer_type": "student_produced_response",
    "stem": "The linear function f satisfies f(4) = 10 and f(7) = 22. What is the value of f(20)?",
    "correct_answer": "74",
-   "explanation": "The slope is (22 - 10) / (7 - 4) = 4. Then f(20) = f(4) + 4(20 - 4) = 74.",
+   "explanation": "The slope is (22 - 10) / (7 - 4) = 4. Then f(20) = 10 + 4(20 - 4) = 74.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -7834,12 +8085,13 @@
     "74.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0061",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -7848,7 +8100,7 @@
    "answer_type": "multiple_choice",
    "stem": "What is the slope of the line in the xy-plane that passes through the points (-1, -7) and (1, -13)?",
    "correct_answer": "C",
-   "explanation": "Slope = (-13 - -7) / (1 - -1) = -6 / 2 = -3.",
+   "explanation": "Slope = (-13 - (-7)) / (1 - (-1)) = -6 / 2 = -3.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -7869,12 +8121,13 @@
     "D": "forgot to divide by the change in x"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0062",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -7905,12 +8158,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0063",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -7940,12 +8194,13 @@
     "D": "used the slope of line s"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0064",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -7954,7 +8209,7 @@
    "answer_type": "student_produced_response",
    "stem": "The linear function f satisfies f(4) = 38 and f(10) = 92. What is the value of f(15)?",
    "correct_answer": "137",
-   "explanation": "The slope is (92 - 38) / (10 - 4) = 9. Then f(15) = f(4) + 9(15 - 4) = 137.",
+   "explanation": "The slope is (92 - 38) / (10 - 4) = 9. Then f(15) = 38 + 9(15 - 4) = 137.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -7968,12 +8223,13 @@
     "137.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0065",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -8004,12 +8260,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0066",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -8039,12 +8296,13 @@
     "D": "used the slope of line s"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0067",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -8053,7 +8311,7 @@
    "answer_type": "multiple_choice",
    "stem": "The linear function f satisfies f(1) = 9 and f(10) = 63. What is the value of f(18)?",
    "correct_answer": "C",
-   "explanation": "The slope is (63 - 9) / (10 - 1) = 6. Then f(18) = f(1) + 6(18 - 1) = 111.",
+   "explanation": "The slope is (63 - 9) / (10 - 1) = 6. Then f(18) = 9 + 6(18 - 1) = 111.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -8075,12 +8333,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG03-0068",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -8089,7 +8348,7 @@
    "answer_type": "multiple_choice",
    "stem": "What is the slope of the line in the xy-plane that passes through the points (-5, -6) and (-2, -15)?",
    "correct_answer": "B",
-   "explanation": "Slope = (-15 - -6) / (-2 - -5) = -9 / 3 = -3.",
+   "explanation": "Slope = (-15 - (-6)) / (-2 - (-5)) = -9 / 3 = -3.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -8110,12 +8369,13 @@
     "D": "forgot to divide by the change in x"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0069",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -8146,12 +8406,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG03-0070",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -8181,7 +8442,8 @@
     "D": "used the slope of line s"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -8209,12 +8471,13 @@
     "3.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG04-0002",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -8245,7 +8508,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -8273,7 +8537,8 @@
     "24.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -8301,12 +8566,13 @@
     "17.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG04-0005",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -8337,12 +8603,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG04-0006",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -8373,17 +8640,18 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG04-0007",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "student_produced_response",
    "stem": "3x + 6y = 6\n9x + 18y = k\n\nHere k is a constant, and the two equations have infinitely many common solutions. What is k?",
    "correct_answer": "18",
@@ -8401,12 +8669,14 @@
     "18.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG04-0008",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -8437,12 +8707,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG04-0009",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -8473,7 +8744,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -8501,17 +8773,18 @@
     "25.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG04-0011",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "4x + 4y = 12\n16x + 16y = k\n\nHere k is a constant, and the two equations have infinitely many common solutions. What is k?",
    "correct_answer": "B",
@@ -8537,7 +8810,9 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -8565,12 +8840,13 @@
     "10.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG04-0013",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -8601,12 +8877,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG04-0014",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -8637,17 +8914,18 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG04-0015",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "student_produced_response",
    "stem": "3x + 5y = 12\n6x + 10y = k\n\nHere k is a constant, and the two equations have infinitely many common solutions. What is k?",
    "correct_answer": "24",
@@ -8665,12 +8943,14 @@
     "24.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG04-0016",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -8701,12 +8981,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG04-0017",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -8737,7 +9018,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -8765,12 +9047,13 @@
     "54.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG04-0019",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -8801,12 +9084,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG04-0020",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -8837,7 +9121,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -8865,17 +9150,18 @@
     "21.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG04-0022",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "4x + 4y = 7\n16x + 16y = k\n\nHere k is a constant, and the two equations have infinitely many common solutions. What is k?",
    "correct_answer": "A",
@@ -8901,7 +9187,9 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -8929,7 +9217,8 @@
     "19.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -8957,7 +9246,8 @@
     "8.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -8985,12 +9275,13 @@
     "40.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG04-0026",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -9021,12 +9312,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG04-0027",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -9057,12 +9349,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG04-0028",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -9093,12 +9386,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG04-0029",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -9129,17 +9423,18 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG04-0030",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "3x + 7y = 2\n6x + 14y = k\n\nHere k is a constant, and the two equations have infinitely many common solutions. What is k?",
    "correct_answer": "C",
@@ -9165,7 +9460,9 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -9193,7 +9490,8 @@
     "23.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -9221,12 +9519,13 @@
     "2.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG04-0033",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -9257,7 +9556,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -9285,7 +9585,8 @@
     "8.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -9313,7 +9614,8 @@
     "26.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -9341,7 +9643,8 @@
     "2.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -9369,12 +9672,13 @@
     "56.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG04-0038",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -9405,12 +9709,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG04-0039",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -9441,12 +9746,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG04-0040",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -9477,12 +9783,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG04-0041",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -9513,7 +9820,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -9541,12 +9849,13 @@
     "12.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG04-0043",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -9577,12 +9886,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG04-0044",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -9613,12 +9923,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG04-0045",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -9649,17 +9960,18 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG04-0046",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "student_produced_response",
    "stem": "2x + 5y = 9\n8x + 20y = k\n\nHere k is a constant, and the two equations have infinitely many common solutions. What is k?",
    "correct_answer": "36",
@@ -9677,12 +9989,14 @@
     "36.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG04-0047",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -9713,7 +10027,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -9741,12 +10056,13 @@
     "12.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG04-0049",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -9777,7 +10093,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -9805,7 +10122,8 @@
     "18.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -9833,12 +10151,13 @@
     "13.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG04-0052",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -9869,7 +10188,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -9897,12 +10217,13 @@
     "51.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG04-0054",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -9933,7 +10254,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -9961,7 +10283,8 @@
     "13.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -9989,12 +10312,13 @@
     "11.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG04-0057",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -10025,7 +10349,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -10053,12 +10378,13 @@
     "12.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG04-0059",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -10089,12 +10415,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG04-0060",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -10125,7 +10452,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -10153,7 +10481,8 @@
     "8.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -10181,7 +10510,8 @@
     "23.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -10209,12 +10539,13 @@
     "10.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG04-0064",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -10245,7 +10576,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -10273,12 +10605,13 @@
     "10.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG04-0066",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -10309,12 +10642,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG04-0067",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -10345,7 +10679,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -10373,17 +10708,18 @@
     "75.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG04-0069",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "7x + 7y = 4\n28x + 28y = k\n\nHere k is a constant, and the two equations have infinitely many common solutions. What is k?",
    "correct_answer": "A",
@@ -10409,12 +10745,14 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG04-0070",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -10445,12 +10783,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG05-0001",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -10481,12 +10820,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG05-0002",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -10517,12 +10857,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG05-0003",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -10531,7 +10872,7 @@
    "answer_type": "multiple_choice",
    "stem": "Which of the following ordered pairs (x, y) is a solution to the inequality 3x + y < 27?",
    "correct_answer": "D",
-   "explanation": "For (1, 1), 3(1) + 1(1) = 4, which is less than 27. The others give values of 27 or more.",
+   "explanation": "For (1, 1), 3(1) + (1) = 4, which is less than 27. The others give values of 27 or more.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -10552,12 +10893,13 @@
     "C": "gives 31, which is not less than 27"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG05-0004",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -10588,12 +10930,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG05-0005",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -10624,7 +10967,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -10652,12 +10996,13 @@
     "14.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG05-0007",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -10688,7 +11033,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -10723,7 +11069,8 @@
     "D": "gives 39, which is not less than 22"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -10751,7 +11098,8 @@
     "9.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -10779,7 +11127,8 @@
     "18.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -10814,12 +11163,13 @@
     "D": "gives 40, which is not less than 29"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG05-0012",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -10850,12 +11200,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG05-0013",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -10886,7 +11237,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -10921,12 +11273,13 @@
     "D": "gives 27, which is not less than 14"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG05-0015",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -10957,7 +11310,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -10985,7 +11339,8 @@
     "6.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -11020,7 +11375,8 @@
     "D": "gives 64, which is not less than 30"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -11048,12 +11404,13 @@
     "18.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG05-0019",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -11084,12 +11441,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG05-0020",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -11120,12 +11478,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG05-0021",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -11156,12 +11515,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG05-0022",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -11170,7 +11530,7 @@
    "answer_type": "multiple_choice",
    "stem": "Which of the following ordered pairs (x, y) is a solution to the inequality 2x + y < 19?",
    "correct_answer": "B",
-   "explanation": "For (1, 6), 2(1) + 1(6) = 8, which is less than 19. The others give values of 19 or more.",
+   "explanation": "For (1, 6), 2(1) + (6) = 8, which is less than 19. The others give values of 19 or more.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -11191,12 +11551,13 @@
     "D": "gives 20, which is not less than 19"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG05-0023",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -11227,7 +11588,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -11255,7 +11617,8 @@
     "24.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -11290,7 +11653,8 @@
     "C": "gives 22, which is not less than 16"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -11318,7 +11682,8 @@
     "21.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -11346,12 +11711,13 @@
     "19.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG05-0028",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -11360,7 +11726,7 @@
    "answer_type": "multiple_choice",
    "stem": "Which of the following ordered pairs (x, y) is a solution to the inequality 3x + y < 10?",
    "correct_answer": "C",
-   "explanation": "For (2, 0), 3(2) + 1(0) = 6, which is less than 10. The others give values of 10 or more.",
+   "explanation": "For (2, 0), 3(2) + (0) = 6, which is less than 10. The others give values of 10 or more.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -11381,7 +11747,8 @@
     "D": "gives 27, which is not less than 10"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -11409,7 +11776,8 @@
     "17.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -11437,7 +11805,8 @@
     "7.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -11472,7 +11841,8 @@
     "D": "gives 38, which is not less than 28"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -11500,12 +11870,13 @@
     "14.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG05-0033",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -11536,12 +11907,13 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-ALG05-0034",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -11550,7 +11922,7 @@
    "answer_type": "multiple_choice",
    "stem": "Which of the following ordered pairs (x, y) is a solution to the inequality 3x + y < 19?",
    "correct_answer": "D",
-   "explanation": "For (1, 2), 3(1) + 1(2) = 5, which is less than 19. The others give values of 19 or more.",
+   "explanation": "For (1, 2), 3(1) + (2) = 5, which is less than 19. The others give values of 19 or more.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -11571,7 +11943,8 @@
     "C": "gives 20, which is not less than 19"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -11599,7 +11972,8 @@
     "6.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -11627,17 +12001,18 @@
     "7.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG05-0037",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which of the following ordered pairs (x, y) is a solution to the inequality 3x + 3y < 22?",
    "correct_answer": "D",
@@ -11662,7 +12037,9 @@
     "C": "gives 30, which is not less than 22"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -11690,12 +12067,13 @@
     "7.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-ALG05-0039",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
@@ -11726,7 +12104,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -11761,7 +12140,8 @@
     "D": "gives 39, which is not less than 28"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -11797,7 +12177,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -11833,7 +12214,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -11869,7 +12251,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -11905,7 +12288,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -11941,7 +12325,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -11969,7 +12354,8 @@
     "15.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -11997,7 +12383,8 @@
     "18.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -12033,7 +12420,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -12069,7 +12457,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -12105,7 +12494,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -12133,7 +12523,8 @@
     "21.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -12169,7 +12560,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -12205,7 +12597,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -12241,7 +12634,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -12269,7 +12663,8 @@
     "12.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -12297,7 +12692,8 @@
     "32.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -12333,7 +12729,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -12361,7 +12758,8 @@
     "27.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -12397,7 +12795,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -12425,7 +12824,8 @@
     "6.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -12461,7 +12861,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -12497,7 +12898,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -12533,7 +12935,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -12569,7 +12972,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -12605,7 +13009,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -12641,7 +13046,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -12669,7 +13075,8 @@
     "4.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -12705,7 +13112,8 @@
    },
    "validation_results": {
     "key_verified_by": "sympy",
-    "distractors": "auto-generated numeric slips; not item-specific"
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -12733,7 +13141,8 @@
     "12.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -12761,7 +13170,8 @@
     "15.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   }
  ]
