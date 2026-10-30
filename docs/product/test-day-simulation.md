@@ -101,7 +101,7 @@ Layout: R&W shows passage on the left and question with choices on the right; Ma
 | Option eliminator | Cross out / undo per choice; a crossed-out choice can still be selected | server (so it survives reconnects) |
 | Highlights and notes | Highlight a span, attach a note; cleared when the module closes, like scratch work | server, per attempt |
 | Line reader | Movable reading mask, keyboard toggle | client only |
-| Calculator | Graphing calculator panel, draggable, Math only. Desmos API licensing is **OPEN** (needs Atif's decision and a commercial licence check); fallback is an open-source graphing calculator with a similar feature set | client only |
+| Calculator | Desmos graphing calculator panel (decided 2026-10-30), draggable, Math only; production API key and commercial terms to be confirmed with Desmos | client only |
 | Reference sheet | Our own formula sheet, written from standard maths, Math only. Content parity with the official sheet is **OPEN** (to verify from the framework without copying layout) | static content |
 | Directions | Examutor-written directions per section | static content |
 | Zoom and shortcuts | Respect browser zoom; shortcut list in a More menu | client only |
@@ -164,14 +164,9 @@ Decided by Atif, 2026-10-30:
 - Disconnect: the clock keeps running; support can grant a resume grace; the student may also start the mock again (2.10).
 - Finishing a module early: allowed in mock mode, with the real-test notice (2.6).
 
-Still open:
-1. **Calculator**: Desmos (the calculator the real test embeds) versus a free open-source one. Desmos offers an embeddable API with keys from desmos.com/my-api and a partner programme, but the public pages do not state commercial terms or fees (checked 2026-10-30), so the cost is unknown until we ask.
-   - Desmos pros: students practise on the same calculator they get on test day, which matters because many SAT maths questions are fastest to solve by graphing; polished and accessible; little build work.
-   - Desmos cons: possible fee and a contract; an external dependency whose terms can change; the script loads from their servers.
-   - Open-source pros: no licence cost or contract; full control.
-   - Open-source cons: none match Desmos closely, so students learn a different tool; more build and test work.
-   - Recommendation: request Desmos terms now and build the calculator panel behind an interface. If terms are unaffordable, ship an open-source graphing calculator and tell students to practise on the free desmos.com site too.
-5. Unconfirmed facts: how long the real app pauses on exit, where pretest items sit, what happens if a student does not press "continue" after the break, official reference-sheet contents, SPR share per module.
+- Calculator: **Desmos** (decided 2026-10-30), the calculator the real test embeds. Next steps: get a production API key and confirm commercial terms with Desmos (desmos.com/my-api, desmos.com/partners; terms are not public as of 2026-10-30) before launch, and keep the calculator panel behind a small interface so the integration is isolated. Load the Desmos script only on Math screens.
+  - Why: students practise on the same tool they get on test day, and many SAT maths questions are fastest to solve by graphing.
+  - Watch: possible fee and contract, and a dependency on Desmos's terms and servers.
 
 ## 4. Acceptance tests to write with the engine
 - Module closes at `deadline_at` with no client connected; late writes rejected.
