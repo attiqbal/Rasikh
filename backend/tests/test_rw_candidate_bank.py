@@ -63,6 +63,17 @@ def test_answer_positions_are_balanced() -> None:
     assert min(counts.values()) > len(ITEMS) * 0.15, counts
 
 
+def test_correct_option_is_not_systematically_the_longest() -> None:
+    # Known weakness: authors tend to make the key the longest option. Chance is about 25 percent.
+    longest = 0
+    for it in ITEMS:
+        opts = [o[3:] for o in it["options"]]
+        c = "ABCD".index(it["correct_answer"])
+        if len(opts[c]) > max(len(o) for i, o in enumerate(opts) if i != c):
+            longest += 1
+    assert longest / len(ITEMS) < 0.40
+
+
 def test_generation_is_reproducible() -> None:
     sys.path.insert(0, str(REPO / "scripts" / "bank"))
     import gen_rw  # type: ignore[import-not-found]

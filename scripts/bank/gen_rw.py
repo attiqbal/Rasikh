@@ -9,6 +9,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import rw_b2a  # noqa: E402
+import rw_b2b  # noqa: E402
+import rw_b2c  # noqa: E402
 import rw_cas1  # noqa: E402
 import rw_eoi1  # noqa: E402
 import rw_pass1  # noqa: E402
@@ -32,6 +35,9 @@ def build() -> dict[str, list[dict]]:
         rw_sec1.build(), rw_sec2.build(), rw_eoi1.build(), rw_pass2.build_eoi2(),
         rw_cas1.build(), rw_pass1.build_cas2(), rw_pass2.build_cas3(),
         rw_pass1.build_iai1(), rw_pass2.build_iai2(), rw_pass2.build_iai3(), rw_pass1.build_iai4(),
+        # batch 2
+        rw_b2a.sec1(), rw_b2a.sec2(), rw_b2b.sec2_mod(), rw_b2a.eoi1(), rw_b2c.eoi2(), rw_b2a.cas1(),
+        rw_b2b.cas2(), rw_b2c.cas3(), rw_b2b.iai1(), rw_b2c.iai2(), rw_b2c.iai3(), rw_b2b.iai4(),
     ]
     out: dict[str, list[dict]] = {d: [] for d in FILES}
     for items in parts:
