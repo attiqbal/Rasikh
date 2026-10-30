@@ -48,6 +48,10 @@ The earlier pencil-and-paper SAT (pre-digital) is out of scope.
 ## Tools (from the College Board assessment framework)
 Built-in Desmos calculator (scientific and graphing) for the whole Math section; a list of common formulas is available. Desmos licensing for Examutor is still open.
 
+## Verified 2026-10-30 (scoring page)
+Source: https://satsuite.collegeboard.org/scores/what-scores-mean/how-scores-calculated
+Score scale is 400-1600 total and 200-800 per section. Each module has 2 unscored pretest questions. See docs/assessment/SCORING_POLICY.md.
+
 ## NOT yet verified (must resolve before the simulator is built)
 - Share of student-produced responses.
 - Calculator policy and whether Desmos embedding needs a licence.

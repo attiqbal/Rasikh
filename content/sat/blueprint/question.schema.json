@@ -149,6 +149,13 @@
     },
     "validation_results": {
       "type": "object"
+    },
+    "tier": {
+      "enum": [
+        "drill",
+        "exam_grade"
+      ],
+      "description": "drill = parametric, machine-verified, repetitive by design; exam_grade = individually written, human-reviewed before approval"
     }
   },
   "allOf": [
