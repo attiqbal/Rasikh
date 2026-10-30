@@ -5,7 +5,10 @@
   "sources": [
     "https://satsuite.collegeboard.org/sat/whats-on-the-test/structure",
     "https://satsuite.collegeboard.org/sat/whats-on-the-test/math/overview",
-    "https://satsuite.collegeboard.org/media/pdf/assessment-framework-for-digital-sat-suite.pdf"
+    "https://satsuite.collegeboard.org/media/pdf/assessment-framework-for-digital-sat-suite.pdf",
+    "https://satsuite.collegeboard.org/scores/what-scores-mean/how-scores-calculated",
+    "https://satsuite.collegeboard.org/media/pdf/english-sat-test-directions-bb.pdf",
+    "https://satsuite.collegeboard.org/media/pdf/sat-proctor-manual.pdf"
   ],
   "sections": [
     {
@@ -14,6 +17,9 @@
       "modules": 2,
       "minutes_per_module": 32,
       "questions": 54,
+      "questions_per_module": 27,
+      "scored_per_module": 25,
+      "pretest_per_module": 2,
       "domains": [
         "Information and Ideas",
         "Craft and Structure",
@@ -28,6 +34,9 @@
       "modules": 2,
       "minutes_per_module": 35,
       "questions": 44,
+      "questions_per_module": 22,
+      "scored_per_module": 20,
+      "pretest_per_module": 2,
       "domains": [
         "Algebra",
         "Advanced Math",
@@ -56,7 +65,8 @@
   "formats": {
     "multiple_choice": "four options",
     "student_produced_response": "Math only; typed answer, validated and previewed",
-    "spr_share": "not published on the pages fetched"
+    "spr_share": "not published on the pages fetched",
+    "spr_entry": "up to 5 characters for a positive answer, 6 for a negative (minus sign counts); one answer if several are correct; no %, $ or commas"
   },
   "tools": {
     "calculator": "built-in Desmos, scientific and graphing, whole Math section",
@@ -101,11 +111,19 @@
     "handling": "College Board copyrighted ('Unauthorized copying or reuse of any part of this page is illegal'). Aggregate structure only; no question text stored in this repo."
   },
   "unverified": [
-    "score scale",
     "domain shares for Reading and Writing",
     "SPR share (a quick count from the practice PDFs was unreliable)",
     "word counts of passages",
-    "unscored pretest items in the adaptive test",
-    "break rules"
-  ]
+    "where pretest items sit within a module (position not published)"
+  ],
+  "scoring": {
+    "scale": "400-1600 total; 200-800 per section",
+    "method": "IRT; pretest items unscored",
+    "wrong_answer_penalty": "none stated; official guidance encourages guessing"
+  },
+  "breaks": {
+    "scheduled": "one 10-minute break between sections, started automatically; cannot be started or ended early",
+    "after_break": "student presses a button to begin the next section",
+    "unscheduled": "allowed but the module clock keeps running"
+  }
 }
