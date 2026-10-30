@@ -1,0 +1,74 @@
+# Build plan and research summary (2026-10-30)
+
+Status: proposal for owner review. Replaces the "pilot mock" scope: the goal is the full product skeleton, built as a sequence of small PRs that each pass CI. Build list source: `docs/project/AUDIT_2026-10-30.md` section 10.
+
+## 1. Research summary
+
+What I checked, and what it changed in the design. Items marked (unverified) came from search snippets or secondary sources and need a primary check before they become policy.
+
+### 1.1 How other products are structured
+- **Bluebook (College Board).** Connectivity loss does not cost testing time and work is saved locally; if the final submission fails the student can submit until 11:59 p.m. local time the next day ([help page](https://satsuite.collegeboard.org/help-center/what-happens-if-students-issue-device-connectivity-test-day)). So the real test is offline-tolerant, with the device holding the answers. Examutor has a different, already-decided rule (the clock keeps running on the server, `test-day-simulation.md` 2.10), so our client must save locally and sync, while the server stays the only clock.
+- **Khan Academy.** Two mastery-based courses (Math, Reading and Writing) with a course challenge to find gaps and unit missions to assign work; it no longer offers full-length adaptive tests and sends students to Bluebook for those ([support page](https://support.khanacademy.org/hc/en-us/articles/23298985511821-Helping-your-students-prepare-for-the-Digital-SAT-on-Khan-Academy)). Lesson: diagnostic first, then skill-level missions; the mock is a separate, rarer event.
+- **UWorld.** Timed Bluebook-style practice tests, custom tests built by topic, step-by-step explanations, and performance insights per topic ([UWorld](https://collegeprep.uworld.com/sat/practice-tests/)). The page did not describe a review screen or a tutor mode. Lesson: custom sets by skill plus per-topic analytics are table stakes.
+- **Princeton Review** was not checked beyond a book listing. Not used as evidence.
+- **Open-source exam engines.** TAO is an open-source assessment platform built around QTI ([overview](https://en.wikipedia.org/wiki/TAO_(e-Testing_platform))); Moodle's quiz handles time limits and what happens when time expires. I could not read Moodle's docs from here, so its exact overdue-handling options are not verified. Lesson taken from this family of engines, from general knowledge and not verified here: separate the item definition (versioned content) from the attempt (per-user state), and treat the deadline as server data that closes an attempt even if the client is gone. We do not adopt QTI itself (too heavy for a single-product MVP); our item JSON schema stays.
+
+### 1.2 Adaptive routing
+Multistage testing literature (routing strategies and design studies, for example [Wiley/JEM routing paper](https://www.deepdyve.com/lp/wiley/routing-strategies-and-optimizing-design-for-multistage-testing-in-mdHoX0seKC)) supports what `SCORING_MODEL.md` already does: route on Module 1 performance with a cut, score on all items with IRT. I read only search listings, not the papers. Decision: keep `routing-v2-median`, computed per form and stored on every attempt; routing and scoring are pure functions with a version string (invariants 1 and 3).
+
+### 1.3 Timing and offline saving
+- The server writes `deadline_at` when a module opens and is the only clock (invariant 5). The client shows a cosmetic countdown corrected by `server_now`.
+- Answers are saved with idempotent `PUT` keyed by attempt and question (invariant 6) and a client-generated revision number, so replays after a disconnect are harmless and out-of-order writes lose to the higher revision.
+- Client keeps an IndexedDB outbox and replays in order on reconnect. Background Sync is not available in every browser (Safari), so the app flushes on `online`, on focus and on a timer instead of relying on it (general knowledge; the search results were generic blog posts).
+- Writes after `deadline_at` plus the 2-second grace are rejected and reported to the student.
+
+### 1.4 Accessibility
+WCAG 2.2.1 (Timing Adjustable) requires a way to extend time limits unless the limit is essential; a timed exam simulation can claim the essential exception, and the usual practice is extended-time profiles instead ([TAO note](https://www.taotesting.com/blog/accessibility-test-exceptions/), secondary source). Our `timing_profile` (x1.5, x2.0, extra breaks) is that mechanism. Everything else: keyboard-only exam flow, focus order, visible focus, no colour-only status, reduced motion, screen-reader labels, and axe-core in CI.
+
+### 1.5 Authentication and passwords
+- Passwords: Argon2id, OWASP minimum 19 MiB memory, 2 iterations, 1 lane ([OWASP cheat sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)). We use 46 MiB, t=1, p=1 (also an OWASP-listed minimum) unless load tests say otherwise.
+- Policy follows NIST SP 800-63B Rev. 4 as summarised by [Enzoic](https://www.enzoic.com/blog/nist-sp-800-63b-rev4/) (secondary source, to verify against NIST): 15-character minimum when the password is the only factor, accept at least 64 characters, check against a breached/common list, no composition rules, no forced rotation.
+- Sessions: opaque random token in an `HttpOnly`, `Secure`, `SameSite=Lax` cookie; only a hash of the token is stored; server-side revocation; CSRF token on state-changing requests. Rate limit sign-in and reset by account and IP in Redis. Generic error messages so emails cannot be enumerated. (OWASP session guidance from general knowledge; the search returned only third-party summaries.)
+- Build on a mature library for tokens and hashing rather than writing crypto.
+
+### 1.6 Privacy for students, including minors
+- **COPPA** (US, under 13): the amended rule took effect 22 April 2026 per [one law-firm summary](https://blog.promise.legal/coppa-april-2026-amendments-edtech/) (secondary; the FTC text is on [govinfo](https://www.govinfo.gov/content/pkg/FR-2025-04-22/html/2025-05904.htm)). Points that affect us, per that summary: a written data-retention policy published in the notice, data minimisation, separate verifiable parental consent before disclosing children's data to third parties or using it for AI training. Decision: the product is for ages 13 and up; the sign-up asks for date of birth, blocks under 13, and does not store the date of birth beyond an "age band" (13-15, 16-17, 18+).
+- **UK Children's Code** applies to services likely to be accessed by under-18s; relevant standards include high privacy by default, data minimisation, geolocation and profiling off by default, no nudge techniques ([summary](https://edlaw.eduverse.com/docs/jurisdiction/nat/gb/childrens-code)). We follow the spirit everywhere: no ads, no tracking pixels, no leaderboards that expose names, AI tutor off unless used, and no streak guilt-trips.
+- Owner decision already recorded: collect nothing beyond what is necessary, no self-reported official scores.
+- **Not legal advice.** Terms, privacy policy and any parental-consent flow need a lawyer before real students sign up. This is a gate in the roadmap, not something I can sign off.
+
+## 2. Architecture decisions
+
+| Area | Decision |
+| --- | --- |
+| Shape | Modular monolith as in `TARGET_ARCHITECTURE.md`; each module owns its tables and exposes a service interface; import-linter enforces it. |
+| Database | PostgreSQL 16, SQLAlchemy 2 (typed), Alembic migrations. One schema per module is not used; table prefixes by module instead (`identity_users`). Timestamps are `timestamptz`, ids are UUIDv7 or ULID strings for new rows. |
+| Content | Item JSON in `content/` stays the authoring source. An import command writes immutable `question_versions` rows (invariant 4). Published versions are never updated. |
+| Exam state | `exam_attempt` (mode, form, status), `module_attempt` (started_at, deadline_at, closed_at, close_reason, routing inputs and `routing_policy_version`), `response` (attempt, question version, answer, flag, eliminated options, revision). Deadlines are set only by the server. |
+| Marking and scoring | Pure functions in `scoring`; results store `score_method_version`, `routing_policy_version`, `item_parameter_set_version`, `spr_normaliser_version`. |
+| API | FastAPI under `/api/v1`, cookie sessions, ownership check as a dependency on every resource route, idempotency keys on state-changing routes, OpenAPI published and used to generate the web client types. |
+| Web | Next.js App Router. Route groups: `(marketing)`, `(auth)`, `(app)` (dashboard, practice, mock, results, settings). Focus-mode layout for the exam. TanStack Query plus an IndexedDB outbox for answer saving. Tokens in `globals.css` per `DESIGN_SYSTEM.md`. |
+| Calculator | Desmos, loaded only on Math screens, behind a feature flag until the production key and terms exist (`AUDIT` section 9). Until then the Math screen shows a clear "calculator unavailable in this build" state. Never claim Desmos on the landing page before it is live. |
+| Background jobs | Redis plus a worker for closing expired modules, scoring and email. A request-time check also closes an expired module, so correctness does not depend on the worker. |
+| Observability | Structured logs with no answers, emails or tokens (invariant 8); request ids; health and readiness endpoints. |
+
+## 3. PR sequence
+
+Each PR is focused, green on its own, and has tests for the invariants it touches.
+
+1. **Plan and ADRs** (this document).
+2. **Data model**: SQLAlchemy models, Alembic migration 0001, test database in CI (Postgres service), bank import command, tests for version immutability.
+3. **Accounts**: sign-up, email verification, sign-in/out, reset, sessions, CSRF, rate limits, age gate, ownership dependency, privacy export and delete stubs.
+4. **Question bank and practice engine**: services, marking with SPR normaliser, practice sets, explanations, per-skill evidence.
+5. **Exam engine**: state machine, server clock, idempotent saves, late-write rejection, routing (`routing-v2-median`), break, early finish and restart rules, scoring service, acceptance tests from `test-day-simulation.md` section 4.
+6. **Web shell**: design-system components, landing fixes (real CTAs, phone menu), sign-in and sign-up, dashboard, settings, generated API client.
+7. **Practice UI** and **mock exam UI**: question screen and tools, review page, break screen, Desmos flag, offline outbox, results.
+8. **CI additions**: dependency audit, content validation, Playwright plus axe on key screens.
+
+Content stays the critical path: nothing here makes an item reviewed. A mock form can only be assembled from items whose status allows it, and the results screen shows counts only until the bands are reviewed (`SCORING_MODEL.md` section 5).
+
+## 4. Open decisions for Atif
+1. Age floor: 13 and up with an age gate (recommended), or support under-13 with parental consent (needs legal work).
+2. Email provider for verification and reset (needs an account; dev uses a console mailer).
+3. Hosting and a preview URL (deploying needs your approval).
+4. Desmos key and terms.
