@@ -87,8 +87,32 @@ Guardrails: minimum sample sizes before any parameter moves; no individual respo
 
 Schema consequence (PR 2): `response` events are append-only; `item_stats`, `item_parameter_set`, `calibration_run`, `scoring_candidate` and `item_flag` tables live in `assessment`/`question_bank` with a clear owner each.
 
-## 4. Open decisions for Atif
-1. Accounts and age (Atif asked 2026-10-30 whether parent/guardian-created accounts make this easier). Recommended model: a **guardian account** owns consent, billing and data requests, and creates **student profiles** under it. Students 18+ and, optionally, 16-17 may hold their own account; under-16 students can only exist under a guardian. Under-13 stays out of the first release (COPPA verifiable parental consent, a published retention policy and separate consent for any third-party sharing are real work). This keeps one consent record per student, one place to export or delete data, and the AI tutor off by default until the guardian turns it on. It lowers privacy risk but is not a legal safe harbour: a lawyer should still review the privacy policy and terms before public launch. A private test with people Atif knows can run before that.
-2. Email provider for verification and reset (needs an account; dev uses a console mailer).
-3. Hosting and a preview URL (deploying needs your approval).
-4. Desmos key and terms.
+## 4. Decisions
+
+### Decided by Atif (2026-10-30)
+- **Minimum age 13 and up.** Under-13 is out of scope. Guardian-owned account model (section 4 item below).
+- **Domain: Examutor.com.** Used for the app, email sending domain (SPF, DKIM, DMARC set up on a sending subdomain such as `mail.examutor.com`), and published contacts such as `privacy@`, `support@`, `security@`. DNS changes need Atif's explicit approval (CLAUDE.md).
+- **Email provider: undecided; Claude recommends below.** Build behind an adapter.
+- **Desmos key: coming later.** Build against a stub; the key is a config value.
+
+### Email provider (recommendation)
+Needs: password resets, verification and guardian consent links must reach the inbox; low volume at first; a clean API; easy change later.
+- **Recommended: Postmark.** Built only for transactional email, separates transactional and bulk streams, and is widely regarded as strong on deliverability. Small monthly cost at our volume.
+- **Cheaper alternative: Resend.** Simplest developer experience, generous free tier at the time of writing, newer reputation.
+- **Lowest cost at scale: Amazon SES.** Cheapest per message, more setup (sandbox exit, bounce handling) and less friendly.
+I could not read current price pages from this environment, so check pricing before signing up. The code uses an `EmailSender` interface with `ConsoleSender` (dev), `PostmarkSender`, and a `FakeSender` for tests, chosen by `EXAMUTOR_EMAIL_PROVIDER`; switching is a config change plus an adapter. Consent and security emails are plain text plus simple HTML, with bounce and complaint webhooks stored so bad addresses stop receiving mail.
+
+### Hosting (recommendation)
+Needs: one place for the Next.js web app, FastAPI API, worker, PostgreSQL and Redis; preview environments; simple operations for a solo owner; US region for the first audience; easy to move later.
+- **Recommended: Render.** Managed Postgres and Redis, web services, background workers and preview environments in one dashboard; deploys from Docker or buildpacks, so the app stays portable. Lower ops burden than Fly.io or a raw cloud account.
+- **Alternatives:** Fly.io (more control, closer to infrastructure work), Railway (quick, usage-priced), or AWS later if scale or compliance needs it.
+Comparison articles I found were listings only, so confirm prices and regional options before choosing. Nothing is deployed without Atif's approval; production deploys are listed as a human-approval step in CLAUDE.md. Dockerfiles and a `render.yaml`-style blueprint come in the deployment PR.
+
+### Desmos
+`NEXT_PUBLIC_DESMOS_API_KEY` is read from config. With no key set, the calculator panel shows a clear "Calculator not available in this build" state and the exam still runs; no placeholder key is committed. The landing page does not claim Desmos until it is live and licensed.
+
+### Accounts and age
+Recommended model: a **guardian account** owns consent, billing and data requests, and creates **student profiles** under it. Students 18+ and, optionally, 16-17 may hold their own login; under-16 students can only exist under a guardian. Consent is confirmed by an emailed link (see `docs/legal/guardian-consent.md`). This keeps one consent record per student, one place to export or delete data, and the AI tutor off by default. It lowers privacy risk but is not a legal safe harbour: a lawyer must review `docs/legal/` before public launch. A private test with people Atif knows can run before that.
+
+### Still open
+Lawyer review of `docs/legal/`; hosting and email sign-ups (Atif creates the accounts, Claude does not hold credentials); Desmos key and terms.
