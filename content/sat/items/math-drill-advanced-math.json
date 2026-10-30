@@ -117,9 +117,9 @@
    "skill_id": "MATH-ADV-01",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "A common formula for a sum formula is S = a/(1 - r). Rewriting it to isolate a, which of these is correct?",
+   "stem": "The equation S = a/(1 - r) relates the quantities S, a and r, where r is not equal to 1. Which of the following expresses a in terms of the other quantities?",
    "correct_answer": "C",
-   "explanation": "Isolate a by undoing the operations in the reverse order they were applied.",
+   "explanation": "Multiply both sides by (1 - r). This gives a = S(1 - r).",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -129,10 +129,10 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) S/(1 - r)",
-    "B) S(1 + r)",
-    "C) S(1 - r)",
-    "D) S - (1 - r)"
+    "A) a = S/(1 - r)",
+    "B) a = S(1 + r)",
+    "C) a = S(1 - r)",
+    "D) a = S - (1 - r)"
    ],
    "distractor_rationales": {
     "A": "algebra slip when isolating the variable",
@@ -166,13 +166,13 @@
    "options": [
     "A) x^16",
     "B) x^13",
-    "C) x^9/4",
+    "C) x^9",
     "D) x^5"
    ],
    "distractor_rationales": {
     "A": "multiplied the exponents",
     "B": "added the exponent of the denominator",
-    "C": "divided only the exponent"
+    "C": "forgot to subtract the denominator's exponent"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -200,14 +200,14 @@
    "calculator_allowed": true,
    "options": [
     "A) 9sqrt(6)",
-    "B) 6sqrt(9)",
+    "B) 18sqrt(6)",
     "C) 3sqrt(6)",
-    "D) 3 + sqrt(6)"
+    "D) 3sqrt(54)"
    ],
    "distractor_rationales": {
     "A": "took the square instead of the square root",
-    "B": "swapped the factors",
-    "D": "split a product into a sum"
+    "B": "multiplied the coefficient by the remaining factor",
+    "D": "pulled out the root but left the whole radicand"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -362,9 +362,9 @@
    "skill_id": "MATH-ADV-01",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "A common formula for distance is d = rt. Rewriting it to isolate t, which of these is correct?",
+   "stem": "The distance d traveled at a constant rate r for a time t is given by d = rt. Which of the following expresses t in terms of the other quantities?",
    "correct_answer": "B",
-   "explanation": "Isolate t by undoing the operations in the reverse order they were applied.",
+   "explanation": "Divide both sides by r. This gives t = d/r.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -374,10 +374,10 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) dr",
-    "B) d/r",
-    "C) r/d",
-    "D) d - r"
+    "A) t = dr",
+    "B) t = d/r",
+    "C) t = r/d",
+    "D) t = d - r"
    ],
    "distractor_rationales": {
     "A": "algebra slip when isolating the variable",
@@ -410,13 +410,13 @@
    "calculator_allowed": true,
    "options": [
     "A) x^13",
-    "B) x^10/3",
+    "B) x^10",
     "C) x^3",
     "D) x^7"
    ],
    "distractor_rationales": {
     "A": "multiplied the exponents",
-    "B": "divided only the exponent",
+    "B": "forgot to subtract the denominator's exponent",
     "C": "divided the exponents"
    },
    "validation_results": {
@@ -445,14 +445,14 @@
    "calculator_allowed": true,
    "options": [
     "A) 25sqrt(11)",
-    "B) 11sqrt(25)",
+    "B) 55sqrt(11)",
     "C) 5sqrt(11)",
-    "D) 5 + sqrt(11)"
+    "D) 5sqrt(275)"
    ],
    "distractor_rationales": {
     "A": "took the square instead of the square root",
-    "B": "swapped the factors",
-    "D": "split a product into a sum"
+    "B": "multiplied the coefficient by the remaining factor",
+    "D": "pulled out the root but left the whole radicand"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -572,9 +572,9 @@
    "skill_id": "MATH-ADV-01",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "A common formula for temperature conversion is C = (5/9)(F - 32). Rewriting it to isolate F, which of these is correct?",
+   "stem": "The temperature C in degrees Celsius for a temperature F in degrees Fahrenheit is given by C = (5/9)(F - 32). Which of the following expresses F in terms of the other quantities?",
    "correct_answer": "A",
-   "explanation": "Isolate F by undoing the operations in the reverse order they were applied.",
+   "explanation": "Multiply both sides by 9/5 to get (9/5)C = F - 32, then add 32 to both sides. This gives F = (9/5)C + 32.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -584,10 +584,10 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) (9/5)C + 32",
-    "B) (9/5)C - 32",
-    "C) (5/9)C + 32",
-    "D) (9/5)(C + 32)"
+    "A) F = (9/5)C + 32",
+    "B) F = (9/5)C - 32",
+    "C) F = (5/9)C + 32",
+    "D) F = (9/5)(C + 32)"
    ],
    "distractor_rationales": {
     "B": "algebra slip when isolating the variable",
@@ -622,12 +622,12 @@
     "A) x^16",
     "B) x^15",
     "C) x^5",
-    "D) x^10/5"
+    "D) x^10"
    ],
    "distractor_rationales": {
     "A": "multiplied the exponents",
     "B": "added the exponent of the denominator",
-    "D": "divided only the exponent"
+    "D": "forgot to subtract the denominator's exponent"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -656,13 +656,13 @@
    "options": [
     "A) 5sqrt(2)",
     "B) 25sqrt(2)",
-    "C) 2sqrt(25)",
-    "D) 5 + sqrt(2)"
+    "C) 10sqrt(2)",
+    "D) 5sqrt(50)"
    ],
    "distractor_rationales": {
     "B": "took the square instead of the square root",
-    "C": "swapped the factors",
-    "D": "split a product into a sum"
+    "C": "multiplied the coefficient by the remaining factor",
+    "D": "pulled out the root but left the whole radicand"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -832,12 +832,12 @@
     "A) x^9",
     "B) x^26",
     "C) x^13",
-    "D) x^11/2"
+    "D) x^11"
    ],
    "distractor_rationales": {
     "B": "multiplied the exponents",
     "C": "added the exponent of the denominator",
-    "D": "divided only the exponent"
+    "D": "forgot to subtract the denominator's exponent"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -1006,13 +1006,13 @@
    "options": [
     "A) x^19",
     "B) x^15",
-    "C) x^10/5",
+    "C) x^10",
     "D) x^5"
    ],
    "distractor_rationales": {
     "A": "multiplied the exponents",
     "B": "added the exponent of the denominator",
-    "C": "divided only the exponent"
+    "C": "forgot to subtract the denominator's exponent"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -1040,14 +1040,14 @@
    "calculator_allowed": true,
    "options": [
     "A) 9sqrt(7)",
-    "B) 7sqrt(9)",
+    "B) 21sqrt(7)",
     "C) 3sqrt(7)",
-    "D) 3 + sqrt(7)"
+    "D) 3sqrt(63)"
    ],
    "distractor_rationales": {
     "A": "took the square instead of the square root",
-    "B": "swapped the factors",
-    "D": "split a product into a sum"
+    "B": "multiplied the coefficient by the remaining factor",
+    "D": "pulled out the root but left the whole radicand"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -1146,13 +1146,13 @@
    "options": [
     "A) x^45",
     "B) x^17",
-    "C) x^14/3",
+    "C) x^14",
     "D) x^11"
    ],
    "distractor_rationales": {
     "A": "multiplied the exponents",
     "B": "added the exponent of the denominator",
-    "C": "divided only the exponent"
+    "C": "forgot to subtract the denominator's exponent"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -1181,13 +1181,13 @@
    "options": [
     "A) 25sqrt(6)",
     "B) 5sqrt(6)",
-    "C) 6sqrt(25)",
-    "D) 5 + sqrt(6)"
+    "C) 30sqrt(6)",
+    "D) 5sqrt(150)"
    ],
    "distractor_rationales": {
     "A": "took the square instead of the square root",
-    "C": "swapped the factors",
-    "D": "split a product into a sum"
+    "C": "multiplied the coefficient by the remaining factor",
+    "D": "pulled out the root but left the whole radicand"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -1307,7 +1307,7 @@
    "skill_id": "MATH-ADV-01",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "For x > 0, which expression is equivalent to (x^8 * x^6) / x^1?",
+   "stem": "For x > 0, which expression is equivalent to (x^8 * x^6) / x?",
    "correct_answer": "C",
    "explanation": "Add exponents in the numerator: x^14. Subtract the denominator's exponent: x^13.",
    "provenance": "original_ai_assisted",
@@ -1322,12 +1322,12 @@
     "A) x^47",
     "B) x^15",
     "C) x^13",
-    "D) x^14/1"
+    "D) x^14"
    ],
    "distractor_rationales": {
     "A": "multiplied the exponents",
     "B": "added the exponent of the denominator",
-    "D": "divided only the exponent"
+    "D": "forgot to subtract the denominator's exponent"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -1356,13 +1356,13 @@
    "options": [
     "A) 7sqrt(6)",
     "B) 49sqrt(6)",
-    "C) 6sqrt(49)",
-    "D) 7 + sqrt(6)"
+    "C) 42sqrt(6)",
+    "D) 7sqrt(294)"
    ],
    "distractor_rationales": {
     "B": "took the square instead of the square root",
-    "C": "swapped the factors",
-    "D": "split a product into a sum"
+    "C": "multiplied the coefficient by the remaining factor",
+    "D": "pulled out the root but left the whole radicand"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -1460,14 +1460,14 @@
    "calculator_allowed": true,
    "options": [
     "A) 36sqrt(11)",
-    "B) 11sqrt(36)",
-    "C) 6 + sqrt(11)",
+    "B) 66sqrt(11)",
+    "C) 6sqrt(396)",
     "D) 6sqrt(11)"
    ],
    "distractor_rationales": {
     "A": "took the square instead of the square root",
-    "B": "swapped the factors",
-    "C": "split a product into a sum"
+    "B": "multiplied the coefficient by the remaining factor",
+    "C": "pulled out the root but left the whole radicand"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -1567,12 +1567,12 @@
     "A) x^9",
     "B) x^26",
     "C) x^13",
-    "D) x^11/2"
+    "D) x^11"
    ],
    "distractor_rationales": {
     "B": "multiplied the exponents",
     "C": "added the exponent of the denominator",
-    "D": "divided only the exponent"
+    "D": "forgot to subtract the denominator's exponent"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -1600,14 +1600,14 @@
    "calculator_allowed": true,
    "options": [
     "A) 16sqrt(2)",
-    "B) 2sqrt(16)",
+    "B) 8sqrt(2)",
     "C) 4sqrt(2)",
-    "D) 4 + sqrt(2)"
+    "D) 4sqrt(32)"
    ],
    "distractor_rationales": {
     "A": "took the square instead of the square root",
-    "B": "swapped the factors",
-    "D": "split a product into a sum"
+    "B": "multiplied the coefficient by the remaining factor",
+    "D": "pulled out the root but left the whole radicand"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -1741,13 +1741,13 @@
    "options": [
     "A) x^50",
     "B) x^19",
-    "C) x^15/4",
+    "C) x^15",
     "D) x^11"
    ],
    "distractor_rationales": {
     "A": "multiplied the exponents",
     "B": "added the exponent of the denominator",
-    "C": "divided only the exponent"
+    "C": "forgot to subtract the denominator's exponent"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -1775,14 +1775,14 @@
    "calculator_allowed": true,
    "options": [
     "A) 16sqrt(5)",
-    "B) 5sqrt(16)",
-    "C) 4 + sqrt(5)",
+    "B) 20sqrt(5)",
+    "C) 4sqrt(80)",
     "D) 4sqrt(5)"
    ],
    "distractor_rationales": {
     "A": "took the square instead of the square root",
-    "B": "swapped the factors",
-    "C": "split a product into a sum"
+    "B": "multiplied the coefficient by the remaining factor",
+    "C": "pulled out the root but left the whole radicand"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -1847,12 +1847,12 @@
     "A) x^26",
     "B) x^15",
     "C) x^7",
-    "D) x^11/4"
+    "D) x^11"
    ],
    "distractor_rationales": {
     "A": "multiplied the exponents",
     "B": "added the exponent of the denominator",
-    "D": "divided only the exponent"
+    "D": "forgot to subtract the denominator's exponent"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -1881,13 +1881,13 @@
    "options": [
     "A) 6sqrt(10)",
     "B) 36sqrt(10)",
-    "C) 10sqrt(36)",
-    "D) 6 + sqrt(10)"
+    "C) 60sqrt(10)",
+    "D) 6sqrt(360)"
    ],
    "distractor_rationales": {
     "B": "took the square instead of the square root",
-    "C": "swapped the factors",
-    "D": "split a product into a sum"
+    "C": "multiplied the coefficient by the remaining factor",
+    "D": "pulled out the root but left the whole radicand"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -1972,7 +1972,7 @@
    "skill_id": "MATH-ADV-01",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "For x > 0, which expression is equivalent to (x^7 * x^3) / x^1?",
+   "stem": "For x > 0, which expression is equivalent to (x^7 * x^3) / x?",
    "correct_answer": "B",
    "explanation": "Add exponents in the numerator: x^10. Subtract the denominator's exponent: x^9.",
    "provenance": "original_ai_assisted",
@@ -1987,12 +1987,12 @@
     "A) x^20",
     "B) x^9",
     "C) x^11",
-    "D) x^10/1"
+    "D) x^10"
    ],
    "distractor_rationales": {
     "A": "multiplied the exponents",
     "C": "added the exponent of the denominator",
-    "D": "divided only the exponent"
+    "D": "forgot to subtract the denominator's exponent"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -2021,13 +2021,13 @@
    "options": [
     "A) 36sqrt(3)",
     "B) 6sqrt(3)",
-    "C) 3sqrt(36)",
-    "D) 6 + sqrt(3)"
+    "C) 18sqrt(3)",
+    "D) 6sqrt(108)"
    ],
    "distractor_rationales": {
     "A": "took the square instead of the square root",
-    "C": "swapped the factors",
-    "D": "split a product into a sum"
+    "C": "multiplied the coefficient by the remaining factor",
+    "D": "pulled out the root but left the whole radicand"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -2182,9 +2182,9 @@
    "skill_id": "MATH-ADV-01",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "A common formula for volume of a box is V = lwh. Rewriting it to isolate w, which of these is correct?",
+   "stem": "The volume of a box with length l, width w and height h is given by V = lwh. Which of the following expresses w in terms of the other quantities?",
    "correct_answer": "B",
-   "explanation": "Isolate w by undoing the operations in the reverse order they were applied.",
+   "explanation": "Divide both sides by lh. This gives w = V/(lh).",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -2194,10 +2194,10 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) V - lh",
-    "B) V/(lh)",
-    "C) Vlh",
-    "D) V/l - h"
+    "A) w = V - lh",
+    "B) w = V/(lh)",
+    "C) w = Vlh",
+    "D) w = V/l - h"
    ],
    "distractor_rationales": {
     "A": "algebra slip when isolating the variable",
@@ -2231,13 +2231,13 @@
    "options": [
     "A) 49sqrt(3)",
     "B) 7sqrt(3)",
-    "C) 3sqrt(49)",
-    "D) 7 + sqrt(3)"
+    "C) 21sqrt(3)",
+    "D) 7sqrt(147)"
    ],
    "distractor_rationales": {
     "A": "took the square instead of the square root",
-    "C": "swapped the factors",
-    "D": "split a product into a sum"
+    "C": "multiplied the coefficient by the remaining factor",
+    "D": "pulled out the root but left the whole radicand"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -2357,7 +2357,7 @@
    "skill_id": "MATH-ADV-01",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "For x > 0, which expression is equivalent to (x^9 * x^4) / x^1?",
+   "stem": "For x > 0, which expression is equivalent to (x^9 * x^4) / x?",
    "correct_answer": "A",
    "explanation": "Add exponents in the numerator: x^13. Subtract the denominator's exponent: x^12.",
    "provenance": "original_ai_assisted",
@@ -2372,12 +2372,12 @@
     "A) x^12",
     "B) x^35",
     "C) x^14",
-    "D) x^13/1"
+    "D) x^13"
    ],
    "distractor_rationales": {
     "B": "multiplied the exponents",
     "C": "added the exponent of the denominator",
-    "D": "divided only the exponent"
+    "D": "forgot to subtract the denominator's exponent"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -2497,7 +2497,7 @@
    "skill_id": "MATH-ADV-01",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "For x > 0, which expression is equivalent to (x^8 * x^2) / x^1?",
+   "stem": "For x > 0, which expression is equivalent to (x^8 * x^2) / x?",
    "correct_answer": "A",
    "explanation": "Add exponents in the numerator: x^10. Subtract the denominator's exponent: x^9.",
    "provenance": "original_ai_assisted",
@@ -2512,12 +2512,12 @@
     "A) x^9",
     "B) x^15",
     "C) x^11",
-    "D) x^10/1"
+    "D) x^10"
    ],
    "distractor_rationales": {
     "B": "multiplied the exponents",
     "C": "added the exponent of the denominator",
-    "D": "divided only the exponent"
+    "D": "forgot to subtract the denominator's exponent"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -2637,7 +2637,7 @@
    "skill_id": "MATH-ADV-01",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "For x > 0, which expression is equivalent to (x^7 * x^9) / x^1?",
+   "stem": "For x > 0, which expression is equivalent to (x^7 * x^9) / x?",
    "correct_answer": "D",
    "explanation": "Add exponents in the numerator: x^16. Subtract the denominator's exponent: x^15.",
    "provenance": "original_ai_assisted",
@@ -2651,13 +2651,13 @@
    "options": [
     "A) x^62",
     "B) x^17",
-    "C) x^16/1",
+    "C) x^16",
     "D) x^15"
    ],
    "distractor_rationales": {
     "A": "multiplied the exponents",
     "B": "added the exponent of the denominator",
-    "C": "divided only the exponent"
+    "C": "forgot to subtract the denominator's exponent"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -2686,13 +2686,13 @@
    "options": [
     "A) 5sqrt(3)",
     "B) 25sqrt(3)",
-    "C) 3sqrt(25)",
-    "D) 5 + sqrt(3)"
+    "C) 15sqrt(3)",
+    "D) 5sqrt(75)"
    ],
    "distractor_rationales": {
     "B": "took the square instead of the square root",
-    "C": "swapped the factors",
-    "D": "split a product into a sum"
+    "C": "multiplied the coefficient by the remaining factor",
+    "D": "pulled out the root but left the whole radicand"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -2826,13 +2826,13 @@
    "options": [
     "A) x^5",
     "B) x^12",
-    "C) x^7/5",
+    "C) x^7",
     "D) x^2"
    ],
    "distractor_rationales": {
     "A": "multiplied the exponents",
     "B": "added the exponent of the denominator",
-    "C": "divided only the exponent"
+    "C": "forgot to subtract the denominator's exponent"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -2952,9 +2952,9 @@
    "skill_id": "MATH-ADV-01",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "A common formula for perimeter of a rectangle is P = 2l + 2w. Rewriting it to isolate l, which of these is correct?",
+   "stem": "The perimeter of a rectangle with length l and width w is given by P = 2l + 2w. Which of the following expresses l in terms of the other quantities?",
    "correct_answer": "B",
-   "explanation": "Isolate l by undoing the operations in the reverse order they were applied.",
+   "explanation": "Subtract 2w from both sides, then divide both sides by 2. This gives l = (P - 2w)/2.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -2964,10 +2964,10 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) P - 2w",
-    "B) (P - 2w)/2",
-    "C) (P + 2w)/2",
-    "D) P/2 - w/2"
+    "A) l = P - 2w",
+    "B) l = (P - 2w)/2",
+    "C) l = (P + 2w)/2",
+    "D) l = P/2 - w/2"
    ],
    "distractor_rationales": {
     "A": "algebra slip when isolating the variable",
@@ -3002,12 +3002,12 @@
     "A) x^14",
     "B) x^7",
     "C) x^15",
-    "D) x^11/4"
+    "D) x^11"
    ],
    "distractor_rationales": {
     "A": "multiplied the exponents",
     "C": "added the exponent of the denominator",
-    "D": "divided only the exponent"
+    "D": "forgot to subtract the denominator's exponent"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -3037,12 +3037,12 @@
     "A) x^14",
     "B) x^77",
     "C) x^22",
-    "D) x^18/4"
+    "D) x^18"
    ],
    "distractor_rationales": {
     "B": "multiplied the exponents",
     "C": "added the exponent of the denominator",
-    "D": "divided only the exponent"
+    "D": "forgot to subtract the denominator's exponent"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -3055,29 +3055,29 @@
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "Which expression is equivalent to sqrt(8)?",
-   "correct_answer": "C",
-   "explanation": "8 = 4 * 2, so sqrt(8) = sqrt(4) * sqrt(2) = 2sqrt(2).",
+   "stem": "Which expression is equivalent to (x + 4)(4x + 1)?",
+   "correct_answer": "A",
+   "explanation": "Multiply each pair of terms: the x^2 term is 4, the x term is 17, and the constant is 4.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
-   "estimated_time_seconds": 90,
+   "estimated_time_seconds": 75,
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 4sqrt(2)",
-    "B) 2sqrt(4)",
-    "C) 2sqrt(2)",
-    "D) 2 + sqrt(2)"
+    "A) 4x^2 + 17x + 4",
+    "B) 4x^2 + 5x + 4",
+    "C) 4x^2 + 4",
+    "D) 4x^2 + 17x - 4"
    ],
    "distractor_rationales": {
-    "A": "took the square instead of the square root",
-    "B": "swapped the factors",
-    "D": "split a product into a sum"
+    "B": "added the outer and inner terms' coefficients incorrectly",
+    "C": "dropped the middle term",
+    "D": "sign error on the constant"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -3092,9 +3092,9 @@
    "skill_id": "MATH-ADV-01",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "Which expression is equivalent to (4x + 5)(3x - 8)?",
-   "correct_answer": "C",
-   "explanation": "Multiply each pair of terms: the x^2 term is 12, the x term is -17, and the constant is -40.",
+   "stem": "Which of the following is equivalent to x^2 + 9x + 14?",
+   "correct_answer": "B",
+   "explanation": "Find two numbers with product 14 and sum 9: 2 and 7. So the expression is (x + 2)(x + 7).",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -3104,15 +3104,15 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 12x^2 - 3x - 40",
-    "B) 12x^2 - 40",
-    "C) 12x^2 - 17x - 40",
-    "D) 12x^2 - 17x + 40"
+    "A) (x - 7)(x - 2)",
+    "B) (x + 2)(x + 7)",
+    "C) (x - 7)(x + 2)",
+    "D) (x - 2)(x + 7)"
    ],
    "distractor_rationales": {
-    "A": "added the outer and inner terms' coefficients incorrectly",
-    "B": "dropped the middle term",
-    "D": "sign error on the constant"
+    "A": "flipped both signs",
+    "C": "flipped one sign",
+    "D": "flipped one sign"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -3125,29 +3125,29 @@
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 3,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "Which of the following is equivalent to x^2 + 3x - 28?",
+   "stem": "For x > 0, which expression is equivalent to (x^6 * x^3) / x?",
    "correct_answer": "C",
-   "explanation": "Find two numbers with product -28 and sum 3: 7 and -4. So the expression is (x + 7)(x - 4).",
+   "explanation": "Add exponents in the numerator: x^9. Subtract the denominator's exponent: x^8.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
-   "estimated_time_seconds": 75,
+   "estimated_time_seconds": 90,
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) (x - 7)(x + 4)",
-    "B) (x + 4)(x + 7)",
-    "C) (x - 4)(x + 7)",
-    "D) (x - 7)(x - 4)"
+    "A) x^17",
+    "B) x^10",
+    "C) x^8",
+    "D) x^9"
    ],
    "distractor_rationales": {
-    "A": "flipped both signs",
-    "B": "flipped one sign",
-    "D": "flipped one sign"
+    "A": "multiplied the exponents",
+    "B": "added the exponent of the denominator",
+    "D": "forgot to subtract the denominator's exponent"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -3160,29 +3160,29 @@
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 2,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "(-3x^2 - 1) + (5x^2 + 2x - 2)\n\nWhich expression is equivalent to the given sum?",
+   "stem": "Which expression is equivalent to sqrt(175)?",
    "correct_answer": "A",
-   "explanation": "Combine like terms: add the x^2 coefficients, the x coefficients and the constants.",
+   "explanation": "175 = 25 * 7, so sqrt(175) = sqrt(25) * sqrt(7) = 5sqrt(7).",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
-   "estimated_time_seconds": 75,
+   "estimated_time_seconds": 90,
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 2x^2 + 2x - 3",
-    "B) -8x^2 - 2x + 1",
-    "C) 2x^3 + 2x^2 - 3",
-    "D) 2x^2 - 2x - 3"
+    "A) 5sqrt(7)",
+    "B) 25sqrt(7)",
+    "C) 35sqrt(7)",
+    "D) 5sqrt(175)"
    ],
    "distractor_rationales": {
-    "B": "subtracted the second polynomial",
-    "C": "added the exponents",
-    "D": "sign error on the x terms"
+    "B": "took the square instead of the square root",
+    "C": "multiplied the coefficient by the remaining factor",
+    "D": "pulled out the root but left the whole radicand"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -3195,29 +3195,29 @@
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "For x > 0, which expression is equivalent to (x^3 * x^6) / x^4?",
-   "correct_answer": "A",
-   "explanation": "Add exponents in the numerator: x^9. Subtract the denominator's exponent: x^5.",
+   "stem": "Which expression is equivalent to (x - 6)(5x - 8)?",
+   "correct_answer": "B",
+   "explanation": "Multiply each pair of terms: the x^2 term is 5, the x term is -38, and the constant is 48.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
-   "estimated_time_seconds": 90,
+   "estimated_time_seconds": 75,
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) x^5",
-    "B) x^14",
-    "C) x^13",
-    "D) x^9/4"
+    "A) 5x^2 - 14x + 48",
+    "B) 5x^2 - 38x + 48",
+    "C) 5x^2 + 48",
+    "D) 5x^2 - 38x - 48"
    ],
    "distractor_rationales": {
-    "B": "multiplied the exponents",
-    "C": "added the exponent of the denominator",
-    "D": "divided only the exponent"
+    "A": "added the outer and inner terms' coefficients incorrectly",
+    "C": "dropped the middle term",
+    "D": "sign error on the constant"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -3230,29 +3230,29 @@
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "Which expression is equivalent to sqrt(40)?",
-   "correct_answer": "A",
-   "explanation": "40 = 4 * 10, so sqrt(40) = sqrt(4) * sqrt(10) = 2sqrt(10).",
+   "stem": "Which of the following is equivalent to x^2 + 4x - 5?",
+   "correct_answer": "D",
+   "explanation": "Find two numbers with product -5 and sum 4: 5 and -1. So the expression is (x + 5)(x - 1).",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
-   "estimated_time_seconds": 90,
+   "estimated_time_seconds": 75,
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 2sqrt(10)",
-    "B) 4sqrt(10)",
-    "C) 10sqrt(4)",
-    "D) 2 + sqrt(10)"
+    "A) (x - 5)(x + 1)",
+    "B) (x + 1)(x + 5)",
+    "C) (x - 5)(x - 1)",
+    "D) (x - 1)(x + 5)"
    ],
    "distractor_rationales": {
-    "B": "took the square instead of the square root",
-    "C": "swapped the factors",
-    "D": "split a product into a sum"
+    "A": "flipped both signs",
+    "B": "flipped one sign",
+    "C": "flipped one sign"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -3265,11 +3265,11 @@
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 3,
+   "difficulty_initial": 2,
    "answer_type": "multiple_choice",
-   "stem": "Which expression is equivalent to (2x + 5)(3x + 6)?",
-   "correct_answer": "C",
-   "explanation": "Multiply each pair of terms: the x^2 term is 6, the x term is 27, and the constant is 30.",
+   "stem": "(2x^2 - x - 4) + (-6x^2 + 4x - 6)\n\nWhich expression is equivalent to the given sum?",
+   "correct_answer": "D",
+   "explanation": "Combine like terms: add the x^2 coefficients, the x coefficients and the constants.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -3279,15 +3279,15 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 6x^2 + 11x + 30",
-    "B) 6x^2 + 30",
-    "C) 6x^2 + 27x + 30",
-    "D) 6x^2 + 27x - 30"
+    "A) 8x^2 - 5x + 2",
+    "B) -4x^3 + 3x^2 - 10",
+    "C) -4x^2 - 5x - 10",
+    "D) -4x^2 + 3x - 10"
    ],
    "distractor_rationales": {
-    "A": "added the outer and inner terms' coefficients incorrectly",
-    "B": "dropped the middle term",
-    "D": "sign error on the constant"
+    "A": "subtracted the second polynomial",
+    "B": "added the exponents",
+    "C": "sign error on the x terms"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -3300,29 +3300,29 @@
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 3,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "Which of the following is equivalent to x^2 - 13x + 36?",
-   "correct_answer": "A",
-   "explanation": "Find two numbers with product 36 and sum -13: -4 and -9. So the expression is (x - 4)(x - 9).",
+   "stem": "For x > 0, which expression is equivalent to (x^7 * x^9) / x^3?",
+   "correct_answer": "B",
+   "explanation": "Add exponents in the numerator: x^16. Subtract the denominator's exponent: x^13.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
-   "estimated_time_seconds": 75,
+   "estimated_time_seconds": 90,
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) (x - 9)(x - 4)",
-    "B) (x + 4)(x + 9)",
-    "C) (x - 4)(x + 9)",
-    "D) (x - 9)(x + 4)"
+    "A) x^60",
+    "B) x^13",
+    "C) x^19",
+    "D) x^16"
    ],
    "distractor_rationales": {
-    "B": "flipped both signs",
-    "C": "flipped one sign",
-    "D": "flipped one sign"
+    "A": "multiplied the exponents",
+    "C": "added the exponent of the denominator",
+    "D": "forgot to subtract the denominator's exponent"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -3337,9 +3337,9 @@
    "skill_id": "MATH-ADV-01",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "For x > 0, which expression is equivalent to (x^4 * x^4) / x^1?",
+   "stem": "Which expression is equivalent to sqrt(18)?",
    "correct_answer": "C",
-   "explanation": "Add exponents in the numerator: x^8. Subtract the denominator's exponent: x^7.",
+   "explanation": "18 = 9 * 2, so sqrt(18) = sqrt(9) * sqrt(2) = 3sqrt(2).",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -3349,15 +3349,15 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) x^15",
-    "B) x^9",
-    "C) x^7",
-    "D) x^8/1"
+    "A) 9sqrt(2)",
+    "B) 6sqrt(2)",
+    "C) 3sqrt(2)",
+    "D) 3sqrt(18)"
    ],
    "distractor_rationales": {
-    "A": "multiplied the exponents",
-    "B": "added the exponent of the denominator",
-    "D": "divided only the exponent"
+    "A": "took the square instead of the square root",
+    "B": "multiplied the coefficient by the remaining factor",
+    "D": "pulled out the root but left the whole radicand"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -3372,9 +3372,9 @@
    "skill_id": "MATH-ADV-01",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "Which expression is equivalent to (5x + 5)(5x + 2)?",
+   "stem": "Which expression is equivalent to (x - 1)(5x + 5)?",
    "correct_answer": "C",
-   "explanation": "Multiply each pair of terms: the x^2 term is 25, the x term is 35, and the constant is 10.",
+   "explanation": "Multiply each pair of terms: the x^2 term is 5, the x term is 0, and the constant is -5.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -3384,15 +3384,15 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 25x^2 + 7x + 10",
-    "B) 25x^2 + 10",
-    "C) 25x^2 + 35x + 10",
-    "D) 25x^2 + 35x - 10"
+    "A) 5x^2 + 4x - 5",
+    "B) 5x^2 + 5",
+    "C) 5x^2 - 5",
+    "D) 5x^2 + 10x - 5"
    ],
    "distractor_rationales": {
     "A": "added the outer and inner terms' coefficients incorrectly",
-    "B": "dropped the middle term",
-    "D": "sign error on the constant"
+    "B": "sign error on the constant",
+    "D": "subtracted the cross terms"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -3407,9 +3407,9 @@
    "skill_id": "MATH-ADV-01",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "Which of the following is equivalent to x^2 + x - 12?",
-   "correct_answer": "C",
-   "explanation": "Find two numbers with product -12 and sum 1: -3 and 4. So the expression is (x - 3)(x + 4).",
+   "stem": "Which of the following is equivalent to x^2 + 8x - 9?",
+   "correct_answer": "B",
+   "explanation": "Find two numbers with product -9 and sum 8: 9 and -1. So the expression is (x + 9)(x - 1).",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -3419,14 +3419,14 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) (x - 4)(x + 3)",
-    "B) (x - 4)(x - 3)",
-    "C) (x - 3)(x + 4)",
-    "D) (x + 3)(x + 4)"
+    "A) (x - 9)(x + 1)",
+    "B) (x - 1)(x + 9)",
+    "C) (x + 1)(x + 9)",
+    "D) (x - 9)(x - 1)"
    ],
    "distractor_rationales": {
     "A": "flipped both signs",
-    "B": "flipped one sign",
+    "C": "flipped one sign",
     "D": "flipped one sign"
    },
    "validation_results": {
@@ -3440,29 +3440,29 @@
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 2,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "(5x^2 - 6x + 3) + (-6x^2 + 4x + 5)\n\nWhich expression is equivalent to the given sum?",
-   "correct_answer": "A",
-   "explanation": "Combine like terms: add the x^2 coefficients, the x coefficients and the constants.",
+   "stem": "For x > 0, which expression is equivalent to (x^2 * x^7) / x^3?",
+   "correct_answer": "D",
+   "explanation": "Add exponents in the numerator: x^9. Subtract the denominator's exponent: x^6.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
-   "estimated_time_seconds": 75,
+   "estimated_time_seconds": 90,
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) -x^2 - 2x + 8",
-    "B) 11x^2 - 10x - 2",
-    "C) -x^3 - 2x^2 + 8",
-    "D) -x^2 - 10x + 8"
+    "A) x^11",
+    "B) x^12",
+    "C) x^9",
+    "D) x^6"
    ],
    "distractor_rationales": {
-    "B": "subtracted the second polynomial",
-    "C": "added the exponents",
-    "D": "sign error on the x terms"
+    "A": "multiplied the exponents",
+    "B": "added the exponent of the denominator",
+    "C": "forgot to subtract the denominator's exponent"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -3477,9 +3477,9 @@
    "skill_id": "MATH-ADV-01",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "For x > 0, which expression is equivalent to (x^7 * x^6) / x^4?",
+   "stem": "Which expression is equivalent to sqrt(44)?",
    "correct_answer": "A",
-   "explanation": "Add exponents in the numerator: x^13. Subtract the denominator's exponent: x^9.",
+   "explanation": "44 = 4 * 11, so sqrt(44) = sqrt(4) * sqrt(11) = 2sqrt(11).",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -3489,15 +3489,15 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) x^9",
-    "B) x^38",
-    "C) x^17",
-    "D) x^13/4"
+    "A) 2sqrt(11)",
+    "B) 4sqrt(11)",
+    "C) 22sqrt(11)",
+    "D) 2sqrt(44)"
    ],
    "distractor_rationales": {
-    "B": "multiplied the exponents",
-    "C": "added the exponent of the denominator",
-    "D": "divided only the exponent"
+    "B": "took the square instead of the square root",
+    "C": "multiplied the coefficient by the remaining factor",
+    "D": "pulled out the root but left the whole radicand"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -3505,41 +3505,6 @@
   },
   {
    "question_id": "EX-M-ADV01-0101",
-   "version": 1,
-   "status": "draft",
-   "section": "math",
-   "domain": "Advanced Math",
-   "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 4,
-   "answer_type": "multiple_choice",
-   "stem": "Which expression is equivalent to sqrt(343)?",
-   "correct_answer": "A",
-   "explanation": "343 = 49 * 7, so sqrt(343) = sqrt(49) * sqrt(7) = 7sqrt(7).",
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
-   "author": "Claude (AI-assisted, machine-verified)",
-   "estimated_time_seconds": 90,
-   "created_at": "2026-10-30",
-   "updated_at": "2026-10-30",
-   "tier": "drill",
-   "calculator_allowed": true,
-   "options": [
-    "A) 7sqrt(7)",
-    "B) 49sqrt(7)",
-    "C) 7sqrt(49)",
-    "D) 7 + sqrt(7)"
-   ],
-   "distractor_rationales": {
-    "B": "took the square instead of the square root",
-    "C": "swapped the factors",
-    "D": "split a product into a sum"
-   },
-   "validation_results": {
-    "key_verified_by": "sympy"
-   }
-  },
-  {
-   "question_id": "EX-M-ADV01-0102",
    "version": 1,
    "status": "draft",
    "section": "math",
@@ -3574,7 +3539,7 @@
    }
   },
   {
-   "question_id": "EX-M-ADV01-0103",
+   "question_id": "EX-M-ADV01-0102",
    "version": 1,
    "status": "draft",
    "section": "math",
@@ -3609,7 +3574,7 @@
    }
   },
   {
-   "question_id": "EX-M-ADV01-0104",
+   "question_id": "EX-M-ADV01-0103",
    "version": 1,
    "status": "draft",
    "section": "math",
@@ -3644,7 +3609,7 @@
    }
   },
   {
-   "question_id": "EX-M-ADV01-0105",
+   "question_id": "EX-M-ADV01-0104",
    "version": 1,
    "status": "draft",
    "section": "math",
@@ -3667,19 +3632,19 @@
     "A) x^2",
     "B) x^3",
     "C) x^8",
-    "D) x^5/3"
+    "D) x^5"
    ],
    "distractor_rationales": {
     "B": "multiplied the exponents",
     "C": "added the exponent of the denominator",
-    "D": "divided only the exponent"
+    "D": "forgot to subtract the denominator's exponent"
    },
    "validation_results": {
     "key_verified_by": "sympy"
    }
   },
   {
-   "question_id": "EX-M-ADV01-0106",
+   "question_id": "EX-M-ADV01-0105",
    "version": 1,
    "status": "draft",
    "section": "math",
@@ -3714,7 +3679,7 @@
    }
   },
   {
-   "question_id": "EX-M-ADV01-0107",
+   "question_id": "EX-M-ADV01-0106",
    "version": 1,
    "status": "draft",
    "section": "math",
@@ -3722,7 +3687,7 @@
    "skill_id": "MATH-ADV-01",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "For x > 0, which expression is equivalent to (x^5 * x^5) / x^1?",
+   "stem": "For x > 0, which expression is equivalent to (x^5 * x^5) / x?",
    "correct_answer": "A",
    "explanation": "Add exponents in the numerator: x^10. Subtract the denominator's exponent: x^9.",
    "provenance": "original_ai_assisted",
@@ -3737,19 +3702,19 @@
     "A) x^9",
     "B) x^24",
     "C) x^11",
-    "D) x^10/1"
+    "D) x^10"
    ],
    "distractor_rationales": {
     "B": "multiplied the exponents",
     "C": "added the exponent of the denominator",
-    "D": "divided only the exponent"
+    "D": "forgot to subtract the denominator's exponent"
    },
    "validation_results": {
     "key_verified_by": "sympy"
    }
   },
   {
-   "question_id": "EX-M-ADV01-0108",
+   "question_id": "EX-M-ADV01-0107",
    "version": 1,
    "status": "draft",
    "section": "math",
@@ -3784,7 +3749,7 @@
    }
   },
   {
-   "question_id": "EX-M-ADV01-0109",
+   "question_id": "EX-M-ADV01-0108",
    "version": 1,
    "status": "draft",
    "section": "math",
@@ -3819,7 +3784,7 @@
    }
   },
   {
-   "question_id": "EX-M-ADV01-0110",
+   "question_id": "EX-M-ADV01-0109",
    "version": 1,
    "status": "draft",
    "section": "math",
@@ -3854,7 +3819,7 @@
    }
   },
   {
-   "question_id": "EX-M-ADV01-0111",
+   "question_id": "EX-M-ADV01-0110",
    "version": 1,
    "status": "draft",
    "section": "math",
@@ -3862,9 +3827,9 @@
    "skill_id": "MATH-ADV-01",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "A common formula for area of a triangle is A = (1/2)bh. Rewriting it to isolate h, which of these is correct?",
+   "stem": "The area of a triangle with base b and height h is given by A = (1/2)bh. Which of the following expresses h in terms of the other quantities?",
    "correct_answer": "A",
-   "explanation": "Isolate h by undoing the operations in the reverse order they were applied.",
+   "explanation": "Multiply both sides by 2 to get 2A = bh, then divide both sides by b. This gives h = 2A/b.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -3874,10 +3839,10 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 2A/b",
-    "B) A/(2b)",
-    "C) 2Ab",
-    "D) A/b - 2"
+    "A) h = 2A/b",
+    "B) h = A/(2b)",
+    "C) h = 2Ab",
+    "D) h = A/b - 2"
    ],
    "distractor_rationales": {
     "B": "algebra slip when isolating the variable",
@@ -3889,7 +3854,7 @@
    }
   },
   {
-   "question_id": "EX-M-ADV01-0112",
+   "question_id": "EX-M-ADV01-0111",
    "version": 1,
    "status": "draft",
    "section": "math",
@@ -3912,19 +3877,19 @@
     "A) x^33",
     "B) x^16",
     "C) x^10",
-    "D) x^13/3"
+    "D) x^13"
    ],
    "distractor_rationales": {
     "A": "multiplied the exponents",
     "B": "added the exponent of the denominator",
-    "D": "divided only the exponent"
+    "D": "forgot to subtract the denominator's exponent"
    },
    "validation_results": {
     "key_verified_by": "sympy"
    }
   },
   {
-   "question_id": "EX-M-ADV01-0113",
+   "question_id": "EX-M-ADV01-0112",
    "version": 1,
    "status": "draft",
    "section": "math",
@@ -3945,21 +3910,21 @@
    "calculator_allowed": true,
    "options": [
     "A) 49sqrt(11)",
-    "B) 11sqrt(49)",
-    "C) 7 + sqrt(11)",
+    "B) 77sqrt(11)",
+    "C) 7sqrt(539)",
     "D) 7sqrt(11)"
    ],
    "distractor_rationales": {
     "A": "took the square instead of the square root",
-    "B": "swapped the factors",
-    "C": "split a product into a sum"
+    "B": "multiplied the coefficient by the remaining factor",
+    "C": "pulled out the root but left the whole radicand"
    },
    "validation_results": {
     "key_verified_by": "sympy"
    }
   },
   {
-   "question_id": "EX-M-ADV01-0114",
+   "question_id": "EX-M-ADV01-0113",
    "version": 1,
    "status": "draft",
    "section": "math",
@@ -3994,7 +3959,7 @@
    }
   },
   {
-   "question_id": "EX-M-ADV01-0115",
+   "question_id": "EX-M-ADV01-0114",
    "version": 1,
    "status": "draft",
    "section": "math",
@@ -4029,7 +3994,7 @@
    }
   },
   {
-   "question_id": "EX-M-ADV01-0116",
+   "question_id": "EX-M-ADV01-0115",
    "version": 1,
    "status": "draft",
    "section": "math",
@@ -4064,7 +4029,7 @@
    }
   },
   {
-   "question_id": "EX-M-ADV01-0117",
+   "question_id": "EX-M-ADV01-0116",
    "version": 1,
    "status": "draft",
    "section": "math",
@@ -4087,19 +4052,19 @@
     "A) x^12",
     "B) x^11",
     "C) x^7",
-    "D) x^9/2"
+    "D) x^9"
    ],
    "distractor_rationales": {
     "A": "multiplied the exponents",
     "B": "added the exponent of the denominator",
-    "D": "divided only the exponent"
+    "D": "forgot to subtract the denominator's exponent"
    },
    "validation_results": {
     "key_verified_by": "sympy"
    }
   },
   {
-   "question_id": "EX-M-ADV01-0118",
+   "question_id": "EX-M-ADV01-0117",
    "version": 1,
    "status": "draft",
    "section": "math",
@@ -4134,7 +4099,7 @@
    }
   },
   {
-   "question_id": "EX-M-ADV01-0119",
+   "question_id": "EX-M-ADV01-0118",
    "version": 1,
    "status": "draft",
    "section": "math",
@@ -4169,7 +4134,7 @@
    }
   },
   {
-   "question_id": "EX-M-ADV01-0120",
+   "question_id": "EX-M-ADV01-0119",
    "version": 1,
    "status": "draft",
    "section": "math",
@@ -4204,7 +4169,7 @@
    }
   },
   {
-   "question_id": "EX-M-ADV01-0121",
+   "question_id": "EX-M-ADV01-0120",
    "version": 1,
    "status": "draft",
    "section": "math",
@@ -4226,13 +4191,48 @@
    "options": [
     "A) x^35",
     "B) x^18",
-    "C) x^13/5",
+    "C) x^13",
     "D) x^8"
    ],
    "distractor_rationales": {
     "A": "multiplied the exponents",
     "B": "added the exponent of the denominator",
-    "C": "divided only the exponent"
+    "C": "forgot to subtract the denominator's exponent"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy"
+   }
+  },
+  {
+   "question_id": "EX-M-ADV01-0121",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "Which expression is equivalent to (2x - 2)(2x - 4)?",
+   "correct_answer": "B",
+   "explanation": "Multiply each pair of terms: the x^2 term is 4, the x term is -12, and the constant is 8.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 4x^2 - 6x + 8",
+    "B) 4x^2 - 12x + 8",
+    "C) 4x^2 + 8",
+    "D) 4x^2 - 12x - 8"
+   ],
+   "distractor_rationales": {
+    "A": "added the outer and inner terms' coefficients incorrectly",
+    "C": "dropped the middle term",
+    "D": "sign error on the constant"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -4245,29 +4245,29 @@
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "Which expression is equivalent to sqrt(44)?",
-   "correct_answer": "B",
-   "explanation": "44 = 4 * 11, so sqrt(44) = sqrt(4) * sqrt(11) = 2sqrt(11).",
+   "stem": "Which of the following is equivalent to x^2 - 2x - 35?",
+   "correct_answer": "C",
+   "explanation": "Find two numbers with product -35 and sum -2: 5 and -7. So the expression is (x + 5)(x - 7).",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
-   "estimated_time_seconds": 90,
+   "estimated_time_seconds": 75,
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 4sqrt(11)",
-    "B) 2sqrt(11)",
-    "C) 11sqrt(4)",
-    "D) 2 + sqrt(11)"
+    "A) (x - 5)(x + 7)",
+    "B) (x + 5)(x + 7)",
+    "C) (x - 7)(x + 5)",
+    "D) (x - 7)(x - 5)"
    ],
    "distractor_rationales": {
-    "A": "took the square instead of the square root",
-    "C": "swapped the factors",
-    "D": "split a product into a sum"
+    "A": "flipped both signs",
+    "B": "flipped one sign",
+    "D": "flipped one sign"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -4280,44 +4280,9 @@
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 3,
-   "answer_type": "multiple_choice",
-   "stem": "Which expression is equivalent to (2x - 2)(2x - 3)?",
-   "correct_answer": "D",
-   "explanation": "Multiply each pair of terms: the x^2 term is 4, the x term is -10, and the constant is 6.",
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
-   "author": "Claude (AI-assisted, machine-verified)",
-   "estimated_time_seconds": 75,
-   "created_at": "2026-10-30",
-   "updated_at": "2026-10-30",
-   "tier": "drill",
-   "calculator_allowed": true,
-   "options": [
-    "A) 4x^2 - 5x + 6",
-    "B) 4x^2 + 6",
-    "C) 4x^2 - 10x - 6",
-    "D) 4x^2 - 10x + 6"
-   ],
-   "distractor_rationales": {
-    "A": "added the outer and inner terms' coefficients incorrectly",
-    "B": "dropped the middle term",
-    "C": "sign error on the constant"
-   },
-   "validation_results": {
-    "key_verified_by": "sympy"
-   }
-  },
-  {
-   "question_id": "EX-M-ADV01-0124",
-   "version": 1,
-   "status": "draft",
-   "section": "math",
-   "domain": "Advanced Math",
-   "skill_id": "MATH-ADV-01",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "For x > 0, which expression is equivalent to (x^3 * x^7) / x^1?",
+   "stem": "For x > 0, which expression is equivalent to (x^3 * x^7) / x?",
    "correct_answer": "A",
    "explanation": "Add exponents in the numerator: x^10. Subtract the denominator's exponent: x^9.",
    "provenance": "original_ai_assisted",
@@ -4332,12 +4297,47 @@
     "A) x^9",
     "B) x^20",
     "C) x^11",
-    "D) x^10/1"
+    "D) x^10"
    ],
    "distractor_rationales": {
     "B": "multiplied the exponents",
     "C": "added the exponent of the denominator",
-    "D": "divided only the exponent"
+    "D": "forgot to subtract the denominator's exponent"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy"
+   }
+  },
+  {
+   "question_id": "EX-M-ADV01-0124",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "Which expression is equivalent to (5x + 7)(2x - 6)?",
+   "correct_answer": "A",
+   "explanation": "Multiply each pair of terms: the x^2 term is 10, the x term is -16, and the constant is -42.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 10x^2 - 16x - 42",
+    "B) 10x^2 + x - 42",
+    "C) 10x^2 - 42",
+    "D) 10x^2 - 16x + 42"
+   ],
+   "distractor_rationales": {
+    "B": "added the outer and inner terms' coefficients incorrectly",
+    "C": "dropped the middle term",
+    "D": "sign error on the constant"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -4350,29 +4350,29 @@
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "Which expression is equivalent to sqrt(125)?",
-   "correct_answer": "D",
-   "explanation": "125 = 25 * 5, so sqrt(125) = sqrt(25) * sqrt(5) = 5sqrt(5).",
+   "stem": "Which of the following is equivalent to x^2 + 17x + 72?",
+   "correct_answer": "A",
+   "explanation": "Find two numbers with product 72 and sum 17: 8 and 9. So the expression is (x + 8)(x + 9).",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
-   "estimated_time_seconds": 90,
+   "estimated_time_seconds": 75,
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 25sqrt(5)",
-    "B) 5sqrt(25)",
-    "C) 5 + sqrt(5)",
-    "D) 5sqrt(5)"
+    "A) (x + 8)(x + 9)",
+    "B) (x - 9)(x - 8)",
+    "C) (x - 9)(x + 8)",
+    "D) (x - 8)(x + 9)"
    ],
    "distractor_rationales": {
-    "A": "took the square instead of the square root",
-    "B": "swapped the factors",
-    "C": "split a product into a sum"
+    "B": "flipped both signs",
+    "C": "flipped one sign",
+    "D": "flipped one sign"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -4385,29 +4385,29 @@
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 3,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "Which expression is equivalent to (2x - 6)(x + 8)?",
-   "correct_answer": "A",
-   "explanation": "Multiply each pair of terms: the x^2 term is 2, the x term is 10, and the constant is -48.",
+   "stem": "For x > 0, which expression is equivalent to (x^9 * x^7) / x^3?",
+   "correct_answer": "B",
+   "explanation": "Add exponents in the numerator: x^16. Subtract the denominator's exponent: x^13.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
-   "estimated_time_seconds": 75,
+   "estimated_time_seconds": 90,
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 2x^2 + 10x - 48",
-    "B) 2x^2 + 2x - 48",
-    "C) 2x^2 - 48",
-    "D) 2x^2 + 10x + 48"
+    "A) x^60",
+    "B) x^13",
+    "C) x^19",
+    "D) x^16"
    ],
    "distractor_rationales": {
-    "B": "added the outer and inner terms' coefficients incorrectly",
-    "C": "dropped the middle term",
-    "D": "sign error on the constant"
+    "A": "multiplied the exponents",
+    "C": "added the exponent of the denominator",
+    "D": "forgot to subtract the denominator's exponent"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -4420,29 +4420,29 @@
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 3,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "Which of the following is equivalent to x^2 - 16x + 63?",
-   "correct_answer": "A",
-   "explanation": "Find two numbers with product 63 and sum -16: -9 and -7. So the expression is (x - 9)(x - 7).",
+   "stem": "Which expression is equivalent to sqrt(28)?",
+   "correct_answer": "B",
+   "explanation": "28 = 4 * 7, so sqrt(28) = sqrt(4) * sqrt(7) = 2sqrt(7).",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
-   "estimated_time_seconds": 75,
+   "estimated_time_seconds": 90,
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) (x - 9)(x - 7)",
-    "B) (x + 7)(x + 9)",
-    "C) (x - 9)(x + 7)",
-    "D) (x - 7)(x + 9)"
+    "A) 4sqrt(7)",
+    "B) 2sqrt(7)",
+    "C) 14sqrt(7)",
+    "D) 2sqrt(28)"
    ],
    "distractor_rationales": {
-    "B": "flipped both signs",
-    "C": "flipped one sign",
-    "D": "flipped one sign"
+    "A": "took the square instead of the square root",
+    "C": "multiplied the coefficient by the remaining factor",
+    "D": "pulled out the root but left the whole radicand"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -4455,29 +4455,29 @@
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 2,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "(2x^2 + x + 2) + (5x^2 - x - 2)\n\nWhich expression is equivalent to the given sum?",
+   "stem": "For x not equal to 5, which expression is equivalent to (x^2 - 25) / (x - 5)?",
    "correct_answer": "B",
-   "explanation": "Combine like terms: add the x^2 coefficients, the x coefficients and the constants.",
+   "explanation": "x^2 - 25 = (x - 5)(x + 5). Cancel (x - 5) to get x + 5.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
-   "estimated_time_seconds": 75,
+   "estimated_time_seconds": 90,
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) -3x^2 + 2x + 4",
-    "B) 7x^2",
-    "C) 7x^3",
-    "D) 7x^2 + 2x"
+    "A) x - 5",
+    "B) x + 5",
+    "C) x^2 - 5",
+    "D) x + 25"
    ],
    "distractor_rationales": {
-    "A": "subtracted the second polynomial",
-    "C": "added the exponents",
-    "D": "sign error on the x terms"
+    "A": "sign error in the factorisation",
+    "C": "cancelled incorrectly",
+    "D": "used the constant instead of its root"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -4490,29 +4490,29 @@
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "For x > 0, which expression is equivalent to (x^4 * x^5) / x^1?",
-   "correct_answer": "B",
-   "explanation": "Add exponents in the numerator: x^9. Subtract the denominator's exponent: x^8.",
+   "stem": "Which expression is equivalent to (3x - 4)(2x + 3)?",
+   "correct_answer": "D",
+   "explanation": "Multiply each pair of terms: the x^2 term is 6, the x term is 1, and the constant is -12.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
-   "estimated_time_seconds": 90,
+   "estimated_time_seconds": 75,
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) x^19",
-    "B) x^8",
-    "C) x^10",
-    "D) x^9/1"
+    "A) 6x^2 - x - 12",
+    "B) 6x^2 - 12",
+    "C) 6x^2 + x + 12",
+    "D) 6x^2 + x - 12"
    ],
    "distractor_rationales": {
-    "A": "multiplied the exponents",
-    "C": "added the exponent of the denominator",
-    "D": "divided only the exponent"
+    "A": "added the outer and inner terms' coefficients incorrectly",
+    "B": "dropped the middle term",
+    "C": "sign error on the constant"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -4525,29 +4525,29 @@
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "Which expression is equivalent to sqrt(48)?",
-   "correct_answer": "B",
-   "explanation": "48 = 16 * 3, so sqrt(48) = sqrt(16) * sqrt(3) = 4sqrt(3).",
+   "stem": "Which of the following is equivalent to x^2 + 5x - 14?",
+   "correct_answer": "C",
+   "explanation": "Find two numbers with product -14 and sum 5: 7 and -2. So the expression is (x + 7)(x - 2).",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
-   "estimated_time_seconds": 90,
+   "estimated_time_seconds": 75,
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 16sqrt(3)",
-    "B) 4sqrt(3)",
-    "C) 3sqrt(16)",
-    "D) 4 + sqrt(3)"
+    "A) (x - 7)(x + 2)",
+    "B) (x + 2)(x + 7)",
+    "C) (x - 2)(x + 7)",
+    "D) (x - 7)(x - 2)"
    ],
    "distractor_rationales": {
-    "A": "took the square instead of the square root",
-    "C": "swapped the factors",
-    "D": "split a product into a sum"
+    "A": "flipped both signs",
+    "B": "flipped one sign",
+    "D": "flipped one sign"
    },
    "validation_results": {
     "key_verified_by": "sympy"
@@ -4648,7 +4648,7 @@
    "answer_type": "multiple_choice",
    "stem": "y = x^2 + 8\ny = 6x + 4\n\nHow many distinct solutions (x, y) does the given system of equations have?",
    "correct_answer": "A",
-   "explanation": "Set x^2 + 8 = 6x + 4, i.e. x^2 - 6x + (4) = 0. The discriminant is 20, so there are 2 real solutions.",
+   "explanation": "Set x^2 + 8 = 6x + 4, i.e. x^2 - 6x + 4 = 0. The discriminant is 6^2 - 4(4) = 20, so there are 2 real solutions.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -4875,7 +4875,7 @@
    "answer_type": "multiple_choice",
    "stem": "y = x^2 + 1\ny = 2x + 11\n\nHow many distinct solutions (x, y) does the given system of equations have?",
    "correct_answer": "A",
-   "explanation": "Set x^2 + 1 = 2x + 11, i.e. x^2 - 2x + (-10) = 0. The discriminant is 44, so there are 2 real solutions.",
+   "explanation": "Set x^2 + 1 = 2x + 11, i.e. x^2 - 2x - 10 = 0. The discriminant is 2^2 - 4(-10) = 44, so there are 2 real solutions.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -4974,7 +4974,7 @@
    "answer_type": "multiple_choice",
    "stem": "x^2 + 15x + 56 = 0\n\nWhat is the larger solution of the given equation?",
    "correct_answer": "A",
-   "explanation": "Factor: (x - -8)(x - -7) = 0, so the solutions are -8 and -7; the larger solution is -7.",
+   "explanation": "Factor: (x + 8)(x + 7) = 0, so the solutions are -8 and -7; the larger solution is -7.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -5110,7 +5110,7 @@
    "answer_type": "multiple_choice",
    "stem": "y = x^2 + 1\ny = 4x + 7\n\nHow many distinct solutions (x, y) does the given system of equations have?",
    "correct_answer": "D",
-   "explanation": "Set x^2 + 1 = 4x + 7, i.e. x^2 - 4x + (-6) = 0. The discriminant is 40, so there are 2 real solutions.",
+   "explanation": "Set x^2 + 1 = 4x + 7, i.e. x^2 - 4x - 6 = 0. The discriminant is 4^2 - 4(-6) = 40, so there are 2 real solutions.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -5317,7 +5317,7 @@
    "answer_type": "multiple_choice",
    "stem": "y = x^2 - 3\ny = x + 7\n\nHow many distinct solutions (x, y) does the given system of equations have?",
    "correct_answer": "B",
-   "explanation": "Set x^2 - 3 = 1x + 7, i.e. x^2 - 1x + (-10) = 0. The discriminant is 41, so there are 2 real solutions.",
+   "explanation": "Set x^2 - 3 = x + 7, i.e. x^2 - x - 10 = 0. The discriminant is 1^2 - 4(-10) = 41, so there are 2 real solutions.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -5380,7 +5380,7 @@
    "answer_type": "student_produced_response",
    "stem": "x^2 + 11x + 24 = 0\n\nWhat is the sum of the solutions of the given equation?",
    "correct_answer": "-11",
-   "explanation": "Factor: (x - -8)(x - -3) = 0, so the solutions are -8 and -3; the sum of the solutions is -11.",
+   "explanation": "Factor: (x + 8)(x + 3) = 0, so the solutions are -8 and -3; the sum of the solutions is -11.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -5500,7 +5500,7 @@
    "answer_type": "multiple_choice",
    "stem": "y = x^2 + 2\ny = 2x + 11\n\nHow many distinct solutions (x, y) does the given system of equations have?",
    "correct_answer": "A",
-   "explanation": "Set x^2 + 2 = 2x + 11, i.e. x^2 - 2x + (-9) = 0. The discriminant is 40, so there are 2 real solutions.",
+   "explanation": "Set x^2 + 2 = 2x + 11, i.e. x^2 - 2x - 9 = 0. The discriminant is 2^2 - 4(-9) = 40, so there are 2 real solutions.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -5571,7 +5571,7 @@
    "answer_type": "student_produced_response",
    "stem": "x^2 + 4x - 12 = 0\n\nWhat is the larger solution of the given equation?",
    "correct_answer": "2",
-   "explanation": "Factor: (x - -6)(x - 2) = 0, so the solutions are -6 and 2; the larger solution is 2.",
+   "explanation": "Factor: (x + 6)(x - 2) = 0, so the solutions are -6 and 2; the larger solution is 2.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -5671,7 +5671,7 @@
    "answer_type": "multiple_choice",
    "stem": "y = x^2 + 7\ny = 2x + 4\n\nHow many distinct solutions (x, y) does the given system of equations have?",
    "correct_answer": "A",
-   "explanation": "Set x^2 + 7 = 2x + 4, i.e. x^2 - 2x + (3) = 0. The discriminant is -8, so there are 0 real solutions.",
+   "explanation": "Set x^2 + 7 = 2x + 4, i.e. x^2 - 2x + 3 = 0. The discriminant is 2^2 - 4(3) = -8, so there are 0 real solutions.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -5734,7 +5734,7 @@
    "answer_type": "multiple_choice",
    "stem": "x^2 + 9x + 8 = 0\n\nWhat is the product of the solutions of the given equation?",
    "correct_answer": "B",
-   "explanation": "Factor: (x - -1)(x - -8) = 0, so the solutions are -1 and -8; the product of the solutions is 8.",
+   "explanation": "Factor: (x + 1)(x + 8) = 0, so the solutions are -1 and -8; the product of the solutions is 8.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -5878,7 +5878,7 @@
    "answer_type": "multiple_choice",
    "stem": "y = x^2 + 7\ny = 2x + 8\n\nHow many distinct solutions (x, y) does the given system of equations have?",
    "correct_answer": "A",
-   "explanation": "Set x^2 + 7 = 2x + 8, i.e. x^2 - 2x + (-1) = 0. The discriminant is 8, so there are 2 real solutions.",
+   "explanation": "Set x^2 + 7 = 2x + 8, i.e. x^2 - 2x - 1 = 0. The discriminant is 2^2 - 4(-1) = 8, so there are 2 real solutions.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -6041,7 +6041,7 @@
    "answer_type": "multiple_choice",
    "stem": "y = x^2 + 1\ny = x + 7\n\nHow many distinct solutions (x, y) does the given system of equations have?",
    "correct_answer": "B",
-   "explanation": "Set x^2 + 1 = 1x + 7, i.e. x^2 - 1x + (-6) = 0. The discriminant is 25, so there are 2 real solutions.",
+   "explanation": "Set x^2 + 1 = x + 7, i.e. x^2 - x - 6 = 0. The discriminant is 1^2 - 4(-6) = 25, so there are 2 real solutions.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -6148,7 +6148,7 @@
    "answer_type": "student_produced_response",
    "stem": "x^2 + 10x + 16 = 0\n\nWhat is the smaller solution of the given equation?",
    "correct_answer": "-8",
-   "explanation": "Factor: (x - -2)(x - -8) = 0, so the solutions are -2 and -8; the smaller solution is -8.",
+   "explanation": "Factor: (x + 2)(x + 8) = 0, so the solutions are -2 and -8; the smaller solution is -8.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -6268,7 +6268,7 @@
    "answer_type": "multiple_choice",
    "stem": "y = x^2 - 6\ny = 5x + 11\n\nHow many distinct solutions (x, y) does the given system of equations have?",
    "correct_answer": "D",
-   "explanation": "Set x^2 - 6 = 5x + 11, i.e. x^2 - 5x + (-17) = 0. The discriminant is 93, so there are 2 real solutions.",
+   "explanation": "Set x^2 - 6 = 5x + 11, i.e. x^2 - 5x - 17 = 0. The discriminant is 5^2 - 4(-17) = 93, so there are 2 real solutions.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -6387,7 +6387,7 @@
    "answer_type": "multiple_choice",
    "stem": "y = x^2 + 4\ny = 4x + 5\n\nHow many distinct solutions (x, y) does the given system of equations have?",
    "correct_answer": "A",
-   "explanation": "Set x^2 + 4 = 4x + 5, i.e. x^2 - 4x + (-1) = 0. The discriminant is 20, so there are 2 real solutions.",
+   "explanation": "Set x^2 + 4 = 4x + 5, i.e. x^2 - 4x - 1 = 0. The discriminant is 4^2 - 4(-1) = 20, so there are 2 real solutions.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -6450,7 +6450,7 @@
    "answer_type": "student_produced_response",
    "stem": "x^2 + 3x - 10 = 0\n\nWhat is the larger solution of the given equation?",
    "correct_answer": "2",
-   "explanation": "Factor: (x - -5)(x - 2) = 0, so the solutions are -5 and 2; the larger solution is 2.",
+   "explanation": "Factor: (x + 5)(x - 2) = 0, so the solutions are -5 and 2; the larger solution is 2.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -6570,7 +6570,7 @@
    "answer_type": "multiple_choice",
    "stem": "y = x^2 + 6\ny = x + 11\n\nHow many distinct solutions (x, y) does the given system of equations have?",
    "correct_answer": "D",
-   "explanation": "Set x^2 + 6 = 1x + 11, i.e. x^2 - 1x + (-5) = 0. The discriminant is 21, so there are 2 real solutions.",
+   "explanation": "Set x^2 + 6 = x + 11, i.e. x^2 - x - 5 = 0. The discriminant is 1^2 - 4(-5) = 21, so there are 2 real solutions.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -6677,7 +6677,7 @@
    "answer_type": "student_produced_response",
    "stem": "x^2 + 11x + 28 = 0\n\nWhat is the product of the solutions of the given equation?",
    "correct_answer": "28",
-   "explanation": "Factor: (x - -4)(x - -7) = 0, so the solutions are -4 and -7; the product of the solutions is 28.",
+   "explanation": "Factor: (x + 4)(x + 7) = 0, so the solutions are -4 and -7; the product of the solutions is 28.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -6797,7 +6797,7 @@
    "answer_type": "multiple_choice",
    "stem": "y = x^2 - 5\ny = 3x + 12\n\nHow many distinct solutions (x, y) does the given system of equations have?",
    "correct_answer": "A",
-   "explanation": "Set x^2 - 5 = 3x + 12, i.e. x^2 - 3x + (-17) = 0. The discriminant is 77, so there are 2 real solutions.",
+   "explanation": "Set x^2 - 5 = 3x + 12, i.e. x^2 - 3x - 17 = 0. The discriminant is 3^2 - 4(-17) = 77, so there are 2 real solutions.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -6952,7 +6952,7 @@
    "answer_type": "multiple_choice",
    "stem": "y = x^2 + 2\ny = 6x + 9\n\nHow many distinct solutions (x, y) does the given system of equations have?",
    "correct_answer": "A",
-   "explanation": "Set x^2 + 2 = 6x + 9, i.e. x^2 - 6x + (-7) = 0. The discriminant is 64, so there are 2 real solutions.",
+   "explanation": "Set x^2 + 2 = 6x + 9, i.e. x^2 - 6x - 7 = 0. The discriminant is 6^2 - 4(-7) = 64, so there are 2 real solutions.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -7059,7 +7059,7 @@
    "answer_type": "multiple_choice",
    "stem": "x^2 + 9x + 20 = 0\n\nWhat is the smaller solution of the given equation?",
    "correct_answer": "D",
-   "explanation": "Factor: (x - -5)(x - -4) = 0, so the solutions are -5 and -4; the smaller solution is -5.",
+   "explanation": "Factor: (x + 5)(x + 4) = 0, so the solutions are -5 and -4; the smaller solution is -5.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -7151,7 +7151,7 @@
    "answer_type": "multiple_choice",
    "stem": "y = x^2 - 2\ny = 6x + 8\n\nHow many distinct solutions (x, y) does the given system of equations have?",
    "correct_answer": "C",
-   "explanation": "Set x^2 - 2 = 6x + 8, i.e. x^2 - 6x + (-10) = 0. The discriminant is 76, so there are 2 real solutions.",
+   "explanation": "Set x^2 - 2 = 6x + 8, i.e. x^2 - 6x - 10 = 0. The discriminant is 6^2 - 4(-10) = 76, so there are 2 real solutions.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -7214,7 +7214,7 @@
    "answer_type": "multiple_choice",
    "stem": "x^2 - 2x - 24 = 0\n\nWhat is the product of the solutions of the given equation?",
    "correct_answer": "D",
-   "explanation": "Factor: (x - -4)(x - 6) = 0, so the solutions are -4 and 6; the product of the solutions is -24.",
+   "explanation": "Factor: (x + 4)(x - 6) = 0, so the solutions are -4 and 6; the product of the solutions is -24.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -7342,7 +7342,7 @@
    "answer_type": "multiple_choice",
    "stem": "y = x^2 - 1\ny = 3x + 12\n\nHow many distinct solutions (x, y) does the given system of equations have?",
    "correct_answer": "B",
-   "explanation": "Set x^2 - 1 = 3x + 12, i.e. x^2 - 3x + (-13) = 0. The discriminant is 61, so there are 2 real solutions.",
+   "explanation": "Set x^2 - 1 = 3x + 12, i.e. x^2 - 3x - 13 = 0. The discriminant is 3^2 - 4(-13) = 61, so there are 2 real solutions.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -7405,7 +7405,7 @@
    "answer_type": "multiple_choice",
    "stem": "x^2 + 5x - 36 = 0\n\nWhat is the product of the solutions of the given equation?",
    "correct_answer": "C",
-   "explanation": "Factor: (x - -9)(x - 4) = 0, so the solutions are -9 and 4; the product of the solutions is -36.",
+   "explanation": "Factor: (x + 9)(x - 4) = 0, so the solutions are -9 and 4; the product of the solutions is -36.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -7533,7 +7533,7 @@
    "answer_type": "multiple_choice",
    "stem": "y = x^2 + 7\ny = 3x + 5\n\nHow many distinct solutions (x, y) does the given system of equations have?",
    "correct_answer": "B",
-   "explanation": "Set x^2 + 7 = 3x + 5, i.e. x^2 - 3x + (2) = 0. The discriminant is 1, so there are 2 real solutions.",
+   "explanation": "Set x^2 + 7 = 3x + 5, i.e. x^2 - 3x + 2 = 0. The discriminant is 3^2 - 4(2) = 1, so there are 2 real solutions.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -7596,7 +7596,7 @@
    "answer_type": "student_produced_response",
    "stem": "x^2 + 8x - 9 = 0\n\nWhat is the product of the solutions of the given equation?",
    "correct_answer": "-9",
-   "explanation": "Factor: (x - 1)(x - -9) = 0, so the solutions are 1 and -9; the product of the solutions is -9.",
+   "explanation": "Factor: (x - 1)(x + 9) = 0, so the solutions are 1 and -9; the product of the solutions is -9.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -7724,7 +7724,7 @@
    "answer_type": "multiple_choice",
    "stem": "y = x^2 - 3\ny = 4x + 7\n\nHow many distinct solutions (x, y) does the given system of equations have?",
    "correct_answer": "B",
-   "explanation": "Set x^2 - 3 = 4x + 7, i.e. x^2 - 4x + (-10) = 0. The discriminant is 56, so there are 2 real solutions.",
+   "explanation": "Set x^2 - 3 = 4x + 7, i.e. x^2 - 4x - 10 = 0. The discriminant is 4^2 - 4(-10) = 56, so there are 2 real solutions.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -7795,7 +7795,7 @@
    "answer_type": "multiple_choice",
    "stem": "x^2 + 4x - 32 = 0\n\nWhat is the product of the solutions of the given equation?",
    "correct_answer": "B",
-   "explanation": "Factor: (x - -8)(x - 4) = 0, so the solutions are -8 and 4; the product of the solutions is -32.",
+   "explanation": "Factor: (x + 8)(x - 4) = 0, so the solutions are -8 and 4; the product of the solutions is -32.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -7895,7 +7895,7 @@
    "answer_type": "multiple_choice",
    "stem": "y = x^2 - 8\ny = 3x + 1\n\nHow many distinct solutions (x, y) does the given system of equations have?",
    "correct_answer": "D",
-   "explanation": "Set x^2 - 8 = 3x + 1, i.e. x^2 - 3x + (-9) = 0. The discriminant is 45, so there are 2 real solutions.",
+   "explanation": "Set x^2 - 8 = 3x + 1, i.e. x^2 - 3x - 9 = 0. The discriminant is 3^2 - 4(-9) = 45, so there are 2 real solutions.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -7958,7 +7958,7 @@
    "answer_type": "multiple_choice",
    "stem": "x^2 + 13x + 40 = 0\n\nWhat is the product of the solutions of the given equation?",
    "correct_answer": "B",
-   "explanation": "Factor: (x - -5)(x - -8) = 0, so the solutions are -5 and -8; the product of the solutions is 40.",
+   "explanation": "Factor: (x + 5)(x + 8) = 0, so the solutions are -5 and -8; the product of the solutions is 40.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -8058,7 +8058,7 @@
    "answer_type": "multiple_choice",
    "stem": "y = x^2 + 1\ny = 6x + 8\n\nHow many distinct solutions (x, y) does the given system of equations have?",
    "correct_answer": "B",
-   "explanation": "Set x^2 + 1 = 6x + 8, i.e. x^2 - 6x + (-7) = 0. The discriminant is 64, so there are 2 real solutions.",
+   "explanation": "Set x^2 + 1 = 6x + 8, i.e. x^2 - 6x - 7 = 0. The discriminant is 6^2 - 4(-7) = 64, so there are 2 real solutions.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -8121,7 +8121,7 @@
    "answer_type": "student_produced_response",
    "stem": "x^2 + 3x - 54 = 0\n\nWhat is the product of the solutions of the given equation?",
    "correct_answer": "-54",
-   "explanation": "Factor: (x - -9)(x - 6) = 0, so the solutions are -9 and 6; the product of the solutions is -54.",
+   "explanation": "Factor: (x + 9)(x - 6) = 0, so the solutions are -9 and 6; the product of the solutions is -54.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -8177,7 +8177,7 @@
    "answer_type": "multiple_choice",
    "stem": "y = x^2 + 1\ny = 2x + 6\n\nHow many distinct solutions (x, y) does the given system of equations have?",
    "correct_answer": "B",
-   "explanation": "Set x^2 + 1 = 2x + 6, i.e. x^2 - 2x + (-5) = 0. The discriminant is 24, so there are 2 real solutions.",
+   "explanation": "Set x^2 + 1 = 2x + 6, i.e. x^2 - 2x - 5 = 0. The discriminant is 2^2 - 4(-5) = 24, so there are 2 real solutions.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -8240,7 +8240,7 @@
    "answer_type": "multiple_choice",
    "stem": "x^2 + 2x - 48 = 0\n\nWhat is the sum of the solutions of the given equation?",
    "correct_answer": "C",
-   "explanation": "Factor: (x - -8)(x - 6) = 0, so the solutions are -8 and 6; the sum of the solutions is -2.",
+   "explanation": "Factor: (x + 8)(x - 6) = 0, so the solutions are -8 and 6; the sum of the solutions is -2.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -8302,9 +8302,9 @@
    "skill_id": "MATH-ADV-02",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "y = x^2 + 0\ny = 5x + 2\n\nHow many distinct solutions (x, y) does the given system of equations have?",
+   "stem": "y = x^2\ny = 5x + 2\n\nHow many distinct solutions (x, y) does the given system of equations have?",
    "correct_answer": "D",
-   "explanation": "Set x^2 + 0 = 5x + 2, i.e. x^2 - 5x + (-2) = 0. The discriminant is 33, so there are 2 real solutions.",
+   "explanation": "Set x^2 = 5x + 2, i.e. x^2 - 5x - 2 = 0. The discriminant is 5^2 - 4(-2) = 33, so there are 2 real solutions.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -8367,7 +8367,7 @@
    "answer_type": "multiple_choice",
    "stem": "x^2 - 8x - 9 = 0\n\nWhat is the sum of the solutions of the given equation?",
    "correct_answer": "D",
-   "explanation": "Factor: (x - -1)(x - 9) = 0, so the solutions are -1 and 9; the sum of the solutions is 8.",
+   "explanation": "Factor: (x + 1)(x - 9) = 0, so the solutions are -1 and 9; the sum of the solutions is 8.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -8503,7 +8503,7 @@
    "answer_type": "multiple_choice",
    "stem": "y = x^2 - 6\ny = 6x + 9\n\nHow many distinct solutions (x, y) does the given system of equations have?",
    "correct_answer": "C",
-   "explanation": "Set x^2 - 6 = 6x + 9, i.e. x^2 - 6x + (-15) = 0. The discriminant is 96, so there are 2 real solutions.",
+   "explanation": "Set x^2 - 6 = 6x + 9, i.e. x^2 - 6x - 15 = 0. The discriminant is 6^2 - 4(-15) = 96, so there are 2 real solutions.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -8566,7 +8566,7 @@
    "answer_type": "multiple_choice",
    "stem": "x^2 - 49 = 0\n\nWhat is the sum of the solutions of the given equation?",
    "correct_answer": "B",
-   "explanation": "Factor: (x - -7)(x - 7) = 0, so the solutions are -7 and 7; the sum of the solutions is 0.",
+   "explanation": "Factor: (x + 7)(x - 7) = 0, so the solutions are -7 and 7; the sum of the solutions is 0.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -8694,7 +8694,7 @@
    "answer_type": "multiple_choice",
    "stem": "y = x^2 - 8\ny = 4x + 7\n\nHow many distinct solutions (x, y) does the given system of equations have?",
    "correct_answer": "D",
-   "explanation": "Set x^2 - 8 = 4x + 7, i.e. x^2 - 4x + (-15) = 0. The discriminant is 76, so there are 2 real solutions.",
+   "explanation": "Set x^2 - 8 = 4x + 7, i.e. x^2 - 4x - 15 = 0. The discriminant is 4^2 - 4(-15) = 76, so there are 2 real solutions.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -8847,9 +8847,9 @@
    "skill_id": "MATH-ADV-02",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "y = x^2 + 0\ny = 4x + 4\n\nHow many distinct solutions (x, y) does the given system of equations have?",
+   "stem": "y = x^2\ny = 4x + 4\n\nHow many distinct solutions (x, y) does the given system of equations have?",
    "correct_answer": "D",
-   "explanation": "Set x^2 + 0 = 4x + 4, i.e. x^2 - 4x + (-4) = 0. The discriminant is 32, so there are 2 real solutions.",
+   "explanation": "Set x^2 = 4x + 4, i.e. x^2 - 4x - 4 = 0. The discriminant is 4^2 - 4(-4) = 32, so there are 2 real solutions.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -8940,7 +8940,7 @@
    "answer_type": "multiple_choice",
    "stem": "y = x^2 - 1\ny = x + 5\n\nHow many distinct solutions (x, y) does the given system of equations have?",
    "correct_answer": "C",
-   "explanation": "Set x^2 - 1 = 1x + 5, i.e. x^2 - 1x + (-6) = 0. The discriminant is 25, so there are 2 real solutions.",
+   "explanation": "Set x^2 - 1 = x + 5, i.e. x^2 - x - 6 = 0. The discriminant is 1^2 - 4(-6) = 25, so there are 2 real solutions.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",

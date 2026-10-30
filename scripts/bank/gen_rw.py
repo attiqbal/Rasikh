@@ -18,6 +18,7 @@ import rw_b4  # noqa: E402
 import rw_cas1  # noqa: E402
 import rw_eoi1  # noqa: E402
 import rw_iai3_fix  # noqa: E402
+import rw_long1  # noqa: E402
 import rw_pass1  # noqa: E402
 import rw_pass2  # noqa: E402
 import rw_sec1  # noqa: E402
@@ -45,6 +46,8 @@ def build() -> dict[str, list[dict]]:
         rw_b2b.cas2(), rw_b2c.cas3(), rw_b2b.iai1(), rw_b2c.iai2(), rw_b2c.iai3(), rw_b2b.iai4(),
         # batch 3
         rw_b3a.sec1(), rw_b3a.sec2(), rw_b3b.eoi1(), rw_b3b.cas1(),
+        # long-passage items
+        rw_long1.func(), rw_long1.evidence(), rw_long1.detail(), rw_long1.inference(),
         # batch 4
         rw_b4.iai4(), rw_b4.iai1(), rw_b4.cas2(), rw_b4.iai2(), rw_b4.iai3(), rw_b4.cas3(),
     ]
