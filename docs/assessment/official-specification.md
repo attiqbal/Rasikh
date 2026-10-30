@@ -27,6 +27,13 @@ Source: https://satsuite.collegeboard.org/sat/whats-on-the-test/math/overview
 
 Each Math module mixes all four domains, ordered easiest to hardest. About 30% of questions are in context (science, social studies, real-world). The page does not say whether the counts are per module or per test; treat as UNVERIFIED until confirmed.
 
+## Which format to build
+Build the adaptive Digital SAT (Bluebook): 98 questions, 134 minutes, 32 and 35 minute modules. The practice-test PDFs supplied on 2026-10-30 are the non-adaptive paper form of the same content (R&W 2 x 33 questions at 39 min, Math 2 x 27 at 43 min, 120 questions). Their counts and timings must not be used for the simulator. They also confirm, for that form: calculator permitted on all Math questions, a reference sheet is provided, and R&W questions are four-option multiple choice.
+The earlier pencil-and-paper SAT (pre-digital) is out of scope.
+
+## Tools (from the College Board assessment framework)
+Built-in Desmos calculator (scientific and graphing) for the whole Math section; a list of common formulas is available. Desmos licensing for Examutor is still open.
+
 ## NOT yet verified (must resolve before the simulator is built)
 - Score scale (400-1600, 200-800 sections): not on the fetched pages; confirm on the score-report page.
 - Share of student-produced responses.

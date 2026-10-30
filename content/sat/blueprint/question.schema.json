@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Examutor question item",
+  "type": "object",
+  "required": [
+    "question_id",
+    "version",
+    "status",
+    "section",
+    "domain",
+    "skill_id",
+    "difficulty_initial",
+    "answer_type",
+    "stem",
+    "correct_answer",
+    "explanation",
+    "provenance",
+    "copyright_declaration",
+    "author"
+  ],
+  "properties": {
+    "question_id": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "review",
+        "approved",
+        "retired"
+      ]
+    },
+    "section": {
+      "enum": [
+        "reading_writing",
+        "math"
+      ]
+    },
+    "domain": {
+      "type": "string"
+    },
+    "skill_id": {
+      "type": "string"
+    },
+    "difficulty_initial": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 7,
+      "description": "author's estimate on the same 1-7 band scale as the blueprint; not calibrated"
+    },
+    "answer_type": {
+      "enum": [
+        "multiple_choice",
+        "student_produced_response"
+      ]
+    },
+    "stimulus": {
+      "type": "string"
+    },
+    "stem": {
+      "type": "string"
+    },
+    "options": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      }
+    },
+    "correct_answer": {
+      "type": "string"
+    },
+    "accepted_answers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "equivalent forms for student_produced_response"
+    },
+    "explanation": {
+      "type": "string"
+    },
+    "distractor_rationales": {
+      "type": "object"
+    },
+    "figure": {
+      "type": "object",
+      "properties": {
+        "asset": {
+          "type": "string"
+        },
+        "alt_text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "asset",
+        "alt_text"
+      ]
+    },
+    "calculator_allowed": {
+      "type": "boolean"
+    },
+    "estimated_time_seconds": {
+      "type": "integer"
+    },
+    "prerequisites": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "passage_id": {
+      "type": "string"
+    },
+    "author": {
+      "type": "string"
+    },
+    "reviewer": {
+      "type": "string"
+    },
+    "second_reviewer": {
+      "type": "string"
+    },
+    "provenance": {
+      "enum": [
+        "original_human",
+        "original_ai_assisted",
+        "licensed_open"
+      ]
+    },
+    "license_source": {
+      "type": "string",
+      "description": "required id in source_register.json when provenance is licensed_open"
+    },
+    "copyright_declaration": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "updated_at": {
+      "type": "string"
+    },
+    "validation_results": {
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "answer_type": {
+            "const": "multiple_choice"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "options"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "answer_type": {
+            "const": "student_produced_response"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "accepted_answers"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "provenance": {
+            "const": "licensed_open"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "license_source"
+        ]
+      }
+    }
+  ]
+}

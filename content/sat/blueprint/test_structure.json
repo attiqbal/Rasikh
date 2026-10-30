@@ -1,0 +1,111 @@
+{
+  "spec_version": "cb-2026-10-30",
+  "accessed": "2026-10-30",
+  "verified": true,
+  "sources": [
+    "https://satsuite.collegeboard.org/sat/whats-on-the-test/structure",
+    "https://satsuite.collegeboard.org/sat/whats-on-the-test/math/overview",
+    "https://satsuite.collegeboard.org/media/pdf/assessment-framework-for-digital-sat-suite.pdf"
+  ],
+  "sections": [
+    {
+      "section": "reading_writing",
+      "minutes": 64,
+      "modules": 2,
+      "minutes_per_module": 32,
+      "questions": 54,
+      "domains": [
+        "Information and Ideas",
+        "Craft and Structure",
+        "Expression of Ideas",
+        "Standard English Conventions"
+      ],
+      "domain_counts": "not published on the pages fetched; verify"
+    },
+    {
+      "section": "math",
+      "minutes": 70,
+      "modules": 2,
+      "minutes_per_module": 35,
+      "questions": 44,
+      "domains": [
+        "Algebra",
+        "Advanced Math",
+        "Problem-Solving and Data Analysis",
+        "Geometry and Trigonometry"
+      ],
+      "domain_counts": {
+        "Algebra": "13-15",
+        "Advanced Math": "13-15",
+        "Problem-Solving and Data Analysis": "5-7",
+        "Geometry and Trigonometry": "5-7"
+      },
+      "domain_counts_scope": "UNVERIFIED: per test or per module"
+    }
+  ],
+  "break_minutes": 10,
+  "total_minutes": 134,
+  "total_questions": 98,
+  "adaptive": {
+    "type": "multistage",
+    "module1": "broad mix of easy, medium and hard across all four domains",
+    "module2": "one of two modules (higher or lower difficulty) chosen from Module 1 performance",
+    "official_routing_thresholds": "not public; Examutor uses its own labelled policy",
+    "official_note": "the break point is near the median section score (about half of students per path)"
+  },
+  "formats": {
+    "multiple_choice": "four options",
+    "student_produced_response": "Math only; typed answer, validated and previewed",
+    "spr_share": "not published on the pages fetched"
+  },
+  "tools": {
+    "calculator": "built-in Desmos, scientific and graphing, whole Math section",
+    "reference_sheet": "common formulas available in Math"
+  },
+  "text_complexity_bands": [
+    "grades 6-8",
+    "grades 9-11",
+    "grades 12-14"
+  ],
+  "passage_domains": [
+    "literature",
+    "history/social studies",
+    "humanities",
+    "science"
+  ],
+  "question_arrangement": "questions of similar skill are grouped and ordered easiest to hardest within a module; about 30% of Math questions are in context",
+  "paper_format_reference": {
+    "note": "The 'digital SAT in nondigital format' practice tests (Practice Tests 4-9, supplied by the owner) are a non-adaptive paper form of the same content. Do NOT use these numbers for the adaptive simulator.",
+    "reading_writing": {
+      "modules": 2,
+      "questions_per_module": 33,
+      "minutes_per_module": 39
+    },
+    "math": {
+      "modules": 2,
+      "questions_per_module": 27,
+      "minutes_per_module": 43
+    },
+    "break_minutes": 10,
+    "total_questions": 120,
+    "calculator": "permitted for all Math questions",
+    "reference_sheet": "provided",
+    "source_files": [
+      "sat-practice-test-4-digital.pdf",
+      "sat-practice-test-5-digital.pdf",
+      "sat-practice-test-6-digital.pdf",
+      "sat-practice-test-7-digital.pdf",
+      "sat-practice-test-8-digital.pdf",
+      "sat-practice-test-9-digital.pdf"
+    ],
+    "handling": "College Board copyrighted ('Unauthorized copying or reuse of any part of this page is illegal'). Aggregate structure only; no question text stored in this repo."
+  },
+  "unverified": [
+    "score scale",
+    "domain shares for Reading and Writing",
+    "SPR share (a quick count from the practice PDFs was unreliable)",
+    "word counts of passages",
+    "unscored pretest items in the adaptive test",
+    "break rules"
+  ]
+}
