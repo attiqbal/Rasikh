@@ -18,3 +18,6 @@ Source: https://satsuite.collegeboard.org/scores/what-scores-mean/how-scores-cal
 - Every scoring method is versioned and stored with each report; every change ships with fixture tests.
 - Practice adaptation and exam-module routing stay separate code paths.
 - Unscored pretest items are modelled in Examutor's mock exams as "field-test" items: delivered, recorded for statistics, excluded from the score.
+
+## Design
+How Examutor marks, routes and (later) estimates scores, with the validation gates and calibration plan: `docs/assessment/SCORING_MODEL.md`.
