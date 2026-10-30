@@ -34,6 +34,9 @@ def test_structure_matches_verified_totals() -> None:
     assert st["total_questions"] == 98 and st["total_minutes"] == 134
     assert rw["minutes_per_module"] * 2 == rw["minutes"]
     assert math["minutes_per_module"] * 2 == math["minutes"]
+    for sec in (rw, math):
+        assert sec["questions_per_module"] * 2 == sec["questions"]
+        assert sec["scored_per_module"] + sec["pretest_per_module"] == sec["questions_per_module"]
 
 
 def test_no_unlicensed_source_is_usable() -> None:

@@ -27,6 +27,20 @@ Source: https://satsuite.collegeboard.org/sat/whats-on-the-test/math/overview
 
 Each Math module mixes all four domains, ordered easiest to hardest. About 30% of questions are in context (science, social studies, real-world). The page does not say whether the counts are per module or per test; treat as UNVERIFIED until confirmed.
 
+## Verified 2026-10-30 (second pass)
+Sources: [How scores are calculated](https://satsuite.collegeboard.org/scores/what-scores-mean/how-scores-calculated), [Bluebook test directions](https://satsuite.collegeboard.org/media/pdf/english-sat-test-directions-bb.pdf), [SAT Weekend proctor manual](https://satsuite.collegeboard.org/media/pdf/sat-proctor-manual.pdf).
+
+| Item | Value |
+| --- | --- |
+| Questions per module | R&W 27, Math 22 |
+| Scored vs pretest | Each module: 2 unscored pretest questions; the rest (25 R&W, 20 Math) are scored |
+| Score scale | 400-1600 total, 200-800 per section, IRT-based |
+| Break | Starts automatically; cannot be started or ended early; student presses a button to continue |
+| Timeout | Module ends automatically at zero; no return to an earlier module |
+| SPR entry | Up to 5 characters positive, 6 negative (minus counts); no %, $ or commas |
+
+Test-day experience and how Examutor simulates it: `docs/product/test-day-simulation.md`.
+
 ## Which format to build
 Build the adaptive Digital SAT (Bluebook): 98 questions, 134 minutes, 32 and 35 minute modules. The practice-test PDFs supplied on 2026-10-30 are the non-adaptive paper form of the same content (R&W 2 x 33 questions at 39 min, Math 2 x 27 at 43 min, 120 questions). Their counts and timings must not be used for the simulator. They also confirm, for that form: calculator permitted on all Math questions, a reference sheet is provided, and R&W questions are four-option multiple choice.
 The earlier pencil-and-paper SAT (pre-digital) is out of scope.
@@ -43,7 +57,7 @@ Score scale is 400-1600 total and 200-800 per section. Each module has 2 unscore
 - Calculator policy and whether Desmos embedding needs a licence.
 - Math reference sheet content.
 - Reading and Writing domain question counts.
-- Whether the break can be ended early and what happens at timeout.
+- Where pretest items sit within a module (not published).
 - Routing thresholds: NOT public. Examutor uses its own labelled routing policy.
 
 ## Rule
