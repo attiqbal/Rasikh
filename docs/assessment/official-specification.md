@@ -1,0 +1,41 @@
+# Official Digital SAT specification (working record)
+
+Accessed: 2026-10-30. Source: College Board, fetched directly.
+Spec version label: `cb-2026-10-30` (re-verify before building the simulator and again before launch).
+
+## Verified from official pages
+Source: https://satsuite.collegeboard.org/sat/whats-on-the-test/structure
+
+| Item | Value |
+| --- | --- |
+| Sections | Reading and Writing; Math |
+| Reading and Writing | 64 min, two 32-min modules, 54 questions |
+| Math | 70 min, two 35-min modules, 44 questions |
+| Break | 10 min between sections |
+| Total | 134 min, 98 questions |
+| Adaptivity | Module 1 mixes easy/medium/hard; Module 2 is more or less difficult depending on Module 1 performance |
+| Formats | Mostly multiple choice; some Math questions are student-produced responses |
+
+Source: https://satsuite.collegeboard.org/sat/whats-on-the-test/math/overview
+
+| Math domain | Question count stated on page |
+| --- | --- |
+| Algebra | 13-15 |
+| Advanced Math | 13-15 |
+| Problem-Solving and Data Analysis | 5-7 |
+| Geometry and Trigonometry | 5-7 |
+
+Each Math module mixes all four domains, ordered easiest to hardest. About 30% of questions are in context (science, social studies, real-world). The page does not say whether the counts are per module or per test; treat as UNVERIFIED until confirmed.
+
+## NOT yet verified (must resolve before the simulator is built)
+- Score scale (400-1600, 200-800 sections): not on the fetched pages; confirm on the score-report page.
+- Share of student-produced responses.
+- Calculator policy and whether Desmos embedding needs a licence.
+- Math reference sheet content.
+- Reading and Writing domain question counts.
+- Whether unscored pretest items exist per module and how to treat them in simulation.
+- Whether the break can be ended early and what happens at timeout.
+- Routing thresholds: NOT public. Examutor uses its own labelled routing policy.
+
+## Rule
+Third-party sites (prep companies) were not used as authority. Do not invent College Board thresholds or conversion tables.
