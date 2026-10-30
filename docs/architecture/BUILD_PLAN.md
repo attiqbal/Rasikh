@@ -57,15 +57,35 @@ WCAG 2.2.1 (Timing Adjustable) requires a way to extend time limits unless the l
 Each PR is focused, green on its own, and has tests for the invariants it touches.
 
 1. **Plan and ADRs** (this document).
-2. **Data model**: SQLAlchemy models, Alembic migration 0001, test database in CI (Postgres service), bank import command, tests for version immutability.
+2. **Data model** (including append-only response events and the calibration tables of section 3A): SQLAlchemy models, Alembic migration 0001, test database in CI (Postgres service), bank import command, tests for version immutability.
 3. **Accounts**: sign-up, email verification, sign-in/out, reset, sessions, CSRF, rate limits, age gate, ownership dependency, privacy export and delete stubs.
 4. **Question bank and practice engine**: services, marking with SPR normaliser, practice sets, explanations, per-skill evidence.
 5. **Exam engine**: state machine, server clock, idempotent saves, late-write rejection, routing (`routing-v2-median`), break, early finish and restart rules, scoring service, acceptance tests from `test-day-simulation.md` section 4.
 6. **Web shell**: design-system components, landing fixes (real CTAs, phone menu), sign-in and sign-up, dashboard, settings, generated API client.
 7. **Practice UI** and **mock exam UI**: question screen and tools, review page, break screen, Desmos flag, offline outbox, results.
-8. **CI additions**: dependency audit, content validation, Playwright plus axe on key screens.
+8. **Learning loop jobs**: item statistics, health flags, calibration run, shadow scoring report and approval flow, with tests on synthetic responses.
+9. **CI additions**: dependency audit, content validation, Playwright plus axe on key screens.
 
 Content stays the critical path: nothing here makes an item reviewed. A mock form can only be assembled from items whose status allows it, and the results screen shows counts only until the bands are reviewed (`SCORING_MODEL.md` section 5).
+
+## 3A. Learning loop: the system improves as students sit exams
+
+Goal (Atif, 2026-10-30): read the responses and update grading criteria as students take exams. This builds on `SCORING_MODEL.md` section 7. The rule that keeps it safe: **data proposes, versioned deterministic code decides, and a human approves anything that changes what a student is graded on** (invariants 1, 3, 4). Nothing updates live scoring silently.
+
+What is captured from day one (answers only, no extra personal data): per response the chosen option or typed answer, correctness, time spent, visits, flag, eliminated options, and whether the item was a pretest slot; per attempt the form, route, timing profile and the versions used. Stored against pseudonymous learner ids.
+
+Pipeline, run as scheduled jobs:
+1. **Item statistics** (nightly): per item version, response count, proportion correct, mean time, option-choice shares, point-biserial against the rest of the module, and the same split by route.
+2. **Item health flags**: too easy or hard for its band, negative or near-zero discrimination, a distractor nobody picks or that high scorers pick, or a typed answer given often but not accepted (a candidate equivalent form). Flags go to the review queue, never auto-edit an item (published items are immutable; an edit is a new version).
+3. **Calibration** (monthly or every 5,000 responses): after 200 responses an item's difficulty is re-estimated with the band-based value as prior, producing a new `item_parameter_set_version`. Pretest slots feed new items in unscored first.
+4. **Candidate scoring update**: a new parameter set is replayed offline against stored responses (shadow scoring) and compared with the current one: score shifts, routing-cut shifts, range coverage. The report is shown to Atif or the psychometric reviewer; only an explicit approval publishes it as the active version. Old reports are never rewritten.
+5. **Routing check**: share of students routed up vs the intended half, and Module 1 cut stability, per form.
+6. **Learner model**: skill evidence and mastery estimates update after each practice set and exam (module `learner_intelligence`), feeding the study plan.
+7. **Tutor and prompt evals**: tutor interactions are logged without personal data and sampled for evaluation against approved items (`docs/ai/EVALUATION_POLICY.md`); prompt changes are versioned.
+
+Guardrails: minimum sample sizes before any parameter moves; no individual response ever changes a published key; the population prior stays the published SAT distribution, not our users; all analytics respect the retention policy and deletion requests (deleting a learner removes identifiers but may keep de-identified item statistics).
+
+Schema consequence (PR 2): `response` events are append-only; `item_stats`, `item_parameter_set`, `calibration_run`, `scoring_candidate` and `item_flag` tables live in `assessment`/`question_bank` with a clear owner each.
 
 ## 4. Open decisions for Atif
 1. Age floor: 13 and up with an age gate (recommended), or support under-13 with parental consent (needs legal work).
