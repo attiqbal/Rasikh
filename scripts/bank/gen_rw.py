@@ -12,6 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import rw_b2a  # noqa: E402
 import rw_b2b  # noqa: E402
 import rw_b2c  # noqa: E402
+import rw_b3a  # noqa: E402
+import rw_b3b  # noqa: E402
 import rw_cas1  # noqa: E402
 import rw_eoi1  # noqa: E402
 import rw_pass1  # noqa: E402
@@ -38,6 +40,8 @@ def build() -> dict[str, list[dict]]:
         # batch 2
         rw_b2a.sec1(), rw_b2a.sec2(), rw_b2b.sec2_mod(), rw_b2a.eoi1(), rw_b2c.eoi2(), rw_b2a.cas1(),
         rw_b2b.cas2(), rw_b2c.cas3(), rw_b2b.iai1(), rw_b2c.iai2(), rw_b2c.iai3(), rw_b2b.iai4(),
+        # batch 3
+        rw_b3a.sec1(), rw_b3a.sec2(), rw_b3b.eoi1(), rw_b3b.cas1(),
     ]
     out: dict[str, list[dict]] = {d: [] for d in FILES}
     for items in parts:
