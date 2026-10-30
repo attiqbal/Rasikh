@@ -113,6 +113,11 @@ ERRATA: dict[str, dict] = {
     "EX-RW-IAI1-0001": dict(why={"A": "The text says the dance angle refers to the sun; it does not say bees follow the sun at all times."}),
     "EX-RW-IAI1-0003": dict(set={"B": "Global temperatures have fallen steadily since the 1991 eruption of Mount Pinatubo blocked sunlight.|unsup"}),
     "EX-RW-IAI1-0005": dict(set={"B": "Emperor penguins in the center of the huddle stay warm while birds on the edge bear the cold alone.|unsup"}),
+    # Sonnet review (third pass): a noun key among adjectives, and padded distractors.
+    "EX-RW-CAS1-0024": dict(opts=["unilateral|opp", "punitive|word", "even-handed", "premature|irr"], key="even-handed",
+                            expl="A settlement in which both sides give ground and both can accept the terms is even-handed."),
+    "EX-RW-EOI2-0016": dict(set={"C": "Because water plants provide habitat for young fish, lakes with fewer plants had fewer young fish.|goal",
+                                 "D": "The ecologists studied 40 Minnesota lakes for ten years and counted the water plants and young fish in each.|goal"}),
 }
 
 

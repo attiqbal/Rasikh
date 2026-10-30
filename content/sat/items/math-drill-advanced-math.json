@@ -5,7 +5,7 @@
  "items": [
   {
    "question_id": "EX-M-ADV01-0001",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -26,13 +26,13 @@
    "options": [
     "A) 8x^2 + 9x + 20",
     "B) 8x^2 + 20",
-    "C) 8x^2 + 28x - 20",
+    "C) 8x^2 + 28x + 9",
     "D) 8x^2 + 28x + 20"
    ],
    "distractor_rationales": {
     "A": "added the outer and inner terms' coefficients incorrectly",
     "B": "dropped the middle term",
-    "C": "sign error on the constant"
+    "C": "added the constants instead of multiplying them"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -258,7 +258,7 @@
   },
   {
    "question_id": "EX-M-ADV01-0008",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -278,13 +278,13 @@
    "calculator_allowed": true,
    "options": [
     "A) 20x^2 - 16",
-    "B) 20x^2 - 4x + 16",
+    "B) 20x^2 - 4x",
     "C) 20x^2 - 4x - 16",
     "D) 20x^2 - 36x - 16"
    ],
    "distractor_rationales": {
     "A": "added the outer and inner terms' coefficients incorrectly",
-    "B": "sign error on the constant",
+    "B": "added the constants instead of multiplying them",
     "D": "subtracted the cross terms"
    },
    "validation_results": {
@@ -373,9 +373,9 @@
    "skill_id": "MATH-ADV-01",
    "difficulty_initial": 2,
    "answer_type": "multiple_choice",
-   "stem": "The distance d traveled at a constant rate r for a time t is given by d = rt. Which of the following expresses t in terms of the other quantities?",
+   "stem": "A hiker starts walking 2 hours after the clock starts and then walks at a constant rate r, so the distance d covered t hours after the clock starts is given by d = r(t - 2). Which of the following expresses t in terms of the other quantities?",
    "correct_answer": "B",
-   "explanation": "Divide both sides by r. This gives t = d/r.",
+   "explanation": "Divide both sides by r to get d/r = t - 2, then add 2 to both sides. This gives t = d/r + 2.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -385,10 +385,10 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) t = dr",
-    "B) t = d/r",
-    "C) t = r/d",
-    "D) t = d - r"
+    "A) t = d/r - 2",
+    "B) t = d/r + 2",
+    "C) t = (d + 2)/r",
+    "D) t = d/(r + 2)"
    ],
    "distractor_rationales": {
     "A": "algebra slip when isolating the variable",
@@ -728,7 +728,7 @@
   },
   {
    "question_id": "EX-M-ADV01-0021",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -750,12 +750,12 @@
     "A) 12x^2 - 12x + 36",
     "B) 12x^2 - 42x + 36",
     "C) 12x^2 + 36",
-    "D) 12x^2 - 42x - 36"
+    "D) 12x^2 - 42x - 12"
    ],
    "distractor_rationales": {
     "A": "added the outer and inner terms' coefficients incorrectly",
     "C": "dropped the middle term",
-    "D": "sign error on the constant"
+    "D": "added the constants instead of multiplying them"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -908,7 +908,7 @@
   },
   {
    "question_id": "EX-M-ADV01-0026",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -930,12 +930,12 @@
     "A) 12x^2 + 4x - 12",
     "B) 12x^2 + 10x - 12",
     "C) 12x^2 - 12",
-    "D) 12x^2 + 10x + 12"
+    "D) 12x^2 + 10x + 4"
    ],
    "distractor_rationales": {
     "A": "added the outer and inner terms' coefficients incorrectly",
     "C": "dropped the middle term",
-    "D": "sign error on the constant"
+    "D": "added the constants instead of multiplying them"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -1088,7 +1088,7 @@
   },
   {
    "question_id": "EX-M-ADV01-0031",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -1109,13 +1109,13 @@
    "options": [
     "A) 20x^2 - 2x - 3",
     "B) 20x^2 - 3",
-    "C) 20x^2 - 7x + 3",
+    "C) 20x^2 - 7x - 2",
     "D) 20x^2 - 7x - 3"
    ],
    "distractor_rationales": {
     "A": "added the outer and inner terms' coefficients incorrectly",
     "B": "dropped the middle term",
-    "C": "sign error on the constant"
+    "C": "added the constants instead of multiplying them"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -1270,7 +1270,7 @@
   },
   {
    "question_id": "EX-M-ADV01-0036",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -1291,13 +1291,13 @@
    "options": [
     "A) 6x^2 - 3x + 2",
     "B) 6x^2 + 2",
-    "C) 6x^2 - 8x - 2",
+    "C) 6x^2 - 8x - 3",
     "D) 6x^2 - 8x + 2"
    ],
    "distractor_rationales": {
     "A": "added the outer and inner terms' coefficients incorrectly",
     "B": "dropped the middle term",
-    "C": "sign error on the constant"
+    "C": "added the constants instead of multiplying them"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -1414,7 +1414,7 @@
   },
   {
    "question_id": "EX-M-ADV01-0040",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -1436,12 +1436,12 @@
     "A) 15x^2 + 15x + 56",
     "B) 15x^2 + 56",
     "C) 15x^2 + 59x + 56",
-    "D) 15x^2 + 59x - 56"
+    "D) 15x^2 + 59x + 15"
    ],
    "distractor_rationales": {
     "A": "added the outer and inner terms' coefficients incorrectly",
     "B": "dropped the middle term",
-    "D": "sign error on the constant"
+    "D": "added the constants instead of multiplying them"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -1667,7 +1667,7 @@
   },
   {
    "question_id": "EX-M-ADV01-0047",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -1689,12 +1689,12 @@
     "A) 20x^2 - 10x + 16",
     "B) 20x^2 + 16",
     "C) 20x^2 - 48x + 16",
-    "D) 20x^2 - 48x - 16"
+    "D) 20x^2 - 48x - 10"
    ],
    "distractor_rationales": {
     "A": "added the outer and inner terms' coefficients incorrectly",
     "B": "dropped the middle term",
-    "D": "sign error on the constant"
+    "D": "added the constants instead of multiplying them"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -2137,7 +2137,7 @@
   },
   {
    "question_id": "EX-M-ADV01-0060",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -2159,12 +2159,12 @@
     "A) 20x^2 + x - 56",
     "B) 20x^2 - 56",
     "C) 20x^2 - 3x - 56",
-    "D) 20x^2 - 3x + 56"
+    "D) 20x^2 - 3x + 1"
    ],
    "distractor_rationales": {
     "A": "added the outer and inner terms' coefficients incorrectly",
     "B": "dropped the middle term",
-    "D": "sign error on the constant"
+    "D": "added the constants instead of multiplying them"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -2353,7 +2353,7 @@
   },
   {
    "question_id": "EX-M-ADV01-0066",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -2375,12 +2375,12 @@
     "A) 8x^2 + 28x + 12",
     "B) 8x^2 + 8x + 12",
     "C) 8x^2 + 12",
-    "D) 8x^2 + 28x - 12"
+    "D) 8x^2 + 28x + 8"
    ],
    "distractor_rationales": {
     "B": "added the outer and inner terms' coefficients incorrectly",
     "C": "dropped the middle term",
-    "D": "sign error on the constant"
+    "D": "added the constants instead of multiplying them"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -2461,7 +2461,7 @@
   },
   {
    "question_id": "EX-M-ADV01-0069",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -2483,12 +2483,12 @@
     "A) 20x^2 + 11x + 24",
     "B) 20x^2 + 47x + 24",
     "C) 20x^2 + 24",
-    "D) 20x^2 + 47x - 24"
+    "D) 20x^2 + 47x + 11"
    ],
    "distractor_rationales": {
     "A": "added the outer and inner terms' coefficients incorrectly",
     "C": "dropped the middle term",
-    "D": "sign error on the constant"
+    "D": "added the constants instead of multiplying them"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -2605,7 +2605,7 @@
   },
   {
    "question_id": "EX-M-ADV01-0073",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -2627,12 +2627,12 @@
     "A) 3x^2 - 15x - 72",
     "B) 3x^2 + x - 72",
     "C) 3x^2 - 72",
-    "D) 3x^2 - 15x + 72"
+    "D) 3x^2 - 15x + 1"
    ],
    "distractor_rationales": {
     "B": "added the outer and inner terms' coefficients incorrectly",
     "C": "dropped the middle term",
-    "D": "sign error on the constant"
+    "D": "added the constants instead of multiplying them"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -2786,7 +2786,7 @@
   },
   {
    "question_id": "EX-M-ADV01-0078",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -2807,13 +2807,13 @@
    "options": [
     "A) 6x^2 + 6x + 8",
     "B) 6x^2 + 8",
-    "C) 6x^2 + 14x - 8",
+    "C) 6x^2 + 14x + 6",
     "D) 6x^2 + 14x + 8"
    ],
    "distractor_rationales": {
     "A": "added the outer and inner terms' coefficients incorrectly",
     "B": "dropped the middle term",
-    "C": "sign error on the constant"
+    "C": "added the constants instead of multiplying them"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -2930,7 +2930,7 @@
   },
   {
    "question_id": "EX-M-ADV01-0082",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -2952,12 +2952,12 @@
     "A) 4x^2 - 15x - 54",
     "B) 4x^2 + 3x - 54",
     "C) 4x^2 - 54",
-    "D) 4x^2 - 15x + 54"
+    "D) 4x^2 - 15x + 3"
    ],
    "distractor_rationales": {
     "B": "added the outer and inner terms' coefficients incorrectly",
     "C": "dropped the middle term",
-    "D": "sign error on the constant"
+    "D": "added the constants instead of multiplying them"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -3184,7 +3184,7 @@
   },
   {
    "question_id": "EX-M-ADV01-0089",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -3206,12 +3206,12 @@
     "A) 12x^2 - 3x - 40",
     "B) 12x^2 - 40",
     "C) 12x^2 - 17x - 40",
-    "D) 12x^2 - 17x + 40"
+    "D) 12x^2 - 17x - 3"
    ],
    "distractor_rationales": {
     "A": "added the outer and inner terms' coefficients incorrectly",
     "B": "dropped the middle term",
-    "D": "sign error on the constant"
+    "D": "added the constants instead of multiplying them"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -3364,7 +3364,7 @@
   },
   {
    "question_id": "EX-M-ADV01-0094",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -3386,12 +3386,12 @@
     "A) 6x^2 + 11x + 30",
     "B) 6x^2 + 30",
     "C) 6x^2 + 27x + 30",
-    "D) 6x^2 + 27x - 30"
+    "D) 6x^2 + 27x + 11"
    ],
    "distractor_rationales": {
     "A": "added the outer and inner terms' coefficients incorrectly",
     "B": "dropped the middle term",
-    "D": "sign error on the constant"
+    "D": "added the constants instead of multiplying them"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -3472,7 +3472,7 @@
   },
   {
    "question_id": "EX-M-ADV01-0097",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -3494,12 +3494,12 @@
     "A) 25x^2 + 7x + 10",
     "B) 25x^2 + 10",
     "C) 25x^2 + 35x + 10",
-    "D) 25x^2 + 35x - 10"
+    "D) 25x^2 + 35x + 7"
    ],
    "distractor_rationales": {
     "A": "added the outer and inner terms' coefficients incorrectly",
     "B": "dropped the middle term",
-    "D": "sign error on the constant"
+    "D": "added the constants instead of multiplying them"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -3652,7 +3652,7 @@
   },
   {
    "question_id": "EX-M-ADV01-0102",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -3673,13 +3673,13 @@
    "options": [
     "A) 20x^2 - 3x - 40",
     "B) 20x^2 - 40",
-    "C) 20x^2 - 7x + 40",
+    "C) 20x^2 - 7x - 3",
     "D) 20x^2 - 7x - 40"
    ],
    "distractor_rationales": {
     "A": "added the outer and inner terms' coefficients incorrectly",
     "B": "dropped the middle term",
-    "C": "sign error on the constant"
+    "C": "added the constants instead of multiplying them"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -3796,7 +3796,7 @@
   },
   {
    "question_id": "EX-M-ADV01-0106",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -3818,12 +3818,12 @@
     "A) 16x^2 - 6x - 16",
     "B) 16x^2 - 16",
     "C) 16x^2 - 24x - 16",
-    "D) 16x^2 - 24x + 16"
+    "D) 16x^2 - 24x - 6"
    ],
    "distractor_rationales": {
     "A": "added the outer and inner terms' coefficients incorrectly",
     "B": "dropped the middle term",
-    "D": "sign error on the constant"
+    "D": "added the constants instead of multiplying them"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -3868,7 +3868,7 @@
   },
   {
    "question_id": "EX-M-ADV01-0108",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -3889,13 +3889,13 @@
    "options": [
     "A) 3x^2 - 13x + 40",
     "B) 3x^2 + 40",
-    "C) 3x^2 - 23x - 40",
+    "C) 3x^2 - 23x - 13",
     "D) 3x^2 - 23x + 40"
    ],
    "distractor_rationales": {
     "A": "added the outer and inner terms' coefficients incorrectly",
     "B": "dropped the middle term",
-    "C": "sign error on the constant"
+    "C": "added the constants instead of multiplying them"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -4085,7 +4085,7 @@
   },
   {
    "question_id": "EX-M-ADV01-0114",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -4106,13 +4106,13 @@
    "options": [
     "A) 10x^2 - 8x + 12",
     "B) 10x^2 + 12",
-    "C) 10x^2 - 34x - 12",
+    "C) 10x^2 - 34x - 8",
     "D) 10x^2 - 34x + 12"
    ],
    "distractor_rationales": {
     "A": "added the outer and inner terms' coefficients incorrectly",
     "B": "dropped the middle term",
-    "C": "sign error on the constant"
+    "C": "added the constants instead of multiplying them"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -4229,7 +4229,7 @@
   },
   {
    "question_id": "EX-M-ADV01-0118",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -4251,12 +4251,12 @@
     "A) 5x^2 - 13x + 40",
     "B) 5x^2 - 33x + 40",
     "C) 5x^2 + 40",
-    "D) 5x^2 - 33x - 40"
+    "D) 5x^2 - 33x - 13"
    ],
    "distractor_rationales": {
     "A": "added the outer and inner terms' coefficients incorrectly",
     "C": "dropped the middle term",
-    "D": "sign error on the constant"
+    "D": "added the constants instead of multiplying them"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -4409,7 +4409,7 @@
   },
   {
    "question_id": "EX-M-ADV01-0123",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -4430,13 +4430,13 @@
    "options": [
     "A) 4x^2 - 5x + 6",
     "B) 4x^2 + 6",
-    "C) 4x^2 - 10x - 6",
+    "C) 4x^2 - 10x - 5",
     "D) 4x^2 - 10x + 6"
    ],
    "distractor_rationales": {
     "A": "added the outer and inner terms' coefficients incorrectly",
     "B": "dropped the middle term",
-    "C": "sign error on the constant"
+    "C": "added the constants instead of multiplying them"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -4517,7 +4517,7 @@
   },
   {
    "question_id": "EX-M-ADV01-0126",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -4539,12 +4539,12 @@
     "A) 2x^2 + 10x - 48",
     "B) 2x^2 + 2x - 48",
     "C) 2x^2 - 48",
-    "D) 2x^2 + 10x + 48"
+    "D) 2x^2 + 10x + 2"
    ],
    "distractor_rationales": {
     "B": "added the outer and inner terms' coefficients incorrectly",
     "C": "dropped the middle term",
-    "D": "sign error on the constant"
+    "D": "added the constants instead of multiplying them"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -9573,7 +9573,7 @@
   },
   {
    "question_id": "EX-M-ADV03-0003",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -9594,12 +9594,12 @@
    "options": [
     "A) The investment's value is multiplied by 1.08 each year",
     "B) The investment's value increases by $1.08 each year",
-    "C) The investment's initial value is $1.08",
+    "C) The investment loses 8 percent of its value each year",
     "D) The investment grows by 108 percent each year"
    ],
    "distractor_rationales": {
     "B": "treated the factor as a dollar amount",
-    "C": "confused the factor with the starting value",
+    "C": "wrong direction",
     "D": "misread the factor as a percent"
    },
    "validation_results": {
@@ -9815,7 +9815,7 @@
   },
   {
    "question_id": "EX-M-ADV03-0010",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -9836,12 +9836,12 @@
    "options": [
     "A) The investment's value is multiplied by 1.20 each year",
     "B) The investment's value increases by $1.20 each year",
-    "C) The investment's initial value is $1.20",
+    "C) The investment loses 20 percent of its value each year",
     "D) The investment grows by 120 percent each year"
    ],
    "distractor_rationales": {
     "B": "treated the factor as a dollar amount",
-    "C": "confused the factor with the starting value",
+    "C": "wrong direction",
     "D": "misread the factor as a percent"
    },
    "validation_results": {
@@ -10041,7 +10041,7 @@
   },
   {
    "question_id": "EX-M-ADV03-0017",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -10062,12 +10062,12 @@
    "options": [
     "A) The investment's value is multiplied by 1.12 each year",
     "B) The investment's value increases by $1.12 each year",
-    "C) The investment's initial value is $1.12",
+    "C) The investment loses 12 percent of its value each year",
     "D) The investment grows by 112 percent each year"
    ],
    "distractor_rationales": {
     "B": "treated the factor as a dollar amount",
-    "C": "confused the factor with the starting value",
+    "C": "wrong direction",
     "D": "misread the factor as a percent"
    },
    "validation_results": {
@@ -10300,7 +10300,7 @@
   },
   {
    "question_id": "EX-M-ADV03-0024",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -10321,12 +10321,12 @@
    "options": [
     "A) The investment's value increases by $1.12 each year",
     "B) The investment's value is multiplied by 1.12 each year",
-    "C) The investment's initial value is $1.12",
+    "C) The investment loses 12 percent of its value each year",
     "D) The investment grows by 112 percent each year"
    ],
    "distractor_rationales": {
     "A": "treated the factor as a dollar amount",
-    "C": "confused the factor with the starting value",
+    "C": "wrong direction",
     "D": "misread the factor as a percent"
    },
    "validation_results": {
@@ -10526,7 +10526,7 @@
   },
   {
    "question_id": "EX-M-ADV03-0031",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -10546,13 +10546,13 @@
    "calculator_allowed": true,
    "options": [
     "A) The investment's value increases by $1.15 each year",
-    "B) The investment's initial value is $1.15",
+    "B) The investment loses 15 percent of its value each year",
     "C) The investment grows by 115 percent each year",
     "D) The investment's value is multiplied by 1.15 each year"
    ],
    "distractor_rationales": {
     "A": "treated the factor as a dollar amount",
-    "B": "confused the factor with the starting value",
+    "B": "wrong direction",
     "C": "misread the factor as a percent"
    },
    "validation_results": {
@@ -10769,7 +10769,7 @@
   },
   {
    "question_id": "EX-M-ADV03-0038",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -10789,13 +10789,13 @@
    "calculator_allowed": true,
    "options": [
     "A) The investment's value increases by $1.20 each year",
-    "B) The investment's initial value is $1.20",
+    "B) The investment loses 20 percent of its value each year",
     "C) The investment grows by 120 percent each year",
     "D) The investment's value is multiplied by 1.20 each year"
    ],
    "distractor_rationales": {
     "A": "treated the factor as a dollar amount",
-    "B": "confused the factor with the starting value",
+    "B": "wrong direction",
     "C": "misread the factor as a percent"
    },
    "validation_results": {
@@ -11019,7 +11019,7 @@
   },
   {
    "question_id": "EX-M-ADV03-0045",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -11039,13 +11039,13 @@
    "calculator_allowed": true,
    "options": [
     "A) The investment's value increases by $1.25 each year",
-    "B) The investment's initial value is $1.25",
+    "B) The investment loses 25 percent of its value each year",
     "C) The investment grows by 125 percent each year",
     "D) The investment's value is multiplied by 1.25 each year"
    ],
    "distractor_rationales": {
     "A": "treated the factor as a dollar amount",
-    "B": "confused the factor with the starting value",
+    "B": "wrong direction",
     "C": "misread the factor as a percent"
    },
    "validation_results": {
@@ -11269,7 +11269,7 @@
   },
   {
    "question_id": "EX-M-ADV03-0052",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -11290,12 +11290,12 @@
    "options": [
     "A) The investment's value increases by $1.15 each year",
     "B) The investment's value is multiplied by 1.15 each year",
-    "C) The investment's initial value is $1.15",
+    "C) The investment loses 15 percent of its value each year",
     "D) The investment grows by 115 percent each year"
    ],
    "distractor_rationales": {
     "A": "treated the factor as a dollar amount",
-    "C": "confused the factor with the starting value",
+    "C": "wrong direction",
     "D": "misread the factor as a percent"
    },
    "validation_results": {
@@ -11511,7 +11511,7 @@
   },
   {
    "question_id": "EX-M-ADV03-0059",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -11532,12 +11532,12 @@
    "options": [
     "A) The investment's value increases by $1.25 each year",
     "B) The investment's value is multiplied by 1.25 each year",
-    "C) The investment's initial value is $1.25",
+    "C) The investment loses 25 percent of its value each year",
     "D) The investment grows by 125 percent each year"
    ],
    "distractor_rationales": {
     "A": "treated the factor as a dollar amount",
-    "C": "confused the factor with the starting value",
+    "C": "wrong direction",
     "D": "misread the factor as a percent"
    },
    "validation_results": {
@@ -11769,7 +11769,7 @@
   },
   {
    "question_id": "EX-M-ADV03-0066",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -11789,13 +11789,13 @@
    "calculator_allowed": true,
    "options": [
     "A) The investment's value increases by $1.25 each year",
-    "B) The investment's initial value is $1.25",
+    "B) The investment loses 25 percent of its value each year",
     "C) The investment grows by 125 percent each year",
     "D) The investment's value is multiplied by 1.25 each year"
    ],
    "distractor_rationales": {
     "A": "treated the factor as a dollar amount",
-    "B": "confused the factor with the starting value",
+    "B": "wrong direction",
     "C": "misread the factor as a percent"
    },
    "validation_results": {
@@ -12003,7 +12003,7 @@
   },
   {
    "question_id": "EX-M-ADV03-0073",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -12023,13 +12023,13 @@
    "calculator_allowed": true,
    "options": [
     "A) The investment's value increases by $1.08 each year",
-    "B) The investment's initial value is $1.08",
+    "B) The investment loses 8 percent of its value each year",
     "C) The investment's value is multiplied by 1.08 each year",
     "D) The investment grows by 108 percent each year"
    ],
    "distractor_rationales": {
     "A": "treated the factor as a dollar amount",
-    "B": "confused the factor with the starting value",
+    "B": "wrong direction",
     "D": "misread the factor as a percent"
    },
    "validation_results": {
@@ -12229,7 +12229,7 @@
   },
   {
    "question_id": "EX-M-ADV03-0080",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -12249,13 +12249,13 @@
    "calculator_allowed": true,
    "options": [
     "A) The investment's value increases by $1.05 each year",
-    "B) The investment's initial value is $1.05",
+    "B) The investment loses 5 percent of its value each year",
     "C) The investment's value is multiplied by 1.05 each year",
     "D) The investment grows by 105 percent each year"
    ],
    "distractor_rationales": {
     "A": "treated the factor as a dollar amount",
-    "B": "confused the factor with the starting value",
+    "B": "wrong direction",
     "D": "misread the factor as a percent"
    },
    "validation_results": {
@@ -12883,7 +12883,7 @@
   },
   {
    "question_id": "EX-M-ADV03-0099",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -12903,13 +12903,13 @@
    "calculator_allowed": true,
    "options": [
     "A) The investment's value increases by $1.15 each year",
-    "B) The investment's initial value is $1.15",
+    "B) The investment loses 15 percent of its value each year",
     "C) The investment's value is multiplied by 1.15 each year",
     "D) The investment grows by 115 percent each year"
    ],
    "distractor_rationales": {
     "A": "treated the factor as a dollar amount",
-    "B": "confused the factor with the starting value",
+    "B": "wrong direction",
     "D": "misread the factor as a percent"
    },
    "validation_results": {
@@ -13125,7 +13125,7 @@
   },
   {
    "question_id": "EX-M-ADV03-0106",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -13146,12 +13146,12 @@
    "options": [
     "A) The investment's value increases by $1.08 each year",
     "B) The investment's value is multiplied by 1.08 each year",
-    "C) The investment's initial value is $1.08",
+    "C) The investment loses 8 percent of its value each year",
     "D) The investment grows by 108 percent each year"
    ],
    "distractor_rationales": {
     "A": "treated the factor as a dollar amount",
-    "C": "confused the factor with the starting value",
+    "C": "wrong direction",
     "D": "misread the factor as a percent"
    },
    "validation_results": {
@@ -13367,7 +13367,7 @@
   },
   {
    "question_id": "EX-M-ADV03-0113",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -13388,12 +13388,12 @@
    "options": [
     "A) The investment's value increases by $1.25 each year",
     "B) The investment's value is multiplied by 1.25 each year",
-    "C) The investment's initial value is $1.25",
+    "C) The investment loses 25 percent of its value each year",
     "D) The investment grows by 125 percent each year"
    ],
    "distractor_rationales": {
     "A": "treated the factor as a dollar amount",
-    "C": "confused the factor with the starting value",
+    "C": "wrong direction",
     "D": "misread the factor as a percent"
    },
    "validation_results": {
@@ -13832,7 +13832,7 @@
   },
   {
    "question_id": "EX-M-ADV03-0126",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
@@ -13852,13 +13852,13 @@
    "calculator_allowed": true,
    "options": [
     "A) The investment's value increases by $1.05 each year",
-    "B) The investment's initial value is $1.05",
+    "B) The investment loses 5 percent of its value each year",
     "C) The investment's value is multiplied by 1.05 each year",
     "D) The investment grows by 105 percent each year"
    ],
    "distractor_rationales": {
     "A": "treated the factor as a dollar amount",
-    "B": "confused the factor with the starting value",
+    "B": "wrong direction",
     "D": "misread the factor as a percent"
    },
    "validation_results": {

@@ -194,7 +194,7 @@ def geo04_arc(m: Maker):
     arc = Fraction(d, 360) * 2 * r
     ans = pis(arc)
     m.mc(5, f"A circle has a radius of {r}. What is the length of an arc that measures {d} degrees?", ans,
-         [(pis(Fraction(d, 360) * r), "forgot the factor of 2 in the circumference"), (pis(Fraction(d, 360) * r * r), "used the sector area"), (pis(Fraction(360, d) * 2 * r), "inverted the fraction of the circle"), (pis(Fraction(d, 180) * 2 * r), "used 180 instead of 360")],
+         [(pis(Fraction(d, 360) * r), "forgot the factor of 2 in the circumference"), (pis(Fraction(360 - d, 360) * 2 * r), "found the major arc instead"), (pis(Fraction(d, 180) * 2 * r), "used 180 instead of 360"), (pis(2 * r), "forgot to take a fraction of the circle"), (pis(Fraction(d, 180) * r), "used 180 instead of 360 and forgot the factor of 2"), (pis(Fraction(3, 2) * arc), "added half of the arc length a second time"), (pis(Fraction(d, 360) * r * r), "used the sector area")],
          f"The arc is {d}/360 of the circumference 2*pi*{r}: {ans}.", vf=str, verified="formula")
 
 
@@ -204,7 +204,7 @@ def geo04_sector(m: Maker):
     area = Fraction(d, 360) * r * r
     ans = pis(area)
     m.mc(5, f"A circle has a radius of {r}. What is the area of a sector with a central angle of {d} degrees?", ans,
-         [(pis(Fraction(d, 360) * 2 * r), "used the arc length formula"), (pis(Fraction(d, 180) * r * r), "used 180 instead of 360"), (pis(Fraction(360, d) * r * r), "inverted the fraction of the circle"), (pis(Fraction(d, 360) * r), "forgot to square the radius")],
+         [(pis(Fraction(360 - d, 360) * r * r), "found the major sector instead"), (pis(Fraction(d, 180) * r * r), "used 180 instead of 360"), (pis(Fraction(d, 360) * r), "forgot to square the radius"), (pis(Fraction(d, 360) * 2 * r), "used the arc length formula")],
          f"The sector is {d}/360 of the circle's area pi*{r}^2: {ans}.", vf=str, verified="formula")
 
 
