@@ -27,6 +27,13 @@ Atif will review the bank with ChatGPT. Because Claude wrote the items, ChatGPT 
 4. Atif decides every triaged item (fix, reject or keep, with a reason). Clean items are approved in bulk after Atif spot-checks 5 random items per batch; one problem in the spot-check sends the whole batch to item-by-item review.
 5. Items approved this way are recorded with `review_mode: chatgpt_plus_owner`. Mock-exam items approved this way stay provisional until response statistics confirm them (section 9). This mode does not meet the MVP rule of two human reviewers, so that rule needs Atif's explicit sign-off before launch.
 
+**Added 2026-10-30: more model passes.** ChatGPT's limit ran out partway through the bank. On Atif's request, the rest was reviewed with the same packets by two Claude models that had not written or seen the items: Fable, then Sonnet. Each one solved every item blind before reading the keys.
+- Coverage: the 142 Reading and Writing items ChatGPT had not reached, batch 032, and a 20% per-skill random sample of the Math drill items (462 items in all).
+- Results: every key held. Items flagged by two models are the surest fixes.
+- Recording: import with `chatgpt_import.py ... --reviewer fable` (or `sonnet`) so each model's records stay separate.
+- Status: model reviews are advisory in the same way as ChatGPT's. Steps 4 and 5 still apply.
+- One finding came from a script rather than a reviewer. It belongs in the automated gate (section 6): in any word problem with whole-number quantities, whole numbers must be able to reach the stated total. In the reviewed bank, 7 of 20 ticket items failed this check.
+
 **Earlier recommendation (still valid if a person is added later):** hybrid. Atif is the approver, and one paid solver does the blind solves (cheap, high value: the blind solve is what catches wrong keys and two-answer items). Add a hired subject reviewer when throughput becomes the bottleneck.
 
 ## 2. Roles
@@ -135,6 +142,7 @@ Already exists in part (tests in `backend/tests/`, `scripts/originality_check.py
 - MC: 4 distinct options, one key, a rationale for each distractor. Math keys verified by SymPy where the item is computable.
 - Originality scan against the reference PDFs (kept out of the repo) and against the bank itself (near-duplicates within the bank are tagged as "enemies" so they never share a form).
 - Bank-level cue checks (key-length bias guard, answer-position balance).
+- Context realism (to add): totals in word problems must be reachable with whole-number counts, and results must stay in range (a test score is never above 100, an area is never negative).
 - Results are written to `validation_results` with the tool version and date. A failing item cannot enter `review`.
 
 ## 7. Disagreement handling
