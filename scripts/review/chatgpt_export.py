@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 ITEMS = ROOT / "content" / "sat" / "items"
-PACKET_VERSION = "chatgpt-packet-v1"
+PACKET_VERSION = "chatgpt-packet-v2"
 CHECKLIST_VERSION = "review-checklist-v1"
 
 SOLVE_COLUMNS = "question_id,answer,confidence,note"
@@ -51,6 +51,13 @@ CHECK_PROMPT = f"""# Examutor question check: {{batch}}
 
 Now compare your blind answers with the keys below and review each question.
 Be strict: these questions will be shown to students preparing for the Digital SAT.
+A reviewer who accepts everything is no use. Real SAT wrong answers are tempting; ours
+often are not. In a typical draft batch, at least 1 question in 5 needs a fix.
+- If your blind answer differed from the key, say so in `issue` and judge which is right.
+- distractors_ok = N if any wrong option can be ruled out without reading the text
+  (absurd, off-topic, extreme) or does not match the form of the other options.
+- no_cueing = N if the key is noticeably longer, more specific or more hedged than the others.
+- If the reading text is too short or simple for the difficulty band, verdict = fix.
 
 For each question fill these columns (Y or N unless stated):
 - key_correct: the key is right.
