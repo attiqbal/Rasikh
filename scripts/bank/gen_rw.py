@@ -21,6 +21,7 @@ import rw_pass1  # noqa: E402
 import rw_pass2  # noqa: E402
 import rw_sec1  # noqa: E402
 import rw_sec2  # noqa: E402
+import rw_synth  # noqa: E402
 from common import ROOT, write_batch  # noqa: E402
 
 FILES = {
@@ -35,16 +36,16 @@ NOTE = ("Exam-grade candidates: individually written, not parametric. Keys are a
 
 def build() -> dict[str, list[dict]]:
     parts = [
-        rw_sec1.build(), rw_sec2.build(), rw_eoi1.build(), rw_pass2.build_eoi2(),
+        rw_sec1.build(), rw_sec2.build(), rw_eoi1.build(), rw_synth.build(),
         rw_cas1.build(), rw_pass1.build_cas2(), rw_pass2.build_cas3(),
         rw_pass1.build_iai1(), rw_pass2.build_iai2(), rw_pass2.build_iai3(), rw_pass1.build_iai4(),
         # batch 2
-        rw_b2a.sec1(), rw_b2a.sec2(), rw_b2b.sec2_mod(), rw_b2a.eoi1(), rw_b2c.eoi2(), rw_b2a.cas1(),
+        rw_b2a.sec1(), rw_b2a.sec2(), rw_b2b.sec2_mod(), rw_b2a.eoi1(), rw_b2a.cas1(),
         rw_b2b.cas2(), rw_b2c.cas3(), rw_b2b.iai1(), rw_b2c.iai2(), rw_b2c.iai3(), rw_b2b.iai4(),
         # batch 3
         rw_b3a.sec1(), rw_b3a.sec2(), rw_b3b.eoi1(), rw_b3b.cas1(),
         # batch 4
-        rw_b4.iai4(), rw_b4.iai1(), rw_b4.cas2(), rw_b4.iai2(), rw_b4.iai3(), rw_b4.cas3(), rw_b4.eoi2(),
+        rw_b4.iai4(), rw_b4.iai1(), rw_b4.cas2(), rw_b4.iai2(), rw_b4.iai3(), rw_b4.cas3(),
     ]
     out: dict[str, list[dict]] = {d: [] for d in FILES}
     for items in parts:
