@@ -17,6 +17,16 @@ STANDARD_PROMPTS = [
     r"which choice completes the text so that it conforms to the conventions of standard english",
     r"which choice most logically completes the text",
     r"which choice most effectively uses data from the table to support the claim",
+    r"which choice most effectively uses data from the table to (complete the statement|evaluate the student's claim)",
+    r"which choice best (states the main idea|states the main purpose|describes the overall structure) of the text",
+    r"which choice best describes the function of [^?]* in the text as a whole",
+    r"based on the texts, how would the author of text 2 most likely respond to the claim made by the author of text 1",
+    r"based on the texts, which choice best describes (the relationship between text 1 and text 2|how the information in text 2 relates to the claim in text 1|how text 2 relates to text 1)",
+    r"which choice most effectively uses relevant information from the notes to accomplish this goal",
+    r"while researching a topic, a student has taken the following notes",
+    r"which finding, if true, would most directly support",
+    r"based on the texts, how would the author of text 2 most likely view",
+    r"the student wants to (emphasize|present|introduce|explain|highlight|contrast|announce)",
 ]
 
 

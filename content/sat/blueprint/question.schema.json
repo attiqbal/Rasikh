@@ -153,9 +153,10 @@
     "tier": {
       "enum": [
         "drill",
+        "exam_grade_candidate",
         "exam_grade"
       ],
-      "description": "drill = parametric, machine-verified, repetitive by design; exam_grade = individually written, human-reviewed before approval"
+      "description": "drill = parametric, machine-verified, repetitive; exam_grade_candidate = individually written draft awaiting human review and independent solve; exam_grade = passed human review"
     }
   },
   "allOf": [

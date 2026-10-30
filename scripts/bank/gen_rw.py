@@ -1,0 +1,52 @@
+"""Generate the hand-written Reading and Writing candidate items into content/sat/items.
+
+Run from backend/: uv run python ../scripts/bank/gen_rw.py [outdir]
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import rw_cas1  # noqa: E402
+import rw_eoi1  # noqa: E402
+import rw_pass1  # noqa: E402
+import rw_pass2  # noqa: E402
+import rw_sec1  # noqa: E402
+import rw_sec2  # noqa: E402
+from common import ROOT, write_batch  # noqa: E402
+
+FILES = {
+    "Standard English Conventions": "standard-english-conventions",
+    "Expression of Ideas": "expression-of-ideas",
+    "Craft and Structure": "craft-and-structure",
+    "Information and Ideas": "information-and-ideas",
+}
+NOTE = ("Exam-grade candidates: individually written, not parametric. Keys are author-checked only. "
+        "Each item still needs an independent blind solve and human review before it can be approved.")
+
+
+def build() -> dict[str, list[dict]]:
+    parts = [
+        rw_sec1.build(), rw_sec2.build(), rw_eoi1.build(), rw_pass2.build_eoi2(),
+        rw_cas1.build(), rw_pass1.build_cas2(), rw_pass2.build_cas3(),
+        rw_pass1.build_iai1(), rw_pass2.build_iai2(), rw_pass2.build_iai3(), rw_pass1.build_iai4(),
+    ]
+    out: dict[str, list[dict]] = {d: [] for d in FILES}
+    for items in parts:
+        for it in items:
+            out[it["domain"]].append(it)
+    return out
+
+
+def main() -> None:
+    outdir = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "content" / "sat" / "items"
+    outdir.mkdir(parents=True, exist_ok=True)
+    for domain, items in build().items():
+        write_batch(outdir / f"rw-candidate-{FILES[domain]}.json", f"rw-candidate-{FILES[domain]}", items, NOTE)
+        print(domain, len(items))
+
+
+if __name__ == "__main__":
+    main()
