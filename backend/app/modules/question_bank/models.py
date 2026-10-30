@@ -1,0 +1,140 @@
+"""question_bank: questions, immutable versions, reviews, item statistics and health flags.
+
+A published question version never changes (invariant 4); an edit creates version n+1. The
+database enforces this with a trigger (migration 0001), not only service code.
+"""
+
+import uuid
+from datetime import datetime
+from typing import Any
+
+from sqlalchemy import (
+    CheckConstraint,
+    DateTime,
+    Float,
+    ForeignKey,
+    Integer,
+    SmallInteger,
+    String,
+    UniqueConstraint,
+    Uuid,
+)
+from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.orm import Mapped, mapped_column
+
+from app.db import Base, created_at_col, uuid_pk
+
+QUESTION_STATUSES = ("draft", "in_review", "approved", "published", "retired")
+
+
+class Question(Base):
+    __tablename__ = "question_bank_questions"
+    __table_args__ = (
+        CheckConstraint("section in ('reading_writing','math')", name="section"),
+    )
+
+    id: Mapped[str] = mapped_column(String(40), primary_key=True)  # for example EX-M-ALG01-0001
+    section: Mapped[str] = mapped_column(String(16))
+    domain: Mapped[str] = mapped_column(String(48))
+    skill_id: Mapped[str] = mapped_column(String(16), index=True)
+    created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
+
+
+class QuestionVersion(Base):
+    __tablename__ = "question_bank_question_versions"
+    __table_args__ = (
+        UniqueConstraint("question_id", "version"),
+        CheckConstraint(
+            "status in ('draft','in_review','approved','published','retired')", name="status"
+        ),
+        CheckConstraint("answer_type in ('multiple_choice','student_produced_response')",
+                        name="answer_type"),
+        CheckConstraint("difficulty between 1 and 7", name="difficulty"),
+        CheckConstraint("difficulty_basis in ('author','reviewed')", name="difficulty_basis"),
+    )
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    question_id: Mapped[str] = mapped_column(
+        String(40), ForeignKey("question_bank_questions.id"), index=True
+    )
+    version: Mapped[int] = mapped_column(Integer)
+    status: Mapped[str] = mapped_column(String(12), default="draft", server_default="draft")
+    tier: Mapped[str] = mapped_column(String(32))
+    provenance: Mapped[str] = mapped_column(String(32))
+    answer_type: Mapped[str] = mapped_column(String(32))
+    difficulty: Mapped[int] = mapped_column(SmallInteger)
+    difficulty_basis: Mapped[str] = mapped_column(String(8))
+    content: Mapped[dict[str, Any]] = mapped_column(JSONB)  # stem, options, key, explanation...
+    content_hash: Mapped[str] = mapped_column(String(64))
+    created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
+    published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    retired_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class QuestionReview(Base):
+    """One reviewer's decision on one version. Rows are added, never edited."""
+
+    __tablename__ = "question_bank_reviews"
+    __table_args__ = (
+        CheckConstraint(
+            "role in ('blind_solver','subject_reviewer','approver','llm_advisory')", name="role"
+        ),
+        CheckConstraint("verdict in ('accept','fix','reject')", name="verdict"),
+    )
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    question_version_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("question_bank_question_versions.id"), index=True
+    )
+    reviewer_label: Mapped[str] = mapped_column(String(64))  # name or tool; LLM review is advisory
+    reviewer_user_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid, ForeignKey("identity_users.id")
+    )
+    role: Mapped[str] = mapped_column(String(20))
+    verdict: Mapped[str] = mapped_column(String(8))
+    blind_answer: Mapped[str | None] = mapped_column(String(64))
+    reviewed_band: Mapped[int | None] = mapped_column(SmallInteger)
+    checklist_version: Mapped[str] = mapped_column(String(16))
+    notes: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
+
+
+class ItemStats(Base):
+    """Latest response statistics per question version (written by the nightly job)."""
+
+    __tablename__ = "question_bank_item_stats"
+
+    question_version_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("question_bank_question_versions.id"), primary_key=True
+    )
+    computed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    n_responses: Mapped[int] = mapped_column(Integer)
+    p_correct: Mapped[float | None] = mapped_column(Float)
+    mean_time_ms: Mapped[int | None] = mapped_column(Integer)
+    point_biserial: Mapped[float | None] = mapped_column(Float)
+    option_shares: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    by_route: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+
+
+class ItemFlag(Base):
+    """A data-driven signal that a published item needs human review. Never edits an item."""
+
+    __tablename__ = "question_bank_item_flags"
+    __table_args__ = (
+        CheckConstraint(
+            "kind in ('too_easy','too_hard','low_discrimination','distractor_issue',"
+            "'unaccepted_answer_form','manual')",
+            name="kind",
+        ),
+        CheckConstraint("status in ('open','resolved','dismissed')", name="status"),
+    )
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    question_version_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("question_bank_question_versions.id"), index=True
+    )
+    kind: Mapped[str] = mapped_column(String(32))
+    detail: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    status: Mapped[str] = mapped_column(String(10), default="open", server_default="open")
+    created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
+    resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

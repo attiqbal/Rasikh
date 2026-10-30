@@ -1,0 +1,17 @@
+"""Import every module's tables so Base.metadata (and Alembic) sees the whole schema."""
+
+from app.core import models as core_models
+from app.modules.admin_audit import models as audit_models
+from app.modules.assessment import models as assessment_models
+from app.modules.identity import models as identity_models
+from app.modules.question_bank import models as question_bank_models
+from app.modules.scoring import models as scoring_models
+
+__all__ = [
+    "assessment_models",
+    "audit_models",
+    "core_models",
+    "identity_models",
+    "question_bank_models",
+    "scoring_models",
+]

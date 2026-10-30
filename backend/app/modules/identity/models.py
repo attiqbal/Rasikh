@@ -1,0 +1,151 @@
+"""identity: users, student profiles, sessions, email tokens, consent records.
+
+Model (docs/architecture/BUILD_PLAN.md section 4): a guardian user owns consent, billing and data
+requests and creates student profiles. A student aged 16+ or an adult may also have their own
+login. All learner data hangs off `student_profile_id`, and ownership is checked through
+`guardian_user_id` / `login_user_id` (invariant 7).
+"""
+
+import uuid
+from datetime import date, datetime
+from typing import Any
+
+from sqlalchemy import (
+    Boolean,
+    CheckConstraint,
+    Date,
+    DateTime,
+    ForeignKey,
+    Index,
+    String,
+    Uuid,
+    func,
+)
+from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.orm import Mapped, mapped_column
+
+from app.db import Base, created_at_col, uuid_pk
+
+
+class User(Base):
+    __tablename__ = "identity_users"
+    __table_args__ = (
+        CheckConstraint("role in ('guardian','student','reviewer','admin')", name="role"),
+        CheckConstraint("status in ('pending','active','suspended','closed')", name="status"),
+    )
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    email: Mapped[str] = mapped_column(String(320))  # the service stores it lower-cased
+    password_hash: Mapped[str | None] = mapped_column(String(256))
+    role: Mapped[str] = mapped_column(String(16))
+    status: Mapped[str] = mapped_column(String(16), default="pending", server_default="pending")
+    email_verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
+    closed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+Index("uq_identity_users_email_lower", func.lower(User.email), unique=True)
+
+
+class StudentProfile(Base):
+    """One learner. Only an age band and the date they turn 18 are stored, never a birth date."""
+
+    __tablename__ = "identity_student_profiles"
+    __table_args__ = (
+        CheckConstraint("age_band in ('13-15','16-17','18+')", name="age_band"),
+        CheckConstraint(
+            "timing_profile in ('standard','time_and_half','double_time')", name="timing_profile"
+        ),
+        CheckConstraint("guardian_user_id is not null or login_user_id is not null", name="owner"),
+    )
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    guardian_user_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid, ForeignKey("identity_users.id"), index=True
+    )
+    login_user_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid, ForeignKey("identity_users.id"), index=True
+    )
+    nickname: Mapped[str] = mapped_column(String(40))
+    age_band: Mapped[str] = mapped_column(String(8))
+    turns_18_on: Mapped[date | None] = mapped_column(Date)
+    timing_profile: Mapped[str] = mapped_column(
+        String(16), default="standard", server_default="standard"
+    )
+    timing_scope: Mapped[str] = mapped_column(String(8), default="all", server_default="all")
+    target_score: Mapped[int | None] = mapped_column()
+    test_date: Mapped[date | None] = mapped_column(Date)
+    created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class AuthSession(Base):
+    """Server-side session. Only a hash of the cookie token is stored, so it can be revoked."""
+
+    __tablename__ = "identity_sessions"
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("identity_users.id", ondelete="CASCADE"), index=True
+    )
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    csrf_hash: Mapped[str] = mapped_column(String(64))
+    created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
+    last_seen_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class EmailToken(Base):
+    """Single-use token for email verification, password reset and guardian consent links."""
+
+    __tablename__ = "identity_email_tokens"
+    __table_args__ = (
+        CheckConstraint(
+            "purpose in ('verify_email','reset_password','guardian_consent')", name="purpose"
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    user_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid, ForeignKey("identity_users.id", ondelete="CASCADE"), index=True
+    )
+    student_profile_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid, ForeignKey("identity_student_profiles.id", ondelete="CASCADE")
+    )
+    purpose: Mapped[str] = mapped_column(String(24))
+    target_email: Mapped[str] = mapped_column(String(320))
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class ConsentRecord(Base):
+    """Append-only consent history. The current state is the latest row per (profile, kind).
+
+    Backs docs/legal/guardian-consent.md: which document version was shown, when, and how.
+    """
+
+    __tablename__ = "identity_consent_records"
+    __table_args__ = (
+        CheckConstraint(
+            "kind in ('terms','privacy','guardian_consent','ai_tutor','research','marketing')",
+            name="kind",
+        ),
+        CheckConstraint("method in ('email_link','in_app','support')", name="method"),
+    )
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    guardian_user_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("identity_users.id"), index=True
+    )
+    student_profile_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid, ForeignKey("identity_student_profiles.id", ondelete="CASCADE"), index=True
+    )
+    kind: Mapped[str] = mapped_column(String(24))
+    document_version: Mapped[str] = mapped_column(String(32))
+    granted: Mapped[bool] = mapped_column(Boolean)
+    method: Mapped[str] = mapped_column(String(16))
+    detail: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    recorded_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
