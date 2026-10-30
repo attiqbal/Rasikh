@@ -7338,14 +7338,14 @@
    "calculator_allowed": true,
    "options": [
     "A) pi/2",
-    "B) 3pi/2",
+    "B) 5pi",
     "C) pi",
-    "D) 36pi"
+    "D) 2pi"
    ],
    "distractor_rationales": {
     "A": "forgot the factor of 2 in the circumference",
-    "B": "used the sector area",
-    "D": "inverted the fraction of the circle"
+    "B": "found the major arc instead",
+    "D": "used 180 instead of 360"
    },
    "validation_results": {
     "key_verified_by": "formula",
@@ -7375,14 +7375,14 @@
    "calculator_allowed": true,
    "options": [
     "A) 16pi/3",
-    "B) 8pi/3",
-    "C) 32pi/3",
-    "D) 48pi"
+    "B) 32pi/3",
+    "C) 4pi/3",
+    "D) 8pi/3"
    ],
    "distractor_rationales": {
-    "B": "used the arc length formula",
-    "C": "used 180 instead of 360",
-    "D": "inverted the fraction of the circle"
+    "B": "found the major sector instead",
+    "C": "forgot to square the radius",
+    "D": "used the arc length formula"
    },
    "validation_results": {
     "key_verified_by": "formula",
@@ -7466,7 +7466,7 @@
   },
   {
    "question_id": "EX-M-GEO04-0007",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7486,14 +7486,14 @@
    "calculator_allowed": true,
    "options": [
     "A) 3pi",
-    "B) 27pi",
-    "C) 54pi",
+    "B) 12pi",
+    "C) 18pi",
     "D) 6pi"
    ],
    "distractor_rationales": {
     "A": "forgot the factor of 2 in the circumference",
-    "B": "used the sector area",
-    "C": "inverted the fraction of the circle"
+    "B": "found the major arc instead",
+    "C": "forgot to take a fraction of the circle"
    },
    "validation_results": {
     "key_verified_by": "formula",
@@ -7521,15 +7521,15 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 8pi/3",
+    "A) 160pi/3",
     "B) 32pi/3",
     "C) 64pi/3",
-    "D) 384pi"
+    "D) 4pi/3"
    ],
    "distractor_rationales": {
-    "A": "used the arc length formula",
+    "A": "found the major sector instead",
     "C": "used 180 instead of 360",
-    "D": "inverted the fraction of the circle"
+    "D": "forgot to square the radius"
    },
    "validation_results": {
     "key_verified_by": "formula",
@@ -7613,7 +7613,7 @@
   },
   {
    "question_id": "EX-M-GEO04-0011",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7634,13 +7634,13 @@
    "options": [
     "A) 14pi/3",
     "B) 7pi/3",
-    "C) 49pi/3",
-    "D) 42pi"
+    "C) 28pi/3",
+    "D) 14pi"
    ],
    "distractor_rationales": {
     "B": "forgot the factor of 2 in the circumference",
-    "C": "used the sector area",
-    "D": "inverted the fraction of the circle"
+    "C": "found the major arc instead",
+    "D": "forgot to take a fraction of the circle"
    },
    "validation_results": {
     "key_verified_by": "formula",
@@ -7649,7 +7649,7 @@
   },
   {
    "question_id": "EX-M-GEO04-0012",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7668,15 +7668,15 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 11pi/2",
+    "A) 363pi/4",
     "B) 121pi/4",
     "C) 121pi/2",
-    "D) 484pi"
+    "D) 11pi/4"
    ],
    "distractor_rationales": {
-    "A": "used the arc length formula",
+    "A": "found the major sector instead",
     "C": "used 180 instead of 360",
-    "D": "inverted the fraction of the circle"
+    "D": "forgot to square the radius"
    },
    "validation_results": {
     "key_verified_by": "formula",
@@ -7780,13 +7780,13 @@
    "options": [
     "A) 2pi",
     "B) pi",
-    "C) 8pi",
-    "D) 128pi"
+    "C) 14pi",
+    "D) 4pi"
    ],
    "distractor_rationales": {
     "B": "forgot the factor of 2 in the circumference",
-    "C": "used the sector area",
-    "D": "inverted the fraction of the circle"
+    "C": "found the major arc instead",
+    "D": "used 180 instead of 360"
    },
    "validation_results": {
     "key_verified_by": "formula",
@@ -7882,14 +7882,14 @@
    "calculator_allowed": true,
    "options": [
     "A) 10pi/3",
-    "B) 100pi/3",
-    "C) 60pi",
+    "B) 40pi/3",
+    "C) 20pi",
     "D) 20pi/3"
    ],
    "distractor_rationales": {
     "A": "forgot the factor of 2 in the circumference",
-    "B": "used the sector area",
-    "C": "inverted the fraction of the circle"
+    "B": "found the major arc instead",
+    "C": "forgot to take a fraction of the circle"
    },
    "validation_results": {
     "key_verified_by": "formula",
@@ -7899,7 +7899,7 @@
   },
   {
    "question_id": "EX-M-GEO04-0019",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7918,15 +7918,15 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 3pi/2",
+    "A) 27pi/4",
     "B) 9pi/2",
-    "C) 36pi",
+    "C) 3pi/4",
     "D) 9pi/4"
    ],
    "distractor_rationales": {
-    "A": "used the arc length formula",
+    "A": "found the major sector instead",
     "B": "used 180 instead of 360",
-    "C": "inverted the fraction of the circle"
+    "C": "forgot to square the radius"
    },
    "validation_results": {
     "key_verified_by": "formula",
@@ -8009,7 +8009,7 @@
   },
   {
    "question_id": "EX-M-GEO04-0022",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -8029,14 +8029,14 @@
    "calculator_allowed": true,
    "options": [
     "A) 3pi",
-    "B) 36pi",
+    "B) 18pi",
     "C) 6pi",
-    "D) 96pi"
+    "D) 12pi"
    ],
    "distractor_rationales": {
     "A": "forgot the factor of 2 in the circumference",
-    "B": "used the sector area",
-    "D": "inverted the fraction of the circle"
+    "B": "found the major arc instead",
+    "D": "used 180 instead of 360"
    },
    "validation_results": {
     "key_verified_by": "formula",
@@ -8045,7 +8045,7 @@
   },
   {
    "question_id": "EX-M-GEO04-0023",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -8065,14 +8065,14 @@
    "calculator_allowed": true,
    "options": [
     "A) 12pi",
-    "B) 4pi",
-    "C) 24pi",
-    "D) 108pi"
+    "B) 24pi",
+    "C) 2pi",
+    "D) 4pi"
    ],
    "distractor_rationales": {
-    "B": "used the arc length formula",
-    "C": "used 180 instead of 360",
-    "D": "inverted the fraction of the circle"
+    "B": "found the major sector instead",
+    "C": "forgot to square the radius",
+    "D": "used the arc length formula"
    },
    "validation_results": {
     "key_verified_by": "formula",
@@ -8155,7 +8155,7 @@
   },
   {
    "question_id": "EX-M-GEO04-0026",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -8175,14 +8175,14 @@
    "calculator_allowed": true,
    "options": [
     "A) 3pi/4",
-    "B) 9pi/2",
-    "C) 96pi",
+    "B) 21pi/2",
+    "C) 3pi",
     "D) 3pi/2"
    ],
    "distractor_rationales": {
     "A": "forgot the factor of 2 in the circumference",
-    "B": "used the sector area",
-    "C": "inverted the fraction of the circle"
+    "B": "found the major arc instead",
+    "C": "used 180 instead of 360"
    },
    "validation_results": {
     "key_verified_by": "formula",
@@ -8191,7 +8191,7 @@
   },
   {
    "question_id": "EX-M-GEO04-0027",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -8210,15 +8210,15 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 3pi",
+    "A) 9pi",
     "B) 9pi/2",
-    "C) 9pi",
-    "D) 18pi"
+    "C) 3pi/2",
+    "D) 3pi"
    ],
    "distractor_rationales": {
-    "A": "used the arc length formula",
-    "C": "used 180 instead of 360",
-    "D": "inverted the fraction of the circle"
+    "A": "used 180 instead of 360",
+    "C": "forgot to square the radius",
+    "D": "used the arc length formula"
    },
    "validation_results": {
     "key_verified_by": "formula",
@@ -8293,7 +8293,7 @@
   },
   {
    "question_id": "EX-M-GEO04-0030",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -8313,14 +8313,14 @@
    "calculator_allowed": true,
    "options": [
     "A) pi",
-    "B) 3pi",
+    "B) 4pi",
     "C) 2pi",
-    "D) 18pi"
+    "D) 6pi"
    ],
    "distractor_rationales": {
     "A": "forgot the factor of 2 in the circumference",
-    "B": "used the sector area",
-    "D": "inverted the fraction of the circle"
+    "B": "found the major arc instead",
+    "D": "forgot to take a fraction of the circle"
    },
    "validation_results": {
     "key_verified_by": "formula",
@@ -8329,7 +8329,7 @@
   },
   {
    "question_id": "EX-M-GEO04-0031",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -8348,15 +8348,15 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 8pi",
+    "A) 96pi",
     "B) 48pi",
-    "C) 96pi",
-    "D) 432pi"
+    "C) 4pi",
+    "D) 8pi"
    ],
    "distractor_rationales": {
-    "A": "used the arc length formula",
-    "C": "used 180 instead of 360",
-    "D": "inverted the fraction of the circle"
+    "A": "found the major sector instead",
+    "C": "forgot to square the radius",
+    "D": "used the arc length formula"
    },
    "validation_results": {
     "key_verified_by": "formula",
@@ -8439,7 +8439,7 @@
   },
   {
    "question_id": "EX-M-GEO04-0034",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -8459,14 +8459,14 @@
    "calculator_allowed": true,
    "options": [
     "A) 9pi/8",
-    "B) 81pi/8",
-    "C) 144pi",
+    "B) 63pi/4",
+    "C) 9pi/2",
     "D) 9pi/4"
    ],
    "distractor_rationales": {
     "A": "forgot the factor of 2 in the circumference",
-    "B": "used the sector area",
-    "C": "inverted the fraction of the circle"
+    "B": "found the major arc instead",
+    "C": "used 180 instead of 360"
    },
    "validation_results": {
     "key_verified_by": "formula",
@@ -8475,7 +8475,7 @@
   },
   {
    "question_id": "EX-M-GEO04-0035",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -8494,15 +8494,15 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 6pi/5",
+    "A) 36pi/5",
     "B) 18pi/5",
-    "C) 45pi",
+    "C) 3pi/5",
     "D) 9pi/5"
    ],
    "distractor_rationales": {
-    "A": "used the arc length formula",
+    "A": "found the major sector instead",
     "B": "used 180 instead of 360",
-    "C": "inverted the fraction of the circle"
+    "C": "forgot to square the radius"
    },
    "validation_results": {
     "key_verified_by": "formula",
@@ -8585,7 +8585,7 @@
   },
   {
    "question_id": "EX-M-GEO04-0038",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -8606,13 +8606,13 @@
    "options": [
     "A) 6pi",
     "B) 12pi",
-    "C) 72pi",
-    "D) 48pi"
+    "C) 24pi",
+    "D) 18pi"
    ],
    "distractor_rationales": {
     "A": "forgot the factor of 2 in the circumference",
-    "C": "used the sector area",
-    "D": "inverted the fraction of the circle"
+    "C": "used 180 instead of 360",
+    "D": "added half of the arc length a second time"
    },
    "validation_results": {
     "key_verified_by": "formula",

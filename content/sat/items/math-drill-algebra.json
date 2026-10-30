@@ -159,9 +159,9 @@
    "skill_id": "MATH-ALG-01",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "9x + 12 = 9x + c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
+   "stem": "9x + 12 = 9x + 3c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
    "correct_answer": "B",
-   "explanation": "Subtract 9x from both sides: 12 = c. The two sides are identical only when c = 12; any other c gives no solution.",
+   "explanation": "Subtract 9x from both sides: 12 = 3c. The two sides are identical only when c = 4; any other c gives no solution.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -171,15 +171,15 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 13",
-    "B) 12",
-    "C) 11",
-    "D) 108"
+    "A) 12",
+    "B) 4",
+    "C) 36",
+    "D) 3"
    ],
    "distractor_rationales": {
-    "A": "a different constant gives no solution",
-    "C": "a different constant gives no solution",
-    "D": "multiplied the constant by a"
+    "A": "forgot to divide by the coefficient of c",
+    "C": "multiplied instead of dividing",
+    "D": "used the coefficient of c"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -328,16 +328,16 @@
   },
   {
    "question_id": "EX-M-ALG01-0010",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "7x + 5 = 7x + c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
+   "stem": "7x + 5 = 7x + 2c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
    "correct_answer": "D",
-   "explanation": "Subtract 7x from both sides: 5 = c. The two sides are identical only when c = 5; any other c gives no solution.",
+   "explanation": "Subtract 7x from both sides: 5 = 2c. The two sides are identical only when c = 5/2; any other c gives no solution.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -347,15 +347,15 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 6",
-    "B) 4",
-    "C) 35",
-    "D) 5"
+    "A) 5",
+    "B) 10",
+    "C) 2",
+    "D) 5/2"
    ],
    "distractor_rationales": {
-    "A": "a different constant gives no solution",
-    "B": "a different constant gives no solution",
-    "C": "multiplied the constant by a"
+    "A": "forgot to divide by the coefficient of c",
+    "B": "multiplied instead of dividing",
+    "C": "used the coefficient of c"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -496,16 +496,16 @@
   },
   {
    "question_id": "EX-M-ALG01-0015",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "5x + 8 = 5x + c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
+   "stem": "5x + 8 = 5x + 3c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
    "correct_answer": "D",
-   "explanation": "Subtract 5x from both sides: 8 = c. The two sides are identical only when c = 8; any other c gives no solution.",
+   "explanation": "Subtract 5x from both sides: 8 = 3c. The two sides are identical only when c = 8/3; any other c gives no solution.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -515,15 +515,15 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 9",
-    "B) 7",
-    "C) 40",
-    "D) 8"
+    "A) 8",
+    "B) 24",
+    "C) 3",
+    "D) 8/3"
    ],
    "distractor_rationales": {
-    "A": "a different constant gives no solution",
-    "B": "a different constant gives no solution",
-    "C": "multiplied the constant by a"
+    "A": "forgot to divide by the coefficient of c",
+    "B": "multiplied instead of dividing",
+    "C": "used the coefficient of c"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -663,16 +663,16 @@
   },
   {
    "question_id": "EX-M-ALG01-0020",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "2x + 6 = 2x + c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
+   "stem": "2x + 6 = 2x + 2c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
    "correct_answer": "A",
-   "explanation": "Subtract 2x from both sides: 6 = c. The two sides are identical only when c = 6; any other c gives no solution.",
+   "explanation": "Subtract 2x from both sides: 6 = 2c. The two sides are identical only when c = 3; any other c gives no solution.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -682,15 +682,15 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 6",
-    "B) 7",
-    "C) 5",
-    "D) 12"
+    "A) 3",
+    "B) 6",
+    "C) 12",
+    "D) 2"
    ],
    "distractor_rationales": {
-    "B": "a different constant gives no solution",
-    "C": "a different constant gives no solution",
-    "D": "multiplied the constant by a"
+    "B": "forgot to divide by the coefficient of c",
+    "C": "multiplied instead of dividing",
+    "D": "used the coefficient of c"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -845,9 +845,9 @@
    "skill_id": "MATH-ALG-01",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "8x + 15 = 8x + c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
+   "stem": "8x + 15 = 8x + 5c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
    "correct_answer": "B",
-   "explanation": "Subtract 8x from both sides: 15 = c. The two sides are identical only when c = 15; any other c gives no solution.",
+   "explanation": "Subtract 8x from both sides: 15 = 5c. The two sides are identical only when c = 3; any other c gives no solution.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -857,15 +857,15 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 16",
-    "B) 15",
-    "C) 14",
-    "D) 120"
+    "A) 15",
+    "B) 3",
+    "C) 75",
+    "D) 5"
    ],
    "distractor_rationales": {
-    "A": "a different constant gives no solution",
-    "C": "a different constant gives no solution",
-    "D": "multiplied the constant by a"
+    "A": "forgot to divide by the coefficient of c",
+    "C": "multiplied instead of dividing",
+    "D": "used the coefficient of c"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -1006,16 +1006,16 @@
   },
   {
    "question_id": "EX-M-ALG01-0030",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "5x + 7 = 5x + c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
+   "stem": "5x + 7 = 5x + 2c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
    "correct_answer": "A",
-   "explanation": "Subtract 5x from both sides: 7 = c. The two sides are identical only when c = 7; any other c gives no solution.",
+   "explanation": "Subtract 5x from both sides: 7 = 2c. The two sides are identical only when c = 7/2; any other c gives no solution.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -1025,15 +1025,15 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 7",
-    "B) 8",
-    "C) 6",
-    "D) 35"
+    "A) 7/2",
+    "B) 7",
+    "C) 14",
+    "D) 2"
    ],
    "distractor_rationales": {
-    "B": "a different constant gives no solution",
-    "C": "a different constant gives no solution",
-    "D": "multiplied the constant by a"
+    "B": "forgot to divide by the coefficient of c",
+    "C": "multiplied instead of dividing",
+    "D": "used the coefficient of c"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -1175,16 +1175,16 @@
   },
   {
    "question_id": "EX-M-ALG01-0035",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "6x + 8 = 6x + c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
+   "stem": "6x + 8 = 6x + 4c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
    "correct_answer": "A",
-   "explanation": "Subtract 6x from both sides: 8 = c. The two sides are identical only when c = 8; any other c gives no solution.",
+   "explanation": "Subtract 6x from both sides: 8 = 4c. The two sides are identical only when c = 2; any other c gives no solution.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -1194,15 +1194,15 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 8",
-    "B) 9",
-    "C) 7",
-    "D) 48"
+    "A) 2",
+    "B) 8",
+    "C) 32",
+    "D) 4"
    ],
    "distractor_rationales": {
-    "B": "a different constant gives no solution",
-    "C": "a different constant gives no solution",
-    "D": "multiplied the constant by a"
+    "B": "forgot to divide by the coefficient of c",
+    "C": "multiplied instead of dividing",
+    "D": "used the coefficient of c"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -1357,9 +1357,9 @@
    "skill_id": "MATH-ALG-01",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "9x + 8 = 9x + c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
+   "stem": "9x + 8 = 9x + 3c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
    "correct_answer": "D",
-   "explanation": "Subtract 9x from both sides: 8 = c. The two sides are identical only when c = 8; any other c gives no solution.",
+   "explanation": "Subtract 9x from both sides: 8 = 3c. The two sides are identical only when c = 8/3; any other c gives no solution.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -1369,15 +1369,15 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 9",
-    "B) 7",
-    "C) 72",
-    "D) 8"
+    "A) 8",
+    "B) 24",
+    "C) 3",
+    "D) 8/3"
    ],
    "distractor_rationales": {
-    "A": "a different constant gives no solution",
-    "B": "a different constant gives no solution",
-    "C": "multiplied the constant by a"
+    "A": "forgot to divide by the coefficient of c",
+    "B": "multiplied instead of dividing",
+    "C": "used the coefficient of c"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -1525,9 +1525,9 @@
    "skill_id": "MATH-ALG-01",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "9x + 11 = 9x + c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
+   "stem": "9x + 11 = 9x + 2c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
    "correct_answer": "B",
-   "explanation": "Subtract 9x from both sides: 11 = c. The two sides are identical only when c = 11; any other c gives no solution.",
+   "explanation": "Subtract 9x from both sides: 11 = 2c. The two sides are identical only when c = 11/2; any other c gives no solution.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -1537,15 +1537,15 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 12",
-    "B) 11",
-    "C) 10",
-    "D) 99"
+    "A) 11",
+    "B) 11/2",
+    "C) 22",
+    "D) 2"
    ],
    "distractor_rationales": {
-    "A": "a different constant gives no solution",
-    "C": "a different constant gives no solution",
-    "D": "multiplied the constant by a"
+    "A": "forgot to divide by the coefficient of c",
+    "C": "multiplied instead of dividing",
+    "D": "used the coefficient of c"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -1686,16 +1686,16 @@
   },
   {
    "question_id": "EX-M-ALG01-0050",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "9x + 10 = 9x + c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
+   "stem": "9x + 10 = 9x + 5c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
    "correct_answer": "D",
-   "explanation": "Subtract 9x from both sides: 10 = c. The two sides are identical only when c = 10; any other c gives no solution.",
+   "explanation": "Subtract 9x from both sides: 10 = 5c. The two sides are identical only when c = 2; any other c gives no solution.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -1705,15 +1705,15 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 11",
-    "B) 9",
-    "C) 90",
-    "D) 10"
+    "A) 10",
+    "B) 50",
+    "C) 5",
+    "D) 2"
    ],
    "distractor_rationales": {
-    "A": "a different constant gives no solution",
-    "B": "a different constant gives no solution",
-    "C": "multiplied the constant by a"
+    "A": "forgot to divide by the coefficient of c",
+    "B": "multiplied instead of dividing",
+    "C": "used the coefficient of c"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -1868,9 +1868,9 @@
    "skill_id": "MATH-ALG-01",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "4x + 13 = 4x + c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
+   "stem": "4x + 13 = 4x + 3c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
    "correct_answer": "D",
-   "explanation": "Subtract 4x from both sides: 13 = c. The two sides are identical only when c = 13; any other c gives no solution.",
+   "explanation": "Subtract 4x from both sides: 13 = 3c. The two sides are identical only when c = 13/3; any other c gives no solution.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -1880,15 +1880,15 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 14",
-    "B) 12",
-    "C) 52",
-    "D) 13"
+    "A) 13",
+    "B) 39",
+    "C) 3",
+    "D) 13/3"
    ],
    "distractor_rationales": {
-    "A": "a different constant gives no solution",
-    "B": "a different constant gives no solution",
-    "C": "multiplied the constant by a"
+    "A": "forgot to divide by the coefficient of c",
+    "B": "multiplied instead of dividing",
+    "C": "used the coefficient of c"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -2045,16 +2045,16 @@
   },
   {
    "question_id": "EX-M-ALG01-0060",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "8x + 13 = 8x + c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
+   "stem": "8x + 13 = 8x + 3c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
    "correct_answer": "D",
-   "explanation": "Subtract 8x from both sides: 13 = c. The two sides are identical only when c = 13; any other c gives no solution.",
+   "explanation": "Subtract 8x from both sides: 13 = 3c. The two sides are identical only when c = 13/3; any other c gives no solution.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -2064,15 +2064,15 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 14",
-    "B) 12",
-    "C) 104",
-    "D) 13"
+    "A) 13",
+    "B) 39",
+    "C) 3",
+    "D) 13/3"
    ],
    "distractor_rationales": {
-    "A": "a different constant gives no solution",
-    "B": "a different constant gives no solution",
-    "C": "multiplied the constant by a"
+    "A": "forgot to divide by the coefficient of c",
+    "B": "multiplied instead of dividing",
+    "C": "used the coefficient of c"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -2369,16 +2369,16 @@
   },
   {
    "question_id": "EX-M-ALG01-0069",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "7x + 4 = 7x + c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
+   "stem": "7x + 4 = 7x + 5c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
    "correct_answer": "D",
-   "explanation": "Subtract 7x from both sides: 4 = c. The two sides are identical only when c = 4; any other c gives no solution.",
+   "explanation": "Subtract 7x from both sides: 4 = 5c. The two sides are identical only when c = 4/5; any other c gives no solution.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -2388,15 +2388,15 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 5",
-    "B) 3",
-    "C) 28",
-    "D) 4"
+    "A) 4",
+    "B) 20",
+    "C) 5",
+    "D) 4/5"
    ],
    "distractor_rationales": {
-    "A": "a different constant gives no solution",
-    "B": "a different constant gives no solution",
-    "C": "multiplied the constant by a"
+    "A": "forgot to divide by the coefficient of c",
+    "B": "multiplied instead of dividing",
+    "C": "used the coefficient of c"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -2544,16 +2544,16 @@
   },
   {
    "question_id": "EX-M-ALG01-0074",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "4x + 12 = 4x + c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
+   "stem": "4x + 12 = 4x + 2c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
    "correct_answer": "B",
-   "explanation": "Subtract 4x from both sides: 12 = c. The two sides are identical only when c = 12; any other c gives no solution.",
+   "explanation": "Subtract 4x from both sides: 12 = 2c. The two sides are identical only when c = 6; any other c gives no solution.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -2563,15 +2563,15 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 13",
-    "B) 12",
-    "C) 11",
-    "D) 48"
+    "A) 12",
+    "B) 6",
+    "C) 24",
+    "D) 2"
    ],
    "distractor_rationales": {
-    "A": "a different constant gives no solution",
-    "C": "a different constant gives no solution",
-    "D": "multiplied the constant by a"
+    "A": "forgot to divide by the coefficient of c",
+    "C": "multiplied instead of dividing",
+    "D": "used the coefficient of c"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -2712,16 +2712,16 @@
   },
   {
    "question_id": "EX-M-ALG01-0079",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "6x + 11 = 6x + c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
+   "stem": "6x + 11 = 6x + 3c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
    "correct_answer": "C",
-   "explanation": "Subtract 6x from both sides: 11 = c. The two sides are identical only when c = 11; any other c gives no solution.",
+   "explanation": "Subtract 6x from both sides: 11 = 3c. The two sides are identical only when c = 11/3; any other c gives no solution.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -2731,15 +2731,15 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 12",
-    "B) 10",
-    "C) 11",
-    "D) 66"
+    "A) 11",
+    "B) 33",
+    "C) 11/3",
+    "D) 3"
    ],
    "distractor_rationales": {
-    "A": "a different constant gives no solution",
-    "B": "a different constant gives no solution",
-    "D": "multiplied the constant by a"
+    "A": "forgot to divide by the coefficient of c",
+    "B": "multiplied instead of dividing",
+    "D": "used the coefficient of c"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -2887,9 +2887,9 @@
    "skill_id": "MATH-ALG-01",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "2x + 14 = 2x + c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
+   "stem": "2x + 14 = 2x + 2c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?",
    "correct_answer": "D",
-   "explanation": "Subtract 2x from both sides: 14 = c. The two sides are identical only when c = 14; any other c gives no solution.",
+   "explanation": "Subtract 2x from both sides: 14 = 2c. The two sides are identical only when c = 7; any other c gives no solution.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -2899,15 +2899,15 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 15",
-    "B) 13",
-    "C) 28",
-    "D) 14"
+    "A) 14",
+    "B) 28",
+    "C) 2",
+    "D) 7"
    ],
    "distractor_rationales": {
-    "A": "a different constant gives no solution",
-    "B": "a different constant gives no solution",
-    "C": "multiplied the constant by a"
+    "A": "forgot to divide by the coefficient of c",
+    "B": "multiplied instead of dividing",
+    "C": "used the coefficient of c"
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -3210,16 +3210,16 @@
   },
   {
    "question_id": "EX-M-ALG02-0003",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "Tickets to a school play cost $25 for adults and $8 for students. A total of $202 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
+   "stem": "Tickets to a school play cost $25 for adults and $8 for students. A total of $629 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
    "correct_answer": "C",
-   "explanation": "Adult revenue is 25 times the number of adult tickets and student revenue is 8 times the number of student tickets; together they equal 202.",
+   "explanation": "Adult revenue is 25 times the number of adult tickets and student revenue is 8 times the number of student tickets; together they equal 629.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -3229,10 +3229,10 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 8a + 25s = 202",
+    "A) 8a + 25s = 629",
     "B) 25a + 8s = 33",
-    "C) 25a + 8s = 202",
-    "D) 33(a + s) = 202"
+    "C) 25a + 8s = 629",
+    "D) 33(a + s) = 629"
    ],
    "distractor_rationales": {
     "A": "swapped the two prices",
@@ -3356,16 +3356,16 @@
   },
   {
    "question_id": "EX-M-ALG02-0007",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "Tickets to a school play cost $18 for adults and $5 for students. A total of $311 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
+   "stem": "Tickets to a school play cost $18 for adults and $5 for students. A total of $343 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
    "correct_answer": "B",
-   "explanation": "Adult revenue is 18 times the number of adult tickets and student revenue is 5 times the number of student tickets; together they equal 311.",
+   "explanation": "Adult revenue is 18 times the number of adult tickets and student revenue is 5 times the number of student tickets; together they equal 343.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -3375,10 +3375,10 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 5a + 18s = 311",
-    "B) 18a + 5s = 311",
+    "A) 5a + 18s = 343",
+    "B) 18a + 5s = 343",
     "C) 18a + 5s = 23",
-    "D) 23(a + s) = 311"
+    "D) 23(a + s) = 343"
    ],
    "distractor_rationales": {
     "A": "swapped the two prices",
@@ -3501,9 +3501,9 @@
    "skill_id": "MATH-ALG-02",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "Tickets to a school play cost $14 for adults and $4 for students. A total of $101 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
+   "stem": "Tickets to a school play cost $14 for adults and $4 for students. A total of $396 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
    "correct_answer": "C",
-   "explanation": "Adult revenue is 14 times the number of adult tickets and student revenue is 4 times the number of student tickets; together they equal 101.",
+   "explanation": "Adult revenue is 14 times the number of adult tickets and student revenue is 4 times the number of student tickets; together they equal 396.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -3513,10 +3513,10 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 4a + 14s = 101",
+    "A) 4a + 14s = 396",
     "B) 14a + 4s = 18",
-    "C) 14a + 4s = 101",
-    "D) 18(a + s) = 101"
+    "C) 14a + 4s = 396",
+    "D) 18(a + s) = 396"
    ],
    "distractor_rationales": {
     "A": "swapped the two prices",
@@ -3641,16 +3641,16 @@
   },
   {
    "question_id": "EX-M-ALG02-0015",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "Tickets to a school play cost $22 for adults and $10 for students. A total of $332 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
+   "stem": "Tickets to a school play cost $22 for adults and $10 for students. A total of $420 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
    "correct_answer": "D",
-   "explanation": "Adult revenue is 22 times the number of adult tickets and student revenue is 10 times the number of student tickets; together they equal 332.",
+   "explanation": "Adult revenue is 22 times the number of adult tickets and student revenue is 10 times the number of student tickets; together they equal 420.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -3660,10 +3660,10 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 10a + 22s = 332",
+    "A) 10a + 22s = 420",
     "B) 22a + 10s = 32",
-    "C) 32(a + s) = 332",
-    "D) 22a + 10s = 332"
+    "C) 32(a + s) = 420",
+    "D) 22a + 10s = 420"
    ],
    "distractor_rationales": {
     "A": "swapped the two prices",
@@ -3786,9 +3786,9 @@
    "skill_id": "MATH-ALG-02",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "Tickets to a school play cost $12 for adults and $5 for students. A total of $225 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
+   "stem": "Tickets to a school play cost $12 for adults and $5 for students. A total of $205 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
    "correct_answer": "A",
-   "explanation": "Adult revenue is 12 times the number of adult tickets and student revenue is 5 times the number of student tickets; together they equal 225.",
+   "explanation": "Adult revenue is 12 times the number of adult tickets and student revenue is 5 times the number of student tickets; together they equal 205.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -3798,10 +3798,10 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 12a + 5s = 225",
-    "B) 5a + 12s = 225",
+    "A) 12a + 5s = 205",
+    "B) 5a + 12s = 205",
     "C) 12a + 5s = 17",
-    "D) 17(a + s) = 225"
+    "D) 17(a + s) = 205"
    ],
    "distractor_rationales": {
     "B": "swapped the two prices",
@@ -3926,16 +3926,16 @@
   },
   {
    "question_id": "EX-M-ALG02-0023",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "Tickets to a school play cost $16 for adults and $4 for students. A total of $376 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
+   "stem": "Tickets to a school play cost $16 for adults and $4 for students. A total of $188 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
    "correct_answer": "D",
-   "explanation": "Adult revenue is 16 times the number of adult tickets and student revenue is 4 times the number of student tickets; together they equal 376.",
+   "explanation": "Adult revenue is 16 times the number of adult tickets and student revenue is 4 times the number of student tickets; together they equal 188.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -3945,10 +3945,10 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 4a + 16s = 376",
+    "A) 4a + 16s = 188",
     "B) 16a + 4s = 20",
-    "C) 20(a + s) = 376",
-    "D) 16a + 4s = 376"
+    "C) 20(a + s) = 188",
+    "D) 16a + 4s = 188"
    ],
    "distractor_rationales": {
     "A": "swapped the two prices",
@@ -4064,16 +4064,16 @@
   },
   {
    "question_id": "EX-M-ALG02-0027",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "Tickets to a school play cost $8 for adults and $3 for students. A total of $389 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
+   "stem": "Tickets to a school play cost $8 for adults and $3 for students. A total of $219 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
    "correct_answer": "A",
-   "explanation": "Adult revenue is 8 times the number of adult tickets and student revenue is 3 times the number of student tickets; together they equal 389.",
+   "explanation": "Adult revenue is 8 times the number of adult tickets and student revenue is 3 times the number of student tickets; together they equal 219.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -4083,10 +4083,10 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 8a + 3s = 389",
-    "B) 3a + 8s = 389",
+    "A) 8a + 3s = 219",
+    "B) 3a + 8s = 219",
     "C) 8a + 3s = 11",
-    "D) 11(a + s) = 389"
+    "D) 11(a + s) = 219"
    ],
    "distractor_rationales": {
     "B": "swapped the two prices",
@@ -4202,16 +4202,16 @@
   },
   {
    "question_id": "EX-M-ALG02-0031",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "Tickets to a school play cost $23 for adults and $11 for students. A total of $174 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
+   "stem": "Tickets to a school play cost $23 for adults and $11 for students. A total of $329 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
    "correct_answer": "C",
-   "explanation": "Adult revenue is 23 times the number of adult tickets and student revenue is 11 times the number of student tickets; together they equal 174.",
+   "explanation": "Adult revenue is 23 times the number of adult tickets and student revenue is 11 times the number of student tickets; together they equal 329.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -4221,10 +4221,10 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 11a + 23s = 174",
+    "A) 11a + 23s = 329",
     "B) 23a + 11s = 34",
-    "C) 23a + 11s = 174",
-    "D) 34(a + s) = 174"
+    "C) 23a + 11s = 329",
+    "D) 34(a + s) = 329"
    ],
    "distractor_rationales": {
     "A": "swapped the two prices",
@@ -4340,16 +4340,16 @@
   },
   {
    "question_id": "EX-M-ALG02-0035",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "Tickets to a school play cost $18 for adults and $4 for students. A total of $393 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
+   "stem": "Tickets to a school play cost $18 for adults and $4 for students. A total of $216 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
    "correct_answer": "A",
-   "explanation": "Adult revenue is 18 times the number of adult tickets and student revenue is 4 times the number of student tickets; together they equal 393.",
+   "explanation": "Adult revenue is 18 times the number of adult tickets and student revenue is 4 times the number of student tickets; together they equal 216.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -4359,10 +4359,10 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 18a + 4s = 393",
-    "B) 4a + 18s = 393",
+    "A) 18a + 4s = 216",
+    "B) 4a + 18s = 216",
     "C) 18a + 4s = 22",
-    "D) 22(a + s) = 393"
+    "D) 22(a + s) = 216"
    ],
    "distractor_rationales": {
     "B": "swapped the two prices",
@@ -4478,16 +4478,16 @@
   },
   {
    "question_id": "EX-M-ALG02-0039",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "Tickets to a school play cost $16 for adults and $8 for students. A total of $377 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
+   "stem": "Tickets to a school play cost $16 for adults and $8 for students. A total of $264 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
    "correct_answer": "B",
-   "explanation": "Adult revenue is 16 times the number of adult tickets and student revenue is 8 times the number of student tickets; together they equal 377.",
+   "explanation": "Adult revenue is 16 times the number of adult tickets and student revenue is 8 times the number of student tickets; together they equal 264.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -4497,10 +4497,10 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 8a + 16s = 377",
-    "B) 16a + 8s = 377",
+    "A) 8a + 16s = 264",
+    "B) 16a + 8s = 264",
     "C) 16a + 8s = 24",
-    "D) 24(a + s) = 377"
+    "D) 24(a + s) = 264"
    ],
    "distractor_rationales": {
     "A": "swapped the two prices",
@@ -4631,9 +4631,9 @@
    "skill_id": "MATH-ALG-02",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "Tickets to a school play cost $17 for adults and $10 for students. A total of $100 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
+   "stem": "Tickets to a school play cost $17 for adults and $10 for students. A total of $577 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
    "correct_answer": "B",
-   "explanation": "Adult revenue is 17 times the number of adult tickets and student revenue is 10 times the number of student tickets; together they equal 100.",
+   "explanation": "Adult revenue is 17 times the number of adult tickets and student revenue is 10 times the number of student tickets; together they equal 577.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -4643,10 +4643,10 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 10a + 17s = 100",
-    "B) 17a + 10s = 100",
+    "A) 10a + 17s = 577",
+    "B) 17a + 10s = 577",
     "C) 17a + 10s = 27",
-    "D) 27(a + s) = 100"
+    "D) 27(a + s) = 577"
    ],
    "distractor_rationales": {
     "A": "swapped the two prices",
@@ -4770,9 +4770,9 @@
    "skill_id": "MATH-ALG-02",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "Tickets to a school play cost $19 for adults and $7 for students. A total of $306 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
+   "stem": "Tickets to a school play cost $19 for adults and $7 for students. A total of $310 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
    "correct_answer": "B",
-   "explanation": "Adult revenue is 19 times the number of adult tickets and student revenue is 7 times the number of student tickets; together they equal 306.",
+   "explanation": "Adult revenue is 19 times the number of adult tickets and student revenue is 7 times the number of student tickets; together they equal 310.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -4782,10 +4782,10 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 7a + 19s = 306",
-    "B) 19a + 7s = 306",
+    "A) 7a + 19s = 310",
+    "B) 19a + 7s = 310",
     "C) 19a + 7s = 26",
-    "D) 26(a + s) = 306"
+    "D) 26(a + s) = 310"
    ],
    "distractor_rationales": {
     "A": "swapped the two prices",
@@ -4910,16 +4910,16 @@
   },
   {
    "question_id": "EX-M-ALG02-0051",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "Tickets to a school play cost $19 for adults and $3 for students. A total of $303 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
+   "stem": "Tickets to a school play cost $19 for adults and $3 for students. A total of $464 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
    "correct_answer": "B",
-   "explanation": "Adult revenue is 19 times the number of adult tickets and student revenue is 3 times the number of student tickets; together they equal 303.",
+   "explanation": "Adult revenue is 19 times the number of adult tickets and student revenue is 3 times the number of student tickets; together they equal 464.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -4929,10 +4929,10 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 3a + 19s = 303",
-    "B) 19a + 3s = 303",
+    "A) 3a + 19s = 464",
+    "B) 19a + 3s = 464",
     "C) 19a + 3s = 22",
-    "D) 22(a + s) = 303"
+    "D) 22(a + s) = 464"
    ],
    "distractor_rationales": {
     "A": "swapped the two prices",
@@ -5063,9 +5063,9 @@
    "skill_id": "MATH-ALG-02",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "Tickets to a school play cost $19 for adults and $12 for students. A total of $379 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
+   "stem": "Tickets to a school play cost $19 for adults and $12 for students. A total of $401 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
    "correct_answer": "D",
-   "explanation": "Adult revenue is 19 times the number of adult tickets and student revenue is 12 times the number of student tickets; together they equal 379.",
+   "explanation": "Adult revenue is 19 times the number of adult tickets and student revenue is 12 times the number of student tickets; together they equal 401.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -5075,10 +5075,10 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 12a + 19s = 379",
+    "A) 12a + 19s = 401",
     "B) 19a + 12s = 31",
-    "C) 31(a + s) = 379",
-    "D) 19a + 12s = 379"
+    "C) 31(a + s) = 401",
+    "D) 19a + 12s = 401"
    ],
    "distractor_rationales": {
     "A": "swapped the two prices",
@@ -5167,16 +5167,16 @@
   },
   {
    "question_id": "EX-M-ALG02-0058",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "Tickets to a school play cost $25 for adults and $3 for students. A total of $205 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
+   "stem": "Tickets to a school play cost $25 for adults and $3 for students. A total of $217 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
    "correct_answer": "B",
-   "explanation": "Adult revenue is 25 times the number of adult tickets and student revenue is 3 times the number of student tickets; together they equal 205.",
+   "explanation": "Adult revenue is 25 times the number of adult tickets and student revenue is 3 times the number of student tickets; together they equal 217.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -5186,10 +5186,10 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 3a + 25s = 205",
-    "B) 25a + 3s = 205",
+    "A) 3a + 25s = 217",
+    "B) 25a + 3s = 217",
     "C) 25a + 3s = 28",
-    "D) 28(a + s) = 205"
+    "D) 28(a + s) = 217"
    ],
    "distractor_rationales": {
     "A": "swapped the two prices",
@@ -5313,16 +5313,16 @@
   },
   {
    "question_id": "EX-M-ALG02-0062",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "Tickets to a school play cost $17 for adults and $11 for students. A total of $108 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
+   "stem": "Tickets to a school play cost $17 for adults and $11 for students. A total of $457 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
    "correct_answer": "A",
-   "explanation": "Adult revenue is 17 times the number of adult tickets and student revenue is 11 times the number of student tickets; together they equal 108.",
+   "explanation": "Adult revenue is 17 times the number of adult tickets and student revenue is 11 times the number of student tickets; together they equal 457.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -5332,10 +5332,10 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 17a + 11s = 108",
-    "B) 11a + 17s = 108",
+    "A) 17a + 11s = 457",
+    "B) 11a + 17s = 457",
     "C) 17a + 11s = 28",
-    "D) 28(a + s) = 108"
+    "D) 28(a + s) = 457"
    ],
    "distractor_rationales": {
     "B": "swapped the two prices",
@@ -5459,16 +5459,16 @@
   },
   {
    "question_id": "EX-M-ALG02-0066",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "Tickets to a school play cost $17 for adults and $3 for students. A total of $291 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
+   "stem": "Tickets to a school play cost $17 for adults and $3 for students. A total of $214 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
    "correct_answer": "B",
-   "explanation": "Adult revenue is 17 times the number of adult tickets and student revenue is 3 times the number of student tickets; together they equal 291.",
+   "explanation": "Adult revenue is 17 times the number of adult tickets and student revenue is 3 times the number of student tickets; together they equal 214.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -5478,10 +5478,10 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 3a + 17s = 291",
-    "B) 17a + 3s = 291",
+    "A) 3a + 17s = 214",
+    "B) 17a + 3s = 214",
     "C) 17a + 3s = 20",
-    "D) 20(a + s) = 291"
+    "D) 20(a + s) = 214"
    ],
    "distractor_rationales": {
     "A": "swapped the two prices",
@@ -5597,16 +5597,16 @@
   },
   {
    "question_id": "EX-M-ALG02-0070",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "Tickets to a school play cost $14 for adults and $7 for students. A total of $281 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
+   "stem": "Tickets to a school play cost $14 for adults and $7 for students. A total of $385 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
    "correct_answer": "A",
-   "explanation": "Adult revenue is 14 times the number of adult tickets and student revenue is 7 times the number of student tickets; together they equal 281.",
+   "explanation": "Adult revenue is 14 times the number of adult tickets and student revenue is 7 times the number of student tickets; together they equal 385.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -5616,10 +5616,10 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 14a + 7s = 281",
-    "B) 7a + 14s = 281",
+    "A) 14a + 7s = 385",
+    "B) 7a + 14s = 385",
     "C) 14a + 7s = 21",
-    "D) 21(a + s) = 281"
+    "D) 21(a + s) = 385"
    ],
    "distractor_rationales": {
     "B": "swapped the two prices",
@@ -5743,16 +5743,16 @@
   },
   {
    "question_id": "EX-M-ALG02-0074",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "Tickets to a school play cost $12 for adults and $12 for students. A total of $126 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
+   "stem": "Tickets to a school play cost $12 for adults and $12 for students. A total of $468 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
    "correct_answer": "A",
-   "explanation": "Adult revenue is 12 times the number of adult tickets and student revenue is 12 times the number of student tickets; together they equal 126.",
+   "explanation": "Adult revenue is 12 times the number of adult tickets and student revenue is 12 times the number of student tickets; together they equal 468.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -5762,10 +5762,10 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 12a + 12s = 126",
+    "A) 12a + 12s = 468",
     "B) 12a + 12s = 24",
-    "C) 24(a + s) = 126",
-    "D) 12s + 12a = 126"
+    "C) 24(a + s) = 468",
+    "D) 12s + 12a = 468"
    ],
    "distractor_rationales": {
     "B": "used the sum of prices as the total",
@@ -5896,9 +5896,9 @@
    "skill_id": "MATH-ALG-02",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "Tickets to a school play cost $22 for adults and $5 for students. A total of $276 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
+   "stem": "Tickets to a school play cost $22 for adults and $5 for students. A total of $340 was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
    "correct_answer": "B",
-   "explanation": "Adult revenue is 22 times the number of adult tickets and student revenue is 5 times the number of student tickets; together they equal 276.",
+   "explanation": "Adult revenue is 22 times the number of adult tickets and student revenue is 5 times the number of student tickets; together they equal 340.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -5908,10 +5908,10 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 5a + 22s = 276",
-    "B) 22a + 5s = 276",
+    "A) 5a + 22s = 340",
+    "B) 22a + 5s = 340",
     "C) 22a + 5s = 27",
-    "D) 27(a + s) = 276"
+    "D) 27(a + s) = 340"
    ],
    "distractor_rationales": {
     "A": "swapped the two prices",
@@ -8853,9 +8853,9 @@
    "skill_id": "MATH-ALG-04",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "3x + 2y = 15\nx - 2y = -3\n\nThe two lines described by these equations meet at the point (x, y). What is the value of y?",
+   "stem": "3x + 2y = 17\nx - 2y = -5\n\nThe two lines described by these equations meet at the point (x, y). What is the value of y?",
    "correct_answer": "B",
-   "explanation": "Solving the system gives x = 3 and y = 3.",
+   "explanation": "Solving the system gives x = 3 and y = 4.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -8866,14 +8866,14 @@
    "calculator_allowed": true,
    "options": [
     "A) 2",
-    "B) 3",
-    "C) -3",
-    "D) 9"
+    "B) 4",
+    "C) 8",
+    "D) 3"
    ],
    "distractor_rationales": {
-    "A": "Off by one: a small arithmetic slip.",
-    "C": "Right size, wrong sign.",
-    "D": "Squared the answer instead of stopping."
+    "A": "Off by two: an arithmetic slip.",
+    "C": "Double the correct value: skipped a division by 2.",
+    "D": "Off by one: a small arithmetic slip."
    },
    "validation_results": {
     "key_verified_by": "sympy",
@@ -9620,16 +9620,16 @@
   },
   {
    "question_id": "EX-M-ALG04-0036",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
    "difficulty_initial": 3,
    "answer_type": "student_produced_response",
-   "stem": "5x + 5y = 20\n5x - 4y = 2\n\nThe two lines described by these equations meet at the point (x, y). What is the value of y?",
-   "correct_answer": "2",
-   "explanation": "Solving the system gives x = 2 and y = 2.",
+   "stem": "5x + 5y = 25\n5x - 4y = -2\n\nThe two lines described by these equations meet at the point (x, y). What is the value of y?",
+   "correct_answer": "3",
+   "explanation": "Solving the system gives x = 2 and y = 3.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -9639,8 +9639,8 @@
    "tier": "drill",
    "calculator_allowed": true,
    "accepted_answers": [
-    "2",
-    "2.0"
+    "3",
+    "3.0"
    ],
    "validation_results": {
     "key_verified_by": "sympy",

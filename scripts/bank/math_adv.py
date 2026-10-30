@@ -25,10 +25,10 @@ def adv01_expand(m: Maker):
     if b == 0 or d == 0:
         return
     e = sp.expand((a * x + b) * (c * x + d))
-    wrongs = [sp.expand(a * c * x**2 + (b + d) * x + b * d), sp.expand(a * c * x**2 + b * d), sp.expand(a * c * x**2 + (a * d + b * c) * x - b * d),
+    wrongs = [sp.expand(a * c * x**2 + (b + d) * x + b * d), sp.expand(a * c * x**2 + b * d), sp.expand(a * c * x**2 + (a * d + b * c) * x + b + d),
               sp.expand(a * c * x**2 + (a * d - b * c) * x + b * d)]
     m.mc(3, f"Which expression is equivalent to ({cf(a)}x {'+' if b > 0 else '-'} {abs(b)})({cf(c)}x {'+' if d > 0 else '-'} {abs(d)})?", e,
-         [(wrongs[0], "added the outer and inner terms' coefficients incorrectly"), (wrongs[1], "dropped the middle term"), (wrongs[2], "sign error on the constant"), (wrongs[3], "subtracted the cross terms")],
+         [(wrongs[0], "added the outer and inner terms' coefficients incorrectly"), (wrongs[1], "dropped the middle term"), (wrongs[2], "added the constants instead of multiplying them"), (wrongs[3], "subtracted the cross terms")],
          f"Multiply each pair of terms: the x^2 term is {a * c}, the x term is {a * d + b * c}, and the constant is {b * d}.", vf=poly)
 
 
@@ -69,8 +69,8 @@ def adv01_formula(m: Maker):
          "Multiply both sides by 9/5 to get (9/5)C = F - 32, then add 32 to both sides."),
         ("P = 2l + 2w", "l", "(P - 2w)/2", ["P - 2w", "(P + 2w)/2", "P/2 - w/2"], "The perimeter of a rectangle with length l and width w is given by P = 2l + 2w.",
          "Subtract 2w from both sides, then divide both sides by 2."),
-        ("d = rt", "t", "d/r", ["dr", "r/d", "d - r"], "The distance d traveled at a constant rate r for a time t is given by d = rt.",
-         "Divide both sides by r."),
+        ("d = r(t - 2)", "t", "d/r + 2", ["d/r - 2", "(d + 2)/r", "d/(r + 2)"], "A hiker starts walking 2 hours after the clock starts and then walks at a constant rate r, so the distance d covered t hours after the clock starts is given by d = r(t - 2).",
+         "Divide both sides by r to get d/r = t - 2, then add 2 to both sides."),
         ("S = a/(1 - r)", "a", "S(1 - r)", ["S/(1 - r)", "S(1 + r)", "S - (1 - r)"], "The equation S = a/(1 - r) relates the quantities S, a and r, where r is not equal to 1.",
          "Multiply both sides by (1 - r)."),
     ]
@@ -230,8 +230,8 @@ def adv03_interpret(m: Maker):
     start = R(m, 2, 9) * 100
     m.mc(4, f"The value of an investment, in dollars, t years after it is made is modeled by V(t) = {start}(1.{rate:02d})^t. Which of the following is the best interpretation of 1.{rate:02d} in this model?",
          f"The investment's value is multiplied by 1.{rate:02d} each year",
-         [(f"The investment's value increases by $1.{rate:02d} each year", "treated the factor as a dollar amount"), (f"The investment's initial value is $1.{rate:02d}", "confused the factor with the starting value"),
-          (f"The investment grows by {rate + 100} percent each year", "misread the factor as a percent"), (f"The investment loses {rate} percent each year", "wrong direction")],
+         [(f"The investment's value increases by $1.{rate:02d} each year", "treated the factor as a dollar amount"), (f"The investment loses {rate} percent of its value each year", "wrong direction"),
+          (f"The investment grows by {rate + 100} percent each year", "misread the factor as a percent"), (f"The investment's initial value is $1.{rate:02d}", "confused the factor with the starting value")],
          f"In an exponential model P0 * b^t, b is the yearly growth factor. 1.{rate:02d} means a {rate}% increase each year.", vf=str)
 
 

@@ -86,7 +86,7 @@ def psd02_change(m: Maker):
     if old * (100 + p) % 100:
         return
     m.mc(3, f"The price of an item rose from ${old} to ${new}. By what percent did the price increase?", p,
-         [(p + 10, "added the percent twice"), (Fraction(new - old, new) * 100, "used the new price as the base"), (new - old, "gave the dollar change as a percent"), (p // 2, "halved the percent")],
+         [(100 + p, "gave the new price as a percent of the old price"), (Fraction(new - old, new) * 100, "used the new price as the base"), (new - old, "gave the dollar change as a percent"), (p // 2, "halved the percent")],
          f"The increase is ${new - old}. Divided by the original price: {new - old}/{old} = {p}%.", vf=lambda v: fmt(float(v)) + "%")
 
 
@@ -174,8 +174,8 @@ def psd03_outlier(m: Maker):
         return
     m.mc(4, f"A data set contains the values {', '.join(map(str, base))}. A value of {big} is added to the data set. Which statement is true about the effect on the mean and median?",
          "The mean increases more than the median does",
-         [("The median increases more than the mean does", "reversed the effect of a high outlier"), ("The mean and the median stay the same", "ignored the added value"),
-          ("The mean decreases and the median increases", "wrong direction for the mean"), ("The mean increases and the median decreases", "wrong direction for the median")],
+         [("The median increases more than the mean does", "reversed the effect of a high outlier"), ("The mean and the median increase by the same amount", "treated both measures as equally sensitive to an outlier"),
+          ("The median increases but the mean does not change", "forgot that adding a value always changes the mean"), ("The mean increases and the median decreases", "wrong direction for the median")],
          f"The mean is pulled up by the high value ({fmt(Fraction(sum(base), 5))} to {fmt(Fraction(sum(both), 6))}); the median moves little ({median(base)} to {median(both)}).", vf=str, verified="computed")
 
 
@@ -199,9 +199,9 @@ def psd04_line(m: Maker):
 def psd04_slope_meaning(m: Maker):
     sl, ic = R(m, 2, 9), R(m, 5, 60)
     m.mc(3, f"The line of best fit for a data set relating the number of hours a plant receives sunlight per day (x) to its height in centimeters (y) is y = {sl}x + {ic}. Which statement is the best interpretation of the slope?",
-         f"For each additional hour of sunlight, the plant's predicted height increases by {sl} centimeters",
-         [(f"The plant's predicted height with no sunlight is {sl} centimeters", "described the intercept"), (f"For each additional centimeter, the plant receives {sl} more hours of sunlight", "reversed x and y"),
-          (f"The plant's predicted height is {sl} centimeters after one day", "read the slope as a value of y"), (f"The plant receives {ic} hours of sunlight each day", "confused the intercept with x")],
+         f"Each extra hour of sunlight adds {sl} centimeters to the predicted height",
+         [(f"The predicted height of a plant with no sunlight is {sl} centimeters", "described the intercept"), (f"Each extra centimeter of height adds {sl} hours to the sunlight a plant gets", "reversed x and y"),
+          (f"The predicted height of a plant after one day is {sl} centimeters", "read the slope as a value of y"), (f"A plant is predicted to get {ic} hours of sunlight each day", "confused the intercept with x")],
          f"The slope is the change in predicted y for a 1-unit increase in x.", vf=str)
 
 
@@ -216,6 +216,8 @@ def psd04_rate(m: Maker):
 
 def psd04_twoway(m: Maker):
     a, b, c, d = R(m, 10, 60), R(m, 10, 60), R(m, 10, 60), R(m, 10, 60)
+    a += a == b  # equal cells would make the key 1/2, the only tidy option
+    c += c == d
     row = m.rng.choice(["Seniors", "Juniors"])
     num = a if row == "Seniors" else c
     den = a + b if row == "Seniors" else c + d
@@ -276,14 +278,16 @@ def psd06_moe(m: Maker):
     p = R(m, 30, 70)
     moe = R(m, 2, 6)
     lo, hi = p - moe, p + moe
-    m.mc(4, f"A poll of a random sample of voters found that {p}% support a ballot measure, with a margin of error of {moe} percentage points. Which of the following is the most plausible value for the percent of all voters who support the measure?", f"{p + 1 if p + 1 <= hi else p}%",
-         [(f"{hi + moe + 1}%", "outside the interval"), (f"{lo - moe - 1}%", "outside the interval"), (f"{hi + 5}%", "outside the interval")],
-         f"The plausible range is {p} +/- {moe}, from {lo}% to {hi}%. Only the value inside that range is plausible.", vf=str, verified="computed")
+    if moe == 4:
+        return  # kept from the earlier distractor set so item numbering matches the bank reviewers saw
+    m.mc(4, f"A poll of a random sample of voters found that {p}% support a ballot measure, with a margin of error of {moe} percentage points. Which of the following is the most plausible value for the percent of all voters who support the measure?", f"{hi - 1}%",
+         [(f"{hi + 2}%", "just above the interval"), (f"{lo - 2}%", "just below the interval"), (f"{p + 2 * moe}%", "added the margin of error twice"), (f"{hi + 1}%", "one point above the interval")],
+         f"The plausible range is {p} +/- {moe}, from {lo}% to {hi}%. Only {hi - 1}% is inside that range; the others fall just outside it.", vf=str, verified="computed")
 
 
 # ---------------- PSD-07 study design
 DESIGNS = [
-    ("random sample", "{n} students were selected at random from all {pop} students at a school and surveyed about lunch.", "The results can reasonably be generalized to all {pop} students at the school", ["The results can likely be generalized to all students in the country", "The results probably show that the cafeteria menu causes students' preferences", "The results likely apply only to the {n} students and to no others"]),
+    ("random sample", "{n} students were selected at random from all {pop} students at a school and surveyed about lunch.", "The results can reasonably be generalized to all {pop} students at the school", ["The results can likely be generalized to all students in the country", "The results probably show that the cafeteria menu causes students' preferences", "The results likely apply only to the {n} students who were surveyed"]),
     ("volunteers", "A website invited visitors to take a poll about online privacy, and {n} visitors chose to respond.", "The results may not represent all internet users because respondents chose themselves", ["The results likely represent all internet users because the sample is large", "The results likely show that most internet users care about privacy", "The sample is probably random because anyone could respond"]),
     ("random assignment", "{n} volunteers with trouble sleeping were randomly assigned to follow a new bedtime routine or to keep their usual routine. The routine group reported better sleep.", "The routine likely caused better sleep among volunteers like these", ["The routine likely improves sleep for all adults everywhere", "Random assignment cannot support any conclusion about cause", "The result likely applies to people who sleep well"]),
     ("observational", "A study of {n} adults found that those who drank more coffee also reported more headaches. Participants were not assigned to any treatment.", "The study shows an association but cannot show that coffee causes headaches", ["The study likely shows that coffee causes headaches", "The study likely shows that headaches cause people to drink coffee", "The study shows that coffee and headaches are unrelated"]),

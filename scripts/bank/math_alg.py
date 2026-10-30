@@ -73,10 +73,11 @@ def alg01_no_solution(m: Maker):
 
 def alg01_no_sol_mc(m: Maker):
     a, b = R(m, 2, 9), R(m, 3, 15)
-    ws = [b + 1, b - 1, a * b, -b]
-    m.mc(5, f"{a}x + {b} = {a}x + c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?", b,
-         [(ws[0], "a different constant gives no solution"), (ws[1], "a different constant gives no solution"), (ws[2], "multiplied the constant by a"), (ws[3], "sign flip, which gives no solution")],
-         f"Subtract {a}x from both sides: {b} = c. The two sides are identical only when c = {b}; any other c gives no solution.")
+    q = 2 + (a + b) % 4  # coefficient on c, derived from a and b so no extra random draw
+    key = sp.Rational(b, q)
+    ws = [(b, "forgot to divide by the coefficient of c"), (b * q, "multiplied instead of dividing"), (q, "used the coefficient of c"), (sp.Rational(q, b), "inverted the quotient"), (-key, "sign flip, which gives no solution")]
+    m.mc(5, f"{a}x + {b} = {a}x + {q}c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?", key,
+         ws, f"Subtract {a}x from both sides: {b} = {q}c. The two sides are identical only when c = {fmt(key)}; any other c gives no solution.", vf=lambda v: fmt(sp.nsimplify(v)))
 
 
 # ---------------- ALG-02 linear equations in two variables
@@ -103,7 +104,9 @@ def alg02_interpret(m: Maker):
 
 def alg02_model(m: Maker):
     a, s = R(m, 8, 25), R(m, 3, 12)
-    total = R(m, 100, 400)
+    t0 = R(m, 100, 400)
+    # Build the total from whole ticket counts (derived from the same draw) so it is always reachable.
+    total = a * (6 + t0 % 17) + s * (8 + t0 // 7 % 23)
     m.mc(4, f"Tickets to a school play cost ${a} for adults and ${s} for students. A total of ${total} was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
          f"{a}a + {s}s = {total}",
          [(f"{s}a + {a}s = {total}", "swapped the two prices"), (f"{a}a + {s}s = {a + s}", "used the sum of prices as the total"), (f"{a + s}(a + s) = {total}", "treated every ticket as the same price"), (f"{a}s + {s}a = {total}", "attached each price to the wrong variable")],
@@ -166,6 +169,8 @@ def alg03_function(m: Maker):
 # ---------------- ALG-04 systems
 def alg04_elim(m: Maker):
     xv, yv = R(m, 1, 12), R(m, 1, 12)
+    if xv == yv:
+        yv = yv % 12 + 1  # a solution with x = y cannot tell the two variables apart
     a, b = R(m, 1, 5), R(m, 1, 5)
     c, d = R(m, 1, 5), R(m, 1, 5)
     if a * d - b * c == 0:

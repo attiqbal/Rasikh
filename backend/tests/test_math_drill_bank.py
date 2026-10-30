@@ -188,3 +188,62 @@ def test_square_minus_circle_options_are_never_negative() -> None:
                 m = re.fullmatch(r"[A-D]\) (\d+) - (\d+)pi", opt)
                 if m:
                     assert int(m.group(1)) - int(m.group(2)) * 3.1416 > 0, (it["question_id"], opt)
+
+
+def test_ticket_revenue_totals_are_reachable_with_whole_tickets() -> None:
+    """A stated total must be payable with whole tickets of each type (not $101 from $14 and $4)."""
+    pattern = re.compile(
+        r"cost \$(\d+) for adults and \$(\d+) for students\. A total of \$(\d+) was collected"
+    )
+    seen = 0
+    for it in ITEMS:
+        found = pattern.search(it["stem"])
+        if not found:
+            continue
+        seen += 1
+        adult, student, total = map(int, found.groups())
+        rest = [total - adult * n for n in range(1, total // adult + 1)]
+        reachable = any(r > 0 and r % student == 0 for r in rest)
+        assert reachable, (it["question_id"], it["stem"])
+    assert seen >= 15
+
+
+def _pi_multiple(text: str) -> sp.Rational:
+    found = re.fullmatch(r"(\d*)pi(?:/(\d+))?", text)
+    assert found, text
+    return sp.Rational(int(found.group(1) or 1), int(found.group(2) or 1))
+
+
+def test_arc_and_sector_options_never_exceed_the_whole_circle() -> None:
+    arc = re.compile(r"circle has a radius of (\d+)\. What is the length of an arc")
+    sector = re.compile(r"circle has a radius of (\d+)\. What is the area of a sector")
+    checked = 0
+    for it in ITEMS:
+        for pattern, whole in ((arc, lambda r: 2 * r), (sector, lambda r: r * r)):
+            found = pattern.search(it["stem"])
+            if found:
+                r = int(found.group(1))
+                for option in it["options"]:
+                    checked += 1
+                    value = _pi_multiple(option[3:])
+                    assert value <= whole(r), (it["question_id"], option)
+    assert checked >= 60
+
+
+def test_elimination_solutions_have_different_x_and_y() -> None:
+    """If x = y, a student who swaps the variables still gets the key."""
+    line = re.compile(r"(\d*)x ([+-]) (\d*)y = (-?\d+)")
+    x, y = sp.symbols("x y")
+    checked = 0
+    for it in ITEMS:
+        if it["skill_id"] != "MATH-ALG-04" or "meet at the point (x, y)" not in it["stem"]:
+            continue
+        eqs = []
+        for text in it["stem"].splitlines()[:2]:
+            a, sign, b, rhs = line.fullmatch(text).groups()  # type: ignore[union-attr]
+            sgn = 1 if sign == "+" else -1
+            eqs.append(sp.Eq(int(a or 1) * x + sgn * int(b or 1) * y, int(rhs)))
+        sol = sp.solve(eqs, [x, y])
+        assert sol[x] != sol[y], it["question_id"]
+        checked += 1
+    assert checked >= 10
