@@ -81,7 +81,7 @@ created -> preflight -> rw_m1 -> rw_m2 -> break -> math_m1 -> math_m2 -> submitt
 - `preflight` (optional, skippable): device check (screen size, connection), a short "test-day rehearsal" that mirrors check-in in Examutor's own words: what to bring, phone away, scratch paper and pencil ready, an honour pledge the student types, then a **start button**. No fake admission tickets or ID checks.
 - Entering a module: server writes `module_attempt.started_at` and `deadline_at = started_at + allowed_seconds` (allowed seconds come from the form plus the student's timing profile, 2.7).
 - Leaving a module (student confirms on the review page, or deadline passes): server closes the attempt, scores Module 1 with the versioned routing policy, picks the Module 2 variant, and records `routing_policy_version` and the inputs used (invariant 3).
-- `break`: server sets a 10-minute `break_deadline_at`. Standard rule: **cannot be ended early**, matching the real test. Product decision **OPEN** (see 3): offer "end break early" in practice mode only.
+- `break`: server sets a 10-minute `break_deadline_at`. Mock mode: **cannot be ended early**, matching the real test. Practice mode: an "End break early" button (decided 2026-10-30), with the real-test notice in 2.6.
 - When the break ends the student presses "Begin Math"; Math Module 1's clock starts on that press, not at break end, mirroring the real flow. **OPEN**: real behaviour if the student does not press for a long time is not published; Examutor auto-starts Math after a 5-minute grace.
 
 ### 2.3 Timing rules
@@ -114,7 +114,8 @@ Layout: R&W shows passage on the left and question with choices on the right; Ma
 
 ### 2.6 Review page and submission
 - After the last question: a review page listing every question with answered / unanswered / marked status; tapping one returns to it.
-- "Finish module" asks for confirmation that the module cannot be reopened. In mock mode, finishing early is allowed (unlike the real test for standard-time students, who must wait out the clock; **decision**: we allow it but show remaining time on the confirmation, because forcing a wait gives no learning value).
+- "Finish module" asks for confirmation that the module cannot be reopened. Finishing early is allowed in mock mode (decided 2026-10-30); the confirmation shows the time remaining.
+- **Real-test notice** (decided 2026-10-30): whenever a student finishes a module early or ends a break early, show a short notice in Examutor's own words: on the real SAT, a standard-time student cannot end a module before the timer runs out and nobody can end the scheduled break early. The notice links to this behaviour in the help page. Students with an extended-time profile see the variant that matches 1.7 (they may move on once standard time has passed).
 - After Math Module 2 the server marks the attempt `submitted`; scoring runs as a deterministic job; the student sees a completion screen, then the report.
 
 ### 2.7 Timing profiles (accommodations)
@@ -141,7 +142,8 @@ Each mock module has 27 (R&W) or 22 (Math) questions, of which 2 are unscored, m
 
 ### 2.10 Disconnects and recovery
 - Every answer, flag, elimination and highlight is saved to the server on change (idempotent `PUT` keyed by attempt + question, invariant 6) and queued locally if offline.
-- **Clock policy (decision)**: the server clock **keeps running** while the student is disconnected or has closed the tab. This differs from the real test's limited pause on app exit, but the length of that pause is not public and a pausable clock in a browser is easy to abuse. Mitigation: a one-time, per-exam "resume grace" (proposed 3 minutes, versioned) that support can grant if an outage is ours.
+- **Clock policy (decision)**: the server clock **keeps running** while the student is disconnected or has closed the tab. This differs from the real test's limited pause on app exit, but the length of that pause is not public and a pausable clock in a browser is easy to abuse. Mitigation: a one-time, per-exam "resume grace" (proposed 3 minutes, versioned) that support can grant if an outage is ours (decided 2026-10-30).
+- **Start again** (decided 2026-10-30): after a disconnect, the resume screen offers two choices: continue where you left off, or start the mock again. Starting again closes the old attempt as `interrupted` (kept for support and analytics, excluded from progress reports and from "mocks completed" counts) and opens a new attempt. The new attempt uses a different mock form when one exists that the student has not seen, because a restarted form would show questions they already read; if none is left, the student is warned that results will be inflated. Restart is idempotent per attempt (invariant 6) and limited to the attempt's owner (invariant 7).
 - On reconnect: the client replays queued changes in order; changes stamped after `deadline_at` are discarded and the student is told which ones.
 - Resume returns the student to the last viewed question of the current module.
 - If the deadline passes while away, the server closes the module and routes using what it received; the student resumes at the break or next module.
@@ -156,18 +158,28 @@ Each mock module has 27 (R&W) or 22 (Math) questions, of which 2 are unscored, m
 Per module attempt: `started_at`, `deadline_at`, `closed_at`, `close_reason` (finished, timeout, abandoned), `timing_profile_version`, `routing_policy_version`, `module_variant`.
 Per question: final answer, correctness (computed server-side after close), first-seen and last-change times, total dwell time, visits, flag, eliminated options, `is_pretest`.
 
-## 3. Open items and decisions for Atif
-1. **Calculator**: license the Desmos API (closest to the real test) or use an open-source graphing calculator? Recommend: ask Desmos about commercial terms before Phase 3; build the panel behind an interface so either can plug in.
-2. **Break in practice mode**: allow ending the break early in practice only? Recommend yes.
-3. **Clock on disconnect**: keep running with a support-granted grace (recommended) versus pausing automatically.
-4. **Finishing a module early**: allow for everyone in mock mode (recommended) versus forcing the real standard-time wait.
+## 3. Decisions and open items
+Decided by Atif, 2026-10-30:
+- Ending the break early: practice mode only.
+- Disconnect: the clock keeps running; support can grant a resume grace; the student may also start the mock again (2.10).
+- Finishing a module early: allowed in mock mode, with the real-test notice (2.6).
+
+Still open:
+1. **Calculator**: Desmos (the calculator the real test embeds) versus a free open-source one. Desmos offers an embeddable API with keys from desmos.com/my-api and a partner programme, but the public pages do not state commercial terms or fees (checked 2026-10-30), so the cost is unknown until we ask.
+   - Desmos pros: students practise on the same calculator they get on test day, which matters because many SAT maths questions are fastest to solve by graphing; polished and accessible; little build work.
+   - Desmos cons: possible fee and a contract; an external dependency whose terms can change; the script loads from their servers.
+   - Open-source pros: no licence cost or contract; full control.
+   - Open-source cons: none match Desmos closely, so students learn a different tool; more build and test work.
+   - Recommendation: request Desmos terms now and build the calculator panel behind an interface. If terms are unaffordable, ship an open-source graphing calculator and tell students to practise on the free desmos.com site too.
 5. Unconfirmed facts: how long the real app pauses on exit, where pretest items sit, what happens if a student does not press "continue" after the break, official reference-sheet contents, SPR share per module.
 
 ## 4. Acceptance tests to write with the engine
 - Module closes at `deadline_at` with no client connected; late writes rejected.
 - Module 2 variant is chosen by the versioned routing policy and the version is stored.
 - Answer keys are absent from every client payload before module close.
-- Break cannot be ended early in mock mode; Math starts on button press or after grace.
+- Break cannot be ended early in mock mode but can in practice mode; Math starts on button press or after grace.
+- Starting again after a disconnect marks the old attempt `interrupted`, excludes it from reports, and prefers an unseen form.
+- Early finish and early break end show the real-test notice.
 - SPR input rejects a 6-character positive entry and accepts a 6-character negative one; equivalence decided server-side.
 - Reconnect replays queued changes and discards those after the deadline.
 - Timing profile ×1.5 yields 48-minute R&W and 52.5-minute Math modules.
