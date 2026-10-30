@@ -23,7 +23,7 @@ import rw_pass2  # noqa: E402
 import rw_sec1  # noqa: E402
 import rw_sec2  # noqa: E402
 import rw_synth  # noqa: E402
-from common import ROOT, write_batch  # noqa: E402
+from common import ROOT, apply_versions, write_batch  # noqa: E402
 
 FILES = {
     "Standard English Conventions": "standard-english-conventions",
@@ -52,6 +52,8 @@ def build() -> dict[str, list[dict]]:
     for items in parts:
         for it in items:
             out[it["domain"]].append(rw_iai3_fix.add_lead_in(it))
+    for items in out.values():
+        apply_versions(items)
     return out
 
 

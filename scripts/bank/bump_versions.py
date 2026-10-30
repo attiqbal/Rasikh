@@ -1,0 +1,59 @@
+"""Record a new version for every item whose content changed since a baseline git ref.
+
+Usage (repo root): python scripts/bank/bump_versions.py <baseline-ref>
+
+Run it after regenerating the banks. Items whose content differs from the baseline get
+baseline version + 1 in item_versions.json; the generators then stamp that version on every build,
+so regeneration stays reproducible.
+"""
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import gen_math  # noqa: E402
+import gen_rw  # noqa: E402
+from common import ROOT, VERSIONS_FILE  # noqa: E402
+
+VOLATILE = {"version", "created_at", "updated_at"}
+
+
+def content(item: dict) -> str:
+    return json.dumps({k: v for k, v in item.items() if k not in VOLATILE}, sort_keys=True)
+
+
+def baseline_items(ref: str) -> dict[str, dict]:
+    out: dict[str, dict] = {}
+    names = subprocess.run(["git", "ls-tree", "--name-only", ref, "content/sat/items/"],
+                           cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+    for name in names:
+        raw = subprocess.run(["git", "show", f"{ref}:{name}"], cwd=ROOT, capture_output=True,
+                             text=True, check=True).stdout
+        for it in json.loads(raw)["items"]:
+            out[it["question_id"]] = it
+    return out
+
+
+def main(ref: str) -> None:
+    base = baseline_items(ref)
+    pinned = json.loads(VERSIONS_FILE.read_text()) if VERSIONS_FILE.exists() else {}
+    fresh = [it for items in [*gen_rw.build().values(), *gen_math.build().values()] for it in items]
+    bumped = 0
+    for it in fresh:
+        old = base.get(it["question_id"])
+        if old is None or content(old) == content(it):
+            continue
+        want = old["version"] + 1
+        if pinned.get(it["question_id"], 0) < want:
+            pinned[it["question_id"]] = want
+            bumped += 1
+    VERSIONS_FILE.write_text(json.dumps(dict(sorted(pinned.items())), indent=1) + "\n")
+    print(f"{bumped} items bumped; {len(pinned)} pinned")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

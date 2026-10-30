@@ -13,7 +13,7 @@ import math_adv as V  # noqa: E402
 import math_alg as A  # noqa: E402
 import math_geo as G  # noqa: E402
 import math_psd as P  # noqa: E402
-from common import ROOT, Maker, write_batch  # noqa: E402
+from common import ROOT, Maker, apply_versions, write_batch  # noqa: E402
 
 PLAN = [
     ("MATH-ALG-01", "M-ALG01", A.ALG01, 90), ("MATH-ALG-02", "M-ALG02", A.ALG02, 80), ("MATH-ALG-03", "M-ALG03", A.ALG03, 70),
@@ -40,6 +40,8 @@ def build(strict: bool = True) -> dict[str, list[dict]]:
                 raise
             items = m.items
         out.setdefault(m.skill["domain"], []).extend(items)
+    for items in out.values():
+        apply_versions(items)
     return out
 
 

@@ -133,3 +133,17 @@ class Maker:
 def write_batch(path: Path, batch: str, items: list[dict], note: str) -> None:
     path.write_text(json.dumps(dict(batch=batch, status="draft_ai_assisted", note=note, items=items),
                                indent=1, ensure_ascii=False))
+
+
+VERSIONS_FILE = Path(__file__).resolve().parent / "item_versions.json"
+
+
+def apply_versions(items: list[dict]) -> list[dict]:
+    """Raise each item to the version recorded in item_versions.json (written by bump_versions.py).
+
+    Published questions are immutable, so any edit to an item's content must ship as a new version.
+    """
+    pinned = json.loads(VERSIONS_FILE.read_text()) if VERSIONS_FILE.exists() else {}
+    for it in items:
+        it["version"] = max(it["version"], pinned.get(it["question_id"], 0))
+    return items

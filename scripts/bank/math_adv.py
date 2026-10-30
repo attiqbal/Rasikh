@@ -61,16 +61,22 @@ def adv01_add_poly(m: Maker):
 
 def adv01_formula(m: Maker):
     forms = [
-        ("A = (1/2)bh", "h", "2A/b", ["A/(2b)", "2Ab", "A/b - 2"], "area of a triangle"),
-        ("V = lwh", "w", "V/(lh)", ["V - lh", "Vlh", "V/l - h"], "volume of a box"),
-        ("C = (5/9)(F - 32)", "F", "(9/5)C + 32", ["(9/5)C - 32", "(5/9)C + 32", "(9/5)(C + 32)"], "temperature conversion"),
-        ("P = 2l + 2w", "l", "(P - 2w)/2", ["P - 2w", "(P + 2w)/2", "P/2 - w/2"], "perimeter of a rectangle"),
-        ("d = rt", "t", "d/r", ["dr", "r/d", "d - r"], "distance"),
-        ("S = a/(1 - r)", "a", "S(1 - r)", ["S/(1 - r)", "S(1 + r)", "S - (1 - r)"], "a sum formula"),
+        ("A = (1/2)bh", "h", "2A/b", ["A/(2b)", "2Ab", "A/b - 2"], "The area of a triangle with base b and height h is given by A = (1/2)bh.",
+         "Multiply both sides by 2 to get 2A = bh, then divide both sides by b."),
+        ("V = lwh", "w", "V/(lh)", ["V - lh", "Vlh", "V/l - h"], "The volume of a box with length l, width w and height h is given by V = lwh.",
+         "Divide both sides by lh."),
+        ("C = (5/9)(F - 32)", "F", "(9/5)C + 32", ["(9/5)C - 32", "(5/9)C + 32", "(9/5)(C + 32)"], "The temperature C in degrees Celsius for a temperature F in degrees Fahrenheit is given by C = (5/9)(F - 32).",
+         "Multiply both sides by 9/5 to get (9/5)C = F - 32, then add 32 to both sides."),
+        ("P = 2l + 2w", "l", "(P - 2w)/2", ["P - 2w", "(P + 2w)/2", "P/2 - w/2"], "The perimeter of a rectangle with length l and width w is given by P = 2l + 2w.",
+         "Subtract 2w from both sides, then divide both sides by 2."),
+        ("d = rt", "t", "d/r", ["dr", "r/d", "d - r"], "The distance d traveled at a constant rate r for a time t is given by d = rt.",
+         "Divide both sides by r."),
+        ("S = a/(1 - r)", "a", "S(1 - r)", ["S/(1 - r)", "S(1 + r)", "S - (1 - r)"], "The equation S = a/(1 - r) relates the quantities S, a and r, where r is not equal to 1.",
+         "Multiply both sides by (1 - r)."),
     ]
     f = m.rng.choice(forms)
-    m.mc(3, f"A common formula for {f[4]} is {f[0]}. Rewriting it to isolate {f[1]}, which of these is correct?", f[2],
-         [(w, "algebra slip when isolating the variable") for w in f[3]], f"Isolate {f[1]} by undoing the operations in the reverse order they were applied.", vf=str, verified="manual-check")
+    m.mc(3, f"{f[4]} Which of the following expresses {f[1]} in terms of the other quantities?", f"{f[1]} = {f[2]}",
+         [(f"{f[1]} = {w}", "algebra slip when isolating the variable") for w in f[3]], f"{f[5]} This gives {f[1]} = {f[2]}.", vf=str, verified="manual-check")
 
 
 def adv01_exponent(m: Maker):
@@ -78,9 +84,13 @@ def adv01_exponent(m: Maker):
     if a + b - c <= 0:
         return
     e = a + b - c
-    m.mc(4, f"For x > 0, which expression is equivalent to (x^{a} * x^{b}) / x^{c}?", f"x^{e}",
-         [(f"x^{a * b - c}", "multiplied the exponents"), (f"x^{a + b + c}", "added the exponent of the denominator"), (f"x^{a + b}/{c}", "divided only the exponent"), (f"x^{(a + b) // c if c else 0}", "divided the exponents")],
-         f"Add exponents in the numerator: x^{a + b}. Subtract the denominator's exponent: x^{a + b - c}.", vf=str)
+
+    def xp(n: int) -> str:
+        return "x" if n == 1 else f"x^{n}"
+
+    m.mc(4, f"For x > 0, which expression is equivalent to ({xp(a)} * {xp(b)}) / {xp(c)}?", xp(e),
+         [(xp(a * b - c), "multiplied the exponents"), (xp(a + b + c), "added the exponent of the denominator"), (xp(a + b), "forgot to subtract the denominator's exponent"), (xp((a + b) // c if c else 0), "divided the exponents")],
+         f"Add exponents in the numerator: {xp(a + b)}. Subtract the denominator's exponent: {xp(a + b - c)}.", vf=str)
 
 
 def adv01_radical(m: Maker):
@@ -89,7 +99,8 @@ def adv01_radical(m: Maker):
     nn = m.rng.choice([2, 3, 5, 6, 7, 10, 11])
     n_ = sq * nn
     m.mc(4, f"Which expression is equivalent to sqrt({n_})?", f"{int(r)}sqrt({nn})",
-         [(f"{sq}sqrt({nn})", "took the square instead of the square root"), (f"{nn}sqrt({sq})", "swapped the factors"), (f"{int(r)} + sqrt({nn})", "split a product into a sum"), (f"sqrt({sq}) + {nn}", "partly simplified")],
+         [(f"{sq}sqrt({nn})", "took the square instead of the square root"), (f"{int(r) * nn}sqrt({nn})", "multiplied the coefficient by the remaining factor"),
+          (f"{int(r)}sqrt({n_})", "pulled out the root but left the whole radicand"), (f"{nn}sqrt({int(r)})", "swapped the factors")],
          f"{n_} = {sq} * {nn}, so sqrt({n_}) = sqrt({sq}) * sqrt({nn}) = {int(r)}sqrt({nn}).", vf=str)
 
 
@@ -114,7 +125,7 @@ def adv02_roots(m: Maker):
     chk = sp.solve(eq, x)
     assert sorted(chk) == sols
     m.spr(3 if which in ("larger", "smaller") else 4, f"{poly(eq)} = 0\n\nWhat is {word} of the given equation?", ans,
-          f"Factor: (x - {p})(x - {q}) = 0, so the solutions are {p} and {q}; {word} is {ans}.")
+          f"Factor: ({x - p})({x - q}) = 0, so the solutions are {p} and {q}; {word} is {ans}.")
 
 
 def adv02_abs(m: Maker):
@@ -163,9 +174,12 @@ def adv02_system(m: Maker):
     # y = x^2 + cc, y = lin*x + q ; count intersections via discriminant
     disc = lin * lin - 4 * (cc - q)
     cnt = 2 if disc > 0 else (1 if disc == 0 else 0)
-    m.mc(5, f"y = x^2 {'+' if cc >= 0 else '-'} {abs(cc)}\ny = {cf(lin)}x + {q}\n\nHow many distinct solutions (x, y) does the given system of equations have?", cnt,
+    c0 = cc - q
+    lhs = "x^2" + (f" {'+' if cc > 0 else '-'} {abs(cc)}" if cc else "")
+    quad = f"x^2 - {cf(lin)}x" + (f" {'+' if c0 > 0 else '-'} {abs(c0)}" if c0 else "") + " = 0"
+    m.mc(5, f"y = {lhs}\ny = {cf(lin)}x + {q}\n\nHow many distinct solutions (x, y) does the given system of equations have?", cnt,
          [(w, "wrong discriminant reasoning") for w in [0, 1, 2, 3] if w != cnt],
-         f"Set x^2 {'+' if cc >= 0 else '-'} {abs(cc)} = {lin}x + {q}, i.e. x^2 - {lin}x + ({cc - q}) = 0. The discriminant is {disc}, so there are {cnt} real solutions.", vf=str)
+         f"Set {lhs} = {cf(lin)}x + {q}, i.e. {quad}. The discriminant is {lin}^2 - 4({c0}) = {disc}, so there are {cnt} real solutions.", vf=str)
 
 
 def adv02_disc(m: Maker):
