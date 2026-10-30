@@ -88,7 +88,7 @@ Guardrails: minimum sample sizes before any parameter moves; no individual respo
 Schema consequence (PR 2): `response` events are append-only; `item_stats`, `item_parameter_set`, `calibration_run`, `scoring_candidate` and `item_flag` tables live in `assessment`/`question_bank` with a clear owner each.
 
 ## 4. Open decisions for Atif
-1. Age floor: 13 and up with an age gate (recommended), or support under-13 with parental consent (needs legal work).
+1. Accounts and age (Atif asked 2026-10-30 whether parent/guardian-created accounts make this easier). Recommended model: a **guardian account** owns consent, billing and data requests, and creates **student profiles** under it. Students 18+ and, optionally, 16-17 may hold their own account; under-16 students can only exist under a guardian. Under-13 stays out of the first release (COPPA verifiable parental consent, a published retention policy and separate consent for any third-party sharing are real work). This keeps one consent record per student, one place to export or delete data, and the AI tutor off by default until the guardian turns it on. It lowers privacy risk but is not a legal safe harbour: a lawyer should still review the privacy policy and terms before public launch. A private test with people Atif knows can run before that.
 2. Email provider for verification and reset (needs an account; dev uses a console mailer).
 3. Hosting and a preview URL (deploying needs your approval).
 4. Desmos key and terms.
