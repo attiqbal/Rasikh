@@ -34,7 +34,8 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The hikers were so _______ after the long climb that they fell asleep as soon as they reached camp."
   },
@@ -69,7 +70,8 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Because the instructions were confusing, Rafael read them several times before he felt he could _______ what to do."
   },
@@ -104,19 +106,20 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The soup was so _______ that Lena had to wait several minutes before she could taste it."
   },
   {
    "question_id": "EX-RW-CAS1-0004",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 2,
+   "difficulty_initial": 1,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "A",
@@ -139,7 +142,9 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 2,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Although the hotel looked grand in photographs, its rooms were surprisingly _______, with barely space for a bed."
   },
@@ -174,7 +179,8 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The mayor's speech was brief and to the point; she avoided the _______ explanations that had made earlier speakers tedious."
   },
@@ -209,7 +215,8 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Her _______ handwriting was so hard to read that the teacher had to ask her to rewrite the essay."
   },
@@ -244,32 +251,33 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The scientist's claim was met with _______ by colleagues, who wanted to see more evidence before accepting it."
   },
   {
    "question_id": "EX-RW-CAS1-0008",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 2,
+   "difficulty_initial": 1,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "D",
    "explanation": "Keeping paint from drying requires closing the can tightly.",
    "options": [
     "A) lifted",
-    "B) painted",
-    "C) polished",
+    "B) loosened",
+    "C) tapped",
     "D) sealed"
    ],
    "distractor_rationales": {
     "A": "Means the opposite of what the context requires.",
-    "B": "Not connected to the text or the question.",
+    "B": "Means the opposite of what the context requires.",
     "C": "Not connected to the text or the question."
    },
    "provenance": "original_ai_assisted",
@@ -279,7 +287,9 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 2,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "To keep the paint from drying out, Ines _______ the lid tightly on the can after each use."
   },
@@ -314,19 +324,20 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The new bakery quickly gained a _______ following; by the end of its first month, customers were lining up before opening."
   },
   {
    "question_id": "EX-RW-CAS1-0010",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 3,
+   "difficulty_initial": 2,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "A",
@@ -349,19 +360,21 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 3,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The jury found the witness's testimony _______ because it contradicted the video evidence and her earlier statements."
   },
   {
    "question_id": "EX-RW-CAS1-0011",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 3,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "D",
@@ -384,19 +397,21 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 3,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Though the senator's proposal seemed radical at first, it later proved to be _______; most of its provisions had been adopted by neighboring states within a decade."
   },
   {
    "question_id": "EX-RW-CAS1-0012",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 3,
+   "difficulty_initial": 2,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "A",
@@ -419,19 +434,21 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 3,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Mia's _______ nature made her an ideal mediator: she could listen to both sides of an argument without taking offense or taking sides."
   },
   {
    "question_id": "EX-RW-CAS1-0013",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 3,
+   "difficulty_initial": 2,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "A",
@@ -454,19 +471,21 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 3,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Researchers described the new alloy as _______: it resisted corrosion under conditions that destroyed every comparable material."
   },
   {
    "question_id": "EX-RW-CAS1-0014",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 3,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "B",
@@ -475,7 +494,7 @@
     "A) excess",
     "B) economy",
     "C) complexity",
-    "D) secrecy"
+    "D) novelty"
    ],
    "distractor_rationales": {
     "A": "Means the opposite of what the context requires.",
@@ -489,7 +508,9 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 3,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The architect's design was admired for its _______; every element served a purpose, and nothing was added for decoration alone."
   },
@@ -524,19 +545,20 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Journalists often seek _______ sources, ones with no financial or personal stake in the story, so that readers can trust the reporting."
   },
   {
    "question_id": "EX-RW-CAS1-0016",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 3,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "B",
@@ -559,19 +581,21 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 3,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The museum's curator takes a _______ approach to acquisitions, evaluating each piece carefully before spending any of the limited budget."
   },
   {
    "question_id": "EX-RW-CAS1-0017",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 3,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "B",
@@ -594,7 +618,9 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 3,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The two siblings share almost nothing in temperament; where one is cautious and reserved, the other is _______ and outgoing."
   },
@@ -629,19 +655,20 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Although the novel's plot is deliberately _______, with several storylines that never fully resolve, critics praised its ability to hold readers' attention throughout."
   },
   {
    "question_id": "EX-RW-CAS1-0019",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "C",
@@ -654,7 +681,7 @@
    ],
    "distractor_rationales": {
     "A": "Means the opposite of what the context requires.",
-    "B": "A true detail from the text, but not what the question asks for.",
+    "B": "'Technical' suggests precise or specialized language; the text stresses rich sensory detail, not precision.",
     "D": "Not connected to the text or the question."
    },
    "provenance": "original_ai_assisted",
@@ -664,19 +691,21 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Naturalist John Muir's essays are notable for their _______ descriptions, which convey the grandeur of mountain scenery in rich, sensory detail."
   },
   {
    "question_id": "EX-RW-CAS1-0020",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "D",
@@ -699,19 +728,21 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The company's early success was largely _______; a lucky shortage of competitors, not any particular skill, put it ahead."
   },
   {
    "question_id": "EX-RW-CAS1-0021",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "C",
@@ -734,7 +765,9 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Fearing that a direct refusal would offend her host, Keiko gave a(n) _______ answer that neither accepted nor declined the invitation."
   },
@@ -769,19 +802,20 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The professor's explanation was so _______ that even students with no background in physics could follow every step."
   },
   {
    "question_id": "EX-RW-CAS1-0023",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "C",
@@ -804,13 +838,15 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Because the town's founders left few written records, historians have had to _______ its early history from scattered letters and tax receipts."
   },
   {
    "question_id": "EX-RW-CAS1-0024",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
@@ -820,16 +856,16 @@
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "C",
-   "explanation": "A settlement in which both sides give ground is a compromise.",
+   "explanation": "A settlement in which both sides give ground and both can accept the terms is even-handed.",
    "options": [
     "A) unilateral",
     "B) punitive",
-    "C) compromise",
+    "C) even-handed",
     "D) premature"
    ],
    "distractor_rationales": {
     "A": "Means the opposite of what the context requires.",
-    "B": "Not connected to the text or the question.",
+    "B": "Wrong word choice for the meaning needed.",
     "D": "Not connected to the text or the question."
    },
    "provenance": "original_ai_assisted",
@@ -839,19 +875,20 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The negotiators reached a(n) _______ settlement: neither side got everything it wanted, but both could accept the terms."
   },
   {
    "question_id": "EX-RW-CAS1-0025",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "B",
@@ -874,7 +911,9 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Critics of the plan argue that it would _______ the problem rather than solve it, shifting costs from one group to another without reducing them."
   },
@@ -909,7 +948,8 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The scientist urged colleagues to be _______ about the preliminary results, noting that findings from a single small study often fail to hold up under replication."
   },
@@ -944,19 +984,20 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The mayor's response to the criticism was _______: she acknowledged the complaints, but offered no concrete plan to address them."
   },
   {
    "question_id": "EX-RW-CAS1-0028",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "C",
@@ -979,7 +1020,9 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The painter's early work was notable for its _______ palette, limited almost entirely to grays and browns, a restraint she abandoned in later decades."
   },
@@ -1014,13 +1057,14 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The documentary's tone is not triumphant but _______: it honors the explorers' courage while acknowledging the harm their expedition caused."
   },
   {
    "question_id": "EX-RW-CAS1-0030",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
@@ -1033,7 +1077,7 @@
    "explanation": "Challenging powerful officials implies persistence; 'tenacious' fits.",
    "options": [
     "A) timid",
-    "B) reluctant",
+    "B) lenient",
     "C) apathetic",
     "D) tenacious"
    ],
@@ -1049,19 +1093,20 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Few people could have predicted that the quiet, unassuming clerk would become a(n) _______ reformer, challenging the city's most powerful officials."
   },
   {
    "question_id": "EX-RW-CAS1-0031",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "D",
@@ -1084,19 +1129,21 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The botanist's field notes are _______; each entry records the date, location, soil type, and weather, leaving little to guesswork."
   },
   {
    "question_id": "EX-RW-CAS1-0032",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "D",
@@ -1119,19 +1166,21 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The legislation was designed to _______ the effects of the drought on small farms by providing emergency loans."
   },
   {
    "question_id": "EX-RW-CAS1-0033",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "B",
@@ -1154,28 +1203,30 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Despite the author's reputation for _______ prose, her latest essay is surprisingly accessible, avoiding technical terms and long, tangled sentences."
   },
   {
    "question_id": "EX-RW-CAS1-0034",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "D",
-   "explanation": "'Although' signals a doubt that contrasts with the lab success.",
+   "explanation": "'Although' signals doubt that contrasts with the lab success; 'skeptical' expresses that doubt.",
    "options": [
-    "A) confident",
-    "B) indifferent",
-    "C) boastful",
-    "D) uncertain"
+    "A) sanguine",
+    "B) apathetic",
+    "C) complacent",
+    "D) skeptical"
    ],
    "distractor_rationales": {
     "A": "Means the opposite of what the context requires.",
@@ -1189,19 +1240,21 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Although the prototype performed well in the lab, engineers remain _______ about whether it will work in real-world conditions."
   },
   {
    "question_id": "EX-RW-CAS1-0035",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "A",
@@ -1224,32 +1277,34 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 6,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The historian argues that the treaty, far from being a decisive break with the past, merely _______ arrangements that were already in place."
   },
   {
    "question_id": "EX-RW-CAS1-0036",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "B",
    "explanation": "Pieces with no discernible theme make the exhibit incoherent.",
    "options": [
-    "A) cohesive",
+    "A) derivative",
     "B) incoherent",
-    "C) luxurious",
+    "C) austere",
     "D) provocative"
    ],
    "distractor_rationales": {
-    "A": "Means the opposite of what the context requires.",
-    "C": "Not connected to the text or the question.",
+    "A": "Wrong word choice for the meaning needed.",
+    "C": "Wrong word choice for the meaning needed.",
     "D": "Wrong word choice for the meaning needed."
    },
    "provenance": "original_ai_assisted",
@@ -1259,19 +1314,21 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 6,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The critic dismissed the exhibit as _______, a collection of pieces so unrelated that no theme could be discerned."
   },
   {
    "question_id": "EX-RW-CAS1-0037",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "C",
@@ -1280,12 +1337,12 @@
     "A) volatile",
     "B) obscure",
     "C) stable",
-    "D) ornate"
+    "D) uniform"
    ],
    "distractor_rationales": {
     "A": "Means the opposite of what the context requires.",
-    "B": "Not connected to the text or the question.",
-    "D": "Not connected to the text or the question."
+    "B": "Wrong word choice for the meaning needed.",
+    "D": "Wrong word choice for the meaning needed."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -1294,19 +1351,21 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 6,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The village's isolation helped preserve its dialect; because outsiders rarely visited, the speech patterns remained _______ for centuries."
   },
   {
    "question_id": "EX-RW-CAS1-0038",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "A",
@@ -1329,32 +1388,34 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 6,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The author's narrator is deliberately _______: she describes events with such selective detail that readers must question whether her account can be trusted."
   },
   {
    "question_id": "EX-RW-CAS1-0039",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "C",
-   "explanation": "Offering generalities in place of specifics describes vague conclusions.",
+   "explanation": "Offering generalities in place of specifics describes nebulous conclusions.",
    "options": [
-    "A) precise",
-    "B) radical",
-    "C) vague",
-    "D) controversial"
+    "A) exacting",
+    "B) partisan",
+    "C) nebulous",
+    "D) contentious"
    ],
    "distractor_rationales": {
     "A": "Means the opposite of what the context requires.",
-    "B": "Not connected to the text or the question.",
+    "B": "Wrong word choice for the meaning needed.",
     "D": "Wrong word choice for the meaning needed."
    },
    "provenance": "original_ai_assisted",
@@ -1364,33 +1425,35 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 6,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "While the committee's report was widely praised for its rigor, a few members felt that its conclusions were too _______ to guide actual policy, offering generalities where specifics were needed."
   },
   {
    "question_id": "EX-RW-CAS1-0040",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "C",
    "explanation": "Failures that make investors reluctant gradually erode a reputation.",
    "options": [
-    "A) enhanced",
-    "B) established",
+    "A) bolstered",
+    "B) predicated",
     "C) eroded",
-    "D) recorded"
+    "D) chronicled"
    ],
    "distractor_rationales": {
     "A": "Means the opposite of what the context requires.",
-    "B": "Means the opposite of what the context requires.",
-    "D": "Not connected to the text or the question."
+    "B": "Wrong word choice for the meaning needed.",
+    "D": "Wrong word choice for the meaning needed."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -1399,32 +1462,34 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 6,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The inventor's reputation was _______ by a series of public failures, each of which made investors more reluctant to fund her next project."
   },
   {
    "question_id": "EX-RW-CAS1-0041",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "C",
    "explanation": "Seen as essential and reinforcing obsession, repetition is a deliberate device.",
    "options": [
-    "A) accidental",
-    "B) outdated",
+    "A) incidental",
+    "B) derivative",
     "C) deliberate",
-    "D) unnecessary"
+    "D) superfluous"
    ],
    "distractor_rationales": {
     "A": "Means the opposite of what the context requires.",
-    "B": "Not connected to the text or the question.",
+    "B": "Wrong word choice for the meaning needed.",
     "D": "Means the opposite of what the context requires."
    },
    "provenance": "original_ai_assisted",
@@ -1434,19 +1499,21 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 6,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Some scholars consider the poet's use of repetition a flaw; others see it as essential, a(n) _______ device that reinforces the poem's sense of obsession."
   },
   {
    "question_id": "EX-RW-CAS1-0042",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "B",
@@ -1460,7 +1527,7 @@
    "distractor_rationales": {
     "A": "Not connected to the text or the question.",
     "C": "Not connected to the text or the question.",
-    "D": "A true detail from the text, but not what the question asks for."
+    "D": "The text says nothing about the theories' history."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -1469,7 +1536,9 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 6,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The two theories are not _______; evidence supporting the first does not necessarily undermine the second, and some researchers hold elements of both."
   },
@@ -1504,7 +1573,8 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Dear Neighbors: The annual block party will take place on Saturday, June 14, from noon to 4 p.m. Please bring a dish to share and a chair to sit on. We hope to see everyone there!"
   },
@@ -1539,13 +1609,14 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The otter is a playful mammal that lives in rivers and along coasts. It uses tools, such as rocks, to crack open shellfish, and it sleeps holding the paws of other otters so that the group does not drift apart."
   },
   {
    "question_id": "EX-RW-CAS2-0003",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
@@ -1557,15 +1628,15 @@
    "correct_answer": "D",
    "explanation": "The passage questions an assumption and offers the no-knead method.",
    "options": [
-    "A) To criticize professional bakers for using outdated techniques.",
-    "B) To compare several types of flour.",
-    "C) To recount the history of bread.",
+    "A) To criticize professional bakers for relying on outdated techniques.",
+    "B) To compare the gluten content of several types of flour.",
+    "C) To recount how bread-making developed over the centuries.",
     "D) To challenge a common assumption and present a simpler alternative."
    ],
    "distractor_rationales": {
     "A": "Overstates what the text supports.",
     "B": "Not connected to the text or the question.",
-    "C": "Not connected to the text or the question."
+    "C": "Too broad or too narrow for the text."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -1574,33 +1645,34 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Many people assume that bread-making requires hours of kneading. But recent test kitchens have found that dough left to rest for twelve hours develops gluten on its own, with no kneading needed. This no-knead method offers home bakers a simpler route to a chewy loaf."
   },
   {
    "question_id": "EX-RW-CAS2-0004",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which choice best states the main purpose of the text?",
    "correct_answer": "A",
    "explanation": "The passage focuses on how Hughes's use of jazz shaped his style.",
    "options": [
     "A) To explain how a poet's choices produced a distinctive style.",
-    "B) To argue that jazz is superior to classical music.",
-    "C) To criticize earlier poets for their formality.",
-    "D) To list the poems Hughes wrote."
+    "B) To trace the origins of jazz and blues in the American South.",
+    "C) To criticize earlier poets for the formality of their diction.",
+    "D) To list the major poems Hughes wrote during the 1920s."
    ],
    "distractor_rationales": {
-    "B": "Not supported by anything stated in the text.",
+    "B": "Too broad or too narrow for the text.",
     "C": "Overstates what the text supports.",
-    "D": "Not connected to the text or the question."
+    "D": "Too broad or too narrow for the text."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -1609,31 +1681,33 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    },
-   "stimulus": "In the early 1900s, the poet Langston Hughes drew on the rhythms of jazz and blues to shape his verse. Rather than imitating the formal diction of earlier poets, he wrote in the voices of working people and set his lines to musical patterns. In doing so, he helped create a distinctly American poetic idiom."
+   "stimulus": "In the 1920s, the poet Langston Hughes drew on the rhythms of jazz and blues to shape his verse. Rather than imitating the formal diction of earlier poets, he wrote in the voices of working people and set his lines to musical patterns. In doing so, he helped create a distinctly American poetic idiom."
   },
   {
    "question_id": "EX-RW-CAS2-0005",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which choice best states the main purpose of the text?",
    "correct_answer": "C",
    "explanation": "The passage sets a claim, a skeptic's reply, and further evidence.",
    "options": [
-    "A) To prove that octopuses are smarter than all other animals.",
+    "A) To argue that the jar experiment was poorly designed.",
     "B) To instruct readers on how to design an experiment.",
     "C) To present evidence in a debate over octopus intelligence.",
     "D) To describe how octopuses find food in the wild."
    ],
    "distractor_rationales": {
-    "A": "Overstates what the text supports.",
+    "A": "Not supported by anything stated in the text.",
     "B": "Not connected to the text or the question.",
     "D": "A true detail from the text, but not what the question asks for."
    },
@@ -1644,19 +1718,21 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Some scientists believe that octopuses are capable of solving puzzles. In one experiment, an octopus unscrewed a jar to retrieve food hidden inside. Skeptics counter that the octopus may have succeeded by chance, but repeated trials in which the animal opened the jar faster each time suggest that learning played a role."
   },
   {
    "question_id": "EX-RW-CAS2-0006",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Which choice best states the main purpose of the text?",
    "correct_answer": "A",
@@ -1679,48 +1755,15 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Contemporary fiction often features unreliable narrators, but the technique is not new. In the first-person novels of the eighteenth century, narrators frequently misjudge their own motives, and attentive readers learn to read the gap between what the narrator says and what the narrator does. The modern unreliable narrator extends that tradition rather than overturning it."
   },
   {
    "question_id": "EX-RW-CAS2-0007",
-   "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
-   "section": "reading_writing",
-   "domain": "Craft and Structure",
-   "skill_id": "RW-CAS-02",
-   "difficulty_initial": 5,
-   "answer_type": "multiple_choice",
-   "stem": "Which choice best states the main purpose of the text?",
-   "correct_answer": "D",
-   "explanation": "The passage frames the field as only seemingly remote and points to its historical uses.",
-   "options": [
-    "A) To argue that ancient languages should be taught in schools.",
-    "B) To criticize linguists for ignoring daily life.",
-    "C) To explain how crops are farmed.",
-    "D) To show how a seemingly remote field yields insight into human history."
-   ],
-   "distractor_rationales": {
-    "A": "Not supported by anything stated in the text.",
-    "B": "Reverses a relationship stated in the text.",
-    "C": "Not connected to the text or the question."
-   },
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
-   "author": "Claude (AI-assisted)",
-   "estimated_time_seconds": 75,
-   "created_at": "2026-10-30",
-   "updated_at": "2026-10-30",
-   "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
-   },
-   "stimulus": "The study of ancient languages might seem disconnected from daily life. Yet linguists reconstruct vanished languages by comparing their living descendants, a method that has also been used to trace the spread of crops and farming. By tracing words, researchers can sometimes trace the movements of the people who spoke them."
-  },
-  {
-   "question_id": "EX-RW-CAS2-0008",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
@@ -1728,19 +1771,19 @@
    "skill_id": "RW-CAS-02",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "Which choice best describes the function of sentence 1 in the text as a whole?",
+   "stem": "Which choice best states the main purpose of the text?",
    "correct_answer": "D",
-   "explanation": "Sentence 1 supplies the rising temperature that motivates the plan.",
+   "explanation": "The passage frames the field as only seemingly remote and points to its historical uses.",
    "options": [
-    "A) Sentence 1 gives a counterargument to the plan.",
-    "B) Sentence 1 explains how trees cool the air.",
-    "C) Sentence 1 describes the cost of the plan.",
-    "D) Sentence 1 states a problem that the plan is meant to address."
+    "A) To argue that ancient languages deserve a place in school curricula.",
+    "B) To criticize linguists for neglecting the concerns of daily life.",
+    "C) To explain how the spread of farming changed ancient languages.",
+    "D) To show how a remote field yields insight into human history."
    ],
    "distractor_rationales": {
-    "A": "Reverses a relationship stated in the text.",
-    "B": "A true detail from the text, but not what the question asks for.",
-    "C": "Not connected to the text or the question."
+    "A": "Not supported by anything stated in the text.",
+    "B": "Reverses a relationship stated in the text.",
+    "C": "A true detail from the text, but not what the question asks for."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -1749,19 +1792,58 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    },
-   "stimulus": "The mayor announced a plan to plant 10,000 trees in the city over five years. (1) The city's average summer temperature has risen two degrees since 1990. (2) Trees provide shade and cool the air through evaporation, so the plan, officials say, could lower summer temperatures in the most heavily paved neighborhoods."
+   "stimulus": "The study of ancient languages might seem disconnected from daily life. Yet linguists reconstruct vanished languages by comparing their living descendants, a method that has also been used to trace the spread of crops and farming. By tracing words, researchers can sometimes trace the movements of the people who spoke them."
   },
   {
-   "question_id": "EX-RW-CAS2-0009",
-   "version": 1,
+   "question_id": "EX-RW-CAS2-0008",
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
-   "difficulty_initial": 5,
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best describes the function of sentence 1 in the text as a whole?",
+   "correct_answer": "C",
+   "explanation": "Sentence 1 supplies the rising temperature that motivates the plan.",
+   "options": [
+    "A) Sentence 1 explains how trees cool the air in a city.",
+    "B) Sentence 1 offers a counterargument to the mayor's plan.",
+    "C) Sentence 1 states a problem that the plan is meant to address.",
+    "D) Sentence 1 describes the cost of the plan to taxpayers."
+   ],
+   "distractor_rationales": {
+    "A": "A true detail from the text, but not what the question asks for.",
+    "B": "Reverses a relationship stated in the text.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
+   },
+   "stimulus": "The mayor announced a plan to plant 10,000 trees in the city over five years. (1) The city's average summer temperature has risen two degrees since 1990. (2) Trees provide shade and cool the air through evaporation, so the plan, officials say, could lower summer temperatures in the most heavily paved neighborhoods."
+  },
+  {
+   "question_id": "EX-RW-CAS2-0009",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which choice best describes the function of sentence 1 in the text as a whole?",
    "correct_answer": "A",
@@ -1784,33 +1866,35 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Researchers had long thought that the migratory route of the monarch butterfly was entirely instinctive. (1) However, a recent study suggests that younger monarchs may also learn the route by following older ones. (2) If so, disrupting older populations could threaten the survival of the migration itself."
   },
   {
    "question_id": "EX-RW-CAS2-0010",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
-   "difficulty_initial": 5,
+   "difficulty_initial": 2,
    "answer_type": "multiple_choice",
    "stem": "Which choice best describes the overall structure of the text?",
-   "correct_answer": "A",
-   "explanation": "The text contrasts the noisy scene with the grandmother's calm.",
+   "correct_answer": "D",
+   "explanation": "The text sets the noisy market against the grandmother's calm.",
    "options": [
-    "A) It uses a chaotic setting to highlight a character's calm.",
-    "B) It argues that markets are unpleasant places.",
-    "C) It explains how vendors set their prices.",
-    "D) It compares two markets in different cities."
+    "A) It compares a market in one city with a market in another.",
+    "B) It argues that markets are unpleasant places to shop.",
+    "C) It explains how vendors decide on their prices each day.",
+    "D) It uses a chaotic setting to highlight a character's calm."
    ],
    "distractor_rationales": {
+    "A": "Not connected to the text or the question.",
     "B": "Not supported by anything stated in the text.",
-    "C": "A true detail from the text, but not what the question asks for.",
-    "D": "Not connected to the text or the question."
+    "C": "A true detail from the text, but not what the question asks for."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -1819,28 +1903,30 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    },
-   "stimulus": "The text opens by describing the clamor of a crowded market, with vendors shouting prices and carts rattling across stones. It then shifts to the narrator's grandmother, who moves through the crowd calmly, as if the noise were a gentle rain. The contrast emphasizes her serenity."
+   "stimulus": "Vendors shouted prices and carts rattled over the stones of the crowded market. Through it all my grandmother moved as if the noise were a gentle rain, pausing to weigh a melon in her palm."
   },
   {
    "question_id": "EX-RW-CAS2-0011",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
-   "difficulty_initial": 6,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Which choice best describes the overall structure of the text?",
    "correct_answer": "C",
    "explanation": "The structure is a survey of explanations followed by an integrative view.",
    "options": [
-    "A) It defends one explanation as correct and dismisses the others.",
-    "B) It summarizes a single study of the Bronze Age.",
+    "A) It defends a single explanation and dismisses the alternatives as unsupported.",
+    "B) It summarizes one recent study and questions its evidence.",
     "C) It surveys competing explanations and then presents a view that combines them.",
-    "D) It argues that the collapse never occurred."
+    "D) It describes the collapse and then argues its timing remains unknown."
    ],
    "distractor_rationales": {
     "A": "Reverses a relationship stated in the text.",
@@ -1854,28 +1940,30 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 6,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Scholars have debated whether the Bronze Age collapse was caused by climate change, invasion, or internal revolt. Each explanation accounts for part of the evidence, but none explains why collapse occurred at roughly the same time across so many separate societies. A growing number of researchers therefore argue that these factors interacted, each making societies more vulnerable to the others."
   },
   {
    "question_id": "EX-RW-CAS3-0001",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim made by the author of Text 1?",
    "correct_answer": "C",
    "explanation": "Text 2 introduces a drawback that qualifies Text 1's unqualified endorsement.",
    "options": [
-    "A) By agreeing that urban beekeeping benefits city gardens and requires little care.",
-    "B) By arguing that city gardens do not need pollinators.",
-    "C) By pointing out that rooftop hives can harm native bees, which complicates the view that urban beekeeping is simply beneficial.",
-    "D) By proposing that wild native bees be moved onto rooftops."
+    "A) By agreeing that rooftop hives are a benefit that requires very little care.",
+    "B) By arguing that city gardens already have more than enough pollinators.",
+    "C) By noting that rooftop hives can harm native bees, so they are not simply beneficial.",
+    "D) By proposing that cities limit the number of rooftop hives allowed in a district."
    ],
    "distractor_rationales": {
     "A": "Reverses a relationship stated in the text.",
@@ -1889,32 +1977,34 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Text 1\nUrban beekeeping is a clear win for the environment. Bees kept on rooftops pollinate city gardens and parks, and the hives require little space or care.\n\nText 2\nRooftop hives have a hidden cost. Honeybees compete with wild native bees for the limited flowers available in a city, and in some neighborhoods the native bees are losing out."
   },
   {
    "question_id": "EX-RW-CAS3-0002",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim made by the author of Text 1?",
    "correct_answer": "D",
    "explanation": "Text 2 provides evidence that undercuts the prediction in Text 1.",
    "options": [
-    "A) It would agree that e-books are more convenient than printed books and will replace them.",
-    "B) It would argue that e-books have never been popular.",
-    "C) It would claim that readers dislike carrying devices.",
-    "D) It would offer sales data and reader preferences as reasons to doubt that printed books will disappear."
+    "A) The author would agree that e-books are more convenient and are likely to replace print.",
+    "B) The author would argue that e-book sales have begun to decline in recent years.",
+    "C) The author would claim that most readers find reading devices inconvenient to carry.",
+    "D) The author would cite sales data and reader preferences to doubt that print will disappear."
    ],
    "distractor_rationales": {
     "A": "Reverses a relationship stated in the text.",
-    "B": "Overstates what the text supports.",
+    "B": "Not supported by anything stated in the text.",
     "C": "Not supported by anything stated in the text."
    },
    "provenance": "original_ai_assisted",
@@ -1924,118 +2014,15 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Text 1\nSome critics claim that e-books will soon replace printed books entirely, citing the convenience of carrying thousands of titles on a single device.\n\nText 2\nSales figures show that printed books have remained popular for years even as e-books became widely available, and many readers say they prefer the feel of paper."
   },
   {
    "question_id": "EX-RW-CAS3-0003",
-   "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
-   "section": "reading_writing",
-   "domain": "Craft and Structure",
-   "skill_id": "RW-CAS-03",
-   "difficulty_initial": 6,
-   "answer_type": "multiple_choice",
-   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim made by the author of Text 1?",
-   "correct_answer": "C",
-   "explanation": "Text 2 accepts the facts of Text 1 but reframes their significance.",
-   "options": [
-    "A) It would deny that the inventor used any earlier research.",
-    "B) It would argue that the inventor deserves no credit.",
-    "C) It would concede Text 1's point about earlier work but argue that the inventor's contribution was still significant.",
-    "D) It would claim that earlier researchers are well known to historians."
-   ],
-   "distractor_rationales": {
-    "A": "Reverses a relationship stated in the text.",
-    "B": "Overstates what the text supports.",
-    "D": "Not supported by anything stated in the text."
-   },
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
-   "author": "Claude (AI-assisted)",
-   "estimated_time_seconds": 90,
-   "created_at": "2026-10-30",
-   "updated_at": "2026-10-30",
-   "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
-   },
-   "stimulus": "Text 1\nHistorians have often credited the inventor with single-handedly creating the telegraph. Contemporary letters, however, show that he drew heavily on the work of earlier researchers.\n\nText 2\nThough it is true that the inventor built on earlier work, that is how most inventions arise. His particular contribution was to combine existing ideas into a practical, working system."
-  },
-  {
-   "question_id": "EX-RW-CAS3-0004",
-   "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
-   "section": "reading_writing",
-   "domain": "Craft and Structure",
-   "skill_id": "RW-CAS-03",
-   "difficulty_initial": 6,
-   "answer_type": "multiple_choice",
-   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim made by the author of Text 1?",
-   "correct_answer": "B",
-   "explanation": "Text 2 questions the sole-cause attribution in Text 1.",
-   "options": [
-    "A) It would argue that wolves had no effect on the elk.",
-    "B) It would suggest that factors other than wolves may explain part of the willows' recovery.",
-    "C) It would agree that wolves alone caused the recovery.",
-    "D) It would claim that willows are unimportant to the ecosystem."
-   ],
-   "distractor_rationales": {
-    "A": "Overstates what the text supports.",
-    "C": "Reverses a relationship stated in the text.",
-    "D": "Not supported by anything stated in the text."
-   },
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
-   "author": "Claude (AI-assisted)",
-   "estimated_time_seconds": 90,
-   "created_at": "2026-10-30",
-   "updated_at": "2026-10-30",
-   "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
-   },
-   "stimulus": "Text 1\nMany ecologists argue that reintroducing wolves to Yellowstone restored balance to the ecosystem by reducing the elk population, which allowed willows along streams to regrow.\n\nText 2\nThe recovery of Yellowstone's willows is more complicated than often described. Changes in rainfall and stream flow in the same period may have contributed as much as wolves did."
-  },
-  {
-   "question_id": "EX-RW-CAS3-0005",
-   "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
-   "section": "reading_writing",
-   "domain": "Craft and Structure",
-   "skill_id": "RW-CAS-03",
-   "difficulty_initial": 5,
-   "answer_type": "multiple_choice",
-   "stem": "Based on the texts, which choice best describes how the information in Text 2 relates to the claim in Text 1?",
-   "correct_answer": "D",
-   "explanation": "Text 2 offers evidence of intent, which challenges Text 1's explanation.",
-   "options": [
-    "A) The letters confirm that the painter's eyesight was failing.",
-    "B) The letters prove that the biography contains factual errors throughout.",
-    "C) The letters show that the painter disliked younger artists.",
-    "D) The letters suggest that the painter's style may have been a choice rather than a result of poor vision."
-   ],
-   "distractor_rationales": {
-    "A": "Reverses a relationship stated in the text.",
-    "B": "Overstates what the text supports.",
-    "C": "Reverses a relationship stated in the text."
-   },
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
-   "author": "Claude (AI-assisted)",
-   "estimated_time_seconds": 75,
-   "created_at": "2026-10-30",
-   "updated_at": "2026-10-30",
-   "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
-   },
-   "stimulus": "Text 1\nThe author of a recent biography argues that the painter's late work, with its loose brushwork, reflects declining eyesight.\n\nText 2\nLetters the painter wrote in her seventies describe deliberately seeking a looser style, which she admired in younger artists."
-  },
-  {
-   "question_id": "EX-RW-CAS3-0006",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
@@ -2043,53 +2030,55 @@
    "skill_id": "RW-CAS-03",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "Based on the texts, which choice best describes the relationship between Text 1 and Text 2?",
-   "correct_answer": "B",
-   "explanation": "Text 2 grants the benefit and then complicates it.",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim made by the author of Text 1?",
+   "correct_answer": "C",
+   "explanation": "Text 2 accepts the facts of Text 1 but reframes their significance.",
    "options": [
-    "A) Text 2 disputes that commuters save any time.",
-    "B) Text 2 acknowledges the time savings that Text 1 describes but adds a drawback.",
-    "C) Text 2 describes the benefits of commuting.",
-    "D) Text 2 reports the same benefits as Text 1 and nothing more."
+    "A) The author would deny that the inventor relied on any earlier research at all.",
+    "B) The author would argue that the inventor deserves no credit for the telegraph.",
+    "C) The author would grant the point about earlier work but call the contribution significant.",
+    "D) The author would argue that the earlier researchers deserve the credit for it."
    ],
    "distractor_rationales": {
     "A": "Reverses a relationship stated in the text.",
-    "C": "Reverses a relationship stated in the text.",
-    "D": "Describes only part of the text."
+    "B": "Overstates what the text supports.",
+    "D": "Overstates what the text supports."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
    "author": "Claude (AI-assisted)",
-   "estimated_time_seconds": 75,
+   "estimated_time_seconds": 90,
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 6,
+    "difficulty_basis": "reviewed"
    },
-   "stimulus": "Text 1\nCommuters who work from home save hours each week that would have been spent traveling, and many report higher satisfaction as a result.\n\nText 2\nWorking from home saves commuting time, but employees often report that the boundary between work and personal life blurs, leading to longer workdays."
+   "stimulus": "Text 1\nHistorians have often credited the inventor with single-handedly creating the telegraph. Contemporary letters, however, show that he drew heavily on the work of earlier researchers.\n\nText 2\nThough it is true that the inventor built on earlier work, that is how most inventions arise. His particular contribution was to combine existing ideas into a practical, working system."
   },
   {
-   "question_id": "EX-RW-CAS3-0007",
-   "version": 1,
+   "question_id": "EX-RW-CAS3-0004",
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "Which choice best describes how Text 2 relates to Text 1?",
-   "correct_answer": "C",
-   "explanation": "Text 2 proposes a confounding factor for the paper advantage.",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim made by the author of Text 1?",
+   "correct_answer": "B",
+   "explanation": "Text 2 questions the sole-cause attribution in Text 1.",
    "options": [
-    "A) Physical cues are the only factor that matters for memory.",
-    "B) Students who read digitally retain more than students who read on paper.",
-    "C) Familiarity with screen reading may account for much of the paper advantage reported in Text 1.",
-    "D) Screens offer physical cues similar to those of paper."
+    "A) It would argue that wolves had little effect on the number of elk in the park.",
+    "B) It would suggest that factors other than wolves may explain part of the recovery.",
+    "C) It would agree that wolves alone were responsible for the willows' recovery.",
+    "D) It would claim that rainfall rather than elk numbers controls willow growth."
    ],
    "distractor_rationales": {
     "A": "Overstates what the text supports.",
-    "B": "Overstates what the text supports.",
+    "C": "Reverses a relationship stated in the text.",
     "D": "Not supported by anything stated in the text."
    },
    "provenance": "original_ai_assisted",
@@ -2099,28 +2088,30 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 6,
+    "difficulty_basis": "reviewed"
    },
-   "stimulus": "Text 1\nThe author argues that students retain more from reading on paper than on screens, because paper offers physical cues, such as a page's position in a book, that aid memory.\n\nText 2\nStudies that find a paper advantage often compare students who are unfamiliar with reading on screens. Among students who regularly read digitally, the difference appears to shrink or disappear."
+   "stimulus": "Text 1\nMany ecologists argue that reintroducing wolves to Yellowstone restored balance to the ecosystem by reducing the elk population, which allowed willows along streams to regrow.\n\nText 2\nThe recovery of Yellowstone's willows is more complicated than often described. Changes in rainfall and stream flow in the same period may have contributed as much as wolves did."
   },
   {
-   "question_id": "EX-RW-CAS3-0008",
-   "version": 1,
+   "question_id": "EX-RW-CAS3-0005",
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "Based on the texts, how would the author of Text 2 most likely view the proposal in Text 1?",
+   "stem": "Based on the texts, which choice best describes how the information in Text 2 relates to the claim in Text 1?",
    "correct_answer": "D",
-   "explanation": "Text 2 accepts the benefit but raises a cost that must be addressed.",
+   "explanation": "Text 2 offers evidence of intent, which challenges Text 1's explanation.",
    "options": [
-    "A) It would reject any effort to reduce downtown pollution.",
-    "B) It would insist that pedestrians do not need safer streets.",
-    "C) It would argue that shops do not depend on customers.",
-    "D) It would support the goal of a ban but caution that its costs must be addressed."
+    "A) The letters confirm that the painter's eyesight was failing when she was in her seventies.",
+    "B) The letters prove that the biography misdates the painter's late work by many years.",
+    "C) The letters show that the painter imitated younger artists against her own wishes.",
+    "D) The letters suggest that the painter's style was a choice rather than a result of poor vision."
    ],
    "distractor_rationales": {
     "A": "Reverses a relationship stated in the text.",
@@ -2134,7 +2125,120 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
+   },
+   "stimulus": "Text 1\nThe author of a recent biography argues that the painter's late work, with its loose brushwork, reflects declining eyesight.\n\nText 2\nLetters the painter wrote in her seventies describe deliberately seeking a looser style, which she admired in younger artists."
+  },
+  {
+   "question_id": "EX-RW-CAS3-0006",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, which choice best describes the relationship between Text 1 and Text 2?",
+   "correct_answer": "B",
+   "explanation": "Text 2 grants the benefit and then complicates it.",
+   "options": [
+    "A) Text 2 disputes the amount of time that Text 1 says commuters save each week.",
+    "B) Text 2 accepts the time savings Text 1 describes but adds a drawback to them.",
+    "C) Text 2 explains why some employees prefer to commute to an office each day.",
+    "D) Text 2 reports the same benefits as Text 1 and offers nothing beyond them."
+   ],
+   "distractor_rationales": {
+    "A": "Reverses a relationship stated in the text.",
+    "C": "Not supported by anything stated in the text.",
+    "D": "Describes only part of the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
+   },
+   "stimulus": "Text 1\nCommuters who work from home save hours each week that would have been spent traveling, and many report higher satisfaction as a result.\n\nText 2\nWorking from home saves commuting time, but employees often report that the boundary between work and personal life blurs, leading to longer workdays."
+  },
+  {
+   "question_id": "EX-RW-CAS3-0007",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, which statement would the author of Text 2 most likely make?",
+   "correct_answer": "C",
+   "explanation": "Text 2 proposes a confounding factor for the paper advantage.",
+   "options": [
+    "A) Physical cues are a minor factor in memory for most readers, whatever the medium.",
+    "B) Students who read digitally retain more than students who read on paper.",
+    "C) Familiarity with screens may explain much of the paper advantage Text 1 cites.",
+    "D) Screens can offer cues as useful to memory as a page's position in a book."
+   ],
+   "distractor_rationales": {
+    "A": "Overstates what the text supports.",
+    "B": "Overstates what the text supports.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 6,
+    "difficulty_basis": "reviewed"
+   },
+   "stimulus": "Text 1\nThe author argues that students retain more from reading on paper than on screens, because paper offers physical cues, such as a page's position in a book, that aid memory.\n\nText 2\nStudies that find a paper advantage often compare students who are unfamiliar with reading on screens. Among students who regularly read digitally, the difference appears to shrink or disappear."
+  },
+  {
+   "question_id": "EX-RW-CAS3-0008",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, how would the author of Text 2 most likely view the proposal in Text 1?",
+   "correct_answer": "D",
+   "explanation": "Text 2 accepts the benefit but raises a cost that must be addressed.",
+   "options": [
+    "A) It would reject the ban because pollution would simply move to other parts of the city.",
+    "B) It would support the ban only if pedestrian injuries were shown to fall sharply.",
+    "C) It would argue that downtown shops would gain new customers from a ban on cars.",
+    "D) It would support the goal of a ban but caution that its costs must be addressed."
+   ],
+   "distractor_rationales": {
+    "A": "Not supported by anything stated in the text.",
+    "B": "Not supported by anything stated in the text.",
+    "C": "Reverses a relationship stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Text 1\nSome argue that cities should ban cars from downtown streets to cut pollution and make neighborhoods safer for pedestrians.\n\nText 2\nBanning cars downtown may reduce pollution there, but shops depend on drivers who arrive from outside the city, and a ban risks driving them away unless affordable transit is provided."
   },
@@ -2169,13 +2273,14 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The kitten was so _______ that it chased every shadow and string in the room."
   },
   {
    "question_id": "EX-RW-CAS1-0044",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
@@ -2185,11 +2290,11 @@
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "C",
-   "explanation": "Slipping after rain points to a slippery surface.",
+   "explanation": "Hours of rain turn a path muddy, which makes it hard to walk on without falling.",
    "options": [
     "A) dusty",
     "B) narrow",
-    "C) slippery",
+    "C) muddy",
     "D) bright"
    ],
    "distractor_rationales": {
@@ -2204,19 +2309,20 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
-   "stimulus": "After hours of rain, the path was too _______ to walk on without slipping."
+   "stimulus": "After hours of rain, the path was too _______ to walk on without falling."
   },
   {
    "question_id": "EX-RW-CAS1-0045",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 2,
+   "difficulty_initial": 1,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "B",
@@ -2239,7 +2345,9 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 2,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The teacher _______ the students for their hard work by giving them extra time at recess."
   },
@@ -2274,7 +2382,8 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Although the film was criticized for its slow start, many viewers found the later scenes _______."
   },
@@ -2309,19 +2418,20 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The athlete's _______ training schedule left her little time for anything but running, eating, and sleeping."
   },
   {
    "question_id": "EX-RW-CAS1-0048",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 3,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "A",
@@ -2344,7 +2454,9 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 3,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The novelist's style is _______: she says in ten words what other writers would take thirty to express."
   },
@@ -2379,7 +2491,8 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Though the proposal had its critics, even they conceded that its central idea was _______."
   },
@@ -2414,19 +2527,20 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The botanist's _______ care for the rare seedlings paid off when nearly all of them survived the winter."
   },
   {
    "question_id": "EX-RW-CAS1-0051",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 3,
+   "difficulty_initial": 2,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "C",
@@ -2449,19 +2563,21 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 3,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Maya's usually _______ manner changed when she was asked to speak in public; she stammered and avoided eye contact."
   },
   {
    "question_id": "EX-RW-CAS1-0052",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "D",
@@ -2484,19 +2600,21 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The senator's remarks were deliberately _______, giving reporters no clear sense of whether she would support the bill."
   },
   {
    "question_id": "EX-RW-CAS1-0053",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "B",
@@ -2519,19 +2637,21 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The archaeologist treated the fragile scroll with _______, handling it only with gloves and for a few minutes at a time."
   },
   {
    "question_id": "EX-RW-CAS1-0054",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "C",
@@ -2554,7 +2674,9 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Because the lake had been polluted for decades, scientists were surprised by how quickly it _______ once the factory closed."
   },
@@ -2589,19 +2711,20 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The explorer's account was widely _______ at the time, but later expeditions confirmed nearly every detail she described."
   },
   {
    "question_id": "EX-RW-CAS1-0056",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "B",
@@ -2624,19 +2747,21 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The two senators' views are not merely different but _______: no compromise could satisfy both."
   },
   {
    "question_id": "EX-RW-CAS1-0057",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "A",
@@ -2659,19 +2784,21 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "In the memoir, the author describes her childhood home as a place of _______ calm, where even the clocks seemed to tick more softly."
   },
   {
    "question_id": "EX-RW-CAS1-0058",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "C",
@@ -2694,19 +2821,21 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The editor praised the essay's _______ argument, which anticipated every objection and answered each with evidence."
   },
   {
    "question_id": "EX-RW-CAS1-0059",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "A",
@@ -2729,19 +2858,21 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Few scholars _______ the importance of the discovery; even its harshest critics agree it changed the field."
   },
   {
    "question_id": "EX-RW-CAS1-0060",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "C",
@@ -2764,19 +2895,21 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 6,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The playwright's dialogue is often _______: characters say one thing while plainly meaning another, leaving the audience to read between the lines."
   },
   {
    "question_id": "EX-RW-CAS1-0061",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "D",
@@ -2799,19 +2932,21 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 6,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The company's rapid expansion proved _______; within two years it had overextended itself and been forced to close half its stores."
   },
   {
    "question_id": "EX-RW-CAS1-0062",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "B",
@@ -2834,13 +2969,15 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 6,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The critic's praise was so _______ that it read less like a review than like an advertisement."
   },
   {
    "question_id": "EX-RW-CAS2-0012",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
@@ -2859,7 +2996,7 @@
    ],
    "distractor_rationales": {
     "A": "Not supported by anything stated in the text.",
-    "C": "A true detail from the text, but not what the question asks for.",
+    "C": "The text says the geese prepare for a flight south but does not explain why geese migrate.",
     "D": "Not supported by anything stated in the text."
    },
    "provenance": "original_ai_assisted",
@@ -2869,13 +3006,14 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
-   "stimulus": "Every autumn, thousands of geese gather on the lake near our school. Students can watch them from the library windows, honking and flapping as they prepare for the long flight south."
+   "stimulus": "Every autumn, thousands of geese gather on the lake near our school. From the library windows students can watch the geese honk and flap as they prepare for the long flight south."
   },
   {
    "question_id": "EX-RW-CAS2-0013",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
@@ -2884,17 +3022,17 @@
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which choice best states the main purpose of the text?",
-   "correct_answer": "B",
+   "correct_answer": "A",
    "explanation": "The passage counters the 'luxury' view with evidence of safety gains.",
    "options": [
-    "A) To describe how bike lanes are built.",
-    "B) To argue that bike lanes provide a practical benefit.",
-    "C) To compare bike lanes in several cities.",
-    "D) To report that car traffic has slowed."
+    "A) To argue that bike lanes provide a practical benefit.",
+    "B) To describe how protected bike lanes are designed and built.",
+    "C) To compare bike lanes in several different cities.",
+    "D) To report that car traffic has slowed in the city."
    ],
    "distractor_rationales": {
-    "A": "A true detail from the text, but not what the question asks for.",
-    "C": "Not connected to the text or the question.",
+    "B": "Too broad or too narrow for the text.",
+    "C": "Not supported by anything stated in the text.",
     "D": "Reverses a relationship stated in the text."
    },
    "provenance": "original_ai_assisted",
@@ -2904,19 +3042,20 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Bike lanes are often described as a luxury. But a recent analysis of one city's streets found that adding protected lanes reduced injuries to cyclists by nearly half without slowing car traffic. The lanes, in other words, make streets safer for everyone who uses them."
   },
   {
    "question_id": "EX-RW-CAS2-0014",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which choice best states the main purpose of the text?",
    "correct_answer": "B",
@@ -2939,19 +3078,21 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "When the poet Emily Dickinson died in 1886, nearly all her poems were unpublished. Her sister Lavinia discovered hundreds of them in a locked chest and, with help from friends, began arranging their publication. Without that effort, one of the major bodies of American poetry might never have reached readers."
   },
   {
    "question_id": "EX-RW-CAS2-0015",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which choice best states the main purpose of the text?",
    "correct_answer": "D",
@@ -2974,172 +3115,34 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Psychologists once treated memory like a recording that is stored and replayed. Decades of experiments, however, show that memories are reconstructed each time they are recalled, which makes them open to change. The recording metaphor, therefore, misleads more than it clarifies."
   },
   {
    "question_id": "EX-RW-CAS2-0016",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
-   "difficulty_initial": 5,
+   "difficulty_initial": 2,
    "answer_type": "multiple_choice",
    "stem": "Which choice best describes the overall structure of the text?",
    "correct_answer": "B",
    "explanation": "The structure contrasts setting and character to highlight composure.",
    "options": [
-    "A) It lists the dangers of train travel.",
+    "A) It describes a setting before narrowing to one detail that complicates it.",
     "B) It sets a character against his surroundings to reveal something about him.",
     "C) It criticizes the passengers for being noisy.",
-    "D) It compares two books that the man might be reading."
+    "D) It explains why the man chose to read on the train."
    ],
    "distractor_rationales": {
-    "A": "Not supported by anything stated in the text.",
+    "A": "Too broad or too narrow for the text.",
     "C": "Not supported by anything stated in the text.",
-    "D": "Not connected to the text or the question."
-   },
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
-   "author": "Claude (AI-assisted)",
-   "estimated_time_seconds": 75,
-   "created_at": "2026-10-30",
-   "updated_at": "2026-10-30",
-   "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
-   },
-   "stimulus": "The author begins by describing a noisy, crowded train carriage in vivid detail. She then turns to a single passenger, an elderly man reading a paperback in perfect stillness. The contrast between the chaos and his composure suggests that his calm is a kind of achievement."
-  },
-  {
-   "question_id": "EX-RW-CAS2-0017",
-   "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
-   "section": "reading_writing",
-   "domain": "Craft and Structure",
-   "skill_id": "RW-CAS-02",
-   "difficulty_initial": 5,
-   "answer_type": "multiple_choice",
-   "stem": "Which choice best describes the function of sentence 2 in the text as a whole?",
-   "correct_answer": "A",
-   "explanation": "Sentence 2 explains why visits fell contrary to the prediction.",
-   "options": [
-    "A) Sentence 2 offers an explanation for an unexpected result.",
-    "B) Sentence 2 repeats the researchers' original prediction.",
-    "C) Sentence 2 introduces a new study that replaces the first.",
-    "D) Sentence 2 describes how the trees were planted."
-   ],
-   "distractor_rationales": {
-    "B": "Reverses a relationship stated in the text.",
-    "C": "Not supported by anything stated in the text.",
-    "D": "A true detail from the text, but not what the question asks for."
-   },
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
-   "author": "Claude (AI-assisted)",
-   "estimated_time_seconds": 75,
-   "created_at": "2026-10-30",
-   "updated_at": "2026-10-30",
-   "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
-   },
-   "stimulus": "Researchers predicted that planting trees in a neglected park would increase visits. (1) After two years, visits had in fact fallen. (2) The researchers later learned that the new trees had blocked sightlines, making visitors feel less safe."
-  },
-  {
-   "question_id": "EX-RW-CAS2-0018",
-   "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
-   "section": "reading_writing",
-   "domain": "Craft and Structure",
-   "skill_id": "RW-CAS-02",
-   "difficulty_initial": 6,
-   "answer_type": "multiple_choice",
-   "stem": "Which choice best describes the overall structure of the text?",
-   "correct_answer": "A",
-   "explanation": "The review praises the research, challenges the interpretation, and recommends caution.",
-   "options": [
-    "A) It acknowledges a strength of the book before disputing its central argument.",
-    "B) It praises the book's research and its interpretation equally.",
-    "C) It dismisses the book's research as unreliable.",
-    "D) It summarizes the book without evaluating it."
-   ],
-   "distractor_rationales": {
-    "B": "Describes only part of the text.",
-    "C": "Reverses a relationship stated in the text.",
-    "D": "Describes only part of the text."
-   },
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
-   "author": "Claude (AI-assisted)",
-   "estimated_time_seconds": 90,
-   "created_at": "2026-10-30",
-   "updated_at": "2026-10-30",
-   "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
-   },
-   "stimulus": "In reviewing a historian's new book, a critic first praises the archival research behind it, noting that the historian examined thousands of previously unread letters. The critic then argues that the book's interpretation of those letters is strained, because the author treats scattered remarks as evidence of a coordinated plan. The review closes by suggesting that the letters deserve a more cautious reading."
-  },
-  {
-   "question_id": "EX-RW-CAS3-0009",
-   "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
-   "section": "reading_writing",
-   "domain": "Craft and Structure",
-   "skill_id": "RW-CAS-03",
-   "difficulty_initial": 5,
-   "answer_type": "multiple_choice",
-   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim made by the author of Text 1?",
-   "correct_answer": "D",
-   "explanation": "Text 2 provides evidence that undercuts the supposed trade-off.",
-   "options": [
-    "A) By agreeing that games take time away from books.",
-    "B) By arguing that young people should stop reading.",
-    "C) By proposing that games be banned in schools.",
-    "D) By citing evidence that gaming and reading are not necessarily in competition."
-   ],
-   "distractor_rationales": {
-    "A": "Reverses a relationship stated in the text.",
-    "B": "Not supported by anything stated in the text.",
-    "C": "Not supported by anything stated in the text."
-   },
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
-   "author": "Claude (AI-assisted)",
-   "estimated_time_seconds": 75,
-   "created_at": "2026-10-30",
-   "updated_at": "2026-10-30",
-   "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
-   },
-   "stimulus": "Text 1\nA recent essay argues that the rise of video games is harming young people's reading, since time spent on games takes time away from books.\n\nText 2\nSurveys suggest that young people who play games also read as often as those who do not. In some cases, game-related books and wikis draw players into reading."
-  },
-  {
-   "question_id": "EX-RW-CAS3-0010",
-   "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
-   "section": "reading_writing",
-   "domain": "Craft and Structure",
-   "skill_id": "RW-CAS-03",
-   "difficulty_initial": 5,
-   "answer_type": "multiple_choice",
-   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim made by the author of Text 1?",
-   "correct_answer": "C",
-   "explanation": "Text 2 accepts part of Text 1 and adds a competing factor.",
-   "options": [
-    "A) It would deny that rivalry played any part.",
-    "B) It would claim that the landings had no scientific results.",
-    "C) It would grant that rivalry mattered but insist that science was also central.",
-    "D) It would argue that the landings were funded entirely by private donors."
-   ],
-   "distractor_rationales": {
-    "A": "Overstates what the text supports.",
-    "B": "Reverses a relationship stated in the text.",
     "D": "Not supported by anything stated in the text."
    },
    "provenance": "original_ai_assisted",
@@ -3149,33 +3152,72 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    },
-   "stimulus": "Text 1\nSome argue that the moon landings were inspired mainly by Cold War rivalry rather than by a desire for scientific discovery.\n\nText 2\nRivalry did drive the timing and funding of the landings, but scientists played a central role in planning the missions and in analyzing the rock samples that came back."
+   "stimulus": "The author begins by describing a noisy, crowded train carriage in vivid detail. She then turns to a single passenger, an elderly man reading a paperback in perfect stillness. The contrast between the chaos and his composure suggests that his calm is a kind of achievement."
   },
   {
-   "question_id": "EX-RW-CAS3-0011",
-   "version": 1,
+   "question_id": "EX-RW-CAS2-0017",
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
-   "skill_id": "RW-CAS-03",
-   "difficulty_initial": 6,
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim made by the author of Text 1?",
-   "correct_answer": "D",
-   "explanation": "Text 2 asserts that clues resolve the ambiguity.",
+   "stem": "Which choice best describes the function of sentence 2 in the text as a whole?",
+   "correct_answer": "A",
+   "explanation": "Sentence 2 explains why visits fell contrary to the prediction.",
    "options": [
-    "A) By agreeing that the ending leaves the protagonist's fate open.",
-    "B) By claiming that the novel has no final chapter.",
-    "C) By suggesting that the protagonist is not a major character.",
-    "D) By arguing that the novel's final chapter contains clues that make the ending less ambiguous than Text 1 claims."
+    "A) Sentence 2 offers an explanation for an unexpected result.",
+    "B) Sentence 2 repeats the researchers' original prediction.",
+    "C) Sentence 2 introduces a new study that replaces the first.",
+    "D) Sentence 2 reports a second measurement that confirms the first."
    ],
    "distractor_rationales": {
-    "A": "Reverses a relationship stated in the text.",
-    "B": "Not supported by anything stated in the text.",
-    "C": "Not supported by anything stated in the text."
+    "B": "Reverses a relationship stated in the text.",
+    "C": "Not supported by anything stated in the text.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
+   },
+   "stimulus": "Researchers predicted that planting trees in a neglected park would increase visits. (1) After two years, visits had in fact fallen. (2) The researchers later learned that the new trees had blocked sightlines, making visitors feel less safe."
+  },
+  {
+   "question_id": "EX-RW-CAS2-0018",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best describes the overall structure of the text?",
+   "correct_answer": "A",
+   "explanation": "The review praises the research, challenges the interpretation, and recommends caution.",
+   "options": [
+    "A) It acknowledges a strength of the book before disputing its central argument.",
+    "B) It praises the research before recommending the book without reservation.",
+    "C) It dismisses the book's research as unreliable.",
+    "D) It questions the research before accepting the book's interpretation."
+   ],
+   "distractor_rationales": {
+    "B": "Reverses a relationship stated in the text.",
+    "C": "Reverses a relationship stated in the text.",
+    "D": "Reverses a relationship stated in the text."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -3184,67 +3226,34 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 6,
+    "difficulty_basis": "reviewed"
    },
-   "stimulus": "Text 1\nThe author contends that the novel's ending is deliberately ambiguous, leaving readers to decide whether the protagonist escapes.\n\nText 2\nThe final chapter drops several clues, including a train ticket and a letter dated after the supposed escape, that point to only one reading. The ending is more resolved than critics admit."
+   "stimulus": "In reviewing a historian's new book, a critic first praises the archival research behind it, noting that the historian examined thousands of previously unread letters. The critic then argues that the book's interpretation of those letters is strained, because the author treats scattered remarks as evidence of a coordinated plan. The review closes by suggesting that the letters deserve a more cautious reading."
   },
   {
-   "question_id": "EX-RW-CAS3-0012",
-   "version": 1,
+   "question_id": "EX-RW-CAS3-0009",
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 2,
    "answer_type": "multiple_choice",
    "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim made by the author of Text 1?",
-   "correct_answer": "A",
-   "explanation": "Text 2 raises a confounding factor.",
-   "options": [
-    "A) It would suggest that income may account for part of the link Text 1 attributes to parks.",
-    "B) It would deny that parks exist in most neighborhoods.",
-    "C) It would claim that stress cannot be measured.",
-    "D) It would argue that parks increase stress."
-   ],
-   "distractor_rationales": {
-    "B": "Not supported by anything stated in the text.",
-    "C": "Not supported by anything stated in the text.",
-    "D": "Means the opposite of what the context requires."
-   },
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
-   "author": "Claude (AI-assisted)",
-   "estimated_time_seconds": 75,
-   "created_at": "2026-10-30",
-   "updated_at": "2026-10-30",
-   "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
-   },
-   "stimulus": "Text 1\nThe author argues that city parks improve residents' mental health because contact with nature lowers stress.\n\nText 2\nA study of ten neighborhoods found that residents near parks reported lower stress, but also found that residents of parkside neighborhoods tended to have higher incomes, which may itself reduce stress."
-  },
-  {
-   "question_id": "EX-RW-CAS3-0013",
-   "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
-   "section": "reading_writing",
-   "domain": "Craft and Structure",
-   "skill_id": "RW-CAS-03",
-   "difficulty_initial": 5,
-   "answer_type": "multiple_choice",
-   "stem": "Which choice best describes the relationship between the two texts?",
    "correct_answer": "D",
-   "explanation": "Text 2 points to repeated listening as the way the pieces make sense.",
+   "explanation": "Text 2 provides evidence that undercuts the supposed trade-off.",
    "options": [
-    "A) Text 2 agrees that the quartets cannot be understood.",
-    "B) Text 2 claims that the quartets are easy to follow at first hearing.",
-    "C) Text 2 argues that the composer wrote the quartets quickly.",
-    "D) Text 2 suggests that the difficulty Text 1 describes may ease with familiarity."
+    "A) By agreeing that time spent on games takes time away from reading books.",
+    "B) By conceding that gaming reduces reading time but arguing the loss is small.",
+    "C) By arguing that game-related reading does not count as real reading.",
+    "D) By citing evidence that gaming and reading are not necessarily in competition."
    ],
    "distractor_rationales": {
     "A": "Reverses a relationship stated in the text.",
-    "B": "Means the opposite of what the context requires.",
+    "B": "Describes only part of the text.",
     "C": "Not supported by anything stated in the text."
    },
    "provenance": "original_ai_assisted",
@@ -3254,9 +3263,159 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    },
-   "stimulus": "Text 1\nIn Text 1, a critic maintains that the composer's late quartets are difficult because they deliberately defy listeners' expectations.\n\nText 2\nIn Text 2, a performer observes that the late quartets reward repeated listening: passages that first seem abrupt come to feel inevitable once the listener learns the larger pattern."
+   "stimulus": "Text 1\nA recent essay argues that the rise of video games is harming young people's reading, since time spent on games takes time away from books.\n\nText 2\nSurveys suggest that young people who play games also read as often as those who do not. In some cases, game-related books and wikis draw players into reading."
+  },
+  {
+   "question_id": "EX-RW-CAS3-0010",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim made by the author of Text 1?",
+   "correct_answer": "C",
+   "explanation": "Text 2 accepts part of Text 1 and adds a competing factor.",
+   "options": [
+    "A) It would deny that rivalry played any part in the decision to land on the moon.",
+    "B) It would argue that scientists opposed the rivalry and tried to slow the program.",
+    "C) It would grant that rivalry mattered but insist that science was also central.",
+    "D) It would claim that rivalry mattered less to the landings than funding did."
+   ],
+   "distractor_rationales": {
+    "A": "Overstates what the text supports.",
+    "B": "Not supported by anything stated in the text.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
+   },
+   "stimulus": "Text 1\nSome argue that the moon landings were inspired mainly by Cold War rivalry rather than by a desire for scientific discovery.\n\nText 2\nRivalry did drive the timing and funding of the landings, but scientists played a central role in planning the missions and in analyzing the rock samples that came back."
+  },
+  {
+   "question_id": "EX-RW-CAS3-0011",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim made by the author of Text 1?",
+   "correct_answer": "D",
+   "explanation": "Text 2 asserts that clues resolve the ambiguity.",
+   "options": [
+    "A) By agreeing that the ending leaves the protagonist's fate open to interpretation.",
+    "B) By arguing that the train ticket and the letter are red herrings in the plot.",
+    "C) By agreeing the clues exist but calling them inconclusive about the escape.",
+    "D) By pointing to clues that make the ending less open than Text 1 claims."
+   ],
+   "distractor_rationales": {
+    "A": "Reverses a relationship stated in the text.",
+    "B": "Not supported by anything stated in the text.",
+    "C": "Reverses a relationship stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 6,
+    "difficulty_basis": "reviewed"
+   },
+   "stimulus": "Text 1\nThe author contends that the novel's ending is deliberately ambiguous, leaving readers to decide whether the protagonist escapes.\n\nText 2\nThe final chapter drops several clues, including a train ticket and a letter dated after the supposed escape, that point to only one reading. The ending is more resolved than critics admit."
+  },
+  {
+   "question_id": "EX-RW-CAS3-0012",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim made by the author of Text 1?",
+   "correct_answer": "A",
+   "explanation": "Text 2 raises a confounding factor.",
+   "options": [
+    "A) It would suggest that income may account for part of the link Text 1 attributes to parks.",
+    "B) It would argue that parks raise the incomes of the residents who live beside them.",
+    "C) It would deny that residents near parks reported lower stress than other residents.",
+    "D) It would claim that stress is unrelated to contact with nature in any setting."
+   ],
+   "distractor_rationales": {
+    "B": "Not supported by anything stated in the text.",
+    "C": "Reverses a relationship stated in the text.",
+    "D": "Overstates what the text supports."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
+   },
+   "stimulus": "Text 1\nThe author argues that city parks improve residents' mental health because contact with nature lowers stress.\n\nText 2\nA study of ten neighborhoods found that residents near parks reported lower stress, but also found that residents of parkside neighborhoods tended to have higher incomes, which may itself reduce stress."
+  },
+  {
+   "question_id": "EX-RW-CAS3-0013",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best describes the relationship between the two texts?",
+   "correct_answer": "D",
+   "explanation": "Text 2 points to repeated listening as the way the pieces make sense.",
+   "options": [
+    "A) Text 2 agrees that the quartets defy expectations but denies that they are difficult.",
+    "B) Text 2 claims that the quartets are easy to follow on a first hearing.",
+    "C) Text 2 argues that the composer meant the quartets to be heard only once.",
+    "D) Text 2 suggests that the difficulty Text 1 describes may ease with familiarity."
+   ],
+   "distractor_rationales": {
+    "A": "Describes only part of the text.",
+    "B": "Reverses a relationship stated in the text.",
+    "C": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
+   },
+   "stimulus": "Text 1\nA critic maintains that the composer's late quartets are difficult because they deliberately defy listeners' expectations.\n\nText 2\nA performer observes that the late quartets reward repeated listening: passages that first seem abrupt come to feel inevitable once the listener learns the larger pattern."
   },
   {
    "question_id": "EX-RW-CAS1-0063",
@@ -3289,13 +3448,14 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The soccer team was _______ about the final match, since it had lost only once all season."
   },
   {
    "question_id": "EX-RW-CAS1-0064",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
@@ -3309,12 +3469,12 @@
    "options": [
     "A) impossible",
     "B) easy",
-    "C) expensive",
-    "D) loud"
+    "C) tedious",
+    "D) risky"
    ],
    "distractor_rationales": {
     "A": "Means the opposite of what the context requires.",
-    "C": "Not connected to the text or the question.",
+    "C": "Means the opposite of what the context requires.",
     "D": "Not connected to the text or the question."
    },
    "provenance": "original_ai_assisted",
@@ -3324,7 +3484,8 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Because the instructions were clear and simple, the puzzle was _______ to solve."
   },
@@ -3359,7 +3520,8 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The mayor's _______ speech inspired the crowd, and many people cheered long after it ended."
   },
@@ -3394,13 +3556,14 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The scientist _______ her results carefully, writing down every measurement so that others could repeat the experiment."
   },
   {
    "question_id": "EX-RW-CAS1-0067",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
@@ -3415,7 +3578,7 @@
     "A) difficult",
     "B) easy",
     "C) quick",
-    "D) colorful"
+    "D) brief"
    ],
    "distractor_rationales": {
     "B": "Means the opposite of what the context requires.",
@@ -3429,7 +3592,8 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Although the map looked simple, finding the hidden cave was surprisingly _______."
   },
@@ -3464,7 +3628,8 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The explorers were _______ by the dense jungle, which slowed their progress to only a mile a day."
   },
@@ -3499,13 +3664,14 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Her _______ remarks about the project left the team unsure whether she liked it or not."
   },
   {
    "question_id": "EX-RW-CAS1-0070",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
@@ -3519,12 +3685,12 @@
    "options": [
     "A) unremarkable",
     "B) spectacular",
-    "C) fragile",
+    "C) sturdy",
     "D) modern"
    ],
    "distractor_rationales": {
     "B": "Means the opposite of what the context requires.",
-    "C": "Means the opposite of what the context requires.",
+    "C": "Wrong word choice for the meaning needed.",
     "D": "Not connected to the text or the question."
    },
    "provenance": "original_ai_assisted",
@@ -3534,19 +3700,20 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The old bridge, though _______ in appearance, was built to last, and it still carries traffic after a century."
   },
   {
    "question_id": "EX-RW-CAS1-0071",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 3,
+   "difficulty_initial": 2,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "B",
@@ -3569,19 +3736,21 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 3,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The author's _______ prose, free of ornament, makes even technical subjects easy to follow."
   },
   {
    "question_id": "EX-RW-CAS1-0072",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 3,
+   "difficulty_initial": 2,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "D",
@@ -3604,19 +3773,21 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 3,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The sudden storm forced the festival organizers to _______ the concert until the following weekend."
   },
   {
    "question_id": "EX-RW-CAS1-0073",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "B",
@@ -3639,7 +3810,9 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Volunteers were _______ in their efforts, returning to the flooded neighborhood day after day until every home was cleared."
   },
@@ -3674,19 +3847,20 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The senator's refusal to comment was widely seen as a tacit _______ that the rumors were true."
   },
   {
    "question_id": "EX-RW-CAS1-0075",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "B",
@@ -3709,7 +3883,9 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The committee's report was notable for its _______ tone; it criticized both sides evenly and favored neither."
   },
@@ -3744,19 +3920,20 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The play's _______ humor, quiet and dry rather than loud, appealed to audiences who tired of slapstick."
   },
   {
    "question_id": "EX-RW-CAS1-0077",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "D",
@@ -3779,19 +3956,21 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Faced with conflicting reports, the editor decided to _______ publication until the facts could be confirmed."
   },
   {
    "question_id": "EX-RW-CAS1-0078",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "B",
@@ -3814,19 +3993,21 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The mayor's _______ promise to fix every road in the city was dismissed by residents who recalled similar pledges that had gone unfulfilled."
   },
   {
    "question_id": "EX-RW-CAS1-0079",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "D",
@@ -3849,7 +4030,9 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Rather than a sudden break, the empire's collapse was a(n) _______ process, unfolding over two centuries of slow decline."
   },
@@ -3884,19 +4067,20 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The painter's late style is often described as _______: she abandoned detail and let color alone carry the emotion of a scene."
   },
   {
    "question_id": "EX-RW-CAS1-0081",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "A",
@@ -3919,19 +4103,21 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Because the witness had a financial stake in the outcome, the lawyer argued that her testimony should be viewed with _______."
   },
   {
    "question_id": "EX-RW-CAS1-0082",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "D",
@@ -3954,19 +4140,21 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The scholar's argument is _______: even those who reject its conclusion admit that its logic is hard to fault."
   },
   {
    "question_id": "EX-RW-CAS1-0083",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "D",
@@ -3989,19 +4177,21 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 6,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The new policy was meant to _______ tensions between the two departments, but by assigning each a separate budget it only deepened their rivalry."
   },
   {
    "question_id": "EX-RW-CAS1-0084",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "D",
@@ -4024,19 +4214,21 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 6,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Though the lecturer's claims were bold, they were not _______; each rested on years of careful fieldwork."
   },
   {
    "question_id": "EX-RW-CAS1-0085",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "C",
@@ -4059,19 +4251,21 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 6,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The memoir is remarkable for its _______: the author recounts painful episodes of her life without self-pity or the wish to excuse her own mistakes."
   },
   {
    "question_id": "EX-RW-CAS1-0086",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "B",
@@ -4094,13 +4288,231 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_author": 6,
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "Historians once regarded the king as a(n) _______ ruler, but recently discovered letters show him deliberating at length over every major decision."
   },
   {
-   "question_id": "EX-RW-CAS2-0019",
+   "question_id": "EX-RW-CAS2-0026",
    "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best describes the function of the sentence that begins 'Yet the archive' in the text as a whole?",
+   "correct_answer": "B",
+   "explanation": "'Yet' signals a turn: the archive contradicts the steady-growth story.",
+   "options": [
+    "A) It restates the earlier account of the industry in different words.",
+    "B) It introduces evidence that complicates the account given in the previous sentence.",
+    "C) It explains why historians had overlooked the dozens of vessels.",
+    "D) It describes how the town's merchant families made their money."
+   ],
+   "distractor_rationales": {
+    "A": "Reverses a relationship stated in the text.",
+    "C": "A true detail from the text, but not what the question asks for.",
+    "D": "A true detail from the text, but not what the question asks for."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "For decades, historians of the harbor town described its shipbuilding industry as a story of steady growth, pointing to the dozens of vessels launched between 1820 and 1860. Yet the archive of the town's largest shipyard tells a different story. Its ledgers show that more than a third of those vessels were built at a loss, kept afloat by loans from a single merchant family. The industry was prosperous in appearance, the ledgers suggest, but fragile in practice, and its collapse in the 1860s was less a sudden blow than the end of a long decline."
+  },
+  {
+   "question_id": "EX-RW-CAS2-0027",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best describes the function of the sentence that begins 'The first reviewers' in the text as a whole?",
+   "correct_answer": "B",
+   "explanation": "The reviewers' view of the plot is later reversed by scholars.",
+   "options": [
+    "A) It argues that the novel's plot is its greatest strength.",
+    "B) It reports an early judgment that the passage goes on to reverse.",
+    "C) It describes how the critic found the book in a secondhand shop.",
+    "D) It explains why the author turned to writing for the theater."
+   ],
+   "distractor_rationales": {
+    "A": "Reverses a relationship stated in the text.",
+    "C": "A true detail from the text, but not what the question asks for.",
+    "D": "A true detail from the text, but not what the question asks for."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "When the novel appeared in 1923, it sold modestly and was quickly forgotten. The first reviewers praised its prose but found the plot too slight to hold a reader's attention, and the author, discouraged, turned to writing for the theater. Only in the 1950s, when a young critic stumbled on a worn copy in a secondhand shop, did the book begin to find its audience. Today it is widely read in schools, and scholars point to the very slightness of its plot as the source of its quiet power."
+  },
+  {
+   "question_id": "EX-RW-CAS2-0028",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best describes the function of the sentence that begins 'Consider, for example' in the text as a whole?",
+   "correct_answer": "B",
+   "explanation": "'Consider, for example' marks an illustration of the endowment effect.",
+   "options": [
+    "A) It challenges the claim that people overvalue their possessions.",
+    "B) It offers a specific experiment that illustrates the tendency introduced earlier.",
+    "C) It defines the endowment effect for readers who are unfamiliar with the term.",
+    "D) It proposes a new explanation for why students prefer coffee."
+   ],
+   "distractor_rationales": {
+    "A": "Reverses a relationship stated in the text.",
+    "C": "A true detail from the text, but not what the question asks for.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Economists have long known that people systematically overvalue what they already own, a tendency called the endowment effect. Consider, for example, an experiment in which half of a group of students received coffee mugs and the other half received nothing. When the groups were later allowed to trade, the students holding mugs demanded, on average, about twice as much to give up the mug as the other students were willing to pay for it. If both groups had valued the mugs equally, trading would have been brisk. Instead, very few mugs changed hands."
+  },
+  {
+   "question_id": "EX-RW-CAS2-0029",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best describes the function of the sentence that begins 'This is not to say' in the text as a whole?",
+   "correct_answer": "B",
+   "explanation": "The sentence turns from the proponents' case to counterweights.",
+   "options": [
+    "A) It claims that a long summer break causes no loss of learning in mathematics.",
+    "B) It acknowledges that the traditional calendar has supporters before the conclusion.",
+    "C) It provides further evidence that students forget mathematics over the summer.",
+    "D) It dismisses the concerns of parents who value summer travel and camps."
+   ],
+   "distractor_rationales": {
+    "A": "Reverses a relationship stated in the text.",
+    "C": "A true detail from the text, but not what the question asks for.",
+    "D": "Reverses a relationship stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Proponents of year-round schooling point to research suggesting that long summer breaks cause students to forget some of what they learned, particularly in mathematics. This is not to say that the traditional calendar has no defenders. Many parents value summer as a time for family travel and camps, and teachers often use the break to prepare materials and pursue further training. Any change to the calendar, then, would have to weigh the documented loss of learning against the benefits that families and teachers find in the current arrangement."
+  },
+  {
+   "question_id": "EX-RW-CAS2-0030",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best describes the function of the sentence that begins 'Perhaps the most striking' in the text as a whole?",
+   "correct_answer": "A",
+   "explanation": "The sentence turns on how her buildings fall short of her principle.",
+   "options": [
+    "A) It identifies a tension between the architect's stated principle and her built work.",
+    "B) It praises the architect for following her own principle consistently.",
+    "C) It summarizes the argument made in her essays.",
+    "D) It explains why students admired her writing."
+   ],
+   "distractor_rationales": {
+    "B": "Reverses a relationship stated in the text.",
+    "C": "Describes only part of the text.",
+    "D": "A true detail from the text, but not what the question asks for."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The mid-century architect did not simply design buildings; she wrote about them, in essays that shaped how a generation of students thought about space. In one, she argued that a room should be judged by how it feels to cross it, not by how it looks from the doorway. Perhaps the most striking feature of her work, however, is how rarely her own buildings lived up to this principle. Her celebrated library, with its cavernous entry hall, is admired from the doorway but, visitors often report, awkward to walk through."
+  },
+  {
+   "question_id": "EX-RW-CAS2-0031",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best describes the function of the sentence that begins 'Taken together' in the text as a whole?",
+   "correct_answer": "B",
+   "explanation": "'Taken together' marks a synthesis of the three findings.",
+   "options": [
+    "A) It introduces a fourth possible cause of the frog's decline.",
+    "B) It draws a conclusion from the three findings presented earlier.",
+    "C) It restates the first finding about stream temperatures.",
+    "D) It questions whether the researchers measured temperature accurately."
+   ],
+   "distractor_rationales": {
+    "A": "Reverses a relationship stated in the text.",
+    "C": "Describes only part of the text.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Researchers studying the decline of a mountain frog examined three possible causes in turn. First, they found that the stream temperatures in the frog's habitat had risen by less than one degree, too little to explain the losses. Second, they found a fungal infection in about a fifth of the sampled frogs, but infected frogs survived as well as uninfected ones. Third, they documented a sharp increase in a nonnative trout that eats tadpoles. Taken together, these results point toward predation by the trout, not warming or disease, as the most likely cause of the decline."
+  },
+  {
+   "question_id": "EX-RW-CAS2-0019",
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
@@ -4109,18 +4521,18 @@
    "difficulty_initial": 1,
    "answer_type": "multiple_choice",
    "stem": "Which choice best states the main purpose of the text?",
-   "correct_answer": "B",
+   "correct_answer": "C",
    "explanation": "The notice describes features and requests.",
    "options": [
-    "A) To advertise a new restaurant.",
-    "B) To inform visitors about the park and its rules.",
-    "C) To describe the history of the park.",
-    "D) To argue that dogs should be banned."
+    "A) To describe the history of the park's founding.",
+    "B) To advertise a new restaurant near the park.",
+    "C) To inform visitors about the park and its rules.",
+    "D) To argue that dogs should be banned from the park."
    ],
    "distractor_rationales": {
-    "A": "Not connected to the text or the question.",
-    "C": "Not connected to the text or the question.",
-    "D": "Not supported by anything stated in the text."
+    "A": "Too broad or too narrow for the text.",
+    "B": "Not connected to the text or the question.",
+    "D": "Overstates what the text supports."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -4129,7 +4541,8 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
    },
    "stimulus": "Welcome to Maple Grove Park! The park is open daily from sunrise to sunset. Visitors may enjoy the walking trails, the picnic shelters, and the playground. Please keep dogs on a leash and help us keep the park clean."
   },
@@ -4164,7 +4577,8 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
    },
    "stimulus": "Many people regard the common housefly as nothing more than a pest. But flies pollinate crops such as mangoes and cacao, and fly larvae break down waste that would otherwise accumulate. The housefly, the author concludes, is more useful than its reputation suggests."
   },
@@ -4199,13 +4613,14 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
    },
    "stimulus": "At first glance, the town's decision to close its only movie theater seemed to signal decline. But the building was reopened a year later as a community arts center that hosts films, concerts, and classes, and attendance there now exceeds the theater's final year by half. What looked like an ending was, in fact, a transformation."
   },
   {
    "question_id": "EX-RW-CAS2-0022",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
@@ -4217,14 +4632,14 @@
    "correct_answer": "B",
    "explanation": "'However' marks sentence 2 as a qualification.",
    "options": [
-    "A) Sentence 2 repeats sentence 1.",
+    "A) Sentence 2 simply repeats the information given in sentence 1.",
     "B) Sentence 2 qualifies the apparent success described in sentence 1.",
-    "C) Sentence 2 introduces a new farming crop.",
-    "D) Sentence 2 disputes that farmers adopted the system."
+    "C) Sentence 2 introduces a new crop for the farmers to grow.",
+    "D) Sentence 2 disputes that many farmers adopted the system."
    ],
    "distractor_rationales": {
     "A": "Reverses a relationship stated in the text.",
-    "C": "Not connected to the text or the question.",
+    "C": "Not supported by anything stated in the text.",
     "D": "Reverses a relationship stated in the text."
    },
    "provenance": "original_ai_assisted",
@@ -4234,7 +4649,8 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
    },
    "stimulus": "Sentence 1 reads: 'Many farmers adopted the new irrigation system.' Sentence 2 reads: 'Yields, however, did not improve until the farmers also changed when they planted.' Together, the text suggests that technology alone is not enough."
   },
@@ -4269,7 +4685,8 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
    },
    "stimulus": "The speaker opens by recalling a childhood memory of watching her mother repair neighbors' radios at the kitchen table. She then describes her own career designing communications satellites, noting that she learned to fix things before she learned to read a manual. The speaker uses the memory to suggest that her professional curiosity began at home."
   },
@@ -4304,13 +4721,14 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
    },
    "stimulus": "Reviewers frequently compare the new memoir with an older, better-known one by the same author. (1) The earlier book is a sweeping chronicle of a public life. (2) The new one, by contrast, concentrates on a single summer and the private decisions that shaped it. The difference, critics note, is one of scale, not of candor."
   },
   {
    "question_id": "EX-RW-CAS2-0025",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
@@ -4319,17 +4737,17 @@
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "Which choice best states the main purpose of the text?",
-   "correct_answer": "C",
+   "correct_answer": "B",
    "explanation": "The passage uses a case to argue a general point.",
    "options": [
-    "A) It praises one scientist above all others.",
-    "B) It explains how penicillin works in the body.",
-    "C) It examines a historical episode to support a broader claim about science.",
-    "D) It argues that wartime funding harms science."
+    "A) It praises one scientist above all others in the history of medicine.",
+    "B) It examines a historical episode to support a broader claim about science.",
+    "C) It explains in technical detail how penicillin works in the body.",
+    "D) It argues that wartime funding harms the quality of science."
    ],
    "distractor_rationales": {
-    "A": "Reverses a relationship stated in the text.",
-    "B": "A true detail from the text, but not what the question asks for.",
+    "A": "Overstates what the text supports.",
+    "C": "A true detail from the text, but not what the question asks for.",
     "D": "Not supported by anything stated in the text."
    },
    "provenance": "original_ai_assisted",
@@ -4339,13 +4757,14 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
    },
    "stimulus": "Rather than presenting the discovery of penicillin as a single triumphant moment, the author traces it through years of overlooked observations, failed attempts at purification, and wartime urgency. By doing so, she suggests that scientific breakthroughs are less often sudden flashes of insight than long, collaborative accumulations of effort."
   },
   {
    "question_id": "EX-RW-CAS3-0014",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
@@ -4357,10 +4776,10 @@
    "correct_answer": "B",
    "explanation": "Text 2 accepts the benefit but adds a competing priority.",
    "options": [
-    "A) It would argue that handwriting has no benefits.",
+    "A) It would argue that handwriting has no benefits for children who are learning to write.",
     "B) It would agree that handwriting has value but argue that keyboarding deserves equal emphasis.",
-    "C) It would claim that students no longer use keyboards.",
-    "D) It would insist that handwriting be removed from schools."
+    "C) It would claim that students no longer use keyboards once they begin their careers.",
+    "D) It would insist that handwriting be removed from schools in favor of keyboarding."
    ],
    "distractor_rationales": {
     "A": "Overstates what the text supports.",
@@ -4374,13 +4793,14 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
    },
    "stimulus": "Text 1\nA columnist argues that handwriting should remain a core subject because writing by hand helps children learn to form letters and spell.\n\nText 2\nWhile handwriting has benefits, keyboarding is equally essential now, since students will use keyboards far more than pens throughout their working lives."
   },
   {
    "question_id": "EX-RW-CAS3-0015",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
@@ -4392,15 +4812,15 @@
    "correct_answer": "B",
    "explanation": "Text 2 offers adaptation as another way to preserve memory.",
    "options": [
-    "A) It would agree that old buildings should never be altered.",
-    "B) It would argue that carefully adapting old buildings can serve the same goal of keeping the community connected to its past.",
-    "C) It would claim that old buildings have no value.",
-    "D) It would propose demolishing the warehouses."
+    "A) It would agree that old buildings should never be altered, whatever the cost to the city.",
+    "B) It would argue that adapting old buildings can keep the community connected to its past.",
+    "C) It would claim that old buildings have no value to the community that surrounds them.",
+    "D) It would propose demolishing the old warehouses to make room for new housing."
    ],
    "distractor_rationales": {
     "A": "Reverses a relationship stated in the text.",
     "C": "Overstates what the text supports.",
-    "D": "Means the opposite of what the context requires."
+    "D": "Not supported by anything stated in the text."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -4409,13 +4829,14 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
    },
    "stimulus": "Text 1\nText 1 holds that a city's historic downtown should be preserved unchanged, since altering old buildings erases the community's memory.\n\nText 2\nPreserving every old building can freeze a downtown in place. Some adaptation, like converting old warehouses into housing, keeps the buildings in use and the community connected to them."
   },
   {
    "question_id": "EX-RW-CAS3-0016",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
@@ -4427,13 +4848,13 @@
    "correct_answer": "A",
    "explanation": "Text 2 broadens the credit beyond one leader.",
    "options": [
-    "A) It would stress that the campaign's success depended on many people, not only its best-known leader.",
-    "B) It would deny that the campaign succeeded.",
-    "C) It would agree that one leader deserves all the credit.",
-    "D) It would argue that organizers were opposed to the leader."
+    "A) It would stress that the campaign's success depended on many people, not only its leader.",
+    "B) It would deny that the campaign succeeded in reaching the goals its leaders set.",
+    "C) It would agree that one leader deserves nearly all of the credit for the campaign.",
+    "D) It would argue that local organizers were opposed to the campaign's best-known leader."
    ],
    "distractor_rationales": {
-    "B": "Means the opposite of what the context requires.",
+    "B": "Overstates what the text supports.",
     "C": "Reverses a relationship stated in the text.",
     "D": "Not supported by anything stated in the text."
    },
@@ -4444,13 +4865,14 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
    },
    "stimulus": "Text 1\nIn Text 1, a historian credits a single charismatic leader for the success of a civil-rights campaign.\n\nText 2\nIn Text 2, another historian emphasizes the thousands of local organizers whose daily work made the campaign possible and notes that no single leader could have succeeded without them."
   },
   {
    "question_id": "EX-RW-CAS3-0017",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
@@ -4462,15 +4884,15 @@
    "correct_answer": "B",
    "explanation": "Text 2 shifts the criterion from tool use to cumulative improvement.",
    "options": [
-    "A) Text 2 denies that any animals use tools.",
-    "B) Text 2 accepts the premise of Text 1 but locates the distinction elsewhere.",
-    "C) Text 2 agrees fully that humans are not distinct.",
-    "D) Text 2 claims that humans use no tools."
+    "A) Text 2 denies that any animals other than humans use tools in the wild.",
+    "B) Text 2 accepts the premise of Text 1 but locates the human distinction elsewhere.",
+    "C) Text 2 agrees fully with Text 1 that humans are not distinct from other animals.",
+    "D) Text 2 claims that humans use no tools but rely on language to solve problems."
    ],
    "distractor_rationales": {
     "A": "Reverses a relationship stated in the text.",
     "C": "Reverses a relationship stated in the text.",
-    "D": "Not connected to the text or the question."
+    "D": "Not supported by anything stated in the text."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -4479,13 +4901,14 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
    },
    "stimulus": "Text 1\nText 1 argues that because certain animals use simple tools, tool use can no longer be considered a distinctly human trait.\n\nText 2\nText 2 grants that other animals use tools but argues that what distinguishes humans is the cumulative improvement of tools across generations, which no other species has shown."
   },
   {
    "question_id": "EX-RW-CAS3-0018",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
@@ -4497,15 +4920,15 @@
    "correct_answer": "B",
    "explanation": "Text 2 predicts a transition, not a net loss.",
    "options": [
-    "A) It would agree that no new jobs will be created.",
-    "B) It would expect that some jobs will be lost while new ones emerge, rather than a general loss of work.",
-    "C) It would argue that automation has never changed office work.",
-    "D) It would deny that any workers will be affected."
+    "A) It would agree that no new jobs will be created by the spread of automation.",
+    "B) It would expect some jobs to be lost while new ones emerge, not a general loss of work.",
+    "C) It would argue that automation has never changed the way that office work is done.",
+    "D) It would deny that any workers will be affected by further waves of automation."
    ],
    "distractor_rationales": {
     "A": "Reverses a relationship stated in the text.",
-    "C": "Means the opposite of what the context requires.",
-    "D": "Means the opposite of what the context requires."
+    "C": "Overstates what the text supports.",
+    "D": "Overstates what the text supports."
    },
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
@@ -4514,7 +4937,8 @@
    "created_at": "2026-10-30",
    "updated_at": "2026-10-30",
    "validation_results": {
-    "key_verified_by": "author-check; needs independent blind solve"
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
    },
    "stimulus": "Text 1\nThe author of Text 1 predicts that automation will eliminate most routine office jobs within a decade, leaving little work for the employees who hold them.\n\nText 2\nThe author of Text 2 notes that earlier waves of automation eliminated some tasks but created new roles, and expects that the same will happen again, though with disruption for the workers affected."
   }

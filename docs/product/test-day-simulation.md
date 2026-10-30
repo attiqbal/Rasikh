@@ -151,7 +151,7 @@ Each mock module has 27 (R&W) or 22 (Math) questions, of which 2 are unscored, m
 
 ### 2.11 Results
 - After submission: raw correct per section and per module, Module 2 route taken (harder/easier, labelled as Examutor's policy), per-skill and per-domain breakdown, time used per question, marked-but-unanswered list.
-- **No 400-1600 number** until the scoring policy is validated (`docs/assessment/SCORING_POLICY.md`). When one exists it must be labelled as an Examutor estimate.
+- Estimated section and total ranges on fully reviewed forms, labelled "Examutor estimate, not an official SAT score" (`docs/assessment/SCORING_MODEL.md`).
 - Review screen per question with the student's answer, the key and the explanation.
 
 ### 2.12 Data to record (for later scoring and learning analytics)

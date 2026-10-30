@@ -21,7 +21,7 @@ def test_items_match_schema_and_blueprint() -> None:
         assert (skill["section"], skill["domain"]) == (it["section"], it["domain"]), it[
             "question_id"
         ]
-        assert it["status"] == "draft"  # nothing is approved without human review
+        assert it["status"] in {"draft", "retired"}  # nothing is approved without human review
 
 
 def test_multiple_choice_keys_point_at_an_option() -> None:

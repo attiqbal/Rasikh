@@ -28,6 +28,7 @@ TRAPS = {
     "word": "Wrong word choice for the meaning needed.",
     "goal": "Accurate but does not accomplish the stated goal.",
     "data": "True according to the data, but does not address the claim.",
+    "misread": "Misreads the table: the figures do not support this statement.",
     "part": "Describes only part of the text.",
     "fig": "Takes a figurative expression literally or vice versa.",
 }

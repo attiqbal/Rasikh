@@ -5,15 +5,15 @@
  "items": [
   {
    "question_id": "EX-M-GEO01-0001",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
    "difficulty_initial": 1,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "A rectangle has a length of 17 and a width of 16. What is its area?",
-   "correct_answer": "272",
+   "correct_answer": "D",
    "explanation": "Area = length * width = 17 * 16 = 272.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -23,25 +23,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "272",
-    "272.0"
+   "options": [
+    "A) 73984",
+    "B) 136",
+    "C) 274",
+    "D) 272"
    ],
+   "distractor_rationales": {
+    "A": "Squared the answer instead of stopping.",
+    "B": "Half the correct value: divided one time too many.",
+    "C": "Off by two: an arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0002",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
    "difficulty_initial": 2,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "A triangle has a base of 36 and a height of 16. What is the area of the triangle?",
-   "correct_answer": "288",
+   "correct_answer": "C",
    "explanation": "Area = (1/2)(base)(height) = (1/2)(36)(16) = 288.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -51,12 +60,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "288",
-    "288.0"
+   "options": [
+    "A) 286",
+    "B) 576",
+    "C) 288",
+    "D) 144"
    ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "B": "Double the correct value: skipped a division by 2.",
+    "D": "Half the correct value: divided one time too many."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -91,7 +109,8 @@
     "D": "doubled the area"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -119,7 +138,8 @@
     "198.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -154,17 +174,18 @@
     "C": "left out the height"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO01-0006",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A square with a side length of 19 has a circular hole of radius 2 cut out of its center. What is the area of the remaining region?",
    "correct_answer": "C",
@@ -179,17 +200,19 @@
    "calculator_allowed": true,
    "options": [
     "A) 361 + 4pi",
-    "B) 19 - 4pi",
+    "B) 361 - 16pi",
     "C) 361 - 4pi",
     "D) 361 - 2pi"
    ],
    "distractor_rationales": {
     "A": "added instead of subtracting",
-    "B": "used the side instead of the square's area",
+    "B": "used the diameter as the radius of the hole",
     "D": "forgot to square the radius"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -217,7 +240,8 @@
     "8.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -245,12 +269,13 @@
     "352.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0009",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -272,7 +297,7 @@
     "A) 16pi",
     "B) 4pi",
     "C) 8pi",
-    "D) 32pi"
+    "D) 64pi"
    ],
    "distractor_rationales": {
     "A": "used the area formula",
@@ -280,20 +305,21 @@
     "D": "used the diameter in the area formula"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO01-0010",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
    "difficulty_initial": 2,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "A rectangular box has a length of 12, a width of 9, and a height of 8. What is its volume?",
-   "correct_answer": "864",
+   "correct_answer": "A",
    "explanation": "Volume = 12 * 9 * 8 = 864.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -303,12 +329,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "864",
-    "864.0"
+   "options": [
+    "A) 864",
+    "B) 746496",
+    "C) 432",
+    "D) 863"
    ],
+   "distractor_rationales": {
+    "B": "Squared the answer instead of stopping.",
+    "C": "Half the correct value: divided one time too many.",
+    "D": "Off by one: a small arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -343,17 +378,18 @@
     "C": "left out the height"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0012",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A square with a side length of 13 has a circular hole of radius 2 cut out of its center. What is the area of the remaining region?",
    "correct_answer": "C",
@@ -368,30 +404,32 @@
    "calculator_allowed": true,
    "options": [
     "A) 169 + 4pi",
-    "B) 13 - 4pi",
+    "B) 169 - 16pi",
     "C) 169 - 4pi",
     "D) 169 - 2pi"
    ],
    "distractor_rationales": {
     "A": "added instead of subtracting",
-    "B": "used the side instead of the square's area",
+    "B": "used the diameter as the radius of the hole",
     "D": "forgot to square the radius"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO01-0013",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
    "difficulty_initial": 1,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "A rectangle has a length of 15 and a width of 20. What is its area?",
-   "correct_answer": "300",
+   "correct_answer": "B",
    "explanation": "Area = length * width = 15 * 20 = 300.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -401,12 +439,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "300",
-    "300.0"
+   "options": [
+    "A) 301",
+    "B) 300",
+    "C) 90000",
+    "D) 150"
    ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "C": "Squared the answer instead of stopping.",
+    "D": "Half the correct value: divided one time too many."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -434,7 +481,8 @@
     "144.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -469,7 +517,8 @@
     "D": "doubled the diameter"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -497,7 +546,8 @@
     "176.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -532,17 +582,18 @@
     "C": "left out the height"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0018",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A square with a side length of 18 has a circular hole of radius 3 cut out of its center. What is the area of the remaining region?",
    "correct_answer": "A",
@@ -559,15 +610,17 @@
     "A) 324 - 9pi",
     "B) 324 - 6pi",
     "C) 324 + 9pi",
-    "D) 18 - 9pi"
+    "D) 324 - 36pi"
    ],
    "distractor_rationales": {
     "B": "used the circumference of the hole",
     "C": "added instead of subtracting",
-    "D": "used the side instead of the square's area"
+    "D": "used the diameter as the radius of the hole"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -595,20 +648,21 @@
     "22.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0020",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
    "difficulty_initial": 2,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "A triangle has a base of 22 and a height of 7. What is the area of the triangle?",
-   "correct_answer": "77",
+   "correct_answer": "A",
    "explanation": "Area = (1/2)(base)(height) = (1/2)(22)(7) = 77.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -618,12 +672,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "77",
-    "77.0"
+   "options": [
+    "A) 77",
+    "B) 75",
+    "C) -77",
+    "D) 76"
    ],
+   "distractor_rationales": {
+    "B": "Off by two: an arithmetic slip.",
+    "C": "Right size, wrong sign.",
+    "D": "Off by one: a small arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -658,20 +721,21 @@
     "D": "doubled the diameter"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0022",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
    "difficulty_initial": 2,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "A rectangular box has a length of 4, a width of 3, and a height of 11. What is its volume?",
-   "correct_answer": "132",
+   "correct_answer": "B",
    "explanation": "Volume = 4 * 3 * 11 = 132.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -681,12 +745,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "132",
-    "132.0"
+   "options": [
+    "A) 131",
+    "B) 132",
+    "C) 264",
+    "D) 134"
    ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "C": "Double the correct value: skipped a division by 2.",
+    "D": "Off by two: an arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -721,20 +794,21 @@
     "D": "doubled the volume"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO01-0024",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
    "difficulty_initial": 2,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "A rectangle has a perimeter of 68 and a width of 5. What is its length?",
-   "correct_answer": "29",
+   "correct_answer": "C",
    "explanation": "2(l + 5) = 68, so l + 5 = 34 and l = 29.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -744,12 +818,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "29",
-    "29.0"
+   "options": [
+    "A) 31",
+    "B) 28",
+    "C) 29",
+    "D) 27"
    ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "B": "Off by one: a small arithmetic slip.",
+    "D": "Off by two: an arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -777,7 +860,8 @@
     "85.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -812,20 +896,21 @@
     "C": "doubled the area"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0027",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
    "difficulty_initial": 2,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "A rectangular box has a length of 3, a width of 12, and a height of 9. What is its volume?",
-   "correct_answer": "324",
+   "correct_answer": "B",
    "explanation": "Volume = 3 * 12 * 9 = 324.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -835,12 +920,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "324",
-    "324.0"
+   "options": [
+    "A) 322",
+    "B) 324",
+    "C) 162",
+    "D) 325"
    ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "C": "Half the correct value: divided one time too many.",
+    "D": "Off by one: a small arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -875,12 +969,13 @@
     "D": "left out the height"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0029",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -900,30 +995,31 @@
    "calculator_allowed": true,
    "options": [
     "A) 49 + 4pi",
-    "B) 7 - 4pi",
+    "B) 49 - 8pi",
     "C) 49 - 4pi",
     "D) 49 - 2pi"
    ],
    "distractor_rationales": {
     "A": "added instead of subtracting",
-    "B": "used the side instead of the square's area",
+    "B": "doubled the area of the hole",
     "D": "forgot to square the radius"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0030",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
    "difficulty_initial": 1,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "A rectangle has a length of 12 and a width of 18. What is its area?",
-   "correct_answer": "216",
+   "correct_answer": "B",
    "explanation": "Area = length * width = 12 * 18 = 216.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -933,25 +1029,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "216",
-    "216.0"
+   "options": [
+    "A) 218",
+    "B) 216",
+    "C) 46656",
+    "D) 432"
    ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "C": "Squared the answer instead of stopping.",
+    "D": "Double the correct value: skipped a division by 2."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0031",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
    "difficulty_initial": 2,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "A triangle has a base of 22 and a height of 9. What is the area of the triangle?",
-   "correct_answer": "99",
+   "correct_answer": "A",
    "explanation": "Area = (1/2)(base)(height) = (1/2)(22)(9) = 99.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -961,12 +1066,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "99",
-    "99.0"
+   "options": [
+    "A) 99",
+    "B) 9801",
+    "C) 198",
+    "D) 98"
    ],
+   "distractor_rationales": {
+    "B": "Squared the answer instead of stopping.",
+    "C": "Double the correct value: skipped a division by 2.",
+    "D": "Off by one: a small arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1001,20 +1115,21 @@
     "D": "doubled the diameter"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO01-0033",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
-   "difficulty_initial": 2,
-   "answer_type": "student_produced_response",
+   "difficulty_initial": 1,
+   "answer_type": "multiple_choice",
    "stem": "A rectangular box has a length of 4, a width of 3, and a height of 8. What is its volume?",
-   "correct_answer": "96",
+   "correct_answer": "D",
    "explanation": "Volume = 4 * 3 * 8 = 96.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -1024,12 +1139,22 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "96",
-    "96.0"
+   "options": [
+    "A) 98",
+    "B) -96",
+    "C) 48",
+    "D) 96"
    ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "B": "Right size, wrong sign.",
+    "C": "Half the correct value: divided one time too many."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_author": 2,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -1064,12 +1189,13 @@
     "D": "doubled the volume"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0035",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -1091,28 +1217,29 @@
     "A) 289 - 8pi",
     "B) 289 + 16pi",
     "C) 289 - 16pi",
-    "D) 17 - 16pi"
+    "D) 289 - 64pi"
    ],
    "distractor_rationales": {
     "A": "used the circumference of the hole",
     "B": "added instead of subtracting",
-    "D": "used the side instead of the square's area"
+    "D": "used the diameter as the radius of the hole"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0036",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
    "difficulty_initial": 2,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "A rectangle has a perimeter of 72 and a width of 17. What is its length?",
-   "correct_answer": "19",
+   "correct_answer": "B",
    "explanation": "2(l + 17) = 72, so l + 17 = 36 and l = 19.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -1122,12 +1249,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "19",
-    "19.0"
+   "options": [
+    "A) 21",
+    "B) 19",
+    "C) 18",
+    "D) 38"
    ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "C": "Off by one: a small arithmetic slip.",
+    "D": "Double the correct value: skipped a division by 2."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1162,17 +1298,18 @@
     "D": "doubled the area"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0038",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
-   "difficulty_initial": 2,
+   "difficulty_initial": 1,
    "answer_type": "student_produced_response",
    "stem": "A rectangular box has a length of 3, a width of 9, and a height of 7. What is its volume?",
    "correct_answer": "189",
@@ -1190,7 +1327,9 @@
     "189.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 2,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -1225,7 +1364,8 @@
     "D": "left out the height"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1253,7 +1393,8 @@
     "380.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1281,7 +1422,8 @@
     "220.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1316,7 +1458,8 @@
     "D": "used the diameter squared"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1344,7 +1487,8 @@
     "448.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1379,12 +1523,13 @@
     "D": "left out the height"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0045",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -1406,15 +1551,16 @@
     "A) 324 - 1pi",
     "B) 324 - 2pi",
     "C) 324 + 1pi",
-    "D) 18 - 1pi"
+    "D) 324 - 4pi"
    ],
    "distractor_rationales": {
     "B": "used the circumference of the hole",
     "C": "added instead of subtracting",
-    "D": "used the side instead of the square's area"
+    "D": "used the diameter as the radius of the hole"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1442,7 +1588,8 @@
     "26.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1470,7 +1617,8 @@
     "168.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1505,20 +1653,21 @@
     "C": "doubled the diameter"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO01-0049",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
    "difficulty_initial": 2,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "A rectangular box has a length of 4, a width of 6, and a height of 6. What is its volume?",
-   "correct_answer": "144",
+   "correct_answer": "C",
    "explanation": "Volume = 4 * 6 * 6 = 144.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -1528,12 +1677,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "144",
-    "144.0"
+   "options": [
+    "A) -144",
+    "B) 145",
+    "C) 144",
+    "D) 142"
    ],
+   "distractor_rationales": {
+    "A": "Right size, wrong sign.",
+    "B": "Off by one: a small arithmetic slip.",
+    "D": "Off by two: an arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1568,17 +1726,18 @@
     "D": "doubled the volume"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0051",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A square with a side length of 8 has a circular hole of radius 2 cut out of its center. What is the area of the remaining region?",
    "correct_answer": "D",
@@ -1593,30 +1752,32 @@
    "calculator_allowed": true,
    "options": [
     "A) 64 + 4pi",
-    "B) 8 - 4pi",
+    "B) 64 - 16pi",
     "C) 64 - 2pi",
     "D) 64 - 4pi"
    ],
    "distractor_rationales": {
     "A": "added instead of subtracting",
-    "B": "used the side instead of the square's area",
+    "B": "used the diameter as the radius of the hole",
     "C": "forgot to square the radius"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO01-0052",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
    "difficulty_initial": 2,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "A rectangle has a perimeter of 32 and a width of 5. What is its length?",
-   "correct_answer": "11",
+   "correct_answer": "C",
    "explanation": "2(l + 5) = 32, so l + 5 = 16 and l = 11.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -1626,12 +1787,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "11",
-    "11.0"
+   "options": [
+    "A) 9",
+    "B) 22",
+    "C) 11",
+    "D) 10"
    ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "B": "Double the correct value: skipped a division by 2.",
+    "D": "Off by one: a small arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1659,20 +1829,21 @@
     "342.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0054",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
    "difficulty_initial": 2,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "A rectangular box has a length of 10, a width of 6, and a height of 8. What is its volume?",
-   "correct_answer": "480",
+   "correct_answer": "A",
    "explanation": "Volume = 10 * 6 * 8 = 480.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -1682,12 +1853,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "480",
-    "480.0"
+   "options": [
+    "A) 480",
+    "B) 482",
+    "C) 230400",
+    "D) 481"
    ],
+   "distractor_rationales": {
+    "B": "Off by two: an arithmetic slip.",
+    "C": "Squared the answer instead of stopping.",
+    "D": "Off by one: a small arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1722,12 +1902,13 @@
     "D": "left out the height"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0056",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -1748,16 +1929,17 @@
    "options": [
     "A) 225 - 6pi",
     "B) 225 + 9pi",
-    "C) 15 - 9pi",
+    "C) 225 - 36pi",
     "D) 225 - 9pi"
    ],
    "distractor_rationales": {
     "A": "used the circumference of the hole",
     "B": "added instead of subtracting",
-    "C": "used the side instead of the square's area"
+    "C": "used the diameter as the radius of the hole"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1785,20 +1967,21 @@
     "13.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0058",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
    "difficulty_initial": 2,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "A triangle has a base of 26 and a height of 19. What is the area of the triangle?",
-   "correct_answer": "247",
+   "correct_answer": "A",
    "explanation": "Area = (1/2)(base)(height) = (1/2)(26)(19) = 247.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -1808,12 +1991,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "247",
-    "247.0"
+   "options": [
+    "A) 247",
+    "B) 248",
+    "C) 245",
+    "D) 61009"
    ],
+   "distractor_rationales": {
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Off by two: an arithmetic slip.",
+    "D": "Squared the answer instead of stopping."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1848,7 +2040,8 @@
     "D": "doubled the diameter"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1876,7 +2069,8 @@
     "32.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -1911,12 +2105,13 @@
     "D": "left out the height"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0062",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -1938,28 +2133,29 @@
     "A) 256 - 1pi",
     "B) 256 - 2pi",
     "C) 256 + 1pi",
-    "D) 16 - 1pi"
+    "D) 256 - 4pi"
    ],
    "distractor_rationales": {
     "B": "used the circumference of the hole",
     "C": "added instead of subtracting",
-    "D": "used the side instead of the square's area"
+    "D": "used the diameter as the radius of the hole"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0063",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
    "difficulty_initial": 2,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "A rectangle has a perimeter of 98 and a width of 20. What is its length?",
-   "correct_answer": "29",
+   "correct_answer": "A",
    "explanation": "2(l + 20) = 98, so l + 20 = 49 and l = 29.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -1969,25 +2165,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "29",
-    "29.0"
+   "options": [
+    "A) 29",
+    "B) 58",
+    "C) 27",
+    "D) 841"
    ],
+   "distractor_rationales": {
+    "B": "Double the correct value: skipped a division by 2.",
+    "C": "Off by two: an arithmetic slip.",
+    "D": "Squared the answer instead of stopping."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0064",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
    "difficulty_initial": 2,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "A triangle has a base of 36 and a height of 19. What is the area of the triangle?",
-   "correct_answer": "342",
+   "correct_answer": "C",
    "explanation": "Area = (1/2)(base)(height) = (1/2)(36)(19) = 342.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -1997,12 +2202,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "342",
-    "342.0"
+   "options": [
+    "A) 116964",
+    "B) 343",
+    "C) 342",
+    "D) -342"
    ],
+   "distractor_rationales": {
+    "A": "Squared the answer instead of stopping.",
+    "B": "Off by one: a small arithmetic slip.",
+    "D": "Right size, wrong sign."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2037,20 +2251,21 @@
     "C": "doubled the diameter"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0066",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
    "difficulty_initial": 2,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "A rectangular box has a length of 6, a width of 12, and a height of 2. What is its volume?",
-   "correct_answer": "144",
+   "correct_answer": "D",
    "explanation": "Volume = 6 * 12 * 2 = 144.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -2060,12 +2275,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "144",
-    "144.0"
+   "options": [
+    "A) -144",
+    "B) 288",
+    "C) 142",
+    "D) 144"
    ],
+   "distractor_rationales": {
+    "A": "Right size, wrong sign.",
+    "B": "Double the correct value: skipped a division by 2.",
+    "C": "Off by two: an arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2100,12 +2324,13 @@
     "D": "left out the height"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0068",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -2126,29 +2351,30 @@
    "options": [
     "A) 289 - 2pi",
     "B) 289 + 1pi",
-    "C) 17 - 1pi",
+    "C) 289 - 4pi",
     "D) 289 - 1pi"
    ],
    "distractor_rationales": {
     "A": "used the circumference of the hole",
     "B": "added instead of subtracting",
-    "C": "used the side instead of the square's area"
+    "C": "used the diameter as the radius of the hole"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0069",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
    "difficulty_initial": 1,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "A rectangle has a length of 12 and a width of 20. What is its area?",
-   "correct_answer": "240",
+   "correct_answer": "A",
    "explanation": "Area = length * width = 12 * 20 = 240.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -2158,25 +2384,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "240",
-    "240.0"
+   "options": [
+    "A) 240",
+    "B) 238",
+    "C) 242",
+    "D) -240"
    ],
+   "distractor_rationales": {
+    "B": "Off by two: an arithmetic slip.",
+    "C": "Off by two: an arithmetic slip.",
+    "D": "Right size, wrong sign."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO01-0070",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
    "difficulty_initial": 2,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "A triangle has a base of 30 and a height of 8. What is the area of the triangle?",
-   "correct_answer": "120",
+   "correct_answer": "A",
    "explanation": "Area = (1/2)(base)(height) = (1/2)(30)(8) = 120.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -2186,25 +2421,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "120",
-    "120.0"
+   "options": [
+    "A) 120",
+    "B) 14400",
+    "C) 122",
+    "D) 119"
    ],
+   "distractor_rationales": {
+    "B": "Squared the answer instead of stopping.",
+    "C": "Off by two: an arithmetic slip.",
+    "D": "Off by one: a small arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO01-0071",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
    "difficulty_initial": 2,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "A rectangular box has a length of 3, a width of 6, and a height of 10. What is its volume?",
-   "correct_answer": "180",
+   "correct_answer": "D",
    "explanation": "Volume = 3 * 6 * 10 = 180.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -2214,12 +2458,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "180",
-    "180.0"
+   "options": [
+    "A) 90",
+    "B) 182",
+    "C) 32400",
+    "D) 180"
    ],
+   "distractor_rationales": {
+    "A": "Half the correct value: divided one time too many.",
+    "B": "Off by two: an arithmetic slip.",
+    "C": "Squared the answer instead of stopping."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2254,17 +2507,18 @@
     "C": "left out the height"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0073",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A square with a side length of 6 has a circular hole of radius 2 cut out of its center. What is the area of the remaining region?",
    "correct_answer": "C",
@@ -2279,17 +2533,19 @@
    "calculator_allowed": true,
    "options": [
     "A) 36 + 4pi",
-    "B) 6 - 4pi",
+    "B) 36 - 8pi",
     "C) 36 - 4pi",
     "D) 36 - 2pi"
    ],
    "distractor_rationales": {
     "A": "added instead of subtracting",
-    "B": "used the side instead of the square's area",
+    "B": "doubled the area of the hole",
     "D": "forgot to square the radius"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -2317,20 +2573,21 @@
     "12.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0075",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
    "difficulty_initial": 2,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "A triangle has a base of 12 and a height of 6. What is the area of the triangle?",
-   "correct_answer": "36",
+   "correct_answer": "A",
    "explanation": "Area = (1/2)(base)(height) = (1/2)(12)(6) = 36.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -2340,12 +2597,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "36",
-    "36.0"
+   "options": [
+    "A) 36",
+    "B) 37",
+    "C) -36",
+    "D) 1296"
    ],
+   "distractor_rationales": {
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Right size, wrong sign.",
+    "D": "Squared the answer instead of stopping."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2380,20 +2646,21 @@
     "D": "doubled the diameter"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0077",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
    "difficulty_initial": 2,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "A rectangular box has a length of 6, a width of 6, and a height of 10. What is its volume?",
-   "correct_answer": "360",
+   "correct_answer": "D",
    "explanation": "Volume = 6 * 6 * 10 = 360.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -2403,12 +2670,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "360",
-    "360.0"
+   "options": [
+    "A) -360",
+    "B) 359",
+    "C) 358",
+    "D) 360"
    ],
+   "distractor_rationales": {
+    "A": "Right size, wrong sign.",
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Off by two: an arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2443,12 +2719,13 @@
     "C": "doubled the volume"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO01-0079",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -2469,16 +2746,17 @@
    "options": [
     "A) 100 - 6pi",
     "B) 100 + 9pi",
-    "C) 10 - 9pi",
+    "C) 100 - 18pi",
     "D) 100 - 9pi"
    ],
    "distractor_rationales": {
     "A": "used the circumference of the hole",
     "B": "added instead of subtracting",
-    "C": "used the side instead of the square's area"
+    "C": "doubled the area of the hole"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2506,7 +2784,8 @@
     "24.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2534,7 +2813,8 @@
     "91.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2562,7 +2842,8 @@
     "76.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2590,20 +2871,21 @@
     "30.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0004",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "In isosceles triangle XYZ, the two equal sides meet at the apex angle, which measures 66 degrees. What is the measure, in degrees, of one of the base angles?",
-   "correct_answer": "57",
+   "correct_answer": "D",
    "explanation": "The base angles are equal and sum to 180 - 66 = 114, so each is 57.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -2613,25 +2895,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "57",
-    "57.0"
+   "options": [
+    "A) 56",
+    "B) 59",
+    "C) 55",
+    "D) 57"
    ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "B": "Off by two: an arithmetic slip.",
+    "C": "Off by two: an arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0005",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 4,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "Two similar triangles have corresponding side lengths in the ratio 1 to 4. The smaller triangle has an area of 7. What is the area of the larger triangle?",
-   "correct_answer": "112",
+   "correct_answer": "C",
    "explanation": "Areas scale with the square of the ratio: 7 * 4^2 = 112.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -2641,25 +2932,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "112",
-    "112.0"
+   "options": [
+    "A) -112",
+    "B) 113",
+    "C) 112",
+    "D) 12544"
    ],
+   "distractor_rationales": {
+    "A": "Right size, wrong sign.",
+    "B": "Off by one: a small arithmetic slip.",
+    "D": "Squared the answer instead of stopping."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0006",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "In triangle ABC, angle A measures 50 degrees and angle B measures 38 degrees. Side BC is extended past C. What is the measure, in degrees, of the exterior angle at C?",
-   "correct_answer": "88",
+   "correct_answer": "B",
    "explanation": "An exterior angle equals the sum of the two remote interior angles: 50 + 38 = 88.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -2669,25 +2969,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "88",
-    "88.0"
+   "options": [
+    "A) -88",
+    "B) 88",
+    "C) 87",
+    "D) 44"
    ],
+   "distractor_rationales": {
+    "A": "Right size, wrong sign.",
+    "C": "Off by one: a small arithmetic slip.",
+    "D": "Half the correct value: divided one time too many."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0007",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 1,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "In a triangle, two of the angles measure 79 degrees and 80 degrees. What is the measure, in degrees, of the third angle?",
-   "correct_answer": "21",
+   "correct_answer": "D",
    "explanation": "The angles of a triangle sum to 180: 180 - 79 - 80 = 21.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -2697,25 +3006,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "21",
-    "21.0"
+   "options": [
+    "A) 441",
+    "B) -21",
+    "C) 19",
+    "D) 21"
    ],
+   "distractor_rationales": {
+    "A": "Squared the answer instead of stopping.",
+    "B": "Right size, wrong sign.",
+    "C": "Off by two: an arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0008",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "Lines p and q are parallel and are cut by a transversal. Angle 1 and angle 2 are same-side interior angles, and angle 1 measures 121 degrees. What is the measure, in degrees, of angle 2?",
-   "correct_answer": "59",
+   "correct_answer": "C",
    "explanation": "Same-side interior angles sum to 180 degrees: 180 - 121 = 59.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -2725,25 +3043,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "59",
-    "59.0"
+   "options": [
+    "A) 61",
+    "B) 118",
+    "C) 59",
+    "D) 60"
    ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "B": "Double the correct value: skipped a division by 2.",
+    "D": "Off by one: a small arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0009",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "Triangle ABC is similar to triangle DEF, with AB corresponding to DE. AB = 3, BC = 9, and DE = 9. What is the length of EF?",
-   "correct_answer": "27",
+   "correct_answer": "C",
    "explanation": "The scale factor is 9/3 = 3, so EF = 3 * 9 = 27.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -2753,25 +3080,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "27",
-    "27.0"
+   "options": [
+    "A) 26",
+    "B) 54",
+    "C) 27",
+    "D) 28"
    ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "B": "Double the correct value: skipped a division by 2.",
+    "D": "Off by one: a small arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0010",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "In isosceles triangle XYZ, the two equal sides meet at the apex angle, which measures 102 degrees. What is the measure, in degrees, of one of the base angles?",
-   "correct_answer": "39",
+   "correct_answer": "C",
    "explanation": "The base angles are equal and sum to 180 - 102 = 78, so each is 39.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -2781,25 +3117,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "39",
-    "39.0"
+   "options": [
+    "A) 78",
+    "B) -39",
+    "C) 39",
+    "D) 40"
    ],
+   "distractor_rationales": {
+    "A": "Double the correct value: skipped a division by 2.",
+    "B": "Right size, wrong sign.",
+    "D": "Off by one: a small arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0011",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 4,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "Two similar triangles have corresponding side lengths in the ratio 1 to 5. The smaller triangle has an area of 8. What is the area of the larger triangle?",
-   "correct_answer": "200",
+   "correct_answer": "A",
    "explanation": "Areas scale with the square of the ratio: 8 * 5^2 = 200.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -2809,25 +3154,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "200",
-    "200.0"
+   "options": [
+    "A) 200",
+    "B) 400",
+    "C) 199",
+    "D) 100"
    ],
+   "distractor_rationales": {
+    "B": "Double the correct value: skipped a division by 2.",
+    "C": "Off by one: a small arithmetic slip.",
+    "D": "Half the correct value: divided one time too many."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0012",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "In triangle ABC, angle A measures 47 degrees and angle B measures 44 degrees. Side BC is extended past C. What is the measure, in degrees, of the exterior angle at C?",
-   "correct_answer": "91",
+   "correct_answer": "D",
    "explanation": "An exterior angle equals the sum of the two remote interior angles: 47 + 44 = 91.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -2837,12 +3191,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "91",
-    "91.0"
+   "options": [
+    "A) 182",
+    "B) 8281",
+    "C) 92",
+    "D) 91"
    ],
+   "distractor_rationales": {
+    "A": "Double the correct value: skipped a division by 2.",
+    "B": "Squared the answer instead of stopping.",
+    "C": "Off by one: a small arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -2870,7 +3233,8 @@
     "63.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -2898,20 +3262,21 @@
     "108.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0015",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "Triangle ABC is similar to triangle DEF, with AB corresponding to DE. AB = 10, BC = 9, and DE = 50. What is the length of EF?",
-   "correct_answer": "45",
+   "correct_answer": "C",
    "explanation": "The scale factor is 50/10 = 5, so EF = 5 * 9 = 45.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -2921,12 +3286,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "45",
-    "45.0"
+   "options": [
+    "A) 46",
+    "B) 47",
+    "C) 45",
+    "D) 2025"
    ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "B": "Off by two: an arithmetic slip.",
+    "D": "Squared the answer instead of stopping."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -2954,20 +3328,21 @@
     "13.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0017",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 4,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "Two similar triangles have corresponding side lengths in the ratio 1 to 4. The smaller triangle has an area of 6. What is the area of the larger triangle?",
-   "correct_answer": "96",
+   "correct_answer": "C",
    "explanation": "Areas scale with the square of the ratio: 6 * 4^2 = 96.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -2977,25 +3352,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "96",
-    "96.0"
+   "options": [
+    "A) 94",
+    "B) 9216",
+    "C) 96",
+    "D) 97"
    ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "B": "Squared the answer instead of stopping.",
+    "D": "Off by one: a small arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0018",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "In triangle ABC, angle A measures 67 degrees and angle B measures 36 degrees. Side BC is extended past C. What is the measure, in degrees, of the exterior angle at C?",
-   "correct_answer": "103",
+   "correct_answer": "D",
    "explanation": "An exterior angle equals the sum of the two remote interior angles: 67 + 36 = 103.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -3005,25 +3389,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "103",
-    "103.0"
+   "options": [
+    "A) -103",
+    "B) 101",
+    "C) 10609",
+    "D) 103"
    ],
+   "distractor_rationales": {
+    "A": "Right size, wrong sign.",
+    "B": "Off by two: an arithmetic slip.",
+    "C": "Squared the answer instead of stopping."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO02-0019",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 1,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "In a triangle, two of the angles measure 55 degrees and 38 degrees. What is the measure, in degrees, of the third angle?",
-   "correct_answer": "87",
+   "correct_answer": "D",
    "explanation": "The angles of a triangle sum to 180: 180 - 55 - 38 = 87.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -3033,25 +3426,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "87",
-    "87.0"
+   "options": [
+    "A) 85",
+    "B) 174",
+    "C) -87",
+    "D) 87"
    ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "B": "Double the correct value: skipped a division by 2.",
+    "C": "Right size, wrong sign."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0020",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
-   "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
    "stem": "Lines p and q are parallel and are cut by a transversal. Angle 1 is formed at line p and measures 140 degrees. Angle 2 is the corresponding angle formed at line q. What is the measure, in degrees, of angle 2?",
-   "correct_answer": "140",
+   "correct_answer": "D",
    "explanation": "Corresponding angles formed by a transversal across parallel lines are equal.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -3061,25 +3463,35 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "140",
-    "140.0"
+   "options": [
+    "A) 139",
+    "B) -140",
+    "C) 70",
+    "D) 140"
    ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "B": "Right size, wrong sign.",
+    "C": "Half the correct value: divided one time too many."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_author": 3,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO02-0021",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "Triangle ABC is similar to triangle DEF, with AB corresponding to DE. AB = 12, BC = 3, and DE = 48. What is the length of EF?",
-   "correct_answer": "12",
+   "correct_answer": "C",
    "explanation": "The scale factor is 48/12 = 4, so EF = 4 * 3 = 12.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -3089,25 +3501,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "12",
-    "12.0"
+   "options": [
+    "A) -12",
+    "B) 144",
+    "C) 12",
+    "D) 11"
    ],
+   "distractor_rationales": {
+    "A": "Right size, wrong sign.",
+    "B": "Squared the answer instead of stopping.",
+    "D": "Off by one: a small arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0022",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "In isosceles triangle XYZ, the two equal sides meet at the apex angle, which measures 64 degrees. What is the measure, in degrees, of one of the base angles?",
-   "correct_answer": "58",
+   "correct_answer": "C",
    "explanation": "The base angles are equal and sum to 180 - 64 = 116, so each is 58.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -3117,25 +3538,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "58",
-    "58.0"
+   "options": [
+    "A) 116",
+    "B) 29",
+    "C) 58",
+    "D) 3364"
    ],
+   "distractor_rationales": {
+    "A": "Double the correct value: skipped a division by 2.",
+    "B": "Half the correct value: divided one time too many.",
+    "D": "Squared the answer instead of stopping."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO02-0023",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 4,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "Two similar triangles have corresponding side lengths in the ratio 1 to 2. The smaller triangle has an area of 4. What is the area of the larger triangle?",
-   "correct_answer": "16",
+   "correct_answer": "B",
    "explanation": "Areas scale with the square of the ratio: 4 * 2^2 = 16.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -3145,25 +3575,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "16",
-    "16.0"
+   "options": [
+    "A) 17",
+    "B) 16",
+    "C) 256",
+    "D) 32"
    ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "C": "Squared the answer instead of stopping.",
+    "D": "Double the correct value: skipped a division by 2."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0024",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "In triangle ABC, angle A measures 65 degrees and angle B measures 32 degrees. Side BC is extended past C. What is the measure, in degrees, of the exterior angle at C?",
-   "correct_answer": "97",
+   "correct_answer": "A",
    "explanation": "An exterior angle equals the sum of the two remote interior angles: 65 + 32 = 97.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -3173,12 +3612,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "97",
-    "97.0"
+   "options": [
+    "A) 97",
+    "B) 9409",
+    "C) 96",
+    "D) 95"
    ],
+   "distractor_rationales": {
+    "B": "Squared the answer instead of stopping.",
+    "C": "Off by one: a small arithmetic slip.",
+    "D": "Off by two: an arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3206,7 +3654,8 @@
     "136.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3234,7 +3683,8 @@
     "32.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3262,7 +3712,8 @@
     "29.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3290,7 +3741,8 @@
     "52.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3318,20 +3770,21 @@
     "108.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO02-0030",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 1,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "In a triangle, two of the angles measure 52 degrees and 47 degrees. What is the measure, in degrees, of the third angle?",
-   "correct_answer": "81",
+   "correct_answer": "D",
    "explanation": "The angles of a triangle sum to 180: 180 - 52 - 47 = 81.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -3341,25 +3794,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "81",
-    "81.0"
+   "options": [
+    "A) 80",
+    "B) 162",
+    "C) -81",
+    "D) 81"
    ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "B": "Double the correct value: skipped a division by 2.",
+    "C": "Right size, wrong sign."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0031",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "Lines p and q are parallel and are cut by a transversal. Angle 1 and angle 2 are same-side interior angles, and angle 1 measures 88 degrees. What is the measure, in degrees, of angle 2?",
-   "correct_answer": "92",
+   "correct_answer": "B",
    "explanation": "Same-side interior angles sum to 180 degrees: 180 - 88 = 92.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -3369,25 +3831,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "92",
-    "92.0"
+   "options": [
+    "A) -92",
+    "B) 92",
+    "C) 91",
+    "D) 8464"
    ],
+   "distractor_rationales": {
+    "A": "Right size, wrong sign.",
+    "C": "Off by one: a small arithmetic slip.",
+    "D": "Squared the answer instead of stopping."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0032",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "Triangle ABC is similar to triangle DEF, with AB corresponding to DE. AB = 4, BC = 7, and DE = 20. What is the length of EF?",
-   "correct_answer": "35",
+   "correct_answer": "B",
    "explanation": "The scale factor is 20/4 = 5, so EF = 5 * 7 = 35.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -3397,25 +3868,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "35",
-    "35.0"
+   "options": [
+    "A) 33",
+    "B) 35",
+    "C) 36",
+    "D) -35"
    ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "C": "Off by one: a small arithmetic slip.",
+    "D": "Right size, wrong sign."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0033",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "In isosceles triangle XYZ, the two equal sides meet at the apex angle, which measures 150 degrees. What is the measure, in degrees, of one of the base angles?",
-   "correct_answer": "15",
+   "correct_answer": "B",
    "explanation": "The base angles are equal and sum to 180 - 150 = 30, so each is 15.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -3425,25 +3905,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "15",
-    "15.0"
+   "options": [
+    "A) 225",
+    "B) 15",
+    "C) 13",
+    "D) 30"
    ],
+   "distractor_rationales": {
+    "A": "Squared the answer instead of stopping.",
+    "C": "Off by two: an arithmetic slip.",
+    "D": "Double the correct value: skipped a division by 2."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0034",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 4,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "Two similar triangles have corresponding side lengths in the ratio 1 to 2. The smaller triangle has an area of 6. What is the area of the larger triangle?",
-   "correct_answer": "24",
+   "correct_answer": "D",
    "explanation": "Areas scale with the square of the ratio: 6 * 2^2 = 24.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -3453,25 +3942,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "24",
-    "24.0"
+   "options": [
+    "A) -24",
+    "B) 576",
+    "C) 25",
+    "D) 24"
    ],
+   "distractor_rationales": {
+    "A": "Right size, wrong sign.",
+    "B": "Squared the answer instead of stopping.",
+    "C": "Off by one: a small arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0035",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "In triangle ABC, angle A measures 50 degrees and angle B measures 53 degrees. Side BC is extended past C. What is the measure, in degrees, of the exterior angle at C?",
-   "correct_answer": "103",
+   "correct_answer": "C",
    "explanation": "An exterior angle equals the sum of the two remote interior angles: 50 + 53 = 103.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -3481,12 +3979,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "103",
-    "103.0"
+   "options": [
+    "A) 10609",
+    "B) 105",
+    "C) 103",
+    "D) 101"
    ],
+   "distractor_rationales": {
+    "A": "Squared the answer instead of stopping.",
+    "B": "Off by two: an arithmetic slip.",
+    "D": "Off by two: an arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3514,17 +4021,18 @@
     "64.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0037",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
-   "difficulty_initial": 3,
+   "difficulty_initial": 2,
    "answer_type": "student_produced_response",
    "stem": "Lines p and q are parallel and are cut by a transversal. Angle 1 is formed at line p and measures 136 degrees. Angle 2 is the corresponding angle formed at line q. What is the measure, in degrees, of angle 2?",
    "correct_answer": "136",
@@ -3542,7 +4050,9 @@
     "136.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 3,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -3570,7 +4080,8 @@
     "25.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3598,20 +4109,21 @@
     "27.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0040",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 4,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "Two similar triangles have corresponding side lengths in the ratio 1 to 3. The smaller triangle has an area of 8. What is the area of the larger triangle?",
-   "correct_answer": "72",
+   "correct_answer": "A",
    "explanation": "Areas scale with the square of the ratio: 8 * 3^2 = 72.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -3621,12 +4133,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "72",
-    "72.0"
+   "options": [
+    "A) 72",
+    "B) 73",
+    "C) 144",
+    "D) -72"
    ],
+   "distractor_rationales": {
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Double the correct value: skipped a division by 2.",
+    "D": "Right size, wrong sign."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -3654,7 +4175,8 @@
     "118.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3682,20 +4204,21 @@
     "75.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0043",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "Lines p and q are parallel and are cut by a transversal. Angle 1 is formed at line p and measures 46 degrees. Angle 2 is the corresponding angle formed at line q. What is the measure, in degrees, of angle 2?",
-   "correct_answer": "46",
+   "correct_answer": "B",
    "explanation": "Corresponding angles formed by a transversal across parallel lines are equal.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -3705,25 +4228,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "46",
-    "46.0"
+   "options": [
+    "A) 45",
+    "B) 46",
+    "C) 23",
+    "D) 47"
    ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "C": "Half the correct value: divided one time too many.",
+    "D": "Off by one: a small arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0044",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "Triangle ABC is similar to triangle DEF, with AB corresponding to DE. AB = 4, BC = 5, and DE = 20. What is the length of EF?",
-   "correct_answer": "25",
+   "correct_answer": "C",
    "explanation": "The scale factor is 20/4 = 5, so EF = 5 * 5 = 25.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -3733,12 +4265,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "25",
-    "25.0"
+   "options": [
+    "A) 23",
+    "B) 26",
+    "C) 25",
+    "D) 50"
    ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "B": "Off by one: a small arithmetic slip.",
+    "D": "Double the correct value: skipped a division by 2."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3766,7 +4307,8 @@
     "46.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3794,20 +4336,21 @@
     "48.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0047",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "In triangle ABC, angle A measures 38 degrees and angle B measures 28 degrees. Side BC is extended past C. What is the measure, in degrees, of the exterior angle at C?",
-   "correct_answer": "66",
+   "correct_answer": "A",
    "explanation": "An exterior angle equals the sum of the two remote interior angles: 38 + 28 = 66.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -3817,12 +4360,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "66",
-    "66.0"
+   "options": [
+    "A) 66",
+    "B) 68",
+    "C) 4356",
+    "D) 33"
    ],
+   "distractor_rationales": {
+    "B": "Off by two: an arithmetic slip.",
+    "C": "Squared the answer instead of stopping.",
+    "D": "Half the correct value: divided one time too many."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -3850,20 +4402,21 @@
     "87.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0049",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "Lines p and q are parallel and are cut by a transversal. Angle 1 and angle 2 are same-side interior angles, and angle 1 measures 123 degrees. What is the measure, in degrees, of angle 2?",
-   "correct_answer": "57",
+   "correct_answer": "C",
    "explanation": "Same-side interior angles sum to 180 degrees: 180 - 123 = 57.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -3873,25 +4426,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "57",
-    "57.0"
+   "options": [
+    "A) 58",
+    "B) 114",
+    "C) 57",
+    "D) 56"
    ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "B": "Double the correct value: skipped a division by 2.",
+    "D": "Off by one: a small arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0050",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "Triangle ABC is similar to triangle DEF, with AB corresponding to DE. AB = 11, BC = 12, and DE = 44. What is the length of EF?",
-   "correct_answer": "48",
+   "correct_answer": "D",
    "explanation": "The scale factor is 44/11 = 4, so EF = 4 * 12 = 48.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -3901,25 +4463,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "48",
-    "48.0"
+   "options": [
+    "A) 47",
+    "B) 46",
+    "C) 2304",
+    "D) 48"
    ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "B": "Off by two: an arithmetic slip.",
+    "C": "Squared the answer instead of stopping."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0051",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "In isosceles triangle XYZ, the two equal sides meet at the apex angle, which measures 94 degrees. What is the measure, in degrees, of one of the base angles?",
-   "correct_answer": "43",
+   "correct_answer": "A",
    "explanation": "The base angles are equal and sum to 180 - 94 = 86, so each is 43.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -3929,25 +4500,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "43",
-    "43.0"
+   "options": [
+    "A) 43",
+    "B) -43",
+    "C) 1849",
+    "D) 41"
    ],
+   "distractor_rationales": {
+    "B": "Right size, wrong sign.",
+    "C": "Squared the answer instead of stopping.",
+    "D": "Off by two: an arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO02-0052",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 4,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "Two similar triangles have corresponding side lengths in the ratio 1 to 4. The smaller triangle has an area of 12. What is the area of the larger triangle?",
-   "correct_answer": "192",
+   "correct_answer": "A",
    "explanation": "Areas scale with the square of the ratio: 12 * 4^2 = 192.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -3957,12 +4537,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "192",
-    "192.0"
+   "options": [
+    "A) 192",
+    "B) -192",
+    "C) 96",
+    "D) 191"
    ],
+   "distractor_rationales": {
+    "B": "Right size, wrong sign.",
+    "C": "Half the correct value: divided one time too many.",
+    "D": "Off by one: a small arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -3990,7 +4579,8 @@
     "83.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4018,20 +4608,21 @@
     "76.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0055",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "Lines p and q are parallel and are cut by a transversal. Angle 1 and angle 2 are same-side interior angles, and angle 1 measures 117 degrees. What is the measure, in degrees, of angle 2?",
-   "correct_answer": "63",
+   "correct_answer": "D",
    "explanation": "Same-side interior angles sum to 180 degrees: 180 - 117 = 63.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -4041,25 +4632,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "63",
-    "63.0"
+   "options": [
+    "A) 126",
+    "B) 61",
+    "C) -63",
+    "D) 63"
    ],
+   "distractor_rationales": {
+    "A": "Double the correct value: skipped a division by 2.",
+    "B": "Off by two: an arithmetic slip.",
+    "C": "Right size, wrong sign."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0056",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "Triangle ABC is similar to triangle DEF, with AB corresponding to DE. AB = 5, BC = 8, and DE = 25. What is the length of EF?",
-   "correct_answer": "40",
+   "correct_answer": "C",
    "explanation": "The scale factor is 25/5 = 5, so EF = 5 * 8 = 40.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -4069,12 +4669,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "40",
-    "40.0"
+   "options": [
+    "A) 42",
+    "B) 38",
+    "C) 40",
+    "D) 80"
    ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "B": "Off by two: an arithmetic slip.",
+    "D": "Double the correct value: skipped a division by 2."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4102,20 +4711,21 @@
     "375.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO02-0058",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "In triangle ABC, angle A measures 54 degrees and angle B measures 34 degrees. Side BC is extended past C. What is the measure, in degrees, of the exterior angle at C?",
-   "correct_answer": "88",
+   "correct_answer": "B",
    "explanation": "An exterior angle equals the sum of the two remote interior angles: 54 + 34 = 88.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -4125,25 +4735,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "88",
-    "88.0"
+   "options": [
+    "A) -88",
+    "B) 88",
+    "C) 176",
+    "D) 87"
    ],
+   "distractor_rationales": {
+    "A": "Right size, wrong sign.",
+    "C": "Double the correct value: skipped a division by 2.",
+    "D": "Off by one: a small arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0059",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 1,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "In a triangle, two of the angles measure 80 degrees and 48 degrees. What is the measure, in degrees, of the third angle?",
-   "correct_answer": "52",
+   "correct_answer": "B",
    "explanation": "The angles of a triangle sum to 180: 180 - 80 - 48 = 52.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -4153,25 +4772,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "52",
-    "52.0"
+   "options": [
+    "A) 54",
+    "B) 52",
+    "C) 2704",
+    "D) -52"
    ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "C": "Squared the answer instead of stopping.",
+    "D": "Right size, wrong sign."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0060",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
-   "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
    "stem": "Lines p and q are parallel and are cut by a transversal. Angle 1 is formed at line p and measures 53 degrees. Angle 2 is the corresponding angle formed at line q. What is the measure, in degrees, of angle 2?",
-   "correct_answer": "53",
+   "correct_answer": "B",
    "explanation": "Corresponding angles formed by a transversal across parallel lines are equal.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -4181,12 +4809,22 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "53",
-    "53.0"
+   "options": [
+    "A) -53",
+    "B) 53",
+    "C) 51",
+    "D) 55"
    ],
+   "distractor_rationales": {
+    "A": "Right size, wrong sign.",
+    "C": "Off by two: an arithmetic slip.",
+    "D": "Off by two: an arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_author": 3,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -4214,20 +4852,21 @@
     "20.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0062",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "In isosceles triangle XYZ, the two equal sides meet at the apex angle, which measures 148 degrees. What is the measure, in degrees, of one of the base angles?",
-   "correct_answer": "16",
+   "correct_answer": "A",
    "explanation": "The base angles are equal and sum to 180 - 148 = 32, so each is 16.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -4237,12 +4876,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "16",
-    "16.0"
+   "options": [
+    "A) 16",
+    "B) 15",
+    "C) 32",
+    "D) 18"
    ],
+   "distractor_rationales": {
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Double the correct value: skipped a division by 2.",
+    "D": "Off by two: an arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4270,20 +4918,21 @@
     "81.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0064",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "In triangle ABC, angle A measures 39 degrees and angle B measures 38 degrees. Side BC is extended past C. What is the measure, in degrees, of the exterior angle at C?",
-   "correct_answer": "77",
+   "correct_answer": "B",
    "explanation": "An exterior angle equals the sum of the two remote interior angles: 39 + 38 = 77.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -4293,25 +4942,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "77",
-    "77.0"
+   "options": [
+    "A) 76",
+    "B) 77",
+    "C) 78",
+    "D) 154"
    ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "C": "Off by one: a small arithmetic slip.",
+    "D": "Double the correct value: skipped a division by 2."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO02-0065",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 1,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "In a triangle, two of the angles measure 53 degrees and 62 degrees. What is the measure, in degrees, of the third angle?",
-   "correct_answer": "65",
+   "correct_answer": "A",
    "explanation": "The angles of a triangle sum to 180: 180 - 53 - 62 = 65.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -4321,25 +4979,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "65",
-    "65.0"
+   "options": [
+    "A) 65",
+    "B) 66",
+    "C) 130",
+    "D) 67"
    ],
+   "distractor_rationales": {
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Double the correct value: skipped a division by 2.",
+    "D": "Off by two: an arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO02-0066",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "Triangle ABC is similar to triangle DEF, with AB corresponding to DE. AB = 6, BC = 6, and DE = 12. What is the length of EF?",
-   "correct_answer": "12",
+   "correct_answer": "A",
    "explanation": "The scale factor is 12/6 = 2, so EF = 2 * 6 = 12.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -4349,25 +5016,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "12",
-    "12.0"
+   "options": [
+    "A) 12",
+    "B) 13",
+    "C) 11",
+    "D) 14"
    ],
+   "distractor_rationales": {
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Off by one: a small arithmetic slip.",
+    "D": "Off by two: an arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0067",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 4,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "Two similar triangles have corresponding side lengths in the ratio 1 to 2. The smaller triangle has an area of 9. What is the area of the larger triangle?",
-   "correct_answer": "36",
+   "correct_answer": "B",
    "explanation": "Areas scale with the square of the ratio: 9 * 2^2 = 36.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -4377,25 +5053,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "36",
-    "36.0"
+   "options": [
+    "A) -36",
+    "B) 36",
+    "C) 37",
+    "D) 34"
    ],
+   "distractor_rationales": {
+    "A": "Right size, wrong sign.",
+    "C": "Off by one: a small arithmetic slip.",
+    "D": "Off by two: an arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO02-0068",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "In triangle ABC, angle A measures 66 degrees and angle B measures 58 degrees. Side BC is extended past C. What is the measure, in degrees, of the exterior angle at C?",
-   "correct_answer": "124",
+   "correct_answer": "B",
    "explanation": "An exterior angle equals the sum of the two remote interior angles: 66 + 58 = 124.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -4405,12 +5090,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "124",
-    "124.0"
+   "options": [
+    "A) 125",
+    "B) 124",
+    "C) 15376",
+    "D) 123"
    ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "C": "Squared the answer instead of stopping.",
+    "D": "Off by one: a small arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4438,7 +5132,8 @@
     "105.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4466,7 +5161,8 @@
     "47.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4494,17 +5190,18 @@
     "29.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO03-0002",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Triangle ABC has a right angle at C, with AC = 21, BC = 20, and AB = 29. Find cos A.",
    "correct_answer": "D",
@@ -4529,7 +5226,9 @@
     "C": "swapped legs"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -4557,7 +5256,8 @@
     "67.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4592,7 +5292,8 @@
     "D": "used the wrong side ratio"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4627,7 +5328,8 @@
     "D": "conversion factor inverted or wrong"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4655,7 +5357,8 @@
     "5.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4690,20 +5393,21 @@
     "D": "swapped legs"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO03-0008",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
    "difficulty_initial": 5,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "For an acute angle x, sin(25 degrees) = cos(x degrees). What is the value of x?",
-   "correct_answer": "65",
+   "correct_answer": "D",
    "explanation": "sin(t) = cos(90 - t), so x = 90 - 25 = 65.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -4713,12 +5417,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "65",
-    "65.0"
+   "options": [
+    "A) 63",
+    "B) 130",
+    "C) 67",
+    "D) 65"
    ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "B": "Double the correct value: skipped a division by 2.",
+    "C": "Off by two: an arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4753,20 +5466,21 @@
     "D": "used the wrong side ratio"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO03-0010",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "A right triangle has a hypotenuse of length 75 and one leg of length 21. What is the length of the other leg?",
-   "correct_answer": "72",
+   "correct_answer": "C",
    "explanation": "sqrt(75^2 - 21^2) = sqrt(5184) = 72.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -4776,12 +5490,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "72",
-    "72.0"
+   "options": [
+    "A) 5184",
+    "B) 144",
+    "C) 72",
+    "D) 70"
    ],
+   "distractor_rationales": {
+    "A": "Squared the answer instead of stopping.",
+    "B": "Double the correct value: skipped a division by 2.",
+    "D": "Off by two: an arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4816,7 +5539,8 @@
     "D": "swapped legs"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4844,17 +5568,18 @@
     "15.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO03-0013",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "In a 30-60-90 right triangle, the shorter leg has length 4. What is the length of the hypotenuse?",
    "correct_answer": "C",
@@ -4879,7 +5604,9 @@
     "D": "used the wrong side ratio"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -4914,7 +5641,8 @@
     "D": "conversion factor inverted or wrong"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4942,7 +5670,8 @@
     "40.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -4977,7 +5706,8 @@
     "C": "swapped legs"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5005,7 +5735,8 @@
     "44.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -5040,7 +5771,8 @@
     "D": "used the wrong side ratio"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5075,7 +5807,8 @@
     "C": "conversion factor inverted or wrong"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5103,7 +5836,8 @@
     "13.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5138,20 +5872,21 @@
     "D": "swapped legs"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO03-0022",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
    "difficulty_initial": 5,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "For an acute angle x, sin(24 degrees) = cos(x degrees). What is the value of x?",
-   "correct_answer": "66",
+   "correct_answer": "A",
    "explanation": "sin(t) = cos(90 - t), so x = 90 - 24 = 66.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -5161,12 +5896,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "66",
-    "66.0"
+   "options": [
+    "A) 66",
+    "B) 65",
+    "C) 67",
+    "D) 33"
    ],
+   "distractor_rationales": {
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Off by one: a small arithmetic slip.",
+    "D": "Half the correct value: divided one time too many."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5201,7 +5945,8 @@
     "D": "used the wrong side ratio"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5236,20 +5981,21 @@
     "D": "conversion factor inverted or wrong"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO03-0025",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
    "difficulty_initial": 2,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "A right triangle has legs of length 80 and 84. What is the length of the hypotenuse?",
-   "correct_answer": "116",
+   "correct_answer": "C",
    "explanation": "c = sqrt(80^2 + 84^2) = sqrt(13456) = 116.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -5259,12 +6005,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "116",
-    "116.0"
+   "options": [
+    "A) 58",
+    "B) 232",
+    "C) 116",
+    "D) 114"
    ],
+   "distractor_rationales": {
+    "A": "Half the correct value: divided one time too many.",
+    "B": "Double the correct value: skipped a division by 2.",
+    "D": "Off by two: an arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5299,20 +6054,21 @@
     "D": "swapped legs"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO03-0027",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
    "difficulty_initial": 5,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "For an acute angle x, sin(59 degrees) = cos(x degrees). What is the value of x?",
-   "correct_answer": "31",
+   "correct_answer": "D",
    "explanation": "sin(t) = cos(90 - t), so x = 90 - 59 = 31.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -5322,25 +6078,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "31",
-    "31.0"
+   "options": [
+    "A) -31",
+    "B) 961",
+    "C) 30",
+    "D) 31"
    ],
+   "distractor_rationales": {
+    "A": "Right size, wrong sign.",
+    "B": "Squared the answer instead of stopping.",
+    "C": "Off by one: a small arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO03-0028",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
    "difficulty_initial": 2,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "A right triangle has legs of length 15 and 36. What is the length of the hypotenuse?",
-   "correct_answer": "39",
+   "correct_answer": "B",
    "explanation": "c = sqrt(15^2 + 36^2) = sqrt(1521) = 39.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -5350,12 +6115,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "39",
-    "39.0"
+   "options": [
+    "A) 37",
+    "B) 39",
+    "C) 1521",
+    "D) 41"
    ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "C": "Squared the answer instead of stopping.",
+    "D": "Off by two: an arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5390,20 +6164,21 @@
     "D": "swapped legs"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO03-0030",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
    "difficulty_initial": 5,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "For an acute angle x, sin(67 degrees) = cos(x degrees). What is the value of x?",
-   "correct_answer": "23",
+   "correct_answer": "D",
    "explanation": "sin(t) = cos(90 - t), so x = 90 - 67 = 23.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -5413,12 +6188,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "23",
-    "23.0"
+   "options": [
+    "A) 22",
+    "B) 21",
+    "C) 46",
+    "D) 23"
    ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "B": "Off by two: an arithmetic slip.",
+    "C": "Double the correct value: skipped a division by 2."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5453,17 +6237,18 @@
     "D": "used the wrong side ratio"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO03-0032",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Triangle ABC has a right angle at C, with AC = 40, BC = 9, and AB = 41. Find sin A.",
    "correct_answer": "D",
@@ -5488,7 +6273,9 @@
     "C": "swapped legs"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -5516,7 +6303,8 @@
     "16.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5551,7 +6339,8 @@
     "D": "used the wrong side ratio"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5579,20 +6368,21 @@
     "45.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO03-0036",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
    "difficulty_initial": 5,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "For an acute angle x, sin(32 degrees) = cos(x degrees). What is the value of x?",
-   "correct_answer": "58",
+   "correct_answer": "A",
    "explanation": "sin(t) = cos(90 - t), so x = 90 - 32 = 58.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -5602,22 +6392,31 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "58",
-    "58.0"
+   "options": [
+    "A) 58",
+    "B) 57",
+    "C) 60",
+    "D) 29"
    ],
+   "distractor_rationales": {
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Off by two: an arithmetic slip.",
+    "D": "Half the correct value: divided one time too many."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO03-0037",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "An angle measures 135 degrees. What is the measure of the angle in radians?",
    "correct_answer": "D",
@@ -5642,20 +6441,22 @@
     "C": "conversion factor inverted or wrong"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO03-0038",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "A right triangle has a hypotenuse of length 123 and one leg of length 27. What is the length of the other leg?",
-   "correct_answer": "120",
+   "correct_answer": "B",
    "explanation": "sqrt(123^2 - 27^2) = sqrt(14400) = 120.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -5665,25 +6466,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "120",
-    "120.0"
+   "options": [
+    "A) -120",
+    "B) 120",
+    "C) 14400",
+    "D) 119"
    ],
+   "distractor_rationales": {
+    "A": "Right size, wrong sign.",
+    "C": "Squared the answer instead of stopping.",
+    "D": "Off by one: a small arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO03-0039",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
    "difficulty_initial": 5,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "For an acute angle x, sin(56 degrees) = cos(x degrees). What is the value of x?",
-   "correct_answer": "34",
+   "correct_answer": "A",
    "explanation": "sin(t) = cos(90 - t), so x = 90 - 56 = 34.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -5693,22 +6503,31 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "34",
-    "34.0"
+   "options": [
+    "A) 34",
+    "B) 33",
+    "C) 17",
+    "D) 1156"
    ],
+   "distractor_rationales": {
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Half the correct value: divided one time too many.",
+    "D": "Squared the answer instead of stopping."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO03-0040",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "In a 30-60-90 right triangle, the shorter leg has length 12. What is the length of the hypotenuse?",
    "correct_answer": "A",
@@ -5733,7 +6552,9 @@
     "D": "used the wrong side ratio"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -5768,7 +6589,8 @@
     "C": "swapped legs"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5796,7 +6618,8 @@
     "21.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5831,7 +6654,8 @@
     "D": "used the wrong side ratio"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5866,20 +6690,21 @@
     "D": "swapped legs"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO03-0045",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
    "difficulty_initial": 5,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "For an acute angle x, sin(57 degrees) = cos(x degrees). What is the value of x?",
-   "correct_answer": "33",
+   "correct_answer": "D",
    "explanation": "sin(t) = cos(90 - t), so x = 90 - 57 = 33.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -5889,12 +6714,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "33",
-    "33.0"
+   "options": [
+    "A) 1089",
+    "B) 34",
+    "C) 32",
+    "D) 33"
    ],
+   "distractor_rationales": {
+    "A": "Squared the answer instead of stopping.",
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Off by one: a small arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5929,7 +6763,8 @@
     "D": "used the wrong side ratio"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -5957,7 +6792,8 @@
     "75.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -5985,7 +6821,8 @@
     "28.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
@@ -6020,7 +6857,8 @@
     "C": "conversion factor inverted or wrong"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -6048,20 +6886,21 @@
     "123.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO03-0051",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
    "difficulty_initial": 5,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "For an acute angle x, sin(68 degrees) = cos(x degrees). What is the value of x?",
-   "correct_answer": "22",
+   "correct_answer": "B",
    "explanation": "sin(t) = cos(90 - t), so x = 90 - 68 = 22.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -6071,22 +6910,31 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "22",
-    "22.0"
+   "options": [
+    "A) 44",
+    "B) 22",
+    "C) 11",
+    "D) 484"
    ],
+   "distractor_rationales": {
+    "A": "Double the correct value: skipped a division by 2.",
+    "C": "Half the correct value: divided one time too many.",
+    "D": "Squared the answer instead of stopping."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO03-0052",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A 45-45-90 right triangle has legs of length 5. What is the length of its hypotenuse?",
    "correct_answer": "C",
@@ -6111,20 +6959,22 @@
     "D": "used the wrong side ratio"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_author": 4,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO03-0053",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "A right triangle has a hypotenuse of length 58 and one leg of length 40. What is the length of the other leg?",
-   "correct_answer": "42",
+   "correct_answer": "C",
    "explanation": "sqrt(58^2 - 40^2) = sqrt(1764) = 42.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -6134,12 +6984,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "42",
-    "42.0"
+   "options": [
+    "A) 41",
+    "B) 1764",
+    "C) 42",
+    "D) 43"
    ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "B": "Squared the answer instead of stopping.",
+    "D": "Off by one: a small arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -6167,17 +7026,18 @@
     "62.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO03-0055",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "An angle measures 120 degrees. What is the measure of the angle in radians?",
    "correct_answer": "D",
@@ -6202,20 +7062,22 @@
     "C": "conversion factor inverted or wrong"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO03-0056",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
    "difficulty_initial": 2,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "A right triangle has legs of length 24 and 45. What is the length of the hypotenuse?",
-   "correct_answer": "51",
+   "correct_answer": "B",
    "explanation": "c = sqrt(24^2 + 45^2) = sqrt(2601) = 51.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -6225,12 +7087,21 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "51",
-    "51.0"
+   "options": [
+    "A) 102",
+    "B) 51",
+    "C) 53",
+    "D) 49"
    ],
+   "distractor_rationales": {
+    "A": "Double the correct value: skipped a division by 2.",
+    "C": "Off by two: an arithmetic slip.",
+    "D": "Off by two: an arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -6265,7 +7136,8 @@
     "D": "swapped legs"
    },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -6293,7 +7165,8 @@
     "35.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
@@ -6328,20 +7201,21 @@
     "D": "used the wrong side ratio"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO03-0060",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "A right triangle has a hypotenuse of length 87 and one leg of length 60. What is the length of the other leg?",
-   "correct_answer": "63",
+   "correct_answer": "D",
    "explanation": "sqrt(87^2 - 60^2) = sqrt(3969) = 63.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -6351,25 +7225,34 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "63",
-    "63.0"
+   "options": [
+    "A) 64",
+    "B) 65",
+    "C) 126",
+    "D) 63"
    ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "B": "Off by two: an arithmetic slip.",
+    "C": "Double the correct value: skipped a division by 2."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0001",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "In the xy-plane, a circle is given by the equation (x - 3)^2 + y^2 = 36. What is the diameter of the circle?",
-   "correct_answer": "12",
+   "correct_answer": "D",
    "explanation": "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (3, 0) and r = sqrt(36) = 6.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -6379,26 +7262,35 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "12",
-    "12.0"
+   "options": [
+    "A) -12",
+    "B) 13",
+    "C) 24",
+    "D) 12"
    ],
+   "distractor_rationales": {
+    "A": "Right size, wrong sign.",
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Double the correct value: skipped a division by 2."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0002",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
    "difficulty_initial": 5,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "The equation x^2 + y^2 - 12x + 10y + 45 = 0 defines a circle in the xy-plane. What is the radius of the circle?",
-   "correct_answer": "4",
-   "explanation": "Complete the square: (x - 6)^2 + (y - -5)^2 = 16, so the radius is 4.",
+   "correct_answer": "B",
+   "explanation": "Complete the square: (x - 6)^2 + (y + 5)^2 = 36 + 25 - 45 = 16, so the radius is 4.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -6407,22 +7299,31 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "4",
-    "4.0"
+   "options": [
+    "A) 6",
+    "B) 4",
+    "C) 3",
+    "D) 16"
    ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "C": "Off by one: a small arithmetic slip.",
+    "D": "Squared the answer instead of stopping."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0003",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A circle has a radius of 3. What is the length of an arc that measures 60 degrees?",
    "correct_answer": "C",
@@ -6437,27 +7338,29 @@
    "calculator_allowed": true,
    "options": [
     "A) pi/2",
-    "B) 3pi/2",
+    "B) 5pi",
     "C) pi",
-    "D) 36pi"
+    "D) 2pi"
    ],
    "distractor_rationales": {
     "A": "forgot the factor of 2 in the circumference",
-    "B": "used the sector area",
-    "D": "inverted the fraction of the circle"
+    "B": "found the major arc instead",
+    "D": "used 180 instead of 360"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO04-0004",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A circle has a radius of 4. What is the area of a sector with a central angle of 120 degrees?",
    "correct_answer": "A",
@@ -6472,30 +7375,32 @@
    "calculator_allowed": true,
    "options": [
     "A) 16pi/3",
-    "B) 8pi/3",
-    "C) 32pi/3",
-    "D) 48pi"
+    "B) 32pi/3",
+    "C) 4pi/3",
+    "D) 8pi/3"
    ],
    "distractor_rationales": {
-    "B": "used the arc length formula",
-    "C": "used 180 instead of 360",
-    "D": "inverted the fraction of the circle"
+    "B": "found the major sector instead",
+    "C": "forgot to square the radius",
+    "D": "used the arc length formula"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO04-0005",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "In the xy-plane, a circle is given by the equation (x + 3)^2 + (y - 7)^2 = 9. What is the x-coordinate of the center of the circle?",
-   "correct_answer": "-3",
+   "correct_answer": "A",
    "explanation": "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (-3, 7) and r = sqrt(9) = 3.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -6505,26 +7410,35 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "-3",
-    "-3.0"
+   "options": [
+    "A) -3",
+    "B) 9",
+    "C) 3",
+    "D) -6"
    ],
+   "distractor_rationales": {
+    "B": "Squared the answer instead of stopping.",
+    "C": "Right size, wrong sign.",
+    "D": "Double the correct value: skipped a division by 2."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO04-0006",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
    "difficulty_initial": 5,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "The equation x^2 + y^2 - 8x - 6y + 21 = 0 defines a circle in the xy-plane. What is the radius of the circle?",
-   "correct_answer": "2",
-   "explanation": "Complete the square: (x - 4)^2 + (y - 3)^2 = 4, so the radius is 2.",
+   "correct_answer": "A",
+   "explanation": "Complete the square: (x - 4)^2 + (y - 3)^2 = 16 + 9 - 21 = 4, so the radius is 2.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -6533,17 +7447,26 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "2",
-    "2.0"
+   "options": [
+    "A) 2",
+    "B) 1",
+    "C) -2",
+    "D) 3"
    ],
+   "distractor_rationales": {
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Right size, wrong sign.",
+    "D": "Off by one: a small arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0007",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -6563,27 +7486,28 @@
    "calculator_allowed": true,
    "options": [
     "A) 3pi",
-    "B) 27pi",
-    "C) 54pi",
+    "B) 12pi",
+    "C) 18pi",
     "D) 6pi"
    ],
    "distractor_rationales": {
     "A": "forgot the factor of 2 in the circumference",
-    "B": "used the sector area",
-    "C": "inverted the fraction of the circle"
+    "B": "found the major arc instead",
+    "C": "forgot to take a fraction of the circle"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0008",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A circle has a radius of 8. What is the area of a sector with a central angle of 60 degrees?",
    "correct_answer": "B",
@@ -6597,31 +7521,33 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 8pi/3",
+    "A) 160pi/3",
     "B) 32pi/3",
     "C) 64pi/3",
-    "D) 384pi"
+    "D) 4pi/3"
    ],
    "distractor_rationales": {
-    "A": "used the arc length formula",
+    "A": "found the major sector instead",
     "C": "used 180 instead of 360",
-    "D": "inverted the fraction of the circle"
+    "D": "forgot to square the radius"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO04-0009",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "In the xy-plane, a circle is given by the equation (x + 9)^2 + (y - 1)^2 = 49. What is the y-coordinate of the center of the circle?",
-   "correct_answer": "1",
+   "correct_answer": "B",
    "explanation": "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (-9, 1) and r = sqrt(49) = 7.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -6631,26 +7557,35 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "1",
-    "1.0"
+   "options": [
+    "A) -1",
+    "B) 1",
+    "C) 3",
+    "D) 2"
    ],
+   "distractor_rationales": {
+    "A": "Right size, wrong sign.",
+    "C": "Off by two: an arithmetic slip.",
+    "D": "Off by one: a small arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0010",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
    "difficulty_initial": 5,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "The equation x^2 + y^2 - 10x + 2y + 10 = 0 defines a circle in the xy-plane. What is the radius of the circle?",
-   "correct_answer": "4",
-   "explanation": "Complete the square: (x - 5)^2 + (y - -1)^2 = 16, so the radius is 4.",
+   "correct_answer": "D",
+   "explanation": "Complete the square: (x - 5)^2 + (y + 1)^2 = 25 + 1 - 10 = 16, so the radius is 4.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -6659,17 +7594,26 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "4",
-    "4.0"
+   "options": [
+    "A) -4",
+    "B) 2",
+    "C) 5",
+    "D) 4"
    ],
+   "distractor_rationales": {
+    "A": "Right size, wrong sign.",
+    "B": "Off by two: an arithmetic slip.",
+    "C": "Off by one: a small arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO04-0011",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -6690,21 +7634,22 @@
    "options": [
     "A) 14pi/3",
     "B) 7pi/3",
-    "C) 49pi/3",
-    "D) 42pi"
+    "C) 28pi/3",
+    "D) 14pi"
    ],
    "distractor_rationales": {
     "B": "forgot the factor of 2 in the circumference",
-    "C": "used the sector area",
-    "D": "inverted the fraction of the circle"
+    "C": "found the major arc instead",
+    "D": "forgot to take a fraction of the circle"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0012",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -6723,31 +7668,32 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 11pi/2",
+    "A) 363pi/4",
     "B) 121pi/4",
     "C) 121pi/2",
-    "D) 484pi"
+    "D) 11pi/4"
    ],
    "distractor_rationales": {
-    "A": "used the arc length formula",
+    "A": "found the major sector instead",
     "C": "used 180 instead of 360",
-    "D": "inverted the fraction of the circle"
+    "D": "forgot to square the radius"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0013",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "In the xy-plane, a circle is given by the equation (x - 9)^2 + (y + 1)^2 = 9. What is the diameter of the circle?",
-   "correct_answer": "6",
+   "correct_answer": "B",
    "explanation": "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (9, -1) and r = sqrt(9) = 3.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -6757,26 +7703,35 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "6",
-    "6.0"
+   "options": [
+    "A) 8",
+    "B) 6",
+    "C) 36",
+    "D) 4"
    ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "C": "Squared the answer instead of stopping.",
+    "D": "Off by two: an arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0014",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
    "difficulty_initial": 5,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "The equation x^2 + y^2 + 6x - 8y + 9 = 0 defines a circle in the xy-plane. What is the radius of the circle?",
-   "correct_answer": "4",
-   "explanation": "Complete the square: (x - -3)^2 + (y - 4)^2 = 16, so the radius is 4.",
+   "correct_answer": "B",
+   "explanation": "Complete the square: (x + 3)^2 + (y - 4)^2 = 9 + 16 - 9 = 16, so the radius is 4.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -6785,22 +7740,31 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "4",
-    "4.0"
+   "options": [
+    "A) -4",
+    "B) 4",
+    "C) 2",
+    "D) 8"
    ],
+   "distractor_rationales": {
+    "A": "Right size, wrong sign.",
+    "C": "Off by two: an arithmetic slip.",
+    "D": "Double the correct value: skipped a division by 2."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0015",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A circle has a radius of 8. What is the length of an arc that measures 45 degrees?",
    "correct_answer": "A",
@@ -6816,29 +7780,31 @@
    "options": [
     "A) 2pi",
     "B) pi",
-    "C) 8pi",
-    "D) 128pi"
+    "C) 14pi",
+    "D) 4pi"
    ],
    "distractor_rationales": {
     "B": "forgot the factor of 2 in the circumference",
-    "C": "used the sector area",
-    "D": "inverted the fraction of the circle"
+    "C": "found the major arc instead",
+    "D": "used 180 instead of 360"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO04-0016",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "In the xy-plane, a circle is given by the equation (x - 2)^2 + (y + 9)^2 = 49. What is the x-coordinate of the center of the circle?",
-   "correct_answer": "2",
+   "correct_answer": "A",
    "explanation": "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (2, -9) and r = sqrt(49) = 7.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -6848,17 +7814,26 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "2",
-    "2.0"
+   "options": [
+    "A) 2",
+    "B) 1",
+    "C) 3",
+    "D) 4"
    ],
+   "distractor_rationales": {
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Off by one: a small arithmetic slip.",
+    "D": "Squared the answer instead of stopping."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0017",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -6867,7 +7842,7 @@
    "answer_type": "student_produced_response",
    "stem": "The equation x^2 + y^2 - 12x + 10y + 57 = 0 defines a circle in the xy-plane. What is the radius of the circle?",
    "correct_answer": "2",
-   "explanation": "Complete the square: (x - 6)^2 + (y - -5)^2 = 4, so the radius is 2.",
+   "explanation": "Complete the square: (x - 6)^2 + (y + 5)^2 = 36 + 25 - 57 = 4, so the radius is 2.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -6881,17 +7856,18 @@
     "2.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO04-0018",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A circle has a radius of 10. What is the length of an arc that measures 120 degrees?",
    "correct_answer": "D",
@@ -6906,22 +7882,24 @@
    "calculator_allowed": true,
    "options": [
     "A) 10pi/3",
-    "B) 100pi/3",
-    "C) 60pi",
+    "B) 40pi/3",
+    "C) 20pi",
     "D) 20pi/3"
    ],
    "distractor_rationales": {
     "A": "forgot the factor of 2 in the circumference",
-    "B": "used the sector area",
-    "C": "inverted the fraction of the circle"
+    "B": "found the major arc instead",
+    "C": "forgot to take a fraction of the circle"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
    }
   },
   {
    "question_id": "EX-M-GEO04-0019",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -6940,31 +7918,32 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 3pi/2",
+    "A) 27pi/4",
     "B) 9pi/2",
-    "C) 36pi",
+    "C) 3pi/4",
     "D) 9pi/4"
    ],
    "distractor_rationales": {
-    "A": "used the arc length formula",
+    "A": "found the major sector instead",
     "B": "used 180 instead of 360",
-    "C": "inverted the fraction of the circle"
+    "C": "forgot to square the radius"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0020",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "In the xy-plane, a circle is given by the equation (x - 3)^2 + (y + 5)^2 = 9. What is the y-coordinate of the center of the circle?",
-   "correct_answer": "-5",
+   "correct_answer": "C",
    "explanation": "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (3, -5) and r = sqrt(9) = 3.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -6974,26 +7953,35 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "-5",
-    "-5.0"
+   "options": [
+    "A) -6",
+    "B) -3",
+    "C) -5",
+    "D) -4"
    ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "B": "Off by two: an arithmetic slip.",
+    "D": "Off by one: a small arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0021",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
    "difficulty_initial": 5,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "The equation x^2 + y^2 + 2x - 4y - 4 = 0 defines a circle in the xy-plane. What is the radius of the circle?",
-   "correct_answer": "3",
-   "explanation": "Complete the square: (x - -1)^2 + (y - 2)^2 = 9, so the radius is 3.",
+   "correct_answer": "D",
+   "explanation": "Complete the square: (x + 1)^2 + (y - 2)^2 = 1 + 4 + 4 = 9, so the radius is 3.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -7002,17 +7990,26 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "3",
-    "3.0"
+   "options": [
+    "A) 6",
+    "B) 5",
+    "C) 9",
+    "D) 3"
    ],
+   "distractor_rationales": {
+    "A": "Double the correct value: skipped a division by 2.",
+    "B": "Off by two: an arithmetic slip.",
+    "C": "Squared the answer instead of stopping."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0022",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7032,22 +8029,23 @@
    "calculator_allowed": true,
    "options": [
     "A) 3pi",
-    "B) 36pi",
+    "B) 18pi",
     "C) 6pi",
-    "D) 96pi"
+    "D) 12pi"
    ],
    "distractor_rationales": {
     "A": "forgot the factor of 2 in the circumference",
-    "B": "used the sector area",
-    "D": "inverted the fraction of the circle"
+    "B": "found the major arc instead",
+    "D": "used 180 instead of 360"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0023",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7067,30 +8065,31 @@
    "calculator_allowed": true,
    "options": [
     "A) 12pi",
-    "B) 4pi",
-    "C) 24pi",
-    "D) 108pi"
+    "B) 24pi",
+    "C) 2pi",
+    "D) 4pi"
    ],
    "distractor_rationales": {
-    "B": "used the arc length formula",
-    "C": "used 180 instead of 360",
-    "D": "inverted the fraction of the circle"
+    "B": "found the major sector instead",
+    "C": "forgot to square the radius",
+    "D": "used the arc length formula"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0024",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "In the xy-plane, a circle is given by the equation (x + 2)^2 + (y - 2)^2 = 36. What is the diameter of the circle?",
-   "correct_answer": "12",
+   "correct_answer": "B",
    "explanation": "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (-2, 2) and r = sqrt(36) = 6.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -7100,26 +8099,35 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "12",
-    "12.0"
+   "options": [
+    "A) 11",
+    "B) 12",
+    "C) 10",
+    "D) 24"
    ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "C": "Off by two: an arithmetic slip.",
+    "D": "Double the correct value: skipped a division by 2."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0025",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
    "difficulty_initial": 5,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "The equation x^2 + y^2 + 4x - 4y - 28 = 0 defines a circle in the xy-plane. What is the radius of the circle?",
-   "correct_answer": "6",
-   "explanation": "Complete the square: (x - -2)^2 + (y - 2)^2 = 36, so the radius is 6.",
+   "correct_answer": "C",
+   "explanation": "Complete the square: (x + 2)^2 + (y - 2)^2 = 4 + 4 + 28 = 36, so the radius is 6.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -7128,17 +8136,26 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "6",
-    "6.0"
+   "options": [
+    "A) -6",
+    "B) 7",
+    "C) 6",
+    "D) 8"
    ],
+   "distractor_rationales": {
+    "A": "Right size, wrong sign.",
+    "B": "Off by one: a small arithmetic slip.",
+    "D": "Off by two: an arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0026",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7158,22 +8175,23 @@
    "calculator_allowed": true,
    "options": [
     "A) 3pi/4",
-    "B) 9pi/2",
-    "C) 96pi",
+    "B) 21pi/2",
+    "C) 3pi",
     "D) 3pi/2"
    ],
    "distractor_rationales": {
     "A": "forgot the factor of 2 in the circumference",
-    "B": "used the sector area",
-    "C": "inverted the fraction of the circle"
+    "B": "found the major arc instead",
+    "C": "used 180 instead of 360"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0027",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7192,31 +8210,32 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 3pi",
+    "A) 9pi",
     "B) 9pi/2",
-    "C) 9pi",
-    "D) 18pi"
+    "C) 3pi/2",
+    "D) 3pi"
    ],
    "distractor_rationales": {
-    "A": "used the arc length formula",
-    "C": "used 180 instead of 360",
-    "D": "inverted the fraction of the circle"
+    "A": "used 180 instead of 360",
+    "C": "forgot to square the radius",
+    "D": "used the arc length formula"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0028",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "In the xy-plane, a circle is given by the equation (x - 3)^2 + (y + 6)^2 = 144. What is the radius of the circle?",
-   "correct_answer": "12",
+   "correct_answer": "B",
    "explanation": "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (3, -6) and r = sqrt(144) = 12.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -7226,17 +8245,26 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "12",
-    "12.0"
+   "options": [
+    "A) 11",
+    "B) 12",
+    "C) 144",
+    "D) 24"
    ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "C": "Squared the answer instead of stopping.",
+    "D": "Double the correct value: skipped a division by 2."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0029",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7245,7 +8273,7 @@
    "answer_type": "student_produced_response",
    "stem": "The equation x^2 + y^2 - 2x - 4y + 1 = 0 defines a circle in the xy-plane. What is the radius of the circle?",
    "correct_answer": "2",
-   "explanation": "Complete the square: (x - 1)^2 + (y - 2)^2 = 4, so the radius is 2.",
+   "explanation": "Complete the square: (x - 1)^2 + (y - 2)^2 = 1 + 4 - 1 = 4, so the radius is 2.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -7259,12 +8287,13 @@
     "2.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0030",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7284,22 +8313,23 @@
    "calculator_allowed": true,
    "options": [
     "A) pi",
-    "B) 3pi",
+    "B) 4pi",
     "C) 2pi",
-    "D) 18pi"
+    "D) 6pi"
    ],
    "distractor_rationales": {
     "A": "forgot the factor of 2 in the circumference",
-    "B": "used the sector area",
-    "D": "inverted the fraction of the circle"
+    "B": "found the major arc instead",
+    "D": "forgot to take a fraction of the circle"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0031",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7318,31 +8348,32 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 8pi",
+    "A) 96pi",
     "B) 48pi",
-    "C) 96pi",
-    "D) 432pi"
+    "C) 4pi",
+    "D) 8pi"
    ],
    "distractor_rationales": {
-    "A": "used the arc length formula",
-    "C": "used 180 instead of 360",
-    "D": "inverted the fraction of the circle"
+    "A": "found the major sector instead",
+    "C": "forgot to square the radius",
+    "D": "used the arc length formula"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0032",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "In the xy-plane, a circle is given by the equation (x - 5)^2 + (y + 5)^2 = 25. What is the y-coordinate of the center of the circle?",
-   "correct_answer": "-5",
+   "correct_answer": "B",
    "explanation": "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (5, -5) and r = sqrt(25) = 5.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -7352,26 +8383,35 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "-5",
-    "-5.0"
+   "options": [
+    "A) -10",
+    "B) -5",
+    "C) -3",
+    "D) -6"
    ],
+   "distractor_rationales": {
+    "A": "Double the correct value: skipped a division by 2.",
+    "C": "Off by two: an arithmetic slip.",
+    "D": "Off by one: a small arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0033",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
    "difficulty_initial": 5,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "The equation x^2 + y^2 + 10x + 2y - 10 = 0 defines a circle in the xy-plane. What is the radius of the circle?",
-   "correct_answer": "6",
-   "explanation": "Complete the square: (x - -5)^2 + (y - -1)^2 = 36, so the radius is 6.",
+   "correct_answer": "B",
+   "explanation": "Complete the square: (x + 5)^2 + (y + 1)^2 = 25 + 1 + 10 = 36, so the radius is 6.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -7380,17 +8420,26 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "6",
-    "6.0"
+   "options": [
+    "A) 4",
+    "B) 6",
+    "C) -6",
+    "D) 36"
    ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "C": "Right size, wrong sign.",
+    "D": "Squared the answer instead of stopping."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0034",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7410,22 +8459,23 @@
    "calculator_allowed": true,
    "options": [
     "A) 9pi/8",
-    "B) 81pi/8",
-    "C) 144pi",
+    "B) 63pi/4",
+    "C) 9pi/2",
     "D) 9pi/4"
    ],
    "distractor_rationales": {
     "A": "forgot the factor of 2 in the circumference",
-    "B": "used the sector area",
-    "C": "inverted the fraction of the circle"
+    "B": "found the major arc instead",
+    "C": "used 180 instead of 360"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0035",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7444,31 +8494,32 @@
    "tier": "drill",
    "calculator_allowed": true,
    "options": [
-    "A) 6pi/5",
+    "A) 36pi/5",
     "B) 18pi/5",
-    "C) 45pi",
+    "C) 3pi/5",
     "D) 9pi/5"
    ],
    "distractor_rationales": {
-    "A": "used the arc length formula",
+    "A": "found the major sector instead",
     "B": "used 180 instead of 360",
-    "C": "inverted the fraction of the circle"
+    "C": "forgot to square the radius"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0036",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "In the xy-plane, a circle is given by the equation x^2 + (y - 6)^2 = 25. What is the diameter of the circle?",
-   "correct_answer": "10",
+   "correct_answer": "C",
    "explanation": "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (0, 6) and r = sqrt(25) = 5.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -7478,26 +8529,35 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "10",
-    "10.0"
+   "options": [
+    "A) 9",
+    "B) 5",
+    "C) 10",
+    "D) 20"
    ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "B": "Half the correct value: divided one time too many.",
+    "D": "Double the correct value: skipped a division by 2."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0037",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
    "difficulty_initial": 5,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "The equation x^2 + y^2 - 2x - 10y + 17 = 0 defines a circle in the xy-plane. What is the radius of the circle?",
-   "correct_answer": "3",
-   "explanation": "Complete the square: (x - 1)^2 + (y - 5)^2 = 9, so the radius is 3.",
+   "correct_answer": "C",
+   "explanation": "Complete the square: (x - 1)^2 + (y - 5)^2 = 1 + 25 - 17 = 9, so the radius is 3.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -7506,17 +8566,26 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "3",
-    "3.0"
+   "options": [
+    "A) 2",
+    "B) 1",
+    "C) 3",
+    "D) 5"
    ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "B": "Off by two: an arithmetic slip.",
+    "D": "Off by two: an arithmetic slip."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0038",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7537,29 +8606,30 @@
    "options": [
     "A) 6pi",
     "B) 12pi",
-    "C) 72pi",
-    "D) 48pi"
+    "C) 24pi",
+    "D) 18pi"
    ],
    "distractor_rationales": {
     "A": "forgot the factor of 2 in the circumference",
-    "C": "used the sector area",
-    "D": "inverted the fraction of the circle"
+    "C": "used 180 instead of 360",
+    "D": "added half of the arc length a second time"
    },
    "validation_results": {
-    "key_verified_by": "formula"
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0039",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
    "difficulty_initial": 3,
-   "answer_type": "student_produced_response",
+   "answer_type": "multiple_choice",
    "stem": "In the xy-plane, a circle is given by the equation (x + 6)^2 + (y - 5)^2 = 121. What is the y-coordinate of the center of the circle?",
-   "correct_answer": "5",
+   "correct_answer": "D",
    "explanation": "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (-6, 5) and r = sqrt(121) = 11.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
@@ -7569,17 +8639,26 @@
    "updated_at": "2026-10-30",
    "tier": "drill",
    "calculator_allowed": true,
-   "accepted_answers": [
-    "5",
-    "5.0"
+   "options": [
+    "A) 4",
+    "B) 7",
+    "C) 10",
+    "D) 5"
    ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "B": "Off by two: an arithmetic slip.",
+    "C": "Double the correct value: skipped a division by 2."
+   },
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
    }
   },
   {
    "question_id": "EX-M-GEO04-0040",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7588,7 +8667,7 @@
    "answer_type": "student_produced_response",
    "stem": "The equation x^2 + y^2 + 10x + 6y + 9 = 0 defines a circle in the xy-plane. What is the radius of the circle?",
    "correct_answer": "5",
-   "explanation": "Complete the square: (x - -5)^2 + (y - -3)^2 = 25, so the radius is 5.",
+   "explanation": "Complete the square: (x + 5)^2 + (y + 3)^2 = 25 + 9 - 9 = 25, so the radius is 5.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -7602,7 +8681,8 @@
     "5.0"
    ],
    "validation_results": {
-    "key_verified_by": "sympy"
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
    }
   }
  ]

@@ -81,7 +81,10 @@ export default function Home() {
 
         {/* Proof strip: swipeable row on phones, wraps on bigger screens. */}
         <section aria-label="What you get" className="-mx-4 mt-14 sm:mx-0">
-          <ul className="flex snap-x gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:flex-wrap sm:justify-center sm:px-0">
+          {/* tabIndex lets keyboard users scroll the row on phones (WCAG 2.1.1). */}
+          <ul
+            tabIndex={0}
+            className="flex snap-x gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:flex-wrap sm:justify-center sm:px-0">
             {proofPoints.map((p) => (
               <li
                 key={p}

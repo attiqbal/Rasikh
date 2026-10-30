@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import sympy as sp
-from common import NAMES, Maker, cf, fmt
+from common import NAMES, Maker, cf, fmt, par
 
 x, k, t = sp.symbols("x k t")
 
@@ -25,10 +25,10 @@ def adv01_expand(m: Maker):
     if b == 0 or d == 0:
         return
     e = sp.expand((a * x + b) * (c * x + d))
-    wrongs = [sp.expand(a * c * x**2 + (b + d) * x + b * d), sp.expand(a * c * x**2 + b * d), sp.expand(a * c * x**2 + (a * d + b * c) * x - b * d),
+    wrongs = [sp.expand(a * c * x**2 + (b + d) * x + b * d), sp.expand(a * c * x**2 + b * d), sp.expand(a * c * x**2 + (a * d + b * c) * x + b + d),
               sp.expand(a * c * x**2 + (a * d - b * c) * x + b * d)]
     m.mc(3, f"Which expression is equivalent to ({cf(a)}x {'+' if b > 0 else '-'} {abs(b)})({cf(c)}x {'+' if d > 0 else '-'} {abs(d)})?", e,
-         [(wrongs[0], "added the outer and inner terms' coefficients incorrectly"), (wrongs[1], "dropped the middle term"), (wrongs[2], "sign error on the constant"), (wrongs[3], "subtracted the cross terms")],
+         [(wrongs[0], "added the outer and inner terms' coefficients incorrectly"), (wrongs[1], "dropped the middle term"), (wrongs[2], "added the constants instead of multiplying them"), (wrongs[3], "subtracted the cross terms")],
          f"Multiply each pair of terms: the x^2 term is {a * c}, the x term is {a * d + b * c}, and the constant is {b * d}.", vf=poly)
 
 
@@ -61,16 +61,22 @@ def adv01_add_poly(m: Maker):
 
 def adv01_formula(m: Maker):
     forms = [
-        ("A = (1/2)bh", "h", "2A/b", ["A/(2b)", "2Ab", "A/b - 2"], "area of a triangle"),
-        ("V = lwh", "w", "V/(lh)", ["V - lh", "Vlh", "V/l - h"], "volume of a box"),
-        ("C = (5/9)(F - 32)", "F", "(9/5)C + 32", ["(9/5)C - 32", "(5/9)C + 32", "(9/5)(C + 32)"], "temperature conversion"),
-        ("P = 2l + 2w", "l", "(P - 2w)/2", ["P - 2w", "(P + 2w)/2", "P/2 - w/2"], "perimeter of a rectangle"),
-        ("d = rt", "t", "d/r", ["dr", "r/d", "d - r"], "distance"),
-        ("S = a/(1 - r)", "a", "S(1 - r)", ["S/(1 - r)", "S(1 + r)", "S - (1 - r)"], "a sum formula"),
+        ("A = (1/2)bh", "h", "2A/b", ["A/(2b)", "2Ab", "A/b - 2"], "The area of a triangle with base b and height h is given by A = (1/2)bh.",
+         "Multiply both sides by 2 to get 2A = bh, then divide both sides by b."),
+        ("V = lwh", "w", "V/(lh)", ["V - lh", "Vlh", "V/l - h"], "The volume of a box with length l, width w and height h is given by V = lwh.",
+         "Divide both sides by lh."),
+        ("C = (5/9)(F - 32)", "F", "(9/5)C + 32", ["(9/5)C - 32", "(5/9)C + 32", "(9/5)(C + 32)"], "The temperature C in degrees Celsius for a temperature F in degrees Fahrenheit is given by C = (5/9)(F - 32).",
+         "Multiply both sides by 9/5 to get (9/5)C = F - 32, then add 32 to both sides."),
+        ("P = 2l + 2w", "l", "(P - 2w)/2", ["P - 2w", "(P + 2w)/2", "P/2 - w/2"], "The perimeter of a rectangle with length l and width w is given by P = 2l + 2w.",
+         "Subtract 2w from both sides, then divide both sides by 2."),
+        ("d = r(t - 2)", "t", "d/r + 2", ["d/r - 2", "(d + 2)/r", "d/(r + 2)"], "A hiker starts walking 2 hours after the clock starts and then walks at a constant rate r, so the distance d covered t hours after the clock starts is given by d = r(t - 2).",
+         "Divide both sides by r to get d/r = t - 2, then add 2 to both sides."),
+        ("S = a/(1 - r)", "a", "S(1 - r)", ["S/(1 - r)", "S(1 + r)", "S - (1 - r)"], "The equation S = a/(1 - r) relates the quantities S, a and r, where r is not equal to 1.",
+         "Multiply both sides by (1 - r)."),
     ]
     f = m.rng.choice(forms)
-    m.mc(3, f"A common formula for {f[4]} is {f[0]}. Rewriting it to isolate {f[1]}, which of these is correct?", f[2],
-         [(w, "algebra slip when isolating the variable") for w in f[3]], f"Isolate {f[1]} by undoing the operations in the reverse order they were applied.", vf=str, verified="manual-check")
+    m.mc(3, f"{f[4]} Which of the following expresses {f[1]} in terms of the other quantities?", f"{f[1]} = {f[2]}",
+         [(f"{f[1]} = {w}", "algebra slip when isolating the variable") for w in f[3]], f"{f[5]} This gives {f[1]} = {f[2]}.", vf=str, verified="manual-check")
 
 
 def adv01_exponent(m: Maker):
@@ -78,9 +84,16 @@ def adv01_exponent(m: Maker):
     if a + b - c <= 0:
         return
     e = a + b - c
-    m.mc(4, f"For x > 0, which expression is equivalent to (x^{a} * x^{b}) / x^{c}?", f"x^{e}",
-         [(f"x^{a * b - c}", "multiplied the exponents"), (f"x^{a + b + c}", "added the exponent of the denominator"), (f"x^{a + b}/{c}", "divided only the exponent"), (f"x^{(a + b) // c if c else 0}", "divided the exponents")],
-         f"Add exponents in the numerator: x^{a + b}. Subtract the denominator's exponent: x^{a + b - c}.", vf=str)
+    # Keep the original rejection rule so item numbering stays stable for review records.
+    if len({a * b - c, a + b + c, (a + b) // c if c else 0} - {e}) + 1 < 3:
+        return
+
+    def xp(n: int) -> str:
+        return "x" if n == 1 else f"x^{n}"
+
+    m.mc(4, f"For x > 0, which expression is equivalent to ({xp(a)} * {xp(b)}) / {xp(c)}?", xp(e),
+         [(xp(a * b - c), "multiplied the exponents"), (xp(a + b + c), "added the exponent of the denominator"), (xp(a + b), "forgot to subtract the denominator's exponent"), (xp((a + b) // c if c else 0), "divided the exponents")],
+         f"Add exponents in the numerator: {xp(a + b)}. Subtract the denominator's exponent: {xp(a + b - c)}.", vf=str)
 
 
 def adv01_radical(m: Maker):
@@ -89,7 +102,9 @@ def adv01_radical(m: Maker):
     nn = m.rng.choice([2, 3, 5, 6, 7, 10, 11])
     n_ = sq * nn
     m.mc(4, f"Which expression is equivalent to sqrt({n_})?", f"{int(r)}sqrt({nn})",
-         [(f"{sq}sqrt({nn})", "took the square instead of the square root"), (f"{nn}sqrt({sq})", "swapped the factors"), (f"{int(r)} + sqrt({nn})", "split a product into a sum"), (f"sqrt({sq}) + {nn}", "partly simplified")],
+         [(f"{sq}sqrt({nn})", "took the square instead of the square root"), (f"{int(r) * nn}sqrt({nn})", "multiplied the coefficient by the remaining factor"),
+          (f"{int(r)}sqrt({n_})", "pulled out the root but left the whole radicand"), (f"{nn}sqrt({int(r)})", "swapped the factors"),
+          (f"{int(r) + 1}sqrt({nn})", "miscounted the root")],
          f"{n_} = {sq} * {nn}, so sqrt({n_}) = sqrt({sq}) * sqrt({nn}) = {int(r)}sqrt({nn}).", vf=str)
 
 
@@ -114,7 +129,7 @@ def adv02_roots(m: Maker):
     chk = sp.solve(eq, x)
     assert sorted(chk) == sols
     m.spr(3 if which in ("larger", "smaller") else 4, f"{poly(eq)} = 0\n\nWhat is {word} of the given equation?", ans,
-          f"Factor: (x - {p})(x - {q}) = 0, so the solutions are {p} and {q}; {word} is {ans}.")
+          f"Factor: ({x - p})({x - q}) = 0, so the solutions are {p} and {q}; {word} is {ans}.")
 
 
 def adv02_abs(m: Maker):
@@ -163,9 +178,12 @@ def adv02_system(m: Maker):
     # y = x^2 + cc, y = lin*x + q ; count intersections via discriminant
     disc = lin * lin - 4 * (cc - q)
     cnt = 2 if disc > 0 else (1 if disc == 0 else 0)
-    m.mc(5, f"y = x^2 {'+' if cc >= 0 else '-'} {abs(cc)}\ny = {cf(lin)}x + {q}\n\nHow many distinct solutions (x, y) does the given system of equations have?", cnt,
+    c0 = cc - q
+    lhs = "x^2" + (f" {'+' if cc > 0 else '-'} {abs(cc)}" if cc else "")
+    quad = f"x^2 - {cf(lin)}x" + (f" {'+' if c0 > 0 else '-'} {abs(c0)}" if c0 else "") + " = 0"
+    m.mc(5, f"y = {lhs}\ny = {cf(lin)}x + {q}\n\nHow many distinct solutions (x, y) does the given system of equations have?", cnt,
          [(w, "wrong discriminant reasoning") for w in [0, 1, 2, 3] if w != cnt],
-         f"Set x^2 {'+' if cc >= 0 else '-'} {abs(cc)} = {lin}x + {q}, i.e. x^2 - {lin}x + ({cc - q}) = 0. The discriminant is {disc}, so there are {cnt} real solutions.", vf=str)
+         f"Set {lhs} = {cf(lin)}x + {q}, i.e. {quad}. The discriminant is {lin}^2 - 4({c0}) = {disc}, so there are {cnt} real solutions.", vf=str)
 
 
 def adv02_disc(m: Maker):
@@ -190,8 +208,9 @@ def adv03_eval(m: Maker):
     a, b, c = R(m, 1, 5), R(m, -9, 9), R(m, -9, 9)
     v = R(m, -4, 6)
     f = a * v * v + b * v + c
+    tail = "".join(f" {'+' if t > 0 else '-'} {abs(t)}" for t in (b * v, c) if t)
     m.spr(2, f"For f(x) = {poly(a * x**2 + b * x + c)}, find f({v}).", f,
-          f"Substitute {v}: {a}({v})^2 + {b}({v}) + {c} = {f}.")
+          f"Substitute x = {v}: {cf(a)}({v})^2 = {a * v * v}, so f({v}) = {a * v * v}{tail} = {f}.")
 
 
 def adv03_exp_growth(m: Maker):
@@ -211,8 +230,8 @@ def adv03_interpret(m: Maker):
     start = R(m, 2, 9) * 100
     m.mc(4, f"The value of an investment, in dollars, t years after it is made is modeled by V(t) = {start}(1.{rate:02d})^t. Which of the following is the best interpretation of 1.{rate:02d} in this model?",
          f"The investment's value is multiplied by 1.{rate:02d} each year",
-         [(f"The investment's value increases by $1.{rate:02d} each year", "treated the factor as a dollar amount"), (f"The investment's initial value is $1.{rate:02d}", "confused the factor with the starting value"),
-          (f"The investment grows by {rate + 100} percent each year", "misread the factor as a percent"), (f"The investment loses {rate} percent each year", "wrong direction")],
+         [(f"The investment's value increases by $1.{rate:02d} each year", "treated the factor as a dollar amount"), (f"The investment loses {rate} percent of its value each year", "wrong direction"),
+          (f"The investment grows by {rate + 100} percent each year", "misread the factor as a percent"), (f"The investment's initial value is $1.{rate:02d}", "confused the factor with the starting value")],
          f"In an exponential model P0 * b^t, b is the yearly growth factor. 1.{rate:02d} means a {rate}% increase each year.", vf=str)
 
 
@@ -221,7 +240,9 @@ def adv03_vertex(m: Maker):
     a = R(m, 1, 4)
     sign = m.rng.choice([1, -1])
     which = m.rng.choice(["x", "y"])
-    eq = f"y = {'-' if sign < 0 else ''}{a if a != 1 else ''}(x {'-' if h > 0 else '+'} {abs(h)})^2 {'+' if kk >= 0 else '-'} {abs(kk)}" if h != 0 else f"y = {'-' if sign < 0 else ''}{a if a != 1 else ''}x^2 {'+' if kk >= 0 else '-'} {abs(kk)}"
+    lead = f"{'-' if sign < 0 else ''}{a if a != 1 else ''}"
+    shift = f"(x {'-' if h > 0 else '+'} {abs(h)})^2" if h != 0 else "x^2"
+    eq = f"y = {lead}{shift}" + (f" {'+' if kk >= 0 else '-'} {abs(kk)}" if kk else "")
     kind = "maximum" if sign < 0 else "minimum"
     ans = h if which == "x" else kk
     m.spr(3, f"The graph of {eq} in the xy-plane has a {kind} point. What is the {which}-coordinate of this point?", ans,

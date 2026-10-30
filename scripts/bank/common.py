@@ -54,6 +54,9 @@ class Maker:
         self.rng = random.Random(seed)
         self.items: list[dict] = []
         self.seen: set[str] = set()
+        # Share of integer-answer typed items emitted as multiple choice instead (set per skill by the runner).
+        self.mc_rate = 0.0
+        self.crng = random.Random(seed * 7919 + 13)
 
     def _base(self, diff: int, atype: str, stem: str, correct: str, expl: str, stimulus: str | None):
         d = dict(
@@ -102,10 +105,37 @@ class Maker:
         self.items.append(d)
         return True
 
+    def _auto_wrongs(self, a: int) -> list[tuple[int, str]]:
+        """Plausible numeric distractors for an integer key (generic slips, not item-specific)."""
+        c: list[tuple[int, str]] = [
+            (a + 1, "Off by one: a small arithmetic slip."), (a - 1, "Off by one: a small arithmetic slip."),
+            (a + 2, "Off by two: an arithmetic slip."), (a - 2, "Off by two: an arithmetic slip."),
+            (2 * a, "Double the correct value: skipped a division by 2."),
+        ]
+        if a != 0:
+            c.append((-a, "Right size, wrong sign."))
+        if a % 2 == 0 and a != 0:
+            c.append((a // 2, "Half the correct value: divided one time too many."))
+        if a not in (0, 1, -1):
+            c.append((a * a, "Squared the answer instead of stopping."))
+        self.crng.shuffle(c)
+        return c
+
     def spr(self, diff, stem, answer, expl, extra=(), stimulus=None, verified="sympy"):
         key = (stimulus or "") + "|" + stem
         if key in self.seen:
             return False
+        if self.mc_rate and isinstance(answer, int) and not isinstance(answer, bool) and self.crng.random() < self.mc_rate:
+            # Draw the answer position from crng so converting an item never shifts the main stream:
+            # item numbering stays identical to the typed-only bank that reviewers already saw.
+            main_rng, self.rng = self.rng, self.crng
+            try:
+                ok = self.mc(diff, stem, answer, self._auto_wrongs(answer), expl, stimulus=stimulus, verified=verified)
+            finally:
+                self.rng = main_rng
+            if ok:
+                self.items[-1]["validation_results"]["distractors"] = "auto-generated numeric slips; not item-specific"
+            return ok
         self.seen.add(key)
         a = fmt(answer)
         d = self._base(diff, "student_produced_response", stem, a, expl, stimulus)
@@ -133,3 +163,32 @@ class Maker:
 def write_batch(path: Path, batch: str, items: list[dict], note: str) -> None:
     path.write_text(json.dumps(dict(batch=batch, status="draft_ai_assisted", note=note, items=items),
                                indent=1, ensure_ascii=False))
+
+
+VERSIONS_FILE = Path(__file__).resolve().parent / "item_versions.json"
+
+
+def apply_versions(items: list[dict]) -> list[dict]:
+    """Raise each item to the version recorded in item_versions.json (written by bump_versions.py).
+
+    Published questions are immutable, so any edit to an item's content must ship as a new version.
+    """
+    pinned = json.loads(VERSIONS_FILE.read_text()) if VERSIONS_FILE.exists() else {}
+    for it in items:
+        it["version"] = max(it["version"], pinned.get(it["question_id"], 0))
+    return items
+
+
+def par(v: int) -> str:
+    """A number as an operand: negatives in parentheses, so subtraction never prints '- -3'."""
+    return f"({v})" if v < 0 else str(v)
+
+
+def quad(b: int, c: int) -> str:
+    """x^2 + bx + c without zero terms, unit coefficients or double signs."""
+    out = "x^2"
+    if b:
+        out += f" {'+' if b > 0 else '-'} {'' if abs(b) == 1 else abs(b)}x"
+    if c:
+        out += f" {'+' if c > 0 else '-'} {abs(c)}"
+    return out

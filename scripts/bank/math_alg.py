@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import sympy as sp
-from common import NAMES, Maker, cf, fmt, money
+from common import NAMES, Maker, cf, fmt, money, par
 
 x, y, k, h, n = sp.symbols("x y k h n")
 CONTEXTS = [
@@ -28,7 +28,7 @@ def alg01_context(m: Maker):
     sol = sp.solve(f + r * h - total, h)[0]
     assert sol == q
     m.spr(2, f"A {biz} charges a {fee} of ${f} plus ${r} {per}. {nm} paid a total of ${total}. How many {unit} did {nm} pay for?",
-          q, f"The total is {f} + {r}h. Solving {f} + {r}h = {total} gives h = {q}.")
+          q, f"Let {unit[0]} be the number of {unit}. The total is {f} + {r}{unit[0]}. Solving {f} + {r}{unit[0]} = {total} gives {r}{unit[0]} = {total - f}, so {unit[0]} = {q}.")
 
 
 def alg01_solve_mc(m: Maker):
@@ -49,7 +49,7 @@ def alg01_both_sides(m: Maker):
     if sol.q != 1 or sol <= 0:
         return
     m.spr(3, f"{a}x + {b} = {c}x + {d + int(sol) * (a - c)}\n\nWhat is the solution to the given equation?" if False else
-          f"If {a}x + {b} = {c}x + {int(a * sol + b - c * sol)}, what is the value of x?", int(sol),
+          f"If {cf(a)}x + {b} = {cf(c)}x + {int(a * sol + b - c * sol)}, what is the value of x?", int(sol),
           f"Subtract {c}x and {b} from both sides: {a - c}x = {int(a * sol + b - c * sol) - b}, so x = {int(sol)}.")
 
 
@@ -73,10 +73,11 @@ def alg01_no_solution(m: Maker):
 
 def alg01_no_sol_mc(m: Maker):
     a, b = R(m, 2, 9), R(m, 3, 15)
-    ws = [b + 1, b - 1, a * b, -b]
-    m.mc(5, f"{a}x + {b} = {a}x + c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?", b,
-         [(ws[0], "a different constant gives no solution"), (ws[1], "a different constant gives no solution"), (ws[2], "multiplied the constant by a"), (ws[3], "sign flip, which gives no solution")],
-         f"Subtract {a}x from both sides: {b} = c. The two sides are identical only when c = {b}; any other c gives no solution.")
+    q = 2 + (a + b) % 4  # coefficient on c, derived from a and b so no extra random draw
+    key = sp.Rational(b, q)
+    ws = [(b, "forgot to divide by the coefficient of c"), (b * q, "multiplied instead of dividing"), (q, "used the coefficient of c"), (sp.Rational(q, b), "inverted the quotient"), (-key, "sign flip, which gives no solution")]
+    m.mc(5, f"{a}x + {b} = {a}x + {q}c\n\nIn the given equation, c is a constant. For which of the following values of c does the equation have infinitely many solutions?", key,
+         ws, f"Subtract {a}x from both sides: {b} = {q}c. The two sides are identical only when c = {fmt(key)}; any other c gives no solution.", vf=lambda v: fmt(sp.nsimplify(v)))
 
 
 # ---------------- ALG-02 linear equations in two variables
@@ -91,19 +92,21 @@ def alg02_two_points(m: Maker):
 
 def alg02_interpret(m: Maker):
     rate, base = R(m, 5, 45), R(m, 20, 150)
-    what = m.rng.choice([("C", "the total cost, in dollars, of a camp", "n", "campers"), ("T", "the total amount, in dollars, a club collects", "n", "members"),
-                         ("P", "the total price, in dollars, of a catering order", "n", "guests")])
-    var, desc, nv, unit = what
+    what = m.rng.choice([("C", "the total cost, in dollars, of a camp", "n", "campers", "cost"), ("T", "the total amount, in dollars, a club collects", "n", "members", "amount collected"),
+                         ("P", "the total price, in dollars, of a catering order", "n", "guests", "price")])
+    var, desc, nv, unit, noun = what
     m.mc(3, f"The equation {var} = {rate}{nv} + {base} gives {desc} for {nv} {unit}. What does {rate} represent in the equation?",
-         f"The cost for each additional one of the {unit}",
-         [(f"The cost when there are 0 {unit}", "confused the slope with the intercept"), (f"The total cost for all of the {unit}", "read the rate as a total"),
+         f"The {noun} per {unit[:-1]}",
+         [(f"The {noun} when there are 0 {unit}", "confused the slope with the intercept"), (f"The total {noun} for all {unit}", "read the rate as a total"),
           (f"The number of {unit}", "confused the coefficient with the variable"), ("The fixed charge that does not depend on the number", "described the constant term")],
          f"{rate} multiplies {nv}, so it is the change in {var} for each 1-unit increase in {nv}: the per-unit cost.", vf=str)
 
 
 def alg02_model(m: Maker):
     a, s = R(m, 8, 25), R(m, 3, 12)
-    total = R(m, 100, 400)
+    t0 = R(m, 100, 400)
+    # Build the total from whole ticket counts (derived from the same draw) so it is always reachable.
+    total = a * (6 + t0 % 17) + s * (8 + t0 // 7 % 23)
     m.mc(4, f"Tickets to a school play cost ${a} for adults and ${s} for students. A total of ${total} was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
          f"{a}a + {s}s = {total}",
          [(f"{s}a + {a}s = {total}", "swapped the two prices"), (f"{a}a + {s}s = {a + s}", "used the sum of prices as the total"), (f"{a + s}(a + s) = {total}", "treated every ticket as the same price"), (f"{a}s + {s}a = {total}", "attached each price to the wrong variable")],
@@ -131,7 +134,7 @@ def alg03_slope(m: Maker):
     x2, y2 = x1 + dx, y1 + sl * dx
     m.mc(2, f"What is the slope of the line in the xy-plane that passes through the points ({x1}, {y1}) and ({x2}, {y2})?", sl,
          [(-sl, "sign error"), (sp.Rational(1, sl), "inverted run over rise"), (sl * dx, "forgot to divide by the change in x"), (sl + 1, "arithmetic slip")],
-         f"Slope = ({y2} - {y1}) / ({x2} - {x1}) = {sl * dx} / {dx} = {sl}.", vf=lambda v: fmt(sp.nsimplify(v)))
+         f"Slope = ({y2} - {par(y1)}) / ({x2} - {par(x1)}) = {sl * dx} / {dx} = {sl}.", vf=lambda v: fmt(sp.nsimplify(v)))
 
 
 def alg03_intercept(m: Maker):
@@ -147,9 +150,11 @@ def alg03_perp(m: Maker):
     if p == q:
         return
     b = R(m, 1, 9)
-    m.mc(5, f"Line s is y = ({p}/{q})x + {b}. A second line is perpendicular to s. What is the second line's slope?", sp.Rational(-q, p),
+    sl = sp.Rational(p, q)
+    shown = fmt(sl) if sl.q == 1 else f"({fmt(sl)})"
+    m.mc(5, f"Line s is y = {shown}x + {b}. A second line is perpendicular to s. What is the second line's slope?", sp.Rational(-q, p),
          [(sp.Rational(q, p), "reciprocal without the sign change"), (sp.Rational(-p, q), "negative without taking the reciprocal"), (sp.Rational(p, q), "used the slope of line s"), (-b, "used the intercept")],
-         f"Perpendicular slopes multiply to -1, so the slope of line t is the negative reciprocal of {p}/{q}, which is {fmt(sp.Rational(-q, p))}.", vf=lambda v: fmt(sp.nsimplify(v)))
+         f"Perpendicular slopes multiply to -1, so the second line's slope is the negative reciprocal of {fmt(sl)}, which is {fmt(sp.Rational(-q, p))}.", vf=lambda v: fmt(sp.nsimplify(v)))
 
 
 def alg03_function(m: Maker):
@@ -158,12 +163,14 @@ def alg03_function(m: Maker):
     x1, x2 = R(m, 1, 5), R(m, 6, 10)
     xt = R(m, 11, 20)
     m.spr(3, f"The linear function f satisfies f({x1}) = {a * x1 + b} and f({x2}) = {a * x2 + b}. What is the value of f({xt})?", a * xt + b,
-          f"The slope is ({a * x2 + b} - {a * x1 + b}) / ({x2} - {x1}) = {a}. Then f({xt}) = f({x1}) + {a}({xt} - {x1}) = {a * xt + b}.")
+          f"The slope is ({a * x2 + b} - {par(a * x1 + b)}) / ({x2} - {x1}) = {a}. Then f({xt}) = {par(a * x1 + b)} + {a}({xt} - {x1}) = {a * xt + b}.")
 
 
 # ---------------- ALG-04 systems
 def alg04_elim(m: Maker):
     xv, yv = R(m, 1, 12), R(m, 1, 12)
+    if xv == yv:
+        yv = yv % 12 + 1  # a solution with x = y cannot tell the two variables apart
     a, b = R(m, 1, 5), R(m, 1, 5)
     c, d = R(m, 1, 5), R(m, 1, 5)
     if a * d - b * c == 0:
@@ -240,7 +247,7 @@ def alg05_point(m: Maker):
             ws.append(p)
     m.mc(4, f"Which of the following ordered pairs (x, y) is a solution to the inequality {cf(a)}x + {cf(b)}y < {c}?", g,
          [(p, f"gives {a * p[0] + b * p[1]}, which is not less than {c}") for p in ws],
-         f"For {g}, {a}({g[0]}) + {b}({g[1]}) = {a * g[0] + b * g[1]}, which is less than {c}. The others give values of {c} or more.", vf=lambda v: f"({v[0]}, {v[1]})")
+         f"For {g}, {cf(a)}({g[0]}) + {cf(b)}({g[1]}) = {a * g[0] + b * g[1]}, which is less than {c}. The others give values of {c} or more.", vf=lambda v: f"({v[0]}, {v[1]})")
 
 
 ALG01 = [alg01_context, alg01_solve_mc, alg01_both_sides, alg01_structure, alg01_no_solution, alg01_no_sol_mc]

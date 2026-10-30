@@ -15,14 +15,23 @@ import rw_b2c  # noqa: E402
 import rw_b3a  # noqa: E402
 import rw_b3b  # noqa: E402
 import rw_b4  # noqa: E402
+import rw_balance_cas  # noqa: E402
+import rw_balance_iai1  # noqa: E402
+import rw_balance_iai2  # noqa: E402
+import rw_balance_iai3  # noqa: E402
+import rw_balance_misc  # noqa: E402
 import rw_cas1  # noqa: E402
 import rw_eoi1  # noqa: E402
+import rw_errata  # noqa: E402
+import rw_iai3_fix  # noqa: E402
+import rw_long1  # noqa: E402
 import rw_pass1  # noqa: E402
 import rw_pass2  # noqa: E402
 import rw_sec1  # noqa: E402
 import rw_sec2  # noqa: E402
 import rw_synth  # noqa: E402
-from common import ROOT, write_batch  # noqa: E402
+import rw_transitions  # noqa: E402
+from common import ROOT, apply_versions, write_batch  # noqa: E402
 
 FILES = {
     "Standard English Conventions": "standard-english-conventions",
@@ -44,13 +53,25 @@ def build() -> dict[str, list[dict]]:
         rw_b2b.cas2(), rw_b2c.cas3(), rw_b2b.iai1(), rw_b2c.iai2(), rw_b2c.iai3(), rw_b2b.iai4(),
         # batch 3
         rw_b3a.sec1(), rw_b3a.sec2(), rw_b3b.eoi1(), rw_b3b.cas1(),
+        # long-passage items
+        rw_long1.func(), rw_long1.evidence(), rw_long1.detail(), rw_long1.inference(),
         # batch 4
         rw_b4.iai4(), rw_b4.iai1(), rw_b4.cas2(), rw_b4.iai2(), rw_b4.iai3(), rw_b4.cas3(),
     ]
     out: dict[str, list[dict]] = {d: [] for d in FILES}
     for items in parts:
         for it in items:
-            out[it["domain"]].append(it)
+            it = rw_iai3_fix.add_lead_in(it)
+            it = rw_errata.apply(it)
+            it = rw_errata.apply(it, rw_balance_iai3.BALANCE)
+            it = rw_errata.apply(it, rw_balance_cas.BALANCE)
+            it = rw_errata.apply(it, rw_balance_iai1.BALANCE)
+            it = rw_errata.apply(it, rw_balance_iai2.BALANCE)
+            it = rw_errata.apply(it, rw_balance_misc.BALANCE)
+            it = rw_transitions.improve(it)
+            out[it["domain"]].append(rw_errata.apply_band(it))
+    for items in out.values():
+        apply_versions(items)
     return out
 
 

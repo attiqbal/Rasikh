@@ -226,8 +226,8 @@
     },
     {
       "question_id": "EX-B001-009",
-      "version": 1,
-      "status": "draft",
+      "version": 2,
+      "status": "retired",
       "section": "reading_writing",
       "domain": "Craft and Structure",
       "skill_id": "RW-CAS-01",
@@ -242,7 +242,9 @@
       "estimated_time_seconds": 45,
       "created_at": "2026-10-30",
       "updated_at": "2026-10-30",
-      "validation_results": {},
+      "validation_results": {
+        "retired_reason": "Duplicates the stem of EX-RW-CAS1-0014; keep that item (Fable review, 2026-10-30)."
+      },
       "stimulus": "The architect's design was widely admired for being _______: every element served a clear purpose, and nothing was added for decoration alone.",
       "options": [
         "A) ornate",
@@ -386,7 +388,7 @@
     },
     {
       "question_id": "EX-B001-014",
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "section": "reading_writing",
       "domain": "Information and Ideas",
@@ -395,7 +397,7 @@
       "answer_type": "multiple_choice",
       "stem": "Which choice most logically completes the text?",
       "correct_answer": "B",
-      "explanation": "The study shows less water with equal yield, but it lasted one season only and the sensors cost more. The most logical conclusion is cautious: more testing is needed before the result can be trusted.",
+      "explanation": "The study shows less water with equal yield, but it lasted one season only. The most logical conclusion is cautious: more testing is needed before the result can be trusted.",
       "provenance": "original_ai_assisted",
       "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board item.",
       "author": "Claude (AI-assisted draft)",
@@ -405,15 +407,15 @@
       "validation_results": {},
       "stimulus": "Researchers tested an irrigation sensor on tomato plants. Plants watered only when the sensor detected dry soil used about 40 percent less water than plants on a fixed daily schedule, yet the two groups produced the same weight of fruit. The researchers noted that the study covered a single growing season. These results suggest that sensor-based watering may save water without lowering yield, but _______",
       "options": [
-        "A) timers will soon no longer be used on farms.",
+        "A) the sensors may have reduced fruit quality in ways the study did not measure.",
         "B) additional growing seasons of testing would be needed to confirm the finding.",
-        "C) tomatoes need less water than any other crop.",
-        "D) the sensors cost too much for any farm to use."
+        "C) the fixed-schedule plants were probably given too little water.",
+        "D) sensor-based watering is unlikely to reduce costs for growers."
       ],
       "distractor_rationales": {
-        "A": "Overreaches: one season does not show timers will disappear.",
-        "C": "Not supported: the study tested only tomatoes.",
-        "D": "Not supported: the text says nothing about farms being unable to afford sensors."
+        "A": "Speculation: nothing in the text suggests the sensors affected fruit quality.",
+        "C": "Contradicted: the fixed-schedule plants produced the same weight of fruit.",
+        "D": "Not supported: the text says nothing about the cost of using sensors."
       }
     }
   ]
