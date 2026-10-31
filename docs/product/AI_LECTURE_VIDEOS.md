@@ -190,7 +190,7 @@ If Atif still prefers embedding to save cost early on, the minimum is: privacy-e
 
 ### Legal and naming caveats (not legal advice)
 - "SAT" is a College Board trademark. Using it to describe what the videos cover ("for the digital SAT") is the normal practice, together with the disclaimer already in every video. Don't use College Board or Bluebook logos, screenshots or real questions in videos or thumbnails, and don't imply endorsement ("official", "approved").
-- The channel must be owned by Atif's own Google account (or a brand account he controls), never by a contractor.
+- The channel must be owned by Atif's own Google account (or a brand account Atif controls), never by a contractor.
 - Add YouTube to the lawyer review list: privacy notice wording on links to YouTube, and AdSense tax and payment terms when the channel is monetised.
 
 ### Decisions for Atif
