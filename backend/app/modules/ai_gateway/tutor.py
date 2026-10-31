@@ -1,0 +1,159 @@
+"""Tutor gateway: masks personal data, calls a provider, validates and verifies the output,
+and falls back to stored human-written text on any doubt.
+
+This module must not import scoring, assessment or billing (enforced by import-linter). The
+caller passes in what it needs as plain data and a `matches_key` function, so the gateway can
+check a stated answer without knowing how answers are marked (invariant 1).
+"""
+
+import json
+import re
+from collections.abc import Callable
+from dataclasses import dataclass
+from datetime import UTC, datetime, timedelta
+from uuid import UUID
+
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
+
+from app.modules.ai_gateway.models import TutorInteraction
+from app.modules.ai_gateway.prompts import PROMPT_VERSION, SYSTEM
+from app.modules.ai_gateway.provider import (
+    AIProvider,
+    ProviderError,
+    ProviderRequest,
+)
+
+RETENTION = timedelta(days=90)
+MAX_MESSAGE_CHARS = 600
+_EMAIL = re.compile(r"[\w.+-]+@[\w-]+(\.[\w-]+)+")
+_PHONE = re.compile(r"(?<!\d)(?:\+?\d[\s().-]?){7,15}(?!\d)")
+_FIXED_HINTS = {
+    1: "Reread the question and say in your own words what it asks you to find.",
+    2: "Think about which skill this question is testing and what method goes with it.",
+    3: "Write down what you know, do the first step of the method, and see what is left.",
+}
+_CRISIS = re.compile(r"\b(kill myself|suicide|self[- ]harm|hurt myself|want to die|abuse[ds]?)\b",
+                     re.IGNORECASE)
+CRISIS_REPLY = ("I'm really glad you said something. This is bigger than a study question. "
+                "Please talk to a trusted adult, like a parent, teacher or school counselor, "
+                "today. If you might be in danger, contact your local emergency number. In the US "
+                "you can call or text 988 at any time.")
+
+
+@dataclass(frozen=True)
+class GroundedContext:
+    """Everything the tutor may use, supplied by the caller. No personal data."""
+
+    stem: str
+    stimulus: str | None
+    options: list[str]
+    correct_answer: str
+    explanation: str
+    student_answer: str | None
+    matches_key: Callable[[str], bool]
+
+
+@dataclass(frozen=True)
+class TutorReply:
+    text: str
+    source: str  # "ai" or "stored"
+    outcome: str  # served, fell_back, refused, capped
+    prompt_version: str = PROMPT_VERSION
+
+
+def mask_personal_data(text: str) -> str:
+    return _PHONE.sub("[number]", _EMAIL.sub("[email]", text))[:MAX_MESSAGE_CHARS]
+
+
+def _material(ctx: GroundedContext, mode: str, message: str) -> str:
+    parts = ["<material>"]
+    if ctx.stimulus:
+        parts.append(f"PASSAGE: {ctx.stimulus}")
+    parts += [f"QUESTION: {ctx.stem}", "OPTIONS: " + " | ".join(ctx.options)]
+    if mode == "explain":  # the key and explanation are shown to the model only after answering
+        parts += [f"KEY: {ctx.correct_answer}", f"EXPLANATION: {ctx.explanation}",
+                  f"STUDENT_ANSWER: {ctx.student_answer or ''}"]
+    parts.append("</material>")
+    if message:
+        parts.append(f"<student_message>{message}</student_message>")
+    return "\n".join(parts)
+
+
+class TutorGateway:
+    def __init__(self, db: Session, provider: AIProvider, model_label: str = "unknown",
+                 daily_cap: int = 30, now: Callable[[], datetime] | None = None) -> None:
+        self.db, self.provider, self.model_label = db, provider, model_label
+        self.daily_cap = daily_cap
+        self._now = now or (lambda: datetime.now(UTC))
+
+    def turns_today(self, student_id: UUID) -> int:
+        since = self._now() - timedelta(days=1)
+        return int(self.db.scalar(
+            select(func.count()).select_from(TutorInteraction).where(
+                TutorInteraction.student_profile_id == student_id,
+                TutorInteraction.created_at >= since,
+                TutorInteraction.outcome.in_(("served", "fell_back"))),
+        ) or 0)
+
+    def ask(self, student_id: UUID, version_id: UUID | None, ctx: GroundedContext, mode: str,
+            level: int, message: str = "") -> TutorReply:
+        if mode not in ("hint", "explain") or (mode == "hint" and level not in (1, 2, 3)):
+            raise ValueError("bad tutor request")
+        masked = mask_personal_data(message.strip())
+        if masked and _CRISIS.search(masked):
+            return self._finish(student_id, version_id, mode, level, masked, "refused",
+                                CRISIS_REPLY, "stored", 0, 0, "safety_message")
+        if self.turns_today(student_id) >= self.daily_cap:
+            return self._finish(student_id, version_id, mode, level, masked, "capped",
+                                self._stored(ctx, mode, level), "stored", 0, 0, "daily_cap")
+        request = ProviderRequest(SYSTEM, _material(ctx, mode, masked), mode, level)
+        try:
+            result = self.provider.complete(request)
+            data = json.loads(result.text)
+            reply, stated = data["reply"], data.get("stated_answer")
+            if not isinstance(reply, str) or not reply.strip():
+                raise ValueError("empty reply")
+            if stated is not None and not (isinstance(stated, str) and ctx.matches_key(stated)):
+                return self._finish(student_id, version_id, mode, level, masked, "fell_back",
+                                    self._stored(ctx, mode, level), "stored", result.tokens_in,
+                                    result.tokens_out, "stated_answer_mismatch")
+            if mode == "hint" and self._leaks_key(reply, ctx):
+                return self._finish(student_id, version_id, mode, level, masked, "fell_back",
+                                    self._stored(ctx, mode, level), "stored", result.tokens_in,
+                                    result.tokens_out, "hint_revealed_answer")
+            return self._finish(student_id, version_id, mode, level, masked, "served",
+                                reply.strip(), "ai", result.tokens_in, result.tokens_out, None)
+        except (ProviderError, ValueError, KeyError, TypeError) as exc:
+            return self._finish(student_id, version_id, mode, level, masked, "fell_back",
+                                self._stored(ctx, mode, level), "stored", 0, 0,
+                                type(exc).__name__)
+
+    # ---- helpers ----
+    @staticmethod
+    def _stored(ctx: GroundedContext, mode: str, level: int) -> str:
+        return ctx.explanation if mode == "explain" else _FIXED_HINTS[level]
+
+    @staticmethod
+    def _leaks_key(reply: str, ctx: GroundedContext) -> bool:
+        low = reply.lower()
+        stated = r"(correct|right)\s+(answer|choice|option)\s+(is|would be)|the answer is"
+        if re.search(stated, low) or ctx.matches_key(reply.strip().strip(".")):
+            return True
+        key = ctx.correct_answer.strip()
+        if len(key) == 1:  # a lone letter: only an upper-case one beside a pointing word counts
+            words = "choose|pick|select|option|choice|answer|is|go with"
+            return bool(re.search(rf"\b(?i:{words})\s*\(?{re.escape(key)}\)?\b", reply))
+        return any(key.lower() == tok for tok in re.findall(r"[\w./-]+", low))
+
+    def _finish(self, student_id: UUID, version_id: UUID | None, mode: str, level: int,
+                message: str, outcome: str, text: str, source: str, tin: int, tout: int,
+                reason: str | None) -> TutorReply:
+        now = self._now()
+        self.db.add(TutorInteraction(
+            student_profile_id=student_id, question_version_id=version_id, mode=mode, level=level,
+            prompt_version=PROMPT_VERSION, model=self.model_label, outcome=outcome,
+            fallback_reason=reason, tokens_in=tin, tokens_out=tout,
+            student_message=message or None, reply=text, expires_at=now + RETENTION))
+        self.db.flush()
+        return TutorReply(text, source, outcome)

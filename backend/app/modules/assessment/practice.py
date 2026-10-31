@@ -81,6 +81,16 @@ class PracticeService:
         self.identity.owned_profile(user, pset.student_profile_id)  # raises NotFound if not theirs
         return pset
 
+    def item_for_help(self, user: User, set_id: UUID,
+                      position: int) -> tuple[PracticeSet, Any, str | None]:
+        """The set, the question version and the student's answer, None if not answered yet."""
+        pset = self.owned_set(user, set_id)
+        item = self.db.scalar(select(PracticeItem).where(
+            PracticeItem.practice_set_id == pset.id, PracticeItem.position == position))
+        if item is None:
+            raise NotFound
+        return pset, self._version(item), item.answer if item.answered_at else None
+
     def view(self, pset: PracticeSet) -> dict[str, Any]:
         items = self._items(pset)
         out: list[dict[str, Any]] = []

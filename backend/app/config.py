@@ -29,6 +29,13 @@ class Settings(BaseSettings):
     # such items are labelled "unreviewed" in the API and must never be used for public launch.
     serve_unreviewed_items: bool = False
 
+    # AI tutor. "stub" is a deterministic offline provider. Access is decided by the server: "off"
+    # (nobody), "all" (private testing only), or later "paid" once billing exists. A student also
+    # needs the guardian's separate AI-tutor consent.
+    ai_provider: str = "stub"
+    ai_tutor_access: str = "off"
+    ai_tutor_daily_cap: int = 30
+
     # Rate limiting: "memory" (single process, dev/tests) or "redis".
     rate_limit_backend: str = "memory"
 
