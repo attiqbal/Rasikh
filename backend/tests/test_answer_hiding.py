@@ -75,7 +75,9 @@ def test_practice_views_hide_secrets_until_the_answer_is_in(
         hint = client.get(f"/api/v1/practice-sets/{pset['id']}/items/1/hint?level={level}")
         assert hint.status_code == 200 and not _leaks(hint.json())
     # after answering, feedback for that item is released (and only then)
-    saved = client.put(f"/api/v1/practice-sets/{pset['id']}/items/1", json={"answer": "A"},
+    mc = pset["items"][0]["question"]["answer_type"] == "multiple_choice"
+    saved = client.put(f"/api/v1/practice-sets/{pset['id']}/items/1",
+                       json={"answer": "A" if mc else "1"},
                        headers={"Idempotency-Key": f"ans-{skill}", **csrf})
     assert saved.status_code == 200, saved.text
     assert "correct_answer" in json.dumps(saved.json())
