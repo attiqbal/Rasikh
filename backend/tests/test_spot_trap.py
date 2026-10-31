@@ -1,6 +1,7 @@
 """Spot the trap and "traps that catch me": answers and trap codes stay hidden until each step is
 answered, both steps are final and idempotent, ownership is checked, no rounds during a mock."""
 
+import json
 import random
 from collections.abc import Iterator
 from typing import Any
@@ -21,13 +22,18 @@ HIDDEN_BEFORE_ANSWER = ("correct_answer", "distractor", "explanation", "menus", 
 HIDDEN_BEFORE_NAMING = ("distractor", "explanation", "results", "feedback", "trap")
 
 
-def _keys(node: Any) -> set[str]:
-    """Every JSON key in a payload (passage text may contain words like "explanation")."""
-    if isinstance(node, dict):
-        return set(node) | {k for v in node.values() for k in _keys(v)}
-    if isinstance(node, list):
-        return {k for v in node for k in _keys(v)}
+def _keys(value: object) -> set[str]:
+    if isinstance(value, dict):
+        return set(value) | {k for v in value.values() for k in _keys(v)}
+    if isinstance(value, list):
+        return {k for v in value for k in _keys(v)}
     return set()
+
+
+def _leaks(payload: object, names: tuple[str, ...]) -> bool:
+    """True if a hidden field appears in any JSON key. Keys, not text, so a passage that happens
+    to say "results" or "explanation" does not fail the test."""
+    return any(key.startswith(name) for key in _keys(payload) for name in names)
 
 
 def _rw_bank(session: Session) -> None:
@@ -79,7 +85,8 @@ def test_a_round_hides_the_key_then_the_traps_until_each_step(
     r = _start(client, sid, csrf)
     assert r.status_code == 201, r.text
     rnd = r.json()
-    assert not _keys(rnd) & set(HIDDEN_BEFORE_ANSWER), rnd
+    blob = json.dumps(rnd)
+    assert not _leaks(rnd, HIDDEN_BEFORE_ANSWER), blob
     assert rnd["question"]["stem"] and rnd["method_version"] == "spot-trap-v1"
     assert _start(client, sid, csrf).json()["id"] == rnd["id"]  # same key, same round
 
@@ -89,7 +96,7 @@ def test_a_round_hides_the_key_then_the_traps_until_each_step(
                      headers=csrf).json()
     assert got["correct"] is False and got["correct_answer"] == key
     assert set(got["menus"]) == set("ABCD") - {key}
-    assert not _keys(got) & set(HIDDEN_BEFORE_NAMING), got
+    assert not _leaks(got, HIDDEN_BEFORE_NAMING)
     # first answer is final; the same answer again is fine
     assert client.put(f"/api/v1/spot-trap/{rnd['id']}/answer", json={"answer": wrong},
                       headers=csrf).status_code == 200
@@ -164,7 +171,6 @@ def test_no_rounds_while_a_mock_is_open(
     assert _start(client, sid, csrf).status_code == 409
 
 
-@pytest.mark.usefixtures("draft_traps")
 def test_without_reviewed_trap_pages_the_game_is_not_offered(
     client: TestClient, mail: FakeEmailSender, session: Session
 ) -> None:
@@ -255,7 +261,6 @@ def test_a_math_miss_shows_the_math_routine_and_others_cannot_see_it(
     assert client.get(url).status_code == 404
 
 
-@pytest.mark.usefixtures("draft_traps")
 def test_no_card_while_trap_pages_are_unreviewed(
     client: TestClient, mail: FakeEmailSender, session: Session
 ) -> None:

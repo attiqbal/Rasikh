@@ -213,3 +213,7 @@ Not built yet: video lesson blocks, Ask-in-lesson, notebook retrieval (3C), scor
 ### Lessons (text, built 2026-10-31)
 
 Lessons are reviewed JSON files in `content/sat/lessons/` (`app/modules/learn/lessons.py` validates them; a test checks every file points at a real skill and has a checkpoint). Block kinds: `text`, `worked_example` (steps revealed one at a time), `key_points`, `checkpoint`. A checkpoint is not stored in the lesson: the web app starts a one-question practice set on the lesson's skill, so the server draws and marks it like any practice answer and it feeds mastery and flashcards. A lesson is served only when its status is `approved`; with `EXAMUTOR_SERVE_UNREVIEWED_ITEMS` (private test) drafts are served and labelled. Progress (`learn_lesson_progress`) only moves forward, so a retry or an old tab never undoes it; the owner check is the same as every student route. The two lessons so far (MATH-ALG-01, RW-SEC-01) are AI-assisted original drafts awaiting human review.
+
+### Flashcard swipe (2026-10-31)
+
+On the flashcard screen, once the answer is shown, the card can be dragged right for "I knew it" or left for "Not yet" (90 px threshold), or rated with the right and left arrow keys. The two buttons stay, so swiping is a shortcut and never the only way. Rating still goes through `POST /flashcards/{id}/review`, so scheduling (`leitner-v1`) is unchanged and server-side.
