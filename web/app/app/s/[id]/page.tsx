@@ -96,6 +96,15 @@ export default function StudentHome({ params }: { params: Promise<{ id: string }
         <p className="text-sm text-muted-foreground">Examutor simulation; not an official SAT score.</p>
       </Card>
       <Card className="flex flex-col gap-3">
+        <h2 className="font-display text-xl font-bold">Flashcards</h2>
+        <p className="text-sm text-muted-foreground">
+          Questions {student.nickname} missed, spaced out so they stick.
+        </p>
+        <a href={`/app/s/${id}/cards`} className="inline-flex min-h-11 items-center justify-center rounded-md border border-border bg-card px-5 font-semibold">
+          Review flashcards
+        </a>
+      </Card>
+      <Card className="flex flex-col gap-3">
         <h2 className="font-display text-xl font-bold">AI tutor</h2>
         <p className="text-sm text-muted-foreground">
           A separate choice for the parent or guardian. When on, {student.nickname} can ask for

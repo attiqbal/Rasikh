@@ -203,3 +203,9 @@ Recommended model: a **guardian account** owns consent, billing and data request
 
 ### Still open
 Lawyer review of `docs/legal/`; hosting and email sign-ups (Atif creates the accounts, Claude does not hold credentials); Desmos key and terms.
+
+## 5. Build status (2026-10-31, branch `claude/project-thread-ncyb0v`, PR #24)
+
+Built: accounts and guardian consent; practice sets; AI tutor gateway and endpoint (stub provider, paid add-on and consent gates, off during mocks); mock exam engine; flashcards from misses (`leitner-v1`); web app (sign-up and sign-in, consent, dashboard, practice with hint and explain, mock exam focus mode with offline saving, results, flashcards).
+
+Not built yet: lesson and video blocks, Ask-in-lesson, notebook retrieval (3C), score estimate (needs approved item parameters), admin and review tools, learning-loop jobs (3A), billing, real AI provider adapter, Playwright and accessibility checks in CI, hosting and deployment.
