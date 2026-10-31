@@ -1,0 +1,31 @@
+{
+  "code": "m-extra",
+  "kind": "trap",
+  "section": "math",
+  "family": "math",
+  "name": "One step too many",
+  "one_liner": "You kept going after you had the answer.",
+  "definition": "Squaring a value that was already the answer, doubling a radius into a diameter when the radius was asked, or converting units twice.",
+  "how_it_fools_you": "Momentum: after many steps, one more feels natural, and the overshoot value is one of the choices.",
+  "checklist": [
+    "Re-read the question at each step and ask: am I done?",
+    "Name your number out loud: is it a radius, an area, a total, a rate?",
+    "Compare it to what was asked before doing anything else."
+  ],
+  "quick_check": "Am I already holding the thing they asked for?",
+  "examples": [
+    {
+      "text": "A circle has area 36pi. What is its radius?",
+      "question": "What is r?",
+      "trap_choice": "36",
+      "better_choice": "6",
+      "why": "r squared = 36 gives r = 6. Squaring again, or reporting r squared, overshoots."
+    }
+  ],
+  "skills": [],
+  "status": "draft",
+  "version": 1,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted)",
+  "copyright_declaration": "Original Examutor text and examples. Not copied from any College Board material."
+}

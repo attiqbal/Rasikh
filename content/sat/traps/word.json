@@ -1,0 +1,34 @@
+{
+  "code": "word",
+  "kind": "trap",
+  "section": "reading_writing",
+  "family": "meaning",
+  "name": "Near miss word",
+  "one_liner": "A word that looks or sounds right but has the wrong meaning here.",
+  "definition": "A choice that is a common meaning of the word but not the meaning the context needs, or a lookalike word ('affect' for 'effect').",
+  "how_it_fools_you": "It is a real word connected to the topic, and its everyday meaning almost fits. Precision questions punish 'almost'.",
+  "checklist": [
+    "Cover the choices and predict your own word for the blank.",
+    "Pick the choice closest to your prediction in this context.",
+    "Test it: replace the blank and read the full sentence for exact meaning."
+  ],
+  "quick_check": "Does this word mean exactly what my own prediction meant?",
+  "examples": [
+    {
+      "text": "The scientist's notes were so _______ that every step of the experiment could be repeated.",
+      "question": "Which word best completes the text?",
+      "trap_choice": "lengthy",
+      "better_choice": "thorough",
+      "why": "Long notes are not necessarily complete. 'Thorough' explains why every step could be repeated."
+    }
+  ],
+  "skills": [
+    "RW-CAS-01",
+    "RW-SEC-02"
+  ],
+  "status": "draft",
+  "version": 1,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted)",
+  "copyright_declaration": "Original Examutor text and examples. Not copied from any College Board material."
+}

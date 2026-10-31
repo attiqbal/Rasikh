@@ -1,0 +1,33 @@
+{
+  "code": "misread",
+  "kind": "trap",
+  "section": "reading_writing",
+  "family": "logic",
+  "name": "Misread the chart",
+  "one_liner": "The figures in the table or graph do not say what the choice says.",
+  "definition": "A choice that gets a value, a trend, a column or a unit wrong when reading the data.",
+  "how_it_fools_you": "Charts have many rows and labels, and it is easy to read the wrong row, swap two columns or miss the units in the title.",
+  "checklist": [
+    "Read the title, axis labels and units first.",
+    "Put your finger on the exact row and column the choice mentions.",
+    "Check direction words: increase, decrease, highest, lowest."
+  ],
+  "quick_check": "Did I read the exact row, column and unit this choice names?",
+  "examples": [
+    {
+      "text": "Table: Town A rainfall 30 mm in May, 45 mm in June. Town B 50 mm in May, 40 mm in June.",
+      "question": "Which choice accurately describes the data?",
+      "trap_choice": "Rainfall in Town B increased from May to June.",
+      "better_choice": "Rainfall in Town A increased from May to June.",
+      "why": "Town B went from 50 to 40, a decrease. The trap swapped the towns."
+    }
+  ],
+  "skills": [
+    "RW-IAI-03"
+  ],
+  "status": "draft",
+  "version": 1,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted)",
+  "copyright_declaration": "Original Examutor text and examples. Not copied from any College Board material."
+}

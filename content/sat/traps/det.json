@@ -1,0 +1,38 @@
+{
+  "code": "det",
+  "kind": "trap",
+  "section": "reading_writing",
+  "family": "support",
+  "name": "True but not the point",
+  "one_liner": "A real detail from the text that does not answer this question.",
+  "definition": "A choice that accurately repeats something in the passage but is a side detail, not the main idea, purpose or answer the question asks for.",
+  "how_it_fools_you": "You recognise it from the passage, and recognition feels like being right. The question, though, asked for something else.",
+  "checklist": [
+    "Read the question again and say what it asks for: main idea, purpose, a detail, a reason.",
+    "Ask: is this choice true and does it answer that exact question?",
+    "For main-idea questions, prefer the choice that covers the whole text."
+  ],
+  "quick_check": "True, yes. But is it the answer to this question?",
+  "examples": [
+    {
+      "text": "Bees navigate partly by the sun. Researchers found that on cloudy days, bees still found food by reading polarised light, so the sun need not be visible.",
+      "question": "What is the main point of the text?",
+      "trap_choice": "Bees navigate partly by the sun.",
+      "better_choice": "Bees can still navigate when the sun is hidden.",
+      "why": "The first sentence is true but is only background. The finding the text builds to is about cloudy days."
+    }
+  ],
+  "skills": [
+    "RW-CAS-01",
+    "RW-CAS-02",
+    "RW-CAS-03",
+    "RW-IAI-01",
+    "RW-IAI-02",
+    "RW-IAI-04"
+  ],
+  "status": "draft",
+  "version": 1,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted)",
+  "copyright_declaration": "Original Examutor text and examples. Not copied from any College Board material."
+}

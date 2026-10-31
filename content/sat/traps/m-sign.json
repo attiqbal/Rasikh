@@ -1,0 +1,32 @@
+{
+  "code": "m-sign",
+  "kind": "trap",
+  "section": "math",
+  "family": "math",
+  "name": "Sign slip",
+  "one_liner": "Right size, wrong sign.",
+  "definition": "A negative sign lost or flipped: distributing a minus sign to only the first term, subtracting a negative, or forgetting that an inequality flips when you multiply or divide by a negative.",
+  "how_it_fools_you": "The number looks right, and the wrong-sign version is almost always one of the choices on purpose.",
+  "checklist": [
+    "When you distribute a minus sign, put the whole bracket in your head with the sign on each term.",
+    "Treat 'minus a negative' as plus, and write it that way.",
+    "If you multiplied or divided an inequality by a negative, flip the sign.",
+    "Plug your answer back in: does the left side really equal the right side?"
+  ],
+  "quick_check": "Plug it back in: does the sign work?",
+  "examples": [
+    {
+      "text": "Solve 5 - 2(x - 3) = 1.",
+      "question": "What is x?",
+      "trap_choice": "x = -1 (from 5 - 2x - 6 = 1)",
+      "better_choice": "x = 5 (from 5 - 2x + 6 = 1)",
+      "why": "-2 times -3 is +6. Distributing to only the x gives 5 - 2x - 6, which leads to the wrong answer."
+    }
+  ],
+  "skills": [],
+  "status": "draft",
+  "version": 1,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted)",
+  "copyright_declaration": "Original Examutor text and examples. Not copied from any College Board material."
+}

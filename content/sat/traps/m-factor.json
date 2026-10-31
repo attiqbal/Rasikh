@@ -1,0 +1,31 @@
+{
+  "code": "m-factor",
+  "kind": "trap",
+  "section": "math",
+  "family": "math",
+  "name": "Off by a factor",
+  "one_liner": "Forgot to divide by 2, or doubled when you should not have.",
+  "definition": "Answers off by a factor such as 2, 10 or pi: forgetting the 1/2 in a triangle area, mixing diameter and radius, or a missed factor in a ratio.",
+  "how_it_fools_you": "The method was right, so the answer feels right. The factor error is built into a choice.",
+  "checklist": [
+    "Write the formula before plugging in, including every constant.",
+    "Check radius versus diameter every time a circle appears.",
+    "Estimate first: is your answer about the size you expected?"
+  ],
+  "quick_check": "Did my estimate and my answer agree in size?",
+  "examples": [
+    {
+      "text": "A triangle has base 10 and height 6.",
+      "question": "What is its area?",
+      "trap_choice": "60",
+      "better_choice": "30",
+      "why": "Area is one half of base times height. 60 is the rectangle, not the triangle."
+    }
+  ],
+  "skills": [],
+  "status": "draft",
+  "version": 1,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted)",
+  "copyright_declaration": "Original Examutor text and examples. Not copied from any College Board material."
+}

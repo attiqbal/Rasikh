@@ -1,0 +1,36 @@
+{
+  "code": "irr",
+  "kind": "trap",
+  "section": "reading_writing",
+  "family": "support",
+  "name": "Off topic",
+  "one_liner": "The choice is not connected to the text or the question.",
+  "definition": "An answer about something the text never discusses, or about the topic in general rather than this passage.",
+  "how_it_fools_you": "It may be true in real life or use a word from the passage, so it feels connected. Under time pressure, 'sounds reasonable' can pass for 'is supported'.",
+  "checklist": [
+    "Point to the line in the text that the choice is about. No line, no answer.",
+    "Ignore what you know from outside the passage.",
+    "Watch for choices that reuse a passage word in a new idea."
+  ],
+  "quick_check": "Can I put my finger on the sentence this choice comes from?",
+  "examples": [
+    {
+      "text": "The town library added evening hours, and visits by working adults doubled within a month.",
+      "question": "Which choice best states the main idea?",
+      "trap_choice": "Reading improves vocabulary.",
+      "better_choice": "Longer hours led more working adults to use the library.",
+      "why": "Reading and vocabulary may be linked in real life, but the text is about opening hours and who visits."
+    }
+  ],
+  "skills": [
+    "RW-CAS-01",
+    "RW-CAS-02",
+    "RW-IAI-02",
+    "RW-IAI-04"
+  ],
+  "status": "draft",
+  "version": 1,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted)",
+  "copyright_declaration": "Original Examutor text and examples. Not copied from any College Board material."
+}

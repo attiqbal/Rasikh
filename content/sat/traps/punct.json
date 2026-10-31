@@ -1,0 +1,33 @@
+{
+  "code": "punct",
+  "kind": "trap",
+  "section": "reading_writing",
+  "family": "grammar",
+  "name": "Broken boundary",
+  "one_liner": "The punctuation joins or splits the parts of the sentence incorrectly.",
+  "definition": "A comma where two full sentences meet (a comma splice), a semicolon before a piece that is not a full sentence, or a colon or dash used where nothing is being introduced.",
+  "how_it_fools_you": "Commas feel natural wherever you would pause when speaking, but the rules depend on whether each side is a complete sentence.",
+  "checklist": [
+    "Cover the punctuation and ask: can the left side stand alone? Can the right side?",
+    "Two full sentences need a period, a semicolon, or a comma plus and/but/so.",
+    "A colon needs a full sentence before it; what follows explains or lists."
+  ],
+  "quick_check": "Full sentence on both sides? Then a comma alone is not enough.",
+  "examples": [
+    {
+      "text": "The storm knocked out power across the city_______ crews worked through the night to restore it.",
+      "question": "Which choice conforms to Standard English?",
+      "trap_choice": ",",
+      "better_choice": ";",
+      "why": "Both sides are complete sentences. A comma alone makes a comma splice; a semicolon (or period) correctly separates them."
+    }
+  ],
+  "skills": [
+    "RW-SEC-01"
+  ],
+  "status": "draft",
+  "version": 1,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted)",
+  "copyright_declaration": "Original Examutor text and examples. Not copied from any College Board material."
+}
