@@ -111,7 +111,8 @@ def test_answers_are_marked_by_the_server_and_feedback_follows(
     assert right.status_code == 200 and right.json()["correct"] is True
     assert right.json()["feedback"]["correct_answer"] == key
     assert right.json()["feedback"]["explanation"]
-    wrong = next(x for x in "ABCD" if x != _key_for(client, session, set_id, 2)[0])
+    key2 = _key_for(client, session, set_id, 2)[0]
+    wrong = next(x for x in "ABCD" if x not in (key, key2))
     miss = client.put(f"/api/v1/practice-sets/{set_id}/items/2", json={"answer": wrong},
                       headers=csrf)
     assert miss.json()["correct"] is False
