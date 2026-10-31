@@ -152,7 +152,12 @@ class Maker:
         n = len(templates)
         attempts = 0
         while len(self.items) < target and attempts < target * 60:
-            templates[attempts % n](self)
+            template = templates[attempts % n]
+            before = len(self.items)
+            template(self)
+            for item in self.items[before:]:
+                # Items from one template are near-clones: form assembly must not draw two of them.
+                item["clone_group"] = f"{self.skill_id}:{template.__name__}"
             attempts += 1
         if len(self.items) < target:
             raise RuntimeError(f"{self.skill_id}: only {len(self.items)}/{target} unique items")

@@ -19,7 +19,7 @@ import gen_math  # noqa: E402
 import gen_rw  # noqa: E402
 from common import ROOT, VERSIONS_FILE  # noqa: E402
 
-VOLATILE = {"version", "created_at", "updated_at"}
+VOLATILE = {"version", "created_at", "updated_at", "clone_group"}
 
 
 def content(item: dict) -> str:

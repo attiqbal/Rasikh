@@ -247,3 +247,15 @@ def test_elimination_solutions_have_different_x_and_y() -> None:
         assert sol[x] != sol[y], it["question_id"]
         checked += 1
     assert checked >= 10
+
+
+def test_every_drill_item_names_its_clone_group() -> None:
+    """Form assembly needs to know which items are near-clones of each other."""
+    groups: dict[str, int] = {}
+    for it in ITEMS:
+        if it["tier"] != "drill":
+            continue
+        group = it.get("clone_group", "")
+        assert group.startswith(f"{it['skill_id']}:"), (it["question_id"], group)
+        groups[group] = groups.get(group, 0) + 1
+    assert len(groups) >= 80

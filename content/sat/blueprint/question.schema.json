@@ -118,6 +118,10 @@
     "passage_id": {
       "type": "string"
     },
+    "clone_group": {
+      "type": "string",
+      "description": "Template that produced a drill item. Items sharing a clone_group are near-clones: a form or a short set must not contain two of them."
+    },
     "author": {
       "type": "string"
     },
