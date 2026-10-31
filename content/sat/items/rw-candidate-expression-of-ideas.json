@@ -37,7 +37,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Hana had trained for months to run the full marathon. _______ a knee injury in the final week forced her to withdraw."
+   "stimulus": "Hana had trained for months to run the full marathon. _______ a knee injury in the final week forced her to withdraw.",
+   "distractor_traps": {
+    "B": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0002",
@@ -73,7 +78,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The town's old bridge looks sturdy from a distance. _______ close inspection revealed cracks along every support beam."
+   "stimulus": "The town's old bridge looks sturdy from a distance. _______ close inspection revealed cracks along every support beam.",
+   "distractor_traps": {
+    "A": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0003",
@@ -109,7 +119,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Most plants need sunlight to grow. _______ some fungi thrive in complete darkness."
+   "stimulus": "Most plants need sunlight to grow. _______ some fungi thrive in complete darkness.",
+   "distractor_traps": {
+    "A": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0004",
@@ -145,7 +160,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Early critics dismissed the novel as sentimental. _______ readers embraced it, and it has never gone out of print."
+   "stimulus": "Early critics dismissed the novel as sentimental. _______ readers embraced it, and it has never gone out of print.",
+   "distractor_traps": {
+    "B": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0005",
@@ -181,7 +201,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The forecast promised a mild, dry weekend. _______ a storm arrived on Saturday morning and lasted until Monday."
+   "stimulus": "The forecast promised a mild, dry weekend. _______ a storm arrived on Saturday morning and lasted until Monday.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0006",
@@ -218,7 +243,12 @@
     "difficulty_author": 3,
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Some historians argue that the empire fell because of economic collapse. _______ other historians point to military defeat as the decisive cause."
+   "stimulus": "Some historians argue that the empire fell because of economic collapse. _______ other historians point to military defeat as the decisive cause.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "C": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0007",
@@ -255,7 +285,12 @@
     "difficulty_author": 4,
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The study found that students who slept eight hours scored higher on memory tests. _______ the researchers cautioned that sleep may not be the only factor."
+   "stimulus": "The study found that students who slept eight hours scored higher on memory tests. _______ the researchers cautioned that sleep may not be the only factor.",
+   "distractor_traps": {
+    "A": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0008",
@@ -292,7 +327,12 @@
     "difficulty_author": 4,
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Solar panels have become far cheaper over the past decade. _______ installing them remains out of reach for many households because of upfront fees."
+   "stimulus": "Solar panels have become far cheaper over the past decade. _______ installing them remains out of reach for many households because of upfront fees.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "C": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0009",
@@ -329,7 +369,12 @@
     "difficulty_author": 5,
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The composer is widely remembered for her symphonies. _______ her chamber works, written mostly in obscurity, are only now winning admirers."
+   "stimulus": "The composer is widely remembered for her symphonies. _______ her chamber works, written mostly in obscurity, are only now winning admirers.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "C": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0010",
@@ -365,7 +410,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The river flooded its banks after three days of heavy rain. _______ the village was evacuated."
+   "stimulus": "The river flooded its banks after three days of heavy rain. _______ the village was evacuated.",
+   "distractor_traps": {
+    "B": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0011",
@@ -401,7 +451,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Maria left her umbrella at home, and the sky turned dark by noon. _______ she was soaked before she reached the office."
+   "stimulus": "Maria left her umbrella at home, and the sky turned dark by noon. _______ she was soaked before she reached the office.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0012",
@@ -437,7 +492,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The factory installed more efficient machinery last year. _______ its energy costs dropped by a third."
+   "stimulus": "The factory installed more efficient machinery last year. _______ its energy costs dropped by a third.",
+   "distractor_traps": {
+    "B": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0013",
@@ -474,7 +534,12 @@
     "difficulty_author": 3,
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Sea turtles return to the beach where they hatched to lay their own eggs. _______ conservationists protect those beaches during nesting season."
+   "stimulus": "Sea turtles return to the beach where they hatched to lay their own eggs. _______ conservationists protect those beaches during nesting season.",
+   "distractor_traps": {
+    "B": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0014",
@@ -548,7 +613,12 @@
     "difficulty_author": 4,
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Gravity on the Moon is about one-sixth that of Earth. _______ an astronaut who weighs 180 pounds on Earth weighs only about 30 pounds there."
+   "stimulus": "Gravity on the Moon is about one-sixth that of Earth. _______ an astronaut who weighs 180 pounds on Earth weighs only about 30 pounds there.",
+   "distractor_traps": {
+    "A": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0016",
@@ -621,7 +691,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Many animals use camouflage to avoid predators. _______ the stick insect looks almost exactly like a twig."
+   "stimulus": "Many animals use camouflage to avoid predators. _______ the stick insect looks almost exactly like a twig.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0018",
@@ -657,7 +732,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Some everyday objects were invented by accident. _______ the microwave oven grew out of a radar engineer's melted candy bar."
+   "stimulus": "Some everyday objects were invented by accident. _______ the microwave oven grew out of a radar engineer's melted candy bar.",
+   "distractor_traps": {
+    "B": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0019",
@@ -694,7 +774,12 @@
     "difficulty_author": 2,
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Several languages have borrowed words from Arabic. _______ the English word 'algebra' comes from the Arabic 'al-jabr'."
+   "stimulus": "Several languages have borrowed words from Arabic. _______ the English word 'algebra' comes from the Arabic 'al-jabr'.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "C": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0020",
@@ -730,7 +815,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Urban planners are experimenting with ways to cool crowded cities. _______ some have planted rows of trees along streets to provide shade."
+   "stimulus": "Urban planners are experimenting with ways to cool crowded cities. _______ some have planted rows of trees along streets to provide shade.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0021",
@@ -766,7 +856,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Certain birds are known for mimicking sounds in their environment. _______ the lyrebird of Australia can reproduce camera shutters and chainsaws."
+   "stimulus": "Certain birds are known for mimicking sounds in their environment. _______ the lyrebird of Australia can reproduce camera shutters and chainsaws.",
+   "distractor_traps": {
+    "B": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0022",
@@ -802,7 +897,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The new phone has a sharper screen than last year's model. _______ its battery lasts nearly twice as long."
+   "stimulus": "The new phone has a sharper screen than last year's model. _______ its battery lasts nearly twice as long.",
+   "distractor_traps": {
+    "A": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0023",
@@ -838,7 +938,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The community garden provides fresh vegetables to local families. _______ it gives neighbors a place to meet and share skills."
+   "stimulus": "The community garden provides fresh vegetables to local families. _______ it gives neighbors a place to meet and share skills.",
+   "distractor_traps": {
+    "A": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0024",
@@ -874,7 +979,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The documentary praises the architect's early public buildings. _______ it highlights her lesser-known work on affordable housing."
+   "stimulus": "The documentary praises the architect's early public buildings. _______ it highlights her lesser-known work on affordable housing.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0025",
@@ -910,7 +1020,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "A good emergency plan lists meeting places and key phone numbers. _______ it assigns each family member a specific role."
+   "stimulus": "A good emergency plan lists meeting places and key phone numbers. _______ it assigns each family member a specific role.",
+   "distractor_traps": {
+    "A": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0026",
@@ -946,7 +1061,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Wolves rely on cooperation to hunt large prey. _______ lions depend on coordinated attacks by several members of the pride."
+   "stimulus": "Wolves rely on cooperation to hunt large prey. _______ lions depend on coordinated attacks by several members of the pride.",
+   "distractor_traps": {
+    "A": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0027",
@@ -982,7 +1102,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "In Japan, a guest removes shoes before entering a home. _______ in Finland, visitors typically leave their shoes at the door."
+   "stimulus": "In Japan, a guest removes shoes before entering a home. _______ in Finland, visitors typically leave their shoes at the door.",
+   "distractor_traps": {
+    "A": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0028",
@@ -1018,7 +1143,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The first poet writes in a plain, direct style about rural life. _______ the second poet uses everyday speech to describe the lives of farmers."
+   "stimulus": "The first poet writes in a plain, direct style about rural life. _______ the second poet uses everyday speech to describe the lives of farmers.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0029",
@@ -1054,7 +1184,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The chef first chops the onions and garlic. _______ she adds them to the hot oil and stirs them for a minute."
+   "stimulus": "The chef first chops the onions and garlic. _______ she adds them to the hot oil and stirs them for a minute.",
+   "distractor_traps": {
+    "B": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0030",
@@ -1090,7 +1225,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The telescope's mirror was polished for two years. _______ it was shipped to the observatory in a padded crate."
+   "stimulus": "The telescope's mirror was polished for two years. _______ it was shipped to the observatory in a padded crate.",
+   "distractor_traps": {
+    "A": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0031",
@@ -1126,7 +1266,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The senator introduced the bill in March. _______ it passed the Senate in June, and the House approved it in September."
+   "stimulus": "The senator introduced the bill in March. _______ it passed the Senate in June, and the House approved it in September.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0032",
@@ -1162,7 +1307,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Researchers recruited 200 volunteers and recorded their sleep for a week. _______ they asked each volunteer to complete a series of memory tasks."
+   "stimulus": "Researchers recruited 200 volunteers and recorded their sleep for a week. _______ they asked each volunteer to complete a series of memory tasks.",
+   "distractor_traps": {
+    "A": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0033",
@@ -1198,7 +1348,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Some critics call the film slow. _______ its deliberate pace is what allows the final scene to land so powerfully."
+   "stimulus": "Some critics call the film slow. _______ its deliberate pace is what allows the final scene to land so powerfully.",
+   "distractor_traps": {
+    "B": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0034",
@@ -1234,7 +1389,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The museum's collection is not large. _______ it is carefully chosen, and nearly every piece tells a story about the region's past."
+   "stimulus": "The museum's collection is not large. _______ it is carefully chosen, and nearly every piece tells a story about the region's past.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0035",
@@ -1270,7 +1430,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The treaty was never formally repealed. _______ it was ignored by every signatory within a decade."
+   "stimulus": "The treaty was never formally repealed. _______ it was ignored by every signatory within a decade.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0036",
@@ -1306,7 +1471,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The mayor promised to fix the potholes on Elm Street. _______ she meant that crews would fill only the worst ones by June."
+   "stimulus": "The mayor promised to fix the potholes on Elm Street. _______ she meant that crews would fill only the worst ones by June.",
+   "distractor_traps": {
+    "A": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0037",
@@ -1342,7 +1512,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Bats are the only mammals capable of true flight. _______ flying squirrels merely glide from tree to tree."
+   "stimulus": "Bats are the only mammals capable of true flight. _______ flying squirrels merely glide from tree to tree.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0038",
@@ -1378,7 +1553,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The proposal would raise bridge tolls for all vehicles. _______ the tolls on trucks would rise most, since heavy loads cause the greatest wear."
+   "stimulus": "The proposal would raise bridge tolls for all vehicles. _______ the tolls on trucks would rise most, since heavy loads cause the greatest wear.",
+   "distractor_traps": {
+    "B": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0039",
@@ -1414,7 +1594,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Teams that meet daily for short updates tend to catch problems early. _______ a brief stand-up meeting can save hours of rework later."
+   "stimulus": "Teams that meet daily for short updates tend to catch problems early. _______ a brief stand-up meeting can save hours of rework later.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "C": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0040",
@@ -1450,7 +1635,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Researchers had expected the soil samples to contain lead. _______ they found none at any of the twelve sites."
+   "stimulus": "Researchers had expected the soil samples to contain lead. _______ they found none at any of the twelve sites.",
+   "distractor_traps": {
+    "A": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0041",
@@ -1486,7 +1676,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The committee could ask the author to cut the manuscript by thirty pages. _______ it could split the book into two volumes."
+   "stimulus": "The committee could ask the author to cut the manuscript by thirty pages. _______ it could split the book into two volumes.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0042",
@@ -1522,7 +1717,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Travelers should confirm their reservations 48 hours before departure. _______ the airline may release their seats to other passengers."
+   "stimulus": "Travelers should confirm their reservations 48 hours before departure. _______ the airline may release their seats to other passengers.",
+   "distractor_traps": {
+    "A": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0043",
@@ -1558,7 +1758,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The company will not raise prices this year. _______ it plans to reduce the size of its packages."
+   "stimulus": "The company will not raise prices this year. _______ it plans to reduce the size of its packages.",
+   "distractor_traps": {
+    "B": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0044",
@@ -1594,7 +1799,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Many assume the artist abandoned painting in later life. _______ she produced more than sixty canvases between 1960 and 1975."
+   "stimulus": "Many assume the artist abandoned painting in later life. _______ she produced more than sixty canvases between 1960 and 1975.",
+   "distractor_traps": {
+    "A": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0045",
@@ -1630,7 +1840,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The reservoir's level has dropped each summer for a decade. _______ the new pipeline, completed this spring, is expected to ease the shortage."
+   "stimulus": "The reservoir's level has dropped each summer for a decade. _______ the new pipeline, completed this spring, is expected to ease the shortage.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "C": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0046",
@@ -1666,7 +1881,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Dev wanted to join the school orchestra. _______ he practiced the cello every evening for a year."
+   "stimulus": "Dev wanted to join the school orchestra. _______ he practiced the cello every evening for a year.",
+   "distractor_traps": {
+    "B": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0047",
@@ -1702,7 +1922,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The tide was out when the family arrived at the beach. _______ they collected shells along the exposed sand."
+   "stimulus": "The tide was out when the family arrived at the beach. _______ they collected shells along the exposed sand.",
+   "distractor_traps": {
+    "A": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0048",
@@ -1738,7 +1963,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Crocodiles can stay motionless for hours. _______ they can lunge at prey with remarkable speed."
+   "stimulus": "Crocodiles can stay motionless for hours. _______ they can lunge at prey with remarkable speed.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "C": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0049",
@@ -1774,7 +2004,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Yusuf enjoys hiking in the mountains. _______ his sister prefers kayaking on the lake."
+   "stimulus": "Yusuf enjoys hiking in the mountains. _______ his sister prefers kayaking on the lake.",
+   "distractor_traps": {
+    "B": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0050",
@@ -1810,7 +2045,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "A ship's captain once relied on stars and a compass to find the way. _______ modern vessels use satellite navigation."
+   "stimulus": "A ship's captain once relied on stars and a compass to find the way. _______ modern vessels use satellite navigation.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0051",
@@ -1846,7 +2086,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The new curriculum emphasizes critical thinking over memorization. _______ students are asked to evaluate sources, not merely recall facts."
+   "stimulus": "The new curriculum emphasizes critical thinking over memorization. _______ students are asked to evaluate sources, not merely recall facts.",
+   "distractor_traps": {
+    "A": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0052",
@@ -1882,7 +2127,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Humans have long known that some plants close their leaves at night. _______ it took until the 1700s for anyone to test whether the movement depended on sunlight."
+   "stimulus": "Humans have long known that some plants close their leaves at night. _______ it took until the 1700s for anyone to test whether the movement depended on sunlight.",
+   "distractor_traps": {
+    "A": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0053",
@@ -1918,7 +2168,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The program's early results were promising. _______ the sample was small, and the researchers have urged caution in drawing conclusions."
+   "stimulus": "The program's early results were promising. _______ the sample was small, and the researchers have urged caution in drawing conclusions.",
+   "distractor_traps": {
+    "B": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0054",
@@ -1954,7 +2209,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Few visitors realize that the island is home to a rare orchid. _______ botanists travel from around the world to see it each spring."
+   "stimulus": "Few visitors realize that the island is home to a rare orchid. _______ botanists travel from around the world to see it each spring.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "C": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0055",
@@ -1990,7 +2250,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The recipe requires a very hot oven. _______ the crust will not brown properly, and the center will stay pale."
+   "stimulus": "The recipe requires a very hot oven. _______ the crust will not brown properly, and the center will stay pale.",
+   "distractor_traps": {
+    "B": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0056",
@@ -2026,7 +2291,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Ancient sailors in the Pacific navigated by reading ocean swells. _______ they memorized the patterns of stars rising over distant islands."
+   "stimulus": "Ancient sailors in the Pacific navigated by reading ocean swells. _______ they memorized the patterns of stars rising over distant islands.",
+   "distractor_traps": {
+    "B": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0057",
@@ -2062,7 +2332,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The author's earlier novels were celebrated for their lyrical prose. _______ her latest book, stripped of ornament, relies on short declarative sentences."
+   "stimulus": "The author's earlier novels were celebrated for their lyrical prose. _______ her latest book, stripped of ornament, relies on short declarative sentences.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0058",
@@ -2098,7 +2373,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Residents expected the new highway to reduce traffic downtown. _______ congestion has worsened, as the road draws more drivers into the area."
+   "stimulus": "Residents expected the new highway to reduce traffic downtown. _______ congestion has worsened, as the road draws more drivers into the area.",
+   "distractor_traps": {
+    "A": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0059",
@@ -2134,7 +2414,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The first trial tested the drug on mice and showed no side effects. _______ the second trial, which used a larger group, found mild nausea in a few animals."
+   "stimulus": "The first trial tested the drug on mice and showed no side effects. _______ the second trial, which used a larger group, found mild nausea in a few animals.",
+   "distractor_traps": {
+    "A": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0060",
@@ -2170,7 +2455,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Early reports described the fossil as a new species. _______ closer analysis suggested it was a juvenile of an already known one."
+   "stimulus": "Early reports described the fossil as a new species. _______ closer analysis suggested it was a juvenile of an already known one.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI2-0001",
@@ -2206,7 +2496,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author"
    },
-   "stimulus": "While researching a topic, a student has taken the following notes:\n- The Nile River is about 6,650 kilometers long.\n- It flows north from East Africa to the Mediterranean Sea.\n- Each summer, heavy rains upstream caused the Nile to flood in Egypt.\n- The floods left behind a layer of fertile silt.\n- Ancient Egyptians planted wheat and barley in the silt after the water receded."
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- The Nile River is about 6,650 kilometers long.\n- It flows north from East Africa to the Mediterranean Sea.\n- Each summer, heavy rains upstream caused the Nile to flood in Egypt.\n- The floods left behind a layer of fertile silt.\n- Ancient Egyptians planted wheat and barley in the silt after the water receded.",
+   "distractor_traps": {
+    "A": "goal",
+    "B": "goal",
+    "D": "goal"
+   }
   },
   {
    "question_id": "EX-RW-EOI2-0002",
@@ -2242,7 +2537,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author"
    },
-   "stimulus": "While researching a topic, a student has taken the following notes:\n- Sea otters live along the Pacific coast of North America.\n- They have the thickest fur of any animal, with up to one million hairs per square inch.\n- Unlike many marine mammals, sea otters have almost no blubber.\n- Their dense fur traps a layer of air against the skin."
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- Sea otters live along the Pacific coast of North America.\n- They have the thickest fur of any animal, with up to one million hairs per square inch.\n- Unlike many marine mammals, sea otters have almost no blubber.\n- Their dense fur traps a layer of air against the skin.",
+   "distractor_traps": {
+    "A": "goal",
+    "B": "goal",
+    "D": "goal"
+   }
   },
   {
    "question_id": "EX-RW-EOI2-0003",
@@ -2278,7 +2578,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author"
    },
-   "stimulus": "While researching a topic, a student has taken the following notes:\n- In 2015, the city of Medford opened a light-rail line.\n- Before the line opened, buses carried about 25,000 riders on an average weekday.\n- By 2020, the light-rail line alone carried about 40,000 riders on an average weekday.\n- Bus ridership in Medford remained near 25,000 during the same period."
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- In 2015, the city of Medford opened a light-rail line.\n- Before the line opened, buses carried about 25,000 riders on an average weekday.\n- By 2020, the light-rail line alone carried about 40,000 riders on an average weekday.\n- Bus ridership in Medford remained near 25,000 during the same period.",
+   "distractor_traps": {
+    "B": "goal",
+    "C": "goal",
+    "D": "goal"
+   }
   },
   {
    "question_id": "EX-RW-EOI2-0004",
@@ -2314,7 +2619,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author"
    },
-   "stimulus": "While researching a topic, a student has taken the following notes:\n- Ada Lovelace was born in London in 1815.\n- She studied mathematics with private tutors.\n- In 1843, she published notes on Charles Babbage's proposed Analytical Engine.\n- Her notes included a method for the machine to calculate a sequence of Bernoulli numbers.\n- Many historians regard this method as the first published computer program."
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- Ada Lovelace was born in London in 1815.\n- She studied mathematics with private tutors.\n- In 1843, she published notes on Charles Babbage's proposed Analytical Engine.\n- Her notes included a method for the machine to calculate a sequence of Bernoulli numbers.\n- Many historians regard this method as the first published computer program.",
+   "distractor_traps": {
+    "B": "goal",
+    "C": "goal",
+    "D": "goal"
+   }
   },
   {
    "question_id": "EX-RW-EOI2-0005",
@@ -2350,7 +2660,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author"
    },
-   "stimulus": "While researching a topic, a student has taken the following notes:\n- Researchers studied a coral reef off the coast of Belize.\n- Before a fishing ban began in 2010, they counted 31 fish species on the reef.\n- Two years after the ban began, they counted 47 species.\n- The researchers also noted that the reef's coral cover did not change during this time."
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- Researchers studied a coral reef off the coast of Belize.\n- Before a fishing ban began in 2010, they counted 31 fish species on the reef.\n- Two years after the ban began, they counted 47 species.\n- The researchers also noted that the reef's coral cover did not change during this time.",
+   "distractor_traps": {
+    "A": "goal",
+    "B": "goal",
+    "D": "goal"
+   }
   },
   {
    "question_id": "EX-RW-EOI2-0006",
@@ -2386,7 +2701,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author"
    },
-   "stimulus": "While researching a topic, a student has taken the following notes:\n- A 2021 survey asked 3,000 commuters how satisfied they were with their jobs.\n- Commuters who walked or biked for part of the trip reported higher satisfaction than other commuters.\n- Commuters who drove alone reported the lowest satisfaction of any group.\n- Satisfaction was rated on a scale of 1 to 10.\n- The survey did not ask why the groups differed."
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- A 2021 survey asked 3,000 commuters how satisfied they were with their jobs.\n- Commuters who walked or biked for part of the trip reported higher satisfaction than other commuters.\n- Commuters who drove alone reported the lowest satisfaction of any group.\n- Satisfaction was rated on a scale of 1 to 10.\n- The survey did not ask why the groups differed.",
+   "distractor_traps": {
+    "B": "goal",
+    "C": "goal",
+    "D": "goal"
+   }
   },
   {
    "question_id": "EX-RW-EOI2-0007",
@@ -2422,7 +2742,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author"
    },
-   "stimulus": "While researching a topic, a student has taken the following notes:\n- Sourdough bread is made with a fermented starter instead of commercial yeast.\n- The starter is a mixture of flour and water that contains wild yeast and bacteria.\n- The wild yeast produces gas that makes the dough rise.\n- The bacteria produce acids as they ferment.\n- These acids give sourdough its tangy flavor."
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- Sourdough bread is made with a fermented starter instead of commercial yeast.\n- The starter is a mixture of flour and water that contains wild yeast and bacteria.\n- The wild yeast produces gas that makes the dough rise.\n- The bacteria produce acids as they ferment.\n- These acids give sourdough its tangy flavor.",
+   "distractor_traps": {
+    "B": "goal",
+    "C": "goal",
+    "D": "goal"
+   }
   },
   {
    "question_id": "EX-RW-EOI2-0008",
@@ -2458,7 +2783,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author"
    },
-   "stimulus": "While researching a topic, a student has taken the following notes:\n- Researchers tested whether background noise affects learning.\n- Students studied vocabulary lists either in a quiet room or with recorded café noise.\n- On a test the next day, students in the noisy condition scored 8 percent lower on average.\n- The gap was smaller for students who said they usually like to study with noise.\n- The study included 120 students."
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- Researchers tested whether background noise affects learning.\n- Students studied vocabulary lists either in a quiet room or with recorded café noise.\n- On a test the next day, students in the noisy condition scored 8 percent lower on average.\n- The gap was smaller for students who said they usually like to study with noise.\n- The study included 120 students.",
+   "distractor_traps": {
+    "B": "goal",
+    "C": "goal",
+    "D": "goal"
+   }
   },
   {
    "question_id": "EX-RW-EOI2-0009",
@@ -2494,7 +2824,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author"
    },
-   "stimulus": "While researching a topic, a student has taken the following notes:\n- The Library of Alexandria was founded in the third century BCE.\n- Its founders hoped to collect a copy of every known written work.\n- Ships entering the harbor were searched, and any scrolls found were copied for the library.\n- Scholars at the library studied mathematics, astronomy, and medicine.\n- The library employed copyists and translators."
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- The Library of Alexandria was founded in the third century BCE.\n- Its founders hoped to collect a copy of every known written work.\n- Ships entering the harbor were searched, and any scrolls found were copied for the library.\n- Scholars at the library studied mathematics, astronomy, and medicine.\n- The library employed copyists and translators.",
+   "distractor_traps": {
+    "A": "goal",
+    "B": "goal",
+    "C": "goal"
+   }
   },
   {
    "question_id": "EX-RW-EOI2-0010",
@@ -2530,7 +2865,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author"
    },
-   "stimulus": "While researching a topic, a student has taken the following notes:\n- In 1854, a cholera outbreak struck the Soho district of London.\n- Physician John Snow mapped the homes of the people who died.\n- Most of the deaths were clustered around a public water pump on Broad Street.\n- Snow persuaded local officials to remove the pump's handle.\n- New cases declined soon afterward, though the outbreak may already have been fading."
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- In 1854, a cholera outbreak struck the Soho district of London.\n- Physician John Snow mapped the homes of the people who died.\n- Most of the deaths were clustered around a public water pump on Broad Street.\n- Snow persuaded local officials to remove the pump's handle.\n- New cases declined soon afterward, though the outbreak may already have been fading.",
+   "distractor_traps": {
+    "B": "goal",
+    "C": "goal",
+    "D": "unsup"
+   }
   },
   {
    "question_id": "EX-RW-EOI2-0011",
@@ -2566,7 +2906,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author"
    },
-   "stimulus": "While researching a topic, a student has taken the following notes:\n- Monarch butterflies that live in eastern North America migrate to central Mexico each fall.\n- The trip can be as long as 3,000 miles.\n- Monarchs that migrate south live for several months.\n- Most monarchs born in spring and summer live only two to six weeks.\n- The butterflies that fly north the following spring are the grandchildren or great-grandchildren of those that flew south."
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- Monarch butterflies that live in eastern North America migrate to central Mexico each fall.\n- The trip can be as long as 3,000 miles.\n- Monarchs that migrate south live for several months.\n- Most monarchs born in spring and summer live only two to six weeks.\n- The butterflies that fly north the following spring are the grandchildren or great-grandchildren of those that flew south.",
+   "distractor_traps": {
+    "B": "goal",
+    "C": "goal",
+    "D": "unsup"
+   }
   },
   {
    "question_id": "EX-RW-EOI2-0012",
@@ -2602,7 +2947,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author"
    },
-   "stimulus": "While researching a topic, a student has taken the following notes:\n- Gwendolyn Brooks was born in Topeka, Kansas, in 1917.\n- She grew up in Chicago, which became the setting for much of her poetry.\n- Her second collection, Annie Allen, was published in 1949.\n- In 1950, Annie Allen won the Pulitzer Prize for Poetry.\n- Brooks was the first African American to receive a Pulitzer Prize."
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- Gwendolyn Brooks was born in Topeka, Kansas, in 1917.\n- She grew up in Chicago, which became the setting for much of her poetry.\n- Her second collection, Annie Allen, was published in 1949.\n- In 1950, Annie Allen won the Pulitzer Prize for Poetry.\n- Brooks was the first African American to receive a Pulitzer Prize.",
+   "distractor_traps": {
+    "B": "goal",
+    "C": "goal",
+    "D": "goal"
+   }
   },
   {
    "question_id": "EX-RW-EOI2-0013",
@@ -2638,7 +2988,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author"
    },
-   "stimulus": "While researching a topic, a student has taken the following notes:\n- The annual science fair will be held on March 12.\n- It will take place in the school gym from 4 to 7 p.m.\n- Students in grades 6 through 8 may enter a project.\n- Project sign-ups close on February 20.\n- Families and community members are welcome to attend for free."
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- The annual science fair will be held on March 12.\n- It will take place in the school gym from 4 to 7 p.m.\n- Students in grades 6 through 8 may enter a project.\n- Project sign-ups close on February 20.\n- Families and community members are welcome to attend for free.",
+   "distractor_traps": {
+    "B": "goal",
+    "C": "goal",
+    "D": "goal"
+   }
   },
   {
    "question_id": "EX-RW-EOI2-0014",
@@ -2674,7 +3029,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author"
    },
-   "stimulus": "While researching a topic, a student has taken the following notes:\n- Octopuses have three hearts.\n- Two hearts pump blood through the gills.\n- The third heart pumps blood to the rest of the body.\n- When an octopus swims, the heart that serves the body stops beating.\n- For this reason, octopuses prefer crawling to swimming."
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- Octopuses have three hearts.\n- Two hearts pump blood through the gills.\n- The third heart pumps blood to the rest of the body.\n- When an octopus swims, the heart that serves the body stops beating.\n- For this reason, octopuses prefer crawling to swimming.",
+   "distractor_traps": {
+    "A": "goal",
+    "B": "goal",
+    "C": "goal"
+   }
   },
   {
    "question_id": "EX-RW-EOI2-0015",
@@ -2710,7 +3070,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author"
    },
-   "stimulus": "While researching a topic, a student has taken the following notes:\n- The Great Wall of China was built over many centuries by different dynasties.\n- Its total length, counting all branches, is more than 20,000 kilometers.\n- Much of the best-preserved portion was rebuilt during the Ming dynasty, which lasted from 1368 to 1644.\n- The Ming builders used bricks and stone instead of the packed earth used by earlier dynasties."
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- The Great Wall of China was built over many centuries by different dynasties.\n- Its total length, counting all branches, is more than 20,000 kilometers.\n- Much of the best-preserved portion was rebuilt during the Ming dynasty, which lasted from 1368 to 1644.\n- The Ming builders used bricks and stone instead of the packed earth used by earlier dynasties.",
+   "distractor_traps": {
+    "A": "goal",
+    "B": "unsup",
+    "C": "unsup"
+   }
   },
   {
    "question_id": "EX-RW-EOI2-0016",
@@ -2746,7 +3111,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author"
    },
-   "stimulus": "While researching a topic, a student has taken the following notes:\n- A team of ecologists studied 40 lakes in Minnesota over ten years.\n- They found that lakes with more shoreline development had fewer water plants.\n- Water plants provide habitat for young fish.\n- Lakes with fewer water plants also had fewer young fish.\n- The ecologists did not test whether the development itself caused the loss of plants."
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- A team of ecologists studied 40 lakes in Minnesota over ten years.\n- They found that lakes with more shoreline development had fewer water plants.\n- Water plants provide habitat for young fish.\n- Lakes with fewer water plants also had fewer young fish.\n- The ecologists did not test whether the development itself caused the loss of plants.",
+   "distractor_traps": {
+    "B": "ovr",
+    "C": "goal",
+    "D": "goal"
+   }
   },
   {
    "question_id": "EX-RW-EOI2-0017",
@@ -2782,7 +3152,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author"
    },
-   "stimulus": "While researching a topic, a student has taken the following notes:\n- Mount Pinatubo, a volcano in the Philippines, erupted in June 1991.\n- The eruption sent about 20 million tons of sulfur dioxide into the stratosphere.\n- The gas formed a haze of tiny droplets that reflected sunlight.\n- Average global temperatures fell by about 0.5 degrees Celsius over the next year or two.\n- Temperatures returned to normal as the haze gradually settled."
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- Mount Pinatubo, a volcano in the Philippines, erupted in June 1991.\n- The eruption sent about 20 million tons of sulfur dioxide into the stratosphere.\n- The gas formed a haze of tiny droplets that reflected sunlight.\n- Average global temperatures fell by about 0.5 degrees Celsius over the next year or two.\n- Temperatures returned to normal as the haze gradually settled.",
+   "distractor_traps": {
+    "A": "goal",
+    "C": "goal",
+    "D": "goal"
+   }
   },
   {
    "question_id": "EX-RW-EOI2-0018",
@@ -2818,7 +3193,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author"
    },
-   "stimulus": "While researching a topic, a student has taken the following notes:\n- The Harlem Renaissance was a flowering of African American art and writing in the 1920s.\n- Langston Hughes wrote poems that used the rhythms of jazz and blues.\n- Zora Neale Hurston collected folktales from Black communities in the South.\n- Duke Ellington performed with his orchestra at the Cotton Club in Harlem."
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- The Harlem Renaissance was a flowering of African American art and writing in the 1920s.\n- Langston Hughes wrote poems that used the rhythms of jazz and blues.\n- Zora Neale Hurston collected folktales from Black communities in the South.\n- Duke Ellington performed with his orchestra at the Cotton Club in Harlem.",
+   "distractor_traps": {
+    "B": "goal",
+    "C": "goal",
+    "D": "goal"
+   }
   },
   {
    "question_id": "EX-RW-EOI2-0019",
@@ -2854,7 +3234,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author"
    },
-   "stimulus": "While researching a topic, a student has taken the following notes:\n- Honeybees communicate the location of food with a waggle dance.\n- The angle of the dance relative to vertical shows the direction of the food relative to the sun.\n- The length of the waggle run shows how far away the food is.\n- Researcher Karl von Frisch decoded the dance in the 1940s.\n- He shared the 1973 Nobel Prize in Physiology or Medicine for his work on animal behavior."
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- Honeybees communicate the location of food with a waggle dance.\n- The angle of the dance relative to vertical shows the direction of the food relative to the sun.\n- The length of the waggle run shows how far away the food is.\n- Researcher Karl von Frisch decoded the dance in the 1940s.\n- He shared the 1973 Nobel Prize in Physiology or Medicine for his work on animal behavior.",
+   "distractor_traps": {
+    "A": "goal",
+    "B": "unsup",
+    "D": "rev"
+   }
   },
   {
    "question_id": "EX-RW-EOI2-0020",
@@ -2890,7 +3275,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author"
    },
-   "stimulus": "While researching a topic, a student has taken the following notes:\n- The Smith Park pool opens on Saturday, June 1.\n- It will be open daily from 10 a.m. to 6 p.m. through Labor Day.\n- Admission is $4 for adults and free for children under 5.\n- Swim lessons for ages 5 to 12 begin the week of June 10.\n- Registration for lessons is open online."
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- The Smith Park pool opens on Saturday, June 1.\n- It will be open daily from 10 a.m. to 6 p.m. through Labor Day.\n- Admission is $4 for adults and free for children under 5.\n- Swim lessons for ages 5 to 12 begin the week of June 10.\n- Registration for lessons is open online.",
+   "distractor_traps": {
+    "A": "goal",
+    "C": "goal",
+    "D": "goal"
+   }
   },
   {
    "question_id": "EX-RW-EOI2-0021",
@@ -2926,7 +3316,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author"
    },
-   "stimulus": "While researching a topic, a student has taken the following notes:\n- Dr. Rina Patel studies how city noise affects birdsong.\n- In noisy neighborhoods, male great tits sing at a higher pitch.\n- Higher-pitched songs are easier to hear over low-frequency traffic noise.\n- The pitch shift was found in 20 of 24 cities she studied.\n- Patel suggests the birds adjust their songs so that mates can hear them."
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- Dr. Rina Patel studies how city noise affects birdsong.\n- In noisy neighborhoods, male great tits sing at a higher pitch.\n- Higher-pitched songs are easier to hear over low-frequency traffic noise.\n- The pitch shift was found in 20 of 24 cities she studied.\n- Patel suggests the birds adjust their songs so that mates can hear them.",
+   "distractor_traps": {
+    "A": "goal",
+    "C": "goal",
+    "D": "unsup"
+   }
   },
   {
    "question_id": "EX-RW-EOI2-0022",
@@ -2962,7 +3357,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author"
    },
-   "stimulus": "While researching a topic, a student has taken the following notes:\n- Photosynthesis takes place in the chloroplasts of plant cells.\n- Chloroplasts contain chlorophyll, a pigment that absorbs light.\n- Plants use the absorbed energy to convert carbon dioxide and water into glucose.\n- Oxygen is released as a by-product.\n- Chlorophyll reflects green light, which is why most plants look green."
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- Photosynthesis takes place in the chloroplasts of plant cells.\n- Chloroplasts contain chlorophyll, a pigment that absorbs light.\n- Plants use the absorbed energy to convert carbon dioxide and water into glucose.\n- Oxygen is released as a by-product.\n- Chlorophyll reflects green light, which is why most plants look green.",
+   "distractor_traps": {
+    "B": "goal",
+    "C": "goal",
+    "D": "goal"
+   }
   },
   {
    "question_id": "EX-RW-EOI2-0023",
@@ -2998,7 +3398,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author"
    },
-   "stimulus": "While researching a topic, a student has taken the following notes:\n- Many cities use salt to melt ice on roads in winter.\n- Salt lowers the freezing point of water, so ice melts at colder temperatures.\n- The salt washes into streams and lakes in the spring.\n- A study of 371 lakes in North America found rising chloride levels in many of them.\n- High chloride levels can harm freshwater animals such as water fleas."
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- Many cities use salt to melt ice on roads in winter.\n- Salt lowers the freezing point of water, so ice melts at colder temperatures.\n- The salt washes into streams and lakes in the spring.\n- A study of 371 lakes in North America found rising chloride levels in many of them.\n- High chloride levels can harm freshwater animals such as water fleas.",
+   "distractor_traps": {
+    "A": "goal",
+    "B": "goal",
+    "D": "goal"
+   }
   },
   {
    "question_id": "EX-RW-EOI2-0024",
@@ -3034,7 +3439,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author"
    },
-   "stimulus": "While researching a topic, a student has taken the following notes:\n- The Erie Canal opened in 1825.\n- It connected the Hudson River in New York with Lake Erie.\n- Before the canal, shipping a ton of goods from Buffalo to New York City cost about $100.\n- After the canal opened, the cost fell to about $10 per ton.\n- The canal helped New York City become the nation's largest port."
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- The Erie Canal opened in 1825.\n- It connected the Hudson River in New York with Lake Erie.\n- Before the canal, shipping a ton of goods from Buffalo to New York City cost about $100.\n- After the canal opened, the cost fell to about $10 per ton.\n- The canal helped New York City become the nation's largest port.",
+   "distractor_traps": {
+    "A": "goal",
+    "B": "goal",
+    "D": "goal"
+   }
   },
   {
    "question_id": "EX-RW-EOI2-0025",
@@ -3070,7 +3480,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author"
    },
-   "stimulus": "While researching a topic, a student has taken the following notes:\n- Researchers asked 200 adults to memorize a list of 30 words.\n- Half of the adults rested in a quiet, dark room for ten minutes right after studying the list.\n- The other half spent ten minutes on a video game.\n- A week later, the adults who rested recalled about 10 percent more words.\n- The authors suggest that brief rest may help the brain consolidate new memories."
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- Researchers asked 200 adults to memorize a list of 30 words.\n- Half of the adults rested in a quiet, dark room for ten minutes right after studying the list.\n- The other half spent ten minutes on a video game.\n- A week later, the adults who rested recalled about 10 percent more words.\n- The authors suggest that brief rest may help the brain consolidate new memories.",
+   "distractor_traps": {
+    "B": "goal",
+    "C": "goal",
+    "D": "goal"
+   }
   },
   {
    "question_id": "EX-RW-EOI2-0026",
@@ -3106,7 +3521,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author"
    },
-   "stimulus": "While researching a topic, a student has taken the following notes:\n- The Aral Sea, in Central Asia, was once the fourth-largest lake in the world.\n- In the 1960s, the Soviet Union diverted the rivers that fed the lake to irrigate cotton fields.\n- By 2007, the sea had shrunk to about 10 percent of its original size.\n- The fishing industry that had employed thousands of people collapsed."
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- The Aral Sea, in Central Asia, was once the fourth-largest lake in the world.\n- In the 1960s, the Soviet Union diverted the rivers that fed the lake to irrigate cotton fields.\n- By 2007, the sea had shrunk to about 10 percent of its original size.\n- The fishing industry that had employed thousands of people collapsed.",
+   "distractor_traps": {
+    "A": "goal",
+    "B": "goal",
+    "D": "goal"
+   }
   },
   {
    "question_id": "EX-RW-EOI2-0027",
@@ -3142,7 +3562,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author"
    },
-   "stimulus": "While researching a topic, a student has taken the following notes:\n- Plastic bags take hundreds of years to break down.\n- In 2002, Ireland introduced a tax of 15 cents on each plastic bag at checkout.\n- Within a few months, plastic bag use in the country fell by more than 90 percent.\n- Other countries, including Denmark and Botswana, have also taxed plastic bags."
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- Plastic bags take hundreds of years to break down.\n- In 2002, Ireland introduced a tax of 15 cents on each plastic bag at checkout.\n- Within a few months, plastic bag use in the country fell by more than 90 percent.\n- Other countries, including Denmark and Botswana, have also taxed plastic bags.",
+   "distractor_traps": {
+    "A": "goal",
+    "B": "goal",
+    "D": "goal"
+   }
   },
   {
    "question_id": "EX-RW-EOI2-0028",
@@ -3178,7 +3603,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author"
    },
-   "stimulus": "While researching a topic, a student has taken the following notes:\n- The Wright brothers made the first powered airplane flights on December 17, 1903.\n- They flew near Kitty Hawk, North Carolina.\n- The first flight lasted 12 seconds and covered 120 feet.\n- The longest flight that day lasted 59 seconds and covered 852 feet."
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- The Wright brothers made the first powered airplane flights on December 17, 1903.\n- They flew near Kitty Hawk, North Carolina.\n- The first flight lasted 12 seconds and covered 120 feet.\n- The longest flight that day lasted 59 seconds and covered 852 feet.",
+   "distractor_traps": {
+    "A": "goal",
+    "C": "goal",
+    "D": "goal"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0061",
@@ -3214,7 +3644,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Ilana loves hiking in the mountains. _______ she dislikes camping overnight."
+   "stimulus": "Ilana loves hiking in the mountains. _______ she dislikes camping overnight.",
+   "distractor_traps": {
+    "A": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0062",
@@ -3250,7 +3685,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The factory's new filters remove nearly all smoke from the exhaust. _______ nearby residents report cleaner air."
+   "stimulus": "The factory's new filters remove nearly all smoke from the exhaust. _______ nearby residents report cleaner air.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "C": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0063",
@@ -3287,7 +3727,12 @@
     "difficulty_author": 3,
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Several island nations are threatened by rising seas. _______ the Maldives has an average elevation of only about one meter."
+   "stimulus": "Several island nations are threatened by rising seas. _______ the Maldives has an average elevation of only about one meter.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "C": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0064",
@@ -3324,7 +3769,12 @@
     "difficulty_author": 3,
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Elena finished the novel in two days. _______ her brother took nearly a month to read it."
+   "stimulus": "Elena finished the novel in two days. _______ her brother took nearly a month to read it.",
+   "distractor_traps": {
+    "B": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0065",
@@ -3360,7 +3810,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The mountain pass is closed from November through April because of heavy snow. _______ travelers must use the longer coastal road during those months."
+   "stimulus": "The mountain pass is closed from November through April because of heavy snow. _______ travelers must use the longer coastal road during those months.",
+   "distractor_traps": {
+    "A": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0066",
@@ -3396,7 +3851,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Early telescopes distorted the colors of stars. _______ later designs used mirrors in place of lenses, which avoid this problem."
+   "stimulus": "Early telescopes distorted the colors of stars. _______ later designs used mirrors in place of lenses, which avoid this problem.",
+   "distractor_traps": {
+    "A": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0067",
@@ -3432,7 +3892,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Many people think of sharks as solitary hunters. _______ several species hunt in coordinated groups."
+   "stimulus": "Many people think of sharks as solitary hunters. _______ several species hunt in coordinated groups.",
+   "distractor_traps": {
+    "B": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0068",
@@ -3468,7 +3933,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The first draft of the speech ran forty minutes. _______ the speechwriter cut it to twelve, keeping only the strongest anecdotes."
+   "stimulus": "The first draft of the speech ran forty minutes. _______ the speechwriter cut it to twelve, keeping only the strongest anecdotes.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0069",
@@ -3504,7 +3974,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The new vaccine reduced infections by 90 percent in the trial. _______ the researchers noted that the trial lasted only six months and that longer-term effects are unknown."
+   "stimulus": "The new vaccine reduced infections by 90 percent in the trial. _______ the researchers noted that the trial lasted only six months and that longer-term effects are unknown.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0070",
@@ -3541,7 +4016,12 @@
     "difficulty_author": 5,
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Wind farms generate electricity without producing carbon emissions. _______ they require large areas of land and can affect bird migration routes."
+   "stimulus": "Wind farms generate electricity without producing carbon emissions. _______ they require large areas of land and can affect bird migration routes.",
+   "distractor_traps": {
+    "B": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0071",
@@ -3578,7 +4058,12 @@
     "difficulty_author": 5,
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The treaty banned the use of chemical weapons in warfare. _______ it did not provide any mechanism for inspecting stockpiles."
+   "stimulus": "The treaty banned the use of chemical weapons in warfare. _______ it did not provide any mechanism for inspecting stockpiles.",
+   "distractor_traps": {
+    "A": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0072",
@@ -3615,7 +4100,12 @@
     "difficulty_author": 5,
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The city's population has grown by 20 percent in a decade. _______ its housing stock has expanded by only 4 percent."
+   "stimulus": "The city's population has grown by 20 percent in a decade. _______ its housing stock has expanded by only 4 percent.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "C": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0073",
@@ -3652,7 +4142,12 @@
     "difficulty_author": 5,
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Dr. Osei argues that the policy will help small farms. _______ she acknowledges that larger farms stand to gain far more."
+   "stimulus": "Dr. Osei argues that the policy will help small farms. _______ she acknowledges that larger farms stand to gain far more.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "C": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0074",
@@ -3689,7 +4184,12 @@
     "difficulty_author": 6,
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Researchers expected the drought to shrink the lake's fish population. _______ catches rose, as fish crowded into the shrinking waters and became easier to net."
+   "stimulus": "Researchers expected the drought to shrink the lake's fish population. _______ catches rose, as fish crowded into the shrinking waters and became easier to net.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "C": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0075",
@@ -3725,7 +4225,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The pool was closed for repairs. _______ the swim team practiced at the school gym."
+   "stimulus": "The pool was closed for repairs. _______ the swim team practiced at the school gym.",
+   "distractor_traps": {
+    "B": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0076",
@@ -3761,7 +4266,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Ravi forgot his lunch at home. _______ he bought a sandwich from the cafeteria."
+   "stimulus": "Ravi forgot his lunch at home. _______ he bought a sandwich from the cafeteria.",
+   "distractor_traps": {
+    "A": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0077",
@@ -3797,7 +4307,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Penguins cannot fly through the air. _______ they are excellent swimmers."
+   "stimulus": "Penguins cannot fly through the air. _______ they are excellent swimmers.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0078",
@@ -3833,7 +4348,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Many fruits are rich in vitamin C. _______ oranges, kiwis, and strawberries all contain large amounts."
+   "stimulus": "Many fruits are rich in vitamin C. _______ oranges, kiwis, and strawberries all contain large amounts.",
+   "distractor_traps": {
+    "B": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0079",
@@ -3869,7 +4389,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The team practiced for months. _______ it won the regional championship."
+   "stimulus": "The team practiced for months. _______ it won the regional championship.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "C": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0080",
@@ -3905,7 +4430,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Some animals, such as bears, hibernate through winter. _______ others, such as squirrels, remain active and store food."
+   "stimulus": "Some animals, such as bears, hibernate through winter. _______ others, such as squirrels, remain active and store food.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0081",
@@ -3942,7 +4472,12 @@
     "difficulty_author": 3,
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The town's population doubled in ten years. _______ the school district had to build three new schools."
+   "stimulus": "The town's population doubled in ten years. _______ the school district had to build three new schools.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0082",
@@ -3978,7 +4513,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Dr. Cho's first experiment failed to produce the expected result. _______ she changed the temperature and tried again."
+   "stimulus": "Dr. Cho's first experiment failed to produce the expected result. _______ she changed the temperature and tried again.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "C": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0083",
@@ -4014,7 +4554,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Cats seem lazy, sleeping up to sixteen hours a day. _______ they are often most active at dawn and dusk."
+   "stimulus": "Cats seem lazy, sleeping up to sixteen hours a day. _______ they are often most active at dawn and dusk.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "C": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0084",
@@ -4051,7 +4596,12 @@
     "difficulty_author": 4,
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Early radio broadcasts reached only a few thousand listeners. _______ by the 1930s, radios were in most American homes."
+   "stimulus": "Early radio broadcasts reached only a few thousand listeners. _______ by the 1930s, radios were in most American homes.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0085",
@@ -4088,7 +4638,12 @@
     "difficulty_author": 4,
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The architect designed the library to use natural light wherever possible. _______ large skylights illuminate the main reading room."
+   "stimulus": "The architect designed the library to use natural light wherever possible. _______ large skylights illuminate the main reading room.",
+   "distractor_traps": {
+    "A": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0086",
@@ -4125,7 +4680,12 @@
     "difficulty_author": 4,
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Antarctica is often called a desert. _______ it receives less than 200 millimeters of precipitation a year on average."
+   "stimulus": "Antarctica is often called a desert. _______ it receives less than 200 millimeters of precipitation a year on average.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "C": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0087",
@@ -4161,7 +4721,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The recipe was a family secret for generations. _______ the grandson published it online last year."
+   "stimulus": "The recipe was a family secret for generations. _______ the grandson published it online last year.",
+   "distractor_traps": {
+    "B": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0088",
@@ -4198,7 +4763,12 @@
     "difficulty_author": 5,
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Most historians agree that the treaty was a turning point. _______ they disagree about whether it was a success."
+   "stimulus": "Most historians agree that the treaty was a turning point. _______ they disagree about whether it was a success.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0089",
@@ -4235,7 +4805,12 @@
     "difficulty_author": 5,
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The first prototype was too heavy to carry. _______ the team replaced its steel frame with aluminum."
+   "stimulus": "The first prototype was too heavy to carry. _______ the team replaced its steel frame with aluminum.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0090",
@@ -4272,7 +4847,12 @@
     "difficulty_author": 5,
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The festival draws visitors from across the country. _______ local hotels are often fully booked months in advance."
+   "stimulus": "The festival draws visitors from across the country. _______ local hotels are often fully booked months in advance.",
+   "distractor_traps": {
+    "B": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0091",
@@ -4309,7 +4889,12 @@
     "difficulty_author": 5,
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Critics praised the film's cinematography. _______ they found its script uneven and its ending rushed."
+   "stimulus": "Critics praised the film's cinematography. _______ they found its script uneven and its ending rushed.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "C": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0092",
@@ -4346,7 +4931,12 @@
     "difficulty_author": 6,
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The explorer's diary describes the journey as uneventful. _______ the ship's logbook records a mutiny, two storms, and a month without fresh water."
+   "stimulus": "The explorer's diary describes the journey as uneventful. _______ the ship's logbook records a mutiny, two storms, and a month without fresh water.",
+   "distractor_traps": {
+    "A": "rel",
+    "B": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0093",
@@ -4383,7 +4973,12 @@
     "difficulty_author": 6,
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Linguists disagree about when language emerged. _______ most accept that it predates the earliest cave paintings."
+   "stimulus": "Linguists disagree about when language emerged. _______ most accept that it predates the earliest cave paintings.",
+   "distractor_traps": {
+    "B": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   },
   {
    "question_id": "EX-RW-EOI1-0094",
@@ -4420,7 +5015,12 @@
     "difficulty_author": 6,
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Rainfall in the valley has declined for decades. _______ farmers have shifted from thirsty crops like rice to drought-tolerant sorghum."
+   "stimulus": "Rainfall in the valley has declined for decades. _______ farmers have shifted from thirsty crops like rice to drought-tolerant sorghum.",
+   "distractor_traps": {
+    "A": "rel",
+    "C": "rel",
+    "D": "rel"
+   }
   }
  ]
 }
