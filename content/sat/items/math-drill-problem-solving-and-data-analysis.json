@@ -19087,6 +19087,1120 @@
     "Imagine 1000 respondents. 600 are members and 480 of them own a bicycle. 400 are not members and 160 of them own a bicycle.",
     "In all, 640 own a bicycle, and 480 of them are members: 480/640 = 75%."
    ]
+  },
+  {
+   "question_id": "EX-M-PSD02F-0001",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-02",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "stem": "The bar chart shows how 200 students answered a survey. What percent of the students chose Chess?",
+   "correct_answer": "D",
+   "explanation": "The bars add up to 1 + 18 + 83 + 98 = 200 students, and 98 chose Chess. The percent is 98/200 * 100 = 49.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 270\" width=\"340\" height=\"270\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"270\" fill=\"#ffffff\"/><path d=\"M52 226H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"230\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><path d=\"M52 205H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"209\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><path d=\"M52 184H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"188\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">20</text><path d=\"M52 163H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"167\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">30</text><path d=\"M52 142H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"146\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">40</text><path d=\"M52 121H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"125\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">50</text><path d=\"M52 100H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"104\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">60</text><path d=\"M52 79H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"83\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">70</text><path d=\"M52 58H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"62\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">80</text><path d=\"M52 37H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"41\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">90</text><path d=\"M52 16H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"20\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">100</text><path d=\"M52 16V226H326\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\"/><rect x=\"64.3\" y=\"223.9\" width=\"43.8\" height=\"2.1\" fill=\"#7c3aed\"/><text x=\"86.2\" y=\"218.9\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">1</text><text x=\"86.2\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">Soccer</text><rect x=\"132.8\" y=\"188.2\" width=\"43.8\" height=\"37.8\" fill=\"#7c3aed\"/><text x=\"154.8\" y=\"183.2\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">18</text><text x=\"154.8\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">Tennis</text><rect x=\"201.3\" y=\"51.7\" width=\"43.8\" height=\"174.3\" fill=\"#7c3aed\"/><text x=\"223.2\" y=\"46.7\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">83</text><text x=\"223.2\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">Swim</text><rect x=\"269.8\" y=\"20.2\" width=\"43.8\" height=\"205.8\" fill=\"#7c3aed\"/><text x=\"291.8\" y=\"15.2\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">98</text><text x=\"291.8\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">Chess</text><text x=\"189\" y=\"264\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"normal\" fill=\"#1f2937\">Choice</text><text transform=\"translate(12 121.0) rotate(-90)\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1f2937\">Students</text></svg>",
+    "alt_text": "Bar chart of survey responses: Soccer: 1, Tennis: 18, Swim: 83, Chess: 98."
+   },
+   "calculator_allowed": true,
+   "options": [
+    "A) 98%",
+    "B) 51%",
+    "C) 100%",
+    "D) 49%"
+   ],
+   "distractor_rationales": {
+    "A": "gave the count as if it were a percent",
+    "B": "found the percent of everyone who did not choose it",
+    "C": "compared with the tallest bar instead of the total"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-02:fig_bar_percent",
+   "hints": [
+    "What is the whole group, and how many are in the part you need?",
+    "Percent is the part divided by the whole, times one hundred.",
+    "Divide the height of the chosen bar by the total of all bars, then multiply by one hundred."
+   ],
+   "solution_steps": [
+    "The bars add up to 1 + 18 + 83 + 98 = 200 students, and 98 chose Chess.",
+    "The percent is 98/200 * 100 = 49.",
+    "So the answer is 49%."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD02F-0002",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-02",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "stem": "The bar chart shows how 50 students answered a survey. What percent of the students chose Green?",
+   "correct_answer": "B",
+   "explanation": "The bars add up to 23 + 4 + 16 + 7 = 50 students, and 16 chose Green. The percent is 16/50 * 100 = 32.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 270\" width=\"340\" height=\"270\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"270\" fill=\"#ffffff\"/><path d=\"M52 226H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"230\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><path d=\"M52 184H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"188\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><path d=\"M52 142H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"146\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><path d=\"M52 100H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"104\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">15</text><path d=\"M52 58H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"62\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">20</text><path d=\"M52 16H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"20\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">25</text><path d=\"M52 16V226H326\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\"/><rect x=\"64.3\" y=\"32.8\" width=\"43.8\" height=\"193.2\" fill=\"#7c3aed\"/><text x=\"86.2\" y=\"27.8\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">23</text><text x=\"86.2\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">Red</text><rect x=\"132.8\" y=\"192.4\" width=\"43.8\" height=\"33.6\" fill=\"#7c3aed\"/><text x=\"154.8\" y=\"187.4\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">4</text><text x=\"154.8\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">Blue</text><rect x=\"201.3\" y=\"91.6\" width=\"43.8\" height=\"134.4\" fill=\"#7c3aed\"/><text x=\"223.2\" y=\"86.6\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">16</text><text x=\"223.2\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">Green</text><rect x=\"269.8\" y=\"167.2\" width=\"43.8\" height=\"58.8\" fill=\"#7c3aed\"/><text x=\"291.8\" y=\"162.2\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">7</text><text x=\"291.8\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">Gold</text><text x=\"189\" y=\"264\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"normal\" fill=\"#1f2937\">Choice</text><text transform=\"translate(12 121.0) rotate(-90)\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1f2937\">Students</text></svg>",
+    "alt_text": "Bar chart of survey responses: Red: 23, Blue: 4, Green: 16, Gold: 7."
+   },
+   "calculator_allowed": true,
+   "options": [
+    "A) 16%",
+    "B) 32%",
+    "C) 68%",
+    "D) 1600/23%"
+   ],
+   "distractor_rationales": {
+    "A": "gave the count as if it were a percent",
+    "C": "found the percent of everyone who did not choose it",
+    "D": "compared with the tallest bar instead of the total"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-02:fig_bar_percent",
+   "hints": [
+    "What is the whole group, and how many are in the part you need?",
+    "Percent is the part divided by the whole, times one hundred.",
+    "Divide the height of the chosen bar by the total of all bars, then multiply by one hundred."
+   ],
+   "solution_steps": [
+    "The bars add up to 23 + 4 + 16 + 7 = 50 students, and 16 chose Green.",
+    "The percent is 16/50 * 100 = 32.",
+    "So the answer is 32%."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD02F-0003",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-02",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "stem": "The bar chart shows how 50 students answered a survey. What percent of the students chose Walk?",
+   "correct_answer": "C",
+   "explanation": "The bars add up to 4 + 15 + 28 + 3 = 50 students, and 4 chose Walk. The percent is 4/50 * 100 = 8.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 270\" width=\"340\" height=\"270\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"270\" fill=\"#ffffff\"/><path d=\"M52 226H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"230\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><path d=\"M52 191H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"195\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><path d=\"M52 156H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"160\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><path d=\"M52 121H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"125\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">15</text><path d=\"M52 86H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"90\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">20</text><path d=\"M52 51H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"55\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">25</text><path d=\"M52 16H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"20\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">30</text><path d=\"M52 16V226H326\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\"/><rect x=\"64.3\" y=\"198\" width=\"43.8\" height=\"28\" fill=\"#7c3aed\"/><text x=\"86.2\" y=\"193\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">4</text><text x=\"86.2\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">Walk</text><rect x=\"132.8\" y=\"121\" width=\"43.8\" height=\"105\" fill=\"#7c3aed\"/><text x=\"154.8\" y=\"116\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">15</text><text x=\"154.8\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">Bike</text><rect x=\"201.3\" y=\"30\" width=\"43.8\" height=\"196\" fill=\"#7c3aed\"/><text x=\"223.2\" y=\"25\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">28</text><text x=\"223.2\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">Bus</text><rect x=\"269.8\" y=\"205\" width=\"43.8\" height=\"21\" fill=\"#7c3aed\"/><text x=\"291.8\" y=\"200\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">3</text><text x=\"291.8\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">Car</text><text x=\"189\" y=\"264\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"normal\" fill=\"#1f2937\">Choice</text><text transform=\"translate(12 121.0) rotate(-90)\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1f2937\">Students</text></svg>",
+    "alt_text": "Bar chart of survey responses: Walk: 4, Bike: 15, Bus: 28, Car: 3."
+   },
+   "calculator_allowed": true,
+   "options": [
+    "A) 4%",
+    "B) 92%",
+    "C) 8%",
+    "D) 100/7%"
+   ],
+   "distractor_rationales": {
+    "A": "gave the count as if it were a percent",
+    "B": "found the percent of everyone who did not choose it",
+    "D": "compared with the tallest bar instead of the total"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-02:fig_bar_percent",
+   "hints": [
+    "What is the whole group, and how many are in the part you need?",
+    "Percent is the part divided by the whole, times one hundred.",
+    "Divide the height of the chosen bar by the total of all bars, then multiply by one hundred."
+   ],
+   "solution_steps": [
+    "The bars add up to 4 + 15 + 28 + 3 = 50 students, and 4 chose Walk.",
+    "The percent is 4/50 * 100 = 8.",
+    "So the answer is 8%."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD02F-0004",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-02",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "stem": "The bar chart shows how 200 students answered a survey. What percent of the students chose Tennis?",
+   "correct_answer": "C",
+   "explanation": "The bars add up to 6 + 34 + 150 + 10 = 200 students, and 34 chose Tennis. The percent is 34/200 * 100 = 17.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 270\" width=\"340\" height=\"270\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"270\" fill=\"#ffffff\"/><path d=\"M52 226H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"230\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><path d=\"M52 212.9H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"216.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><path d=\"M52 199.8H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"203.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">20</text><path d=\"M52 186.6H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"190.6\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">30</text><path d=\"M52 173.5H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"177.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">40</text><path d=\"M52 160.4H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"164.4\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">50</text><path d=\"M52 147.2H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"151.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">60</text><path d=\"M52 134.1H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"138.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">70</text><path d=\"M52 121H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"125\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">80</text><path d=\"M52 107.9H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"111.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">90</text><path d=\"M52 94.8H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"98.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">100</text><path d=\"M52 81.6H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"85.6\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">110</text><path d=\"M52 68.5H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"72.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">120</text><path d=\"M52 55.4H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"59.4\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">130</text><path d=\"M52 42.2H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"46.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">140</text><path d=\"M52 29.1H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"33.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">150</text><path d=\"M52 16H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"20\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">160</text><path d=\"M52 16V226H326\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\"/><rect x=\"64.3\" y=\"218.1\" width=\"43.8\" height=\"7.9\" fill=\"#7c3aed\"/><text x=\"86.2\" y=\"213.1\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">6</text><text x=\"86.2\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">Soccer</text><rect x=\"132.8\" y=\"181.4\" width=\"43.8\" height=\"44.6\" fill=\"#7c3aed\"/><text x=\"154.8\" y=\"176.4\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">34</text><text x=\"154.8\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">Tennis</text><rect x=\"201.3\" y=\"29.1\" width=\"43.8\" height=\"196.9\" fill=\"#7c3aed\"/><text x=\"223.2\" y=\"24.1\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">150</text><text x=\"223.2\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">Swim</text><rect x=\"269.8\" y=\"212.9\" width=\"43.8\" height=\"13.1\" fill=\"#7c3aed\"/><text x=\"291.8\" y=\"207.9\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">10</text><text x=\"291.8\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">Chess</text><text x=\"189\" y=\"264\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"normal\" fill=\"#1f2937\">Choice</text><text transform=\"translate(12 121.0) rotate(-90)\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1f2937\">Students</text></svg>",
+    "alt_text": "Bar chart of survey responses: Soccer: 6, Tennis: 34, Swim: 150, Chess: 10."
+   },
+   "calculator_allowed": true,
+   "options": [
+    "A) 34%",
+    "B) 83%",
+    "C) 17%",
+    "D) 68/3%"
+   ],
+   "distractor_rationales": {
+    "A": "gave the count as if it were a percent",
+    "B": "found the percent of everyone who did not choose it",
+    "D": "compared with the tallest bar instead of the total"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-02:fig_bar_percent",
+   "hints": [
+    "What is the whole group, and how many are in the part you need?",
+    "Percent is the part divided by the whole, times one hundred.",
+    "Divide the height of the chosen bar by the total of all bars, then multiply by one hundred."
+   ],
+   "solution_steps": [
+    "The bars add up to 6 + 34 + 150 + 10 = 200 students, and 34 chose Tennis.",
+    "The percent is 34/200 * 100 = 17.",
+    "So the answer is 17%."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD02F-0005",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-02",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "stem": "The bar chart shows how 200 students answered a survey. What percent of the students chose Car?",
+   "correct_answer": "A",
+   "explanation": "The bars add up to 104 + 10 + 42 + 44 = 200 students, and 44 chose Car. The percent is 44/200 * 100 = 22.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 270\" width=\"340\" height=\"270\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"270\" fill=\"#ffffff\"/><path d=\"M52 226H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"230\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><path d=\"M52 206.9H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"210.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><path d=\"M52 187.8H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"191.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">20</text><path d=\"M52 168.7H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"172.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">30</text><path d=\"M52 149.6H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"153.6\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">40</text><path d=\"M52 130.5H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"134.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">50</text><path d=\"M52 111.5H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"115.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">60</text><path d=\"M52 92.4H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"96.4\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">70</text><path d=\"M52 73.3H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"77.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">80</text><path d=\"M52 54.2H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"58.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">90</text><path d=\"M52 35.1H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"39.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">100</text><path d=\"M52 16H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"20\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">110</text><path d=\"M52 16V226H326\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\"/><rect x=\"64.3\" y=\"27.5\" width=\"43.8\" height=\"198.5\" fill=\"#7c3aed\"/><text x=\"86.2\" y=\"22.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">104</text><text x=\"86.2\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">Walk</text><rect x=\"132.8\" y=\"206.9\" width=\"43.8\" height=\"19.1\" fill=\"#7c3aed\"/><text x=\"154.8\" y=\"201.9\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">10</text><text x=\"154.8\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">Bike</text><rect x=\"201.3\" y=\"145.8\" width=\"43.8\" height=\"80.2\" fill=\"#7c3aed\"/><text x=\"223.2\" y=\"140.8\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">42</text><text x=\"223.2\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">Bus</text><rect x=\"269.8\" y=\"142\" width=\"43.8\" height=\"84\" fill=\"#7c3aed\"/><text x=\"291.8\" y=\"137\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">44</text><text x=\"291.8\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">Car</text><text x=\"189\" y=\"264\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"normal\" fill=\"#1f2937\">Choice</text><text transform=\"translate(12 121.0) rotate(-90)\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1f2937\">Students</text></svg>",
+    "alt_text": "Bar chart of survey responses: Walk: 104, Bike: 10, Bus: 42, Car: 44."
+   },
+   "calculator_allowed": true,
+   "options": [
+    "A) 22%",
+    "B) 44%",
+    "C) 78%",
+    "D) 550/13%"
+   ],
+   "distractor_rationales": {
+    "B": "gave the count as if it were a percent",
+    "C": "found the percent of everyone who did not choose it",
+    "D": "compared with the tallest bar instead of the total"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-02:fig_bar_percent",
+   "hints": [
+    "What is the whole group, and how many are in the part you need?",
+    "Percent is the part divided by the whole, times one hundred.",
+    "Divide the height of the chosen bar by the total of all bars, then multiply by one hundred."
+   ],
+   "solution_steps": [
+    "The bars add up to 104 + 10 + 42 + 44 = 200 students, and 44 chose Car.",
+    "The percent is 44/200 * 100 = 22.",
+    "So the answer is 22%."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD02F-0006",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-02",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "stem": "The bar chart shows how 25 students answered a survey. What percent of the students chose Tennis?",
+   "correct_answer": "C",
+   "explanation": "The bars add up to 11 + 9 + 3 + 2 = 25 students, and 9 chose Tennis. The percent is 9/25 * 100 = 36.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 270\" width=\"340\" height=\"270\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"270\" fill=\"#ffffff\"/><path d=\"M52 226H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"230\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><path d=\"M52 191H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"195\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><path d=\"M52 156H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"160\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><path d=\"M52 121H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"125\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><path d=\"M52 86H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"90\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">8</text><path d=\"M52 51H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"55\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><path d=\"M52 16H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"20\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">12</text><path d=\"M52 16V226H326\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\"/><rect x=\"64.3\" y=\"33.5\" width=\"43.8\" height=\"192.5\" fill=\"#7c3aed\"/><text x=\"86.2\" y=\"28.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">11</text><text x=\"86.2\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">Soccer</text><rect x=\"132.8\" y=\"68.5\" width=\"43.8\" height=\"157.5\" fill=\"#7c3aed\"/><text x=\"154.8\" y=\"63.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">9</text><text x=\"154.8\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">Tennis</text><rect x=\"201.3\" y=\"173.5\" width=\"43.8\" height=\"52.5\" fill=\"#7c3aed\"/><text x=\"223.2\" y=\"168.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">3</text><text x=\"223.2\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">Swim</text><rect x=\"269.8\" y=\"191\" width=\"43.8\" height=\"35\" fill=\"#7c3aed\"/><text x=\"291.8\" y=\"186\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">2</text><text x=\"291.8\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">Chess</text><text x=\"189\" y=\"264\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"normal\" fill=\"#1f2937\">Choice</text><text transform=\"translate(12 121.0) rotate(-90)\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1f2937\">Students</text></svg>",
+    "alt_text": "Bar chart of survey responses: Soccer: 11, Tennis: 9, Swim: 3, Chess: 2."
+   },
+   "calculator_allowed": true,
+   "options": [
+    "A) 9%",
+    "B) 64%",
+    "C) 36%",
+    "D) 900/11%"
+   ],
+   "distractor_rationales": {
+    "A": "gave the count as if it were a percent",
+    "B": "found the percent of everyone who did not choose it",
+    "D": "compared with the tallest bar instead of the total"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-02:fig_bar_percent",
+   "hints": [
+    "What is the whole group, and how many are in the part you need?",
+    "Percent is the part divided by the whole, times one hundred.",
+    "Divide the height of the chosen bar by the total of all bars, then multiply by one hundred."
+   ],
+   "solution_steps": [
+    "The bars add up to 11 + 9 + 3 + 2 = 25 students, and 9 chose Tennis.",
+    "The percent is 9/25 * 100 = 36.",
+    "So the answer is 36%."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD03F-0001",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-03",
+   "difficulty_initial": 2,
+   "answer_type": "student_produced_response",
+   "stem": "The bar chart shows the number of books read last month by each student in a club. What is the median number of books read?",
+   "correct_answer": "3",
+   "explanation": "The bars add up to 5 + 9 + 9 + 6 + 7 + 3 + 6 = 45 students. With 45 values, the median is the value in position 23 when the values are listed in order. Counting up through the bars shows that value is 3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 270\" width=\"340\" height=\"270\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"270\" fill=\"#ffffff\"/><path d=\"M52 226H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"230\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><path d=\"M52 184H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"188\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><path d=\"M52 142H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"146\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><path d=\"M52 100H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"104\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><path d=\"M52 58H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"62\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">8</text><path d=\"M52 16H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"20\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><path d=\"M52 16V226H326\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\"/><rect x=\"59\" y=\"121\" width=\"25.1\" height=\"105\" fill=\"#7c3aed\"/><text x=\"71.6\" y=\"116\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">5</text><text x=\"71.6\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><rect x=\"98.2\" y=\"37\" width=\"25.1\" height=\"189\" fill=\"#7c3aed\"/><text x=\"110.7\" y=\"32\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">9</text><text x=\"110.7\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><rect x=\"137.3\" y=\"37\" width=\"25.1\" height=\"189\" fill=\"#7c3aed\"/><text x=\"149.9\" y=\"32\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">9</text><text x=\"149.9\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><rect x=\"176.5\" y=\"100\" width=\"25.1\" height=\"126\" fill=\"#7c3aed\"/><text x=\"189\" y=\"95\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">6</text><text x=\"189\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><rect x=\"215.6\" y=\"79\" width=\"25.1\" height=\"147\" fill=\"#7c3aed\"/><text x=\"228.1\" y=\"74\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">7</text><text x=\"228.1\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><rect x=\"254.8\" y=\"163\" width=\"25.1\" height=\"63\" fill=\"#7c3aed\"/><text x=\"267.3\" y=\"158\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">3</text><text x=\"267.3\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><rect x=\"293.9\" y=\"100\" width=\"25.1\" height=\"126\" fill=\"#7c3aed\"/><text x=\"306.4\" y=\"95\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">6</text><text x=\"306.4\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">7</text><text x=\"189\" y=\"264\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"normal\" fill=\"#1f2937\">Books read</text><text transform=\"translate(12 121.0) rotate(-90)\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1f2937\">Students</text></svg>",
+    "alt_text": "Bar chart of the number of students for each number of books read, from 1 to 7: 1 book: 5 students, 2 books: 9 students, 3 books: 9 students, 4 books: 6 students, 5 books: 7 students, 6 books: 3 students, 7 books: 6 students."
+   },
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "3",
+    "3.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-03:fig_bar_median",
+   "hints": [
+    "How many values are there altogether, and what position is in the middle once they are in order?",
+    "Add up the bars to get the count, find the middle position, then count through the bars in order until you reach it.",
+    "Total the bar heights, locate the middle position, and add bars from the left until the running total reaches that position."
+   ],
+   "solution_steps": [
+    "The bars add up to 5 + 9 + 9 + 6 + 7 + 3 + 6 = 45 students.",
+    "With 45 values, the median is the value in position 23 when the values are listed in order.",
+    "Counting up through the bars shows that value is 3."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD03F-0002",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-03",
+   "difficulty_initial": 2,
+   "answer_type": "student_produced_response",
+   "stem": "The bar chart shows the number of books read last month by each student in a club. What is the median number of books read?",
+   "correct_answer": "3",
+   "explanation": "The bars add up to 2 + 7 + 9 + 1 + 2 = 21 students. With 21 values, the median is the value in position 11 when the values are listed in order. Counting up through the bars shows that value is 3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 270\" width=\"340\" height=\"270\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"270\" fill=\"#ffffff\"/><path d=\"M52 226H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"230\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><path d=\"M52 184H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"188\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><path d=\"M52 142H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"146\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><path d=\"M52 100H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"104\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><path d=\"M52 58H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"62\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">8</text><path d=\"M52 16H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"20\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><path d=\"M52 16V226H326\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\"/><rect x=\"61.9\" y=\"184\" width=\"35.1\" height=\"42\" fill=\"#7c3aed\"/><text x=\"79.4\" y=\"179\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">2</text><text x=\"79.4\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><rect x=\"116.7\" y=\"79\" width=\"35.1\" height=\"147\" fill=\"#7c3aed\"/><text x=\"134.2\" y=\"74\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">7</text><text x=\"134.2\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><rect x=\"171.5\" y=\"37\" width=\"35.1\" height=\"189\" fill=\"#7c3aed\"/><text x=\"189\" y=\"32\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">9</text><text x=\"189\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><rect x=\"226.3\" y=\"205\" width=\"35.1\" height=\"21\" fill=\"#7c3aed\"/><text x=\"243.8\" y=\"200\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">1</text><text x=\"243.8\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><rect x=\"281.1\" y=\"184\" width=\"35.1\" height=\"42\" fill=\"#7c3aed\"/><text x=\"298.6\" y=\"179\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">2</text><text x=\"298.6\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"189\" y=\"264\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"normal\" fill=\"#1f2937\">Books read</text><text transform=\"translate(12 121.0) rotate(-90)\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1f2937\">Students</text></svg>",
+    "alt_text": "Bar chart of the number of students for each number of books read, from 1 to 5: 1 book: 2 students, 2 books: 7 students, 3 books: 9 students, 4 books: 1 students, 5 books: 2 students."
+   },
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "3",
+    "3.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-03:fig_bar_median",
+   "hints": [
+    "How many values are there altogether, and what position is in the middle once they are in order?",
+    "Add up the bars to get the count, find the middle position, then count through the bars in order until you reach it.",
+    "Total the bar heights, locate the middle position, and add bars from the left until the running total reaches that position."
+   ],
+   "solution_steps": [
+    "The bars add up to 2 + 7 + 9 + 1 + 2 = 21 students.",
+    "With 21 values, the median is the value in position 11 when the values are listed in order.",
+    "Counting up through the bars shows that value is 3."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD03F-0003",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-03",
+   "difficulty_initial": 2,
+   "answer_type": "student_produced_response",
+   "stem": "The bar chart shows the number of books read last month by each student in a club. What is the median number of books read?",
+   "correct_answer": "4",
+   "explanation": "The bars add up to 2 + 4 + 1 + 7 + 6 + 7 = 27 students. With 27 values, the median is the value in position 14 when the values are listed in order. Counting up through the bars shows that value is 4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 270\" width=\"340\" height=\"270\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"270\" fill=\"#ffffff\"/><path d=\"M52 226H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"230\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><path d=\"M52 199.8H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"203.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><path d=\"M52 173.5H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"177.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><path d=\"M52 147.2H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"151.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><path d=\"M52 121H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"125\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><path d=\"M52 94.8H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"98.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><path d=\"M52 68.5H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"72.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><path d=\"M52 42.2H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"46.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">7</text><path d=\"M52 16H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"20\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">8</text><path d=\"M52 16V226H326\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\"/><rect x=\"60.2\" y=\"173.5\" width=\"29.2\" height=\"52.5\" fill=\"#7c3aed\"/><text x=\"74.8\" y=\"168.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">2</text><text x=\"74.8\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><rect x=\"105.9\" y=\"121\" width=\"29.2\" height=\"105\" fill=\"#7c3aed\"/><text x=\"120.5\" y=\"116\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">4</text><text x=\"120.5\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><rect x=\"151.6\" y=\"199.8\" width=\"29.2\" height=\"26.2\" fill=\"#7c3aed\"/><text x=\"166.2\" y=\"194.8\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">1</text><text x=\"166.2\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><rect x=\"197.2\" y=\"42.2\" width=\"29.2\" height=\"183.8\" fill=\"#7c3aed\"/><text x=\"211.8\" y=\"37.2\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">7</text><text x=\"211.8\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><rect x=\"242.9\" y=\"68.5\" width=\"29.2\" height=\"157.5\" fill=\"#7c3aed\"/><text x=\"257.5\" y=\"63.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">6</text><text x=\"257.5\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><rect x=\"288.6\" y=\"42.2\" width=\"29.2\" height=\"183.8\" fill=\"#7c3aed\"/><text x=\"303.2\" y=\"37.2\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">7</text><text x=\"303.2\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"189\" y=\"264\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"normal\" fill=\"#1f2937\">Books read</text><text transform=\"translate(12 121.0) rotate(-90)\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1f2937\">Students</text></svg>",
+    "alt_text": "Bar chart of the number of students for each number of books read, from 1 to 6: 1 book: 2 students, 2 books: 4 students, 3 books: 1 students, 4 books: 7 students, 5 books: 6 students, 6 books: 7 students."
+   },
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "4",
+    "4.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-03:fig_bar_median",
+   "hints": [
+    "How many values are there altogether, and what position is in the middle once they are in order?",
+    "Add up the bars to get the count, find the middle position, then count through the bars in order until you reach it.",
+    "Total the bar heights, locate the middle position, and add bars from the left until the running total reaches that position."
+   ],
+   "solution_steps": [
+    "The bars add up to 2 + 4 + 1 + 7 + 6 + 7 = 27 students.",
+    "With 27 values, the median is the value in position 14 when the values are listed in order.",
+    "Counting up through the bars shows that value is 4."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD03F-0004",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-03",
+   "difficulty_initial": 2,
+   "answer_type": "student_produced_response",
+   "stem": "The bar chart shows the number of books read last month by each student in a club. What is the median number of books read?",
+   "correct_answer": "3",
+   "explanation": "The bars add up to 6 + 1 + 8 + 7 + 1 = 23 students. With 23 values, the median is the value in position 12 when the values are listed in order. Counting up through the bars shows that value is 3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 270\" width=\"340\" height=\"270\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"270\" fill=\"#ffffff\"/><path d=\"M52 226H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"230\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><path d=\"M52 202.7H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"206.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><path d=\"M52 179.3H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"183.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><path d=\"M52 156H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"160\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><path d=\"M52 132.7H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"136.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><path d=\"M52 109.3H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"113.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><path d=\"M52 86H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"90\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><path d=\"M52 62.7H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"66.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">7</text><path d=\"M52 39.3H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"43.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">8</text><path d=\"M52 16H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"20\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">9</text><path d=\"M52 16V226H326\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\"/><rect x=\"61.9\" y=\"86\" width=\"35.1\" height=\"140\" fill=\"#7c3aed\"/><text x=\"79.4\" y=\"81\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">6</text><text x=\"79.4\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><rect x=\"116.7\" y=\"202.7\" width=\"35.1\" height=\"23.3\" fill=\"#7c3aed\"/><text x=\"134.2\" y=\"197.7\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">1</text><text x=\"134.2\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><rect x=\"171.5\" y=\"39.3\" width=\"35.1\" height=\"186.7\" fill=\"#7c3aed\"/><text x=\"189\" y=\"34.3\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">8</text><text x=\"189\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><rect x=\"226.3\" y=\"62.7\" width=\"35.1\" height=\"163.3\" fill=\"#7c3aed\"/><text x=\"243.8\" y=\"57.7\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">7</text><text x=\"243.8\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><rect x=\"281.1\" y=\"202.7\" width=\"35.1\" height=\"23.3\" fill=\"#7c3aed\"/><text x=\"298.6\" y=\"197.7\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">1</text><text x=\"298.6\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"189\" y=\"264\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"normal\" fill=\"#1f2937\">Books read</text><text transform=\"translate(12 121.0) rotate(-90)\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1f2937\">Students</text></svg>",
+    "alt_text": "Bar chart of the number of students for each number of books read, from 1 to 5: 1 book: 6 students, 2 books: 1 students, 3 books: 8 students, 4 books: 7 students, 5 books: 1 students."
+   },
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "3",
+    "3.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-03:fig_bar_median",
+   "hints": [
+    "How many values are there altogether, and what position is in the middle once they are in order?",
+    "Add up the bars to get the count, find the middle position, then count through the bars in order until you reach it.",
+    "Total the bar heights, locate the middle position, and add bars from the left until the running total reaches that position."
+   ],
+   "solution_steps": [
+    "The bars add up to 6 + 1 + 8 + 7 + 1 = 23 students.",
+    "With 23 values, the median is the value in position 12 when the values are listed in order.",
+    "Counting up through the bars shows that value is 3."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD03F-0005",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-03",
+   "difficulty_initial": 3,
+   "answer_type": "student_produced_response",
+   "stem": "The bar chart shows the quiz scores of the students in a class. What is the mean score?",
+   "correct_answer": "3",
+   "explanation": "The number of students is 3 + 8 + 5 + 7 + 2 + 1 = 26. The sum of the scores is 1(3) + 2(8) + 3(5) + 4(7) + 5(2) + 6(1) = 78. The mean is 78/26 = 3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 270\" width=\"340\" height=\"270\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"270\" fill=\"#ffffff\"/><path d=\"M52 226H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"230\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><path d=\"M52 202.7H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"206.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><path d=\"M52 179.3H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"183.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><path d=\"M52 156H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"160\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><path d=\"M52 132.7H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"136.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><path d=\"M52 109.3H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"113.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><path d=\"M52 86H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"90\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><path d=\"M52 62.7H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"66.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">7</text><path d=\"M52 39.3H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"43.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">8</text><path d=\"M52 16H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"20\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">9</text><path d=\"M52 16V226H326\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\"/><rect x=\"60.2\" y=\"156\" width=\"29.2\" height=\"70\" fill=\"#7c3aed\"/><text x=\"74.8\" y=\"151\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">3</text><text x=\"74.8\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><rect x=\"105.9\" y=\"39.3\" width=\"29.2\" height=\"186.7\" fill=\"#7c3aed\"/><text x=\"120.5\" y=\"34.3\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">8</text><text x=\"120.5\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><rect x=\"151.6\" y=\"109.3\" width=\"29.2\" height=\"116.7\" fill=\"#7c3aed\"/><text x=\"166.2\" y=\"104.3\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">5</text><text x=\"166.2\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><rect x=\"197.2\" y=\"62.7\" width=\"29.2\" height=\"163.3\" fill=\"#7c3aed\"/><text x=\"211.8\" y=\"57.7\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">7</text><text x=\"211.8\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><rect x=\"242.9\" y=\"179.3\" width=\"29.2\" height=\"46.7\" fill=\"#7c3aed\"/><text x=\"257.5\" y=\"174.3\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">2</text><text x=\"257.5\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><rect x=\"288.6\" y=\"202.7\" width=\"29.2\" height=\"23.3\" fill=\"#7c3aed\"/><text x=\"303.2\" y=\"197.7\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">1</text><text x=\"303.2\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"189\" y=\"264\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"normal\" fill=\"#1f2937\">Quiz score</text><text transform=\"translate(12 121.0) rotate(-90)\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1f2937\">Students</text></svg>",
+    "alt_text": "Bar chart of the number of students for each score from 1 to 6: score 1: 3 students, score 2: 8 students, score 3: 5 students, score 4: 7 students, score 5: 2 students, score 6: 1 students."
+   },
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "3",
+    "3.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-03:fig_bar_mean",
+   "hints": [
+    "What would you add up, and what would you divide by, to find an average from a bar chart?",
+    "Multiply each score by the height of its bar, add those products, and divide by the total number of students.",
+    "Find the total number of students first, then the total of all the scores, then divide."
+   ],
+   "solution_steps": [
+    "The number of students is 3 + 8 + 5 + 7 + 2 + 1 = 26.",
+    "The sum of the scores is 1(3) + 2(8) + 3(5) + 4(7) + 5(2) + 6(1) = 78.",
+    "The mean is 78/26 = 3."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD03F-0006",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-03",
+   "difficulty_initial": 2,
+   "answer_type": "student_produced_response",
+   "stem": "The bar chart shows the number of books read last month by each student in a club. What is the median number of books read?",
+   "correct_answer": "3",
+   "explanation": "The bars add up to 8 + 7 + 5 + 7 + 3 + 4 = 34 students. With 34 values, the median is the average of the values in positions 17 and 18 when the values are listed in order. Counting up through the bars shows that value is 3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 270\" width=\"340\" height=\"270\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"270\" fill=\"#ffffff\"/><path d=\"M52 226H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"230\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><path d=\"M52 202.7H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"206.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><path d=\"M52 179.3H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"183.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><path d=\"M52 156H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"160\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><path d=\"M52 132.7H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"136.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><path d=\"M52 109.3H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"113.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><path d=\"M52 86H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"90\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><path d=\"M52 62.7H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"66.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">7</text><path d=\"M52 39.3H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"43.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">8</text><path d=\"M52 16H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"20\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">9</text><path d=\"M52 16V226H326\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\"/><rect x=\"60.2\" y=\"39.3\" width=\"29.2\" height=\"186.7\" fill=\"#7c3aed\"/><text x=\"74.8\" y=\"34.3\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">8</text><text x=\"74.8\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><rect x=\"105.9\" y=\"62.7\" width=\"29.2\" height=\"163.3\" fill=\"#7c3aed\"/><text x=\"120.5\" y=\"57.7\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">7</text><text x=\"120.5\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><rect x=\"151.6\" y=\"109.3\" width=\"29.2\" height=\"116.7\" fill=\"#7c3aed\"/><text x=\"166.2\" y=\"104.3\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">5</text><text x=\"166.2\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><rect x=\"197.2\" y=\"62.7\" width=\"29.2\" height=\"163.3\" fill=\"#7c3aed\"/><text x=\"211.8\" y=\"57.7\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">7</text><text x=\"211.8\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><rect x=\"242.9\" y=\"156\" width=\"29.2\" height=\"70\" fill=\"#7c3aed\"/><text x=\"257.5\" y=\"151\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">3</text><text x=\"257.5\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><rect x=\"288.6\" y=\"132.7\" width=\"29.2\" height=\"93.3\" fill=\"#7c3aed\"/><text x=\"303.2\" y=\"127.7\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">4</text><text x=\"303.2\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"189\" y=\"264\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"normal\" fill=\"#1f2937\">Books read</text><text transform=\"translate(12 121.0) rotate(-90)\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1f2937\">Students</text></svg>",
+    "alt_text": "Bar chart of the number of students for each number of books read, from 1 to 6: 1 book: 8 students, 2 books: 7 students, 3 books: 5 students, 4 books: 7 students, 5 books: 3 students, 6 books: 4 students."
+   },
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "3",
+    "3.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-03:fig_bar_median",
+   "hints": [
+    "How many values are there altogether, and what position is in the middle once they are in order?",
+    "Add up the bars to get the count, find the middle position, then count through the bars in order until you reach it.",
+    "Total the bar heights, locate the middle position, and add bars from the left until the running total reaches that position."
+   ],
+   "solution_steps": [
+    "The bars add up to 8 + 7 + 5 + 7 + 3 + 4 = 34 students.",
+    "With 34 values, the median is the average of the values in positions 17 and 18 when the values are listed in order.",
+    "Counting up through the bars shows that value is 3."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD03F-0007",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-03",
+   "difficulty_initial": 3,
+   "answer_type": "student_produced_response",
+   "stem": "The bar chart shows the quiz scores of the students in a class. What is the mean score?",
+   "correct_answer": "4",
+   "explanation": "The number of students is 1 + 1 + 6 + 1 + 7 + 2 = 18. The sum of the scores is 1(1) + 2(1) + 3(6) + 4(1) + 5(7) + 6(2) = 72. The mean is 72/18 = 4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 270\" width=\"340\" height=\"270\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"270\" fill=\"#ffffff\"/><path d=\"M52 226H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"230\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><path d=\"M52 199.8H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"203.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><path d=\"M52 173.5H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"177.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><path d=\"M52 147.2H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"151.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><path d=\"M52 121H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"125\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><path d=\"M52 94.8H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"98.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><path d=\"M52 68.5H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"72.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><path d=\"M52 42.2H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"46.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">7</text><path d=\"M52 16H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"20\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">8</text><path d=\"M52 16V226H326\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\"/><rect x=\"60.2\" y=\"199.8\" width=\"29.2\" height=\"26.2\" fill=\"#7c3aed\"/><text x=\"74.8\" y=\"194.8\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">1</text><text x=\"74.8\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><rect x=\"105.9\" y=\"199.8\" width=\"29.2\" height=\"26.2\" fill=\"#7c3aed\"/><text x=\"120.5\" y=\"194.8\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">1</text><text x=\"120.5\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><rect x=\"151.6\" y=\"68.5\" width=\"29.2\" height=\"157.5\" fill=\"#7c3aed\"/><text x=\"166.2\" y=\"63.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">6</text><text x=\"166.2\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><rect x=\"197.2\" y=\"199.8\" width=\"29.2\" height=\"26.2\" fill=\"#7c3aed\"/><text x=\"211.8\" y=\"194.8\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">1</text><text x=\"211.8\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><rect x=\"242.9\" y=\"42.2\" width=\"29.2\" height=\"183.8\" fill=\"#7c3aed\"/><text x=\"257.5\" y=\"37.2\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">7</text><text x=\"257.5\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><rect x=\"288.6\" y=\"173.5\" width=\"29.2\" height=\"52.5\" fill=\"#7c3aed\"/><text x=\"303.2\" y=\"168.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">2</text><text x=\"303.2\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"189\" y=\"264\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"normal\" fill=\"#1f2937\">Quiz score</text><text transform=\"translate(12 121.0) rotate(-90)\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1f2937\">Students</text></svg>",
+    "alt_text": "Bar chart of the number of students for each score from 1 to 6: score 1: 1 students, score 2: 1 students, score 3: 6 students, score 4: 1 students, score 5: 7 students, score 6: 2 students."
+   },
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "4",
+    "4.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-03:fig_bar_mean",
+   "hints": [
+    "What would you add up, and what would you divide by, to find an average from a bar chart?",
+    "Multiply each score by the height of its bar, add those products, and divide by the total number of students.",
+    "Find the total number of students first, then the total of all the scores, then divide."
+   ],
+   "solution_steps": [
+    "The number of students is 1 + 1 + 6 + 1 + 7 + 2 = 18.",
+    "The sum of the scores is 1(1) + 2(1) + 3(6) + 4(1) + 5(7) + 6(2) = 72.",
+    "The mean is 72/18 = 4."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD03F-0008",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-03",
+   "difficulty_initial": 2,
+   "answer_type": "student_produced_response",
+   "stem": "The bar chart shows the number of books read last month by each student in a club. What is the median number of books read?",
+   "correct_answer": "3",
+   "explanation": "The bars add up to 4 + 9 + 6 + 6 + 2 + 8 + 2 = 37 students. With 37 values, the median is the value in position 19 when the values are listed in order. Counting up through the bars shows that value is 3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 270\" width=\"340\" height=\"270\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"270\" fill=\"#ffffff\"/><path d=\"M52 226H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"230\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><path d=\"M52 184H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"188\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><path d=\"M52 142H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"146\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><path d=\"M52 100H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"104\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><path d=\"M52 58H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"62\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">8</text><path d=\"M52 16H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"20\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><path d=\"M52 16V226H326\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\"/><rect x=\"59\" y=\"142\" width=\"25.1\" height=\"84\" fill=\"#7c3aed\"/><text x=\"71.6\" y=\"137\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">4</text><text x=\"71.6\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><rect x=\"98.2\" y=\"37\" width=\"25.1\" height=\"189\" fill=\"#7c3aed\"/><text x=\"110.7\" y=\"32\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">9</text><text x=\"110.7\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><rect x=\"137.3\" y=\"100\" width=\"25.1\" height=\"126\" fill=\"#7c3aed\"/><text x=\"149.9\" y=\"95\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">6</text><text x=\"149.9\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><rect x=\"176.5\" y=\"100\" width=\"25.1\" height=\"126\" fill=\"#7c3aed\"/><text x=\"189\" y=\"95\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">6</text><text x=\"189\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><rect x=\"215.6\" y=\"184\" width=\"25.1\" height=\"42\" fill=\"#7c3aed\"/><text x=\"228.1\" y=\"179\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">2</text><text x=\"228.1\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><rect x=\"254.8\" y=\"58\" width=\"25.1\" height=\"168\" fill=\"#7c3aed\"/><text x=\"267.3\" y=\"53\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">8</text><text x=\"267.3\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><rect x=\"293.9\" y=\"184\" width=\"25.1\" height=\"42\" fill=\"#7c3aed\"/><text x=\"306.4\" y=\"179\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">2</text><text x=\"306.4\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">7</text><text x=\"189\" y=\"264\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"normal\" fill=\"#1f2937\">Books read</text><text transform=\"translate(12 121.0) rotate(-90)\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1f2937\">Students</text></svg>",
+    "alt_text": "Bar chart of the number of students for each number of books read, from 1 to 7: 1 book: 4 students, 2 books: 9 students, 3 books: 6 students, 4 books: 6 students, 5 books: 2 students, 6 books: 8 students, 7 books: 2 students."
+   },
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "3",
+    "3.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-03:fig_bar_median",
+   "hints": [
+    "How many values are there altogether, and what position is in the middle once they are in order?",
+    "Add up the bars to get the count, find the middle position, then count through the bars in order until you reach it.",
+    "Total the bar heights, locate the middle position, and add bars from the left until the running total reaches that position."
+   ],
+   "solution_steps": [
+    "The bars add up to 4 + 9 + 6 + 6 + 2 + 8 + 2 = 37 students.",
+    "With 37 values, the median is the value in position 19 when the values are listed in order.",
+    "Counting up through the bars shows that value is 3."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD03F-0009",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-03",
+   "difficulty_initial": 2,
+   "answer_type": "student_produced_response",
+   "stem": "The bar chart shows the number of books read last month by each student in a club. What is the median number of books read?",
+   "correct_answer": "3",
+   "explanation": "The bars add up to 9 + 5 + 4 + 9 + 5 + 3 = 35 students. With 35 values, the median is the value in position 18 when the values are listed in order. Counting up through the bars shows that value is 3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 270\" width=\"340\" height=\"270\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"270\" fill=\"#ffffff\"/><path d=\"M52 226H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"230\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><path d=\"M52 184H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"188\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><path d=\"M52 142H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"146\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><path d=\"M52 100H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"104\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><path d=\"M52 58H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"62\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">8</text><path d=\"M52 16H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"20\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><path d=\"M52 16V226H326\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\"/><rect x=\"60.2\" y=\"37\" width=\"29.2\" height=\"189\" fill=\"#7c3aed\"/><text x=\"74.8\" y=\"32\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">9</text><text x=\"74.8\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><rect x=\"105.9\" y=\"121\" width=\"29.2\" height=\"105\" fill=\"#7c3aed\"/><text x=\"120.5\" y=\"116\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">5</text><text x=\"120.5\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><rect x=\"151.6\" y=\"142\" width=\"29.2\" height=\"84\" fill=\"#7c3aed\"/><text x=\"166.2\" y=\"137\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">4</text><text x=\"166.2\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><rect x=\"197.2\" y=\"37\" width=\"29.2\" height=\"189\" fill=\"#7c3aed\"/><text x=\"211.8\" y=\"32\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">9</text><text x=\"211.8\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><rect x=\"242.9\" y=\"121\" width=\"29.2\" height=\"105\" fill=\"#7c3aed\"/><text x=\"257.5\" y=\"116\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">5</text><text x=\"257.5\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><rect x=\"288.6\" y=\"163\" width=\"29.2\" height=\"63\" fill=\"#7c3aed\"/><text x=\"303.2\" y=\"158\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">3</text><text x=\"303.2\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"189\" y=\"264\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"normal\" fill=\"#1f2937\">Books read</text><text transform=\"translate(12 121.0) rotate(-90)\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1f2937\">Students</text></svg>",
+    "alt_text": "Bar chart of the number of students for each number of books read, from 1 to 6: 1 book: 9 students, 2 books: 5 students, 3 books: 4 students, 4 books: 9 students, 5 books: 5 students, 6 books: 3 students."
+   },
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "3",
+    "3.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-03:fig_bar_median",
+   "hints": [
+    "How many values are there altogether, and what position is in the middle once they are in order?",
+    "Add up the bars to get the count, find the middle position, then count through the bars in order until you reach it.",
+    "Total the bar heights, locate the middle position, and add bars from the left until the running total reaches that position."
+   ],
+   "solution_steps": [
+    "The bars add up to 9 + 5 + 4 + 9 + 5 + 3 = 35 students.",
+    "With 35 values, the median is the value in position 18 when the values are listed in order.",
+    "Counting up through the bars shows that value is 3."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD03F-0010",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-03",
+   "difficulty_initial": 3,
+   "answer_type": "student_produced_response",
+   "stem": "The bar chart shows the quiz scores of the students in a class. What is the mean score?",
+   "correct_answer": "3",
+   "explanation": "The number of students is 4 + 6 + 6 + 2 + 6 = 24. The sum of the scores is 1(4) + 2(6) + 3(6) + 4(2) + 5(6) = 72. The mean is 72/24 = 3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 270\" width=\"340\" height=\"270\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"270\" fill=\"#ffffff\"/><path d=\"M52 226H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"230\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><path d=\"M52 196H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"200\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><path d=\"M52 166H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"170\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><path d=\"M52 136H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"140\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><path d=\"M52 106H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"110\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><path d=\"M52 76H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"80\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><path d=\"M52 46H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"50\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><path d=\"M52 16H326\" stroke=\"#e5e7eb\"/><text x=\"46\" y=\"20\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">7</text><path d=\"M52 16V226H326\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\"/><rect x=\"61.9\" y=\"106\" width=\"35.1\" height=\"120\" fill=\"#7c3aed\"/><text x=\"79.4\" y=\"101\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">4</text><text x=\"79.4\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><rect x=\"116.7\" y=\"46\" width=\"35.1\" height=\"180\" fill=\"#7c3aed\"/><text x=\"134.2\" y=\"41\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">6</text><text x=\"134.2\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><rect x=\"171.5\" y=\"46\" width=\"35.1\" height=\"180\" fill=\"#7c3aed\"/><text x=\"189\" y=\"41\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">6</text><text x=\"189\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><rect x=\"226.3\" y=\"166\" width=\"35.1\" height=\"60\" fill=\"#7c3aed\"/><text x=\"243.8\" y=\"161\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">2</text><text x=\"243.8\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><rect x=\"281.1\" y=\"46\" width=\"35.1\" height=\"180\" fill=\"#7c3aed\"/><text x=\"298.6\" y=\"41\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">6</text><text x=\"298.6\" y=\"241\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"189\" y=\"264\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"normal\" fill=\"#1f2937\">Quiz score</text><text transform=\"translate(12 121.0) rotate(-90)\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1f2937\">Students</text></svg>",
+    "alt_text": "Bar chart of the number of students for each score from 1 to 5: score 1: 4 students, score 2: 6 students, score 3: 6 students, score 4: 2 students, score 5: 6 students."
+   },
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "3",
+    "3.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-03:fig_bar_mean",
+   "hints": [
+    "What would you add up, and what would you divide by, to find an average from a bar chart?",
+    "Multiply each score by the height of its bar, add those products, and divide by the total number of students.",
+    "Find the total number of students first, then the total of all the scores, then divide."
+   ],
+   "solution_steps": [
+    "The number of students is 4 + 6 + 6 + 2 + 6 = 24.",
+    "The sum of the scores is 1(4) + 2(6) + 3(6) + 4(2) + 5(6) = 72.",
+    "The mean is 72/24 = 3."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD04F-0001",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 3,
+   "answer_type": "student_produced_response",
+   "stem": "The scatterplot shows the height of a seedling for different values of the weeks since planting, and a line of best fit. Based on the line of best fit, what is the predicted height of a seedling when the weeks since planting is 13?",
+   "correct_answer": "66",
+   "explanation": "The line of best fit passes through (2, 11) and (8, 41), so its slope is (41 - 11)/(8 - 2) = 5. Going from x = 8 to x = 13 adds 5(5) = 25, so the prediction is 41 + 25 = 66.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" width=\"340\" height=\"300\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"300\" fill=\"#ffffff\"/><clipPath id=\"c\"><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\"/></clipPath><path d=\"M40 14V270M80.9 14V270M121.7 14V270M162.6 14V270M203.4 14V270M244.3 14V270M285.1 14V270M326 14V270M40 270H326M40 233.4H326M40 196.9H326M40 160.3H326M40 123.7H326M40 87.1H326M40 50.6H326M40 14H326\" stroke=\"#e5e7eb\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"80.9\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"121.7\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"162.6\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"203.4\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">8</text><text x=\"244.3\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><text x=\"285.1\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">12</text><text x=\"326\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">14</text><text x=\"35\" y=\"273.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"35\" y=\"236.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><text x=\"35\" y=\"200.4\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">20</text><text x=\"35\" y=\"163.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">30</text><text x=\"35\" y=\"127.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">40</text><text x=\"35\" y=\"90.6\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">50</text><text x=\"35\" y=\"54.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">60</text><text x=\"35\" y=\"17.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">70</text><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\" fill=\"none\" stroke=\"#374151\" stroke-width=\"1\"/><path d=\"M40 14V270\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M40 270H326\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"318\" y=\"265\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">x</text><text x=\"47\" y=\"28\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">y</text><g clip-path=\"url(#c)\"><path d=\"M40 266.3L326 10.3\" stroke=\"#6d28d9\" stroke-width=\"3\" fill=\"none\"/></g><circle cx=\"60.4\" cy=\"248.1\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"80.9\" cy=\"229.8\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"101.3\" cy=\"204.2\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"121.7\" cy=\"193.2\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"142.1\" cy=\"174.9\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"162.6\" cy=\"167.6\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"183\" cy=\"149.3\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"203.4\" cy=\"112.7\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"80.9\" cy=\"229.8\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"88.9\" y=\"221.8\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(2, 11)</text><circle cx=\"203.4\" cy=\"120.1\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"211.4\" y=\"112.1\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(8, 41)</text></svg>",
+    "alt_text": "A scatterplot of height of a seedling (vertical) against weeks since planting (horizontal) with eight points rising to the right. A line of best fit is drawn through the labelled points (2, 11) and (8, 41)."
+   },
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "66",
+    "66.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:fig_scatter_predict",
+   "hints": [
+    "Which two points on the line can you read exactly, and how fast does the line rise?",
+    "Find the slope of the line of best fit from its two labelled points, then extend the line to the requested value.",
+    "Divide the change in the labelled y-values by the change in the labelled x-values, then multiply by the extra distance in x and add to a labelled y-value."
+   ],
+   "solution_steps": [
+    "The line of best fit passes through (2, 11) and (8, 41), so its slope is (41 - 11)/(8 - 2) = 5.",
+    "Going from x = 8 to x = 13 adds 5(5) = 25, so the prediction is 41 + 25 = 66."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD04F-0002",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 3,
+   "answer_type": "student_produced_response",
+   "stem": "The scatterplot shows the score on a skills test for different values of the hours of practice per week, and a line of best fit. Based on the line of best fit, what is the predicted score on a skills test when the hours of practice per week is 12?",
+   "correct_answer": "73",
+   "explanation": "The line of best fit passes through (2, 13) and (8, 49), so its slope is (49 - 13)/(8 - 2) = 6. Going from x = 8 to x = 12 adds 6(4) = 24, so the prediction is 49 + 24 = 73.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" width=\"340\" height=\"300\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"300\" fill=\"#ffffff\"/><clipPath id=\"c\"><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\"/></clipPath><path d=\"M40 14V270M80.9 14V270M121.7 14V270M162.6 14V270M203.4 14V270M244.3 14V270M285.1 14V270M326 14V270M40 270H326M40 241.6H326M40 213.1H326M40 184.7H326M40 156.2H326M40 127.8H326M40 99.3H326M40 70.9H326M40 42.4H326M40 14H326\" stroke=\"#e5e7eb\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"80.9\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"121.7\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"162.6\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"203.4\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">8</text><text x=\"244.3\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><text x=\"285.1\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">12</text><text x=\"326\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">14</text><text x=\"35\" y=\"273.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"35\" y=\"245.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><text x=\"35\" y=\"216.6\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">20</text><text x=\"35\" y=\"188.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">30</text><text x=\"35\" y=\"159.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">40</text><text x=\"35\" y=\"131.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">50</text><text x=\"35\" y=\"102.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">60</text><text x=\"35\" y=\"74.4\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">70</text><text x=\"35\" y=\"45.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">80</text><text x=\"35\" y=\"17.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">90</text><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\" fill=\"none\" stroke=\"#374151\" stroke-width=\"1\"/><path d=\"M40 14V270\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M40 270H326\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"318\" y=\"265\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">x</text><text x=\"47\" y=\"28\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">y</text><g clip-path=\"url(#c)\"><path d=\"M40 267.2L326 28.2\" stroke=\"#6d28d9\" stroke-width=\"3\" fill=\"none\"/></g><circle cx=\"60.4\" cy=\"250.1\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"80.9\" cy=\"241.6\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"101.3\" cy=\"224.5\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"121.7\" cy=\"207.4\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"142.1\" cy=\"190.4\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"162.6\" cy=\"173.3\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"183\" cy=\"147.7\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"203.4\" cy=\"130.6\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"80.9\" cy=\"233\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"88.9\" y=\"225\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(2, 13)</text><circle cx=\"203.4\" cy=\"130.6\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"211.4\" y=\"122.6\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(8, 49)</text></svg>",
+    "alt_text": "A scatterplot of score on a skills test (vertical) against hours of practice per week (horizontal) with eight points rising to the right. A line of best fit is drawn through the labelled points (2, 13) and (8, 49)."
+   },
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "73",
+    "73.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:fig_scatter_predict",
+   "hints": [
+    "Which two points on the line can you read exactly, and how fast does the line rise?",
+    "Find the slope of the line of best fit from its two labelled points, then extend the line to the requested value.",
+    "Divide the change in the labelled y-values by the change in the labelled x-values, then multiply by the extra distance in x and add to a labelled y-value."
+   ],
+   "solution_steps": [
+    "The line of best fit passes through (2, 13) and (8, 49), so its slope is (49 - 13)/(8 - 2) = 6.",
+    "Going from x = 8 to x = 12 adds 6(4) = 24, so the prediction is 49 + 24 = 73."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD04F-0003",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 3,
+   "answer_type": "student_produced_response",
+   "stem": "The scatterplot shows the score on a skills test for different values of the hours of practice per week, and a line of best fit. Based on the line of best fit, what is the predicted score on a skills test when the hours of practice per week is 13?",
+   "correct_answer": "96",
+   "explanation": "The line of best fit passes through (2, 19) and (8, 61), so its slope is (61 - 19)/(8 - 2) = 7. Going from x = 8 to x = 13 adds 7(5) = 35, so the prediction is 61 + 35 = 96.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" width=\"340\" height=\"300\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"300\" fill=\"#ffffff\"/><clipPath id=\"c\"><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\"/></clipPath><path d=\"M40 14V270M80.9 14V270M121.7 14V270M162.6 14V270M203.4 14V270M244.3 14V270M285.1 14V270M326 14V270M40 270H326M40 244.4H326M40 218.8H326M40 193.2H326M40 167.6H326M40 142H326M40 116.4H326M40 90.8H326M40 65.2H326M40 39.6H326M40 14H326\" stroke=\"#e5e7eb\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"80.9\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"121.7\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"162.6\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"203.4\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">8</text><text x=\"244.3\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><text x=\"285.1\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">12</text><text x=\"326\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">14</text><text x=\"35\" y=\"273.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"35\" y=\"247.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><text x=\"35\" y=\"222.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">20</text><text x=\"35\" y=\"196.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">30</text><text x=\"35\" y=\"171.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">40</text><text x=\"35\" y=\"145.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">50</text><text x=\"35\" y=\"119.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">60</text><text x=\"35\" y=\"94.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">70</text><text x=\"35\" y=\"68.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">80</text><text x=\"35\" y=\"43.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">90</text><text x=\"35\" y=\"17.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">100</text><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\" fill=\"none\" stroke=\"#374151\" stroke-width=\"1\"/><path d=\"M40 14V270\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M40 270H326\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"318\" y=\"265\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">x</text><text x=\"47\" y=\"28\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">y</text><g clip-path=\"url(#c)\"><path d=\"M40 257.2L326 6.3\" stroke=\"#6d28d9\" stroke-width=\"3\" fill=\"none\"/></g><circle cx=\"60.4\" cy=\"239.3\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"80.9\" cy=\"213.7\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"101.3\" cy=\"203.4\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"121.7\" cy=\"185.5\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"142.1\" cy=\"167.6\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"162.6\" cy=\"142\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"183\" cy=\"131.8\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"203.4\" cy=\"113.8\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"80.9\" cy=\"221.4\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"88.9\" y=\"213.4\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(2, 19)</text><circle cx=\"203.4\" cy=\"113.8\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"211.4\" y=\"105.8\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(8, 61)</text></svg>",
+    "alt_text": "A scatterplot of score on a skills test (vertical) against hours of practice per week (horizontal) with eight points rising to the right. A line of best fit is drawn through the labelled points (2, 19) and (8, 61)."
+   },
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "96",
+    "96.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:fig_scatter_predict",
+   "hints": [
+    "Which two points on the line can you read exactly, and how fast does the line rise?",
+    "Find the slope of the line of best fit from its two labelled points, then extend the line to the requested value.",
+    "Divide the change in the labelled y-values by the change in the labelled x-values, then multiply by the extra distance in x and add to a labelled y-value."
+   ],
+   "solution_steps": [
+    "The line of best fit passes through (2, 19) and (8, 61), so its slope is (61 - 19)/(8 - 2) = 7.",
+    "Going from x = 8 to x = 13 adds 7(5) = 35, so the prediction is 61 + 35 = 96."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD04F-0004",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 3,
+   "answer_type": "student_produced_response",
+   "stem": "The scatterplot shows the score on a skills test for different values of the hours of practice per week, and a line of best fit. Based on the line of best fit, what is the predicted score on a skills test when the hours of practice per week is 11?",
+   "correct_answer": "72",
+   "explanation": "The line of best fit passes through (2, 18) and (8, 54), so its slope is (54 - 18)/(8 - 2) = 6. Going from x = 8 to x = 11 adds 6(3) = 18, so the prediction is 54 + 18 = 72.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" width=\"340\" height=\"300\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"300\" fill=\"#ffffff\"/><clipPath id=\"c\"><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\"/></clipPath><path d=\"M40 14V270M80.9 14V270M121.7 14V270M162.6 14V270M203.4 14V270M244.3 14V270M285.1 14V270M326 14V270M40 270H326M40 241.6H326M40 213.1H326M40 184.7H326M40 156.2H326M40 127.8H326M40 99.3H326M40 70.9H326M40 42.4H326M40 14H326\" stroke=\"#e5e7eb\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"80.9\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"121.7\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"162.6\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"203.4\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">8</text><text x=\"244.3\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><text x=\"285.1\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">12</text><text x=\"326\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">14</text><text x=\"35\" y=\"273.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"35\" y=\"245.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><text x=\"35\" y=\"216.6\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">20</text><text x=\"35\" y=\"188.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">30</text><text x=\"35\" y=\"159.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">40</text><text x=\"35\" y=\"131.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">50</text><text x=\"35\" y=\"102.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">60</text><text x=\"35\" y=\"74.4\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">70</text><text x=\"35\" y=\"45.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">80</text><text x=\"35\" y=\"17.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">90</text><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\" fill=\"none\" stroke=\"#374151\" stroke-width=\"1\"/><path d=\"M40 14V270\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M40 270H326\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"318\" y=\"265\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">x</text><text x=\"47\" y=\"28\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">y</text><g clip-path=\"url(#c)\"><path d=\"M40 252.9L326 14\" stroke=\"#6d28d9\" stroke-width=\"3\" fill=\"none\"/></g><circle cx=\"60.4\" cy=\"244.4\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"80.9\" cy=\"218.8\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"101.3\" cy=\"201.7\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"121.7\" cy=\"176.1\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"142.1\" cy=\"159.1\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"162.6\" cy=\"142\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"183\" cy=\"133.5\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"203.4\" cy=\"124.9\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"80.9\" cy=\"218.8\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"88.9\" y=\"210.8\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(2, 18)</text><circle cx=\"203.4\" cy=\"116.4\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"211.4\" y=\"108.4\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(8, 54)</text></svg>",
+    "alt_text": "A scatterplot of score on a skills test (vertical) against hours of practice per week (horizontal) with eight points rising to the right. A line of best fit is drawn through the labelled points (2, 18) and (8, 54)."
+   },
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "72",
+    "72.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:fig_scatter_predict",
+   "hints": [
+    "Which two points on the line can you read exactly, and how fast does the line rise?",
+    "Find the slope of the line of best fit from its two labelled points, then extend the line to the requested value.",
+    "Divide the change in the labelled y-values by the change in the labelled x-values, then multiply by the extra distance in x and add to a labelled y-value."
+   ],
+   "solution_steps": [
+    "The line of best fit passes through (2, 18) and (8, 54), so its slope is (54 - 18)/(8 - 2) = 6.",
+    "Going from x = 8 to x = 11 adds 6(3) = 18, so the prediction is 54 + 18 = 72."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD04F-0005",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 3,
+   "answer_type": "student_produced_response",
+   "stem": "The scatterplot shows the height of a seedling for different values of the weeks since planting, and a line of best fit. Based on the line of best fit, what is the predicted height of a seedling when the weeks since planting is 11?",
+   "correct_answer": "67",
+   "explanation": "The line of best fit passes through (2, 13) and (8, 49), so its slope is (49 - 13)/(8 - 2) = 6. Going from x = 8 to x = 11 adds 6(3) = 18, so the prediction is 49 + 18 = 67.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" width=\"340\" height=\"300\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"300\" fill=\"#ffffff\"/><clipPath id=\"c\"><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\"/></clipPath><path d=\"M40 14V270M80.9 14V270M121.7 14V270M162.6 14V270M203.4 14V270M244.3 14V270M285.1 14V270M326 14V270M40 270H326M40 241.6H326M40 213.1H326M40 184.7H326M40 156.2H326M40 127.8H326M40 99.3H326M40 70.9H326M40 42.4H326M40 14H326\" stroke=\"#e5e7eb\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"80.9\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"121.7\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"162.6\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"203.4\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">8</text><text x=\"244.3\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><text x=\"285.1\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">12</text><text x=\"326\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">14</text><text x=\"35\" y=\"273.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"35\" y=\"245.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><text x=\"35\" y=\"216.6\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">20</text><text x=\"35\" y=\"188.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">30</text><text x=\"35\" y=\"159.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">40</text><text x=\"35\" y=\"131.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">50</text><text x=\"35\" y=\"102.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">60</text><text x=\"35\" y=\"74.4\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">70</text><text x=\"35\" y=\"45.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">80</text><text x=\"35\" y=\"17.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">90</text><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\" fill=\"none\" stroke=\"#374151\" stroke-width=\"1\"/><path d=\"M40 14V270\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M40 270H326\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"318\" y=\"265\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">x</text><text x=\"47\" y=\"28\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">y</text><g clip-path=\"url(#c)\"><path d=\"M40 267.2L326 28.2\" stroke=\"#6d28d9\" stroke-width=\"3\" fill=\"none\"/></g><circle cx=\"60.4\" cy=\"250.1\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"80.9\" cy=\"233\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"101.3\" cy=\"224.5\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"121.7\" cy=\"190.4\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"142.1\" cy=\"190.4\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"162.6\" cy=\"164.8\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"183\" cy=\"156.2\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"203.4\" cy=\"139.2\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"80.9\" cy=\"233\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"88.9\" y=\"225\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(2, 13)</text><circle cx=\"203.4\" cy=\"130.6\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"211.4\" y=\"122.6\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(8, 49)</text></svg>",
+    "alt_text": "A scatterplot of height of a seedling (vertical) against weeks since planting (horizontal) with eight points rising to the right. A line of best fit is drawn through the labelled points (2, 13) and (8, 49)."
+   },
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "67",
+    "67.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:fig_scatter_predict",
+   "hints": [
+    "Which two points on the line can you read exactly, and how fast does the line rise?",
+    "Find the slope of the line of best fit from its two labelled points, then extend the line to the requested value.",
+    "Divide the change in the labelled y-values by the change in the labelled x-values, then multiply by the extra distance in x and add to a labelled y-value."
+   ],
+   "solution_steps": [
+    "The line of best fit passes through (2, 13) and (8, 49), so its slope is (49 - 13)/(8 - 2) = 6.",
+    "Going from x = 8 to x = 11 adds 6(3) = 18, so the prediction is 49 + 18 = 67."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD04F-0006",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 3,
+   "answer_type": "student_produced_response",
+   "stem": "The scatterplot shows the score on a skills test for different values of the hours of practice per week, and a line of best fit. Based on the line of best fit, what is the predicted score on a skills test when the hours of practice per week is 10?",
+   "correct_answer": "33",
+   "explanation": "The line of best fit passes through (2, 17) and (8, 29), so its slope is (29 - 17)/(8 - 2) = 2. Going from x = 8 to x = 10 adds 2(2) = 4, so the prediction is 29 + 4 = 33.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" width=\"340\" height=\"300\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"300\" fill=\"#ffffff\"/><clipPath id=\"c\"><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\"/></clipPath><path d=\"M40 14V270M80.9 14V270M121.7 14V270M162.6 14V270M203.4 14V270M244.3 14V270M285.1 14V270M326 14V270M40 270H326M40 241.6H326M40 213.1H326M40 184.7H326M40 156.2H326M40 127.8H326M40 99.3H326M40 70.9H326M40 42.4H326M40 14H326\" stroke=\"#e5e7eb\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"80.9\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"121.7\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"162.6\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"203.4\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">8</text><text x=\"244.3\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><text x=\"285.1\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">12</text><text x=\"326\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">14</text><text x=\"35\" y=\"273.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"35\" y=\"245.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"35\" y=\"216.6\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><text x=\"35\" y=\"188.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">15</text><text x=\"35\" y=\"159.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">20</text><text x=\"35\" y=\"131.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">25</text><text x=\"35\" y=\"102.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">30</text><text x=\"35\" y=\"74.4\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">35</text><text x=\"35\" y=\"45.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">40</text><text x=\"35\" y=\"17.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">45</text><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\" fill=\"none\" stroke=\"#374151\" stroke-width=\"1\"/><path d=\"M40 14V270\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M40 270H326\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"318\" y=\"265\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">x</text><text x=\"47\" y=\"28\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">y</text><g clip-path=\"url(#c)\"><path d=\"M40 196L326 36.8\" stroke=\"#6d28d9\" stroke-width=\"3\" fill=\"none\"/></g><circle cx=\"60.4\" cy=\"179\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"80.9\" cy=\"173.3\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"101.3\" cy=\"156.2\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"121.7\" cy=\"144.8\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"142.1\" cy=\"139.2\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"162.6\" cy=\"127.8\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"183\" cy=\"110.7\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"203.4\" cy=\"105\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"80.9\" cy=\"173.3\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"88.9\" y=\"165.3\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(2, 17)</text><circle cx=\"203.4\" cy=\"105\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"211.4\" y=\"97\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(8, 29)</text></svg>",
+    "alt_text": "A scatterplot of score on a skills test (vertical) against hours of practice per week (horizontal) with eight points rising to the right. A line of best fit is drawn through the labelled points (2, 17) and (8, 29)."
+   },
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "33",
+    "33.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:fig_scatter_predict",
+   "hints": [
+    "Which two points on the line can you read exactly, and how fast does the line rise?",
+    "Find the slope of the line of best fit from its two labelled points, then extend the line to the requested value.",
+    "Divide the change in the labelled y-values by the change in the labelled x-values, then multiply by the extra distance in x and add to a labelled y-value."
+   ],
+   "solution_steps": [
+    "The line of best fit passes through (2, 17) and (8, 29), so its slope is (29 - 17)/(8 - 2) = 2.",
+    "Going from x = 8 to x = 10 adds 2(2) = 4, so the prediction is 29 + 4 = 33."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD04F-0007",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 3,
+   "answer_type": "student_produced_response",
+   "stem": "The scatterplot shows the calories burned for different values of the minutes of daily exercise, and a line of best fit. Based on the line of best fit, what is the predicted calories burned when the minutes of daily exercise is 11?",
+   "correct_answer": "59",
+   "explanation": "The line of best fit passes through (2, 23) and (8, 47), so its slope is (47 - 23)/(8 - 2) = 4. Going from x = 8 to x = 11 adds 4(3) = 12, so the prediction is 47 + 12 = 59.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" width=\"340\" height=\"300\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"300\" fill=\"#ffffff\"/><clipPath id=\"c\"><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\"/></clipPath><path d=\"M40 14V270M80.9 14V270M121.7 14V270M162.6 14V270M203.4 14V270M244.3 14V270M285.1 14V270M326 14V270M40 270H326M40 233.4H326M40 196.9H326M40 160.3H326M40 123.7H326M40 87.1H326M40 50.6H326M40 14H326\" stroke=\"#e5e7eb\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"80.9\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"121.7\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"162.6\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"203.4\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">8</text><text x=\"244.3\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><text x=\"285.1\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">12</text><text x=\"326\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">14</text><text x=\"35\" y=\"273.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"35\" y=\"236.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><text x=\"35\" y=\"200.4\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">20</text><text x=\"35\" y=\"163.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">30</text><text x=\"35\" y=\"127.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">40</text><text x=\"35\" y=\"90.6\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">50</text><text x=\"35\" y=\"54.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">60</text><text x=\"35\" y=\"17.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">70</text><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\" fill=\"none\" stroke=\"#374151\" stroke-width=\"1\"/><path d=\"M40 14V270\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M40 270H326\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"318\" y=\"265\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">x</text><text x=\"47\" y=\"28\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">y</text><g clip-path=\"url(#c)\"><path d=\"M40 215.1L326 10.3\" stroke=\"#6d28d9\" stroke-width=\"3\" fill=\"none\"/></g><circle cx=\"60.4\" cy=\"207.8\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"80.9\" cy=\"178.6\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"101.3\" cy=\"163.9\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"121.7\" cy=\"156.6\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"142.1\" cy=\"149.3\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"162.6\" cy=\"120.1\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"183\" cy=\"112.7\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"203.4\" cy=\"105.4\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"80.9\" cy=\"185.9\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"88.9\" y=\"177.9\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(2, 23)</text><circle cx=\"203.4\" cy=\"98.1\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"211.4\" y=\"90.1\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(8, 47)</text></svg>",
+    "alt_text": "A scatterplot of calories burned (vertical) against minutes of daily exercise (horizontal) with eight points rising to the right. A line of best fit is drawn through the labelled points (2, 23) and (8, 47)."
+   },
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "59",
+    "59.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:fig_scatter_predict",
+   "hints": [
+    "Which two points on the line can you read exactly, and how fast does the line rise?",
+    "Find the slope of the line of best fit from its two labelled points, then extend the line to the requested value.",
+    "Divide the change in the labelled y-values by the change in the labelled x-values, then multiply by the extra distance in x and add to a labelled y-value."
+   ],
+   "solution_steps": [
+    "The line of best fit passes through (2, 23) and (8, 47), so its slope is (47 - 23)/(8 - 2) = 4.",
+    "Going from x = 8 to x = 11 adds 4(3) = 12, so the prediction is 47 + 12 = 59."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD04F-0008",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 3,
+   "answer_type": "student_produced_response",
+   "stem": "The scatterplot shows the price of the book for different values of the pages in a book, and a line of best fit. Based on the line of best fit, what is the predicted price of the book when the pages in a book is 13?",
+   "correct_answer": "85",
+   "explanation": "The line of best fit passes through (2, 19) and (8, 55), so its slope is (55 - 19)/(8 - 2) = 6. Going from x = 8 to x = 13 adds 6(5) = 30, so the prediction is 55 + 30 = 85.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" width=\"340\" height=\"300\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"300\" fill=\"#ffffff\"/><clipPath id=\"c\"><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\"/></clipPath><path d=\"M40 14V270M80.9 14V270M121.7 14V270M162.6 14V270M203.4 14V270M244.3 14V270M285.1 14V270M326 14V270M40 270H326M40 241.6H326M40 213.1H326M40 184.7H326M40 156.2H326M40 127.8H326M40 99.3H326M40 70.9H326M40 42.4H326M40 14H326\" stroke=\"#e5e7eb\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"80.9\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"121.7\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"162.6\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"203.4\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">8</text><text x=\"244.3\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><text x=\"285.1\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">12</text><text x=\"326\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">14</text><text x=\"35\" y=\"273.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"35\" y=\"245.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><text x=\"35\" y=\"216.6\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">20</text><text x=\"35\" y=\"188.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">30</text><text x=\"35\" y=\"159.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">40</text><text x=\"35\" y=\"131.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">50</text><text x=\"35\" y=\"102.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">60</text><text x=\"35\" y=\"74.4\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">70</text><text x=\"35\" y=\"45.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">80</text><text x=\"35\" y=\"17.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">90</text><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\" fill=\"none\" stroke=\"#374151\" stroke-width=\"1\"/><path d=\"M40 14V270\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M40 270H326\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"318\" y=\"265\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">x</text><text x=\"47\" y=\"28\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">y</text><g clip-path=\"url(#c)\"><path d=\"M40 250.1L326 11.2\" stroke=\"#6d28d9\" stroke-width=\"3\" fill=\"none\"/></g><circle cx=\"60.4\" cy=\"233\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"80.9\" cy=\"216\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"101.3\" cy=\"198.9\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"121.7\" cy=\"181.8\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"142.1\" cy=\"164.8\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"162.6\" cy=\"147.7\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"183\" cy=\"130.6\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"203.4\" cy=\"105\" r=\"3\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"80.9\" cy=\"216\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"88.9\" y=\"208\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(2, 19)</text><circle cx=\"203.4\" cy=\"113.6\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"211.4\" y=\"105.6\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(8, 55)</text></svg>",
+    "alt_text": "A scatterplot of price of the book (vertical) against pages in a book (horizontal) with eight points rising to the right. A line of best fit is drawn through the labelled points (2, 19) and (8, 55)."
+   },
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "85",
+    "85.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:fig_scatter_predict",
+   "hints": [
+    "Which two points on the line can you read exactly, and how fast does the line rise?",
+    "Find the slope of the line of best fit from its two labelled points, then extend the line to the requested value.",
+    "Divide the change in the labelled y-values by the change in the labelled x-values, then multiply by the extra distance in x and add to a labelled y-value."
+   ],
+   "solution_steps": [
+    "The line of best fit passes through (2, 19) and (8, 55), so its slope is (55 - 19)/(8 - 2) = 6.",
+    "Going from x = 8 to x = 13 adds 6(5) = 30, so the prediction is 55 + 30 = 85."
+   ]
   }
  ]
 }

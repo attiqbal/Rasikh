@@ -21,10 +21,13 @@ import rw_balance_iai2  # noqa: E402
 import rw_balance_iai3  # noqa: E402
 import rw_balance_misc  # noqa: E402
 import rw_cas1  # noqa: E402
+import rw_data  # noqa: E402
 import rw_eoi1  # noqa: E402
 import rw_errata  # noqa: E402
+import rw_evidence  # noqa: E402
 import rw_iai3_fix  # noqa: E402
 import rw_long1  # noqa: E402
+import rw_long2  # noqa: E402
 import rw_pass1  # noqa: E402
 import rw_pass2  # noqa: E402
 import rw_sec1  # noqa: E402
@@ -57,6 +60,10 @@ def build() -> dict[str, list[dict]]:
         rw_long1.func(), rw_long1.evidence(), rw_long1.detail(), rw_long1.inference(),
         # batch 4
         rw_b4.iai4(), rw_b4.iai1(), rw_b4.cas2(), rw_b4.iai2(), rw_b4.iai3(), rw_b4.cas3(),
+        # longer synthesis, cross-text and inference items (after the competitor review)
+        rw_long2.synthesis(), rw_long2.cross_text(), rw_long2.inference(),
+        # generated data-table items; every key is checked by a predicate over the table
+        rw_data.build(),
     ]
     out: dict[str, list[dict]] = {d: [] for d in FILES}
     for items in parts:
@@ -69,7 +76,7 @@ def build() -> dict[str, list[dict]]:
             it = rw_errata.apply(it, rw_balance_iai2.BALANCE)
             it = rw_errata.apply(it, rw_balance_misc.BALANCE)
             it = rw_transitions.improve(it)
-            out[it["domain"]].append(rw_errata.apply_band(it))
+            out[it["domain"]].append(rw_evidence.annotate(rw_errata.apply_band(it)))
     for items in out.values():
         apply_versions(items)
     return out

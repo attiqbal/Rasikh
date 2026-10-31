@@ -37,7 +37,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The museum's new wing houses three kinds of artifacts _______ pottery, tools, and woven textiles."
+   "stimulus": "The museum's new wing houses three kinds of artifacts _______ pottery, tools, and woven textiles.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "C": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0002",
@@ -73,7 +78,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The recipe calls for just four ingredients _______ flour, butter, sugar, and salt."
+   "stimulus": "The recipe calls for just four ingredients _______ flour, butter, sugar, and salt.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "C": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0003",
@@ -109,7 +119,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Dr. Singh identified the cause of the outage _______ a worn cable beneath the substation."
+   "stimulus": "Dr. Singh identified the cause of the outage _______ a worn cable beneath the substation.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "C": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0004",
@@ -145,7 +160,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The expedition faced one overwhelming problem _______ the supplies were running out."
+   "stimulus": "The expedition faced one overwhelming problem _______ the supplies were running out.",
+   "distractor_traps": {
+    "A": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0005",
@@ -181,7 +201,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Visitors to the island can reach it in only two ways _______ by ferry or by seaplane."
+   "stimulus": "Visitors to the island can reach it in only two ways _______ by ferry or by seaplane.",
+   "distractor_traps": {
+    "A": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0006",
@@ -217,7 +242,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Maya packed the essentials for the trek _______ a compass, a water filter, and a first-aid kit."
+   "stimulus": "Maya packed the essentials for the trek _______ a compass, a water filter, and a first-aid kit.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "C": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0007",
@@ -253,7 +283,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The first train arrived at six _______ the second was delayed until nearly seven."
+   "stimulus": "The first train arrived at six _______ the second was delayed until nearly seven.",
+   "distractor_traps": {
+    "B": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0008",
@@ -289,7 +324,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The orchestra rehearsed for three hours _______ the choir arrived only for the final run-through."
+   "stimulus": "The orchestra rehearsed for three hours _______ the choir arrived only for the final run-through.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "C": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0009",
@@ -325,7 +365,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Rain fell steadily across the valley on Tuesday _______ by Wednesday the river had overflowed."
+   "stimulus": "Rain fell steadily across the valley on Tuesday _______ by Wednesday the river had overflowed.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "C": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0010",
@@ -361,7 +406,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Many early maps were drawn from memory _______ others were copied from earlier maps without being checked."
+   "stimulus": "Many early maps were drawn from memory _______ others were copied from earlier maps without being checked.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "C": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0011",
@@ -397,7 +447,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The council voted to approve the budget _______ the mayor, however, refused to sign it."
+   "stimulus": "The council voted to approve the budget _______ the mayor, however, refused to sign it.",
+   "distractor_traps": {
+    "B": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0012",
@@ -433,7 +488,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The experiment produced no measurable effect _______ nevertheless, the team published its data."
+   "stimulus": "The experiment produced no measurable effect _______ nevertheless, the team published its data.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0013",
@@ -469,7 +529,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The ferry was delayed by fog _______ the passengers waited patiently inside the terminal."
+   "stimulus": "The ferry was delayed by fog _______ the passengers waited patiently inside the terminal.",
+   "distractor_traps": {
+    "A": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0014",
@@ -505,7 +570,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Lena studied the map for several minutes _______ she still could not find the trailhead."
+   "stimulus": "Lena studied the map for several minutes _______ she still could not find the trailhead.",
+   "distractor_traps": {
+    "A": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0015",
@@ -541,7 +611,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The bakery opens at five in the morning _______ most of its bread is gone by nine."
+   "stimulus": "The bakery opens at five in the morning _______ most of its bread is gone by nine.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "C": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0016",
@@ -577,7 +652,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The committee reviewed twelve proposals _______ it selected only two for funding."
+   "stimulus": "The committee reviewed twelve proposals _______ it selected only two for funding.",
+   "distractor_traps": {
+    "A": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0017",
@@ -613,7 +693,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "After the final bell rang _______ students streamed into the crowded hallway."
+   "stimulus": "After the final bell rang _______ students streamed into the crowded hallway.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "C": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0018",
@@ -649,7 +734,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "When the lights came back on _______ the audience applauded."
+   "stimulus": "When the lights came back on _______ the audience applauded.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0019",
@@ -685,7 +775,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Although the data were incomplete _______ the researchers were confident in their main finding."
+   "stimulus": "Although the data were incomplete _______ the researchers were confident in their main finding.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "C": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0020",
@@ -721,7 +816,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "In the spring of 1901 _______ the family moved from Ohio to a farm in Oregon."
+   "stimulus": "In the spring of 1901 _______ the family moved from Ohio to a farm in Oregon.",
+   "distractor_traps": {
+    "A": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0021",
@@ -757,7 +857,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Before she began the experiment _______ Dr. Okafor checked every instrument twice."
+   "stimulus": "Before she began the experiment _______ Dr. Okafor checked every instrument twice.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "C": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0022",
@@ -793,7 +898,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The Ashby Bridge _______ opened in 1931 and still carries thousands of vehicles each day."
+   "stimulus": "The Ashby Bridge _______ opened in 1931 and still carries thousands of vehicles each day.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "C": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0023",
@@ -829,7 +939,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Marguerite Ellis _______ wrote her first novel at the age of nineteen."
+   "stimulus": "Marguerite Ellis _______ wrote her first novel at the age of nineteen.",
+   "distractor_traps": {
+    "B": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0024",
@@ -865,7 +980,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Lake Verrin _______ freezes completely only about once a decade."
+   "stimulus": "Lake Verrin _______ freezes completely only about once a decade.",
+   "distractor_traps": {
+    "A": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0025",
@@ -901,7 +1021,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The novelist's final book _______ was published after her death and became a bestseller."
+   "stimulus": "The novelist's final book _______ was published after her death and became a bestseller.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0026",
@@ -937,7 +1062,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "My cousin Rahul _______ lives in Toronto and works as a translator."
+   "stimulus": "My cousin Rahul _______ lives in Toronto and works as a translator.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "C": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0027",
@@ -973,7 +1103,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The students in the back row of the auditorium _______ could not hear the speaker."
+   "stimulus": "The students in the back row of the auditorium _______ could not hear the speaker.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "C": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0028",
@@ -1009,7 +1144,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The main reason for the delay was _______ the supplier shipped the wrong parts."
+   "stimulus": "The main reason for the delay was _______ the supplier shipped the wrong parts.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "C": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0029",
@@ -1045,7 +1185,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Archaeologists believe that the settlement _______ was abandoned after a severe drought."
+   "stimulus": "Archaeologists believe that the settlement _______ was abandoned after a severe drought.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0030",
@@ -1081,7 +1226,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The committee asked the engineers to explain _______ the bridge's central support had cracked."
+   "stimulus": "The committee asked the engineers to explain _______ the bridge's central support had cracked.",
+   "distractor_traps": {
+    "B": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0031",
@@ -1117,7 +1267,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Many people think that the best way to learn a language _______ is to live where it is spoken."
+   "stimulus": "Many people think that the best way to learn a language _______ is to live where it is spoken.",
+   "distractor_traps": {
+    "A": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0032",
@@ -1153,7 +1308,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The oldest tree in the park _______ a giant sequoia planted in 1890 _______ was damaged in the storm."
+   "stimulus": "The oldest tree in the park _______ a giant sequoia planted in 1890 _______ was damaged in the storm.",
+   "distractor_traps": {
+    "B": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0033",
@@ -1189,7 +1349,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The delegates arrived from every region of the country _______ some traveling more than two days to reach the capital."
+   "stimulus": "The delegates arrived from every region of the country _______ some traveling more than two days to reach the capital.",
+   "distractor_traps": {
+    "B": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0034",
@@ -1225,7 +1390,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Kofi planned the trip carefully _______ he booked the flights, reserved the hotel, and arranged for a guide."
+   "stimulus": "Kofi planned the trip carefully _______ he booked the flights, reserved the hotel, and arranged for a guide.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "C": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0035",
@@ -1261,7 +1431,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The guide asked us whether we had remembered to bring water _______"
+   "stimulus": "The guide asked us whether we had remembered to bring water _______",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0036",
@@ -1297,7 +1472,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Do you know how the first telescopes were made _______"
+   "stimulus": "Do you know how the first telescopes were made _______",
+   "distractor_traps": {
+    "B": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0037",
@@ -1333,7 +1513,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The teacher wondered aloud why the experiment had taken so long _______"
+   "stimulus": "The teacher wondered aloud why the experiment had taken so long _______",
+   "distractor_traps": {
+    "A": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0038",
@@ -1369,7 +1554,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The tour includes stops in Lima, Peru _______ Quito, Ecuador _______ and Bogota, Colombia."
+   "stimulus": "The tour includes stops in Lima, Peru _______ Quito, Ecuador _______ and Bogota, Colombia.",
+   "distractor_traps": {
+    "A": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0039",
@@ -1405,7 +1595,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Hana had two goals for the summer _______ to finish her thesis draft and to learn to sail."
+   "stimulus": "Hana had two goals for the summer _______ to finish her thesis draft and to learn to sail.",
+   "distractor_traps": {
+    "A": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0040",
@@ -1441,7 +1636,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The lecture covered the printing press _______ it also traced how literacy spread across Europe."
+   "stimulus": "The lecture covered the printing press _______ it also traced how literacy spread across Europe.",
+   "distractor_traps": {
+    "B": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0041",
@@ -1477,7 +1677,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Thick clouds covered the summit _______ so the climbers decided to wait another day."
+   "stimulus": "Thick clouds covered the summit _______ so the climbers decided to wait another day.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0042",
@@ -1513,7 +1718,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The island's economy depends on two industries _______ fishing, which employs about a third of residents, and tourism, which has grown quickly since the airport opened."
+   "stimulus": "The island's economy depends on two industries _______ fishing, which employs about a third of residents, and tourism, which has grown quickly since the airport opened.",
+   "distractor_traps": {
+    "A": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0001",
@@ -1549,7 +1759,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The set of ancient coins, found in a clay jar near the river, _______ now on display at the regional museum."
+   "stimulus": "The set of ancient coins, found in a clay jar near the river, _______ now on display at the regional museum.",
+   "distractor_traps": {
+    "A": "agr",
+    "C": "agr",
+    "D": "agr"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0002",
@@ -1585,7 +1800,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The noise from the construction sites along Marlowe Street _______ residents awake most nights."
+   "stimulus": "The noise from the construction sites along Marlowe Street _______ residents awake most nights.",
+   "distractor_traps": {
+    "A": "agr",
+    "B": "tense",
+    "D": "agr"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0003",
@@ -1621,7 +1841,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Each of the volunteers who trained over the summer _______ assigned to a different neighborhood."
+   "stimulus": "Each of the volunteers who trained over the summer _______ assigned to a different neighborhood.",
+   "distractor_traps": {
+    "A": "agr",
+    "B": "agr",
+    "C": "agr"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0004",
@@ -1657,7 +1882,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The collection of poems, many of them written during the author's travels abroad, _______ praised by critics."
+   "stimulus": "The collection of poems, many of them written during the author's travels abroad, _______ praised by critics.",
+   "distractor_traps": {
+    "B": "agr",
+    "C": "agr",
+    "D": "agr"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0005",
@@ -1693,7 +1923,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Neither the director nor the actors _______ aware that the lights had gone out in the lobby."
+   "stimulus": "Neither the director nor the actors _______ aware that the lights had gone out in the lobby.",
+   "distractor_traps": {
+    "A": "agr",
+    "C": "agr",
+    "D": "agr"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0006",
@@ -1729,7 +1964,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The only thing that separates the two valleys _______ a narrow ridge covered in pine."
+   "stimulus": "The only thing that separates the two valleys _______ a narrow ridge covered in pine.",
+   "distractor_traps": {
+    "A": "agr",
+    "C": "agr",
+    "D": "agr"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0007",
@@ -1765,7 +2005,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "A team of researchers from three universities _______ studying how coral responds to warming water."
+   "stimulus": "A team of researchers from three universities _______ studying how coral responds to warming water.",
+   "distractor_traps": {
+    "A": "agr",
+    "B": "agr",
+    "D": "agr"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0008",
@@ -1801,7 +2046,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Among the items listed in the museum's catalog _______ a rare map drawn by a sixteenth-century sailor."
+   "stimulus": "Among the items listed in the museum's catalog _______ a rare map drawn by a sixteenth-century sailor.",
+   "distractor_traps": {
+    "A": "agr",
+    "B": "agr",
+    "C": "agr"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0009",
@@ -1837,7 +2087,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The price of tickets to the summer festival _______ risen steadily over the past five years."
+   "stimulus": "The price of tickets to the summer festival _______ risen steadily over the past five years.",
+   "distractor_traps": {
+    "A": "agr",
+    "C": "agr",
+    "D": "agr"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0010",
@@ -1873,7 +2128,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Few of the manuscripts that Dr. Ibarra studied in the archive _______ been translated into English."
+   "stimulus": "Few of the manuscripts that Dr. Ibarra studied in the archive _______ been translated into English.",
+   "distractor_traps": {
+    "A": "agr",
+    "B": "agr",
+    "D": "agr"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0011",
@@ -1909,7 +2169,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The importance of the dozens of small tributaries that feed the larger river system often _______ overlooked."
+   "stimulus": "The importance of the dozens of small tributaries that feed the larger river system often _______ overlooked.",
+   "distractor_traps": {
+    "A": "agr",
+    "B": "agr",
+    "C": "agr"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0012",
@@ -1945,7 +2210,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Every one of the paintings in the exhibit _______ on loan from private collectors."
+   "stimulus": "Every one of the paintings in the exhibit _______ on loan from private collectors.",
+   "distractor_traps": {
+    "B": "agr",
+    "C": "agr",
+    "D": "agr"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0013",
@@ -1981,7 +2251,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "When the storm finally passed, the villagers returned to their homes and _______ the damage to the fishing boats."
+   "stimulus": "When the storm finally passed, the villagers returned to their homes and _______ the damage to the fishing boats.",
+   "distractor_traps": {
+    "A": "tense",
+    "B": "tense",
+    "D": "tense"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0014",
@@ -2017,7 +2292,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "By the time the committee announced its decision, the architect already _______ the second set of drawings."
+   "stimulus": "By the time the committee announced its decision, the architect already _______ the second set of drawings.",
+   "distractor_traps": {
+    "A": "tense",
+    "C": "tense",
+    "D": "tense"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0015",
@@ -2053,7 +2333,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Marguerite Ellis _______ her first novel in 1994 and went on to publish eleven more."
+   "stimulus": "Marguerite Ellis _______ her first novel in 1994 and went on to publish eleven more.",
+   "distractor_traps": {
+    "A": "tense",
+    "C": "tense",
+    "D": "tense"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0016",
@@ -2089,7 +2374,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "If the council _______ the budget earlier, the library would have stayed open through the winter."
+   "stimulus": "If the council _______ the budget earlier, the library would have stayed open through the winter.",
+   "distractor_traps": {
+    "B": "tense",
+    "C": "tense",
+    "D": "tense"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0017",
@@ -2125,7 +2415,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Scientists have long known that honeybees _______ using the position of the sun."
+   "stimulus": "Scientists have long known that honeybees _______ using the position of the sun.",
+   "distractor_traps": {
+    "A": "tense",
+    "B": "tense",
+    "C": "tense"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0018",
@@ -2161,7 +2456,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The botanist walked along the trail, pausing frequently to photograph plants that she _______ before."
+   "stimulus": "The botanist walked along the trail, pausing frequently to photograph plants that she _______ before.",
+   "distractor_traps": {
+    "A": "tense",
+    "B": "tense",
+    "D": "tense"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0019",
@@ -2197,7 +2497,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Had the committee known about the delay, it _______ a different contractor."
+   "stimulus": "Had the committee known about the delay, it _______ a different contractor.",
+   "distractor_traps": {
+    "A": "tense",
+    "C": "tense",
+    "D": "tense"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0020",
@@ -2233,7 +2538,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Every spring, the river _______ its banks, covering the low fields in silt."
+   "stimulus": "Every spring, the river _______ its banks, covering the low fields in silt.",
+   "distractor_traps": {
+    "A": "tense",
+    "B": "tense",
+    "C": "tense"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0021",
@@ -2269,7 +2579,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The orchestra performed _______ final concert of the season on Saturday evening."
+   "stimulus": "The orchestra performed _______ final concert of the season on Saturday evening.",
+   "distractor_traps": {
+    "A": "agr",
+    "B": "word",
+    "D": "agr"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0022",
@@ -2305,7 +2620,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "After the committee reviewed the proposals, _______ announced that the project would move forward."
+   "stimulus": "After the committee reviewed the proposals, _______ announced that the project would move forward.",
+   "distractor_traps": {
+    "A": "agr",
+    "C": "agr",
+    "D": "agr"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0023",
@@ -2341,7 +2661,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Students who finish the exam early may leave the room as long as _______ do so quietly."
+   "stimulus": "Students who finish the exam early may leave the room as long as _______ do so quietly.",
+   "distractor_traps": {
+    "A": "agr",
+    "B": "agr",
+    "C": "agr"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0024",
@@ -2377,7 +2702,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The museum has changed _______ hours for the winter months and now closes at four."
+   "stimulus": "The museum has changed _______ hours for the winter months and now closes at four.",
+   "distractor_traps": {
+    "A": "agr",
+    "B": "word",
+    "C": "agr"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0025",
@@ -2413,7 +2743,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "All eleven _______ cheers could be heard from three blocks away."
+   "stimulus": "All eleven _______ cheers could be heard from three blocks away.",
+   "distractor_traps": {
+    "A": "agr",
+    "C": "word",
+    "D": "word"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0026",
@@ -2449,7 +2784,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The company announced that _______ moving its headquarters to a larger building downtown."
+   "stimulus": "The company announced that _______ moving its headquarters to a larger building downtown.",
+   "distractor_traps": {
+    "B": "word",
+    "C": "word",
+    "D": "agr"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0027",
@@ -2485,7 +2825,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Of the sixty _______ projects entered in the state science fair, three won awards."
+   "stimulus": "Of the sixty _______ projects entered in the state science fair, three won awards.",
+   "distractor_traps": {
+    "A": "agr",
+    "B": "word",
+    "C": "word"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0028",
@@ -2521,7 +2866,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The old library lost _______ roof during the storm last winter."
+   "stimulus": "The old library lost _______ roof during the storm last winter.",
+   "distractor_traps": {
+    "A": "word",
+    "B": "agr",
+    "C": "word"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0029",
@@ -2557,7 +2907,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "My two _______ new apartment is closer to the harbor than either of our old ones."
+   "stimulus": "My two _______ new apartment is closer to the harbor than either of our old ones.",
+   "distractor_traps": {
+    "A": "agr",
+    "B": "word",
+    "D": "word"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0030",
@@ -2593,7 +2948,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The new curriculum encourages students to ask questions, to gather evidence, and _______ their conclusions clearly."
+   "stimulus": "The new curriculum encourages students to ask questions, to gather evidence, and _______ their conclusions clearly.",
+   "distractor_traps": {
+    "A": "par",
+    "C": "par",
+    "D": "par"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0031",
@@ -2629,7 +2989,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Dr. Hahn's lectures are known for being clear, well organized, and _______."
+   "stimulus": "Dr. Hahn's lectures are known for being clear, well organized, and _______.",
+   "distractor_traps": {
+    "B": "par",
+    "C": "par",
+    "D": "par"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0032",
@@ -2665,7 +3030,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The mayor promised to lower fares, to extend service to the suburbs, and _______ the city's aging bus fleet."
+   "stimulus": "The mayor promised to lower fares, to extend service to the suburbs, and _______ the city's aging bus fleet.",
+   "distractor_traps": {
+    "A": "par",
+    "B": "par",
+    "D": "par"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0033",
@@ -2701,7 +3071,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Visitors to the observatory can tour the telescope room, watch a short film about the stars, or _______ a night of stargazing."
+   "stimulus": "Visitors to the observatory can tour the telescope room, watch a short film about the stars, or _______ a night of stargazing.",
+   "distractor_traps": {
+    "A": "par",
+    "B": "par",
+    "D": "par"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0034",
@@ -2737,7 +3112,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The study found that early readers tend to score higher on vocabulary tests than _______ who began reading later."
+   "stimulus": "The study found that early readers tend to score higher on vocabulary tests than _______ who began reading later.",
+   "distractor_traps": {
+    "A": "par",
+    "B": "par",
+    "C": "word"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0035",
@@ -2773,7 +3153,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Walking along the shoreline at dawn, _______ the first ferry of the morning leaving the harbor."
+   "stimulus": "Walking along the shoreline at dawn, _______ the first ferry of the morning leaving the harbor.",
+   "distractor_traps": {
+    "A": "mod",
+    "B": "mod",
+    "C": "mod"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0036",
@@ -2809,7 +3194,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Having studied the manuscript for years, _______ finally concluded that the signature was a later addition."
+   "stimulus": "Having studied the manuscript for years, _______ finally concluded that the signature was a later addition.",
+   "distractor_traps": {
+    "A": "mod",
+    "C": "mod",
+    "D": "mod"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0037",
@@ -2845,7 +3235,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Exhausted after the long hike, _______ made camp beside the lake."
+   "stimulus": "Exhausted after the long hike, _______ made camp beside the lake.",
+   "distractor_traps": {
+    "A": "mod",
+    "B": "mod",
+    "C": "mod"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0038",
@@ -2881,7 +3276,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Designed in the 1920s by an unknown architect, _______ still draws visitors from around the world."
+   "stimulus": "Designed in the 1920s by an unknown architect, _______ still draws visitors from around the world.",
+   "distractor_traps": {
+    "B": "mod",
+    "C": "mod",
+    "D": "mod"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0039",
@@ -2917,7 +3317,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Covered in a thin layer of frost, _______ glittered in the early light."
+   "stimulus": "Covered in a thin layer of frost, _______ glittered in the early light.",
+   "distractor_traps": {
+    "A": "mod",
+    "B": "mod",
+    "C": "mod"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0040",
@@ -2953,7 +3358,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Of the two trails, the northern route is the _______ and offers better views."
+   "stimulus": "Of the two trails, the northern route is the _______ and offers better views.",
+   "distractor_traps": {
+    "A": "word",
+    "B": "word",
+    "C": "word"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0041",
@@ -2989,7 +3399,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The new printer is much _______ than the old one and uses less ink."
+   "stimulus": "The new printer is much _______ than the old one and uses less ink.",
+   "distractor_traps": {
+    "B": "word",
+    "C": "word",
+    "D": "word"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0042",
@@ -3025,7 +3440,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Rarely _______ a species recover so quickly after such a sharp decline."
+   "stimulus": "Rarely _______ a species recover so quickly after such a sharp decline.",
+   "distractor_traps": {
+    "A": "agr",
+    "B": "word",
+    "C": "tense"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0043",
@@ -3061,7 +3481,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The committee has approved the plan, and _______ will begin next month."
+   "stimulus": "The committee has approved the plan, and _______ will begin next month.",
+   "distractor_traps": {
+    "A": "par",
+    "C": "par",
+    "D": "par"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0044",
@@ -3097,7 +3522,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Not only did the festival attract record crowds, but it also _______ more money than any previous year."
+   "stimulus": "Not only did the festival attract record crowds, but it also _______ more money than any previous year.",
+   "distractor_traps": {
+    "B": "par",
+    "C": "tense",
+    "D": "tense"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0045",
@@ -3133,7 +3563,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The more carefully the engineers tested the bridge design, the _______ concerns they found."
+   "stimulus": "The more carefully the engineers tested the bridge design, the _______ concerns they found.",
+   "distractor_traps": {
+    "A": "word",
+    "B": "word",
+    "D": "word"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0046",
@@ -3169,7 +3604,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The author, along with her editors and publisher, _______ attending the launch in Lisbon."
+   "stimulus": "The author, along with her editors and publisher, _______ attending the launch in Lisbon.",
+   "distractor_traps": {
+    "B": "agr",
+    "C": "agr",
+    "D": "agr"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0043",
@@ -3205,7 +3645,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The students asked the librarian where the new atlases _______"
+   "stimulus": "The students asked the librarian where the new atlases _______",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "C": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0044",
@@ -3241,7 +3686,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Do you know whether the bus to the stadium leaves from this corner _______"
+   "stimulus": "Do you know whether the bus to the stadium leaves from this corner _______",
+   "distractor_traps": {
+    "B": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0045",
@@ -3277,7 +3727,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "A sudden change in the weather _______ the hikers to turn back before reaching the summit."
+   "stimulus": "A sudden change in the weather _______ the hikers to turn back before reaching the summit.",
+   "distractor_traps": {
+    "B": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0046",
@@ -3313,7 +3768,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The most surprising feature of the old clock tower _______ the hidden staircase behind its face."
+   "stimulus": "The most surprising feature of the old clock tower _______ the hidden staircase behind its face.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0047",
@@ -3349,7 +3809,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The painting _______ was sold at auction for nearly two million dollars."
+   "stimulus": "The painting _______ was sold at auction for nearly two million dollars.",
+   "distractor_traps": {
+    "A": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0048",
@@ -3385,7 +3850,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The conductor raised her baton _______ the orchestra fell silent."
+   "stimulus": "The conductor raised her baton _______ the orchestra fell silent.",
+   "distractor_traps": {
+    "A": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0049",
@@ -3421,7 +3891,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "She had only one goal that season _______ to qualify for the national championships."
+   "stimulus": "She had only one goal that season _______ to qualify for the national championships.",
+   "distractor_traps": {
+    "B": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0050",
@@ -3457,7 +3932,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The bridge had been closed for repairs _______ however, drivers could still cross it on foot."
+   "stimulus": "The bridge had been closed for repairs _______ however, drivers could still cross it on foot.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0051",
@@ -3493,7 +3973,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "My cousin, who lives in Lisbon _______ is visiting us next month."
+   "stimulus": "My cousin, who lives in Lisbon _______ is visiting us next month.",
+   "distractor_traps": {
+    "A": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0052",
@@ -3529,7 +4014,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The committee's final report, which ran to nearly four hundred pages _______ was released on a Friday afternoon."
+   "stimulus": "The committee's final report, which ran to nearly four hundred pages _______ was released on a Friday afternoon.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0053",
@@ -3565,7 +4055,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The tallest of the three towers _______ a spire made of copper, which has turned green with age."
+   "stimulus": "The tallest of the three towers _______ a spire made of copper, which has turned green with age.",
+   "distractor_traps": {
+    "A": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0054",
@@ -3601,7 +4096,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The village is known for one thing _______ its annual lantern festival."
+   "stimulus": "The village is known for one thing _______ its annual lantern festival.",
+   "distractor_traps": {
+    "B": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0055",
@@ -3637,7 +4137,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Researchers examined three factors that might explain the decline _______ habitat loss, pollution, and disease."
+   "stimulus": "Researchers examined three factors that might explain the decline _______ habitat loss, pollution, and disease.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "C": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0056",
@@ -3673,7 +4178,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The experiment's results were surprising _______ the control group improved more than the group given the treatment."
+   "stimulus": "The experiment's results were surprising _______ the control group improved more than the group given the treatment.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0057",
@@ -3709,7 +4219,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Because the road was icy _______ we drove slowly."
+   "stimulus": "Because the road was icy _______ we drove slowly.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "C": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0058",
@@ -3745,7 +4260,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The sculptor worked mostly in bronze _______ her partner preferred marble."
+   "stimulus": "The sculptor worked mostly in bronze _______ her partner preferred marble.",
+   "distractor_traps": {
+    "B": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0059",
@@ -3781,7 +4301,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Eager to see the results _______ the researchers stayed late in the lab."
+   "stimulus": "Eager to see the results _______ the researchers stayed late in the lab.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0060",
@@ -3817,7 +4342,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The report, however _______ did not address the cost of the repairs."
+   "stimulus": "The report, however _______ did not address the cost of the repairs.",
+   "distractor_traps": {
+    "B": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0061",
@@ -3853,7 +4383,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The study's authors cautioned that the sample was small, and that their findings, though intriguing _______ should be confirmed in larger trials."
+   "stimulus": "The study's authors cautioned that the sample was small, and that their findings, though intriguing _______ should be confirmed in larger trials.",
+   "distractor_traps": {
+    "A": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0047",
@@ -3889,7 +4424,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Neither of the two proposals _______ enough support to pass the council vote."
+   "stimulus": "Neither of the two proposals _______ enough support to pass the council vote.",
+   "distractor_traps": {
+    "B": "agr",
+    "C": "agr",
+    "D": "agr"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0048",
@@ -3925,7 +4465,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The scientists' discovery, along with several related findings, _______ the textbook account of the process."
+   "stimulus": "The scientists' discovery, along with several related findings, _______ the textbook account of the process.",
+   "distractor_traps": {
+    "A": "agr",
+    "C": "agr",
+    "D": "agr"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0049",
@@ -3961,7 +4506,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Rarely _______ a single storm cause so much damage to such a small region."
+   "stimulus": "Rarely _______ a single storm cause so much damage to such a small region.",
+   "distractor_traps": {
+    "A": "agr",
+    "B": "agr",
+    "C": "agr"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0050",
@@ -3997,7 +4547,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "By the time the rescue team arrived, the climbers _______ for nearly two days."
+   "stimulus": "By the time the rescue team arrived, the climbers _______ for nearly two days.",
+   "distractor_traps": {
+    "A": "tense",
+    "C": "tense",
+    "D": "tense"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0051",
@@ -4033,7 +4588,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Yesterday the engineer _______ the damaged valve and ordered a replacement."
+   "stimulus": "Yesterday the engineer _______ the damaged valve and ordered a replacement.",
+   "distractor_traps": {
+    "A": "tense",
+    "C": "tense",
+    "D": "tense"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0052",
@@ -4069,7 +4629,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "If the committee had known about the error sooner, it _______ the report before publication."
+   "stimulus": "If the committee had known about the error sooner, it _______ the report before publication.",
+   "distractor_traps": {
+    "A": "tense",
+    "B": "tense",
+    "D": "tense"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0053",
@@ -4105,7 +4670,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The mayor promised to lower taxes, to improve schools, and _______ the downtown park."
+   "stimulus": "The mayor promised to lower taxes, to improve schools, and _______ the downtown park.",
+   "distractor_traps": {
+    "A": "par",
+    "B": "par",
+    "D": "par"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0054",
@@ -4141,7 +4711,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The researchers published _______ results in a peer-reviewed journal last spring."
+   "stimulus": "The researchers published _______ results in a peer-reviewed journal last spring.",
+   "distractor_traps": {
+    "A": "word",
+    "C": "word",
+    "D": "word"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0055",
@@ -4177,7 +4752,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The children's _______ were left in a pile by the door."
+   "stimulus": "The children's _______ were left in a pile by the door.",
+   "distractor_traps": {
+    "A": "word",
+    "B": "word",
+    "C": "word"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0056",
@@ -4213,7 +4793,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The museum acquired two rare manuscripts, and each _______ now displayed in a climate-controlled case."
+   "stimulus": "The museum acquired two rare manuscripts, and each _______ now displayed in a climate-controlled case.",
+   "distractor_traps": {
+    "B": "agr",
+    "C": "agr",
+    "D": "agr"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0057",
@@ -4249,7 +4834,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The more carefully the engineers tested the bridge, the _______ confident they became in its design."
+   "stimulus": "The more carefully the engineers tested the bridge, the _______ confident they became in its design.",
+   "distractor_traps": {
+    "A": "word",
+    "B": "word",
+    "C": "word"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0058",
@@ -4285,7 +4875,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Of the two routes to the coast, the northern one is the _______"
+   "stimulus": "Of the two routes to the coast, the northern one is the _______",
+   "distractor_traps": {
+    "A": "word",
+    "C": "word",
+    "D": "word"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0059",
@@ -4321,7 +4916,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The author, along with her two editors, _______ attending the conference in Boston."
+   "stimulus": "The author, along with her two editors, _______ attending the conference in Boston.",
+   "distractor_traps": {
+    "B": "agr",
+    "C": "agr",
+    "D": "agr"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0060",
@@ -4357,7 +4957,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The collection of letters, diaries, and photographs _______ donated to the archive by the family."
+   "stimulus": "The collection of letters, diaries, and photographs _______ donated to the archive by the family.",
+   "distractor_traps": {
+    "A": "agr",
+    "B": "agr",
+    "C": "agr"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0061",
@@ -4393,7 +4998,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Having reviewed the budget for three weeks, _______"
+   "stimulus": "Having reviewed the budget for three weeks, _______",
+   "distractor_traps": {
+    "A": "mod",
+    "B": "mod",
+    "D": "mod"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0062",
@@ -4429,7 +5039,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Walking along the shore at dawn, _______"
+   "stimulus": "Walking along the shore at dawn, _______",
+   "distractor_traps": {
+    "A": "mod",
+    "B": "mod",
+    "D": "mod"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0063",
@@ -4465,7 +5080,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Hoping to improve her time in the 400-meter dash, _______"
+   "stimulus": "Hoping to improve her time in the 400-meter dash, _______",
+   "distractor_traps": {
+    "B": "mod",
+    "C": "mod",
+    "D": "mod"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0064",
@@ -4501,7 +5121,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Built in 1889 as a temporary exhibit, _______"
+   "stimulus": "Built in 1889 as a temporary exhibit, _______",
+   "distractor_traps": {
+    "A": "mod",
+    "B": "mod",
+    "C": "mod"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0065",
@@ -4537,7 +5162,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Unlike the smooth, rounded stones of the riverbed, _______"
+   "stimulus": "Unlike the smooth, rounded stones of the riverbed, _______",
+   "distractor_traps": {
+    "A": "mod",
+    "B": "mod",
+    "D": "mod"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0066",
@@ -4573,7 +5203,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Like the paintings of her mentor, _______"
+   "stimulus": "Like the paintings of her mentor, _______",
+   "distractor_traps": {
+    "B": "mod",
+    "C": "mod",
+    "D": "mod"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0062",
@@ -4609,7 +5244,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The tide had come in during the night _______ and the rowboat was floating against the dock."
+   "stimulus": "The tide had come in during the night _______ and the rowboat was floating against the dock.",
+   "distractor_traps": {
+    "B": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0063",
@@ -4645,7 +5285,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Dr. Amani tested the soil in three locations _______ and found high levels of salt in each."
+   "stimulus": "Dr. Amani tested the soil in three locations _______ and found high levels of salt in each.",
+   "distractor_traps": {
+    "A": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0064",
@@ -4681,7 +5326,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The settlers' journey took nearly six months _______ they crossed two mountain ranges and one desert."
+   "stimulus": "The settlers' journey took nearly six months _______ they crossed two mountain ranges and one desert.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0065",
@@ -4717,7 +5367,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The ship's crew, tired from the long voyage _______ welcomed the sight of land."
+   "stimulus": "The ship's crew, tired from the long voyage _______ welcomed the sight of land.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0066",
@@ -4753,7 +5408,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The city's oldest bookstore _______ closed last month."
+   "stimulus": "The city's oldest bookstore _______ closed last month.",
+   "distractor_traps": {
+    "B": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0067",
@@ -4789,7 +5449,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The only student in the class who had read the entire novel _______ Min-jun."
+   "stimulus": "The only student in the class who had read the entire novel _______ Min-jun.",
+   "distractor_traps": {
+    "B": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0068",
@@ -4825,7 +5490,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Her research focuses on a single question _______ why do some languages change faster than others?"
+   "stimulus": "Her research focuses on a single question _______ why do some languages change faster than others?",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "C": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0069",
@@ -4861,7 +5531,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Although the soup was delicious _______ the portion was too small to satisfy him."
+   "stimulus": "Although the soup was delicious _______ the portion was too small to satisfy him.",
+   "distractor_traps": {
+    "A": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0070",
@@ -4897,7 +5572,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Scientists have identified more than 8,000 species of ants _______ and new species are discovered every year."
+   "stimulus": "Scientists have identified more than 8,000 species of ants _______ and new species are discovered every year.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "C": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0071",
@@ -4933,7 +5613,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The ruling was widely praised _______ some legal scholars, however, argued that it left key questions unanswered."
+   "stimulus": "The ruling was widely praised _______ some legal scholars, however, argued that it left key questions unanswered.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "C": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0072",
@@ -4969,7 +5654,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Wanting to cut costs _______ the company moved its headquarters to a smaller city."
+   "stimulus": "Wanting to cut costs _______ the company moved its headquarters to a smaller city.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "C": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0073",
@@ -5005,7 +5695,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The trail was steep _______ rocky, and poorly marked."
+   "stimulus": "The trail was steep _______ rocky, and poorly marked.",
+   "distractor_traps": {
+    "B": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0074",
@@ -5041,7 +5736,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The class will visit the science museum _______ the planetarium, and the botanical garden."
+   "stimulus": "The class will visit the science museum _______ the planetarium, and the botanical garden.",
+   "distractor_traps": {
+    "B": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0075",
@@ -5077,7 +5777,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The lecture was brief _______ the discussion that followed lasted nearly two hours."
+   "stimulus": "The lecture was brief _______ the discussion that followed lasted nearly two hours.",
+   "distractor_traps": {
+    "B": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0076",
@@ -5113,7 +5818,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Many scientists were skeptical of the theory _______ nevertheless, they agreed that its predictions deserved testing."
+   "stimulus": "Many scientists were skeptical of the theory _______ nevertheless, they agreed that its predictions deserved testing.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "C": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0077",
@@ -5149,7 +5859,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The aquarium's newest exhibit features three species of jellyfish _______ moon jellies, sea nettles, and box jellies."
+   "stimulus": "The aquarium's newest exhibit features three species of jellyfish _______ moon jellies, sea nettles, and box jellies.",
+   "distractor_traps": {
+    "B": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0078",
@@ -5185,7 +5900,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "After the storm passed _______ the neighbors gathered to clear the fallen branches."
+   "stimulus": "After the storm passed _______ the neighbors gathered to clear the fallen branches.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "C": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0079",
@@ -5221,7 +5941,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The treaty, signed in 1648 _______ ended thirty years of war in central Europe."
+   "stimulus": "The treaty, signed in 1648 _______ ended thirty years of war in central Europe.",
+   "distractor_traps": {
+    "A": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0067",
@@ -5257,7 +5982,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Last summer, my family _______ a week at a lake in Michigan."
+   "stimulus": "Last summer, my family _______ a week at a lake in Michigan.",
+   "distractor_traps": {
+    "B": "tense",
+    "C": "tense",
+    "D": "tense"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0068",
@@ -5293,7 +6023,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The bakery on Elm Street _______ fresh bread every morning at six."
+   "stimulus": "The bakery on Elm Street _______ fresh bread every morning at six.",
+   "distractor_traps": {
+    "A": "agr",
+    "B": "tense",
+    "C": "agr"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0069",
@@ -5329,7 +6064,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Every student in the three advanced classes _______ required to submit a final project."
+   "stimulus": "Every student in the three advanced classes _______ required to submit a final project.",
+   "distractor_traps": {
+    "A": "agr",
+    "C": "agr",
+    "D": "agr"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0070",
@@ -5365,7 +6105,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The photographs that hung in the hallway _______ taken by the school's first principal."
+   "stimulus": "The photographs that hung in the hallway _______ taken by the school's first principal.",
+   "distractor_traps": {
+    "A": "agr",
+    "B": "agr",
+    "C": "agr"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0071",
@@ -5401,7 +6146,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Between you and _______, the plan is unlikely to succeed without more funding."
+   "stimulus": "Between you and _______, the plan is unlikely to succeed without more funding.",
+   "distractor_traps": {
+    "B": "word",
+    "C": "word",
+    "D": "word"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0072",
@@ -5437,7 +6187,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The professor asked Priya and _______ to help organize the conference."
+   "stimulus": "The professor asked Priya and _______ to help organize the conference.",
+   "distractor_traps": {
+    "A": "word",
+    "B": "word",
+    "D": "word"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0073",
@@ -5473,7 +6228,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Three of the five judges _______ the proposal; the other two abstained."
+   "stimulus": "Three of the five judges _______ the proposal; the other two abstained.",
+   "distractor_traps": {
+    "B": "agr",
+    "C": "agr",
+    "D": "tense"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0074",
@@ -5509,7 +6269,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The engineers who designed the bridge _______ that it could withstand winds of up to ninety miles per hour."
+   "stimulus": "The engineers who designed the bridge _______ that it could withstand winds of up to ninety miles per hour.",
+   "distractor_traps": {
+    "A": "agr",
+    "B": "tense",
+    "D": "agr"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0075",
@@ -5545,7 +6310,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Maria's collection of antique clocks, many of which are more than two hundred years old, _______ displayed in her living room."
+   "stimulus": "Maria's collection of antique clocks, many of which are more than two hundred years old, _______ displayed in her living room.",
+   "distractor_traps": {
+    "A": "agr",
+    "B": "agr",
+    "C": "agr"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0076",
@@ -5581,7 +6351,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The company's profits, which fell last year, _______ this year."
+   "stimulus": "The company's profits, which fell last year, _______ this year.",
+   "distractor_traps": {
+    "A": "agr",
+    "C": "tense",
+    "D": "tense"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0077",
@@ -5617,7 +6392,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Neither the coach nor the players _______ expecting the sudden schedule change."
+   "stimulus": "Neither the coach nor the players _______ expecting the sudden schedule change.",
+   "distractor_traps": {
+    "A": "agr",
+    "B": "agr",
+    "D": "agr"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0078",
@@ -5653,7 +6433,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The library's _______ are open to anyone with a student ID."
+   "stimulus": "The library's _______ are open to anyone with a student ID.",
+   "distractor_traps": {
+    "A": "word",
+    "B": "word",
+    "D": "word"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0079",
@@ -5689,7 +6474,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The two _______ coats were left on the same hook."
+   "stimulus": "The two _______ coats were left on the same hook.",
+   "distractor_traps": {
+    "A": "word",
+    "B": "word",
+    "C": "word"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0080",
@@ -5725,7 +6515,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The ancient manuscript, _______ pages were brittle with age, had to be scanned rather than handled."
+   "stimulus": "The ancient manuscript, _______ pages were brittle with age, had to be scanned rather than handled.",
+   "distractor_traps": {
+    "A": "word",
+    "C": "word",
+    "D": "word"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0081",
@@ -5761,7 +6556,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The dancers rehearsed all morning; _______ were exhausted by noon."
+   "stimulus": "The dancers rehearsed all morning; _______ were exhausted by noon.",
+   "distractor_traps": {
+    "A": "word",
+    "C": "word",
+    "D": "word"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0082",
@@ -5797,7 +6597,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "If I _______ you, I would take the earlier train."
+   "stimulus": "If I _______ you, I would take the earlier train.",
+   "distractor_traps": {
+    "A": "tense",
+    "B": "tense",
+    "D": "tense"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0083",
@@ -5833,7 +6638,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The theory has been tested repeatedly, and each time the results _______ its central prediction."
+   "stimulus": "The theory has been tested repeatedly, and each time the results _______ its central prediction.",
+   "distractor_traps": {
+    "A": "agr",
+    "B": "agr",
+    "D": "tense"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0084",
@@ -5869,7 +6679,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Not only the mayor but also the council members _______ the proposal to expand the park."
+   "stimulus": "Not only the mayor but also the council members _______ the proposal to expand the park.",
+   "distractor_traps": {
+    "A": "agr",
+    "C": "agr",
+    "D": "agr"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0085",
@@ -5905,7 +6720,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Having been warned about the storm, _______"
+   "stimulus": "Having been warned about the storm, _______",
+   "distractor_traps": {
+    "A": "mod",
+    "B": "mod",
+    "D": "mod"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0086",
@@ -5941,7 +6761,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "Unlike last year's model, _______"
+   "stimulus": "Unlike last year's model, _______",
+   "distractor_traps": {
+    "A": "mod",
+    "B": "mod",
+    "C": "mod"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0087",
@@ -5977,7 +6802,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "A series of reports published over the past decade _______ that early intervention improves outcomes for children with reading difficulties."
+   "stimulus": "A series of reports published over the past decade _______ that early intervention improves outcomes for children with reading difficulties.",
+   "distractor_traps": {
+    "A": "agr",
+    "B": "agr",
+    "C": "agr"
+   }
   },
   {
    "question_id": "EX-RW-SEC2-0088",
@@ -6013,7 +6843,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed"
    },
-   "stimulus": "The discovery of several previously unknown species in the remote cloud forest _______ biologists to rethink the region's conservation priorities."
+   "stimulus": "The discovery of several previously unknown species in the remote cloud forest _______ biologists to rethink the region's conservation priorities.",
+   "distractor_traps": {
+    "A": "agr",
+    "B": "agr",
+    "D": "agr"
+   }
   }
  ]
 }

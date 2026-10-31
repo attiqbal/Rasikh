@@ -1,6 +1,8 @@
 """Questions other modules may ask assessment, kept small so they need not know its tables."""
 
+from datetime import date, datetime
 from uuid import UUID
+from zoneinfo import ZoneInfo
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -36,3 +38,20 @@ def missed_versions(db: Session, student_id: UUID) -> list[UUID]:
         ExamAttempt.counts_in_reports.is_(True), Response.is_correct.is_(False),
         Response.is_pretest.is_(False))
     return list(dict.fromkeys([*db.scalars(practice), *db.scalars(mocks)]))
+
+
+def answers_per_day(db: Session, student_id: UUID, tz: ZoneInfo,
+                    since: datetime) -> dict[date, int]:
+    """Practice questions answered per local calendar day since `since`."""
+    from sqlalchemy import func
+
+    from app.modules.assessment.models import PracticeItem, PracticeSet
+
+    local_day = func.date(func.timezone(tz.key, PracticeItem.answered_at))
+    rows = db.execute(
+        select(local_day, func.count()).join(
+            PracticeSet, PracticeSet.id == PracticeItem.practice_set_id).where(
+            PracticeSet.student_profile_id == student_id,
+            PracticeItem.answered_at.is_not(None), PracticeItem.answered_at >= since)
+        .group_by(local_day)).all()
+    return {d: int(n) for d, n in rows}

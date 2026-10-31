@@ -61,7 +61,7 @@ class Maker:
         self.mc_rate = 0.0
         self.crng = random.Random(seed * 7919 + 13)
 
-    def _base(self, diff: int, atype: str, stem: str, correct: str, expl: str, stimulus: str | None):
+    def _base(self, diff: int, atype: str, stem: str, correct: str, expl: str, stimulus: str | None, figure: dict | None = None):
         d = dict(
             question_id=f"EX-{self.tag}-{len(self.items) + 1:04d}", version=1, status="draft",
             section=self.skill["section"], domain=self.skill["domain"], skill_id=self.skill_id,
@@ -72,13 +72,15 @@ class Maker:
         )
         if stimulus:
             d["stimulus"] = stimulus
+        if figure:
+            d["figure"] = figure
         if self.skill["section"] == "math":
             d["calculator_allowed"] = True
         return d
 
-    def mc(self, diff, stem, correct, wrongs, expl, vf=fmt, stimulus=None, verified="sympy"):
-        """wrongs: list of (value, rationale). Returns True if added."""
-        key = (stimulus or "") + "|" + stem
+    def mc(self, diff, stem, correct, wrongs, expl, vf=fmt, stimulus=None, verified="sympy", figure=None):
+        """wrongs: list of (value, rationale). Returns True if added. A figure is part of the item's identity."""
+        key = (stimulus or "") + "|" + stem + ("|" + figure["alt_text"] if figure else "")
         c = vf(correct)
         seen_vals = {c}
         picked = []
@@ -95,7 +97,7 @@ class Maker:
         pos = self.rng.randrange(4)
         opts = [p[0] for p in picked]
         opts.insert(pos, c)
-        d = self._base(diff, "multiple_choice", stem, LETTERS[pos], expl, stimulus)
+        d = self._base(diff, "multiple_choice", stem, LETTERS[pos], expl, stimulus, figure)
         d["options"] = [f"{LETTERS[i]}) {o}" for i, o in enumerate(opts)]
         rats = {}
         wi = 0
@@ -124,8 +126,8 @@ class Maker:
         self.crng.shuffle(c)
         return c
 
-    def spr(self, diff, stem, answer, expl, extra=(), stimulus=None, verified="sympy"):
-        key = (stimulus or "") + "|" + stem
+    def spr(self, diff, stem, answer, expl, extra=(), stimulus=None, verified="sympy", figure=None):
+        key = (stimulus or "") + "|" + stem + ("|" + figure["alt_text"] if figure else "")
         if key in self.seen:
             return False
         if self.mc_rate and isinstance(answer, int) and not isinstance(answer, bool) and self.crng.random() < self.mc_rate:
@@ -133,7 +135,7 @@ class Maker:
             # item numbering stays identical to the typed-only bank that reviewers already saw.
             main_rng, self.rng = self.rng, self.crng
             try:
-                ok = self.mc(diff, stem, answer, self._auto_wrongs(answer), expl, stimulus=stimulus, verified=verified)
+                ok = self.mc(diff, stem, answer, self._auto_wrongs(answer), expl, stimulus=stimulus, verified=verified, figure=figure)
             finally:
                 self.rng = main_rng
             if ok:
@@ -141,7 +143,7 @@ class Maker:
             return ok
         self.seen.add(key)
         a = fmt(answer)
-        d = self._base(diff, "student_produced_response", stem, a, expl, stimulus)
+        d = self._base(diff, "student_produced_response", stem, a, expl, stimulus, figure)
         acc = [a, *extra]
         if isinstance(answer, int):
             acc.append(f"{answer}.0")

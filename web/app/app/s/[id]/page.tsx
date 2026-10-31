@@ -3,6 +3,7 @@
 import { use, useState } from "react";
 import { ApiError, newKey, post, put, type ExamState, type PracticeSet } from "@/lib/api";
 import { useMe } from "@/lib/session";
+import { DailyCard } from "@/components/streak";
 import { Button, Card, ErrorNote } from "@/components/ui";
 
 const SKILL_OPTIONS = [
@@ -62,6 +63,7 @@ export default function StudentHome({ params }: { params: Promise<{ id: string }
     <div className="flex flex-col gap-5">
       <h1 className="font-display text-3xl font-bold">{student.nickname}</h1>
       <ErrorNote message={error} />
+      <DailyCard studentId={id} />
       <Card className="flex flex-col gap-4">
         <h2 className="font-display text-xl font-bold">Practice</h2>
         <p className="text-sm text-muted-foreground">Short sets with an explanation after each answer.</p>

@@ -14,6 +14,7 @@ import math_adv as V  # noqa: E402
 import math_alg as A  # noqa: E402
 import math_geo as G  # noqa: E402
 import math_hard as H  # noqa: E402
+import math_figures as FG  # noqa: E402
 import math_hard2 as H2  # noqa: E402
 import math_psd as P  # noqa: E402
 from common import ROOT, Maker, apply_versions, write_batch  # noqa: E402
@@ -35,6 +36,11 @@ PLAN = [
     ("MATH-GEO-02", "M-GEO02H2", H2.HARD2["MATH-GEO-02"], 12), ("MATH-GEO-04", "M-GEO04H2", H2.HARD2["MATH-GEO-04"], 20),
     ("MATH-PSD-01", "M-PSD01H2", H2.HARD2["MATH-PSD-01"], 20), ("MATH-PSD-02", "M-PSD02H2", H2.HARD2["MATH-PSD-02"], 20),
     ("MATH-PSD-03", "M-PSD03H2", H2.HARD2["MATH-PSD-03"], 15), ("MATH-PSD-05", "M-PSD05H2", H2.HARD2["MATH-PSD-05"], 25),
+    # Items with a drawn figure (inline SVG built from the item's own numbers). Appended last again.
+    ("MATH-ALG-02", "M-ALG02F", FG.FIGURES["MATH-ALG-02"], 10), ("MATH-ALG-03", "M-ALG03F", FG.FIGURES["MATH-ALG-03"], 14),
+    ("MATH-PSD-02", "M-PSD02F", FG.FIGURES["MATH-PSD-02"], 6), ("MATH-PSD-03", "M-PSD03F", FG.FIGURES["MATH-PSD-03"], 10),
+    ("MATH-PSD-04", "M-PSD04F", FG.FIGURES["MATH-PSD-04"], 8), ("MATH-GEO-02", "M-GEO02F", FG.FIGURES["MATH-GEO-02"], 8),
+    ("MATH-GEO-03", "M-GEO03F", FG.FIGURES["MATH-GEO-03"], 15), ("MATH-ADV-03", "M-ADV03F", FG.FIGURES["MATH-ADV-03"], 12),
 ]
 # Share of integer-answer typed items emitted as multiple choice. The official tests are about 28% typed;
 # the first bank was 60% typed, so about half of those items become multiple choice with generic numeric distractors.
@@ -47,7 +53,7 @@ def build(strict: bool = True) -> dict[str, list[dict]]:
     out: dict[str, list[dict]] = {}
     for skill, tag, tpls, n in PLAN:
         m = Maker(skill, tag, sum(map(ord, tag)) * 7919)
-        m.mc_rate = 0.0 if tag.endswith("H2") else MC_RATE
+        m.mc_rate = 0.0 if tag.endswith(("H2", "F")) else MC_RATE
         try:
             items = m.run(tpls, n)
         except RuntimeError:

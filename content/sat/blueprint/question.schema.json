@@ -94,6 +94,10 @@
         "asset": {
           "type": "string"
         },
+        "svg": {
+          "type": "string",
+          "maxLength": 12000
+        },
         "alt_text": {
           "type": "string"
         }
@@ -102,6 +106,42 @@
         "asset",
         "alt_text"
       ]
+    },
+    "evidence_span": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "start",
+          "end"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "distractor_traps": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      "additionalProperties": {
+        "enum": ["opp","tone","ovr","und","irr","det","scope","rev","unsup","rel","agr","tense","punct","par","mod","word","goal","data","misread","part","fig"]
+      }
     },
     "calculator_allowed": {
       "type": "boolean"

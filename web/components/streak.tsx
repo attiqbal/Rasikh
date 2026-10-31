@@ -1,0 +1,96 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { Flame } from "lucide-react";
+import { ApiError, get, post, type PracticeSet } from "@/lib/api";
+import { Ring } from "./progress";
+import { Button, Card, ErrorNote } from "./ui";
+
+export type Progress = {
+  streak: { current: number; best: number; active_today: boolean };
+  today: { answered: number; goal: number };
+  week: { date: string; active: boolean }[];
+};
+
+const tz = () => Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+
+export function useProgress(studentId: string) {
+  const [p, setP] = useState<Progress | null>(null);
+  useEffect(() => {
+    get<Progress>(`/students/${studentId}/progress?tz=${encodeURIComponent(tz())}`)
+      .then(setP)
+      .catch(() => setP(null));
+  }, [studentId]);
+  return p;
+}
+
+export function StreakChip({ n }: { n: number }) {
+  return (
+    <span className="inline-flex items-center gap-1 rounded-full bg-energy px-3 py-1 text-sm font-semibold text-energy-foreground">
+      <Flame aria-hidden className="size-4" />
+      {n} day{n === 1 ? "" : "s"}
+    </span>
+  );
+}
+
+const DAY = ["S", "M", "T", "W", "T", "F", "S"];
+
+// Streak, this week and the daily goal, plus one tap into today's "Daily 10".
+export function DailyCard({ studentId }: { studentId: string }) {
+  const p = useProgress(studentId);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  if (!p) return null;
+  const done = p.today.answered >= p.today.goal;
+
+  async function daily() {
+    setBusy(true);
+    setError(null);
+    try {
+      const set = await post<PracticeSet>(`/students/${studentId}/daily-set?tz=${encodeURIComponent(tz())}`);
+      window.location.href = `/app/practice/${set.id}`;
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message : "Could not start today's set.");
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Card className="flex flex-col gap-4">
+      <div className="flex items-center justify-between gap-4">
+        <div className="flex flex-col gap-2">
+          <StreakChip n={p.streak.current} />
+          <p className="text-sm text-muted-foreground">
+            {p.streak.current === 0
+              ? "Answer a question today to start a streak."
+              : p.streak.active_today
+                ? "Nice, today counts."
+                : "Answer one today to keep it going."}
+          </p>
+          {p.streak.best > p.streak.current && <p className="text-xs text-muted-foreground">Best: {p.streak.best} days</p>}
+        </div>
+        <Ring value={p.today.answered} max={p.today.goal} size={96}>
+          <p className="font-display text-xl font-bold tabular-nums">{Math.min(p.today.answered, p.today.goal)}/{p.today.goal}</p>
+          <p className="text-[11px] text-muted-foreground">today</p>
+        </Ring>
+      </div>
+      <ul className="flex justify-between" aria-label="This week">
+        {p.week.map((d) => (
+          <li key={d.date} className="flex flex-col items-center gap-1 text-xs text-muted-foreground">
+            <span
+              className={`grid size-8 place-items-center rounded-full border-2 ${d.active ? "border-primary bg-primary text-primary-foreground" : "border-dashed border-border"}`}
+              aria-label={`${d.date}: ${d.active ? "practised" : "no practice"}`}
+            >
+              {d.active ? "✓" : ""}
+            </span>
+            {DAY[new Date(`${d.date}T12:00:00`).getDay()]}
+          </li>
+        ))}
+      </ul>
+      <ErrorNote message={error} />
+      <Button onClick={daily} disabled={busy} variant={done ? "ghost" : "accent"}>
+        {done ? "Goal reached. Do today's Daily 10 again" : "Start today's Daily 10"}
+      </Button>
+    </Card>
+  );
+}
