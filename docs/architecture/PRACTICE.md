@@ -1,0 +1,21 @@
+# Practice engine (assessment + question_bank)
+
+Short untimed sets with instant feedback. The mock exam engine is a separate PR.
+
+## API
+- `POST /api/v1/students/{id}/practice-sets` (needs `Idempotency-Key`): choose `section`, `domain` or `skill_id` and a `count` (1-20). Needs guardian consent for that student. Returns the questions **without** key, accepted answers, explanation or rationales.
+- `GET /api/v1/practice-sets/{id}`: the set; answered items also show the student's answer, correctness and feedback.
+- `PUT /api/v1/practice-sets/{id}/items/{position}`: `{answer, time_ms}`. The server marks it (`scoring/marking.py`) and returns correctness plus the key, explanation and the reason each wrong option is wrong. The first answer is final; repeating the same answer returns the same result; a different one gets 409.
+- `POST /api/v1/practice-sets/{id}/finish`: totals and a per-skill breakdown.
+
+## Rules
+- **Marking is deterministic and server-side (inv. 1).** Multiple choice compares letters. Typed answers follow the entry rules in `test-day-simulation.md` 2.5 (digits, one `.` or `/`, leading `-`, 5 characters or 6 with a minus) and are compared by exact value with every form listed in the item's `accepted_answers`, so `.75`, `0.75` and `3/4` match. A rounded decimal for a repeating value only matches if the item lists it. Version string `spr-v1` is stored on each answer.
+- **Which questions are served:** the newest version of each question whose status is `approved` or `published`. Nothing is approved yet, so by default nothing is served. For a private test only, `EXAMUTOR_SERVE_UNREVIEWED_ITEMS=true` also serves `draft` items whose difficulty band was reviewed, each flagged `unreviewed: true` in the API so the UI can say so. Author-only drafts are never served. This switch must stay off for any public launch.
+- **Variety:** unseen questions come first; two near-clones (same passage and stem apart from numbers) never appear in one set.
+- **Ownership and consent (inv. 7):** a set is reachable only by the owners of its student; others get 404.
+
+## Tests
+`backend/tests/test_marking.py` (marking rules and a self-check that every typed item in the bank accepts its own key) and `backend/tests/test_practice.py` (hidden keys, consent gate, idempotency, final answers, ownership, review gate).
+
+## Next
+AI tutor gateway with a stub provider (consent and add-on checks, no tutor during a mock), then the mock exam engine.

@@ -123,6 +123,57 @@ Principle (invariant 1): the tutor **explains and coaches; it never decides** an
 
 **Build order**: gateway interface with a stub provider and the fallback path ships with the practice engine (PR 4), including consent flag and exam-active check and tests; the practice UI (PR 7) adds the hint and explain buttons; a real provider is switched on only after a provider is chosen, a data processing agreement is signed, and the golden set passes.
 
+## 3C. Study notebook (NotebookLM-style) - design
+
+Request (Atif, 2026-10-31): "make something like NotebookLM". Reading chosen: a **source-grounded study notebook**. As I understand NotebookLM from general knowledge (not checked against Google's pages), you give it sources, it answers only from them with citations, and it can turn them into study guides, flashcards, quizzes and audio overviews. For Examutor that becomes a notebook per student whose sources are content we own, so every answer can be traced and nothing unlicensed is involved.
+
+**Sources (v1, all Examutor-owned)**: approved question explanations and distractor rationales; skill notes and lessons written and reviewed by us (none exist yet, they are a content task); transcripts of the lecture videos (`docs/product/AI_LECTURE_VIDEOS.md`) once they exist; and the student's own results (their mistakes log built from practice and mocks). The ebook PDFs in the project folder have an unknown owner and licence, so they are not sources until Atif confirms rights.
+
+**What the student can do**
+1. **Ask**: questions answered only from the notebook's sources, each claim with a citation that links to the source passage. If the sources do not cover it, the answer says so instead of guessing.
+2. **Study guide** for a skill, assembled from the skill's notes and the student's own misses.
+3. **Flashcards and quiz** from missed questions. A quiz is a practice set, so correctness is decided by the server, never by the AI (invariant 1).
+4. **Mistakes notebook** that fills itself: each wrong answer adds the question, the student's choice, why it was wrong and the matching skill note.
+5. **Audio overview** (later): a short spoken summary using the same voice pipeline as the lecture videos, from approved text only.
+
+**How it works**
+- Sources are cut into chunks and indexed for retrieval. Use PostgreSQL with pgvector so there is no new service to run (to be checked against the chosen host).
+- Retrieval returns chunk ids; the answer must cite chunk ids; a verifier checks every cited id exists, every quoted span appears in that chunk, and that numbers or answer keys it states match the stored ones. If any check fails, or retrieval confidence is low, the student gets the cited source passages and a short "not found in your sources" message instead.
+- Everything goes through `ai_gateway` (which cannot import scoring, assessment or billing). Tables, owned by a new `notebook` module: `notebook_notebooks`, `notebook_sources`, `notebook_chunks`, `notebook_messages`.
+- Same gates as the tutor: guardian consent for the AI feature, the paid add-on entitlement, off during any mock exam, per-student turn caps and a global budget, fallback to plain text sources when the AI is off or over budget.
+- Data sent to the provider: the student's question and the retrieved source chunks (our own content), a random session id, nothing that identifies the student. Embedding our own sources sends no student data at all.
+
+### 3C.1 The Learn hub (Atif's clarification, 2026-10-31)
+
+Atif wants the notebook to be a whole learning hub: **lecture videos, flashcards, quizzes, and interactive AI tuition where students can ask questions, even between videos.** So the notebook is the engine under a `learn` module, and the student sees lessons.
+
+**Lesson structure**: a lesson teaches one skill (for example "Linear equations in one variable") as an ordered list of blocks:
+1. **Video segment** (2 to 5 minutes, from the lecture video plan) with transcript and timestamps.
+2. **Checkpoint question** between segments: one real practice question, marked by the server; a wrong answer shows the matching explanation and offers to replay the segment.
+3. **Ask a question**: a button on every video and checkpoint. It pauses the video and opens the tutor with the exact moment as context (lesson, segment, timestamp, the transcript text around it). The answer is grounded in the lesson's transcript, skill notes and the explanations of its questions, with citations that jump back to the moment in the video. Questions between videos work the same way, from the lesson page.
+4. **Flashcards** for the skill: key formulas, rules and traps, plus automatic cards from the student's own misses.
+5. **End-of-lesson quiz**: a practice set on the skill. Results feed the skill evidence that drives the study plan.
+
+**Flashcards**: spaced repetition with a simple, deterministic schedule (Leitner boxes: right moves up and waits longer, wrong goes back to box 1), computed on the server so the next due date is reproducible and testable. Card text comes from reviewed content only. AI may suggest extra cards from a student's misses, but they enter the deck only after the same checks as the tutor.
+
+**Access**: videos, flashcards and quizzes are core features (no AI, no extra consent beyond the guardian consent for the account). **Ask** uses the AI tutor, so it needs the paid AI add-on and the guardian's AI consent, is off during mock exams, and is capped per student. Without it, a student still sees the transcript and the lesson's written notes.
+
+**Tables** (new `learn` module): `learn_lessons`, `learn_blocks` (kind, order, video asset, transcript segments with timestamps, linked question version ids), `learn_flashcards`, `learn_card_state` (student, card, box, due date), `learn_progress`, plus the notebook tables from 3C.
+
+**Build order**: (1) learn data model and lesson API with text lessons and checkpoint questions; (2) flashcards with the Leitner scheduler and tests; (3) lesson quiz via practice sets and progress; (4) video blocks once the first pilot lesson is rendered; (5) Ask, after the tutor gateway. Content is the long pole: lessons and cards must be written and reviewed like questions (a "lesson" review status, no unreviewed lesson shown to students).
+
+**Student uploads: not in the first version (Atif, 2026-10-31).** NotebookLM's headline feature is uploading your own documents. For a service used by minors it brings copyright risk (students would upload College Board PDFs), personal data inside uploads, and prompt-injection text hidden in files. The notebook therefore uses only Examutor-owned sources. If wanted later: typed or pasted text notes first, private to the student, size-capped, scanned for emails and phone numbers, never used for training, deleted with the account, and a clear "do not upload copyrighted test content" notice. Full PDF upload only after a lawyer reviews it.
+
+### 3C.2 Explain button on practice questions (Atif, 2026-10-31)
+
+Every practice question gets an **Explain** button wherever it is relevant. It offers two routes, and the student picks:
+1. **Watch the concept**: plays the lesson segment for the question's skill, starting at the part that matches (each question version links to a lesson block through its skill, and later to an exact timestamp). Shown only when a reviewed video exists for that skill; otherwise the written lesson note is shown.
+2. **Ask the tutor**: opens the interactive session on that question. Before the student answers it is a hint ladder (levels 1 to 3, never the answer); after answering it explains why the key is right and why the student's choice is not, and the student can keep asking follow-up questions about the same question.
+
+Rules: the written explanation that already comes with the question is always shown after answering (no AI, no extra consent). The video route needs no AI consent. The tutor route needs the guardian's AI consent, the paid add-on, and is off in mock exams (already enforced by `POST /practice-sets/{id}/items/{n}/tutor`). The button hides the tutor route and says why when any of those is missing. The API will return, per question, a small `help` object (`lesson_id`, `segment_id`, `tutor_available`, `tutor_unavailable_reason`) so the web app never decides entitlement itself (invariant 1). The `help` object ships with the Learn module; the tutor endpoint it points to is built.
+
+**Build order**: after the tutor gateway (PR 4b), because it reuses the gateway, consent checks and budget caps. The first slice is the mistakes notebook and Ask over approved explanations (all content we already have). Skill notes are the long pole and need writing and review.
+
 ## 4. Decisions
 
 ### Decided by Atif (2026-10-30)
@@ -152,3 +203,9 @@ Recommended model: a **guardian account** owns consent, billing and data request
 
 ### Still open
 Lawyer review of `docs/legal/`; hosting and email sign-ups (Atif creates the accounts, Claude does not hold credentials); Desmos key and terms.
+
+## 5. Build status (2026-10-31, branch `claude/project-thread-ncyb0v`, PR #24)
+
+Built: accounts and guardian consent; practice sets; AI tutor gateway and endpoint (stub provider, paid add-on and consent gates, off during mocks); mock exam engine; flashcards from misses (`leitner-v1`); web app (sign-up and sign-in, consent, dashboard, practice with hint and explain, mock exam focus mode with offline saving, results, flashcards).
+
+Not built yet: lesson and video blocks, Ask-in-lesson, notebook retrieval (3C), score estimate (needs approved item parameters), admin and review tools, learning-loop jobs (3A), billing, real AI provider adapter, Playwright and accessibility checks in CI, hosting and deployment.

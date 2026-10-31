@@ -1,0 +1,180 @@
+"""Practice sets: short, untimed sets with instant feedback. Marking is server-side (inv. 1).
+
+Rules: a student can only practise after guardian consent (nothing is saved before it); the first
+answer to an item is final; a retry of the same answer returns the same result (inv. 6); a set
+belongs to one student and is reachable only by that student's owners (inv. 7).
+"""
+
+import random
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from typing import Any
+from uuid import UUID
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.config import Settings
+from app.modules.assessment.models import PracticeItem, PracticeSet
+from app.modules.identity.models import User
+from app.modules.identity.service import IdentityService, NotFound
+from app.modules.question_bank import service as qb
+from app.modules.scoring import marking
+
+MAX_SET_SIZE = 20
+MAX_TIME_MS = 60 * 60 * 1000
+
+
+class ConsentRequired(Exception):
+    pass
+
+
+class NoQuestions(Exception):
+    pass
+
+
+class AlreadyAnswered(Exception):
+    pass
+
+
+class BadAnswer(ValueError):
+    pass
+
+
+@dataclass
+class PracticeService:
+    db: Session
+    identity: IdentityService
+    settings: Settings
+    rng: random.Random
+
+    def create_set(self, user: User, student_id: UUID, selection: qb.Selection,
+                   count: int) -> PracticeSet:
+        profile = self.identity.owned_profile(user, student_id)
+        if not self.identity.has_consent(profile.id, "guardian_consent"):
+            raise ConsentRequired
+        if not 1 <= count <= MAX_SET_SIZE:
+            raise BadAnswer(f"Choose between 1 and {MAX_SET_SIZE} questions.")
+        seen = set(self.db.scalars(
+            select(PracticeItem.question_version_id)
+            .join(PracticeSet, PracticeSet.id == PracticeItem.practice_set_id)
+            .where(PracticeSet.student_profile_id == profile.id)
+        ))
+        versions = qb.pick_for_practice(self.db, self.settings, selection, count, seen, self.rng)
+        if not versions:
+            raise NoQuestions
+        pset = PracticeSet(student_profile_id=profile.id, selection={
+            "section": selection.section, "domain": selection.domain,
+            "skill_id": selection.skill_id, "count": count})
+        self.db.add(pset)
+        self.db.flush()
+        for pos, qv in enumerate(versions, start=1):
+            self.db.add(PracticeItem(practice_set_id=pset.id, position=pos,
+                                     question_version_id=qv.id))
+        self.db.flush()
+        return pset
+
+    def owned_set(self, user: User, set_id: UUID) -> PracticeSet:
+        pset = self.db.get(PracticeSet, set_id)
+        if pset is None:
+            raise NotFound
+        self.identity.owned_profile(user, pset.student_profile_id)  # raises NotFound if not theirs
+        return pset
+
+    def item_for_help(self, user: User, set_id: UUID,
+                      position: int) -> tuple[PracticeSet, Any, str | None]:
+        """The set, the question version and the student's answer, None if not answered yet."""
+        pset = self.owned_set(user, set_id)
+        item = self.db.scalar(select(PracticeItem).where(
+            PracticeItem.practice_set_id == pset.id, PracticeItem.position == position))
+        if item is None:
+            raise NotFound
+        return pset, self._version(item), item.answer if item.answered_at else None
+
+    def view(self, pset: PracticeSet) -> dict[str, Any]:
+        items = self._items(pset)
+        out: list[dict[str, Any]] = []
+        for item in items:
+            qv = self._version(item)
+            entry: dict[str, Any] = {"position": item.position, "question": qb.public_view(qv),
+                                     "answered": item.answered_at is not None}
+            if item.answered_at is not None:
+                entry.update({"your_answer": item.answer, "correct": item.is_correct,
+                              "feedback": qb.feedback_view(qv)})
+            out.append(entry)
+        return {"id": str(pset.id), "status": pset.status, "selection": pset.selection,
+                "items": out}
+
+    def answer(self, user: User, set_id: UUID, position: int, raw: str | None,
+               time_ms: int | None) -> dict[str, Any]:
+        pset = self.owned_set(user, set_id)
+        item = self.db.scalar(select(PracticeItem).where(
+            PracticeItem.practice_set_id == pset.id, PracticeItem.position == position))
+        if item is None:
+            raise NotFound
+        qv = self._version(item)
+        answer = marking.normalise_answer(qv.answer_type, raw)
+        if answer is None or not answer:
+            raise BadAnswer("Enter an answer.")
+        if item.answered_at is not None:
+            if item.answer != answer:
+                raise AlreadyAnswered
+            return self._result(item, qv)
+        if pset.status == "finished":
+            raise AlreadyAnswered
+        if qv.answer_type == "multiple_choice":
+            correct = marking.mark_multiple_choice(answer, qb.answer_key(qv))
+            if answer not in marking.LETTERS:
+                raise BadAnswer("Choose A, B, C or D.")
+        else:
+            if marking.parse_student_produced(answer) is None:
+                raise BadAnswer("Use digits with at most one . or /, up to 5 characters "
+                                "(6 with a minus sign).")
+            correct = marking.mark_student_produced(answer, qb.accepted_answers(qv))
+        item.answer, item.is_correct = answer, correct
+        item.answered_at = datetime.now(UTC)
+        item.time_ms = min(max(time_ms or 0, 0), MAX_TIME_MS) if time_ms is not None else None
+        item.spr_normaliser_version = marking.SPR_NORMALISER_VERSION
+        self.db.flush()
+        return self._result(item, qv)
+
+    def finish(self, user: User, set_id: UUID) -> dict[str, Any]:
+        pset = self.owned_set(user, set_id)
+        if pset.status != "finished":
+            pset.status, pset.finished_at = "finished", datetime.now(UTC)
+            self.db.flush()
+        items = self._items(pset)
+        by_skill: dict[str, dict[str, int]] = {}
+        for item in items:
+            qv = self._version(item)
+            skill = qv.content.get("skill_id") or self._skill(qv)
+            row = by_skill.setdefault(str(skill), {"answered": 0, "correct": 0, "total": 0})
+            row["total"] += 1
+            if item.answered_at is not None:
+                row["answered"] += 1
+                row["correct"] += 1 if item.is_correct else 0
+        return {"id": str(pset.id), "status": pset.status,
+                "answered": sum(r["answered"] for r in by_skill.values()),
+                "correct": sum(r["correct"] for r in by_skill.values()),
+                "total": len(items), "by_skill": by_skill}
+
+    # ---- helpers ----
+    def _items(self, pset: PracticeSet) -> list[PracticeItem]:
+        return list(self.db.scalars(select(PracticeItem).where(
+            PracticeItem.practice_set_id == pset.id).order_by(PracticeItem.position)))
+
+    def _version(self, item: PracticeItem) -> Any:
+        qv = qb.get_version(self.db, item.question_version_id)
+        if qv is None:  # cannot happen: the foreign key forbids it
+            raise RuntimeError("question version missing")
+        return qv
+
+    def _skill(self, qv: Any) -> str:
+        from app.modules.question_bank.models import Question
+        q = self.db.get(Question, qv.question_id)
+        return q.skill_id if q else "unknown"
+
+    @staticmethod
+    def _result(item: PracticeItem, qv: Any) -> dict[str, Any]:
+        return {"position": item.position, "your_answer": item.answer, "correct": item.is_correct,
+                "feedback": qb.feedback_view(qv)}

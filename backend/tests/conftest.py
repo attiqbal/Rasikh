@@ -12,10 +12,16 @@ from collections.abc import Iterator
 import pytest
 from alembic import command
 from alembic.config import Config
+from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import Engine, make_url
 from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
+
+from app.api import deps
+from app.core.email import FakeEmailSender
+from app.core.ratelimit import MemoryRateLimiter
+from app.main import app
 
 ADMIN_URL = os.environ.get(
     "EXAMUTOR_TEST_DATABASE_URL", "postgresql+psycopg://examutor:examutor@localhost:5432/postgres"
@@ -63,3 +69,19 @@ def session(engine: Engine) -> Iterator[Session]:
     sess.close()
     trans.rollback()
     conn.close()
+
+
+@pytest.fixture
+def mail() -> FakeEmailSender:
+    return FakeEmailSender()
+
+
+@pytest.fixture
+def client(session: Session, mail: FakeEmailSender) -> Iterator[TestClient]:
+    limiter = MemoryRateLimiter()
+    app.dependency_overrides[deps.get_db] = lambda: session
+    app.dependency_overrides[deps.get_mailer] = lambda: mail
+    app.dependency_overrides[deps.get_limiter] = lambda: limiter
+    with TestClient(app) as c:
+        yield c
+    app.dependency_overrides.clear()

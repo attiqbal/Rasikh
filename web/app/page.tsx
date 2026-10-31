@@ -72,7 +72,7 @@ export default function Home() {
               wherever you are. Then take full mocks that feel like the real thing.
             </p>
             <div className="mt-8 hidden flex-wrap gap-3 md:flex">
-              <PrimaryButton href="#start">Start free diagnostic</PrimaryButton>
+              <PrimaryButton href="/sign-up">Get started</PrimaryButton>
               <SecondaryButton href="#how">See how it works</SecondaryButton>
             </div>
           </div>
@@ -175,10 +175,10 @@ export default function Home() {
           </h2>
           <p className="mx-auto mt-3 max-w-xl opacity-90">Free diagnostic. No card needed. About 20 minutes.</p>
           <a
-            href="#start"
+            href="/sign-up"
             className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-[var(--radius-md)] bg-accent px-6 font-semibold text-accent-foreground transition active:scale-[0.98]"
           >
-            Start free diagnostic <ArrowRight aria-hidden className="size-5" />
+            Get started <ArrowRight aria-hidden className="size-5" />
           </a>
         </section>
       </main>
@@ -215,11 +215,11 @@ function SiteHeader() {
           <a href="#faq" className="hidden rounded-md px-3 py-2 hover:bg-muted md:inline-block">
             FAQ
           </a>
-          <a href="#start" className="inline-flex min-h-11 items-center rounded-md px-3 hover:bg-muted">
+          <a href="/sign-in" className="inline-flex min-h-11 items-center rounded-md px-3 hover:bg-muted">
             Log in
           </a>
           <a
-            href="#start"
+            href="/sign-up"
             className="ml-1 hidden min-h-11 items-center rounded-[var(--radius-md)] bg-foreground px-4 font-semibold text-background md:inline-flex"
           >
             Get started
@@ -234,8 +234,8 @@ function SiteHeader() {
 function MobileCtaBar() {
   return (
     <div className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/90 px-4 pt-3 backdrop-blur-md md:hidden">
-      <PrimaryButton href="#start" full>
-        Start free diagnostic
+      <PrimaryButton href="/sign-up" full>
+        Get started
       </PrimaryButton>
     </div>
   );

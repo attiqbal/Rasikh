@@ -1,11 +1,19 @@
 from fastapi import FastAPI
 
+from app.api.tutor import router as tutor_router
 from app.config import get_settings
+from app.modules.assessment.api import router as practice_router
+from app.modules.assessment.exam_api import router as exam_router
 from app.modules.identity.api import router as identity_router
+from app.modules.learn.api import router as learn_router
 
 app = FastAPI(title="Examutor API", version="0.1.0", docs_url="/api/v1/docs",
               openapi_url="/api/v1/openapi.json")
 app.include_router(identity_router)
+app.include_router(practice_router)
+app.include_router(exam_router)
+app.include_router(learn_router)
+app.include_router(tutor_router)
 
 
 @app.get("/api/v1/health")

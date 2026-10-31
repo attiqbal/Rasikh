@@ -1,0 +1,78 @@
+"""Assemble a mock form from the question bank.
+
+A form has, per section, a Module 1 (broad mix) and an easier and a harder Module 2. Question
+counts and minutes come from `content/sat/blueprint/test_structure.json` (spec cb-2026-10-30).
+Two unscored pretest slots per module are marked at random after the third question (the real
+placement is not public). A form is `fully_reviewed` only when every item is approved or
+published; until then its results are never turned into score estimates.
+"""
+
+import json
+import random
+from pathlib import Path
+from typing import Any
+
+from sqlalchemy.orm import Session
+
+from app.config import Settings
+from app.modules.assessment.models import ExamForm, FormItem, FormModule, FormRouting
+from app.modules.question_bank import service as qb
+from app.modules.question_bank.models import QuestionVersion
+from app.modules.scoring import routing
+
+STRUCTURE = Path(__file__).resolve().parents[4] / "content/sat/blueprint/test_structure.json"
+# Share of easy / medium / hard questions in each kind of module.
+MIX = {"standard": (0.30, 0.40, 0.30), "easier": (0.55, 0.45, 0.0), "harder": (0.0, 0.45, 0.55)}
+
+
+class NotEnoughQuestions(Exception):
+    pass
+
+
+def structure() -> dict[str, Any]:
+    return json.loads(STRUCTURE.read_text())  # type: ignore[no-any-return]
+
+
+def _split(total: int, shares: tuple[float, float, float]) -> dict[str, int]:
+    easy, medium = round(total * shares[0]), round(total * shares[1])
+    hard = total - easy - medium
+    if shares[2] == 0:
+        medium, hard = total - easy, 0
+    return {"easy": easy, "medium": medium, "hard": hard}
+
+
+def assemble_form(db: Session, settings: Settings, key: str, rng: random.Random,
+                  exclude_questions: set[str] | None = None) -> ExamForm:
+    spec = structure()
+    taken = set(exclude_questions or ())
+    plan: list[tuple[str, int, str, list[QuestionVersion], int]] = []
+    for sec in spec["sections"]:
+        count, seconds = sec["questions_per_module"], sec["minutes_per_module"] * 60
+        for module_no, variant in ((1, "standard"), (2, "easier"), (2, "harder")):
+            wanted = _split(count, MIX[variant])
+            versions = qb.pick_for_form(db, settings, sec["section"], wanted, taken, rng)
+            if len(versions) < count:
+                raise NotEnoughQuestions(f"{sec['section']} module {module_no} {variant}")
+            plan.append((sec["section"], module_no, variant, versions, seconds))
+    form = ExamForm(key=key, spec_version=spec["spec_version"], status="draft",
+                    fully_reviewed=all(not qb.is_unreviewed(v) for p in plan for v in p[3]))
+    db.add(form)
+    db.flush()
+    for section, module_no, variant, versions, seconds in plan:
+        module = FormModule(form_id=form.id, section=section, module_no=module_no,
+                            variant=variant, allowed_seconds=seconds)
+        db.add(module)
+        db.flush()
+        pretest = set(rng.sample(range(4, len(versions) + 1), 2))  # positions 4.. only
+        for pos, qv in enumerate(versions, start=1):
+            db.add(FormItem(form_module_id=module.id, position=pos, question_version_id=qv.id,
+                            is_pretest=pos in pretest))
+        if module_no == 1:
+            scored = len(versions) - 2
+            db.add(FormRouting(
+                form_id=form.id, section=section,
+                routing_policy_version=routing.ROUTING_POLICY_VERSION,
+                cut_raw=routing.cut_for(scored),
+                inputs={"scored_items": scored, "fraction": routing.CUT_FRACTION}))
+    db.flush()
+    return form
