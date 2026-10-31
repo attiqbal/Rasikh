@@ -1,6 +1,6 @@
 "use client";
 
-import { use, useCallback, useEffect, useState } from "react";
+import { use, useCallback, useEffect, useRef, useState } from "react";
 import { ApiError, get, post, type Feedback, type Question } from "@/lib/api";
 import { QuestionBody } from "@/components/question-view";
 import { Button, Card, ErrorNote } from "@/components/ui";
@@ -15,6 +15,7 @@ export default function Cards({ params }: { params: Promise<{ id: string }> }) {
   const [shown, setShown] = useState(false);
   const [done, setDone] = useState(0);
   const [error, setError] = useState<string | null>(null);
+  const rating = useRef(false);
 
   const load = useCallback(async () => {
     try {
@@ -28,15 +29,51 @@ export default function Cards({ params }: { params: Promise<{ id: string }> }) {
     void load();
   }, [load]);
 
+  // Drag the answered card right for "I knew it" or left for "Not yet". Buttons and the arrow
+  // keys do the same, so swiping is a shortcut and never the only way.
+  const [drag, setDrag] = useState(0);
+  const startX = useRef<number | null>(null);
+  const SWIPE_AT = 90;
+  function onDown(e: React.PointerEvent) {
+    startX.current = e.clientX;
+    e.currentTarget.setPointerCapture(e.pointerId);
+  }
+  function onMove(e: React.PointerEvent) {
+    if (startX.current !== null) setDrag(e.clientX - startX.current);
+  }
+  function onUp() {
+    const dx = drag;
+    startX.current = null;
+    setDrag(0);
+    if (Math.abs(dx) >= SWIPE_AT) void rate(dx > 0);
+  }
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      const t = e.target as HTMLElement;
+      if (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || e.metaKey || e.ctrlKey) return;
+      if (e.key === " " && !shown && cards?.length) {
+        e.preventDefault();
+        setShown(true);
+      } else if (shown && e.key === "ArrowRight") void rate(true);
+      else if (shown && e.key === "ArrowLeft") void rate(false);
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
   async function rate(recalled: boolean) {
-    const card = cards![0];
+    const card = cards?.[0];
+    if (!card || rating.current) return;
+    rating.current = true;
     try {
       await post(`/flashcards/${card.id}/review`, { recalled });
-      setCards(cards!.slice(1));
+      setCards((c) => (c ?? []).slice(1));
       setShown(false);
-      setDone(done + 1);
+      setDone((d) => d + 1);
     } catch (e) {
       setError(e instanceof ApiError ? e.message : "Could not save that.");
+    } finally {
+      rating.current = false;
     }
   }
 
@@ -62,23 +99,30 @@ export default function Cards({ params }: { params: Promise<{ id: string }> }) {
       ) : (
         <>
           <p className="text-sm font-medium" aria-live="polite">{cards.length} due. Box {card.box} of 5.</p>
+          <div className="flex flex-col gap-5" style={{ transform: `translateX(${drag}px) rotate(${drag / 20}deg)`, touchAction: "pan-y" }}
+            onPointerDown={shown ? onDown : undefined} onPointerMove={shown ? onMove : undefined}
+            onPointerUp={shown ? onUp : undefined} onPointerCancel={() => { startX.current = null; setDrag(0); }}>
           <QuestionBody q={card.front} />
           {card.front.options && (
             <ul className="text-base">{card.front.options.map((o) => <li key={o}>{o}</li>)}</ul>
           )}
-          {!shown ? (
-            <Button onClick={() => setShown(true)}>Show answer</Button>
-          ) : (
+          {shown && (
             <>
-              <Card className="flex flex-col gap-2">
+              <Card className={`flex flex-col gap-2 ${drag >= SWIPE_AT ? "border-success" : drag <= -SWIPE_AT ? "border-danger" : ""}`}>
                 <p className="font-display text-xl font-bold">Answer: {card.back.correct_answer}</p>
                 {card.back.explanation && <p className="whitespace-pre-wrap">{card.back.explanation}</p>}
               </Card>
-              <div className="grid grid-cols-2 gap-3">
-                <Button variant="ghost" onClick={() => rate(false)}>Not yet</Button>
-                <Button onClick={() => rate(true)}>I knew it</Button>
-              </div>
+              <p className="text-center text-sm text-muted-foreground">Swipe right if you knew it, left if not yet.</p>
             </>
+          )}
+          </div>
+          {!shown ? (
+            <Button onClick={() => setShown(true)}>Show answer</Button>
+          ) : (
+            <div className="grid grid-cols-2 gap-3">
+              <Button variant="ghost" onClick={() => rate(false)}>Not yet</Button>
+              <Button onClick={() => rate(true)}>I knew it</Button>
+            </div>
           )}
         </>
       )}
