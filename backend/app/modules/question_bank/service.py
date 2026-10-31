@@ -56,6 +56,60 @@ def _eligible_rows(db: Session, settings: Settings, sel: Selection) -> list[tupl
     return out
 
 
+def pick_for_form(db: Session, settings: Settings, section: str, bands: dict[str, int],
+                  taken: set[str], rng: random.Random) -> list[QuestionVersion]:
+    """Questions for one exam module: `bands` maps "easy"/"medium"/"hard" to how many are wanted.
+
+    Easy is difficulty 1-3, medium 4-5, hard 6-7. Within a band the domain with most questions
+    left goes first, so every domain is represented, and near-clones are skipped. `taken` holds
+    question ids already used by the form and is updated. A short band is topped up from the
+    nearest bands.
+    """
+    ranges = {"easy": (1, 3), "medium": (4, 5), "hard": (6, 7)}
+    order = ["easy", "medium", "hard"]
+    pool: dict[str, dict[str, list[QuestionVersion]]] = {b: {} for b in order}
+    for vid, qid in _eligible_rows(db, settings, Selection(section=section)):
+        if qid in taken:
+            continue
+        qv = db.get(QuestionVersion, vid)
+        q = db.get(Question, qid)
+        if qv is None or q is None:
+            continue
+        band = next(b for b in order if ranges[b][0] <= qv.difficulty <= ranges[b][1])
+        pool[band].setdefault(q.domain, []).append(qv)
+    for domains in pool.values():
+        for items in domains.values():
+            rng.shuffle(items)
+    chosen: list[QuestionVersion] = []
+    signatures: set[str] = set()
+
+    def take(band: str) -> bool:
+        domains = pool[band]
+        for domain in sorted(domains, key=lambda d: (-len(domains[d]), rng.random())):
+            while domains[domain]:
+                qv = domains[domain].pop()
+                sig = _signature(qv)
+                if sig not in signatures:
+                    signatures.add(sig)
+                    taken.add(qv.question_id)
+                    chosen.append(qv)
+                    return True
+        return False
+
+    shortfall = 0
+    for band in order:
+        got = 0
+        for _ in range(bands.get(band, 0)):
+            if take(band):
+                got += 1
+        shortfall += bands.get(band, 0) - got
+    for band in ("medium", "easy", "hard"):  # top up
+        while shortfall > 0 and take(band):
+            shortfall -= 1
+    rng.shuffle(chosen)
+    return chosen
+
+
 def _signature(qv: QuestionVersion) -> str:
     """Stem plus passage with numbers masked: generated clones differ only by their numbers."""
     text = f'{qv.content.get("stimulus", "")} {qv.content.get("stem", "")}'
@@ -109,3 +163,8 @@ def feedback_view(qv: QuestionVersion) -> dict[str, Any]:
     """Shown only after the answer is saved."""
     return {"correct_answer": answer_key(qv), "explanation": qv.content.get("explanation"),
             "distractor_rationales": qv.content.get("distractor_rationales")}
+
+
+def skill_and_domain(db: Session, qv: QuestionVersion) -> tuple[str, str]:
+    q = db.get(Question, qv.question_id)
+    return (q.skill_id, q.domain) if q else ("unknown", "unknown")

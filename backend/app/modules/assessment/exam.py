@@ -1,0 +1,424 @@
+"""Mock exam engine: attempts, the server clock, saving, routing, the break and scoring.
+
+Rules (CLAUDE.md invariants, docs/product/test-day-simulation.md):
+- The server is the only clock. A module's deadline is written when it opens; every request first
+  "settles" the attempt, closing any module whose deadline (plus a small save grace) has passed,
+  even if the student's browser is gone. The next module then starts at the moment the last one
+  ended, so being away never buys extra time.
+- Answer keys never leave the server until the exam is submitted.
+- Saves are idempotent upserts keyed by (module attempt, question version) with a revision; every
+  save attempt, accepted or not, is appended to the response event log.
+- Routing and scoring are deterministic code with versions stored on the results (invariant 3).
+"""
+
+import random
+from collections.abc import Callable
+from dataclasses import dataclass
+from datetime import UTC, datetime, timedelta
+from typing import Any
+from uuid import UUID, uuid4
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.config import Settings
+from app.modules.assessment import forms
+from app.modules.assessment.models import (
+    ExamAttempt,
+    ExamForm,
+    FormItem,
+    FormModule,
+    FormRouting,
+    ModuleAttempt,
+    Response,
+    ResponseEvent,
+)
+from app.modules.assessment.practice import BadAnswer, ConsentRequired
+from app.modules.identity.models import StudentProfile, User
+from app.modules.identity.service import IdentityService, NotFound
+from app.modules.question_bank import service as qb
+from app.modules.question_bank.models import QuestionVersion
+from app.modules.scoring import marking, routing
+from app.modules.scoring.models import ScoreReport
+
+SAVE_GRACE = timedelta(seconds=2)  # network allowance after a deadline (versioned below)
+BREAK = timedelta(minutes=10)
+BEGIN_MATH_GRACE = timedelta(minutes=5)  # Math starts by itself this long after the break ends
+TIMING_PROFILE_VERSION = "timing-v1"
+COUNTS_METHOD_VERSION = "raw-counts-v1"
+MULTIPLIERS = {"standard": 1.0, "time_and_half": 1.5, "double_time": 2.0}
+LIVE = ("in_progress", "break")
+SECTIONS = ("reading_writing", "math")
+
+
+class AttemptRunning(Exception):
+    def __init__(self, attempt_id: UUID) -> None:
+        super().__init__(str(attempt_id))
+        self.attempt_id = attempt_id
+
+
+class Conflict(Exception):
+    """The request is valid but not allowed in the attempt's current state."""
+
+
+@dataclass
+class ExamService:
+    db: Session
+    identity: IdentityService
+    settings: Settings
+    rng: random.Random
+    now: Callable[[], datetime] = lambda: datetime.now(UTC)
+
+    # ---- starting ---------------------------------------------------------------------
+    def start(self, user: User, student_id: UUID, mode: str,
+              restarted_from: UUID | None = None) -> ExamAttempt:
+        profile = self.identity.owned_profile(user, student_id)
+        if not self.identity.has_consent(profile.id, "guardian_consent"):
+            raise ConsentRequired
+        if mode not in ("mock", "practice"):
+            raise BadAnswer("Unknown exam mode.")
+        live = self.db.scalar(select(ExamAttempt).where(
+            ExamAttempt.student_profile_id == profile.id, ExamAttempt.status.in_(LIVE)))
+        if live is not None:
+            self.settle(live)
+            if live.status in LIVE:
+                raise AttemptRunning(live.id)
+        form = self._pick_form(profile.id)
+        attempt = ExamAttempt(student_profile_id=profile.id, form_id=form.id, mode=mode,
+                              status="in_progress", restarted_from_id=restarted_from)
+        self.db.add(attempt)
+        self.db.flush()
+        self._open_module(attempt, profile, "reading_writing", 1, "standard", self.now())
+        return attempt
+
+    def _pick_form(self, student_id: UUID) -> ExamForm:
+        used = set(self.db.scalars(select(ExamAttempt.form_id).where(
+            ExamAttempt.student_profile_id == student_id)))
+        candidates = self.db.scalars(select(ExamForm).where(
+            ExamForm.status.in_(("draft", "published")))).all()
+        for form in candidates:
+            if form.id not in used and (form.fully_reviewed
+                                        or self.settings.serve_unreviewed_items):
+                return form
+        key = f"form-{self.now():%Y%m%d}-{uuid4().hex[:10]}"
+        try:
+            return forms.assemble_form(self.db, self.settings, key, self.rng)
+        except forms.NotEnoughQuestions as exc:
+            raise NoForm from exc
+
+    # ---- ownership and state ----------------------------------------------------------
+    def owned_attempt(self, user: User, attempt_id: UUID) -> ExamAttempt:
+        attempt = self.db.get(ExamAttempt, attempt_id)
+        if attempt is None:
+            raise NotFound
+        self.identity.owned_profile(user, attempt.student_profile_id)  # NotFound if not theirs
+        return attempt
+
+    def _profile(self, attempt: ExamAttempt) -> StudentProfile:
+        profile = self.db.get(StudentProfile, attempt.student_profile_id)
+        if profile is None:
+            raise NotFound
+        return profile
+
+    def _modules(self, attempt: ExamAttempt) -> list[ModuleAttempt]:
+        return list(self.db.scalars(select(ModuleAttempt).where(
+            ModuleAttempt.exam_attempt_id == attempt.id).order_by(ModuleAttempt.started_at)))
+
+    def _open(self, attempt: ExamAttempt) -> ModuleAttempt | None:
+        return self.db.scalar(select(ModuleAttempt).where(
+            ModuleAttempt.exam_attempt_id == attempt.id, ModuleAttempt.closed_at.is_(None)))
+
+    # ---- the clock --------------------------------------------------------------------
+    def settle(self, attempt: ExamAttempt) -> None:
+        """Apply everything time has already decided. Safe to call on every request."""
+        for _ in range(8):  # at most: two timed-out modules, break, two more
+            now = self.now()
+            if attempt.status == "in_progress":
+                module = self._open(attempt)
+                if module is None or now <= module.deadline_at + SAVE_GRACE:
+                    return
+                self._close(attempt, module, "timeout", module.deadline_at)
+            elif attempt.status == "break" and attempt.break_deadline_at is not None:
+                start = attempt.break_deadline_at + BEGIN_MATH_GRACE
+                if now < start:
+                    return
+                self._begin_math(attempt, start)
+            else:
+                return
+
+    def _open_module(self, attempt: ExamAttempt, profile: StudentProfile, section: str,
+                     module_no: int, variant: str, at: datetime) -> ModuleAttempt:
+        fm = self.db.scalar(select(FormModule).where(
+            FormModule.form_id == attempt.form_id, FormModule.section == section,
+            FormModule.module_no == module_no, FormModule.variant == variant))
+        if fm is None:
+            raise RuntimeError("form module missing")
+        factor = 1.0
+        if profile.timing_scope == "all" or section == "math":
+            factor = MULTIPLIERS.get(profile.timing_profile, 1.0)
+        seconds = round(fm.allowed_seconds * factor)
+        module = ModuleAttempt(
+            exam_attempt_id=attempt.id, form_module_id=fm.id, section=section,
+            module_no=module_no, started_at=at, deadline_at=at + timedelta(seconds=seconds),
+            timing_profile_version=TIMING_PROFILE_VERSION)
+        self.db.add(module)
+        self.db.flush()
+        return module
+
+    def _begin_math(self, attempt: ExamAttempt, at: datetime) -> None:
+        attempt.status = "in_progress"
+        self._open_module(attempt, self._profile(attempt), "math", 1, "standard", at)
+        self.db.flush()
+
+    # ---- closing, routing, scoring ----------------------------------------------------
+    def _items(self, module: ModuleAttempt) -> list[tuple[FormItem, QuestionVersion]]:
+        rows = self.db.execute(
+            select(FormItem, QuestionVersion)
+            .join(QuestionVersion, QuestionVersion.id == FormItem.question_version_id)
+            .where(FormItem.form_module_id == module.form_module_id)
+            .order_by(FormItem.position)).all()
+        return [(i, v) for i, v in rows]
+
+    def _mark(self, module: ModuleAttempt) -> tuple[int, int]:
+        """Mark every saved answer of a module; returns (scored correct, scored total)."""
+        responses = {r.question_version_id: r for r in self.db.scalars(select(Response).where(
+            Response.module_attempt_id == module.id))}
+        correct = total = 0
+        for item, qv in self._items(module):
+            resp = responses.get(qv.id)
+            ok = False
+            if resp is not None:
+                resp.is_pretest = item.is_pretest
+                if resp.answer:
+                    ok = self._is_correct(qv, resp.answer)
+                resp.is_correct = ok
+                resp.spr_normaliser_version = marking.SPR_NORMALISER_VERSION
+            if not item.is_pretest:
+                total += 1
+                correct += 1 if ok else 0
+        self.db.flush()
+        return correct, total
+
+    @staticmethod
+    def _is_correct(qv: QuestionVersion, answer: str) -> bool:
+        if qv.answer_type == "multiple_choice":
+            return marking.mark_multiple_choice(answer, qb.answer_key(qv))
+        return marking.mark_student_produced(answer, qb.accepted_answers(qv))
+
+    def _close(self, attempt: ExamAttempt, module: ModuleAttempt, reason: str,
+               at: datetime) -> None:
+        module.closed_at, module.close_reason = at, reason
+        if reason == "interrupted":
+            return
+        raw, scored = self._mark(module)
+        if module.module_no == 1:
+            cut = self.db.scalar(select(FormRouting.cut_raw).where(
+                FormRouting.form_id == attempt.form_id, FormRouting.section == module.section,
+                FormRouting.routing_policy_version == routing.ROUTING_POLICY_VERSION))
+            if cut is None:
+                cut = routing.cut_for(scored)
+            variant = routing.route(raw, cut)
+            module.routing_policy_version = routing.ROUTING_POLICY_VERSION
+            module.routing_inputs = {"raw_correct": raw, "scored": scored, "cut_raw": cut,
+                                     "variant": variant}
+            self._open_module(attempt, self._profile(attempt), module.section, 2, variant, at)
+        elif module.section == "reading_writing":
+            attempt.status, attempt.break_deadline_at = "break", at + BREAK
+        else:
+            attempt.status, attempt.submitted_at = "submitted", at
+            self._score(attempt)
+        self.db.flush()
+
+    def _score(self, attempt: ExamAttempt) -> None:
+        counts: dict[str, Any] = {"sections": {}, "domains": {}, "skills": {}}
+        for module in self._modules(attempt):
+            sec = counts["sections"].setdefault(
+                module.section, {"correct": 0, "scored": 0, "modules": {}})
+            correct = scored = 0
+            responses = {r.question_version_id: r for r in self.db.scalars(select(Response).where(
+                Response.module_attempt_id == module.id))}
+            for item, qv in self._items(module):
+                if item.is_pretest:
+                    continue
+                ok = bool(responses.get(qv.id) and responses[qv.id].is_correct)
+                skill, domain = qb.skill_and_domain(self.db, qv)
+                for bucket, name in ((counts["domains"], domain), (counts["skills"], skill)):
+                    row = bucket.setdefault(name, {"correct": 0, "scored": 0})
+                    row["scored"] += 1
+                    row["correct"] += 1 if ok else 0
+                scored += 1
+                correct += 1 if ok else 0
+            sec["modules"][str(module.module_no)] = {
+                "correct": correct, "scored": scored, "close_reason": module.close_reason,
+                "route": (module.routing_inputs or {}).get("variant")}
+            sec["correct"] += correct
+            sec["scored"] += scored
+        # No score estimate yet: it needs the approved item parameter set (see BUILD_PLAN 3A).
+        self.db.add(ScoreReport(
+            exam_attempt_id=attempt.id, counts=counts, estimate=None,
+            score_method_version=COUNTS_METHOD_VERSION,
+            routing_policy_version=routing.ROUTING_POLICY_VERSION,
+            spr_normaliser_version=marking.SPR_NORMALISER_VERSION))
+        attempt.status = "scored"
+        self.db.flush()
+
+    # ---- student actions --------------------------------------------------------------
+    def view(self, user: User, attempt_id: UUID) -> dict[str, Any]:
+        attempt = self.owned_attempt(user, attempt_id)
+        self.settle(attempt)
+        return self._view(attempt)
+
+    def state(self, attempt: ExamAttempt) -> dict[str, Any]:
+        return self._view(attempt)
+
+    def _view(self, attempt: ExamAttempt) -> dict[str, Any]:
+        out: dict[str, Any] = {
+            "id": str(attempt.id), "mode": attempt.mode, "status": attempt.status,
+            "server_now": self.now().isoformat(),
+            "label": "Examutor simulation; not an official SAT score",
+        }
+        if attempt.status == "break" and attempt.break_deadline_at:
+            out["break_deadline_at"] = attempt.break_deadline_at.isoformat()
+            out["can_end_break_early"] = attempt.mode == "practice"
+        module = self._open(attempt) if attempt.status == "in_progress" else None
+        if module is not None:
+            out["module"] = self._module_view(module)
+        return out
+
+    def _module_view(self, module: ModuleAttempt) -> dict[str, Any]:
+        responses = {r.question_version_id: r for r in self.db.scalars(select(Response).where(
+            Response.module_attempt_id == module.id))}
+        questions = []
+        for item, qv in self._items(module):
+            r = responses.get(qv.id)
+            questions.append({
+                "position": item.position, "question": qb.public_view(qv),
+                "answer": r.answer if r else None, "flagged": bool(r and r.flagged),
+                "eliminated": (r.eliminated if r else None) or [],
+                "revision": r.revision if r else 0})
+        return {"section": module.section, "module_no": module.module_no,
+                "started_at": module.started_at.isoformat(),
+                "deadline_at": module.deadline_at.isoformat(), "questions": questions}
+
+    def save(self, user: User, attempt_id: UUID, section: str, module_no: int, position: int,
+             answer: str | None, revision: int, flagged: bool, eliminated: list[str],
+             dwell_ms: int) -> dict[str, Any]:
+        attempt = self.owned_attempt(user, attempt_id)
+        self.settle(attempt)
+        module = self.db.scalar(select(ModuleAttempt).where(
+            ModuleAttempt.exam_attempt_id == attempt.id, ModuleAttempt.section == section,
+            ModuleAttempt.module_no == module_no))
+        if module is None:
+            raise NotFound
+        item_row = next(((i, v) for i, v in self._items(module) if i.position == position), None)
+        if item_row is None:
+            raise NotFound
+        _item, qv = item_row
+        clean = self._clean_answer(qv, answer)
+        if module.closed_at is not None or attempt.status not in LIVE:
+            self._event(module, qv, revision, clean, False, "module_closed")
+            raise Conflict("module_closed")
+        row = self.db.scalar(select(Response).where(
+            Response.module_attempt_id == module.id, Response.question_version_id == qv.id))
+        now = self.now()
+        if row is None:
+            row = Response(module_attempt_id=module.id, question_version_id=qv.id, revision=-1,
+                           first_seen_at=now, visits=1, dwell_ms=0, flagged=False)
+            self.db.add(row)
+        same = (row.answer, row.flagged, row.eliminated or []) == (clean, flagged, eliminated)
+        if revision < row.revision or (revision == row.revision and not same):
+            self._event(module, qv, revision, clean, False, "stale")
+            return {"accepted": False, "reason": "stale", "revision": row.revision}
+        row.answer, row.flagged, row.eliminated = clean, flagged, eliminated
+        row.revision, row.last_changed_at = revision, now
+        row.dwell_ms = max(row.dwell_ms, min(max(dwell_ms, 0), 3_600_000))
+        module.last_viewed_position = position
+        self._event(module, qv, revision, clean, True, None)
+        return {"accepted": True, "revision": row.revision,
+                "deadline_at": module.deadline_at.isoformat(), "server_now": now.isoformat()}
+
+    @staticmethod
+    def _clean_answer(qv: QuestionVersion, raw: str | None) -> str | None:
+        if raw is None or not raw.strip():
+            return None
+        answer = marking.normalise_answer(qv.answer_type, raw)
+        if not answer:
+            return None
+        if qv.answer_type == "multiple_choice":
+            if answer not in marking.LETTERS:
+                raise BadAnswer("Choose A, B, C or D.")
+        elif marking.parse_student_produced(answer) is None:
+            raise BadAnswer("Use digits with at most one . or /, up to 5 characters "
+                            "(6 with a minus sign).")
+        return answer
+
+    def _event(self, module: ModuleAttempt, qv: QuestionVersion, revision: int,
+               answer: str | None, accepted: bool, reason: str | None) -> None:
+        self.db.add(ResponseEvent(module_attempt_id=module.id, question_version_id=qv.id,
+                                  revision=revision, answer=answer, accepted=accepted,
+                                  rejected_reason=reason, received_at=self.now()))
+        self.db.flush()
+
+    def finish_module(self, user: User, attempt_id: UUID, section: str,
+                      module_no: int) -> dict[str, Any]:
+        attempt = self.owned_attempt(user, attempt_id)
+        self.settle(attempt)
+        module = self._open(attempt) if attempt.status == "in_progress" else None
+        if module is not None and (module.section, module.module_no) == (section, module_no):
+            self._close(attempt, module, "finished", self.now())
+        return self._view(attempt)  # already closed: a retry just shows the current state
+
+    def begin_math(self, user: User, attempt_id: UUID) -> dict[str, Any]:
+        attempt = self.owned_attempt(user, attempt_id)
+        self.settle(attempt)
+        if attempt.status == "break":
+            over = attempt.break_deadline_at is not None and self.now() >= attempt.break_deadline_at
+            if attempt.mode == "mock" and not over:
+                raise Conflict("break_not_over")
+            self._begin_math(attempt, self.now())
+        return self._view(attempt)
+
+    def restart(self, user: User, attempt_id: UUID) -> ExamAttempt:
+        old = self.owned_attempt(user, attempt_id)
+        successor = self.db.scalar(select(ExamAttempt).where(
+            ExamAttempt.restarted_from_id == old.id))
+        if successor is not None:
+            return successor  # a retry returns the attempt already created
+        self.settle(old)
+        if old.status not in LIVE:
+            raise Conflict("not_running")
+        module = self._open(old)
+        if module is not None:
+            self._close(old, module, "interrupted", self.now())
+        old.status, old.counts_in_reports = "interrupted", False
+        self.db.flush()
+        return self.start(user, old.student_profile_id, old.mode, restarted_from=old.id)
+
+    def report(self, user: User, attempt_id: UUID) -> dict[str, Any]:
+        attempt = self.owned_attempt(user, attempt_id)
+        self.settle(attempt)
+        if attempt.status != "scored":
+            raise Conflict("not_finished")
+        rep = self.db.scalar(select(ScoreReport).where(
+            ScoreReport.exam_attempt_id == attempt.id))
+        assert rep is not None  # noqa: S101 - written in the same step as 'scored'
+        review: list[dict[str, Any]] = []
+        for module in self._modules(attempt):
+            responses = {r.question_version_id: r for r in self.db.scalars(select(Response).where(
+                Response.module_attempt_id == module.id))}
+            for item, qv in self._items(module):
+                r = responses.get(qv.id)
+                review.append({
+                    "section": module.section, "module_no": module.module_no,
+                    "position": item.position, "counted": not item.is_pretest,
+                    "your_answer": r.answer if r else None,
+                    "correct": bool(r and r.is_correct),
+                    "question": qb.public_view(qv), "feedback": qb.feedback_view(qv)})
+        return {"id": str(attempt.id), "mode": attempt.mode, "counts": rep.counts,
+                "estimate": rep.estimate, "score_method_version": rep.score_method_version,
+                "routing_policy_version": rep.routing_policy_version,
+                "label": "Examutor simulation; not an official SAT score", "review": review}
+
+
+class NoForm(Exception):
+    """The bank does not have enough servable questions to build a form yet."""

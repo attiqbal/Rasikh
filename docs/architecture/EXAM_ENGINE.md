@@ -1,0 +1,19 @@
+# Exam engine (mock and exam-style practice)
+
+Code: `backend/app/modules/assessment/{forms,exam,exam_api}.py`, `scoring/routing.py`. Design source: `docs/product/test-day-simulation.md`.
+
+## Flow
+`POST /students/{id}/exams {mode}` opens Reading and Writing Module 1 (27 questions, 32 minutes) -> Module 2 (easier or harder, chosen by routing) -> 10-minute break -> Math Module 1 (22, 35 minutes) -> Math Module 2 -> `scored`. Needs guardian consent; one live exam per student; the call is idempotent.
+
+## Rules enforced on the server
+- **Clock**: deadlines are written when a module opens. Every request first *settles* the attempt: a module past `deadline + 2 s` is closed as `timeout` at its deadline, even if the browser is gone. The next module starts when the previous one ended, so being away never adds time. After the break, Math starts when the student presses Begin, or by itself 5 minutes after the break ends. Timing profiles (x1.5, x2) scale deadlines (`timing-v1`).
+- **Saves**: `PUT /exams/{id}/items/{n}` carries section, module, answer, revision, flag, eliminated choices. Same revision and content is a harmless repeat; an older revision is ignored (`stale`); after the module closed it is refused (`module_closed`). Every attempt is appended to `assessment_response_events`.
+- **Keys**: answer keys, explanations and rationales are not sent until the exam is scored; pretest slots (2 per module, never shown as unscored) are marked but not counted.
+- **Routing**: `routing-v1-fraction`, cut stored per form and section (60% of scored Module 1 items, not yet approved by Atif); raw score, cut and chosen variant are stored on the module attempt.
+- **Break**: mock cannot end early; practice can.
+- **Restart**: closes the old attempt as `interrupted` (excluded from reports), opens a new one on a form the student has not used; a retry returns the same new attempt.
+- **Scoring**: counts per section, module, domain and skill with `raw-counts-v1`. `estimate` stays null until an approved item-parameter set exists; every report is labelled "Examutor simulation; not an official SAT score".
+- **Forms**: assembled from the bank by `forms.assemble_form` (30/40/30 easy/medium/hard in Module 1, easier and harder variants for Module 2, domains balanced, no near-clones). Unreviewed drafts are used only when `EXAMUTOR_SERVE_UNREVIEWED_ITEMS` is on; such forms are marked `fully_reviewed = false`.
+
+## Not built yet
+Early finish confirmation text and "start again" prompts (web), pause for breaks-as-needed profiles, support-granted resume grace, highlights/notes storage, the score estimate, form publishing by an admin.
