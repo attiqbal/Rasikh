@@ -25,6 +25,7 @@ from app.api.deps import (
 from app.config import Settings, get_settings
 from app.core import idempotency
 from app.core.ratelimit import RateLimiter
+from app.modules.ai_gateway import tutor
 from app.modules.identity.security import PasswordPolicyError
 from app.modules.identity.service import (
     AuthError,
@@ -222,4 +223,5 @@ def export_student(student_id: UUID, who: Me, identity: Identity) -> dict[str, A
 @router.delete("/students/{student_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_student(student_id: UUID, who: Me, identity: Identity) -> None:
     _owned(identity, who, student_id)
+    tutor.erase_student(identity.db, student_id)  # no foreign key there, so no cascade
     identity.delete_student(who.user, student_id)

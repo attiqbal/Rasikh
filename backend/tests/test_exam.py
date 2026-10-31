@@ -1,5 +1,6 @@
 """Mock exam engine: server clock, saving, routing, break, restart, scoring, ownership."""
 
+import json
 import random
 from collections.abc import Iterator
 from datetime import UTC, datetime, timedelta
@@ -21,7 +22,8 @@ from tests.test_accounts import sign_in, signup
 from tests.test_practice import consented_student
 
 START = datetime(2026, 11, 1, 9, 0, tzinfo=UTC)
-FORBIDDEN = ("correct_answer", "accepted_answers", "explanation", "distractor_rationales")
+FORBIDDEN = ("correct_answer", "accepted_answers", "explanation", "distractor_rationales",
+             "solution_steps", "hints", "evidence_span", "distractor_traps", "feedback")
 
 
 class Clock:
@@ -110,8 +112,13 @@ def test_a_mock_has_the_real_shape_and_hides_keys(client: TestClient, mail: Fake
     assert (mod["section"], mod["module_no"], len(mod["questions"])) == ("reading_writing", 1, 27)
     started = datetime.fromisoformat(mod["started_at"])
     assert datetime.fromisoformat(mod["deadline_at"]) - started == timedelta(minutes=32)
-    assert not any(f'"{f}"' in str(state) for f in FORBIDDEN)
+    assert not any(f'"{f}"' in json.dumps(state) for f in FORBIDDEN)  # json, not str(): quotes
     assert "not an official SAT score" in state["label"]
+    q = mod["questions"][0]
+    saved = put(client, aid, _csrf, mod["section"], mod["module_no"], q["position"], "A")
+    assert saved.status_code == 200
+    again = client.get(f"/api/v1/exams/{aid}").json()
+    assert not any(f'"{f}"' in json.dumps([saved.json(), again]) for f in FORBIDDEN)
     form_modules = session.scalars(select(FormModule)).all()
     assert len(form_modules) == 6  # two sections x (standard, easier, harder)
     pretests = session.scalars(select(FormItem).where(FormItem.is_pretest.is_(True))).all()
@@ -319,3 +326,16 @@ def test_no_exam_without_reviewed_questions_or_consent(client: TestClient,
 def _last_token(mail: FakeEmailSender) -> str:
     from tests.test_accounts import link_token
     return link_token(mail)
+
+
+@pytest.mark.usefixtures("exam_env")
+def test_a_student_with_a_mock_in_progress_can_still_be_deleted(
+    client: TestClient, mail: FakeEmailSender, session: Session
+) -> None:
+    sid, aid, csrf, state = begin(client, mail)
+    mod = state["module"]
+    put(client, aid, csrf, mod["section"], mod["module_no"], mod["questions"][0]["position"], "A")
+    assert client.delete(f"/api/v1/students/{sid}", headers=csrf).status_code == 204
+    left = session.scalar(text("select count(*) from assessment_exam_attempts where id = :a"),
+                          {"a": aid})
+    assert left == 0

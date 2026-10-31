@@ -349,3 +349,25 @@ def test_export_and_delete_keep_consent_history(
     actions = [r[0] for r in session.execute(text(
         "select action from admin_audit_events order by id"))]
     assert actions == ["student_created", "student_deleted"]
+
+
+def test_deleting_a_student_also_erases_their_tutor_records(
+    client: TestClient, mail: FakeEmailSender, session: Session
+) -> None:
+    from datetime import UTC, datetime, timedelta
+    from uuid import UUID
+
+    from app.modules.ai_gateway.models import TutorInteraction
+
+    signup(client, mail)
+    csrf = sign_in(client)
+    sid = make_student(client, csrf)["id"]
+    session.add(TutorInteraction(
+        student_profile_id=UUID(sid), mode="hint", prompt_version="t", model="stub",
+        outcome="served", student_message="masked", reply="r",
+        expires_at=datetime.now(UTC) + timedelta(days=30)))
+    session.flush()
+    assert client.delete(f"/api/v1/students/{sid}", headers=csrf).status_code == 204
+    left = session.scalar(text("select count(*) from ai_gateway_interactions "
+                               "where student_profile_id = :i"), {"i": sid})
+    assert left == 0

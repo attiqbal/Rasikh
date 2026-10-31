@@ -1,0 +1,33 @@
+{
+  "code": "tense",
+  "kind": "trap",
+  "section": "reading_writing",
+  "family": "grammar",
+  "name": "Time slip",
+  "one_liner": "The verb tense or form does not fit the rest of the sentence.",
+  "definition": "A verb in the wrong time (present in a past story) or the wrong form ('had went', an -ing word where a full verb is needed).",
+  "how_it_fools_you": "Each choice can be a correct verb on its own. You have to check it against the time markers elsewhere in the sentence.",
+  "checklist": [
+    "Find the time markers: dates, 'last year', 'by then', other verbs.",
+    "Keep the same time unless the sentence shows a change.",
+    "Make sure a sentence has a full verb, not just an -ing or 'to' form."
+  ],
+  "quick_check": "What time is this sentence set in, and does my verb live there?",
+  "examples": [
+    {
+      "text": "In 1969, the crew _______ the first samples back from the Moon.",
+      "question": "Which choice conforms to Standard English?",
+      "trap_choice": "brings",
+      "better_choice": "brought",
+      "why": "'In 1969' sets the sentence in the past, so the verb must be past tense."
+    }
+  ],
+  "skills": [
+    "RW-SEC-02"
+  ],
+  "status": "draft",
+  "version": 1,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted)",
+  "copyright_declaration": "Original Examutor text and examples. Not copied from any College Board material."
+}

@@ -1,0 +1,37 @@
+{
+  "code": "ovr",
+  "kind": "trap",
+  "section": "reading_writing",
+  "family": "support",
+  "name": "Goes too far",
+  "one_liner": "The choice claims more than the text supports.",
+  "definition": "An answer that turns 'some' into 'most', 'may' into 'will', or 'one study suggests' into 'scientists have proven'.",
+  "how_it_fools_you": "It usually starts from a real idea in the text, so it sounds familiar. Strong, confident wording also feels like a good answer.",
+  "checklist": [
+    "Circle strength words in the choice: all, always, never, proves, only, most.",
+    "Find the matching words in the text. Is the text just as strong?",
+    "If the text hedges (may, suggests, some), the answer must hedge too."
+  ],
+  "quick_check": "Would the author sign this sentence exactly as worded?",
+  "examples": [
+    {
+      "text": "A survey of 40 gardeners found that several reported fewer pests after planting marigolds.",
+      "question": "Which choice is best supported by the text?",
+      "trap_choice": "Marigolds eliminate garden pests.",
+      "better_choice": "Some gardeners noticed fewer pests after planting marigolds.",
+      "why": "'Several reported fewer' is a modest finding. 'Eliminate' is a claim the survey never makes."
+    }
+  ],
+  "skills": [
+    "RW-CAS-02",
+    "RW-CAS-03",
+    "RW-EOI-02",
+    "RW-IAI-01",
+    "RW-IAI-04"
+  ],
+  "status": "draft",
+  "version": 1,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted)",
+  "copyright_declaration": "Original Examutor text and examples. Not copied from any College Board material."
+}

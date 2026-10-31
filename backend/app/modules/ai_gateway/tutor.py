@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from uuid import UUID
 
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from app.modules.ai_gateway.models import TutorInteraction
@@ -165,3 +165,14 @@ class TutorGateway:
             student_message=message or None, reply=text, expires_at=now + RETENTION))
         self.db.flush()
         return TutorReply(text, source, outcome)
+
+
+def erase_student(db: Session, student_id: UUID) -> int:
+    """Delete every tutor record of a student (called when a guardian deletes the student).
+
+    The table has no foreign key, so the cascade from the student profile does not reach it.
+    """
+    result = db.execute(delete(TutorInteraction).where(
+        TutorInteraction.student_profile_id == student_id))
+    db.flush()
+    return int(getattr(result, "rowcount", 0) or 0)

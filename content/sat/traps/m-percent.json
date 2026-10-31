@@ -1,0 +1,31 @@
+{
+  "code": "m-percent",
+  "kind": "trap",
+  "section": "math",
+  "family": "math",
+  "name": "Percent trap",
+  "one_liner": "A percent applied to the wrong base, or percent changes simply added.",
+  "definition": "Treating a 20% rise followed by a 20% fall as no change, finding the percent of the new value instead of the original, or confusing 'percent of' with 'percent more than'.",
+  "how_it_fools_you": "Percents feel like simple numbers you can add and subtract, but each one is of a particular base.",
+  "checklist": [
+    "Ask 'percent of what?' every time.",
+    "Use multipliers: up 20% is times 1.2, down 20% is times 0.8.",
+    "For percent change, divide the change by the original value."
+  ],
+  "quick_check": "Percent of what? Did I use multipliers?",
+  "examples": [
+    {
+      "text": "A price of $50 rises 20%, then falls 20%.",
+      "question": "What is the final price?",
+      "trap_choice": "$50",
+      "better_choice": "$48",
+      "why": "50 times 1.2 is 60; 60 times 0.8 is 48. The second change is on the new base."
+    }
+  ],
+  "skills": [],
+  "status": "draft",
+  "version": 1,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted)",
+  "copyright_declaration": "Original Examutor text and examples. Not copied from any College Board material."
+}

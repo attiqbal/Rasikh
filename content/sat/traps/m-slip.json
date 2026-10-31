@@ -1,0 +1,32 @@
+{
+  "code": "m-slip",
+  "kind": "trap",
+  "section": "math",
+  "family": "math",
+  "name": "Careless slip",
+  "one_liner": "An arithmetic or copying slip, not a concept gap.",
+  "definition": "Copying 36 as 63, adding 7 + 8 as 14, or dropping a term when rewriting a line. These come from speed, not from not knowing the maths.",
+  "how_it_fools_you": "When you know the method, you stop checking. Slips go up when you rush.",
+  "checklist": [
+    "Write each line in full rather than doing two steps in your head.",
+    "Check copied numbers against the question.",
+    "If you have time, check the answer by substituting or estimating.",
+    "If slips keep happening, slow down slightly on easy questions."
+  ],
+  "quick_check": "Did I copy the numbers correctly, and does my estimate agree?",
+  "examples": [
+    {
+      "text": "Solve 3x + 7 = 31.",
+      "question": "What is x?",
+      "trap_choice": "6 (from 3x = 18, after 31 - 7 slipped to 18)",
+      "better_choice": "8",
+      "why": "31 - 7 is 24, so x = 8. A quick check: 3 times 8 plus 7 is 31."
+    }
+  ],
+  "skills": [],
+  "status": "draft",
+  "version": 1,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted)",
+  "copyright_declaration": "Original Examutor text and examples. Not copied from any College Board material."
+}

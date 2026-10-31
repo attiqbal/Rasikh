@@ -1,0 +1,33 @@
+{
+  "code": "goal",
+  "kind": "trap",
+  "section": "reading_writing",
+  "family": "logic",
+  "name": "Misses the goal",
+  "one_liner": "The sentence is accurate but does not do what the question asks.",
+  "definition": "In note-based questions, a choice that uses true facts from the notes but does not achieve the stated goal, such as comparing two studies or naming a cause.",
+  "how_it_fools_you": "Every choice is built from the notes, so all of them are 'true'. Only the goal in the question tells you which one is right.",
+  "checklist": [
+    "Copy the goal from the question in your own words before reading the choices.",
+    "For each choice, ask: does it do that exact job?",
+    "If the goal says 'compare', the right choice mentions both things."
+  ],
+  "quick_check": "Does this sentence do the job the question names?",
+  "examples": [
+    {
+      "text": "Notes: Study A tested 100 adults. Study B tested 300 teens. Both found that music improved focus.",
+      "question": "The student wants to emphasise a similarity between the studies. Which choice does this?",
+      "trap_choice": "Study B tested 300 teens.",
+      "better_choice": "Both studies found that music improved focus.",
+      "why": "The trap is a true fact, but it describes one study. The goal asked for something the studies share."
+    }
+  ],
+  "skills": [
+    "RW-EOI-02"
+  ],
+  "status": "draft",
+  "version": 1,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted)",
+  "copyright_declaration": "Original Examutor text and examples. Not copied from any College Board material."
+}

@@ -1,11 +1,13 @@
 """Import ChatGPT review results and list the questions a person must look at.
 
-Usage: python scripts/review/chatgpt_import.py PACKET_DIR [OUT_JSON] [REPORT_MD]
+Usage: python scripts/review/chatgpt_import.py PACKET_DIR [OUT_JSON] [REPORT_MD] [--reviewer NAME]
 
 Reads PACKET_DIR/manifest.json and PACKET_DIR/results/batch-NNN-{solve,check}.csv
 (the csv may still be wrapped in a ``` code block). Writes one advisory review record per
 question to OUT_JSON (default content/sat/reviews/chatgpt-reviews.json) and a triage list
-to REPORT_MD. Nothing here changes an item's status: ChatGPT is advisory (invariant 1).
+to REPORT_MD. --reviewer names the model that reviewed (default chatgpt), so
+reviews by other models are kept apart. Nothing here changes an item's status: model
+reviews are advisory (invariant 1).
 """
 
 import csv
@@ -79,6 +81,11 @@ def triage(item: dict, solve: dict | None, check: dict | None) -> list[str]:
 
 
 def main(argv: list[str]) -> None:
+    reviewer = "chatgpt"
+    if "--reviewer" in argv:
+        i = argv.index("--reviewer")
+        reviewer = argv[i + 1]
+        argv = argv[:i] + argv[i + 2 :]
     packet = Path(argv[0])
     out_json = Path(argv[1]) if len(argv) > 1 else ROOT / "content/sat/reviews/chatgpt-reviews.json"
     report = Path(argv[2]) if len(argv) > 2 else packet / "TRIAGE.md"
@@ -103,7 +110,7 @@ def main(argv: list[str]) -> None:
                 "question_id": e["question_id"],
                 "question_version": e["version"],
                 "role": "ai_review",
-                "reviewer": "chatgpt",
+                "reviewer": reviewer,
                 "advisory": True,
                 "packet_version": manifest["packet_version"],
                 "checklist_version": manifest["checklist_version"],
@@ -116,7 +123,7 @@ def main(argv: list[str]) -> None:
     out_json.parent.mkdir(parents=True, exist_ok=True)
     out_json.write_text(json.dumps(records, indent=1) + "\n")
     lines = [
-        "# ChatGPT review triage",
+        f"# {reviewer} review triage",
         "",
         (f"Reviewed: {len(records)}. Need a person: {len(flagged)}. "
         f"Clean: {len(records) - len(flagged)}. Batches not done yet: {len(missing)}."),

@@ -2,10 +2,11 @@
 
 import { use, useCallback, useEffect, useMemo, useState } from "react";
 import { CheckCircle2, XCircle } from "lucide-react";
-import { ApiError, get, post, put, type PracticeItem, type PracticeSet } from "@/lib/api";
+import { ApiError, get, post, put, type PracticeItem, type PracticeSet, type TrapCard } from "@/lib/api";
 import { Choices, QuestionBody, SprInput } from "@/components/question-view";
 import { Bar, Ring } from "@/components/progress";
 import { TutorPanel } from "@/components/tutor-panel";
+import { SafetyCard } from "@/components/traps";
 import { Button, Card, ErrorNote } from "@/components/ui";
 
 type Summary = {
@@ -31,6 +32,7 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
   const [shownAt, setShownAt] = useState(() => Date.now());
   const [revealed, setRevealed] = useState(1);
   const [busy, setBusy] = useState(false);
+  const [safety, setSafety] = useState<{ position: number; kind: "trap" | "routine"; card: TrapCard } | null>(null);
 
   useEffect(() => {
     get<PracticeSet>(`/practice-sets/${id}`)
@@ -45,6 +47,21 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
   const item: PracticeItem | undefined = set?.items[index];
   const last = !!set && index === set.items.length - 1;
   const isMc = item?.question.answer_type === "multiple_choice";
+
+  // After a miss, the server names the trap the chosen option set (or the safe-answer routine).
+  const missedAt = item?.answered && item.correct === false ? item.position : null;
+  useEffect(() => {
+    if (missedAt === null) return;
+    let live = true;
+    get<{ kind: "trap" | "routine" | null; card: TrapCard | null }>(`/practice-sets/${id}/items/${missedAt}/safety-card`)
+      .then((r) => {
+        if (live && r.kind && r.card) setSafety({ position: missedAt, kind: r.kind, card: r.card });
+      })
+      .catch(() => undefined); // the card is extra help; the explanation still shows without it
+    return () => {
+      live = false;
+    };
+  }, [id, missedAt]);
 
   const check = useCallback(async () => {
     if (!set || !item || item.answered || !draft || busy) return;
@@ -152,6 +169,12 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
               </>
             )}
           </p>
+          {!item.correct && safety?.position === item.position && (
+            <SafetyCard
+              card={safety.card}
+              intro={safety.kind === "trap" ? `You fell for a trap` : "Stay safe next time"}
+            />
+          )}
           {explanation.slice(0, revealed).map((line, i) => (
             <p key={i} className="animate-rise whitespace-pre-wrap">{line}</p>
           ))}

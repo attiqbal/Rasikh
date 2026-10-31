@@ -1,0 +1,36 @@
+{
+  "code": "opp",
+  "kind": "trap",
+  "section": "reading_writing",
+  "family": "meaning",
+  "name": "Flips the meaning",
+  "one_liner": "The choice says the opposite of what the sentence needs.",
+  "definition": "A word or claim that points the other way from the clues in the text: 'calm' where the context shows panic, 'rose' where the text shows a drop.",
+  "how_it_fools_you": "Opposites often belong to the same topic, so they feel related. If you skim past a small clue such as 'despite', 'unlike' or 'no longer', the opposite choice fits the version of the sentence you think you read.",
+  "checklist": [
+    "Underline the clue words that set the direction (but, despite, so, because).",
+    "Say in your own words which way the blank should lean: positive or negative, up or down.",
+    "Check your pick against that direction before you look at style or precision."
+  ],
+  "quick_check": "Does my choice point the same way as the clue words?",
+  "examples": [
+    {
+      "text": "Although the new bridge design looked fragile, engineers found it remarkably _______ in wind tests.",
+      "question": "Which word best completes the text?",
+      "trap_choice": "delicate",
+      "better_choice": "sturdy",
+      "why": "'Although ... looked fragile' sets up a contrast, so the blank must mean the opposite of fragile. 'Delicate' repeats the look the sentence is pushing against."
+    }
+  ],
+  "skills": [
+    "RW-CAS-01",
+    "RW-IAI-01",
+    "RW-IAI-02",
+    "RW-IAI-04"
+  ],
+  "status": "draft",
+  "version": 1,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted)",
+  "copyright_declaration": "Original Examutor text and examples. Not copied from any College Board material."
+}

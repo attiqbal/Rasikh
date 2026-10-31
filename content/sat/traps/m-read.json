@@ -1,0 +1,31 @@
+{
+  "code": "m-read",
+  "kind": "trap",
+  "section": "math",
+  "family": "math",
+  "name": "Misread the graph or table",
+  "one_liner": "A wrong value, scale or row read from a figure.",
+  "definition": "Reading a gridline wrong because the scale counts by 5s, using the wrong row, or reading a bar's length from the wrong starting value.",
+  "how_it_fools_you": "Figures are dense, and your eye jumps to the closest-looking value.",
+  "checklist": [
+    "Read the axis labels, units and scale before any value.",
+    "Use a straight edge (or your finger) to read across from a point.",
+    "Double-check you are on the right row, column or line."
+  ],
+  "quick_check": "What does one gridline count for on this axis?",
+  "examples": [
+    {
+      "text": "A graph's y-axis has gridlines labelled 0, 10, 20, 30. A point sits three small gaps above 20, and each gap is 2.",
+      "question": "What is the point's y-value?",
+      "trap_choice": "23",
+      "better_choice": "26",
+      "why": "Each small gap counts for 2, not 1, so three gaps add 6."
+    }
+  ],
+  "skills": [],
+  "status": "draft",
+  "version": 1,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted)",
+  "copyright_declaration": "Original Examutor text and examples. Not copied from any College Board material."
+}

@@ -1,0 +1,206 @@
+"use client";
+
+import { use, useCallback, useEffect, useState } from "react";
+import { CheckCircle2, XCircle } from "lucide-react";
+import { ApiError, get, newKey, post, put, type Lesson, type LessonBlock, type PracticeItem, type PracticeSet } from "@/lib/api";
+import { Choices, QuestionBody, SprInput } from "@/components/question-view";
+import { Bar } from "@/components/progress";
+import { Button, Card, ErrorNote } from "@/components/ui";
+
+// One block at a time with Continue. Worked examples reveal a step per tap. A checkpoint is a
+// real practice question on the lesson's skill, marked by the server like any practice answer.
+export default function LessonPlayer({ params }: { params: Promise<{ id: string; lessonId: string }> }) {
+  const { id, lessonId } = use(params);
+  const [lesson, setLesson] = useState<Lesson | null>(null);
+  const [index, setIndex] = useState(0);
+  const [ready, setReady] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    get<Lesson>(`/students/${id}/lessons/${lessonId}`)
+      .then((l) => {
+        setLesson(l);
+        setIndex(l.completed ? 0 : Math.min(l.furthest_block, l.blocks.length - 1));
+      })
+      .catch((e) => setError(e instanceof ApiError ? e.message : "Could not load this lesson."));
+  }, [id, lessonId]);
+
+  const last = !!lesson && index === lesson.blocks.length - 1;
+  const advance = useCallback(async () => {
+    if (!lesson) return;
+    const target = last ? index : index + 1;
+    try {
+      await put(`/students/${id}/lessons/${lessonId}/progress`, { furthest_block: target, completed: last });
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message : "Could not save your place.");
+    }
+    if (last) setLesson({ ...lesson, completed: true });
+    else {
+      setIndex(target);
+      setReady(true);
+    }
+  }, [lesson, last, index, id, lessonId]);
+
+  if (error && !lesson) return <ErrorNote message={error} />;
+  if (!lesson) return <p>Loading…</p>;
+  if (lesson.completed && last) {
+    return (
+      <div className="flex flex-col items-center gap-5 text-center">
+        <CheckCircle2 aria-hidden className="size-16 animate-pop text-success" />
+        <h1 className="font-display text-3xl font-bold">Lesson done</h1>
+        <p>{lesson.title}</p>
+        <a href={`/app/s/${id}/skills`} className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-5 font-semibold text-primary-foreground">
+          Practise this skill
+        </a>
+        <a href={`/app/s/${id}/lessons`} className="font-semibold text-primary underline">More lessons</a>
+      </div>
+    );
+  }
+  const block = lesson.blocks[index];
+  return (
+    <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-2">
+        <p className="text-sm font-medium text-muted-foreground" aria-live="polite">
+          {lesson.title} · {index + 1} of {lesson.blocks.length}
+        </p>
+        <Bar value={index + 1} max={lesson.blocks.length} label="Lesson progress" />
+      </div>
+      {lesson.unreviewed && (
+        <p className="rounded-sm bg-accent px-3 py-2 text-sm font-medium text-accent-foreground">
+          Draft lesson, not yet approved by a reviewer. Private testing only.
+        </p>
+      )}
+      <ErrorNote message={error} />
+      <BlockView key={`${lesson.lesson_id}-${index}`} block={block} skillId={lesson.skill_id} studentId={id} onReady={setReady} />
+      <div className="sticky bottom-[4.75rem] z-10 -mx-4 bg-background/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6">
+        <Button className="w-full" onClick={advance} disabled={!ready}>
+          {last ? "Finish lesson" : "Continue"}
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+function BlockView({ block, skillId, studentId, onReady }: { block: LessonBlock; skillId: string; studentId: string; onReady: (v: boolean) => void }) {
+  if (block.type === "worked_example") return <Worked block={block} onReady={onReady} />;
+  if (block.type === "checkpoint") return <Checkpoint block={block} skillId={skillId} studentId={studentId} onReady={onReady} />;
+  return <Reading block={block} onReady={onReady} />;
+}
+
+function Reading({ block, onReady }: { block: LessonBlock; onReady: (v: boolean) => void }) {
+  useEffect(() => onReady(true), [onReady]);
+  return (
+    <Card className="animate-rise flex flex-col gap-3">
+      {block.title && <h1 className="font-display text-2xl font-bold">{block.title}</h1>}
+      {block.body?.split("\n\n").map((p, i) => (
+        <p key={i} className="text-lg leading-relaxed">{p}</p>
+      ))}
+      {block.items && (
+        <ul className="list-disc pl-5 text-lg leading-relaxed">
+          {block.items.map((it, i) => <li key={i}>{it}</li>)}
+        </ul>
+      )}
+    </Card>
+  );
+}
+
+function Worked({ block, onReady }: { block: LessonBlock; onReady: (v: boolean) => void }) {
+  const steps = block.steps ?? [];
+  const [shown, setShown] = useState(0);
+  const finished = shown >= steps.length;
+  useEffect(() => onReady(finished), [finished, onReady]);
+  return (
+    <Card className="flex flex-col gap-3">
+      {block.title && <h1 className="font-display text-2xl font-bold">{block.title}</h1>}
+      <p className="whitespace-pre-wrap rounded-md bg-muted p-4 text-lg leading-relaxed">{block.problem}</p>
+      {steps.slice(0, shown).map((s, i) => (
+        <p key={i} className="animate-rise text-lg leading-relaxed"><span className="font-semibold">Step {i + 1}. </span>{s}</p>
+      ))}
+      {finished && block.answer && (
+        <p className="animate-rise font-semibold" role="status">Answer: {block.answer}</p>
+      )}
+      {!finished && (
+        <Button variant="ghost" onClick={() => setShown(shown + 1)}>
+          {shown === 0 ? "Show first step" : "Show next step"}
+        </Button>
+      )}
+    </Card>
+  );
+}
+
+function Checkpoint({ block, skillId, studentId, onReady }: { block: LessonBlock; skillId: string; studentId: string; onReady: (v: boolean) => void }) {
+  const [set, setSet] = useState<PracticeSet | null>(null);
+  const [draft, setDraft] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [shownAt] = useState(() => Date.now());
+  const [sessionKey] = useState(() => newKey("lesson"));
+
+  useEffect(() => onReady(!!set?.items[0]?.answered), [set, onReady]);
+  useEffect(() => {
+    post<PracticeSet>(`/students/${studentId}/practice-sets`, { skill_id: skillId, count: 1 }, sessionKey)
+      .then(setSet)
+      .catch((e) => setError(e instanceof ApiError ? e.message : "Could not load a question. You can continue."));
+  }, [studentId, skillId, sessionKey]);
+
+  // If no question could load, let the student carry on rather than getting stuck.
+  useEffect(() => { if (error && !set) onReady(true); }, [error, set, onReady]);
+
+  const item: PracticeItem | undefined = set?.items[0];
+  async function check() {
+    if (!set || !item || !draft || busy) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const r = await put<{ correct: boolean; your_answer: string; feedback: PracticeItem["feedback"] }>(
+        `/practice-sets/${set.id}/items/${item.position}`,
+        { answer: draft, time_ms: Date.now() - shownAt },
+      );
+      setSet({ ...set, items: [{ ...item, answered: true, your_answer: r.your_answer, correct: r.correct, feedback: r.feedback }] });
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message : "Could not save that answer.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      {block.title && <h1 className="font-display text-2xl font-bold">{block.title}</h1>}
+      {block.prompt && <p className="text-muted-foreground">{block.prompt}</p>}
+      <ErrorNote message={error} />
+      {!item && !error && <p>Finding a question…</p>}
+      {item && (
+        <>
+          <QuestionBody q={item.question} />
+          {item.question.answer_type === "multiple_choice" ? (
+            <Choices
+              options={item.question.options ?? []}
+              value={item.answered ? (item.your_answer ?? null) : draft || null}
+              disabled={item.answered}
+              correct={item.answered ? item.feedback?.correct_answer : undefined}
+              onPick={setDraft}
+            />
+          ) : (
+            <SprInput value={item.answered ? (item.your_answer ?? "") : draft} disabled={item.answered} onChange={setDraft} />
+          )}
+          {!item.answered && (
+            <Button onClick={check} disabled={!draft || busy}>{busy ? "Checking…" : "Check answer"}</Button>
+          )}
+          {item.answered && (
+            <Card className="animate-rise flex flex-col gap-2">
+              <p className="flex items-center gap-2 font-display text-xl font-bold" role="status">
+                {item.correct ? (
+                  <><CheckCircle2 aria-hidden className="animate-pop text-success" /> Correct</>
+                ) : (
+                  <><XCircle aria-hidden className="text-danger" /> Not quite. The answer is {item.feedback?.correct_answer}.</>
+                )}
+              </p>
+              {item.feedback?.explanation && <p className="whitespace-pre-wrap">{item.feedback.explanation}</p>}
+            </Card>
+          )}
+        </>
+      )}
+    </div>
+  );
+}

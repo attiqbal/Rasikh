@@ -1,0 +1,34 @@
+{
+  "code": "data",
+  "kind": "trap",
+  "section": "reading_writing",
+  "family": "logic",
+  "name": "Right number, wrong claim",
+  "one_liner": "The choice reads the data correctly but does not support the claim in the text.",
+  "definition": "A statement that is true according to the table or graph but is about a different group, year or measure than the claim the question asks you to support.",
+  "how_it_fools_you": "You check the number, it is right, and you stop. The question was about whether it supports a specific claim.",
+  "checklist": [
+    "Write the claim you need to support in one short line.",
+    "Check the choice is true in the data and about the same thing as the claim.",
+    "Both tests must pass."
+  ],
+  "quick_check": "True in the chart, yes. But does it prove this claim?",
+  "examples": [
+    {
+      "text": "Claim: the new bus route increased weekend ridership. Table: weekday riders 4,000 to 4,100; weekend riders 900 to 1,500.",
+      "question": "Which choice best supports the claim?",
+      "trap_choice": "Weekday ridership rose to 4,100.",
+      "better_choice": "Weekend ridership rose from 900 to 1,500.",
+      "why": "The weekday figure is accurate but the claim is about weekends."
+    }
+  ],
+  "skills": [
+    "RW-IAI-02",
+    "RW-IAI-03"
+  ],
+  "status": "draft",
+  "version": 1,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted)",
+  "copyright_declaration": "Original Examutor text and examples. Not copied from any College Board material."
+}

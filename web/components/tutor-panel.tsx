@@ -64,7 +64,13 @@ export function TutorPanel({
 
   if (!open) {
     return (
-      <Button variant="ghost" onClick={() => setOpen(true)}>
+      <Button
+        variant="ghost"
+        onClick={() => {
+          setOpen(true);
+          if (!answered) void nextHint(); // the first hint shows straight away
+        }}
+      >
         {answered ? "Explain this to me" : "Stuck? Get a hint"}
       </Button>
     );
@@ -93,7 +99,9 @@ export function TutorPanel({
         {busy ? "Thinking…" : answered ? "Ask" : level > 3 ? "No more hints" : "Next hint"}
       </Button>
       <p className="text-xs text-muted-foreground">
-        The tutor is an AI and can be wrong. The written explanation above is checked by people.
+        {answered
+          ? "The tutor is an AI and can be wrong. The written explanation above comes with the question."
+          : "Hints are written with the question. They point the way without giving the answer."}
       </p>
     </section>
   );

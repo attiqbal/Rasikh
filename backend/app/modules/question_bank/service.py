@@ -192,3 +192,43 @@ def skills_of(db: Session, version_ids: list[UUID]) -> dict[UUID, str]:
         .join(Question, Question.id == QuestionVersion.question_id)
         .where(QuestionVersion.id.in_(version_ids))).all()
     return {vid: skill for vid, skill in rows}
+
+
+LETTERS = ("A", "B", "C", "D")
+
+
+def trap_codes(qv: QuestionVersion) -> dict[str, str]:
+    """Wrong option letter -> trap code, from the item version (server side only).
+
+    Empty unless the item is multiple choice and every wrong option carries a code, so a caller
+    never has to handle a half-tagged item.
+    """
+    raw = qv.content.get("distractor_traps")
+    key = qv.content.get("correct_answer")
+    if qv.answer_type != "multiple_choice" or not isinstance(raw, dict) or key not in LETTERS:
+        return {}
+    wrong = [x for x in LETTERS if x != key]
+    if not all(isinstance(raw.get(x), str) and raw[x] for x in wrong):
+        return {}
+    return {x: str(raw[x]) for x in wrong}
+
+
+def pick_trap_item(db: Session, settings: Settings, allowed: set[str],
+                   already_seen: set[UUID], rng: random.Random) -> QuestionVersion | None:
+    """A servable item whose wrong options all carry trap codes from `allowed`; unseen first."""
+    unseen: list[QuestionVersion] = []
+    seen: list[QuestionVersion] = []
+    for vid, _qid in _eligible_rows(db, settings, Selection()):
+        qv = db.get(QuestionVersion, vid)
+        if qv is None:
+            continue
+        codes = trap_codes(qv)
+        if codes and set(codes.values()) <= allowed:
+            (seen if vid in already_seen else unseen).append(qv)
+    pool = unseen or seen
+    return rng.choice(pool) if pool else None
+
+
+def section_of(db: Session, qv: QuestionVersion) -> str:
+    q = db.get(Question, qv.question_id)
+    return q.section if q else "unknown"

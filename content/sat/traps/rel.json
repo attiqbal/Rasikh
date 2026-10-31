@@ -1,0 +1,33 @@
+{
+  "code": "rel",
+  "kind": "trap",
+  "section": "reading_writing",
+  "family": "logic",
+  "name": "Wrong link word",
+  "one_liner": "The transition signals a different relationship than the one in the text.",
+  "definition": "A transition such as 'however' where the sentences agree, or 'therefore' where the second sentence is just another example.",
+  "how_it_fools_you": "Transitions all sound fine in isolation. If you read only the sentence with the blank, any formal-sounding connector seems to work.",
+  "checklist": [
+    "Read the sentence before and after the blank.",
+    "Name the relationship first: contrast, cause and result, example, addition, time order.",
+    "Only then match a transition to that relationship."
+  ],
+  "quick_check": "What is the relationship, in one word, before I look at the choices?",
+  "examples": [
+    {
+      "text": "Lightning bugs glow to attract mates. _______, some species use their light to lure other insects as prey.",
+      "question": "Which transition is most logical?",
+      "trap_choice": "Therefore",
+      "better_choice": "In addition",
+      "why": "The second sentence adds another use of the light; it is not a result of the first. 'Therefore' signals cause and effect that is not there."
+    }
+  ],
+  "skills": [
+    "RW-EOI-01"
+  ],
+  "status": "draft",
+  "version": 1,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted)",
+  "copyright_declaration": "Original Examutor text and examples. Not copied from any College Board material."
+}

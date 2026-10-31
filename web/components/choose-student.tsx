@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import { useMe } from "@/lib/session";
 import { Card } from "@/components/ui";
 
 // Tab-bar landing pages: with one student go straight to their page, otherwise pick one.
-export function ChooseStudent({ title }: { title: string }) {
+export function ChooseStudent({ title, children }: { title: string; children?: ReactNode }) {
   const { me } = useMe();
   const ready = me.students.filter((s) => s.consents.guardian_consent);
   useEffect(() => {
@@ -22,6 +22,7 @@ export function ChooseStudent({ title }: { title: string }) {
           <a href={`/app/s/${s.id}`} className="font-display text-xl font-bold underline">{s.nickname}</a>
         </Card>
       ))}
+      {children}
     </div>
   );
 }

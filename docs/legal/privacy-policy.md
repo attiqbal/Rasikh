@@ -22,6 +22,7 @@ Guardians, students, and visitors. Students are 13 to 17 (with guardian consent)
 | Target score, test date, weekly study time, timezone | Personalise the plan | Contract | Optional |
 | Answers, timing, flags, notes, highlights, eliminated options | Run practice and mocks, mark, score, show reports | Contract | Yes |
 | Scores and reports (with the method version used) | Show progress | Contract | Yes |
+| Learning progress worked out from answers: skill levels, lesson progress, flashcard schedule, which answer traps catch the student most, Spot the trap rounds (each with the method version used) | Show progress and suggest what to practise next. Never used for advertising or anything outside study | Contract | Yes (derived from answers) |
 | Consent records (document, version, time, method) | Prove consent | Legal obligation | Yes |
 | Tutor conversations (only if the tutor is on) | Provide the tutor and check its quality | Consent | Optional |
 | Support messages | Answer you | Legitimate interests | Optional |

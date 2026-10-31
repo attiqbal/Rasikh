@@ -1,0 +1,31 @@
+{
+  "code": "m-rule",
+  "kind": "trap",
+  "section": "math",
+  "family": "math",
+  "name": "Misused a rule",
+  "one_liner": "An exponent, radical or algebra rule applied the wrong way.",
+  "definition": "Mistakes like (a + b) squared = a squared + b squared, x cubed times x squared = x to the 6th, or splitting the square root of a sum.",
+  "how_it_fools_you": "These shortcuts look like the real rules, and they give clean answers.",
+  "checklist": [
+    "When you use a rule, test it on small numbers (like 2 and 3) first.",
+    "Multiply powers: add exponents. Power of a power: multiply exponents.",
+    "Expand brackets fully: (a + b) squared has a middle term 2ab."
+  ],
+  "quick_check": "Does this rule still work if I try it with 2 and 3?",
+  "examples": [
+    {
+      "text": "Simplify (x + 3) squared.",
+      "question": "Which is equivalent?",
+      "trap_choice": "x squared + 9",
+      "better_choice": "x squared + 6x + 9",
+      "why": "Try x = 1: (1 + 3) squared = 16, but 1 + 9 = 10. The middle term 6x is missing."
+    }
+  ],
+  "skills": [],
+  "status": "draft",
+  "version": 1,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted)",
+  "copyright_declaration": "Original Examutor text and examples. Not copied from any College Board material."
+}
