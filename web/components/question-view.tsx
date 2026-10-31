@@ -12,6 +12,15 @@ export function QuestionBody({ q }: { q: Question }) {
           {q.stimulus}
         </div>
       )}
+      {q.figure?.svg && (
+        // The SVG is drawn from the item's own numbers. It is shown through <img> so nothing inside it can run.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={`data:image/svg+xml;utf8,${encodeURIComponent(q.figure.svg)}`}
+          alt={q.figure.alt_text}
+          className="mx-auto h-auto w-full max-w-md rounded-md border border-border bg-white"
+        />
+      )}
       <p className="whitespace-pre-wrap text-lg leading-relaxed">{q.stem}</p>
     </div>
   );
