@@ -1,0 +1,39 @@
+{
+  "code": "rev",
+  "kind": "trap",
+  "section": "reading_writing",
+  "family": "support",
+  "name": "Backwards",
+  "one_liner": "The choice swaps cause and effect, or who did what to whom.",
+  "definition": "An answer that reverses a relationship in the text: A caused B becomes B caused A, or the critic and the author trade places.",
+  "how_it_fools_you": "All the right pieces are there, just in the wrong order. A quick scan sees the right words and approves.",
+  "checklist": [
+    "Write the relationship as an arrow: what causes what, who responds to whom.",
+    "Check the choice's arrow points the same way.",
+    "Be extra careful with 'because', 'led to', 'in response to' and 'before'."
+  ],
+  "quick_check": "Does my choice's arrow point the same way as the text's?",
+  "examples": [
+    {
+      "text": "The river flooded after weeks of heavy rain upstream.",
+      "question": "Which choice describes the relationship?",
+      "trap_choice": "The flooding caused heavy rain upstream.",
+      "better_choice": "Heavy rain upstream led to the flooding.",
+      "why": "Both mention rain and flooding, but only one keeps the cause before the effect."
+    }
+  ],
+  "skills": [
+    "RW-CAS-02",
+    "RW-CAS-03",
+    "RW-EOI-02",
+    "RW-IAI-01",
+    "RW-IAI-02",
+    "RW-IAI-03",
+    "RW-IAI-04"
+  ],
+  "status": "draft",
+  "version": 1,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted)",
+  "copyright_declaration": "Original Examutor text and examples. Not copied from any College Board material."
+}

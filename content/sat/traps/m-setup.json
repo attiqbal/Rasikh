@@ -1,0 +1,31 @@
+{
+  "code": "m-setup",
+  "kind": "trap",
+  "section": "math",
+  "family": "math",
+  "name": "Wrong equation from words",
+  "one_liner": "The words were turned into the wrong equation.",
+  "definition": "Translating 'is 5 less than' as 5 - x instead of x - 5, swapping who has more, or putting a rate on the wrong side.",
+  "how_it_fools_you": "The equation uses all the right numbers, so it looks complete. The order or relationship is wrong.",
+  "checklist": [
+    "Define each letter in words before writing the equation.",
+    "'Less than' and 'subtracted from' reverse the order: 5 less than x is x - 5.",
+    "Test your equation with a simple made-up case."
+  ],
+  "quick_check": "If I plug a simple case into my equation, does it tell the story?",
+  "examples": [
+    {
+      "text": "Ana has 4 more than twice as many stickers as Ben. Ben has b stickers.",
+      "question": "Which expression gives Ana's stickers?",
+      "trap_choice": "4b + 2",
+      "better_choice": "2b + 4",
+      "why": "Twice Ben's is 2b; 4 more than that is 2b + 4. Try b = 1: Ana has 6."
+    }
+  ],
+  "skills": [],
+  "status": "draft",
+  "version": 1,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted)",
+  "copyright_declaration": "Original Examutor text and examples. Not copied from any College Board material."
+}

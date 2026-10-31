@@ -1,0 +1,33 @@
+{
+  "code": "par",
+  "kind": "trap",
+  "section": "reading_writing",
+  "family": "grammar",
+  "name": "Out of line",
+  "one_liner": "Items in a list or comparison do not share the same form.",
+  "definition": "A list such as 'to swim, biking and to run' or a comparison of unlike things ('her score was higher than her brother').",
+  "how_it_fools_you": "When spoken quickly, mixed forms sound acceptable. You have to line up the items side by side to see the mismatch.",
+  "checklist": [
+    "Find every item in the list or comparison.",
+    "Check they share a form: all -ing, all 'to' verbs, all nouns.",
+    "In comparisons, compare like with like: her score with her brother's score."
+  ],
+  "quick_check": "Do all the items in my list wear the same shape?",
+  "examples": [
+    {
+      "text": "The program teaches students to code, to design, and _______.",
+      "question": "Which choice conforms to Standard English?",
+      "trap_choice": "presenting their work",
+      "better_choice": "to present their work",
+      "why": "The first two items are 'to' verbs, so the third must be too."
+    }
+  ],
+  "skills": [
+    "RW-SEC-02"
+  ],
+  "status": "draft",
+  "version": 1,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted)",
+  "copyright_declaration": "Original Examutor text and examples. Not copied from any College Board material."
+}

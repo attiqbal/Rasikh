@@ -1,0 +1,31 @@
+{
+  "code": "m-asked",
+  "kind": "trap",
+  "section": "math",
+  "family": "math",
+  "name": "Answered a different question",
+  "one_liner": "You read the question you expected, not the one on the screen.",
+  "definition": "Giving the number of boys when it asks for girls, the increase when it asks for the new total, or 'which is NOT' answered as 'which is'.",
+  "how_it_fools_you": "Similar questions repeat on the SAT, so you predict the question and skim the real one.",
+  "checklist": [
+    "Read the last sentence of the question twice.",
+    "Circle words like NOT, EXCEPT, total, remaining, difference, each.",
+    "Before choosing, say the question back in your own words."
+  ],
+  "quick_check": "What exactly is the last sentence asking for?",
+  "examples": [
+    {
+      "text": "A class of 30 has 12 boys.",
+      "question": "How many more girls than boys are there?",
+      "trap_choice": "18",
+      "better_choice": "6",
+      "why": "18 is the number of girls. The question asks how many more girls than boys: 18 - 12 = 6."
+    }
+  ],
+  "skills": [],
+  "status": "draft",
+  "version": 1,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted)",
+  "copyright_declaration": "Original Examutor text and examples. Not copied from any College Board material."
+}

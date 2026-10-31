@@ -1,0 +1,33 @@
+{
+  "code": "agr",
+  "kind": "trap",
+  "section": "reading_writing",
+  "family": "grammar",
+  "name": "Mismatched pair",
+  "one_liner": "Subject and verb, or pronoun and noun, do not agree.",
+  "definition": "A choice where a singular subject gets a plural verb (or the reverse), or a pronoun does not match the noun it stands for.",
+  "how_it_fools_you": "Words between the subject and the verb, such as 'of the students', make the nearest noun sound like the subject.",
+  "checklist": [
+    "Find the real subject: cross out phrases like 'of the ...' and 'along with ...'.",
+    "Read the subject and the verb together without the middle words.",
+    "For a pronoun, find the noun it replaces and check number."
+  ],
+  "quick_check": "Subject plus verb, middle words removed: does it still sound right?",
+  "examples": [
+    {
+      "text": "The box of old letters _______ in the attic.",
+      "question": "Which choice conforms to Standard English?",
+      "trap_choice": "were found",
+      "better_choice": "was found",
+      "why": "The subject is 'box', not 'letters'. Read it as 'the box was found'."
+    }
+  ],
+  "skills": [
+    "RW-SEC-02"
+  ],
+  "status": "draft",
+  "version": 1,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted)",
+  "copyright_declaration": "Original Examutor text and examples. Not copied from any College Board material."
+}

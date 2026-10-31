@@ -1,0 +1,33 @@
+{
+  "code": "m-round",
+  "kind": "trap",
+  "section": "math",
+  "family": "math",
+  "name": "Calculator and rounding trap",
+  "one_liner": "Rounding too early, a calculator entry error, or the wrong calculator mode.",
+  "definition": "Rounding in the middle of a problem so the final answer drifts, typing -3 squared as -9 when you meant (-3) squared, missing brackets in a fraction, or using degrees and radians the wrong way.",
+  "how_it_fools_you": "The calculator looks authoritative. A small entry slip or an early rounding step gives a number close to a choice, so it gets picked.",
+  "checklist": [
+    "Keep full values until the last step; round only at the end, as the question asks.",
+    "Put brackets around negatives you square and around whole numerators and denominators.",
+    "Check the angle mode before trig.",
+    "Ask if the answer is reasonable in size before you trust it.",
+    "For grid-in answers, follow the stated rounding exactly."
+  ],
+  "quick_check": "Did I round only at the end, and bracket every negative and fraction?",
+  "examples": [
+    {
+      "text": "Compute (-3) squared with a calculator.",
+      "question": "What should you enter?",
+      "trap_choice": "-3^2, which gives -9",
+      "better_choice": "(-3)^2, which gives 9",
+      "why": "Without brackets, the calculator squares 3 first and then applies the minus sign."
+    }
+  ],
+  "skills": [],
+  "status": "draft",
+  "version": 1,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted)",
+  "copyright_declaration": "Original Examutor text and examples. Not copied from any College Board material."
+}

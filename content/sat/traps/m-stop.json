@@ -1,0 +1,31 @@
+{
+  "code": "m-stop",
+  "kind": "trap",
+  "section": "math",
+  "family": "math",
+  "name": "Stopped one step early",
+  "one_liner": "You found a value on the way, not the value the question asks for.",
+  "definition": "Solving for x when the question asks for 2x + 1, or finding the width when the question asks for the area. The intermediate value is usually a choice.",
+  "how_it_fools_you": "Getting a number feels like finishing, especially when that number is sitting right there in the choices.",
+  "checklist": [
+    "Before you start, underline the exact thing the question asks for.",
+    "When you get a number, re-read the last line of the question.",
+    "If the question asks for an expression (like 3x), compute it, or solve for it directly."
+  ],
+  "quick_check": "Is this x, or is this what they asked for?",
+  "examples": [
+    {
+      "text": "If 4x - 7 = 13, what is the value of 2x?",
+      "question": "What is 2x?",
+      "trap_choice": "5",
+      "better_choice": "10",
+      "why": "4x = 20 gives x = 5, but the question asks for 2x, which is 10."
+    }
+  ],
+  "skills": [],
+  "status": "draft",
+  "version": 1,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted)",
+  "copyright_declaration": "Original Examutor text and examples. Not copied from any College Board material."
+}

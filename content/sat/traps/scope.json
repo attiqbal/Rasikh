@@ -1,0 +1,36 @@
+{
+  "code": "scope",
+  "kind": "trap",
+  "section": "reading_writing",
+  "family": "support",
+  "name": "Too big or too small",
+  "one_liner": "The choice is broader or narrower than what the text covers.",
+  "definition": "An answer that stretches one example into a rule about everything, or shrinks the whole passage down to one of its parts.",
+  "how_it_fools_you": "It contains the right topic words, so it looks like a summary. The size of the claim is wrong, and size is easy to miss.",
+  "checklist": [
+    "Ask what the text is about: one case, one group, or a general pattern?",
+    "Check the choice is about the same size: same group, place and time.",
+    "Cross out choices that add 'all', 'everywhere' or 'in general' the text never had."
+  ],
+  "quick_check": "Is my choice the same size as the text?",
+  "examples": [
+    {
+      "text": "At one school in Lagos, a later start time was followed by better attendance.",
+      "question": "Which choice is best supported?",
+      "trap_choice": "Later start times improve attendance in schools worldwide.",
+      "better_choice": "At one school, attendance improved after the start time moved later.",
+      "why": "One school cannot support a worldwide claim. The answer must stay at the size of the evidence."
+    }
+  ],
+  "skills": [
+    "RW-CAS-02",
+    "RW-IAI-01",
+    "RW-IAI-02",
+    "RW-IAI-04"
+  ],
+  "status": "draft",
+  "version": 1,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted)",
+  "copyright_declaration": "Original Examutor text and examples. Not copied from any College Board material."
+}
