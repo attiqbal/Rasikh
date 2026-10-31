@@ -25,6 +25,7 @@ import rw_eoi1  # noqa: E402
 import rw_errata  # noqa: E402
 import rw_iai3_fix  # noqa: E402
 import rw_long1  # noqa: E402
+import rw_long2  # noqa: E402
 import rw_pass1  # noqa: E402
 import rw_pass2  # noqa: E402
 import rw_sec1  # noqa: E402
@@ -57,6 +58,8 @@ def build() -> dict[str, list[dict]]:
         rw_long1.func(), rw_long1.evidence(), rw_long1.detail(), rw_long1.inference(),
         # batch 4
         rw_b4.iai4(), rw_b4.iai1(), rw_b4.cas2(), rw_b4.iai2(), rw_b4.iai3(), rw_b4.cas3(),
+        # longer synthesis, cross-text and inference items (after the competitor review)
+        rw_long2.synthesis(), rw_long2.cross_text(), rw_long2.inference(),
     ]
     out: dict[str, list[dict]] = {d: [] for d in FILES}
     for items in parts:
