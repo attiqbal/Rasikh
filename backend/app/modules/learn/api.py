@@ -6,14 +6,17 @@ from uuid import UUID
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.deps import Principal, check_origin, current_principal, get_db, get_identity
+from app.config import Settings, get_settings
 from app.modules.assessment.service import answers_per_day
 from app.modules.identity.service import IdentityService, NotFound
-from app.modules.learn import progress, skills
+from app.modules.learn import lessons, progress, skills
 from app.modules.learn.flashcards import FlashcardService
+from app.modules.learn.models import LessonProgress
 
 router = APIRouter(prefix="/api/v1", tags=["learn"], dependencies=[Depends(check_origin)])
 Me = Annotated[Principal, Depends(current_principal)]
@@ -91,3 +94,85 @@ def get_skill_map(
     except NotFound as exc:
         raise HTTPException(404, "Not found") from exc
     return skills.skill_map(db, profile.id)
+
+
+class LessonStep(BaseModel):
+    furthest_block: int = Field(ge=0, le=100)
+    completed: bool = False
+
+
+def _lesson_or_404(lesson_id: str, settings: Settings) -> lessons.Lesson:
+    found = next((x for x in lessons.visible(settings) if x.lesson_id == lesson_id), None)
+    if found is None:
+        raise HTTPException(404, "Not found")
+    return found
+
+
+@router.get("/students/{student_id}/lessons")
+def list_lessons(
+    student_id: UUID, who: Me,
+    identity: Annotated[IdentityService, Depends(get_identity)],
+    db: Annotated[Session, Depends(get_db)],
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> dict[str, Any]:
+    try:
+        profile = identity.owned_profile(who.user, student_id)
+    except NotFound as exc:
+        raise HTTPException(404, "Not found") from exc
+    done = {p.lesson_id: p for p in db.scalars(select(LessonProgress).where(
+        LessonProgress.student_profile_id == profile.id))}
+    out = []
+    for lesson in lessons.visible(settings):
+        row = done.get(lesson.lesson_id)
+        out.append({**lessons.public(lesson), "furthest_block": row.furthest_block if row else 0,
+                    "completed": bool(row and row.completed_at)})
+    return {"lessons": out}
+
+
+@router.get("/students/{student_id}/lessons/{lesson_id}")
+def get_lesson(
+    student_id: UUID, lesson_id: str, who: Me,
+    identity: Annotated[IdentityService, Depends(get_identity)],
+    db: Annotated[Session, Depends(get_db)],
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> dict[str, Any]:
+    try:
+        profile = identity.owned_profile(who.user, student_id)
+    except NotFound as exc:
+        raise HTTPException(404, "Not found") from exc
+    lesson = _lesson_or_404(lesson_id, settings)
+    row = db.scalar(select(LessonProgress).where(
+        LessonProgress.student_profile_id == profile.id,
+        LessonProgress.lesson_id == lesson.lesson_id))
+    return {**lessons.public(lesson, detail=True),
+            "furthest_block": row.furthest_block if row else 0,
+            "completed": bool(row and row.completed_at)}
+
+
+@router.put("/students/{student_id}/lessons/{lesson_id}/progress")
+def save_lesson_progress(
+    student_id: UUID, lesson_id: str, body: LessonStep, who: Me,
+    identity: Annotated[IdentityService, Depends(get_identity)],
+    db: Annotated[Session, Depends(get_db)],
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> dict[str, Any]:
+    """Progress only moves forward, so a retry or an old tab can never undo it."""
+    try:
+        profile = identity.owned_profile(who.user, student_id)
+    except NotFound as exc:
+        raise HTTPException(404, "Not found") from exc
+    lesson = _lesson_or_404(lesson_id, settings)
+    if body.furthest_block >= len(lesson.blocks):
+        raise HTTPException(422, "That block does not exist.")
+    row = db.scalar(select(LessonProgress).where(
+        LessonProgress.student_profile_id == profile.id,
+        LessonProgress.lesson_id == lesson.lesson_id))
+    if row is None:
+        row = LessonProgress(student_profile_id=profile.id, lesson_id=lesson.lesson_id,
+                             lesson_version=lesson.version, furthest_block=0)
+        db.add(row)
+    row.furthest_block = max(row.furthest_block, body.furthest_block)
+    if body.completed and row.completed_at is None:
+        row.completed_at = datetime.now(UTC)
+    db.flush()
+    return {"furthest_block": row.furthest_block, "completed": row.completed_at is not None}

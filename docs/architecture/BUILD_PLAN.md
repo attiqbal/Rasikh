@@ -206,6 +206,10 @@ Lawyer review of `docs/legal/`; hosting and email sign-ups (Atif creates the acc
 
 ## 5. Build status (2026-10-31, branch `claude/project-thread-ncyb0v`, PR #24)
 
-Built: accounts and guardian consent; practice sets; AI tutor gateway and endpoint (stub provider, paid add-on and consent gates, off during mocks); mock exam engine; flashcards from misses (`leitner-v1`); web app (sign-up and sign-in, consent, dashboard, practice with hint and explain, mock exam focus mode with offline saving, results, flashcards).
+Built: accounts and guardian consent; practice sets; AI tutor gateway and endpoint (stub provider, paid add-on and consent gates, off during mocks); mock exam engine; flashcards from misses (`leitner-v1`); text lessons (below); web app (sign-up and sign-in, consent, dashboard, practice with hint and explain, mock exam focus mode with offline saving, results, flashcards).
 
-Not built yet: lesson and video blocks, Ask-in-lesson, notebook retrieval (3C), score estimate (needs approved item parameters), admin and review tools, learning-loop jobs (3A), billing, real AI provider adapter, Playwright and accessibility checks in CI, hosting and deployment.
+Not built yet: video lesson blocks, Ask-in-lesson, notebook retrieval (3C), score estimate (needs approved item parameters), admin and review tools, learning-loop jobs (3A), billing, real AI provider adapter, Playwright and accessibility checks in CI, hosting and deployment.
+
+### Lessons (text, built 2026-10-31)
+
+Lessons are reviewed JSON files in `content/sat/lessons/` (`app/modules/learn/lessons.py` validates them; a test checks every file points at a real skill and has a checkpoint). Block kinds: `text`, `worked_example` (steps revealed one at a time), `key_points`, `checkpoint`. A checkpoint is not stored in the lesson: the web app starts a one-question practice set on the lesson's skill, so the server draws and marks it like any practice answer and it feeds mastery and flashcards. A lesson is served only when its status is `approved`; with `EXAMUTOR_SERVE_UNREVIEWED_ITEMS` (private test) drafts are served and labelled. Progress (`learn_lesson_progress`) only moves forward, so a retry or an old tab never undoes it; the owner check is the same as every student route. The two lessons so far (MATH-ALG-01, RW-SEC-01) are AI-assisted original drafts awaiting human review.
