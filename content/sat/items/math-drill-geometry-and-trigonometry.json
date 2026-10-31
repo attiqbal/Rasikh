@@ -39,7 +39,15 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_rect"
+   "clone_group": "MATH-GEO-01:geo01_rect",
+   "hints": [
+    "Which formula connects the length, the width and the area?",
+    "The area of a rectangle is length times width.",
+    "Multiply the two side lengths that are given."
+   ],
+   "solution_steps": [
+    "Area = length * width = 17 * 16 = 272."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0002",
@@ -77,7 +85,15 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_triangle"
+   "clone_group": "MATH-GEO-01:geo01_triangle",
+   "hints": [
+    "Which fraction appears in the area formula for a triangle?",
+    "The area of a triangle is one half times base times height.",
+    "Multiply the base and height, then take half."
+   ],
+   "solution_steps": [
+    "Area = (1/2)(base)(height) = (1/2)(36)(16) = 288."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0003",
@@ -114,7 +130,15 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_circle"
+   "clone_group": "MATH-GEO-01:geo01_circle",
+   "hints": [
+    "Which measurement of the circle does the area formula use?",
+    "The area of a circle is pi times the radius squared.",
+    "Square the radius first, then multiply by pi."
+   ],
+   "solution_steps": [
+    "Area = pi * r^2 = 121pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0004",
@@ -144,7 +168,15 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_volume"
+   "clone_group": "MATH-GEO-01:geo01_volume",
+   "hints": [
+    "How many dimensions do you need to multiply for volume?",
+    "The volume of a rectangular box is length times width times height.",
+    "Multiply the three dimensions together."
+   ],
+   "solution_steps": [
+    "Volume = 2 * 9 * 11 = 198."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0005",
@@ -181,7 +213,15 @@
     "key_verified_by": "formula",
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-01:geo01_cyl"
+   "clone_group": "MATH-GEO-01:geo01_cyl",
+   "hints": [
+    "What shape is the base of a cylinder, and what do you do with its area?",
+    "The volume of a cylinder is the base area, pi times r squared, times the height.",
+    "Find the area of the circular base, then multiply by the height."
+   ],
+   "solution_steps": [
+    "Volume = pi * r^2 * h = 325pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0006",
@@ -219,7 +259,16 @@
     "difficulty_author": 4,
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-01:geo01_composite"
+   "clone_group": "MATH-GEO-01:geo01_composite",
+   "hints": [
+    "Which shape is bigger, and which shape is cut out of it?",
+    "Find the area of the whole square and subtract the area of the hole.",
+    "Compute the square's area, compute the circle's area with the radius, then subtract."
+   ],
+   "solution_steps": [
+    "Square area 361 minus circle area 4pi.",
+    "So the answer is 361 - 4pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0007",
@@ -249,7 +298,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-01:geo01_rect"
+   "clone_group": "MATH-GEO-01:geo01_rect",
+   "hints": [
+    "Which formula connects the length, the width and the area?",
+    "The area of a rectangle is length times width.",
+    "Multiply the two side lengths that are given."
+   ],
+   "solution_steps": [
+    "2(l + 10) = 36.",
+    "L + 10 = 18 and l = 8."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0008",
@@ -279,7 +337,15 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_triangle"
+   "clone_group": "MATH-GEO-01:geo01_triangle",
+   "hints": [
+    "Which fraction appears in the area formula for a triangle?",
+    "The area of a triangle is one half times base times height.",
+    "Multiply the base and height, then take half."
+   ],
+   "solution_steps": [
+    "Area = (1/2)(base)(height) = (1/2)(44)(16) = 352."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0009",
@@ -316,7 +382,15 @@
     "key_verified_by": "formula",
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-01:geo01_circle"
+   "clone_group": "MATH-GEO-01:geo01_circle",
+   "hints": [
+    "Which measurement of the circle does the area formula use?",
+    "The area of a circle is pi times the radius squared.",
+    "Square the radius first, then multiply by pi."
+   ],
+   "solution_steps": [
+    "Circumference = pi * d = 8pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0010",
@@ -354,7 +428,15 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_volume"
+   "clone_group": "MATH-GEO-01:geo01_volume",
+   "hints": [
+    "How many dimensions do you need to multiply for volume?",
+    "The volume of a rectangular box is length times width times height.",
+    "Multiply the three dimensions together."
+   ],
+   "solution_steps": [
+    "Volume = 12 * 9 * 8 = 864."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0011",
@@ -391,7 +473,15 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_cyl"
+   "clone_group": "MATH-GEO-01:geo01_cyl",
+   "hints": [
+    "What shape is the base of a cylinder, and what do you do with its area?",
+    "The volume of a cylinder is the base area, pi times r squared, times the height.",
+    "Find the area of the circular base, then multiply by the height."
+   ],
+   "solution_steps": [
+    "Volume = pi * r^2 * h = 432pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0012",
@@ -429,7 +519,16 @@
     "difficulty_author": 4,
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-01:geo01_composite"
+   "clone_group": "MATH-GEO-01:geo01_composite",
+   "hints": [
+    "Which shape is bigger, and which shape is cut out of it?",
+    "Find the area of the whole square and subtract the area of the hole.",
+    "Compute the square's area, compute the circle's area with the radius, then subtract."
+   ],
+   "solution_steps": [
+    "Square area 169 minus circle area 4pi.",
+    "So the answer is 169 - 4pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0013",
@@ -467,7 +566,15 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-01:geo01_rect"
+   "clone_group": "MATH-GEO-01:geo01_rect",
+   "hints": [
+    "Which formula connects the length, the width and the area?",
+    "The area of a rectangle is length times width.",
+    "Multiply the two side lengths that are given."
+   ],
+   "solution_steps": [
+    "Area = length * width = 15 * 20 = 300."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0014",
@@ -497,7 +604,15 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_triangle"
+   "clone_group": "MATH-GEO-01:geo01_triangle",
+   "hints": [
+    "Which fraction appears in the area formula for a triangle?",
+    "The area of a triangle is one half times base times height.",
+    "Multiply the base and height, then take half."
+   ],
+   "solution_steps": [
+    "Area = (1/2)(base)(height) = (1/2)(48)(6) = 144."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0015",
@@ -534,7 +649,15 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_circle"
+   "clone_group": "MATH-GEO-01:geo01_circle",
+   "hints": [
+    "Which measurement of the circle does the area formula use?",
+    "The area of a circle is pi times the radius squared.",
+    "Square the radius first, then multiply by pi."
+   ],
+   "solution_steps": [
+    "Circumference = pi * d = 26pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0016",
@@ -564,7 +687,15 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_volume"
+   "clone_group": "MATH-GEO-01:geo01_volume",
+   "hints": [
+    "How many dimensions do you need to multiply for volume?",
+    "The volume of a rectangular box is length times width times height.",
+    "Multiply the three dimensions together."
+   ],
+   "solution_steps": [
+    "Volume = 2 * 11 * 8 = 176."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0017",
@@ -601,7 +732,15 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_cyl"
+   "clone_group": "MATH-GEO-01:geo01_cyl",
+   "hints": [
+    "What shape is the base of a cylinder, and what do you do with its area?",
+    "The volume of a cylinder is the base area, pi times r squared, times the height.",
+    "Find the area of the circular base, then multiply by the height."
+   ],
+   "solution_steps": [
+    "Volume = pi * r^2 * h = 324pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0018",
@@ -639,7 +778,16 @@
     "difficulty_author": 4,
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-01:geo01_composite"
+   "clone_group": "MATH-GEO-01:geo01_composite",
+   "hints": [
+    "Which shape is bigger, and which shape is cut out of it?",
+    "Find the area of the whole square and subtract the area of the hole.",
+    "Compute the square's area, compute the circle's area with the radius, then subtract."
+   ],
+   "solution_steps": [
+    "Square area 324 minus circle area 9pi.",
+    "So the answer is 324 - 9pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0019",
@@ -669,7 +817,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_rect"
+   "clone_group": "MATH-GEO-01:geo01_rect",
+   "hints": [
+    "Which formula connects the length, the width and the area?",
+    "The area of a rectangle is length times width.",
+    "Multiply the two side lengths that are given."
+   ],
+   "solution_steps": [
+    "2(l + 15) = 74.",
+    "L + 15 = 37 and l = 22."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0020",
@@ -707,7 +864,15 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_triangle"
+   "clone_group": "MATH-GEO-01:geo01_triangle",
+   "hints": [
+    "Which fraction appears in the area formula for a triangle?",
+    "The area of a triangle is one half times base times height.",
+    "Multiply the base and height, then take half."
+   ],
+   "solution_steps": [
+    "Area = (1/2)(base)(height) = (1/2)(22)(7) = 77."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0021",
@@ -744,7 +909,15 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_circle"
+   "clone_group": "MATH-GEO-01:geo01_circle",
+   "hints": [
+    "Which measurement of the circle does the area formula use?",
+    "The area of a circle is pi times the radius squared.",
+    "Square the radius first, then multiply by pi."
+   ],
+   "solution_steps": [
+    "Circumference = pi * d = 12pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0022",
@@ -782,7 +955,15 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_volume"
+   "clone_group": "MATH-GEO-01:geo01_volume",
+   "hints": [
+    "How many dimensions do you need to multiply for volume?",
+    "The volume of a rectangular box is length times width times height.",
+    "Multiply the three dimensions together."
+   ],
+   "solution_steps": [
+    "Volume = 4 * 3 * 11 = 132."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0023",
@@ -819,7 +1000,15 @@
     "key_verified_by": "formula",
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-01:geo01_cyl"
+   "clone_group": "MATH-GEO-01:geo01_cyl",
+   "hints": [
+    "What shape is the base of a cylinder, and what do you do with its area?",
+    "The volume of a cylinder is the base area, pi times r squared, times the height.",
+    "Find the area of the circular base, then multiply by the height."
+   ],
+   "solution_steps": [
+    "Volume = pi * r^2 * h = 32pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0024",
@@ -857,7 +1046,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_rect"
+   "clone_group": "MATH-GEO-01:geo01_rect",
+   "hints": [
+    "Which formula connects the length, the width and the area?",
+    "The area of a rectangle is length times width.",
+    "Multiply the two side lengths that are given."
+   ],
+   "solution_steps": [
+    "2(l + 5) = 68.",
+    "L + 5 = 34 and l = 29."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0025",
@@ -887,7 +1085,15 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_triangle"
+   "clone_group": "MATH-GEO-01:geo01_triangle",
+   "hints": [
+    "Which fraction appears in the area formula for a triangle?",
+    "The area of a triangle is one half times base times height.",
+    "Multiply the base and height, then take half."
+   ],
+   "solution_steps": [
+    "Area = (1/2)(base)(height) = (1/2)(34)(5) = 85."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0026",
@@ -924,7 +1130,15 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_circle"
+   "clone_group": "MATH-GEO-01:geo01_circle",
+   "hints": [
+    "Which measurement of the circle does the area formula use?",
+    "The area of a circle is pi times the radius squared.",
+    "Square the radius first, then multiply by pi."
+   ],
+   "solution_steps": [
+    "Area = pi * r^2 = 9pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0027",
@@ -962,7 +1176,15 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_volume"
+   "clone_group": "MATH-GEO-01:geo01_volume",
+   "hints": [
+    "How many dimensions do you need to multiply for volume?",
+    "The volume of a rectangular box is length times width times height.",
+    "Multiply the three dimensions together."
+   ],
+   "solution_steps": [
+    "Volume = 3 * 12 * 9 = 324."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0028",
@@ -999,7 +1221,15 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_cyl"
+   "clone_group": "MATH-GEO-01:geo01_cyl",
+   "hints": [
+    "What shape is the base of a cylinder, and what do you do with its area?",
+    "The volume of a cylinder is the base area, pi times r squared, times the height.",
+    "Find the area of the circular base, then multiply by the height."
+   ],
+   "solution_steps": [
+    "Volume = pi * r^2 * h = 117pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0029",
@@ -1036,7 +1266,16 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_composite"
+   "clone_group": "MATH-GEO-01:geo01_composite",
+   "hints": [
+    "Which shape is bigger, and which shape is cut out of it?",
+    "Find the area of the whole square and subtract the area of the hole.",
+    "Compute the square's area, compute the circle's area with the radius, then subtract."
+   ],
+   "solution_steps": [
+    "Square area 49 minus circle area 4pi.",
+    "So the answer is 49 - 4pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0030",
@@ -1074,7 +1313,15 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_rect"
+   "clone_group": "MATH-GEO-01:geo01_rect",
+   "hints": [
+    "Which formula connects the length, the width and the area?",
+    "The area of a rectangle is length times width.",
+    "Multiply the two side lengths that are given."
+   ],
+   "solution_steps": [
+    "Area = length * width = 12 * 18 = 216."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0031",
@@ -1112,7 +1359,15 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_triangle"
+   "clone_group": "MATH-GEO-01:geo01_triangle",
+   "hints": [
+    "Which fraction appears in the area formula for a triangle?",
+    "The area of a triangle is one half times base times height.",
+    "Multiply the base and height, then take half."
+   ],
+   "solution_steps": [
+    "Area = (1/2)(base)(height) = (1/2)(22)(9) = 99."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0032",
@@ -1149,7 +1404,15 @@
     "key_verified_by": "formula",
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-01:geo01_circle"
+   "clone_group": "MATH-GEO-01:geo01_circle",
+   "hints": [
+    "Which measurement of the circle does the area formula use?",
+    "The area of a circle is pi times the radius squared.",
+    "Square the radius first, then multiply by pi."
+   ],
+   "solution_steps": [
+    "Circumference = pi * d = 6pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0033",
@@ -1188,7 +1451,15 @@
     "difficulty_author": 2,
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-01:geo01_volume"
+   "clone_group": "MATH-GEO-01:geo01_volume",
+   "hints": [
+    "How many dimensions do you need to multiply for volume?",
+    "The volume of a rectangular box is length times width times height.",
+    "Multiply the three dimensions together."
+   ],
+   "solution_steps": [
+    "Volume = 4 * 3 * 8 = 96."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0034",
@@ -1225,7 +1496,15 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_cyl"
+   "clone_group": "MATH-GEO-01:geo01_cyl",
+   "hints": [
+    "What shape is the base of a cylinder, and what do you do with its area?",
+    "The volume of a cylinder is the base area, pi times r squared, times the height.",
+    "Find the area of the circular base, then multiply by the height."
+   ],
+   "solution_steps": [
+    "Volume = pi * r^2 * h = 52pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0035",
@@ -1262,7 +1541,16 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_composite"
+   "clone_group": "MATH-GEO-01:geo01_composite",
+   "hints": [
+    "Which shape is bigger, and which shape is cut out of it?",
+    "Find the area of the whole square and subtract the area of the hole.",
+    "Compute the square's area, compute the circle's area with the radius, then subtract."
+   ],
+   "solution_steps": [
+    "Square area 289 minus circle area 16pi.",
+    "So the answer is 289 - 16pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0036",
@@ -1300,7 +1588,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_rect"
+   "clone_group": "MATH-GEO-01:geo01_rect",
+   "hints": [
+    "Which formula connects the length, the width and the area?",
+    "The area of a rectangle is length times width.",
+    "Multiply the two side lengths that are given."
+   ],
+   "solution_steps": [
+    "2(l + 17) = 72.",
+    "L + 17 = 36 and l = 19."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0037",
@@ -1337,7 +1634,15 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_circle"
+   "clone_group": "MATH-GEO-01:geo01_circle",
+   "hints": [
+    "Which measurement of the circle does the area formula use?",
+    "The area of a circle is pi times the radius squared.",
+    "Square the radius first, then multiply by pi."
+   ],
+   "solution_steps": [
+    "Area = pi * r^2 = 64pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0038",
@@ -1368,7 +1673,15 @@
     "difficulty_author": 2,
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-01:geo01_volume"
+   "clone_group": "MATH-GEO-01:geo01_volume",
+   "hints": [
+    "How many dimensions do you need to multiply for volume?",
+    "The volume of a rectangular box is length times width times height.",
+    "Multiply the three dimensions together."
+   ],
+   "solution_steps": [
+    "Volume = 3 * 9 * 7 = 189."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0039",
@@ -1405,7 +1718,15 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_cyl"
+   "clone_group": "MATH-GEO-01:geo01_cyl",
+   "hints": [
+    "What shape is the base of a cylinder, and what do you do with its area?",
+    "The volume of a cylinder is the base area, pi times r squared, times the height.",
+    "Find the area of the circular base, then multiply by the height."
+   ],
+   "solution_steps": [
+    "Volume = pi * r^2 * h = 350pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0040",
@@ -1435,7 +1756,15 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_rect"
+   "clone_group": "MATH-GEO-01:geo01_rect",
+   "hints": [
+    "Which formula connects the length, the width and the area?",
+    "The area of a rectangle is length times width.",
+    "Multiply the two side lengths that are given."
+   ],
+   "solution_steps": [
+    "Area = length * width = 19 * 20 = 380."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0041",
@@ -1465,7 +1794,15 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_triangle"
+   "clone_group": "MATH-GEO-01:geo01_triangle",
+   "hints": [
+    "Which fraction appears in the area formula for a triangle?",
+    "The area of a triangle is one half times base times height.",
+    "Multiply the base and height, then take half."
+   ],
+   "solution_steps": [
+    "Area = (1/2)(base)(height) = (1/2)(40)(11) = 220."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0042",
@@ -1502,7 +1839,15 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_circle"
+   "clone_group": "MATH-GEO-01:geo01_circle",
+   "hints": [
+    "Which measurement of the circle does the area formula use?",
+    "The area of a circle is pi times the radius squared.",
+    "Square the radius first, then multiply by pi."
+   ],
+   "solution_steps": [
+    "Area = pi * r^2 = 4pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0043",
@@ -1532,7 +1877,15 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_volume"
+   "clone_group": "MATH-GEO-01:geo01_volume",
+   "hints": [
+    "How many dimensions do you need to multiply for volume?",
+    "The volume of a rectangular box is length times width times height.",
+    "Multiply the three dimensions together."
+   ],
+   "solution_steps": [
+    "Volume = 8 * 7 * 8 = 448."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0044",
@@ -1569,7 +1922,15 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_cyl"
+   "clone_group": "MATH-GEO-01:geo01_cyl",
+   "hints": [
+    "What shape is the base of a cylinder, and what do you do with its area?",
+    "The volume of a cylinder is the base area, pi times r squared, times the height.",
+    "Find the area of the circular base, then multiply by the height."
+   ],
+   "solution_steps": [
+    "Volume = pi * r^2 * h = 360pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0045",
@@ -1606,7 +1967,16 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_composite"
+   "clone_group": "MATH-GEO-01:geo01_composite",
+   "hints": [
+    "Which shape is bigger, and which shape is cut out of it?",
+    "Find the area of the whole square and subtract the area of the hole.",
+    "Compute the square's area, compute the circle's area with the radius, then subtract."
+   ],
+   "solution_steps": [
+    "Square area 324 minus circle area 1pi.",
+    "So the answer is 324 - 1pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0046",
@@ -1636,7 +2006,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_rect"
+   "clone_group": "MATH-GEO-01:geo01_rect",
+   "hints": [
+    "Which formula connects the length, the width and the area?",
+    "The area of a rectangle is length times width.",
+    "Multiply the two side lengths that are given."
+   ],
+   "solution_steps": [
+    "2(l + 15) = 82.",
+    "L + 15 = 41 and l = 26."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0047",
@@ -1666,7 +2045,15 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_triangle"
+   "clone_group": "MATH-GEO-01:geo01_triangle",
+   "hints": [
+    "Which fraction appears in the area formula for a triangle?",
+    "The area of a triangle is one half times base times height.",
+    "Multiply the base and height, then take half."
+   ],
+   "solution_steps": [
+    "Area = (1/2)(base)(height) = (1/2)(24)(14) = 168."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0048",
@@ -1703,7 +2090,15 @@
     "key_verified_by": "formula",
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-01:geo01_circle"
+   "clone_group": "MATH-GEO-01:geo01_circle",
+   "hints": [
+    "Which measurement of the circle does the area formula use?",
+    "The area of a circle is pi times the radius squared.",
+    "Square the radius first, then multiply by pi."
+   ],
+   "solution_steps": [
+    "Circumference = pi * d = 16pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0049",
@@ -1741,7 +2136,15 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_volume"
+   "clone_group": "MATH-GEO-01:geo01_volume",
+   "hints": [
+    "How many dimensions do you need to multiply for volume?",
+    "The volume of a rectangular box is length times width times height.",
+    "Multiply the three dimensions together."
+   ],
+   "solution_steps": [
+    "Volume = 4 * 6 * 6 = 144."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0050",
@@ -1778,7 +2181,15 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_cyl"
+   "clone_group": "MATH-GEO-01:geo01_cyl",
+   "hints": [
+    "What shape is the base of a cylinder, and what do you do with its area?",
+    "The volume of a cylinder is the base area, pi times r squared, times the height.",
+    "Find the area of the circular base, then multiply by the height."
+   ],
+   "solution_steps": [
+    "Volume = pi * r^2 * h = 512pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0051",
@@ -1816,7 +2227,16 @@
     "difficulty_author": 4,
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-01:geo01_composite"
+   "clone_group": "MATH-GEO-01:geo01_composite",
+   "hints": [
+    "Which shape is bigger, and which shape is cut out of it?",
+    "Find the area of the whole square and subtract the area of the hole.",
+    "Compute the square's area, compute the circle's area with the radius, then subtract."
+   ],
+   "solution_steps": [
+    "Square area 64 minus circle area 4pi.",
+    "So the answer is 64 - 4pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0052",
@@ -1854,7 +2274,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_rect"
+   "clone_group": "MATH-GEO-01:geo01_rect",
+   "hints": [
+    "Which formula connects the length, the width and the area?",
+    "The area of a rectangle is length times width.",
+    "Multiply the two side lengths that are given."
+   ],
+   "solution_steps": [
+    "2(l + 5) = 32.",
+    "L + 5 = 16 and l = 11."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0053",
@@ -1884,7 +2313,15 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_triangle"
+   "clone_group": "MATH-GEO-01:geo01_triangle",
+   "hints": [
+    "Which fraction appears in the area formula for a triangle?",
+    "The area of a triangle is one half times base times height.",
+    "Multiply the base and height, then take half."
+   ],
+   "solution_steps": [
+    "Area = (1/2)(base)(height) = (1/2)(38)(18) = 342."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0054",
@@ -1922,7 +2359,15 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_volume"
+   "clone_group": "MATH-GEO-01:geo01_volume",
+   "hints": [
+    "How many dimensions do you need to multiply for volume?",
+    "The volume of a rectangular box is length times width times height.",
+    "Multiply the three dimensions together."
+   ],
+   "solution_steps": [
+    "Volume = 10 * 6 * 8 = 480."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0055",
@@ -1959,7 +2404,15 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_cyl"
+   "clone_group": "MATH-GEO-01:geo01_cyl",
+   "hints": [
+    "What shape is the base of a cylinder, and what do you do with its area?",
+    "The volume of a cylinder is the base area, pi times r squared, times the height.",
+    "Find the area of the circular base, then multiply by the height."
+   ],
+   "solution_steps": [
+    "Volume = pi * r^2 * h = 504pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0056",
@@ -1996,7 +2449,16 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_composite"
+   "clone_group": "MATH-GEO-01:geo01_composite",
+   "hints": [
+    "Which shape is bigger, and which shape is cut out of it?",
+    "Find the area of the whole square and subtract the area of the hole.",
+    "Compute the square's area, compute the circle's area with the radius, then subtract."
+   ],
+   "solution_steps": [
+    "Square area 225 minus circle area 9pi.",
+    "So the answer is 225 - 9pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0057",
@@ -2026,7 +2488,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_rect"
+   "clone_group": "MATH-GEO-01:geo01_rect",
+   "hints": [
+    "Which formula connects the length, the width and the area?",
+    "The area of a rectangle is length times width.",
+    "Multiply the two side lengths that are given."
+   ],
+   "solution_steps": [
+    "2(l + 6) = 38.",
+    "L + 6 = 19 and l = 13."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0058",
@@ -2064,7 +2535,15 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_triangle"
+   "clone_group": "MATH-GEO-01:geo01_triangle",
+   "hints": [
+    "Which fraction appears in the area formula for a triangle?",
+    "The area of a triangle is one half times base times height.",
+    "Multiply the base and height, then take half."
+   ],
+   "solution_steps": [
+    "Area = (1/2)(base)(height) = (1/2)(26)(19) = 247."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0059",
@@ -2101,7 +2580,15 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_circle"
+   "clone_group": "MATH-GEO-01:geo01_circle",
+   "hints": [
+    "Which measurement of the circle does the area formula use?",
+    "The area of a circle is pi times the radius squared.",
+    "Square the radius first, then multiply by pi."
+   ],
+   "solution_steps": [
+    "Circumference = pi * d = 22pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0060",
@@ -2131,7 +2618,15 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_volume"
+   "clone_group": "MATH-GEO-01:geo01_volume",
+   "hints": [
+    "How many dimensions do you need to multiply for volume?",
+    "The volume of a rectangular box is length times width times height.",
+    "Multiply the three dimensions together."
+   ],
+   "solution_steps": [
+    "Volume = 2 * 2 * 8 = 32."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0061",
@@ -2168,7 +2663,15 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_cyl"
+   "clone_group": "MATH-GEO-01:geo01_cyl",
+   "hints": [
+    "What shape is the base of a cylinder, and what do you do with its area?",
+    "The volume of a cylinder is the base area, pi times r squared, times the height.",
+    "Find the area of the circular base, then multiply by the height."
+   ],
+   "solution_steps": [
+    "Volume = pi * r^2 * h = 160pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0062",
@@ -2205,7 +2708,16 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_composite"
+   "clone_group": "MATH-GEO-01:geo01_composite",
+   "hints": [
+    "Which shape is bigger, and which shape is cut out of it?",
+    "Find the area of the whole square and subtract the area of the hole.",
+    "Compute the square's area, compute the circle's area with the radius, then subtract."
+   ],
+   "solution_steps": [
+    "Square area 256 minus circle area 1pi.",
+    "So the answer is 256 - 1pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0063",
@@ -2243,7 +2755,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_rect"
+   "clone_group": "MATH-GEO-01:geo01_rect",
+   "hints": [
+    "Which formula connects the length, the width and the area?",
+    "The area of a rectangle is length times width.",
+    "Multiply the two side lengths that are given."
+   ],
+   "solution_steps": [
+    "2(l + 20) = 98.",
+    "L + 20 = 49 and l = 29."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0064",
@@ -2281,7 +2802,15 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_triangle"
+   "clone_group": "MATH-GEO-01:geo01_triangle",
+   "hints": [
+    "Which fraction appears in the area formula for a triangle?",
+    "The area of a triangle is one half times base times height.",
+    "Multiply the base and height, then take half."
+   ],
+   "solution_steps": [
+    "Area = (1/2)(base)(height) = (1/2)(36)(19) = 342."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0065",
@@ -2318,7 +2847,15 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_circle"
+   "clone_group": "MATH-GEO-01:geo01_circle",
+   "hints": [
+    "Which measurement of the circle does the area formula use?",
+    "The area of a circle is pi times the radius squared.",
+    "Square the radius first, then multiply by pi."
+   ],
+   "solution_steps": [
+    "Circumference = pi * d = 28pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0066",
@@ -2356,7 +2893,15 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_volume"
+   "clone_group": "MATH-GEO-01:geo01_volume",
+   "hints": [
+    "How many dimensions do you need to multiply for volume?",
+    "The volume of a rectangular box is length times width times height.",
+    "Multiply the three dimensions together."
+   ],
+   "solution_steps": [
+    "Volume = 6 * 12 * 2 = 144."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0067",
@@ -2393,7 +2938,15 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_cyl"
+   "clone_group": "MATH-GEO-01:geo01_cyl",
+   "hints": [
+    "What shape is the base of a cylinder, and what do you do with its area?",
+    "The volume of a cylinder is the base area, pi times r squared, times the height.",
+    "Find the area of the circular base, then multiply by the height."
+   ],
+   "solution_steps": [
+    "Volume = pi * r^2 * h = 539pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0068",
@@ -2430,7 +2983,16 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_composite"
+   "clone_group": "MATH-GEO-01:geo01_composite",
+   "hints": [
+    "Which shape is bigger, and which shape is cut out of it?",
+    "Find the area of the whole square and subtract the area of the hole.",
+    "Compute the square's area, compute the circle's area with the radius, then subtract."
+   ],
+   "solution_steps": [
+    "Square area 289 minus circle area 1pi.",
+    "So the answer is 289 - 1pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0069",
@@ -2468,7 +3030,15 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-01:geo01_rect"
+   "clone_group": "MATH-GEO-01:geo01_rect",
+   "hints": [
+    "Which formula connects the length, the width and the area?",
+    "The area of a rectangle is length times width.",
+    "Multiply the two side lengths that are given."
+   ],
+   "solution_steps": [
+    "Area = length * width = 12 * 20 = 240."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0070",
@@ -2506,7 +3076,15 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-01:geo01_triangle"
+   "clone_group": "MATH-GEO-01:geo01_triangle",
+   "hints": [
+    "Which fraction appears in the area formula for a triangle?",
+    "The area of a triangle is one half times base times height.",
+    "Multiply the base and height, then take half."
+   ],
+   "solution_steps": [
+    "Area = (1/2)(base)(height) = (1/2)(30)(8) = 120."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0071",
@@ -2544,7 +3122,15 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_volume"
+   "clone_group": "MATH-GEO-01:geo01_volume",
+   "hints": [
+    "How many dimensions do you need to multiply for volume?",
+    "The volume of a rectangular box is length times width times height.",
+    "Multiply the three dimensions together."
+   ],
+   "solution_steps": [
+    "Volume = 3 * 6 * 10 = 180."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0072",
@@ -2581,7 +3167,15 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_cyl"
+   "clone_group": "MATH-GEO-01:geo01_cyl",
+   "hints": [
+    "What shape is the base of a cylinder, and what do you do with its area?",
+    "The volume of a cylinder is the base area, pi times r squared, times the height.",
+    "Find the area of the circular base, then multiply by the height."
+   ],
+   "solution_steps": [
+    "Volume = pi * r^2 * h = 147pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0073",
@@ -2619,7 +3213,16 @@
     "difficulty_author": 4,
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-01:geo01_composite"
+   "clone_group": "MATH-GEO-01:geo01_composite",
+   "hints": [
+    "Which shape is bigger, and which shape is cut out of it?",
+    "Find the area of the whole square and subtract the area of the hole.",
+    "Compute the square's area, compute the circle's area with the radius, then subtract."
+   ],
+   "solution_steps": [
+    "Square area 36 minus circle area 4pi.",
+    "So the answer is 36 - 4pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0074",
@@ -2649,7 +3252,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_rect"
+   "clone_group": "MATH-GEO-01:geo01_rect",
+   "hints": [
+    "Which formula connects the length, the width and the area?",
+    "The area of a rectangle is length times width.",
+    "Multiply the two side lengths that are given."
+   ],
+   "solution_steps": [
+    "2(l + 5) = 34.",
+    "L + 5 = 17 and l = 12."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0075",
@@ -2687,7 +3299,15 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_triangle"
+   "clone_group": "MATH-GEO-01:geo01_triangle",
+   "hints": [
+    "Which fraction appears in the area formula for a triangle?",
+    "The area of a triangle is one half times base times height.",
+    "Multiply the base and height, then take half."
+   ],
+   "solution_steps": [
+    "Area = (1/2)(base)(height) = (1/2)(12)(6) = 36."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0076",
@@ -2724,7 +3344,15 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_circle"
+   "clone_group": "MATH-GEO-01:geo01_circle",
+   "hints": [
+    "Which measurement of the circle does the area formula use?",
+    "The area of a circle is pi times the radius squared.",
+    "Square the radius first, then multiply by pi."
+   ],
+   "solution_steps": [
+    "Circumference = pi * d = 20pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0077",
@@ -2762,7 +3390,15 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_volume"
+   "clone_group": "MATH-GEO-01:geo01_volume",
+   "hints": [
+    "How many dimensions do you need to multiply for volume?",
+    "The volume of a rectangular box is length times width times height.",
+    "Multiply the three dimensions together."
+   ],
+   "solution_steps": [
+    "Volume = 6 * 6 * 10 = 360."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0078",
@@ -2799,7 +3435,15 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_cyl"
+   "clone_group": "MATH-GEO-01:geo01_cyl",
+   "hints": [
+    "What shape is the base of a cylinder, and what do you do with its area?",
+    "The volume of a cylinder is the base area, pi times r squared, times the height.",
+    "Find the area of the circular base, then multiply by the height."
+   ],
+   "solution_steps": [
+    "Volume = pi * r^2 * h = 729pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0079",
@@ -2836,7 +3480,16 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_composite"
+   "clone_group": "MATH-GEO-01:geo01_composite",
+   "hints": [
+    "Which shape is bigger, and which shape is cut out of it?",
+    "Find the area of the whole square and subtract the area of the hole.",
+    "Compute the square's area, compute the circle's area with the radius, then subtract."
+   ],
+   "solution_steps": [
+    "Square area 100 minus circle area 9pi.",
+    "So the answer is 100 - 9pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO01-0080",
@@ -2866,7 +3519,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:geo01_rect"
+   "clone_group": "MATH-GEO-01:geo01_rect",
+   "hints": [
+    "Which formula connects the length, the width and the area?",
+    "The area of a rectangle is length times width.",
+    "Multiply the two side lengths that are given."
+   ],
+   "solution_steps": [
+    "2(l + 12) = 72.",
+    "L + 12 = 36 and l = 24."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0001",
@@ -2896,7 +3558,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_tri_angles"
+   "clone_group": "MATH-GEO-02:geo02_tri_angles",
+   "hints": [
+    "What do the three angles of any triangle add up to?",
+    "The angles in a triangle sum to a fixed total, so subtract the two known angles from it.",
+    "Add the two known angles and take the result away from the triangle total."
+   ],
+   "solution_steps": [
+    "The angles of a triangle sum to 180.",
+    "180 - 24 - 65 = 91."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0002",
@@ -2926,7 +3597,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_parallel"
+   "clone_group": "MATH-GEO-02:geo02_parallel",
+   "hints": [
+    "How are angles related when a line crosses two parallel lines?",
+    "Corresponding and alternate angles are equal, and co-interior angles add to a straight angle.",
+    "Decide which kind of angle pair this is, then use equal or supplementary."
+   ],
+   "solution_steps": [
+    "Corresponding angles formed by a transversal across parallel lines are equal.",
+    "So the answer is 76."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0003",
@@ -2956,7 +3636,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_similar"
+   "clone_group": "MATH-GEO-02:geo02_similar",
+   "hints": [
+    "What stays the same between two similar triangles?",
+    "Corresponding sides of similar triangles are in the same ratio, so set up a proportion.",
+    "Find the scale factor from the pair of matching sides you know, then apply it to the side you want."
+   ],
+   "solution_steps": [
+    "The scale factor is 20/4 = 5.",
+    "EF = 5 * 6 = 30."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0004",
@@ -2994,7 +3683,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_isosceles"
+   "clone_group": "MATH-GEO-02:geo02_isosceles",
+   "hints": [
+    "What do you know about the two base angles of an isosceles triangle?",
+    "The base angles are equal, and all three angles add up to the triangle total.",
+    "Subtract the apex angle from the total and split what is left into two equal parts."
+   ],
+   "solution_steps": [
+    "The base angles are equal and sum to 180 - 66 = 114.",
+    "Each is 57."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0005",
@@ -3032,7 +3730,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_scale_area"
+   "clone_group": "MATH-GEO-02:geo02_scale_area",
+   "hints": [
+    "If lengths are scaled, how does area scale?",
+    "Areas of similar figures scale with the square of the length ratio.",
+    "Square the length ratio, then apply it to the area you were given."
+   ],
+   "solution_steps": [
+    "Areas scale with the square of the ratio.",
+    "7 * 4^2 = 112."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0006",
@@ -3070,7 +3777,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_exterior"
+   "clone_group": "MATH-GEO-02:geo02_exterior",
+   "hints": [
+    "How is an exterior angle of a triangle related to the angles inside?",
+    "An exterior angle equals the sum of the two opposite interior angles.",
+    "Add the two interior angles that do not touch the exterior angle."
+   ],
+   "solution_steps": [
+    "An exterior angle equals the sum of the two remote interior angles.",
+    "50 + 38 = 88."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0007",
@@ -3108,7 +3824,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_tri_angles"
+   "clone_group": "MATH-GEO-02:geo02_tri_angles",
+   "hints": [
+    "What do the three angles of any triangle add up to?",
+    "The angles in a triangle sum to a fixed total, so subtract the two known angles from it.",
+    "Add the two known angles and take the result away from the triangle total."
+   ],
+   "solution_steps": [
+    "The angles of a triangle sum to 180.",
+    "180 - 79 - 80 = 21."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0008",
@@ -3146,7 +3871,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_parallel"
+   "clone_group": "MATH-GEO-02:geo02_parallel",
+   "hints": [
+    "How are angles related when a line crosses two parallel lines?",
+    "Corresponding and alternate angles are equal, and co-interior angles add to a straight angle.",
+    "Decide which kind of angle pair this is, then use equal or supplementary."
+   ],
+   "solution_steps": [
+    "Same-side interior angles sum to 180 degrees.",
+    "180 - 121 = 59."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0009",
@@ -3184,7 +3918,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_similar"
+   "clone_group": "MATH-GEO-02:geo02_similar",
+   "hints": [
+    "What stays the same between two similar triangles?",
+    "Corresponding sides of similar triangles are in the same ratio, so set up a proportion.",
+    "Find the scale factor from the pair of matching sides you know, then apply it to the side you want."
+   ],
+   "solution_steps": [
+    "The scale factor is 9/3 = 3.",
+    "EF = 3 * 9 = 27."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0010",
@@ -3222,7 +3965,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_isosceles"
+   "clone_group": "MATH-GEO-02:geo02_isosceles",
+   "hints": [
+    "What do you know about the two base angles of an isosceles triangle?",
+    "The base angles are equal, and all three angles add up to the triangle total.",
+    "Subtract the apex angle from the total and split what is left into two equal parts."
+   ],
+   "solution_steps": [
+    "The base angles are equal and sum to 180 - 102 = 78.",
+    "Each is 39."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0011",
@@ -3260,7 +4012,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_scale_area"
+   "clone_group": "MATH-GEO-02:geo02_scale_area",
+   "hints": [
+    "If lengths are scaled, how does area scale?",
+    "Areas of similar figures scale with the square of the length ratio.",
+    "Square the length ratio, then apply it to the area you were given."
+   ],
+   "solution_steps": [
+    "Areas scale with the square of the ratio.",
+    "8 * 5^2 = 200."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0012",
@@ -3298,7 +4059,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_exterior"
+   "clone_group": "MATH-GEO-02:geo02_exterior",
+   "hints": [
+    "How is an exterior angle of a triangle related to the angles inside?",
+    "An exterior angle equals the sum of the two opposite interior angles.",
+    "Add the two interior angles that do not touch the exterior angle."
+   ],
+   "solution_steps": [
+    "An exterior angle equals the sum of the two remote interior angles.",
+    "47 + 44 = 91."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0013",
@@ -3328,7 +4098,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-02:geo02_tri_angles"
+   "clone_group": "MATH-GEO-02:geo02_tri_angles",
+   "hints": [
+    "What do the three angles of any triangle add up to?",
+    "The angles in a triangle sum to a fixed total, so subtract the two known angles from it.",
+    "Add the two known angles and take the result away from the triangle total."
+   ],
+   "solution_steps": [
+    "The angles of a triangle sum to 180.",
+    "180 - 37 - 80 = 63."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0014",
@@ -3358,7 +4137,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_parallel"
+   "clone_group": "MATH-GEO-02:geo02_parallel",
+   "hints": [
+    "How are angles related when a line crosses two parallel lines?",
+    "Corresponding and alternate angles are equal, and co-interior angles add to a straight angle.",
+    "Decide which kind of angle pair this is, then use equal or supplementary."
+   ],
+   "solution_steps": [
+    "Same-side interior angles sum to 180 degrees.",
+    "180 - 72 = 108."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0015",
@@ -3396,7 +4184,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-02:geo02_similar"
+   "clone_group": "MATH-GEO-02:geo02_similar",
+   "hints": [
+    "What stays the same between two similar triangles?",
+    "Corresponding sides of similar triangles are in the same ratio, so set up a proportion.",
+    "Find the scale factor from the pair of matching sides you know, then apply it to the side you want."
+   ],
+   "solution_steps": [
+    "The scale factor is 50/10 = 5.",
+    "EF = 5 * 9 = 45."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0016",
@@ -3426,7 +4223,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_isosceles"
+   "clone_group": "MATH-GEO-02:geo02_isosceles",
+   "hints": [
+    "What do you know about the two base angles of an isosceles triangle?",
+    "The base angles are equal, and all three angles add up to the triangle total.",
+    "Subtract the apex angle from the total and split what is left into two equal parts."
+   ],
+   "solution_steps": [
+    "The base angles are equal and sum to 180 - 154 = 26.",
+    "Each is 13."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0017",
@@ -3464,7 +4270,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_scale_area"
+   "clone_group": "MATH-GEO-02:geo02_scale_area",
+   "hints": [
+    "If lengths are scaled, how does area scale?",
+    "Areas of similar figures scale with the square of the length ratio.",
+    "Square the length ratio, then apply it to the area you were given."
+   ],
+   "solution_steps": [
+    "Areas scale with the square of the ratio.",
+    "6 * 4^2 = 96."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0018",
@@ -3502,7 +4317,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-02:geo02_exterior"
+   "clone_group": "MATH-GEO-02:geo02_exterior",
+   "hints": [
+    "How is an exterior angle of a triangle related to the angles inside?",
+    "An exterior angle equals the sum of the two opposite interior angles.",
+    "Add the two interior angles that do not touch the exterior angle."
+   ],
+   "solution_steps": [
+    "An exterior angle equals the sum of the two remote interior angles.",
+    "67 + 36 = 103."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0019",
@@ -3540,7 +4364,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_tri_angles"
+   "clone_group": "MATH-GEO-02:geo02_tri_angles",
+   "hints": [
+    "What do the three angles of any triangle add up to?",
+    "The angles in a triangle sum to a fixed total, so subtract the two known angles from it.",
+    "Add the two known angles and take the result away from the triangle total."
+   ],
+   "solution_steps": [
+    "The angles of a triangle sum to 180.",
+    "180 - 55 - 38 = 87."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0020",
@@ -3579,7 +4412,16 @@
     "difficulty_author": 3,
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-02:geo02_parallel"
+   "clone_group": "MATH-GEO-02:geo02_parallel",
+   "hints": [
+    "How are angles related when a line crosses two parallel lines?",
+    "Corresponding and alternate angles are equal, and co-interior angles add to a straight angle.",
+    "Decide which kind of angle pair this is, then use equal or supplementary."
+   ],
+   "solution_steps": [
+    "Corresponding angles formed by a transversal across parallel lines are equal.",
+    "So the answer is 140."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0021",
@@ -3617,7 +4459,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_similar"
+   "clone_group": "MATH-GEO-02:geo02_similar",
+   "hints": [
+    "What stays the same between two similar triangles?",
+    "Corresponding sides of similar triangles are in the same ratio, so set up a proportion.",
+    "Find the scale factor from the pair of matching sides you know, then apply it to the side you want."
+   ],
+   "solution_steps": [
+    "The scale factor is 48/12 = 4.",
+    "EF = 4 * 3 = 12."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0022",
@@ -3655,7 +4506,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-02:geo02_isosceles"
+   "clone_group": "MATH-GEO-02:geo02_isosceles",
+   "hints": [
+    "What do you know about the two base angles of an isosceles triangle?",
+    "The base angles are equal, and all three angles add up to the triangle total.",
+    "Subtract the apex angle from the total and split what is left into two equal parts."
+   ],
+   "solution_steps": [
+    "The base angles are equal and sum to 180 - 64 = 116.",
+    "Each is 58."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0023",
@@ -3693,7 +4553,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_scale_area"
+   "clone_group": "MATH-GEO-02:geo02_scale_area",
+   "hints": [
+    "If lengths are scaled, how does area scale?",
+    "Areas of similar figures scale with the square of the length ratio.",
+    "Square the length ratio, then apply it to the area you were given."
+   ],
+   "solution_steps": [
+    "Areas scale with the square of the ratio.",
+    "4 * 2^2 = 16."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0024",
@@ -3731,7 +4600,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_exterior"
+   "clone_group": "MATH-GEO-02:geo02_exterior",
+   "hints": [
+    "How is an exterior angle of a triangle related to the angles inside?",
+    "An exterior angle equals the sum of the two opposite interior angles.",
+    "Add the two interior angles that do not touch the exterior angle."
+   ],
+   "solution_steps": [
+    "An exterior angle equals the sum of the two remote interior angles.",
+    "65 + 32 = 97."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0025",
@@ -3761,7 +4639,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_tri_angles"
+   "clone_group": "MATH-GEO-02:geo02_tri_angles",
+   "hints": [
+    "What do the three angles of any triangle add up to?",
+    "The angles in a triangle sum to a fixed total, so subtract the two known angles from it.",
+    "Add the two known angles and take the result away from the triangle total."
+   ],
+   "solution_steps": [
+    "The angles of a triangle sum to 180.",
+    "180 - 21 - 23 = 136."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0026",
@@ -3791,7 +4678,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_similar"
+   "clone_group": "MATH-GEO-02:geo02_similar",
+   "hints": [
+    "What stays the same between two similar triangles?",
+    "Corresponding sides of similar triangles are in the same ratio, so set up a proportion.",
+    "Find the scale factor from the pair of matching sides you know, then apply it to the side you want."
+   ],
+   "solution_steps": [
+    "The scale factor is 28/7 = 4.",
+    "EF = 4 * 8 = 32."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0027",
@@ -3821,7 +4717,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_isosceles"
+   "clone_group": "MATH-GEO-02:geo02_isosceles",
+   "hints": [
+    "What do you know about the two base angles of an isosceles triangle?",
+    "The base angles are equal, and all three angles add up to the triangle total.",
+    "Subtract the apex angle from the total and split what is left into two equal parts."
+   ],
+   "solution_steps": [
+    "The base angles are equal and sum to 180 - 122 = 58.",
+    "Each is 29."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0028",
@@ -3851,7 +4756,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_scale_area"
+   "clone_group": "MATH-GEO-02:geo02_scale_area",
+   "hints": [
+    "If lengths are scaled, how does area scale?",
+    "Areas of similar figures scale with the square of the length ratio.",
+    "Square the length ratio, then apply it to the area you were given."
+   ],
+   "solution_steps": [
+    "Areas scale with the square of the ratio.",
+    "13 * 2^2 = 52."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0029",
@@ -3881,7 +4795,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-02:geo02_exterior"
+   "clone_group": "MATH-GEO-02:geo02_exterior",
+   "hints": [
+    "How is an exterior angle of a triangle related to the angles inside?",
+    "An exterior angle equals the sum of the two opposite interior angles.",
+    "Add the two interior angles that do not touch the exterior angle."
+   ],
+   "solution_steps": [
+    "An exterior angle equals the sum of the two remote interior angles.",
+    "54 + 54 = 108."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0030",
@@ -3919,7 +4842,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_tri_angles"
+   "clone_group": "MATH-GEO-02:geo02_tri_angles",
+   "hints": [
+    "What do the three angles of any triangle add up to?",
+    "The angles in a triangle sum to a fixed total, so subtract the two known angles from it.",
+    "Add the two known angles and take the result away from the triangle total."
+   ],
+   "solution_steps": [
+    "The angles of a triangle sum to 180.",
+    "180 - 52 - 47 = 81."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0031",
@@ -3957,7 +4889,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_parallel"
+   "clone_group": "MATH-GEO-02:geo02_parallel",
+   "hints": [
+    "How are angles related when a line crosses two parallel lines?",
+    "Corresponding and alternate angles are equal, and co-interior angles add to a straight angle.",
+    "Decide which kind of angle pair this is, then use equal or supplementary."
+   ],
+   "solution_steps": [
+    "Same-side interior angles sum to 180 degrees.",
+    "180 - 88 = 92."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0032",
@@ -3995,7 +4936,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_similar"
+   "clone_group": "MATH-GEO-02:geo02_similar",
+   "hints": [
+    "What stays the same between two similar triangles?",
+    "Corresponding sides of similar triangles are in the same ratio, so set up a proportion.",
+    "Find the scale factor from the pair of matching sides you know, then apply it to the side you want."
+   ],
+   "solution_steps": [
+    "The scale factor is 20/4 = 5.",
+    "EF = 5 * 7 = 35."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0033",
@@ -4033,7 +4983,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_isosceles"
+   "clone_group": "MATH-GEO-02:geo02_isosceles",
+   "hints": [
+    "What do you know about the two base angles of an isosceles triangle?",
+    "The base angles are equal, and all three angles add up to the triangle total.",
+    "Subtract the apex angle from the total and split what is left into two equal parts."
+   ],
+   "solution_steps": [
+    "The base angles are equal and sum to 180 - 150 = 30.",
+    "Each is 15."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0034",
@@ -4071,7 +5030,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_scale_area"
+   "clone_group": "MATH-GEO-02:geo02_scale_area",
+   "hints": [
+    "If lengths are scaled, how does area scale?",
+    "Areas of similar figures scale with the square of the length ratio.",
+    "Square the length ratio, then apply it to the area you were given."
+   ],
+   "solution_steps": [
+    "Areas scale with the square of the ratio.",
+    "6 * 2^2 = 24."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0035",
@@ -4109,7 +5077,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_exterior"
+   "clone_group": "MATH-GEO-02:geo02_exterior",
+   "hints": [
+    "How is an exterior angle of a triangle related to the angles inside?",
+    "An exterior angle equals the sum of the two opposite interior angles.",
+    "Add the two interior angles that do not touch the exterior angle."
+   ],
+   "solution_steps": [
+    "An exterior angle equals the sum of the two remote interior angles.",
+    "50 + 53 = 103."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0036",
@@ -4139,7 +5116,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_tri_angles"
+   "clone_group": "MATH-GEO-02:geo02_tri_angles",
+   "hints": [
+    "What do the three angles of any triangle add up to?",
+    "The angles in a triangle sum to a fixed total, so subtract the two known angles from it.",
+    "Add the two known angles and take the result away from the triangle total."
+   ],
+   "solution_steps": [
+    "The angles of a triangle sum to 180.",
+    "180 - 49 - 67 = 64."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0037",
@@ -4170,7 +5156,16 @@
     "difficulty_author": 3,
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-02:geo02_parallel"
+   "clone_group": "MATH-GEO-02:geo02_parallel",
+   "hints": [
+    "How are angles related when a line crosses two parallel lines?",
+    "Corresponding and alternate angles are equal, and co-interior angles add to a straight angle.",
+    "Decide which kind of angle pair this is, then use equal or supplementary."
+   ],
+   "solution_steps": [
+    "Corresponding angles formed by a transversal across parallel lines are equal.",
+    "So the answer is 136."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0038",
@@ -4200,7 +5195,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_similar"
+   "clone_group": "MATH-GEO-02:geo02_similar",
+   "hints": [
+    "What stays the same between two similar triangles?",
+    "Corresponding sides of similar triangles are in the same ratio, so set up a proportion.",
+    "Find the scale factor from the pair of matching sides you know, then apply it to the side you want."
+   ],
+   "solution_steps": [
+    "The scale factor is 60/12 = 5.",
+    "EF = 5 * 5 = 25."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0039",
@@ -4230,7 +5234,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_isosceles"
+   "clone_group": "MATH-GEO-02:geo02_isosceles",
+   "hints": [
+    "What do you know about the two base angles of an isosceles triangle?",
+    "The base angles are equal, and all three angles add up to the triangle total.",
+    "Subtract the apex angle from the total and split what is left into two equal parts."
+   ],
+   "solution_steps": [
+    "The base angles are equal and sum to 180 - 126 = 54.",
+    "Each is 27."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0040",
@@ -4268,7 +5281,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-02:geo02_scale_area"
+   "clone_group": "MATH-GEO-02:geo02_scale_area",
+   "hints": [
+    "If lengths are scaled, how does area scale?",
+    "Areas of similar figures scale with the square of the length ratio.",
+    "Square the length ratio, then apply it to the area you were given."
+   ],
+   "solution_steps": [
+    "Areas scale with the square of the ratio.",
+    "8 * 3^2 = 72."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0041",
@@ -4298,7 +5320,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_exterior"
+   "clone_group": "MATH-GEO-02:geo02_exterior",
+   "hints": [
+    "How is an exterior angle of a triangle related to the angles inside?",
+    "An exterior angle equals the sum of the two opposite interior angles.",
+    "Add the two interior angles that do not touch the exterior angle."
+   ],
+   "solution_steps": [
+    "An exterior angle equals the sum of the two remote interior angles.",
+    "65 + 53 = 118."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0042",
@@ -4328,7 +5359,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_tri_angles"
+   "clone_group": "MATH-GEO-02:geo02_tri_angles",
+   "hints": [
+    "What do the three angles of any triangle add up to?",
+    "The angles in a triangle sum to a fixed total, so subtract the two known angles from it.",
+    "Add the two known angles and take the result away from the triangle total."
+   ],
+   "solution_steps": [
+    "The angles of a triangle sum to 180.",
+    "180 - 36 - 69 = 75."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0043",
@@ -4366,7 +5406,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_parallel"
+   "clone_group": "MATH-GEO-02:geo02_parallel",
+   "hints": [
+    "How are angles related when a line crosses two parallel lines?",
+    "Corresponding and alternate angles are equal, and co-interior angles add to a straight angle.",
+    "Decide which kind of angle pair this is, then use equal or supplementary."
+   ],
+   "solution_steps": [
+    "Corresponding angles formed by a transversal across parallel lines are equal.",
+    "So the answer is 46."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0044",
@@ -4404,7 +5453,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_similar"
+   "clone_group": "MATH-GEO-02:geo02_similar",
+   "hints": [
+    "What stays the same between two similar triangles?",
+    "Corresponding sides of similar triangles are in the same ratio, so set up a proportion.",
+    "Find the scale factor from the pair of matching sides you know, then apply it to the side you want."
+   ],
+   "solution_steps": [
+    "The scale factor is 20/4 = 5.",
+    "EF = 5 * 5 = 25."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0045",
@@ -4434,7 +5492,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_isosceles"
+   "clone_group": "MATH-GEO-02:geo02_isosceles",
+   "hints": [
+    "What do you know about the two base angles of an isosceles triangle?",
+    "The base angles are equal, and all three angles add up to the triangle total.",
+    "Subtract the apex angle from the total and split what is left into two equal parts."
+   ],
+   "solution_steps": [
+    "The base angles are equal and sum to 180 - 88 = 92.",
+    "Each is 46."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0046",
@@ -4464,7 +5531,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_scale_area"
+   "clone_group": "MATH-GEO-02:geo02_scale_area",
+   "hints": [
+    "If lengths are scaled, how does area scale?",
+    "Areas of similar figures scale with the square of the length ratio.",
+    "Square the length ratio, then apply it to the area you were given."
+   ],
+   "solution_steps": [
+    "Areas scale with the square of the ratio.",
+    "12 * 2^2 = 48."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0047",
@@ -4502,7 +5578,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-02:geo02_exterior"
+   "clone_group": "MATH-GEO-02:geo02_exterior",
+   "hints": [
+    "How is an exterior angle of a triangle related to the angles inside?",
+    "An exterior angle equals the sum of the two opposite interior angles.",
+    "Add the two interior angles that do not touch the exterior angle."
+   ],
+   "solution_steps": [
+    "An exterior angle equals the sum of the two remote interior angles.",
+    "38 + 28 = 66."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0048",
@@ -4532,7 +5617,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_tri_angles"
+   "clone_group": "MATH-GEO-02:geo02_tri_angles",
+   "hints": [
+    "What do the three angles of any triangle add up to?",
+    "The angles in a triangle sum to a fixed total, so subtract the two known angles from it.",
+    "Add the two known angles and take the result away from the triangle total."
+   ],
+   "solution_steps": [
+    "The angles of a triangle sum to 180.",
+    "180 - 22 - 71 = 87."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0049",
@@ -4570,7 +5664,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_parallel"
+   "clone_group": "MATH-GEO-02:geo02_parallel",
+   "hints": [
+    "How are angles related when a line crosses two parallel lines?",
+    "Corresponding and alternate angles are equal, and co-interior angles add to a straight angle.",
+    "Decide which kind of angle pair this is, then use equal or supplementary."
+   ],
+   "solution_steps": [
+    "Same-side interior angles sum to 180 degrees.",
+    "180 - 123 = 57."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0050",
@@ -4608,7 +5711,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_similar"
+   "clone_group": "MATH-GEO-02:geo02_similar",
+   "hints": [
+    "What stays the same between two similar triangles?",
+    "Corresponding sides of similar triangles are in the same ratio, so set up a proportion.",
+    "Find the scale factor from the pair of matching sides you know, then apply it to the side you want."
+   ],
+   "solution_steps": [
+    "The scale factor is 44/11 = 4.",
+    "EF = 4 * 12 = 48."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0051",
@@ -4646,7 +5758,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-02:geo02_isosceles"
+   "clone_group": "MATH-GEO-02:geo02_isosceles",
+   "hints": [
+    "What do you know about the two base angles of an isosceles triangle?",
+    "The base angles are equal, and all three angles add up to the triangle total.",
+    "Subtract the apex angle from the total and split what is left into two equal parts."
+   ],
+   "solution_steps": [
+    "The base angles are equal and sum to 180 - 94 = 86.",
+    "Each is 43."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0052",
@@ -4684,7 +5805,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_scale_area"
+   "clone_group": "MATH-GEO-02:geo02_scale_area",
+   "hints": [
+    "If lengths are scaled, how does area scale?",
+    "Areas of similar figures scale with the square of the length ratio.",
+    "Square the length ratio, then apply it to the area you were given."
+   ],
+   "solution_steps": [
+    "Areas scale with the square of the ratio.",
+    "12 * 4^2 = 192."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0053",
@@ -4714,7 +5844,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_exterior"
+   "clone_group": "MATH-GEO-02:geo02_exterior",
+   "hints": [
+    "How is an exterior angle of a triangle related to the angles inside?",
+    "An exterior angle equals the sum of the two opposite interior angles.",
+    "Add the two interior angles that do not touch the exterior angle."
+   ],
+   "solution_steps": [
+    "An exterior angle equals the sum of the two remote interior angles.",
+    "34 + 49 = 83."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0054",
@@ -4744,7 +5883,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_tri_angles"
+   "clone_group": "MATH-GEO-02:geo02_tri_angles",
+   "hints": [
+    "What do the three angles of any triangle add up to?",
+    "The angles in a triangle sum to a fixed total, so subtract the two known angles from it.",
+    "Add the two known angles and take the result away from the triangle total."
+   ],
+   "solution_steps": [
+    "The angles of a triangle sum to 180.",
+    "180 - 60 - 44 = 76."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0055",
@@ -4782,7 +5930,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_parallel"
+   "clone_group": "MATH-GEO-02:geo02_parallel",
+   "hints": [
+    "How are angles related when a line crosses two parallel lines?",
+    "Corresponding and alternate angles are equal, and co-interior angles add to a straight angle.",
+    "Decide which kind of angle pair this is, then use equal or supplementary."
+   ],
+   "solution_steps": [
+    "Same-side interior angles sum to 180 degrees.",
+    "180 - 117 = 63."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0056",
@@ -4820,7 +5977,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_similar"
+   "clone_group": "MATH-GEO-02:geo02_similar",
+   "hints": [
+    "What stays the same between two similar triangles?",
+    "Corresponding sides of similar triangles are in the same ratio, so set up a proportion.",
+    "Find the scale factor from the pair of matching sides you know, then apply it to the side you want."
+   ],
+   "solution_steps": [
+    "The scale factor is 25/5 = 5.",
+    "EF = 5 * 8 = 40."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0057",
@@ -4850,7 +6016,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-02:geo02_scale_area"
+   "clone_group": "MATH-GEO-02:geo02_scale_area",
+   "hints": [
+    "If lengths are scaled, how does area scale?",
+    "Areas of similar figures scale with the square of the length ratio.",
+    "Square the length ratio, then apply it to the area you were given."
+   ],
+   "solution_steps": [
+    "Areas scale with the square of the ratio.",
+    "15 * 5^2 = 375."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0058",
@@ -4888,7 +6063,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_exterior"
+   "clone_group": "MATH-GEO-02:geo02_exterior",
+   "hints": [
+    "How is an exterior angle of a triangle related to the angles inside?",
+    "An exterior angle equals the sum of the two opposite interior angles.",
+    "Add the two interior angles that do not touch the exterior angle."
+   ],
+   "solution_steps": [
+    "An exterior angle equals the sum of the two remote interior angles.",
+    "54 + 34 = 88."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0059",
@@ -4926,7 +6110,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_tri_angles"
+   "clone_group": "MATH-GEO-02:geo02_tri_angles",
+   "hints": [
+    "What do the three angles of any triangle add up to?",
+    "The angles in a triangle sum to a fixed total, so subtract the two known angles from it.",
+    "Add the two known angles and take the result away from the triangle total."
+   ],
+   "solution_steps": [
+    "The angles of a triangle sum to 180.",
+    "180 - 80 - 48 = 52."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0060",
@@ -4965,7 +6158,16 @@
     "difficulty_author": 3,
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-02:geo02_parallel"
+   "clone_group": "MATH-GEO-02:geo02_parallel",
+   "hints": [
+    "How are angles related when a line crosses two parallel lines?",
+    "Corresponding and alternate angles are equal, and co-interior angles add to a straight angle.",
+    "Decide which kind of angle pair this is, then use equal or supplementary."
+   ],
+   "solution_steps": [
+    "Corresponding angles formed by a transversal across parallel lines are equal.",
+    "So the answer is 53."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0061",
@@ -4995,7 +6197,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_similar"
+   "clone_group": "MATH-GEO-02:geo02_similar",
+   "hints": [
+    "What stays the same between two similar triangles?",
+    "Corresponding sides of similar triangles are in the same ratio, so set up a proportion.",
+    "Find the scale factor from the pair of matching sides you know, then apply it to the side you want."
+   ],
+   "solution_steps": [
+    "The scale factor is 10/5 = 2.",
+    "EF = 2 * 10 = 20."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0062",
@@ -5033,7 +6244,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_isosceles"
+   "clone_group": "MATH-GEO-02:geo02_isosceles",
+   "hints": [
+    "What do you know about the two base angles of an isosceles triangle?",
+    "The base angles are equal, and all three angles add up to the triangle total.",
+    "Subtract the apex angle from the total and split what is left into two equal parts."
+   ],
+   "solution_steps": [
+    "The base angles are equal and sum to 180 - 148 = 32.",
+    "Each is 16."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0063",
@@ -5063,7 +6283,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_scale_area"
+   "clone_group": "MATH-GEO-02:geo02_scale_area",
+   "hints": [
+    "If lengths are scaled, how does area scale?",
+    "Areas of similar figures scale with the square of the length ratio.",
+    "Square the length ratio, then apply it to the area you were given."
+   ],
+   "solution_steps": [
+    "Areas scale with the square of the ratio.",
+    "9 * 3^2 = 81."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0064",
@@ -5101,7 +6330,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-02:geo02_exterior"
+   "clone_group": "MATH-GEO-02:geo02_exterior",
+   "hints": [
+    "How is an exterior angle of a triangle related to the angles inside?",
+    "An exterior angle equals the sum of the two opposite interior angles.",
+    "Add the two interior angles that do not touch the exterior angle."
+   ],
+   "solution_steps": [
+    "An exterior angle equals the sum of the two remote interior angles.",
+    "39 + 38 = 77."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0065",
@@ -5139,7 +6377,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-02:geo02_tri_angles"
+   "clone_group": "MATH-GEO-02:geo02_tri_angles",
+   "hints": [
+    "What do the three angles of any triangle add up to?",
+    "The angles in a triangle sum to a fixed total, so subtract the two known angles from it.",
+    "Add the two known angles and take the result away from the triangle total."
+   ],
+   "solution_steps": [
+    "The angles of a triangle sum to 180.",
+    "180 - 53 - 62 = 65."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0066",
@@ -5177,7 +6424,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_similar"
+   "clone_group": "MATH-GEO-02:geo02_similar",
+   "hints": [
+    "What stays the same between two similar triangles?",
+    "Corresponding sides of similar triangles are in the same ratio, so set up a proportion.",
+    "Find the scale factor from the pair of matching sides you know, then apply it to the side you want."
+   ],
+   "solution_steps": [
+    "The scale factor is 12/6 = 2.",
+    "EF = 2 * 6 = 12."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0067",
@@ -5215,7 +6471,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_scale_area"
+   "clone_group": "MATH-GEO-02:geo02_scale_area",
+   "hints": [
+    "If lengths are scaled, how does area scale?",
+    "Areas of similar figures scale with the square of the length ratio.",
+    "Square the length ratio, then apply it to the area you were given."
+   ],
+   "solution_steps": [
+    "Areas scale with the square of the ratio.",
+    "9 * 2^2 = 36."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0068",
@@ -5253,7 +6518,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_exterior"
+   "clone_group": "MATH-GEO-02:geo02_exterior",
+   "hints": [
+    "How is an exterior angle of a triangle related to the angles inside?",
+    "An exterior angle equals the sum of the two opposite interior angles.",
+    "Add the two interior angles that do not touch the exterior angle."
+   ],
+   "solution_steps": [
+    "An exterior angle equals the sum of the two remote interior angles.",
+    "66 + 58 = 124."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0069",
@@ -5283,7 +6557,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_tri_angles"
+   "clone_group": "MATH-GEO-02:geo02_tri_angles",
+   "hints": [
+    "What do the three angles of any triangle add up to?",
+    "The angles in a triangle sum to a fixed total, so subtract the two known angles from it.",
+    "Add the two known angles and take the result away from the triangle total."
+   ],
+   "solution_steps": [
+    "The angles of a triangle sum to 180.",
+    "180 - 38 - 37 = 105."
+   ]
   },
   {
    "question_id": "EX-M-GEO02-0070",
@@ -5313,7 +6596,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:geo02_parallel"
+   "clone_group": "MATH-GEO-02:geo02_parallel",
+   "hints": [
+    "How are angles related when a line crosses two parallel lines?",
+    "Corresponding and alternate angles are equal, and co-interior angles add to a straight angle.",
+    "Decide which kind of angle pair this is, then use equal or supplementary."
+   ],
+   "solution_steps": [
+    "Corresponding angles formed by a transversal across parallel lines are equal.",
+    "So the answer is 47."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0001",
@@ -5343,7 +6635,15 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-03:geo03_pyth"
+   "clone_group": "MATH-GEO-03:geo03_pyth",
+   "hints": [
+    "Which side is the hypotenuse, and which relationship connects the three sides?",
+    "Use the Pythagorean theorem: the squares of the legs add up to the square of the hypotenuse.",
+    "Square both legs, add them, and take the square root."
+   ],
+   "solution_steps": [
+    "c = sqrt(20^2 + 21^2) = sqrt(841) = 29."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0002",
@@ -5381,7 +6681,15 @@
     "difficulty_author": 4,
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-03:geo03_ratio"
+   "clone_group": "MATH-GEO-03:geo03_ratio",
+   "hints": [
+    "Which two sides does cosine compare?",
+    "Cosine is the adjacent side divided by the hypotenuse.",
+    "Identify the side next to the angle, put it over the hypotenuse, and simplify."
+   ],
+   "solution_steps": [
+    "For angle A, the opposite side is BC = 20, the adjacent side is AC = 21, and the hypotenuse is 29. cos A = 21/29."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0003",
@@ -5411,7 +6719,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_complement"
+   "clone_group": "MATH-GEO-03:geo03_complement",
+   "hints": [
+    "How are the sine of one angle and the cosine of another related?",
+    "Sine and cosine of complementary angles are equal, and complementary angles add to a right angle.",
+    "Subtract the given angle from the right angle."
+   ],
+   "solution_steps": [
+    "Sin(t) = cos(90 - t).",
+    "X = 90 - 23 = 67."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0004",
@@ -5448,7 +6765,16 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_special"
+   "clone_group": "MATH-GEO-03:geo03_special",
+   "hints": [
+    "What are the side ratios in this special right triangle?",
+    "In a right triangle with two equal angles the hypotenuse is the leg times the square root of two.",
+    "Write the leg length times the square root of two."
+   ],
+   "solution_steps": [
+    "Use the 45-45-90 side ratios.",
+    "So the answer is 4sqrt(2)."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0005",
@@ -5485,7 +6811,16 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_radians"
+   "clone_group": "MATH-GEO-03:geo03_radians",
+   "hints": [
+    "How many radians correspond to a half turn?",
+    "Convert degrees to radians by multiplying by pi and dividing by the number of degrees in a half turn.",
+    "Write the angle over the number of degrees in a half turn as a fraction and attach pi."
+   ],
+   "solution_steps": [
+    "Multiply by pi/180.",
+    "30pi/180 = pi/6."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0006",
@@ -5515,7 +6850,15 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_pyth"
+   "clone_group": "MATH-GEO-03:geo03_pyth",
+   "hints": [
+    "Which side is the hypotenuse, and which relationship connects the three sides?",
+    "Use the Pythagorean theorem: the squares of the legs add up to the square of the hypotenuse.",
+    "Square both legs, add them, and take the square root."
+   ],
+   "solution_steps": [
+    "c = sqrt(3^2 + 4^2) = sqrt(25) = 5."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0007",
@@ -5552,7 +6895,15 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_ratio"
+   "clone_group": "MATH-GEO-03:geo03_ratio",
+   "hints": [
+    "Which two sides does cosine compare?",
+    "Cosine is the adjacent side divided by the hypotenuse.",
+    "Identify the side next to the angle, put it over the hypotenuse, and simplify."
+   ],
+   "solution_steps": [
+    "For angle A, the opposite side is BC = 8, the adjacent side is AC = 15, and the hypotenuse is 17. tan A = 8/15."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0008",
@@ -5590,7 +6941,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_complement"
+   "clone_group": "MATH-GEO-03:geo03_complement",
+   "hints": [
+    "How are the sine of one angle and the cosine of another related?",
+    "Sine and cosine of complementary angles are equal, and complementary angles add to a right angle.",
+    "Subtract the given angle from the right angle."
+   ],
+   "solution_steps": [
+    "Sin(t) = cos(90 - t).",
+    "X = 90 - 25 = 65."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0009",
@@ -5627,7 +6987,16 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_special"
+   "clone_group": "MATH-GEO-03:geo03_special",
+   "hints": [
+    "What are the side ratios in this special right triangle?",
+    "In a right triangle with two equal angles the hypotenuse is the leg times the square root of two.",
+    "Write the leg length times the square root of two."
+   ],
+   "solution_steps": [
+    "Use the 30-60-90 side ratios.",
+    "So the answer is 4."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0010",
@@ -5665,7 +7034,15 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_pyth"
+   "clone_group": "MATH-GEO-03:geo03_pyth",
+   "hints": [
+    "Which side is the hypotenuse, and which relationship connects the three sides?",
+    "Use the Pythagorean theorem: the squares of the legs add up to the square of the hypotenuse.",
+    "Square both legs, add them, and take the square root."
+   ],
+   "solution_steps": [
+    "sqrt(75^2 - 21^2) = sqrt(5184) = 72."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0011",
@@ -5702,7 +7079,15 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_ratio"
+   "clone_group": "MATH-GEO-03:geo03_ratio",
+   "hints": [
+    "Which two sides does cosine compare?",
+    "Cosine is the adjacent side divided by the hypotenuse.",
+    "Identify the side next to the angle, put it over the hypotenuse, and simplify."
+   ],
+   "solution_steps": [
+    "For angle A, the opposite side is BC = 3, the adjacent side is AC = 4, and the hypotenuse is 5. cos A = 4/5."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0012",
@@ -5732,7 +7117,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_complement"
+   "clone_group": "MATH-GEO-03:geo03_complement",
+   "hints": [
+    "How are the sine of one angle and the cosine of another related?",
+    "Sine and cosine of complementary angles are equal, and complementary angles add to a right angle.",
+    "Subtract the given angle from the right angle."
+   ],
+   "solution_steps": [
+    "Sin(t) = cos(90 - t).",
+    "X = 90 - 75 = 15."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0013",
@@ -5770,7 +7164,16 @@
     "difficulty_author": 4,
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-03:geo03_special"
+   "clone_group": "MATH-GEO-03:geo03_special",
+   "hints": [
+    "What are the side ratios in this special right triangle?",
+    "In a right triangle with two equal angles the hypotenuse is the leg times the square root of two.",
+    "Write the leg length times the square root of two."
+   ],
+   "solution_steps": [
+    "Use the 30-60-90 side ratios.",
+    "So the answer is 8."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0014",
@@ -5807,7 +7210,16 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_radians"
+   "clone_group": "MATH-GEO-03:geo03_radians",
+   "hints": [
+    "How many radians correspond to a half turn?",
+    "Convert degrees to radians by multiplying by pi and dividing by the number of degrees in a half turn.",
+    "Write the angle over the number of degrees in a half turn as a fraction and attach pi."
+   ],
+   "solution_steps": [
+    "Multiply by pi/180.",
+    "150pi/180 = 5pi/6."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0015",
@@ -5837,7 +7249,15 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_pyth"
+   "clone_group": "MATH-GEO-03:geo03_pyth",
+   "hints": [
+    "Which side is the hypotenuse, and which relationship connects the three sides?",
+    "Use the Pythagorean theorem: the squares of the legs add up to the square of the hypotenuse.",
+    "Square both legs, add them, and take the square root."
+   ],
+   "solution_steps": [
+    "sqrt(41^2 - 9^2) = sqrt(1600) = 40."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0016",
@@ -5874,7 +7294,15 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_ratio"
+   "clone_group": "MATH-GEO-03:geo03_ratio",
+   "hints": [
+    "Which two sides does cosine compare?",
+    "Cosine is the adjacent side divided by the hypotenuse.",
+    "Identify the side next to the angle, put it over the hypotenuse, and simplify."
+   ],
+   "solution_steps": [
+    "For angle A, the opposite side is BC = 9, the adjacent side is AC = 40, and the hypotenuse is 41. tan A = 9/40."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0017",
@@ -5904,7 +7332,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-03:geo03_complement"
+   "clone_group": "MATH-GEO-03:geo03_complement",
+   "hints": [
+    "How are the sine of one angle and the cosine of another related?",
+    "Sine and cosine of complementary angles are equal, and complementary angles add to a right angle.",
+    "Subtract the given angle from the right angle."
+   ],
+   "solution_steps": [
+    "Sin(t) = cos(90 - t).",
+    "X = 90 - 46 = 44."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0018",
@@ -5941,7 +7378,16 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_special"
+   "clone_group": "MATH-GEO-03:geo03_special",
+   "hints": [
+    "What are the side ratios in this special right triangle?",
+    "In a right triangle with two equal angles the hypotenuse is the leg times the square root of two.",
+    "Write the leg length times the square root of two."
+   ],
+   "solution_steps": [
+    "Use the 30-60-90 side ratios.",
+    "So the answer is 12."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0019",
@@ -5978,7 +7424,16 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_radians"
+   "clone_group": "MATH-GEO-03:geo03_radians",
+   "hints": [
+    "How many radians correspond to a half turn?",
+    "Convert degrees to radians by multiplying by pi and dividing by the number of degrees in a half turn.",
+    "Write the angle over the number of degrees in a half turn as a fraction and attach pi."
+   ],
+   "solution_steps": [
+    "Multiply by pi/180.",
+    "180pi/180 = pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0020",
@@ -6008,7 +7463,15 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_pyth"
+   "clone_group": "MATH-GEO-03:geo03_pyth",
+   "hints": [
+    "Which side is the hypotenuse, and which relationship connects the three sides?",
+    "Use the Pythagorean theorem: the squares of the legs add up to the square of the hypotenuse.",
+    "Square both legs, add them, and take the square root."
+   ],
+   "solution_steps": [
+    "c = sqrt(5^2 + 12^2) = sqrt(169) = 13."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0021",
@@ -6045,7 +7508,15 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_ratio"
+   "clone_group": "MATH-GEO-03:geo03_ratio",
+   "hints": [
+    "Which two sides does cosine compare?",
+    "Cosine is the adjacent side divided by the hypotenuse.",
+    "Identify the side next to the angle, put it over the hypotenuse, and simplify."
+   ],
+   "solution_steps": [
+    "For angle A, the opposite side is BC = 7, the adjacent side is AC = 24, and the hypotenuse is 25. sin A = 7/25."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0022",
@@ -6083,7 +7554,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_complement"
+   "clone_group": "MATH-GEO-03:geo03_complement",
+   "hints": [
+    "How are the sine of one angle and the cosine of another related?",
+    "Sine and cosine of complementary angles are equal, and complementary angles add to a right angle.",
+    "Subtract the given angle from the right angle."
+   ],
+   "solution_steps": [
+    "Sin(t) = cos(90 - t).",
+    "X = 90 - 24 = 66."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0023",
@@ -6120,7 +7600,16 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_special"
+   "clone_group": "MATH-GEO-03:geo03_special",
+   "hints": [
+    "What are the side ratios in this special right triangle?",
+    "In a right triangle with two equal angles the hypotenuse is the leg times the square root of two.",
+    "Write the leg length times the square root of two."
+   ],
+   "solution_steps": [
+    "Use the 45-45-90 side ratios.",
+    "So the answer is 6sqrt(2)."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0024",
@@ -6157,7 +7646,16 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_radians"
+   "clone_group": "MATH-GEO-03:geo03_radians",
+   "hints": [
+    "How many radians correspond to a half turn?",
+    "Convert degrees to radians by multiplying by pi and dividing by the number of degrees in a half turn.",
+    "Write the angle over the number of degrees in a half turn as a fraction and attach pi."
+   ],
+   "solution_steps": [
+    "Multiply by pi/180.",
+    "60pi/180 = pi/3."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0025",
@@ -6195,7 +7693,15 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_pyth"
+   "clone_group": "MATH-GEO-03:geo03_pyth",
+   "hints": [
+    "Which side is the hypotenuse, and which relationship connects the three sides?",
+    "Use the Pythagorean theorem: the squares of the legs add up to the square of the hypotenuse.",
+    "Square both legs, add them, and take the square root."
+   ],
+   "solution_steps": [
+    "c = sqrt(80^2 + 84^2) = sqrt(13456) = 116."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0026",
@@ -6232,7 +7738,15 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_ratio"
+   "clone_group": "MATH-GEO-03:geo03_ratio",
+   "hints": [
+    "Which two sides does cosine compare?",
+    "Cosine is the adjacent side divided by the hypotenuse.",
+    "Identify the side next to the angle, put it over the hypotenuse, and simplify."
+   ],
+   "solution_steps": [
+    "For angle A, the opposite side is BC = 5, the adjacent side is AC = 12, and the hypotenuse is 13. tan A = 5/12."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0027",
@@ -6270,7 +7784,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_complement"
+   "clone_group": "MATH-GEO-03:geo03_complement",
+   "hints": [
+    "How are the sine of one angle and the cosine of another related?",
+    "Sine and cosine of complementary angles are equal, and complementary angles add to a right angle.",
+    "Subtract the given angle from the right angle."
+   ],
+   "solution_steps": [
+    "Sin(t) = cos(90 - t).",
+    "X = 90 - 59 = 31."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0028",
@@ -6308,7 +7831,15 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_pyth"
+   "clone_group": "MATH-GEO-03:geo03_pyth",
+   "hints": [
+    "Which side is the hypotenuse, and which relationship connects the three sides?",
+    "Use the Pythagorean theorem: the squares of the legs add up to the square of the hypotenuse.",
+    "Square both legs, add them, and take the square root."
+   ],
+   "solution_steps": [
+    "c = sqrt(15^2 + 36^2) = sqrt(1521) = 39."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0029",
@@ -6345,7 +7876,15 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_ratio"
+   "clone_group": "MATH-GEO-03:geo03_ratio",
+   "hints": [
+    "Which two sides does cosine compare?",
+    "Cosine is the adjacent side divided by the hypotenuse.",
+    "Identify the side next to the angle, put it over the hypotenuse, and simplify."
+   ],
+   "solution_steps": [
+    "For angle A, the opposite side is BC = 3, the adjacent side is AC = 4, and the hypotenuse is 5. sin A = 3/5."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0030",
@@ -6383,7 +7922,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_complement"
+   "clone_group": "MATH-GEO-03:geo03_complement",
+   "hints": [
+    "How are the sine of one angle and the cosine of another related?",
+    "Sine and cosine of complementary angles are equal, and complementary angles add to a right angle.",
+    "Subtract the given angle from the right angle."
+   ],
+   "solution_steps": [
+    "Sin(t) = cos(90 - t).",
+    "X = 90 - 67 = 23."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0031",
@@ -6420,7 +7968,16 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_special"
+   "clone_group": "MATH-GEO-03:geo03_special",
+   "hints": [
+    "What are the side ratios in this special right triangle?",
+    "In a right triangle with two equal angles the hypotenuse is the leg times the square root of two.",
+    "Write the leg length times the square root of two."
+   ],
+   "solution_steps": [
+    "Use the 45-45-90 side ratios.",
+    "So the answer is 2sqrt(2)."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0032",
@@ -6458,7 +8015,15 @@
     "difficulty_author": 4,
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-03:geo03_ratio"
+   "clone_group": "MATH-GEO-03:geo03_ratio",
+   "hints": [
+    "Which two sides does cosine compare?",
+    "Cosine is the adjacent side divided by the hypotenuse.",
+    "Identify the side next to the angle, put it over the hypotenuse, and simplify."
+   ],
+   "solution_steps": [
+    "For angle A, the opposite side is BC = 9, the adjacent side is AC = 40, and the hypotenuse is 41. sin A = 9/41."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0033",
@@ -6488,7 +8053,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_complement"
+   "clone_group": "MATH-GEO-03:geo03_complement",
+   "hints": [
+    "How are the sine of one angle and the cosine of another related?",
+    "Sine and cosine of complementary angles are equal, and complementary angles add to a right angle.",
+    "Subtract the given angle from the right angle."
+   ],
+   "solution_steps": [
+    "Sin(t) = cos(90 - t).",
+    "X = 90 - 74 = 16."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0034",
@@ -6525,7 +8099,16 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_special"
+   "clone_group": "MATH-GEO-03:geo03_special",
+   "hints": [
+    "What are the side ratios in this special right triangle?",
+    "In a right triangle with two equal angles the hypotenuse is the leg times the square root of two.",
+    "Write the leg length times the square root of two."
+   ],
+   "solution_steps": [
+    "Use the 30-60-90 side ratios.",
+    "So the answer is 20."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0035",
@@ -6555,7 +8138,15 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_pyth"
+   "clone_group": "MATH-GEO-03:geo03_pyth",
+   "hints": [
+    "Which side is the hypotenuse, and which relationship connects the three sides?",
+    "Use the Pythagorean theorem: the squares of the legs add up to the square of the hypotenuse.",
+    "Square both legs, add them, and take the square root."
+   ],
+   "solution_steps": [
+    "sqrt(51^2 - 24^2) = sqrt(2025) = 45."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0036",
@@ -6593,7 +8184,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_complement"
+   "clone_group": "MATH-GEO-03:geo03_complement",
+   "hints": [
+    "How are the sine of one angle and the cosine of another related?",
+    "Sine and cosine of complementary angles are equal, and complementary angles add to a right angle.",
+    "Subtract the given angle from the right angle."
+   ],
+   "solution_steps": [
+    "Sin(t) = cos(90 - t).",
+    "X = 90 - 32 = 58."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0037",
@@ -6631,7 +8231,16 @@
     "difficulty_author": 5,
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-03:geo03_radians"
+   "clone_group": "MATH-GEO-03:geo03_radians",
+   "hints": [
+    "How many radians correspond to a half turn?",
+    "Convert degrees to radians by multiplying by pi and dividing by the number of degrees in a half turn.",
+    "Write the angle over the number of degrees in a half turn as a fraction and attach pi."
+   ],
+   "solution_steps": [
+    "Multiply by pi/180.",
+    "135pi/180 = 3pi/4."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0038",
@@ -6669,7 +8278,15 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_pyth"
+   "clone_group": "MATH-GEO-03:geo03_pyth",
+   "hints": [
+    "Which side is the hypotenuse, and which relationship connects the three sides?",
+    "Use the Pythagorean theorem: the squares of the legs add up to the square of the hypotenuse.",
+    "Square both legs, add them, and take the square root."
+   ],
+   "solution_steps": [
+    "sqrt(123^2 - 27^2) = sqrt(14400) = 120."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0039",
@@ -6707,7 +8324,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_complement"
+   "clone_group": "MATH-GEO-03:geo03_complement",
+   "hints": [
+    "How are the sine of one angle and the cosine of another related?",
+    "Sine and cosine of complementary angles are equal, and complementary angles add to a right angle.",
+    "Subtract the given angle from the right angle."
+   ],
+   "solution_steps": [
+    "Sin(t) = cos(90 - t).",
+    "X = 90 - 56 = 34."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0040",
@@ -6745,7 +8371,16 @@
     "difficulty_author": 4,
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-03:geo03_special"
+   "clone_group": "MATH-GEO-03:geo03_special",
+   "hints": [
+    "What are the side ratios in this special right triangle?",
+    "In a right triangle with two equal angles the hypotenuse is the leg times the square root of two.",
+    "Write the leg length times the square root of two."
+   ],
+   "solution_steps": [
+    "Use the 30-60-90 side ratios.",
+    "So the answer is 24."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0041",
@@ -6782,7 +8417,15 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_ratio"
+   "clone_group": "MATH-GEO-03:geo03_ratio",
+   "hints": [
+    "Which two sides does cosine compare?",
+    "Cosine is the adjacent side divided by the hypotenuse.",
+    "Identify the side next to the angle, put it over the hypotenuse, and simplify."
+   ],
+   "solution_steps": [
+    "For angle A, the opposite side is BC = 9, the adjacent side is AC = 40, and the hypotenuse is 41. cos A = 40/41."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0042",
@@ -6812,7 +8455,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_complement"
+   "clone_group": "MATH-GEO-03:geo03_complement",
+   "hints": [
+    "How are the sine of one angle and the cosine of another related?",
+    "Sine and cosine of complementary angles are equal, and complementary angles add to a right angle.",
+    "Subtract the given angle from the right angle."
+   ],
+   "solution_steps": [
+    "Sin(t) = cos(90 - t).",
+    "X = 90 - 69 = 21."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0043",
@@ -6849,7 +8501,16 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_special"
+   "clone_group": "MATH-GEO-03:geo03_special",
+   "hints": [
+    "What are the side ratios in this special right triangle?",
+    "In a right triangle with two equal angles the hypotenuse is the leg times the square root of two.",
+    "Write the leg length times the square root of two."
+   ],
+   "solution_steps": [
+    "Use the 30-60-90 side ratios.",
+    "So the answer is 16."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0044",
@@ -6886,7 +8547,15 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_ratio"
+   "clone_group": "MATH-GEO-03:geo03_ratio",
+   "hints": [
+    "Which two sides does cosine compare?",
+    "Cosine is the adjacent side divided by the hypotenuse.",
+    "Identify the side next to the angle, put it over the hypotenuse, and simplify."
+   ],
+   "solution_steps": [
+    "For angle A, the opposite side is BC = 8, the adjacent side is AC = 15, and the hypotenuse is 17. cos A = 15/17."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0045",
@@ -6924,7 +8593,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_complement"
+   "clone_group": "MATH-GEO-03:geo03_complement",
+   "hints": [
+    "How are the sine of one angle and the cosine of another related?",
+    "Sine and cosine of complementary angles are equal, and complementary angles add to a right angle.",
+    "Subtract the given angle from the right angle."
+   ],
+   "solution_steps": [
+    "Sin(t) = cos(90 - t).",
+    "X = 90 - 57 = 33."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0046",
@@ -6961,7 +8639,16 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_special"
+   "clone_group": "MATH-GEO-03:geo03_special",
+   "hints": [
+    "What are the side ratios in this special right triangle?",
+    "In a right triangle with two equal angles the hypotenuse is the leg times the square root of two.",
+    "Write the leg length times the square root of two."
+   ],
+   "solution_steps": [
+    "Use the 45-45-90 side ratios.",
+    "So the answer is 7sqrt(2)."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0047",
@@ -6991,7 +8678,15 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-03:geo03_pyth"
+   "clone_group": "MATH-GEO-03:geo03_pyth",
+   "hints": [
+    "Which side is the hypotenuse, and which relationship connects the three sides?",
+    "Use the Pythagorean theorem: the squares of the legs add up to the square of the hypotenuse.",
+    "Square both legs, add them, and take the square root."
+   ],
+   "solution_steps": [
+    "c = sqrt(21^2 + 72^2) = sqrt(5625) = 75."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0048",
@@ -7021,7 +8716,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-03:geo03_complement"
+   "clone_group": "MATH-GEO-03:geo03_complement",
+   "hints": [
+    "How are the sine of one angle and the cosine of another related?",
+    "Sine and cosine of complementary angles are equal, and complementary angles add to a right angle.",
+    "Subtract the given angle from the right angle."
+   ],
+   "solution_steps": [
+    "Sin(t) = cos(90 - t).",
+    "X = 90 - 62 = 28."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0049",
@@ -7058,7 +8762,16 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_radians"
+   "clone_group": "MATH-GEO-03:geo03_radians",
+   "hints": [
+    "How many radians correspond to a half turn?",
+    "Convert degrees to radians by multiplying by pi and dividing by the number of degrees in a half turn.",
+    "Write the angle over the number of degrees in a half turn as a fraction and attach pi."
+   ],
+   "solution_steps": [
+    "Multiply by pi/180.",
+    "45pi/180 = pi/4."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0050",
@@ -7088,7 +8801,15 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_pyth"
+   "clone_group": "MATH-GEO-03:geo03_pyth",
+   "hints": [
+    "Which side is the hypotenuse, and which relationship connects the three sides?",
+    "Use the Pythagorean theorem: the squares of the legs add up to the square of the hypotenuse.",
+    "Square both legs, add them, and take the square root."
+   ],
+   "solution_steps": [
+    "c = sqrt(27^2 + 120^2) = sqrt(15129) = 123."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0051",
@@ -7126,7 +8847,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-03:geo03_complement"
+   "clone_group": "MATH-GEO-03:geo03_complement",
+   "hints": [
+    "How are the sine of one angle and the cosine of another related?",
+    "Sine and cosine of complementary angles are equal, and complementary angles add to a right angle.",
+    "Subtract the given angle from the right angle."
+   ],
+   "solution_steps": [
+    "Sin(t) = cos(90 - t).",
+    "X = 90 - 68 = 22."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0052",
@@ -7164,7 +8894,16 @@
     "difficulty_author": 4,
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-03:geo03_special"
+   "clone_group": "MATH-GEO-03:geo03_special",
+   "hints": [
+    "What are the side ratios in this special right triangle?",
+    "In a right triangle with two equal angles the hypotenuse is the leg times the square root of two.",
+    "Write the leg length times the square root of two."
+   ],
+   "solution_steps": [
+    "Use the 45-45-90 side ratios.",
+    "So the answer is 5sqrt(2)."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0053",
@@ -7202,7 +8941,15 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_pyth"
+   "clone_group": "MATH-GEO-03:geo03_pyth",
+   "hints": [
+    "Which side is the hypotenuse, and which relationship connects the three sides?",
+    "Use the Pythagorean theorem: the squares of the legs add up to the square of the hypotenuse.",
+    "Square both legs, add them, and take the square root."
+   ],
+   "solution_steps": [
+    "sqrt(58^2 - 40^2) = sqrt(1764) = 42."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0054",
@@ -7232,7 +8979,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_complement"
+   "clone_group": "MATH-GEO-03:geo03_complement",
+   "hints": [
+    "How are the sine of one angle and the cosine of another related?",
+    "Sine and cosine of complementary angles are equal, and complementary angles add to a right angle.",
+    "Subtract the given angle from the right angle."
+   ],
+   "solution_steps": [
+    "Sin(t) = cos(90 - t).",
+    "X = 90 - 28 = 62."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0055",
@@ -7270,7 +9026,16 @@
     "difficulty_author": 5,
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-03:geo03_radians"
+   "clone_group": "MATH-GEO-03:geo03_radians",
+   "hints": [
+    "How many radians correspond to a half turn?",
+    "Convert degrees to radians by multiplying by pi and dividing by the number of degrees in a half turn.",
+    "Write the angle over the number of degrees in a half turn as a fraction and attach pi."
+   ],
+   "solution_steps": [
+    "Multiply by pi/180.",
+    "120pi/180 = 2pi/3."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0056",
@@ -7308,7 +9073,15 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_pyth"
+   "clone_group": "MATH-GEO-03:geo03_pyth",
+   "hints": [
+    "Which side is the hypotenuse, and which relationship connects the three sides?",
+    "Use the Pythagorean theorem: the squares of the legs add up to the square of the hypotenuse.",
+    "Square both legs, add them, and take the square root."
+   ],
+   "solution_steps": [
+    "c = sqrt(24^2 + 45^2) = sqrt(2601) = 51."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0057",
@@ -7345,7 +9118,15 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_ratio"
+   "clone_group": "MATH-GEO-03:geo03_ratio",
+   "hints": [
+    "Which two sides does cosine compare?",
+    "Cosine is the adjacent side divided by the hypotenuse.",
+    "Identify the side next to the angle, put it over the hypotenuse, and simplify."
+   ],
+   "solution_steps": [
+    "For angle A, the opposite side is BC = 7, the adjacent side is AC = 24, and the hypotenuse is 25. cos A = 24/25."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0058",
@@ -7375,7 +9156,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_complement"
+   "clone_group": "MATH-GEO-03:geo03_complement",
+   "hints": [
+    "How are the sine of one angle and the cosine of another related?",
+    "Sine and cosine of complementary angles are equal, and complementary angles add to a right angle.",
+    "Subtract the given angle from the right angle."
+   ],
+   "solution_steps": [
+    "Sin(t) = cos(90 - t).",
+    "X = 90 - 55 = 35."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0059",
@@ -7412,7 +9202,16 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_special"
+   "clone_group": "MATH-GEO-03:geo03_special",
+   "hints": [
+    "What are the side ratios in this special right triangle?",
+    "In a right triangle with two equal angles the hypotenuse is the leg times the square root of two.",
+    "Write the leg length times the square root of two."
+   ],
+   "solution_steps": [
+    "Use the 45-45-90 side ratios.",
+    "So the answer is 8sqrt(2)."
+   ]
   },
   {
    "question_id": "EX-M-GEO03-0060",
@@ -7450,7 +9249,15 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-03:geo03_pyth"
+   "clone_group": "MATH-GEO-03:geo03_pyth",
+   "hints": [
+    "Which side is the hypotenuse, and which relationship connects the three sides?",
+    "Use the Pythagorean theorem: the squares of the legs add up to the square of the hypotenuse.",
+    "Square both legs, add them, and take the square root."
+   ],
+   "solution_steps": [
+    "sqrt(87^2 - 60^2) = sqrt(3969) = 63."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0001",
@@ -7488,7 +9295,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:geo04_equation"
+   "clone_group": "MATH-GEO-04:geo04_equation",
+   "hints": [
+    "Which numbers in the equation are the center, and which is the radius squared?",
+    "In (x - h) squared plus (y - k) squared equals r squared the center is (h, k) and the radius is r.",
+    "Read h and k from inside the brackets with their signs flipped, and take the square root of the right side."
+   ],
+   "solution_steps": [
+    "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (3, 0) and r = sqrt(36) = 6.",
+    "So the answer is 12."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0002",
@@ -7526,7 +9342,17 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:geo04_complete"
+   "clone_group": "MATH-GEO-04:geo04_complete",
+   "hints": [
+    "How can you turn the x terms and the y terms into perfect squares?",
+    "Complete the square separately in x and in y, adding the same amounts to both sides.",
+    "Halve the x coefficient and square it, do the same for y, add both to each side, and read the radius."
+   ],
+   "solution_steps": [
+    "Complete the square.",
+    "(x - 6)^2 + (y + 5)^2 = 36 + 25 - 45 = 16.",
+    "The radius is 4."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0003",
@@ -7564,7 +9390,17 @@
     "difficulty_author": 5,
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-04:geo04_arc"
+   "clone_group": "MATH-GEO-04:geo04_arc",
+   "hints": [
+    "What fraction of the whole circle does the angle cover?",
+    "The arc is that fraction of the circumference, two times pi times the radius.",
+    "Write the angle over the number of degrees in a full turn, then multiply by the circumference."
+   ],
+   "solution_steps": [
+    "The arc is 60/360 of the circumference 2*pi*3.",
+    "Pi.",
+    "So the answer is pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0004",
@@ -7602,7 +9438,16 @@
     "difficulty_author": 5,
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-04:geo04_sector"
+   "clone_group": "MATH-GEO-04:geo04_sector",
+   "hints": [
+    "What fraction of the whole circle does the sector cover?",
+    "The sector is that fraction of the circle's area, pi times the radius squared.",
+    "Write the angle over the number of degrees in a full turn, then multiply by the circle's area."
+   ],
+   "solution_steps": [
+    "The sector is 120/360 of the circle's area pi*4^2.",
+    "16pi/3."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0005",
@@ -7640,7 +9485,15 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-04:geo04_equation"
+   "clone_group": "MATH-GEO-04:geo04_equation",
+   "hints": [
+    "Which numbers in the equation are the center, and which is the radius squared?",
+    "In (x - h) squared plus (y - k) squared equals r squared the center is (h, k) and the radius is r.",
+    "Read h and k from inside the brackets with their signs flipped, and take the square root of the right side."
+   ],
+   "solution_steps": [
+    "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (-3, 7) and r = sqrt(9) = 3."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0006",
@@ -7678,7 +9531,17 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:geo04_complete"
+   "clone_group": "MATH-GEO-04:geo04_complete",
+   "hints": [
+    "How can you turn the x terms and the y terms into perfect squares?",
+    "Complete the square separately in x and in y, adding the same amounts to both sides.",
+    "Halve the x coefficient and square it, do the same for y, add both to each side, and read the radius."
+   ],
+   "solution_steps": [
+    "Complete the square.",
+    "(x - 4)^2 + (y - 3)^2 = 16 + 9 - 21 = 4.",
+    "The radius is 2."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0007",
@@ -7715,7 +9578,16 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:geo04_arc"
+   "clone_group": "MATH-GEO-04:geo04_arc",
+   "hints": [
+    "What fraction of the whole circle does the angle cover?",
+    "The arc is that fraction of the circumference, two times pi times the radius.",
+    "Write the angle over the number of degrees in a full turn, then multiply by the circumference."
+   ],
+   "solution_steps": [
+    "The arc is 120/360 of the circumference 2*pi*9.",
+    "6pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0008",
@@ -7753,7 +9625,16 @@
     "difficulty_author": 5,
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-04:geo04_sector"
+   "clone_group": "MATH-GEO-04:geo04_sector",
+   "hints": [
+    "What fraction of the whole circle does the sector cover?",
+    "The sector is that fraction of the circle's area, pi times the radius squared.",
+    "Write the angle over the number of degrees in a full turn, then multiply by the circle's area."
+   ],
+   "solution_steps": [
+    "The sector is 60/360 of the circle's area pi*8^2.",
+    "32pi/3."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0009",
@@ -7791,7 +9672,15 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:geo04_equation"
+   "clone_group": "MATH-GEO-04:geo04_equation",
+   "hints": [
+    "Which numbers in the equation are the center, and which is the radius squared?",
+    "In (x - h) squared plus (y - k) squared equals r squared the center is (h, k) and the radius is r.",
+    "Read h and k from inside the brackets with their signs flipped, and take the square root of the right side."
+   ],
+   "solution_steps": [
+    "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (-9, 1) and r = sqrt(49) = 7."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0010",
@@ -7829,7 +9718,17 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-04:geo04_complete"
+   "clone_group": "MATH-GEO-04:geo04_complete",
+   "hints": [
+    "How can you turn the x terms and the y terms into perfect squares?",
+    "Complete the square separately in x and in y, adding the same amounts to both sides.",
+    "Halve the x coefficient and square it, do the same for y, add both to each side, and read the radius."
+   ],
+   "solution_steps": [
+    "Complete the square.",
+    "(x - 5)^2 + (y + 1)^2 = 25 + 1 - 10 = 16.",
+    "The radius is 4."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0011",
@@ -7866,7 +9765,16 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:geo04_arc"
+   "clone_group": "MATH-GEO-04:geo04_arc",
+   "hints": [
+    "What fraction of the whole circle does the angle cover?",
+    "The arc is that fraction of the circumference, two times pi times the radius.",
+    "Write the angle over the number of degrees in a full turn, then multiply by the circumference."
+   ],
+   "solution_steps": [
+    "The arc is 120/360 of the circumference 2*pi*7.",
+    "14pi/3."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0012",
@@ -7903,7 +9811,16 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:geo04_sector"
+   "clone_group": "MATH-GEO-04:geo04_sector",
+   "hints": [
+    "What fraction of the whole circle does the sector cover?",
+    "The sector is that fraction of the circle's area, pi times the radius squared.",
+    "Write the angle over the number of degrees in a full turn, then multiply by the circle's area."
+   ],
+   "solution_steps": [
+    "The sector is 90/360 of the circle's area pi*11^2.",
+    "121pi/4."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0013",
@@ -7941,7 +9858,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:geo04_equation"
+   "clone_group": "MATH-GEO-04:geo04_equation",
+   "hints": [
+    "Which numbers in the equation are the center, and which is the radius squared?",
+    "In (x - h) squared plus (y - k) squared equals r squared the center is (h, k) and the radius is r.",
+    "Read h and k from inside the brackets with their signs flipped, and take the square root of the right side."
+   ],
+   "solution_steps": [
+    "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (9, -1) and r = sqrt(9) = 3.",
+    "So the answer is 6."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0014",
@@ -7979,7 +9905,17 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:geo04_complete"
+   "clone_group": "MATH-GEO-04:geo04_complete",
+   "hints": [
+    "How can you turn the x terms and the y terms into perfect squares?",
+    "Complete the square separately in x and in y, adding the same amounts to both sides.",
+    "Halve the x coefficient and square it, do the same for y, add both to each side, and read the radius."
+   ],
+   "solution_steps": [
+    "Complete the square.",
+    "(x + 3)^2 + (y - 4)^2 = 9 + 16 - 9 = 16.",
+    "The radius is 4."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0015",
@@ -8017,7 +9953,16 @@
     "difficulty_author": 5,
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-04:geo04_arc"
+   "clone_group": "MATH-GEO-04:geo04_arc",
+   "hints": [
+    "What fraction of the whole circle does the angle cover?",
+    "The arc is that fraction of the circumference, two times pi times the radius.",
+    "Write the angle over the number of degrees in a full turn, then multiply by the circumference."
+   ],
+   "solution_steps": [
+    "The arc is 45/360 of the circumference 2*pi*8.",
+    "2pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0016",
@@ -8055,7 +10000,15 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:geo04_equation"
+   "clone_group": "MATH-GEO-04:geo04_equation",
+   "hints": [
+    "Which numbers in the equation are the center, and which is the radius squared?",
+    "In (x - h) squared plus (y - k) squared equals r squared the center is (h, k) and the radius is r.",
+    "Read h and k from inside the brackets with their signs flipped, and take the square root of the right side."
+   ],
+   "solution_steps": [
+    "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (2, -9) and r = sqrt(49) = 7."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0017",
@@ -8085,7 +10038,17 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-04:geo04_complete"
+   "clone_group": "MATH-GEO-04:geo04_complete",
+   "hints": [
+    "How can you turn the x terms and the y terms into perfect squares?",
+    "Complete the square separately in x and in y, adding the same amounts to both sides.",
+    "Halve the x coefficient and square it, do the same for y, add both to each side, and read the radius."
+   ],
+   "solution_steps": [
+    "Complete the square.",
+    "(x - 6)^2 + (y + 5)^2 = 36 + 25 - 57 = 4.",
+    "The radius is 2."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0018",
@@ -8123,7 +10086,16 @@
     "difficulty_author": 5,
     "difficulty_basis": "reviewed"
    },
-   "clone_group": "MATH-GEO-04:geo04_arc"
+   "clone_group": "MATH-GEO-04:geo04_arc",
+   "hints": [
+    "What fraction of the whole circle does the angle cover?",
+    "The arc is that fraction of the circumference, two times pi times the radius.",
+    "Write the angle over the number of degrees in a full turn, then multiply by the circumference."
+   ],
+   "solution_steps": [
+    "The arc is 120/360 of the circumference 2*pi*10.",
+    "20pi/3."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0019",
@@ -8160,7 +10132,16 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:geo04_sector"
+   "clone_group": "MATH-GEO-04:geo04_sector",
+   "hints": [
+    "What fraction of the whole circle does the sector cover?",
+    "The sector is that fraction of the circle's area, pi times the radius squared.",
+    "Write the angle over the number of degrees in a full turn, then multiply by the circle's area."
+   ],
+   "solution_steps": [
+    "The sector is 90/360 of the circle's area pi*3^2.",
+    "9pi/4."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0020",
@@ -8198,7 +10179,15 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:geo04_equation"
+   "clone_group": "MATH-GEO-04:geo04_equation",
+   "hints": [
+    "Which numbers in the equation are the center, and which is the radius squared?",
+    "In (x - h) squared plus (y - k) squared equals r squared the center is (h, k) and the radius is r.",
+    "Read h and k from inside the brackets with their signs flipped, and take the square root of the right side."
+   ],
+   "solution_steps": [
+    "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (3, -5) and r = sqrt(9) = 3."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0021",
@@ -8236,7 +10225,17 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:geo04_complete"
+   "clone_group": "MATH-GEO-04:geo04_complete",
+   "hints": [
+    "How can you turn the x terms and the y terms into perfect squares?",
+    "Complete the square separately in x and in y, adding the same amounts to both sides.",
+    "Halve the x coefficient and square it, do the same for y, add both to each side, and read the radius."
+   ],
+   "solution_steps": [
+    "Complete the square.",
+    "(x + 1)^2 + (y - 2)^2 = 1 + 4 + 4 = 9.",
+    "The radius is 3."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0022",
@@ -8273,7 +10272,16 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:geo04_arc"
+   "clone_group": "MATH-GEO-04:geo04_arc",
+   "hints": [
+    "What fraction of the whole circle does the angle cover?",
+    "The arc is that fraction of the circumference, two times pi times the radius.",
+    "Write the angle over the number of degrees in a full turn, then multiply by the circumference."
+   ],
+   "solution_steps": [
+    "The arc is 90/360 of the circumference 2*pi*12.",
+    "6pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0023",
@@ -8310,7 +10318,16 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:geo04_sector"
+   "clone_group": "MATH-GEO-04:geo04_sector",
+   "hints": [
+    "What fraction of the whole circle does the sector cover?",
+    "The sector is that fraction of the circle's area, pi times the radius squared.",
+    "Write the angle over the number of degrees in a full turn, then multiply by the circle's area."
+   ],
+   "solution_steps": [
+    "The sector is 120/360 of the circle's area pi*6^2.",
+    "12pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0024",
@@ -8348,7 +10365,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:geo04_equation"
+   "clone_group": "MATH-GEO-04:geo04_equation",
+   "hints": [
+    "Which numbers in the equation are the center, and which is the radius squared?",
+    "In (x - h) squared plus (y - k) squared equals r squared the center is (h, k) and the radius is r.",
+    "Read h and k from inside the brackets with their signs flipped, and take the square root of the right side."
+   ],
+   "solution_steps": [
+    "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (-2, 2) and r = sqrt(36) = 6.",
+    "So the answer is 12."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0025",
@@ -8386,7 +10412,17 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:geo04_complete"
+   "clone_group": "MATH-GEO-04:geo04_complete",
+   "hints": [
+    "How can you turn the x terms and the y terms into perfect squares?",
+    "Complete the square separately in x and in y, adding the same amounts to both sides.",
+    "Halve the x coefficient and square it, do the same for y, add both to each side, and read the radius."
+   ],
+   "solution_steps": [
+    "Complete the square.",
+    "(x + 2)^2 + (y - 2)^2 = 4 + 4 + 28 = 36.",
+    "The radius is 6."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0026",
@@ -8423,7 +10459,16 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:geo04_arc"
+   "clone_group": "MATH-GEO-04:geo04_arc",
+   "hints": [
+    "What fraction of the whole circle does the angle cover?",
+    "The arc is that fraction of the circumference, two times pi times the radius.",
+    "Write the angle over the number of degrees in a full turn, then multiply by the circumference."
+   ],
+   "solution_steps": [
+    "The arc is 45/360 of the circumference 2*pi*6.",
+    "3pi/2."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0027",
@@ -8460,7 +10505,16 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:geo04_sector"
+   "clone_group": "MATH-GEO-04:geo04_sector",
+   "hints": [
+    "What fraction of the whole circle does the sector cover?",
+    "The sector is that fraction of the circle's area, pi times the radius squared.",
+    "Write the angle over the number of degrees in a full turn, then multiply by the circle's area."
+   ],
+   "solution_steps": [
+    "The sector is 180/360 of the circle's area pi*3^2.",
+    "9pi/2."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0028",
@@ -8498,7 +10552,15 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:geo04_equation"
+   "clone_group": "MATH-GEO-04:geo04_equation",
+   "hints": [
+    "Which numbers in the equation are the center, and which is the radius squared?",
+    "In (x - h) squared plus (y - k) squared equals r squared the center is (h, k) and the radius is r.",
+    "Read h and k from inside the brackets with their signs flipped, and take the square root of the right side."
+   ],
+   "solution_steps": [
+    "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (3, -6) and r = sqrt(144) = 12."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0029",
@@ -8528,7 +10590,17 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:geo04_complete"
+   "clone_group": "MATH-GEO-04:geo04_complete",
+   "hints": [
+    "How can you turn the x terms and the y terms into perfect squares?",
+    "Complete the square separately in x and in y, adding the same amounts to both sides.",
+    "Halve the x coefficient and square it, do the same for y, add both to each side, and read the radius."
+   ],
+   "solution_steps": [
+    "Complete the square.",
+    "(x - 1)^2 + (y - 2)^2 = 1 + 4 - 1 = 4.",
+    "The radius is 2."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0030",
@@ -8565,7 +10637,16 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:geo04_arc"
+   "clone_group": "MATH-GEO-04:geo04_arc",
+   "hints": [
+    "What fraction of the whole circle does the angle cover?",
+    "The arc is that fraction of the circumference, two times pi times the radius.",
+    "Write the angle over the number of degrees in a full turn, then multiply by the circumference."
+   ],
+   "solution_steps": [
+    "The arc is 120/360 of the circumference 2*pi*3.",
+    "2pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0031",
@@ -8602,7 +10683,16 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:geo04_sector"
+   "clone_group": "MATH-GEO-04:geo04_sector",
+   "hints": [
+    "What fraction of the whole circle does the sector cover?",
+    "The sector is that fraction of the circle's area, pi times the radius squared.",
+    "Write the angle over the number of degrees in a full turn, then multiply by the circle's area."
+   ],
+   "solution_steps": [
+    "The sector is 120/360 of the circle's area pi*12^2.",
+    "48pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0032",
@@ -8640,7 +10730,15 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:geo04_equation"
+   "clone_group": "MATH-GEO-04:geo04_equation",
+   "hints": [
+    "Which numbers in the equation are the center, and which is the radius squared?",
+    "In (x - h) squared plus (y - k) squared equals r squared the center is (h, k) and the radius is r.",
+    "Read h and k from inside the brackets with their signs flipped, and take the square root of the right side."
+   ],
+   "solution_steps": [
+    "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (5, -5) and r = sqrt(25) = 5."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0033",
@@ -8678,7 +10776,17 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:geo04_complete"
+   "clone_group": "MATH-GEO-04:geo04_complete",
+   "hints": [
+    "How can you turn the x terms and the y terms into perfect squares?",
+    "Complete the square separately in x and in y, adding the same amounts to both sides.",
+    "Halve the x coefficient and square it, do the same for y, add both to each side, and read the radius."
+   ],
+   "solution_steps": [
+    "Complete the square.",
+    "(x + 5)^2 + (y + 1)^2 = 25 + 1 + 10 = 36.",
+    "The radius is 6."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0034",
@@ -8715,7 +10823,16 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:geo04_arc"
+   "clone_group": "MATH-GEO-04:geo04_arc",
+   "hints": [
+    "What fraction of the whole circle does the angle cover?",
+    "The arc is that fraction of the circumference, two times pi times the radius.",
+    "Write the angle over the number of degrees in a full turn, then multiply by the circumference."
+   ],
+   "solution_steps": [
+    "The arc is 45/360 of the circumference 2*pi*9.",
+    "9pi/4."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0035",
@@ -8752,7 +10869,16 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:geo04_sector"
+   "clone_group": "MATH-GEO-04:geo04_sector",
+   "hints": [
+    "What fraction of the whole circle does the sector cover?",
+    "The sector is that fraction of the circle's area, pi times the radius squared.",
+    "Write the angle over the number of degrees in a full turn, then multiply by the circle's area."
+   ],
+   "solution_steps": [
+    "The sector is 72/360 of the circle's area pi*3^2.",
+    "9pi/5."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0036",
@@ -8790,7 +10916,16 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:geo04_equation"
+   "clone_group": "MATH-GEO-04:geo04_equation",
+   "hints": [
+    "Which numbers in the equation are the center, and which is the radius squared?",
+    "In (x - h) squared plus (y - k) squared equals r squared the center is (h, k) and the radius is r.",
+    "Read h and k from inside the brackets with their signs flipped, and take the square root of the right side."
+   ],
+   "solution_steps": [
+    "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (0, 6) and r = sqrt(25) = 5.",
+    "So the answer is 10."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0037",
@@ -8828,7 +10963,17 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:geo04_complete"
+   "clone_group": "MATH-GEO-04:geo04_complete",
+   "hints": [
+    "How can you turn the x terms and the y terms into perfect squares?",
+    "Complete the square separately in x and in y, adding the same amounts to both sides.",
+    "Halve the x coefficient and square it, do the same for y, add both to each side, and read the radius."
+   ],
+   "solution_steps": [
+    "Complete the square.",
+    "(x - 1)^2 + (y - 5)^2 = 1 + 25 - 17 = 9.",
+    "The radius is 3."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0038",
@@ -8865,7 +11010,16 @@
     "key_verified_by": "formula",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:geo04_arc"
+   "clone_group": "MATH-GEO-04:geo04_arc",
+   "hints": [
+    "What fraction of the whole circle does the angle cover?",
+    "The arc is that fraction of the circumference, two times pi times the radius.",
+    "Write the angle over the number of degrees in a full turn, then multiply by the circumference."
+   ],
+   "solution_steps": [
+    "The arc is 180/360 of the circumference 2*pi*12.",
+    "12pi."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0039",
@@ -8903,7 +11057,15 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:geo04_equation"
+   "clone_group": "MATH-GEO-04:geo04_equation",
+   "hints": [
+    "Which numbers in the equation are the center, and which is the radius squared?",
+    "In (x - h) squared plus (y - k) squared equals r squared the center is (h, k) and the radius is r.",
+    "Read h and k from inside the brackets with their signs flipped, and take the square root of the right side."
+   ],
+   "solution_steps": [
+    "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (-6, 5) and r = sqrt(121) = 11."
+   ]
   },
   {
    "question_id": "EX-M-GEO04-0040",
@@ -8933,7 +11095,17 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:geo04_complete"
+   "clone_group": "MATH-GEO-04:geo04_complete",
+   "hints": [
+    "How can you turn the x terms and the y terms into perfect squares?",
+    "Complete the square separately in x and in y, adding the same amounts to both sides.",
+    "Halve the x coefficient and square it, do the same for y, add both to each side, and read the radius."
+   ],
+   "solution_steps": [
+    "Complete the square.",
+    "(x + 5)^2 + (y + 3)^2 = 25 + 9 - 9 = 25.",
+    "The radius is 5."
+   ]
   },
   {
    "question_id": "EX-M-GEO01H2-0001",
@@ -8970,7 +11142,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+   "clone_group": "MATH-GEO-01:h2_sphere_rise",
+   "hints": [
+    "Where does the water that the sphere pushes aside go?",
+    "The volume of the sphere equals the volume of the extra water layer in the cylinder.",
+    "Write the sphere's volume, divide it by the area of the cylinder's base, and read the result as a height."
+   ],
+   "solution_steps": [
+    "The rise in volume equals the sphere's volume: (4/3)pi(6)^3 = 288pi cubic centimeters.",
+    "That volume spreads over the base area pi(6)^2 = 36pi, so the water rises 288/36 = 8 centimeters."
+   ]
   },
   {
    "question_id": "EX-M-GEO01H2-0002",
@@ -9007,7 +11188,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+   "clone_group": "MATH-GEO-01:h2_sphere_rise",
+   "hints": [
+    "Where does the water that the sphere pushes aside go?",
+    "The volume of the sphere equals the volume of the extra water layer in the cylinder.",
+    "Write the sphere's volume, divide it by the area of the cylinder's base, and read the result as a height."
+   ],
+   "solution_steps": [
+    "The rise in volume equals the sphere's volume: (4/3)pi(3)^3 = 36pi cubic centimeters.",
+    "That volume spreads over the base area pi(3)^2 = 9pi, so the water rises 36/9 = 4 centimeters."
+   ]
   },
   {
    "question_id": "EX-M-GEO01H2-0003",
@@ -9044,7 +11234,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+   "clone_group": "MATH-GEO-01:h2_sphere_rise",
+   "hints": [
+    "Where does the water that the sphere pushes aside go?",
+    "The volume of the sphere equals the volume of the extra water layer in the cylinder.",
+    "Write the sphere's volume, divide it by the area of the cylinder's base, and read the result as a height."
+   ],
+   "solution_steps": [
+    "The rise in volume equals the sphere's volume: (4/3)pi(6)^3 = 288pi cubic centimeters.",
+    "That volume spreads over the base area pi(6)^2 = 36pi, so the water rises 288/36 = 8 centimeters."
+   ]
   },
   {
    "question_id": "EX-M-GEO01H2-0004",
@@ -9081,7 +11280,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+   "clone_group": "MATH-GEO-01:h2_sphere_rise",
+   "hints": [
+    "Where does the water that the sphere pushes aside go?",
+    "The volume of the sphere equals the volume of the extra water layer in the cylinder.",
+    "Write the sphere's volume, divide it by the area of the cylinder's base, and read the result as a height."
+   ],
+   "solution_steps": [
+    "The rise in volume equals the sphere's volume: (4/3)pi(6)^3 = 288pi cubic centimeters.",
+    "That volume spreads over the base area pi(12)^2 = 144pi, so the water rises 288/144 = 2 centimeters."
+   ]
   },
   {
    "question_id": "EX-M-GEO01H2-0005",
@@ -9118,7 +11326,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+   "clone_group": "MATH-GEO-01:h2_sphere_rise",
+   "hints": [
+    "Where does the water that the sphere pushes aside go?",
+    "The volume of the sphere equals the volume of the extra water layer in the cylinder.",
+    "Write the sphere's volume, divide it by the area of the cylinder's base, and read the result as a height."
+   ],
+   "solution_steps": [
+    "The rise in volume equals the sphere's volume: (4/3)pi(6)^3 = 288pi cubic centimeters.",
+    "That volume spreads over the base area pi(6)^2 = 36pi, so the water rises 288/36 = 8 centimeters."
+   ]
   },
   {
    "question_id": "EX-M-GEO01H2-0006",
@@ -9155,7 +11372,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+   "clone_group": "MATH-GEO-01:h2_sphere_rise",
+   "hints": [
+    "Where does the water that the sphere pushes aside go?",
+    "The volume of the sphere equals the volume of the extra water layer in the cylinder.",
+    "Write the sphere's volume, divide it by the area of the cylinder's base, and read the result as a height."
+   ],
+   "solution_steps": [
+    "The rise in volume equals the sphere's volume: (4/3)pi(6)^3 = 288pi cubic centimeters.",
+    "That volume spreads over the base area pi(12)^2 = 144pi, so the water rises 288/144 = 2 centimeters."
+   ]
   },
   {
    "question_id": "EX-M-GEO01H2-0007",
@@ -9192,7 +11418,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+   "clone_group": "MATH-GEO-01:h2_sphere_rise",
+   "hints": [
+    "Where does the water that the sphere pushes aside go?",
+    "The volume of the sphere equals the volume of the extra water layer in the cylinder.",
+    "Write the sphere's volume, divide it by the area of the cylinder's base, and read the result as a height."
+   ],
+   "solution_steps": [
+    "The rise in volume equals the sphere's volume: (4/3)pi(6)^3 = 288pi cubic centimeters.",
+    "That volume spreads over the base area pi(12)^2 = 144pi, so the water rises 288/144 = 2 centimeters."
+   ]
   },
   {
    "question_id": "EX-M-GEO01H2-0008",
@@ -9229,7 +11464,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+   "clone_group": "MATH-GEO-01:h2_sphere_rise",
+   "hints": [
+    "Where does the water that the sphere pushes aside go?",
+    "The volume of the sphere equals the volume of the extra water layer in the cylinder.",
+    "Write the sphere's volume, divide it by the area of the cylinder's base, and read the result as a height."
+   ],
+   "solution_steps": [
+    "The rise in volume equals the sphere's volume: (4/3)pi(3)^3 = 36pi cubic centimeters.",
+    "That volume spreads over the base area pi(3)^2 = 9pi, so the water rises 36/9 = 4 centimeters."
+   ]
   },
   {
    "question_id": "EX-M-GEO01H2-0009",
@@ -9266,7 +11510,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+   "clone_group": "MATH-GEO-01:h2_sphere_rise",
+   "hints": [
+    "Where does the water that the sphere pushes aside go?",
+    "The volume of the sphere equals the volume of the extra water layer in the cylinder.",
+    "Write the sphere's volume, divide it by the area of the cylinder's base, and read the result as a height."
+   ],
+   "solution_steps": [
+    "The rise in volume equals the sphere's volume: (4/3)pi(6)^3 = 288pi cubic centimeters.",
+    "That volume spreads over the base area pi(6)^2 = 36pi, so the water rises 288/36 = 8 centimeters."
+   ]
   },
   {
    "question_id": "EX-M-GEO01H2-0010",
@@ -9303,7 +11556,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+   "clone_group": "MATH-GEO-01:h2_sphere_rise",
+   "hints": [
+    "Where does the water that the sphere pushes aside go?",
+    "The volume of the sphere equals the volume of the extra water layer in the cylinder.",
+    "Write the sphere's volume, divide it by the area of the cylinder's base, and read the result as a height."
+   ],
+   "solution_steps": [
+    "The rise in volume equals the sphere's volume: (4/3)pi(3)^3 = 36pi cubic centimeters.",
+    "That volume spreads over the base area pi(6)^2 = 36pi, so the water rises 36/36 = 1 centimeters."
+   ]
   },
   {
    "question_id": "EX-M-GEO01H2-0011",
@@ -9340,7 +11602,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+   "clone_group": "MATH-GEO-01:h2_sphere_rise",
+   "hints": [
+    "Where does the water that the sphere pushes aside go?",
+    "The volume of the sphere equals the volume of the extra water layer in the cylinder.",
+    "Write the sphere's volume, divide it by the area of the cylinder's base, and read the result as a height."
+   ],
+   "solution_steps": [
+    "The rise in volume equals the sphere's volume: (4/3)pi(3)^3 = 36pi cubic centimeters.",
+    "That volume spreads over the base area pi(6)^2 = 36pi, so the water rises 36/36 = 1 centimeters."
+   ]
   },
   {
    "question_id": "EX-M-GEO01H2-0012",
@@ -9377,7 +11648,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+   "clone_group": "MATH-GEO-01:h2_sphere_rise",
+   "hints": [
+    "Where does the water that the sphere pushes aside go?",
+    "The volume of the sphere equals the volume of the extra water layer in the cylinder.",
+    "Write the sphere's volume, divide it by the area of the cylinder's base, and read the result as a height."
+   ],
+   "solution_steps": [
+    "The rise in volume equals the sphere's volume: (4/3)pi(6)^3 = 288pi cubic centimeters.",
+    "That volume spreads over the base area pi(12)^2 = 144pi, so the water rises 288/144 = 2 centimeters."
+   ]
   },
   {
    "question_id": "EX-M-GEO01H2-0013",
@@ -9414,7 +11694,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+   "clone_group": "MATH-GEO-01:h2_sphere_rise",
+   "hints": [
+    "Where does the water that the sphere pushes aside go?",
+    "The volume of the sphere equals the volume of the extra water layer in the cylinder.",
+    "Write the sphere's volume, divide it by the area of the cylinder's base, and read the result as a height."
+   ],
+   "solution_steps": [
+    "The rise in volume equals the sphere's volume: (4/3)pi(6)^3 = 288pi cubic centimeters.",
+    "That volume spreads over the base area pi(12)^2 = 144pi, so the water rises 288/144 = 2 centimeters."
+   ]
   },
   {
    "question_id": "EX-M-GEO01H2-0014",
@@ -9451,7 +11740,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+   "clone_group": "MATH-GEO-01:h2_sphere_rise",
+   "hints": [
+    "Where does the water that the sphere pushes aside go?",
+    "The volume of the sphere equals the volume of the extra water layer in the cylinder.",
+    "Write the sphere's volume, divide it by the area of the cylinder's base, and read the result as a height."
+   ],
+   "solution_steps": [
+    "The rise in volume equals the sphere's volume: (4/3)pi(3)^3 = 36pi cubic centimeters.",
+    "That volume spreads over the base area pi(6)^2 = 36pi, so the water rises 36/36 = 1 centimeters."
+   ]
   },
   {
    "question_id": "EX-M-GEO01H2-0015",
@@ -9488,7 +11786,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+   "clone_group": "MATH-GEO-01:h2_sphere_rise",
+   "hints": [
+    "Where does the water that the sphere pushes aside go?",
+    "The volume of the sphere equals the volume of the extra water layer in the cylinder.",
+    "Write the sphere's volume, divide it by the area of the cylinder's base, and read the result as a height."
+   ],
+   "solution_steps": [
+    "The rise in volume equals the sphere's volume: (4/3)pi(3)^3 = 36pi cubic centimeters.",
+    "That volume spreads over the base area pi(3)^2 = 9pi, so the water rises 36/9 = 4 centimeters."
+   ]
   },
   {
    "question_id": "EX-M-GEO01H2-0016",
@@ -9525,7 +11832,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+   "clone_group": "MATH-GEO-01:h2_sphere_rise",
+   "hints": [
+    "Where does the water that the sphere pushes aside go?",
+    "The volume of the sphere equals the volume of the extra water layer in the cylinder.",
+    "Write the sphere's volume, divide it by the area of the cylinder's base, and read the result as a height."
+   ],
+   "solution_steps": [
+    "The rise in volume equals the sphere's volume: (4/3)pi(3)^3 = 36pi cubic centimeters.",
+    "That volume spreads over the base area pi(6)^2 = 36pi, so the water rises 36/36 = 1 centimeters."
+   ]
   },
   {
    "question_id": "EX-M-GEO01H2-0017",
@@ -9562,7 +11878,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+   "clone_group": "MATH-GEO-01:h2_sphere_rise",
+   "hints": [
+    "Where does the water that the sphere pushes aside go?",
+    "The volume of the sphere equals the volume of the extra water layer in the cylinder.",
+    "Write the sphere's volume, divide it by the area of the cylinder's base, and read the result as a height."
+   ],
+   "solution_steps": [
+    "The rise in volume equals the sphere's volume: (4/3)pi(3)^3 = 36pi cubic centimeters.",
+    "That volume spreads over the base area pi(3)^2 = 9pi, so the water rises 36/9 = 4 centimeters."
+   ]
   },
   {
    "question_id": "EX-M-GEO01H2-0018",
@@ -9599,7 +11924,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+   "clone_group": "MATH-GEO-01:h2_sphere_rise",
+   "hints": [
+    "Where does the water that the sphere pushes aside go?",
+    "The volume of the sphere equals the volume of the extra water layer in the cylinder.",
+    "Write the sphere's volume, divide it by the area of the cylinder's base, and read the result as a height."
+   ],
+   "solution_steps": [
+    "The rise in volume equals the sphere's volume: (4/3)pi(3)^3 = 36pi cubic centimeters.",
+    "That volume spreads over the base area pi(3)^2 = 9pi, so the water rises 36/9 = 4 centimeters."
+   ]
   },
   {
    "question_id": "EX-M-GEO01H2-0019",
@@ -9636,7 +11970,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+   "clone_group": "MATH-GEO-01:h2_sphere_rise",
+   "hints": [
+    "Where does the water that the sphere pushes aside go?",
+    "The volume of the sphere equals the volume of the extra water layer in the cylinder.",
+    "Write the sphere's volume, divide it by the area of the cylinder's base, and read the result as a height."
+   ],
+   "solution_steps": [
+    "The rise in volume equals the sphere's volume: (4/3)pi(3)^3 = 36pi cubic centimeters.",
+    "That volume spreads over the base area pi(3)^2 = 9pi, so the water rises 36/9 = 4 centimeters."
+   ]
   },
   {
    "question_id": "EX-M-GEO01H2-0020",
@@ -9673,7 +12016,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+   "clone_group": "MATH-GEO-01:h2_sphere_rise",
+   "hints": [
+    "Where does the water that the sphere pushes aside go?",
+    "The volume of the sphere equals the volume of the extra water layer in the cylinder.",
+    "Write the sphere's volume, divide it by the area of the cylinder's base, and read the result as a height."
+   ],
+   "solution_steps": [
+    "The rise in volume equals the sphere's volume: (4/3)pi(6)^3 = 288pi cubic centimeters.",
+    "That volume spreads over the base area pi(12)^2 = 144pi, so the water rises 288/144 = 2 centimeters."
+   ]
   },
   {
    "question_id": "EX-M-GEO02H2-0001",
@@ -9703,7 +12055,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:h2_altitude"
+   "clone_group": "MATH-GEO-02:h2_altitude",
+   "hints": [
+    "What does the altitude to the hypotenuse have to do with the two pieces it makes?",
+    "The altitude is the geometric mean of the two pieces of the hypotenuse.",
+    "Multiply the two pieces and take the square root to get the altitude, then use base times height."
+   ],
+   "solution_steps": [
+    "In a right triangle the altitude to the hypotenuse satisfies CD^2 = AD * DB = 64 * 256 = 16384, so CD = 128.",
+    "The hypotenuse is AB = 64 + 256 = 320, so the area is (1/2)(320)(128) = 20480."
+   ]
   },
   {
    "question_id": "EX-M-GEO02H2-0002",
@@ -9733,7 +12094,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:h2_altitude"
+   "clone_group": "MATH-GEO-02:h2_altitude",
+   "hints": [
+    "What does the altitude to the hypotenuse have to do with the two pieces it makes?",
+    "The altitude is the geometric mean of the two pieces of the hypotenuse.",
+    "Multiply the two pieces and take the square root to get the altitude, then use base times height."
+   ],
+   "solution_steps": [
+    "In a right triangle the altitude to the hypotenuse satisfies CD^2 = AD * DB = 1 * 16 = 16, so CD = 4.",
+    "The hypotenuse is AB = 1 + 16 = 17, so the area is (1/2)(17)(4) = 34."
+   ]
   },
   {
    "question_id": "EX-M-GEO02H2-0003",
@@ -9763,7 +12133,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:h2_altitude"
+   "clone_group": "MATH-GEO-02:h2_altitude",
+   "hints": [
+    "What does the altitude to the hypotenuse have to do with the two pieces it makes?",
+    "The altitude is the geometric mean of the two pieces of the hypotenuse.",
+    "Multiply the two pieces and take the square root to get the altitude, then use base times height."
+   ],
+   "solution_steps": [
+    "In a right triangle the altitude to the hypotenuse satisfies CD^2 = AD * DB = 12 * 75 = 900, so CD = 30.",
+    "The hypotenuse is AB = 12 + 75 = 87, so the area is (1/2)(87)(30) = 1305."
+   ]
   },
   {
    "question_id": "EX-M-GEO02H2-0004",
@@ -9793,7 +12172,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:h2_altitude"
+   "clone_group": "MATH-GEO-02:h2_altitude",
+   "hints": [
+    "What does the altitude to the hypotenuse have to do with the two pieces it makes?",
+    "The altitude is the geometric mean of the two pieces of the hypotenuse.",
+    "Multiply the two pieces and take the square root to get the altitude, then use base times height."
+   ],
+   "solution_steps": [
+    "In a right triangle the altitude to the hypotenuse satisfies CD^2 = AD * DB = 18 * 72 = 1296, so CD = 36.",
+    "The hypotenuse is AB = 18 + 72 = 90, so the area is (1/2)(90)(36) = 1620."
+   ]
   },
   {
    "question_id": "EX-M-GEO02H2-0005",
@@ -9823,7 +12211,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:h2_altitude"
+   "clone_group": "MATH-GEO-02:h2_altitude",
+   "hints": [
+    "What does the altitude to the hypotenuse have to do with the two pieces it makes?",
+    "The altitude is the geometric mean of the two pieces of the hypotenuse.",
+    "Multiply the two pieces and take the square root to get the altitude, then use base times height."
+   ],
+   "solution_steps": [
+    "In a right triangle the altitude to the hypotenuse satisfies CD^2 = AD * DB = 2 * 72 = 144, so CD = 12.",
+    "The hypotenuse is AB = 2 + 72 = 74, so the area is (1/2)(74)(12) = 444."
+   ]
   },
   {
    "question_id": "EX-M-GEO02H2-0006",
@@ -9853,7 +12250,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:h2_altitude"
+   "clone_group": "MATH-GEO-02:h2_altitude",
+   "hints": [
+    "What does the altitude to the hypotenuse have to do with the two pieces it makes?",
+    "The altitude is the geometric mean of the two pieces of the hypotenuse.",
+    "Multiply the two pieces and take the square root to get the altitude, then use base times height."
+   ],
+   "solution_steps": [
+    "In a right triangle the altitude to the hypotenuse satisfies CD^2 = AD * DB = 4 * 64 = 256, so CD = 16.",
+    "The hypotenuse is AB = 4 + 64 = 68, so the area is (1/2)(68)(16) = 544."
+   ]
   },
   {
    "question_id": "EX-M-GEO02H2-0007",
@@ -9883,7 +12289,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:h2_altitude"
+   "clone_group": "MATH-GEO-02:h2_altitude",
+   "hints": [
+    "What does the altitude to the hypotenuse have to do with the two pieces it makes?",
+    "The altitude is the geometric mean of the two pieces of the hypotenuse.",
+    "Multiply the two pieces and take the square root to get the altitude, then use base times height."
+   ],
+   "solution_steps": [
+    "In a right triangle the altitude to the hypotenuse satisfies CD^2 = AD * DB = 100 * 256 = 25600, so CD = 160.",
+    "The hypotenuse is AB = 100 + 256 = 356, so the area is (1/2)(356)(160) = 28480."
+   ]
   },
   {
    "question_id": "EX-M-GEO02H2-0008",
@@ -9913,7 +12328,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:h2_altitude"
+   "clone_group": "MATH-GEO-02:h2_altitude",
+   "hints": [
+    "What does the altitude to the hypotenuse have to do with the two pieces it makes?",
+    "The altitude is the geometric mean of the two pieces of the hypotenuse.",
+    "Multiply the two pieces and take the square root to get the altitude, then use base times height."
+   ],
+   "solution_steps": [
+    "In a right triangle the altitude to the hypotenuse satisfies CD^2 = AD * DB = 1 * 49 = 49, so CD = 7.",
+    "The hypotenuse is AB = 1 + 49 = 50, so the area is (1/2)(50)(7) = 175."
+   ]
   },
   {
    "question_id": "EX-M-GEO02H2-0009",
@@ -9943,7 +12367,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:h2_altitude"
+   "clone_group": "MATH-GEO-02:h2_altitude",
+   "hints": [
+    "What does the altitude to the hypotenuse have to do with the two pieces it makes?",
+    "The altitude is the geometric mean of the two pieces of the hypotenuse.",
+    "Multiply the two pieces and take the square root to get the altitude, then use base times height."
+   ],
+   "solution_steps": [
+    "In a right triangle the altitude to the hypotenuse satisfies CD^2 = AD * DB = 16 * 49 = 784, so CD = 28.",
+    "The hypotenuse is AB = 16 + 49 = 65, so the area is (1/2)(65)(28) = 910."
+   ]
   },
   {
    "question_id": "EX-M-GEO02H2-0010",
@@ -9973,7 +12406,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:h2_altitude"
+   "clone_group": "MATH-GEO-02:h2_altitude",
+   "hints": [
+    "What does the altitude to the hypotenuse have to do with the two pieces it makes?",
+    "The altitude is the geometric mean of the two pieces of the hypotenuse.",
+    "Multiply the two pieces and take the square root to get the altitude, then use base times height."
+   ],
+   "solution_steps": [
+    "In a right triangle the altitude to the hypotenuse satisfies CD^2 = AD * DB = 9 * 64 = 576, so CD = 24.",
+    "The hypotenuse is AB = 9 + 64 = 73, so the area is (1/2)(73)(24) = 876."
+   ]
   },
   {
    "question_id": "EX-M-GEO02H2-0011",
@@ -10003,7 +12445,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:h2_altitude"
+   "clone_group": "MATH-GEO-02:h2_altitude",
+   "hints": [
+    "What does the altitude to the hypotenuse have to do with the two pieces it makes?",
+    "The altitude is the geometric mean of the two pieces of the hypotenuse.",
+    "Multiply the two pieces and take the square root to get the altitude, then use base times height."
+   ],
+   "solution_steps": [
+    "In a right triangle the altitude to the hypotenuse satisfies CD^2 = AD * DB = 75 * 192 = 14400, so CD = 120.",
+    "The hypotenuse is AB = 75 + 192 = 267, so the area is (1/2)(267)(120) = 16020."
+   ]
   },
   {
    "question_id": "EX-M-GEO02H2-0012",
@@ -10033,7 +12484,16 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-02:h2_altitude"
+   "clone_group": "MATH-GEO-02:h2_altitude",
+   "hints": [
+    "What does the altitude to the hypotenuse have to do with the two pieces it makes?",
+    "The altitude is the geometric mean of the two pieces of the hypotenuse.",
+    "Multiply the two pieces and take the square root to get the altitude, then use base times height."
+   ],
+   "solution_steps": [
+    "In a right triangle the altitude to the hypotenuse satisfies CD^2 = AD * DB = 2 * 128 = 256, so CD = 16.",
+    "The hypotenuse is AB = 2 + 128 = 130, so the area is (1/2)(130)(16) = 1040."
+   ]
   },
   {
    "question_id": "EX-M-GEO04H2-0001",
@@ -10063,7 +12523,17 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+   "clone_group": "MATH-GEO-04:h2_tangent_quad",
+   "hints": [
+    "What kind of angle does a tangent make with the radius to the point of touching?",
+    "A tangent is perpendicular to the radius, so the quadrilateral splits into two right triangles.",
+    "Find the tangent length with the Pythagorean theorem, then use the area of one right triangle twice."
+   ],
+   "solution_steps": [
+    "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A.",
+    "Then AP = sqrt(80^2 - 48^2) = 64.",
+    "Triangle OAP has area (1/2)(48)(64) = 1536, and OAPB is two such triangles, so its area is 3072."
+   ]
   },
   {
    "question_id": "EX-M-GEO04H2-0002",
@@ -10093,7 +12563,17 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+   "clone_group": "MATH-GEO-04:h2_tangent_quad",
+   "hints": [
+    "What kind of angle does a tangent make with the radius to the point of touching?",
+    "A tangent is perpendicular to the radius, so the quadrilateral splits into two right triangles.",
+    "Find the tangent length with the Pythagorean theorem, then use the area of one right triangle twice."
+   ],
+   "solution_steps": [
+    "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A.",
+    "Then AP = sqrt(75^2 - 45^2) = 60.",
+    "Triangle OAP has area (1/2)(45)(60) = 1350, and OAPB is two such triangles, so its area is 2700."
+   ]
   },
   {
    "question_id": "EX-M-GEO04H2-0003",
@@ -10123,7 +12603,17 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+   "clone_group": "MATH-GEO-04:h2_tangent_quad",
+   "hints": [
+    "What kind of angle does a tangent make with the radius to the point of touching?",
+    "A tangent is perpendicular to the radius, so the quadrilateral splits into two right triangles.",
+    "Find the tangent length with the Pythagorean theorem, then use the area of one right triangle twice."
+   ],
+   "solution_steps": [
+    "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A.",
+    "Then AP = sqrt(85^2 - 51^2) = 68.",
+    "Triangle OAP has area (1/2)(51)(68) = 1734, and OAPB is two such triangles, so its area is 3468."
+   ]
   },
   {
    "question_id": "EX-M-GEO04H2-0004",
@@ -10153,7 +12643,17 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+   "clone_group": "MATH-GEO-04:h2_tangent_quad",
+   "hints": [
+    "What kind of angle does a tangent make with the radius to the point of touching?",
+    "A tangent is perpendicular to the radius, so the quadrilateral splits into two right triangles.",
+    "Find the tangent length with the Pythagorean theorem, then use the area of one right triangle twice."
+   ],
+   "solution_steps": [
+    "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A.",
+    "Then AP = sqrt(90^2 - 54^2) = 72.",
+    "Triangle OAP has area (1/2)(54)(72) = 1944, and OAPB is two such triangles, so its area is 3888."
+   ]
   },
   {
    "question_id": "EX-M-GEO04H2-0005",
@@ -10183,7 +12683,17 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+   "clone_group": "MATH-GEO-04:h2_tangent_quad",
+   "hints": [
+    "What kind of angle does a tangent make with the radius to the point of touching?",
+    "A tangent is perpendicular to the radius, so the quadrilateral splits into two right triangles.",
+    "Find the tangent length with the Pythagorean theorem, then use the area of one right triangle twice."
+   ],
+   "solution_steps": [
+    "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A.",
+    "Then AP = sqrt(25^2 - 15^2) = 20.",
+    "Triangle OAP has area (1/2)(15)(20) = 150, and OAPB is two such triangles, so its area is 300."
+   ]
   },
   {
    "question_id": "EX-M-GEO04H2-0006",
@@ -10213,7 +12723,17 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+   "clone_group": "MATH-GEO-04:h2_tangent_quad",
+   "hints": [
+    "What kind of angle does a tangent make with the radius to the point of touching?",
+    "A tangent is perpendicular to the radius, so the quadrilateral splits into two right triangles.",
+    "Find the tangent length with the Pythagorean theorem, then use the area of one right triangle twice."
+   ],
+   "solution_steps": [
+    "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A.",
+    "Then AP = sqrt(40^2 - 24^2) = 32.",
+    "Triangle OAP has area (1/2)(24)(32) = 384, and OAPB is two such triangles, so its area is 768."
+   ]
   },
   {
    "question_id": "EX-M-GEO04H2-0007",
@@ -10243,7 +12763,17 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+   "clone_group": "MATH-GEO-04:h2_tangent_quad",
+   "hints": [
+    "What kind of angle does a tangent make with the radius to the point of touching?",
+    "A tangent is perpendicular to the radius, so the quadrilateral splits into two right triangles.",
+    "Find the tangent length with the Pythagorean theorem, then use the area of one right triangle twice."
+   ],
+   "solution_steps": [
+    "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A.",
+    "Then AP = sqrt(20^2 - 12^2) = 16.",
+    "Triangle OAP has area (1/2)(12)(16) = 96, and OAPB is two such triangles, so its area is 192."
+   ]
   },
   {
    "question_id": "EX-M-GEO04H2-0008",
@@ -10273,7 +12803,17 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+   "clone_group": "MATH-GEO-04:h2_tangent_quad",
+   "hints": [
+    "What kind of angle does a tangent make with the radius to the point of touching?",
+    "A tangent is perpendicular to the radius, so the quadrilateral splits into two right triangles.",
+    "Find the tangent length with the Pythagorean theorem, then use the area of one right triangle twice."
+   ],
+   "solution_steps": [
+    "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A.",
+    "Then AP = sqrt(5^2 - 3^2) = 4.",
+    "Triangle OAP has area (1/2)(3)(4) = 6, and OAPB is two such triangles, so its area is 12."
+   ]
   },
   {
    "question_id": "EX-M-GEO04H2-0009",
@@ -10303,7 +12843,17 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+   "clone_group": "MATH-GEO-04:h2_tangent_quad",
+   "hints": [
+    "What kind of angle does a tangent make with the radius to the point of touching?",
+    "A tangent is perpendicular to the radius, so the quadrilateral splits into two right triangles.",
+    "Find the tangent length with the Pythagorean theorem, then use the area of one right triangle twice."
+   ],
+   "solution_steps": [
+    "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A.",
+    "Then AP = sqrt(45^2 - 27^2) = 36.",
+    "Triangle OAP has area (1/2)(27)(36) = 486, and OAPB is two such triangles, so its area is 972."
+   ]
   },
   {
    "question_id": "EX-M-GEO04H2-0010",
@@ -10333,7 +12883,17 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+   "clone_group": "MATH-GEO-04:h2_tangent_quad",
+   "hints": [
+    "What kind of angle does a tangent make with the radius to the point of touching?",
+    "A tangent is perpendicular to the radius, so the quadrilateral splits into two right triangles.",
+    "Find the tangent length with the Pythagorean theorem, then use the area of one right triangle twice."
+   ],
+   "solution_steps": [
+    "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A.",
+    "Then AP = sqrt(35^2 - 21^2) = 28.",
+    "Triangle OAP has area (1/2)(21)(28) = 294, and OAPB is two such triangles, so its area is 588."
+   ]
   },
   {
    "question_id": "EX-M-GEO04H2-0011",
@@ -10363,7 +12923,17 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+   "clone_group": "MATH-GEO-04:h2_tangent_quad",
+   "hints": [
+    "What kind of angle does a tangent make with the radius to the point of touching?",
+    "A tangent is perpendicular to the radius, so the quadrilateral splits into two right triangles.",
+    "Find the tangent length with the Pythagorean theorem, then use the area of one right triangle twice."
+   ],
+   "solution_steps": [
+    "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A.",
+    "Then AP = sqrt(65^2 - 39^2) = 52.",
+    "Triangle OAP has area (1/2)(39)(52) = 1014, and OAPB is two such triangles, so its area is 2028."
+   ]
   },
   {
    "question_id": "EX-M-GEO04H2-0012",
@@ -10393,7 +12963,17 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+   "clone_group": "MATH-GEO-04:h2_tangent_quad",
+   "hints": [
+    "What kind of angle does a tangent make with the radius to the point of touching?",
+    "A tangent is perpendicular to the radius, so the quadrilateral splits into two right triangles.",
+    "Find the tangent length with the Pythagorean theorem, then use the area of one right triangle twice."
+   ],
+   "solution_steps": [
+    "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A.",
+    "Then AP = sqrt(70^2 - 42^2) = 56.",
+    "Triangle OAP has area (1/2)(42)(56) = 1176, and OAPB is two such triangles, so its area is 2352."
+   ]
   },
   {
    "question_id": "EX-M-GEO04H2-0013",
@@ -10423,7 +13003,17 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+   "clone_group": "MATH-GEO-04:h2_tangent_quad",
+   "hints": [
+    "What kind of angle does a tangent make with the radius to the point of touching?",
+    "A tangent is perpendicular to the radius, so the quadrilateral splits into two right triangles.",
+    "Find the tangent length with the Pythagorean theorem, then use the area of one right triangle twice."
+   ],
+   "solution_steps": [
+    "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A.",
+    "Then AP = sqrt(95^2 - 57^2) = 76.",
+    "Triangle OAP has area (1/2)(57)(76) = 2166, and OAPB is two such triangles, so its area is 4332."
+   ]
   },
   {
    "question_id": "EX-M-GEO04H2-0014",
@@ -10453,7 +13043,17 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+   "clone_group": "MATH-GEO-04:h2_tangent_quad",
+   "hints": [
+    "What kind of angle does a tangent make with the radius to the point of touching?",
+    "A tangent is perpendicular to the radius, so the quadrilateral splits into two right triangles.",
+    "Find the tangent length with the Pythagorean theorem, then use the area of one right triangle twice."
+   ],
+   "solution_steps": [
+    "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A.",
+    "Then AP = sqrt(55^2 - 33^2) = 44.",
+    "Triangle OAP has area (1/2)(33)(44) = 726, and OAPB is two such triangles, so its area is 1452."
+   ]
   },
   {
    "question_id": "EX-M-GEO04H2-0015",
@@ -10483,7 +13083,17 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+   "clone_group": "MATH-GEO-04:h2_tangent_quad",
+   "hints": [
+    "What kind of angle does a tangent make with the radius to the point of touching?",
+    "A tangent is perpendicular to the radius, so the quadrilateral splits into two right triangles.",
+    "Find the tangent length with the Pythagorean theorem, then use the area of one right triangle twice."
+   ],
+   "solution_steps": [
+    "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A.",
+    "Then AP = sqrt(100^2 - 60^2) = 80.",
+    "Triangle OAP has area (1/2)(60)(80) = 2400, and OAPB is two such triangles, so its area is 4800."
+   ]
   },
   {
    "question_id": "EX-M-GEO04H2-0016",
@@ -10513,7 +13123,17 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+   "clone_group": "MATH-GEO-04:h2_tangent_quad",
+   "hints": [
+    "What kind of angle does a tangent make with the radius to the point of touching?",
+    "A tangent is perpendicular to the radius, so the quadrilateral splits into two right triangles.",
+    "Find the tangent length with the Pythagorean theorem, then use the area of one right triangle twice."
+   ],
+   "solution_steps": [
+    "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A.",
+    "Then AP = sqrt(10^2 - 6^2) = 8.",
+    "Triangle OAP has area (1/2)(6)(8) = 24, and OAPB is two such triangles, so its area is 48."
+   ]
   },
   {
    "question_id": "EX-M-GEO04H2-0017",
@@ -10543,7 +13163,17 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+   "clone_group": "MATH-GEO-04:h2_tangent_quad",
+   "hints": [
+    "What kind of angle does a tangent make with the radius to the point of touching?",
+    "A tangent is perpendicular to the radius, so the quadrilateral splits into two right triangles.",
+    "Find the tangent length with the Pythagorean theorem, then use the area of one right triangle twice."
+   ],
+   "solution_steps": [
+    "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A.",
+    "Then AP = sqrt(30^2 - 18^2) = 24.",
+    "Triangle OAP has area (1/2)(18)(24) = 216, and OAPB is two such triangles, so its area is 432."
+   ]
   },
   {
    "question_id": "EX-M-GEO04H2-0018",
@@ -10573,7 +13203,17 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+   "clone_group": "MATH-GEO-04:h2_tangent_quad",
+   "hints": [
+    "What kind of angle does a tangent make with the radius to the point of touching?",
+    "A tangent is perpendicular to the radius, so the quadrilateral splits into two right triangles.",
+    "Find the tangent length with the Pythagorean theorem, then use the area of one right triangle twice."
+   ],
+   "solution_steps": [
+    "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A.",
+    "Then AP = sqrt(15^2 - 9^2) = 12.",
+    "Triangle OAP has area (1/2)(9)(12) = 54, and OAPB is two such triangles, so its area is 108."
+   ]
   },
   {
    "question_id": "EX-M-GEO04H2-0019",
@@ -10603,7 +13243,17 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+   "clone_group": "MATH-GEO-04:h2_tangent_quad",
+   "hints": [
+    "What kind of angle does a tangent make with the radius to the point of touching?",
+    "A tangent is perpendicular to the radius, so the quadrilateral splits into two right triangles.",
+    "Find the tangent length with the Pythagorean theorem, then use the area of one right triangle twice."
+   ],
+   "solution_steps": [
+    "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A.",
+    "Then AP = sqrt(60^2 - 36^2) = 48.",
+    "Triangle OAP has area (1/2)(36)(48) = 864, and OAPB is two such triangles, so its area is 1728."
+   ]
   },
   {
    "question_id": "EX-M-GEO04H2-0020",
@@ -10633,7 +13283,17 @@
     "key_verified_by": "sympy",
     "difficulty_basis": "author"
    },
-   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+   "clone_group": "MATH-GEO-04:h2_tangent_quad",
+   "hints": [
+    "What kind of angle does a tangent make with the radius to the point of touching?",
+    "A tangent is perpendicular to the radius, so the quadrilateral splits into two right triangles.",
+    "Find the tangent length with the Pythagorean theorem, then use the area of one right triangle twice."
+   ],
+   "solution_steps": [
+    "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A.",
+    "Then AP = sqrt(50^2 - 30^2) = 40.",
+    "Triangle OAP has area (1/2)(30)(40) = 600, and OAPB is two such triangles, so its area is 1200."
+   ]
   }
  ]
 }

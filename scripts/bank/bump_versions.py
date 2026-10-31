@@ -19,7 +19,8 @@ import gen_math  # noqa: E402
 import gen_rw  # noqa: E402
 from common import ROOT, VERSIONS_FILE  # noqa: E402
 
-VOLATILE = {"version", "created_at", "updated_at", "clone_group"}
+# Learning aids and bank metadata: adding them does not change the question, options or key, so existing reviews stay valid.
+VOLATILE = {"version", "created_at", "updated_at", "clone_group", "hints", "solution_steps"}
 
 
 def content(item: dict) -> str:

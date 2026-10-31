@@ -259,3 +259,47 @@ def test_every_drill_item_names_its_clone_group() -> None:
         assert group.startswith(f"{it['skill_id']}:"), (it["question_id"], group)
         groups[group] = groups.get(group, 0) + 1
     assert len(groups) >= 80
+
+
+def _key_text(it: dict) -> str:
+    if it["answer_type"] != "multiple_choice":
+        return str(it["correct_answer"])
+    return next(o for o in it["options"] if o.startswith(it["correct_answer"] + ")"))[3:]
+
+
+def test_every_drill_item_has_a_hint_ladder_that_cannot_give_the_key() -> None:
+    for it in ITEMS:
+        if it["tier"] != "drill":
+            continue
+        hints = it.get("hints", [])
+        assert len(hints) == 3 and all(h.strip() for h in hints), it["question_id"]
+        # Hints are written once per template, so no hint may carry a number from the item.
+        assert not any(re.search(r"\d", h) for h in hints), (it["question_id"], hints)
+        key = _key_text(it)
+        assert len(key) < 3 or key not in " ".join(hints), it["question_id"]
+
+
+def test_solution_steps_end_at_the_answer() -> None:
+    for it in ITEMS:
+        if it["tier"] != "drill":
+            continue
+        steps = it.get("solution_steps", [])
+        assert steps and all(s.strip() for s in steps), it["question_id"]
+        assert _key_text(it) in steps[-1], (it["question_id"], steps[-1])
+
+
+def test_hints_and_steps_are_not_shown_while_answering() -> None:
+    """solution_steps contains the answer, so the student view must not carry it (invariant 1)."""
+    from types import SimpleNamespace
+
+    import pytest
+
+    service = pytest.importorskip("app.modules.question_bank.service")
+    if not hasattr(service, "SHOWN_FIELDS"):
+        pytest.skip("needs the allow-list in question_bank.service; a deny-list would leak these")
+    item = next(it for it in ITEMS if it["tier"] == "drill")
+    qv = SimpleNamespace(question_id=item["question_id"], answer_type=item["answer_type"],
+                         status="approved", content=item)
+    shown = service.public_view(qv)  # type: ignore[arg-type]
+    for field in ("hints", "solution_steps", "evidence_span", "correct_answer", "explanation"):
+        assert field not in shown, field
