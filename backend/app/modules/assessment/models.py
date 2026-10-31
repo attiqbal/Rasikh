@@ -192,3 +192,43 @@ class ResponseEvent(Base):
     accepted: Mapped[bool] = mapped_column(Boolean)
     rejected_reason: Mapped[str | None] = mapped_column(String(32))
     received_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
+
+
+class PracticeSet(Base):
+    """A short set of practice questions for one student. Feedback is shown after each answer."""
+
+    __tablename__ = "assessment_practice_sets"
+    __table_args__ = (CheckConstraint("status in ('in_progress','finished')", name="status"),)
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    student_profile_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("identity_student_profiles.id", ondelete="CASCADE"), index=True
+    )
+    selection: Mapped[dict[str, Any]] = mapped_column(JSONB)  # skill/domain/section/count asked for
+    status: Mapped[str] = mapped_column(
+        String(12), default="in_progress", server_default="in_progress"
+    )
+    created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class PracticeItem(Base):
+    __tablename__ = "assessment_practice_items"
+    __table_args__ = (
+        UniqueConstraint("practice_set_id", "position"),
+        UniqueConstraint("practice_set_id", "question_version_id"),
+    )
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    practice_set_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("assessment_practice_sets.id", ondelete="CASCADE"), index=True
+    )
+    position: Mapped[int] = mapped_column(SmallInteger)
+    question_version_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("question_bank_question_versions.id"), index=True
+    )
+    answer: Mapped[str | None] = mapped_column(String(32))
+    is_correct: Mapped[bool | None] = mapped_column(Boolean)
+    time_ms: Mapped[int | None] = mapped_column(Integer)
+    answered_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    spr_normaliser_version: Mapped[str | None] = mapped_column(String(24))

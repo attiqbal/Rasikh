@@ -1,7 +1,6 @@
 """Accounts: password policy, email adapters, rate limits and the full HTTP flows."""
 
 import re
-from collections.abc import Iterator
 
 import httpx
 import pytest
@@ -9,7 +8,6 @@ from fastapi.testclient import TestClient
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
-from app.api import deps
 from app.config import Settings, get_settings
 from app.core.email import (
     ConsoleEmailSender,
@@ -90,22 +88,6 @@ def test_memory_rate_limiter_blocks_after_limit() -> None:
 
 
 # ---- HTTP flows ---------------------------------------------------------------------------
-@pytest.fixture
-def mail() -> FakeEmailSender:
-    return FakeEmailSender()
-
-
-@pytest.fixture
-def client(session: Session, mail: FakeEmailSender) -> Iterator[TestClient]:
-    limiter = MemoryRateLimiter()
-    app.dependency_overrides[deps.get_db] = lambda: session
-    app.dependency_overrides[deps.get_mailer] = lambda: mail
-    app.dependency_overrides[deps.get_limiter] = lambda: limiter
-    with TestClient(app) as c:
-        yield c
-    app.dependency_overrides.clear()
-
-
 def link_token(mail: FakeEmailSender, index: int = -1) -> str:
     match = re.search(r"token=([\w-]+)", mail.sent[index].text)
     assert match, mail.sent[index].text

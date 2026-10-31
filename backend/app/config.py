@@ -24,6 +24,11 @@ class Settings(BaseSettings):
     email_from: str = "Examutor <no-reply@mail.examutor.com>"
     postmark_server_token: str = ""  # secret: set only through the environment, never committed
 
+    # Which questions students may be served. By default only items a human has approved.
+    # A private test may set this to true to also serve drafts whose difficulty was reviewed;
+    # such items are labelled "unreviewed" in the API and must never be used for public launch.
+    serve_unreviewed_items: bool = False
+
     # Rate limiting: "memory" (single process, dev/tests) or "redis".
     rate_limit_backend: str = "memory"
 
