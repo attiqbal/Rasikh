@@ -155,3 +155,15 @@ export type Report = {
     feedback: Feedback;
   }[];
 };
+
+export type SkillLevel = "not_started" | "building" | "solid" | "mastered";
+export type SkillRow = {
+  skill_id: string;
+  name: string;
+  section: string;
+  domain: string;
+  level: SkillLevel;
+  answered: number;
+  recent_accuracy: number | null;
+};
+export type SkillMap = { skills: SkillRow[]; focus: string | null };

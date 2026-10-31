@@ -55,3 +55,33 @@ def answers_per_day(db: Session, student_id: UUID, tz: ZoneInfo,
             PracticeItem.answered_at.is_not(None), PracticeItem.answered_at >= since)
         .group_by(local_day)).all()
     return {d: int(n) for d, n in rows}
+
+
+def skill_results(db: Session, student_id: UUID) -> list[tuple[UUID, bool, datetime]]:
+    """(question version, correct?, when) for every answer that counts, oldest first.
+
+    Practice answers count as they are made; mock answers count once the mock is scored
+    (unscored pretest slots and restarted attempts are left out).
+    """
+    from app.modules.assessment.models import (
+        ModuleAttempt,
+        PracticeItem,
+        PracticeSet,
+        Response,
+    )
+
+    practice = db.execute(
+        select(PracticeItem.question_version_id, PracticeItem.is_correct,
+               PracticeItem.answered_at).join(
+            PracticeSet, PracticeSet.id == PracticeItem.practice_set_id).where(
+            PracticeSet.student_profile_id == student_id,
+            PracticeItem.is_correct.is_not(None), PracticeItem.answered_at.is_not(None))).all()
+    mocks = db.execute(
+        select(Response.question_version_id, Response.is_correct, ExamAttempt.submitted_at)
+        .join(ModuleAttempt, ModuleAttempt.id == Response.module_attempt_id)
+        .join(ExamAttempt, ExamAttempt.id == ModuleAttempt.exam_attempt_id)
+        .where(ExamAttempt.student_profile_id == student_id, ExamAttempt.status == "scored",
+               ExamAttempt.counts_in_reports.is_(True), Response.is_correct.is_not(None),
+               Response.is_pretest.is_(False), ExamAttempt.submitted_at.is_not(None))).all()
+    rows = [(v, bool(c), t) for v, c, t in [*practice, *mocks] if t is not None]
+    return sorted(rows, key=lambda r: r[2])
