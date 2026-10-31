@@ -206,7 +206,7 @@ So roughly **USD 1 to 1.50 per active add-on student per month** at those assume
 
 Each phase is a few small PRs that pass CI on their own.
 
-1. **Capture the signals** (S to M): new practice-answer fields (confidence, hint level, steps revealed, tutor used, selection reason); confidence tap in the UI; Math trap taxonomy, script-proposed mapping and the review sheet for Atif's reviewer; trap names and one-line checks for all codes.
+1. **Capture the signals** (S to M; in progress 2026-10-31: confidence, hint level used and tutor used are captured, and the Math trap mapping sheet `content/sat/review/math_trap_mapping.csv` is ready for review; trap names and checks shipped with the Traps section, `TRAPS_AND_PITFALLS.md`): new practice-answer fields (confidence, hint level, steps revealed, tutor used, selection reason); confidence tap in the UI; Math trap taxonomy, script-proposed mapping and the review sheet for Atif's reviewer; trap names and one-line checks for all codes.
 2. **Show the fingerprint** (M): `trap-profile-v1`, `pacing-v1`, `calibration-v1` in `learner_intelligence`; "How you get things wrong" screen; trap-aware explanations (J); mistake journal (N).
 3. **Practise against it** (M): spot-the-trap mode (L); `path-v1` next-question engine with twins and reason codes (E); one review queue `review-v1` (F); personal Daily 10 (G); starting check (B).
 4. **Plan to the date** (M): optional test date and weekly minutes; `plan-v1` study plan with weekly re-plan (H); session and weekly recaps (Q).

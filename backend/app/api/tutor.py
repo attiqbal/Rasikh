@@ -92,6 +92,8 @@ def ask_tutor(
                                settings.ai_tutor_daily_cap)
         reply = gateway.ask(student_id, qv.id, _context(qv, answer), body.mode, body.level,
                             body.message)
+        practice.record_help(who.user, set_id, position,
+                             hint_level=body.level if body.mode == "hint" else 0, tutor=True)
         return 200, {"reply": reply.text, "source": reply.source, "outcome": reply.outcome,
                      "prompt_version": reply.prompt_version}
 
@@ -126,5 +128,6 @@ def get_hint(
     if answer is not None:
         raise HTTPException(409, "Hints are for questions you have not answered yet.")
     ctx = _context(qv, None)
+    practice.record_help(who.user, set_id, position, hint_level=level)
     return {"level": level, "text": fixed_hint(ctx, level), "levels": 3,
             "source": "stored" if len(ctx.hints) >= level else "generic"}

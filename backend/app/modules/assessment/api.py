@@ -43,6 +43,7 @@ class NewSet(BaseModel):
 class AnswerIn(BaseModel):
     answer: str = Field(max_length=32)
     time_ms: int | None = Field(default=None, ge=0, le=pr.MAX_TIME_MS)
+    confidence: str | None = Field(default=None, pattern="^(sure|think|guess)$")
 
 
 @router.post("/students/{student_id}/practice-sets", status_code=status.HTTP_201_CREATED)
@@ -103,7 +104,8 @@ def get_set(set_id: UUID, who: Me, practice: Practice) -> dict[str, Any]:
 def answer(set_id: UUID, position: int, body: AnswerIn, who: Me,
            practice: Practice) -> dict[str, Any]:
     try:
-        return practice.answer(who.user, set_id, position, body.answer, body.time_ms)
+        return practice.answer(who.user, set_id, position, body.answer, body.time_ms,
+                               body.confidence)
     except NotFound as exc:
         raise HTTPException(404, "Not found") from exc
     except pr.AlreadyAnswered as exc:

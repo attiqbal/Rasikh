@@ -32,6 +32,7 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
   const [shownAt, setShownAt] = useState(() => Date.now());
   const [revealed, setRevealed] = useState(1);
   const [busy, setBusy] = useState(false);
+  const [confidence, setConfidence] = useState<Confidence | null>(null);
   const [safety, setSafety] = useState<{ position: number; kind: "trap" | "routine"; card: TrapCard } | null>(null);
 
   useEffect(() => {
@@ -70,14 +71,14 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
     try {
       const r = await put<{ correct: boolean; your_answer: string; feedback: PracticeItem["feedback"] }>(
         `/practice-sets/${id}/items/${item.position}`,
-        { answer: draft, time_ms: Date.now() - shownAt },
+        { answer: draft, time_ms: Date.now() - shownAt, ...(confidence ? { confidence } : {}) },
       );
       setRevealed(1);
       setSet({
         ...set,
         items: set.items.map((i) =>
           i.position === item.position
-            ? { ...i, answered: true, your_answer: r.your_answer, correct: r.correct, feedback: r.feedback }
+            ? { ...i, answered: true, your_answer: r.your_answer, correct: r.correct, confidence, feedback: r.feedback }
             : i,
         ),
       });
@@ -86,7 +87,7 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
     } finally {
       setBusy(false);
     }
-  }, [set, item, draft, busy, id, shownAt]);
+  }, [set, item, draft, busy, id, shownAt, confidence]);
 
   const next = useCallback(async () => {
     if (!set) return;
@@ -95,6 +96,7 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
     } else {
       setIndex(index + 1);
       setDraft("");
+      setConfidence(null);
       setRevealed(1);
       setShownAt(Date.now());
     }
@@ -155,6 +157,7 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
       ) : (
         <SprInput value={item.answered ? (item.your_answer ?? "") : draft} disabled={item.answered} onChange={setDraft} />
       )}
+      {!item.answered && draft && <ConfidencePicker value={confidence} onPick={setConfidence} />}
       <ErrorNote message={error} />
       {item.answered && (
         <Card className="animate-rise flex flex-col gap-3">
@@ -169,6 +172,12 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
               </>
             )}
           </p>
+          {!item.correct && item.confidence === "sure" && (
+            <p className="rounded-sm bg-accent px-3 py-2 text-sm font-medium text-accent-foreground">
+              You were sure about this one, so it is worth a second look. Mistakes we feel sure about
+              are the ones that stick best once we see why.
+            </p>
+          )}
           {!item.correct && safety?.position === item.position && (
             <SafetyCard
               card={safety.card}
@@ -201,6 +210,35 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
           Tip: press A to D to choose and Enter to continue.
         </p>
       </div>
+    </div>
+  );
+}
+
+type Confidence = "sure" | "think" | "guess";
+const CONFIDENCE: { value: Confidence; label: string }[] = [
+  { value: "sure", label: "Sure" },
+  { value: "think", label: "Think so" },
+  { value: "guess", label: "Guessing" },
+];
+
+// Optional one-tap confidence before checking. A study aid only: it never changes marking.
+function ConfidencePicker({ value, onPick }: { value: Confidence | null; onPick: (c: Confidence | null) => void }) {
+  return (
+    <div role="group" aria-label="How sure are you? (optional)" className="flex flex-wrap items-center gap-2">
+      <span className="text-sm text-muted-foreground">How sure are you?</span>
+      {CONFIDENCE.map((c) => (
+        <button
+          key={c.value}
+          type="button"
+          aria-pressed={value === c.value}
+          onClick={() => onPick(value === c.value ? null : c.value)}
+          className={`min-h-11 rounded-full border px-4 text-sm font-semibold ${
+            value === c.value ? "border-primary bg-primary text-primary-foreground" : "border-border"
+          }`}
+        >
+          {c.label}
+        </button>
+      ))}
     </div>
   );
 }

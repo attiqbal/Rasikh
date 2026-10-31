@@ -19,7 +19,21 @@ from tests.test_accounts import sign_in, signup
 from tests.test_practice import consented_student, new_set
 
 HIDDEN_BEFORE_ANSWER = ("correct_answer", "distractor", "explanation", "menus", "results")
-HIDDEN_BEFORE_NAMING = ("distractor", "explanation", "results", "feedback", "\"trap\"")
+HIDDEN_BEFORE_NAMING = ("distractor", "explanation", "results", "feedback", "trap")
+
+
+def _keys(value: object) -> set[str]:
+    if isinstance(value, dict):
+        return set(value) | {k for v in value.values() for k in _keys(v)}
+    if isinstance(value, list):
+        return {k for v in value for k in _keys(v)}
+    return set()
+
+
+def _leaks(payload: object, names: tuple[str, ...]) -> bool:
+    """True if a hidden field appears in any JSON key. Keys, not text, so a passage that happens
+    to say "results" or "explanation" does not fail the test."""
+    return any(key.startswith(name) for key in _keys(payload) for name in names)
 
 
 def _rw_bank(session: Session) -> None:
@@ -72,7 +86,7 @@ def test_a_round_hides_the_key_then_the_traps_until_each_step(
     assert r.status_code == 201, r.text
     rnd = r.json()
     blob = json.dumps(rnd)
-    assert not any(word in blob for word in HIDDEN_BEFORE_ANSWER), blob
+    assert not _leaks(rnd, HIDDEN_BEFORE_ANSWER), blob
     assert rnd["question"]["stem"] and rnd["method_version"] == "spot-trap-v1"
     assert _start(client, sid, csrf).json()["id"] == rnd["id"]  # same key, same round
 
@@ -82,7 +96,7 @@ def test_a_round_hides_the_key_then_the_traps_until_each_step(
                      headers=csrf).json()
     assert got["correct"] is False and got["correct_answer"] == key
     assert set(got["menus"]) == set("ABCD") - {key}
-    assert not any(word in json.dumps(got) for word in HIDDEN_BEFORE_NAMING)
+    assert not _leaks(got, HIDDEN_BEFORE_NAMING)
     # first answer is final; the same answer again is fine
     assert client.put(f"/api/v1/spot-trap/{rnd['id']}/answer", json={"answer": wrong},
                       headers=csrf).status_code == 200
