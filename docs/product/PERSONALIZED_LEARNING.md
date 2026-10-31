@@ -216,12 +216,15 @@ Each phase is a few small PRs that pass CI on their own.
 
 Phases 1 to 4 need no AI provider, so they can start now. Content is again the long pole: Math trap mapping review, R&W twins, per-trap checks, teach-back rubrics and step answers all need writing and review like questions.
 
-## 10. Decisions needed from Atif
+## 10. Decisions
 
-1. **Math trap codes**: approve the approach (script proposes a code per rationale pattern, a person reviews 142 patterns) and the roughly 12 codes in 4.1 A.
-2. **Test date and weekly minutes**: OK to ask for these two optional inputs for the study plan? (Recommended yes: they are about study, not the student, and can be skipped.)
-3. **Goals**: show practice goals only ("solid in 20 of 30 skills"), not a target SAT score. (Recommended.)
-4. **Hint discount in mastery** (`mastery-v2`): count an answer reached after a level 3 hint as half evidence. This changes a versioned method, so it needs your approval. (Recommended yes.)
+### Approved by Atif (2026-10-31)
+1. **Math trap codes**: a script proposes a code per rationale pattern and a person reviews the 142 patterns, using the roughly 12 codes in 4.1 A.
+2. **Test date and weekly minutes**: the study plan may ask for these two optional inputs.
+3. **Goals**: practice goals only ("solid in 20 of 30 skills"), never a target SAT score.
+4. **Hint discount in mastery** (`mastery-v2`): an answer reached after a level 3 hint counts as half evidence.
+
+### Still open
 5. **Default tutor mode**: Coach (Socratic) by default with "just show me" after two hints. (Recommended.)
 6. **Teach-back**: part of the AI add-on only, opt-in, about once per session. (Recommended.)
 7. **Start order**: begin with phases 1 to 3 now, before choosing an AI provider. (Recommended.)
