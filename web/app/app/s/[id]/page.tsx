@@ -107,6 +107,16 @@ export default function StudentHome({ params }: { params: Promise<{ id: string }
         </a>
       </Card>
       <Card className="flex flex-col gap-3">
+        <h2 className="font-display text-xl font-bold">Traps and pitfalls</h2>
+        <p className="text-sm text-muted-foreground">
+          See which tricky answers catch {student.nickname} most, learn the check for each, and
+          play Spot the trap.
+        </p>
+        <a href={`/app/s/${id}/traps`} className="inline-flex min-h-11 items-center justify-center rounded-md border border-border bg-card px-5 font-semibold">
+          Open my traps
+        </a>
+      </Card>
+      <Card className="flex flex-col gap-3">
         <h2 className="font-display text-xl font-bold">Flashcards</h2>
         <p className="text-sm text-muted-foreground">
           Questions {student.nickname} missed, spaced out so they stick.

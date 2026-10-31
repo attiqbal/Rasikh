@@ -167,3 +167,71 @@ export type SkillRow = {
   recent_accuracy: number | null;
 };
 export type SkillMap = { skills: SkillRow[]; focus: string | null };
+
+// ---- traps and pitfalls ----------------------------------------------------------------------
+
+export type TrapSummary = {
+  code: string;
+  kind: "trap" | "routine";
+  section: "reading_writing" | "math";
+  family: string;
+  family_name: string;
+  name: string;
+  one_liner: string;
+  quick_check: string;
+  unreviewed: boolean;
+  version: number;
+};
+export type TrapExample = {
+  text: string;
+  question: string;
+  trap_choice: string;
+  better_choice: string;
+  why: string;
+};
+export type TrapPage = TrapSummary & {
+  definition: string;
+  how_it_fools_you: string;
+  checklist: string[];
+  examples: TrapExample[];
+  skills: string[];
+};
+export type TrapCard = {
+  code: string;
+  name: string;
+  one_liner: string;
+  quick_check: string;
+  checklist: string[];
+  unreviewed: boolean;
+};
+export type MyTrapRow = {
+  code: string;
+  name: string | null;
+  has_page: boolean;
+  offered: number;
+  caught: number;
+  spot_asked: number;
+  spot_named: number;
+};
+export type MyTraps = {
+  method_version: string;
+  min_caught: number;
+  top: string[];
+  traps: MyTrapRow[];
+  misses_with_traps: number;
+};
+export type SpotRound = {
+  id: string;
+  method_version: string;
+  question: Question;
+  answered: boolean;
+  named: boolean;
+  your_answer?: string;
+  correct?: boolean;
+  correct_answer?: string;
+  menus?: Record<string, { code: string; name: string }[]>;
+  spotted?: number;
+  out_of?: number;
+  results?: Record<string, { guess: string | null; code: string; right: boolean; trap?: TrapCard }>;
+  feedback?: Feedback;
+};

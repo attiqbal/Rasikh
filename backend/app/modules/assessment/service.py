@@ -85,3 +85,17 @@ def skill_results(db: Session, student_id: UUID) -> list[tuple[UUID, bool, datet
                Response.is_pretest.is_(False), ExamAttempt.submitted_at.is_not(None))).all()
     rows = [(v, bool(c), t) for v, c, t in [*practice, *mocks] if t is not None]
     return sorted(rows, key=lambda r: r[2])
+
+
+def practice_choices(db: Session, student_id: UUID) -> list[tuple[UUID, str, bool]]:
+    """(question version, chosen answer, correct?) for every answered practice question."""
+    from app.modules.assessment.models import PracticeItem, PracticeSet
+
+    rows = db.execute(
+        select(PracticeItem.question_version_id, PracticeItem.answer, PracticeItem.is_correct)
+        .join(PracticeSet, PracticeSet.id == PracticeItem.practice_set_id)
+        .where(PracticeSet.student_profile_id == student_id,
+               PracticeItem.answered_at.is_not(None), PracticeItem.answer.is_not(None),
+               PracticeItem.is_correct.is_not(None))
+        .order_by(PracticeItem.answered_at)).all()
+    return [(v, str(a), bool(c)) for v, a, c in rows]

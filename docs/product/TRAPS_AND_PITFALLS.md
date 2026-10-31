@@ -80,7 +80,14 @@ A change after approval bumps `version`, so the library can later record which v
 | Draft content | Library pages and bank items stay hidden from students until approved. |
 | Personal data | "Traps that catch me" is an inference about a minor: shown only to the student's own account, computed from existing answers, deleted with the account, never sent to the AI provider as a profile. |
 
-## 7. Later
+## 7. Methods (versioned, invariant 3)
+
+- `spot-trap-v1`: one point per wrong option whose trap the student names correctly, out of three. Each option offers four trap names: the true one and three decoys from Reading and Writing, same family first, shuffled when the round starts and stored on the round. Only items whose three wrong options all carry a trap code with a visible page are used. The version is stored on every round.
+- `trap-profile-v1`: from the student's practice answers, each trap code on a wrong option counts as offered once per answered question, and as caught when the student chose that option. Top traps need at least 3 catches. Recomputed on request, nothing stored. Spot the trap results are shown beside it but not mixed in.
+
+Neither feeds a score, routing or mastery.
+
+## 8. Later
 
 - Math trap tagging (separate task, see section 2), then Math items in Spot the trap and Math-specific safety cards.
 - Short video clips per trap from the video series (PERSONALIZED_LEARNING 4.4 O).
