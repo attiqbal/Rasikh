@@ -116,3 +116,16 @@
 .animate-float { animation: float 6s ease-in-out infinite; }
 
 .pb-safe { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+
+/* Practice feedback: short and earned. Reduced-motion users get none (rule above). */
+@keyframes pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.animate-pop { animation: pop 320ms ease-out both; }
+@keyframes rise {
+  from { transform: translateY(8px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.animate-rise { animation: rise 240ms ease-out both; }

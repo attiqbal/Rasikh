@@ -13,10 +13,12 @@ from app.config import Settings
 from app.modules.question_bank.models import Question, QuestionVersion
 
 SERVABLE = ("approved", "published")
-# Fields a student may see before answering. The key, accepted answers, explanation, rationales
-# and validation notes stay on the server until the answer is in (invariant 1).
-HIDDEN_FIELDS = {"correct_answer", "accepted_answers", "explanation", "distractor_rationales",
-                 "validation_results", "author", "provenance", "copyright_declaration"}
+# Fields a student may see before answering. This is an allowlist: any field added to an item
+# later (hints, steps, evidence spans, trap types, notes) stays on the server until a view is
+# written that releases it on purpose. The key, accepted answers, explanation and rationales are
+# released only after the answer is in (invariant 1).
+SHOWN_FIELDS = ("stimulus", "stem", "options", "figure", "section", "domain", "skill_id",
+                "calculator_allowed", "estimated_time_seconds", "passage_id")
 
 
 @dataclass(frozen=True)
@@ -146,7 +148,7 @@ def get_version(db: Session, version_id: UUID) -> QuestionVersion | None:
 
 def public_view(qv: QuestionVersion) -> dict[str, Any]:
     """What the student sees while answering."""
-    shown = {k: v for k, v in qv.content.items() if k not in HIDDEN_FIELDS}
+    shown = {k: qv.content[k] for k in SHOWN_FIELDS if k in qv.content}
     return {"question_id": qv.question_id, "answer_type": qv.answer_type,
             "unreviewed": is_unreviewed(qv), **shown}
 
@@ -161,8 +163,19 @@ def accepted_answers(qv: QuestionVersion) -> list[str]:
 
 def feedback_view(qv: QuestionVersion) -> dict[str, Any]:
     """Shown only after the answer is saved."""
-    return {"correct_answer": answer_key(qv), "explanation": qv.content.get("explanation"),
-            "distractor_rationales": qv.content.get("distractor_rationales")}
+    out = {"correct_answer": answer_key(qv), "explanation": qv.content.get("explanation"),
+           "distractor_rationales": qv.content.get("distractor_rationales")}
+    if steps := stored_list(qv, "solution_steps", 12):
+        out["solution_steps"] = list(steps)
+    return out
+
+
+def stored_list(qv: QuestionVersion, field: str, limit: int) -> tuple[str, ...]:
+    """A list of short strings from an item (hints, solution steps); anything else is ignored."""
+    raw = qv.content.get(field)
+    if not isinstance(raw, list):
+        return ()
+    return tuple(x.strip() for x in raw[:limit] if isinstance(x, str) and x.strip())
 
 
 def skill_and_domain(db: Session, qv: QuestionVersion) -> tuple[str, str]:

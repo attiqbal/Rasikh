@@ -6,7 +6,7 @@ consent and ownership (identity), the paid add-on (entitlements), no help during
 from typing import Annotated, Any
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Request
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
@@ -23,7 +23,7 @@ from app.config import Settings, get_settings
 from app.core import entitlements, idempotency
 from app.core.ratelimit import RateLimiter
 from app.modules.ai_gateway.provider import build_provider
-from app.modules.ai_gateway.tutor import GroundedContext, TutorGateway
+from app.modules.ai_gateway.tutor import GroundedContext, TutorGateway, fixed_hint
 from app.modules.assessment import practice as pr
 from app.modules.assessment.api import get_practice
 from app.modules.assessment.service import has_active_mock
@@ -57,7 +57,7 @@ def _context(qv: Any, answer: str | None) -> GroundedContext:
         stem=str(content.get("stem", "")), stimulus=content.get("stimulus"),
         options=[str(o) for o in content.get("options") or []], correct_answer=key,
         explanation=str(content.get("explanation") or ""), student_answer=answer,
-        matches_key=matches)
+        matches_key=matches, hints=qb.stored_list(qv, "hints", 3))
 
 
 @router.post("/practice-sets/{set_id}/items/{position}/tutor")
@@ -103,3 +103,28 @@ def ask_tutor(
         raise HTTPException(409, "This Idempotency-Key was used for a different request.") from exc
     return payload
 
+
+
+@router.get("/practice-sets/{set_id}/items/{position}/hint")
+def get_hint(
+    set_id: UUID, position: int, who: Me,
+    practice: Annotated[pr.PracticeService, Depends(get_practice)],
+    db: Annotated[Session, Depends(get_db)],
+    identity: Annotated[IdentityService, Depends(get_identity)],
+    level: Annotated[int, Query(ge=1, le=3)] = 1,
+) -> dict[str, Any]:
+    """Stored, human-written hints: no AI, no extra consent, never the answer."""
+    try:
+        pset, qv, answer = practice.item_for_help(who.user, set_id, position)
+    except NotFound as exc:
+        raise HTTPException(404, "Not found") from exc
+    student_id = pset.student_profile_id
+    if not identity.has_consent(student_id, "guardian_consent"):
+        raise HTTPException(403, "A guardian must confirm consent first.")
+    if has_active_mock(db, student_id):
+        raise HTTPException(409, "Hints are off during a mock exam.")
+    if answer is not None:
+        raise HTTPException(409, "Hints are for questions you have not answered yet.")
+    ctx = _context(qv, None)
+    return {"level": level, "text": fixed_hint(ctx, level), "levels": 3,
+            "source": "stored" if len(ctx.hints) >= level else "generic"}

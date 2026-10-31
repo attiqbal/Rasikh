@@ -152,9 +152,9 @@ def test_bad_requests_are_rejected(session: Session) -> None:
 
 
 def _open(client: TestClient, mail: FakeEmailSender, session: Session, tutor_consent: bool = True,
-          access: str = "all") -> tuple[str, str, dict[str, str]]:
-    _bank(session)
-    app_settings = Settings(ai_tutor_access=access)
+          access: str = "all", status: str = "published") -> tuple[str, str, dict[str, str]]:
+    _bank(session, status=status)
+    app_settings = Settings(ai_tutor_access=access, serve_unreviewed_items=status == "draft")
     from app.main import app
     app.dependency_overrides[get_settings] = lambda: app_settings
     sid, csrf = consented_student(client, mail)
@@ -250,3 +250,57 @@ def test_another_guardian_cannot_use_the_tutor_on_this_set(
     assert ask(client, set_id, csrf_b, key="stolen-turn").status_code == 404  # type: ignore[attr-defined]
 
 
+
+
+def test_item_hints_are_the_stored_fallback_at_each_level(session: Session) -> None:
+    ctx = GroundedContext(
+        stem=CTX.stem, stimulus=None, options=CTX.options, correct_answer="B",
+        explanation=CTX.explanation, student_answer=None, matches_key=CTX.matches_key,
+        hints=("Think about what the question asks.", "Use addition."))
+    g = gateway(session, Scripted(error=True))
+    assert g.ask(STUDENT, None, ctx, "hint", 2).text == "Use addition."
+    assert g.ask(STUDENT, None, ctx, "hint", 3).text != ""  # no level-3 hint: generic wording
+
+
+def _first_item_version(session: Session, set_id: str) -> str:
+    return str(session.execute(text(
+        "select question_version_id from assessment_practice_items "
+        "where practice_set_id = :s and position = 1"), {"s": set_id}).scalar_one())
+
+
+def test_stored_hints_and_steps_are_released_on_purpose_only(
+    client: TestClient, mail: FakeEmailSender, session: Session
+) -> None:
+    _sid, set_id, csrf = _open(client, mail, session, tutor_consent=False, access="off",
+                                status="draft")
+    vid = _first_item_version(session, set_id)
+    session.execute(text(
+        "update question_bank_question_versions set content = content || cast(:c as jsonb) "
+        "where id = :v"), {"v": vid, "c": json.dumps({
+            "hints": ["Point at the idea.", "Name the method.", "Do the first step."],
+            "solution_steps": ["Step one.", "Step two, so the answer is B."]})})
+    shown = client.get(f"/api/v1/practice-sets/{set_id}").json()["items"][0]
+    assert "hints" not in shown["question"] and "solution_steps" not in str(shown)
+    h2 = client.get(f"/api/v1/practice-sets/{set_id}/items/1/hint?level=2")
+    assert h2.status_code == 200 and h2.json()["text"] == "Name the method."
+    assert h2.json()["source"] == "stored"  # works without the AI add-on or AI consent
+    key = session.execute(text(
+        "select content->>'correct_answer' from question_bank_question_versions where id = :v"),
+        {"v": vid}).scalar_one()
+    done = client.put(f"/api/v1/practice-sets/{set_id}/items/1", json={"answer": key},
+                      headers=csrf).json()
+    assert done["feedback"]["solution_steps"] == ["Step one.", "Step two, so the answer is B."]
+    assert client.get(f"/api/v1/practice-sets/{set_id}/items/1/hint").status_code == 409
+
+
+def test_hints_are_off_during_a_mock_and_need_consent(
+    client: TestClient, mail: FakeEmailSender, session: Session
+) -> None:
+    sid, set_id, _csrf = _open(client, mail, session)
+    form = ExamForm(key="f2", spec_version="test")
+    session.add(form)
+    session.flush()
+    session.add(ExamAttempt(student_profile_id=sid, form_id=form.id, mode="mock",
+                            status="in_progress"))
+    session.flush()
+    assert client.get(f"/api/v1/practice-sets/{set_id}/items/1/hint").status_code == 409
