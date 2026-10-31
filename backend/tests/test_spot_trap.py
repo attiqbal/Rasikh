@@ -1,7 +1,6 @@
 """Spot the trap and "traps that catch me": answers and trap codes stay hidden until each step is
 answered, both steps are final and idempotent, ownership is checked, no rounds during a mock."""
 
-import json
 import random
 from collections.abc import Iterator
 from typing import Any
@@ -19,7 +18,16 @@ from tests.test_accounts import sign_in, signup
 from tests.test_practice import consented_student, new_set
 
 HIDDEN_BEFORE_ANSWER = ("correct_answer", "distractor", "explanation", "menus", "results")
-HIDDEN_BEFORE_NAMING = ("distractor", "explanation", "results", "feedback", "\"trap\"")
+HIDDEN_BEFORE_NAMING = ("distractor", "explanation", "results", "feedback", "trap")
+
+
+def _keys(node: Any) -> set[str]:
+    """Every JSON key in a payload (passage text may contain words like "explanation")."""
+    if isinstance(node, dict):
+        return set(node) | {k for v in node.values() for k in _keys(v)}
+    if isinstance(node, list):
+        return {k for v in node for k in _keys(v)}
+    return set()
 
 
 def _rw_bank(session: Session) -> None:
@@ -71,8 +79,7 @@ def test_a_round_hides_the_key_then_the_traps_until_each_step(
     r = _start(client, sid, csrf)
     assert r.status_code == 201, r.text
     rnd = r.json()
-    blob = json.dumps(rnd)
-    assert not any(word in blob for word in HIDDEN_BEFORE_ANSWER), blob
+    assert not _keys(rnd) & set(HIDDEN_BEFORE_ANSWER), rnd
     assert rnd["question"]["stem"] and rnd["method_version"] == "spot-trap-v1"
     assert _start(client, sid, csrf).json()["id"] == rnd["id"]  # same key, same round
 
@@ -82,7 +89,7 @@ def test_a_round_hides_the_key_then_the_traps_until_each_step(
                      headers=csrf).json()
     assert got["correct"] is False and got["correct_answer"] == key
     assert set(got["menus"]) == set("ABCD") - {key}
-    assert not any(word in json.dumps(got) for word in HIDDEN_BEFORE_NAMING)
+    assert not _keys(got) & set(HIDDEN_BEFORE_NAMING), got
     # first answer is final; the same answer again is fine
     assert client.put(f"/api/v1/spot-trap/{rnd['id']}/answer", json={"answer": wrong},
                       headers=csrf).status_code == 200
