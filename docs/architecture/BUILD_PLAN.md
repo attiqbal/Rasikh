@@ -123,6 +123,30 @@ Principle (invariant 1): the tutor **explains and coaches; it never decides** an
 
 **Build order**: gateway interface with a stub provider and the fallback path ships with the practice engine (PR 4), including consent flag and exam-active check and tests; the practice UI (PR 7) adds the hint and explain buttons; a real provider is switched on only after a provider is chosen, a data processing agreement is signed, and the golden set passes.
 
+## 3C. Study notebook (NotebookLM-style) - design
+
+Request (Atif, 2026-10-31): "make something like NotebookLM". Reading chosen: a **source-grounded study notebook**. As I understand NotebookLM from general knowledge (not checked against Google's pages), you give it sources, it answers only from them with citations, and it can turn them into study guides, flashcards, quizzes and audio overviews. For Examutor that becomes a notebook per student whose sources are content we own, so every answer can be traced and nothing unlicensed is involved.
+
+**Sources (v1, all Examutor-owned)**: approved question explanations and distractor rationales; skill notes and lessons written and reviewed by us (none exist yet, they are a content task); transcripts of the lecture videos (`docs/product/AI_LECTURE_VIDEOS.md`) once they exist; and the student's own results (their mistakes log built from practice and mocks). The ebook PDFs in the project folder have an unknown owner and licence, so they are not sources until Atif confirms rights.
+
+**What the student can do**
+1. **Ask**: questions answered only from the notebook's sources, each claim with a citation that links to the source passage. If the sources do not cover it, the answer says so instead of guessing.
+2. **Study guide** for a skill, assembled from the skill's notes and the student's own misses.
+3. **Flashcards and quiz** from missed questions. A quiz is a practice set, so correctness is decided by the server, never by the AI (invariant 1).
+4. **Mistakes notebook** that fills itself: each wrong answer adds the question, the student's choice, why it was wrong and the matching skill note.
+5. **Audio overview** (later): a short spoken summary using the same voice pipeline as the lecture videos, from approved text only.
+
+**How it works**
+- Sources are cut into chunks and indexed for retrieval. Use PostgreSQL with pgvector so there is no new service to run (to be checked against the chosen host).
+- Retrieval returns chunk ids; the answer must cite chunk ids; a verifier checks every cited id exists, every quoted span appears in that chunk, and that numbers or answer keys it states match the stored ones. If any check fails, or retrieval confidence is low, the student gets the cited source passages and a short "not found in your sources" message instead.
+- Everything goes through `ai_gateway` (which cannot import scoring, assessment or billing). Tables, owned by a new `notebook` module: `notebook_notebooks`, `notebook_sources`, `notebook_chunks`, `notebook_messages`.
+- Same gates as the tutor: guardian consent for the AI feature, the paid add-on entitlement, off during any mock exam, per-student turn caps and a global budget, fallback to plain text sources when the AI is off or over budget.
+- Data sent to the provider: the student's question and the retrieved source chunks (our own content), a random session id, nothing that identifies the student. Embedding our own sources sends no student data at all.
+
+**Student uploads (not in v1)**: NotebookLM's headline feature is uploading your own documents. For a service used by minors that brings copyright risk (students will upload College Board PDFs), personal data inside uploads (names, schools), and prompt-injection text hidden in files. If wanted later: typed or pasted text notes first, private to the student, size-capped, scanned for emails and phone numbers, never used for training, deleted with the account, and a clear "do not upload copyrighted test content" notice. Full PDF upload only after a lawyer reviews it. **Decision needed from Atif.**
+
+**Build order**: after the tutor gateway (PR 4b), because it reuses the gateway, consent checks and budget caps. The first slice is the mistakes notebook and Ask over approved explanations (all content we already have). Skill notes are the long pole and need writing and review.
+
 ## 4. Decisions
 
 ### Decided by Atif (2026-10-30)
