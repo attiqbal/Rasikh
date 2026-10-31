@@ -1,0 +1,334 @@
+"use client";
+
+import { use, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Bookmark, CalculatorIcon, Eye, EyeOff, WifiOff } from "lucide-react";
+import { ApiError, get, post, type ExamQuestion, type ExamState } from "@/lib/api";
+import { enqueue, flush, readQueue } from "@/lib/outbox";
+import { Calculator } from "@/components/exam/calculator";
+import { Choices, QuestionBody, SprInput } from "@/components/question-view";
+import { Button, ErrorNote } from "@/components/ui";
+
+const NAMES = { reading_writing: "Reading and Writing", math: "Math" } as const;
+const pad = (n: number) => String(n).padStart(2, "0");
+function clock(ms: number) {
+  const s = Math.max(0, Math.ceil(ms / 1000));
+  return `${Math.floor(s / 60)}:${pad(s % 60)}`;
+}
+
+export default function ExamRun({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = use(params);
+  const [state, setState] = useState<ExamState | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [offset, setOffset] = useState(0); // server time minus browser time, in ms
+  const [now, setNow] = useState(() => Date.now());
+  const [online, setOnline] = useState(true);
+  const [pending, setPending] = useState(0);
+
+  const load = useCallback(async () => {
+    try {
+      const s = await get<ExamState>(`/exams/${id}`);
+      setOffset(new Date(s.server_now).getTime() - Date.now());
+      setState(s);
+      setOnline(true);
+    } catch (e) {
+      if (e instanceof ApiError) setError(e.message);
+      else setOnline(false);
+    }
+  }, [id]);
+
+  const sync = useCallback(async () => {
+    const r = await flush(id);
+    setOnline(!r.offline);
+    setPending(readQueue(id).length);
+    if (!r.offline) await load();
+  }, [id, load]);
+
+  useEffect(() => {
+    void sync();
+    const tick = setInterval(() => setNow(Date.now()), 500);
+    const poll = setInterval(() => void sync(), 15000);
+    const back = () => void sync();
+    window.addEventListener("online", back);
+    window.addEventListener("focus", back);
+    return () => {
+      clearInterval(tick);
+      clearInterval(poll);
+      window.removeEventListener("online", back);
+      window.removeEventListener("focus", back);
+    };
+  }, [sync]);
+
+  const serverNow = now + offset;
+
+  // When a deadline passes the server moves the exam on by itself; ask it what happened.
+  const deadline = state?.module ? new Date(state.module.deadline_at).getTime() : null;
+  const breakEnd = state?.break_deadline_at ? new Date(state.break_deadline_at).getTime() : null;
+  const due = deadline ?? breakEnd;
+  const asked = useRef<number | null>(null);
+  useEffect(() => {
+    if (due && serverNow > due + 2500 && asked.current !== due) {
+      asked.current = due;
+      void sync();
+    }
+  }, [due, serverNow, sync]);
+
+  useEffect(() => {
+    if (state && (state.status === "scored" || state.status === "submitted")) {
+      window.location.href = `/app/exam/${id}/report`;
+    }
+  }, [state, id]);
+
+  if (error && !state) return <ErrorNote message={error} />;
+  if (!state) return <p className="p-6">Loading…</p>;
+  if (state.status === "break") {
+    return <Break state={state} serverNow={serverNow} onChange={setState} id={id} />;
+  }
+  if (state.status === "interrupted") {
+    return <p className="p-6">This exam was restarted. <a className="underline" href="/app">Back home</a></p>;
+  }
+  if (!state.module) return <p className="p-6">Loading…</p>;
+  return (
+    <Module
+      key={`${state.module.section}-${state.module.module_no}`}
+      id={id}
+      state={state}
+      serverNow={serverNow}
+      online={online}
+      pending={pending}
+      onState={setState}
+      onQueued={sync}
+    />
+  );
+}
+
+function Break({ state, serverNow, onChange, id }: { state: ExamState; serverNow: number; onChange: (s: ExamState) => void; id: string }) {
+  const end = new Date(state.break_deadline_at!).getTime();
+  const left = end - serverNow;
+  const [error, setError] = useState<string | null>(null);
+  const mock = state.mode === "mock";
+  async function begin() {
+    try {
+      onChange(await post<ExamState>(`/exams/${id}/math/begin`));
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message : "Could not start Math yet.");
+    }
+  }
+  return (
+    <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-5 px-4 text-center">
+      <h1 className="text-2xl font-bold">Break</h1>
+      <p className="text-5xl font-bold tabular-nums" aria-live="off">{left > 0 ? clock(left) : "0:00"}</p>
+      <p>
+        {left > 0
+          ? "Stretch, drink some water, rest your eyes. Math starts when the break ends and you press the button."
+          : "Break is over. Press the button when you are ready. Math starts by itself a few minutes after the break ends."}
+      </p>
+      <ErrorNote message={error} />
+      {(left <= 0 || !mock) && (
+        <Button onClick={begin}>{left > 0 ? "End break early and begin Math" : "Begin Math"}</Button>
+      )}
+      {!mock && left > 0 && (
+        <p className="text-sm text-muted-foreground">
+          On the real SAT nobody can end the scheduled break early. This is practice mode.
+        </p>
+      )}
+    </main>
+  );
+}
+
+function Module({ id, state, serverNow, online, pending, onState, onQueued }: {
+  id: string; state: ExamState; serverNow: number; online: boolean; pending: number;
+  onState: (s: ExamState) => void; onQueued: () => Promise<void>;
+}) {
+  const mod = state.module!;
+  // Changes made while offline (or before a reload) are still in the outbox: show them again.
+  const [questions, setQuestions] = useState<ExamQuestion[]>(() => {
+    const queued = readQueue(id).filter((p) => p.body.section === mod.section && p.body.module_no === mod.module_no);
+    return mod.questions.map((x) => {
+      const p = queued.find((c) => c.position === x.position && c.body.revision > x.revision);
+      return p ? { ...x, answer: p.body.answer, flagged: p.body.flagged, eliminated: p.body.eliminated, revision: p.body.revision } : x;
+    });
+  });
+  const [index, setIndex] = useState(0);
+  const [view, setView] = useState<"question" | "menu" | "review">("question");
+  const [hideTimer, setHideTimer] = useState(false);
+  const [calc, setCalc] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [confirm, setConfirm] = useState(false);
+  const shown = useRef(Date.now());
+  const left = new Date(mod.deadline_at).getTime() - serverNow;
+  const q = questions[index];
+  const alert5 = left <= 5 * 60 * 1000 && left > 0;
+
+  const change = useCallback((patch: Partial<ExamQuestion>) => {
+    const cur = questions[index];
+    const merged = { ...cur, ...patch, revision: cur.revision + 1 };
+    setQuestions(questions.map((x, i) => (i === index ? merged : x)));
+    enqueue({
+      exam: id,
+      position: merged.position,
+      body: {
+        section: mod.section,
+        module_no: mod.module_no,
+        answer: merged.answer,
+        revision: merged.revision,
+        flagged: merged.flagged,
+        eliminated: merged.eliminated,
+        dwell_ms: Date.now() - shown.current,
+      },
+    });
+    void onQueued();
+  }, [id, index, questions, mod.section, mod.module_no, onQueued]);
+
+  const go = (i: number) => {
+    shown.current = Date.now();
+    setIndex(i);
+    setView("question");
+  };
+
+  async function finish() {
+    setError(null);
+    await flush(id); // make sure every answer is on the server first
+    try {
+      onState(await post<ExamState>(`/exams/${id}/modules/finish`, { section: mod.section, module_no: mod.module_no }));
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message : "Could not finish. Check your connection.");
+    }
+  }
+  async function restart() {
+    if (!window.confirm("Start this mock again from the beginning? This attempt will not count.")) return;
+    try {
+      const s = await post<ExamState>(`/exams/${id}/restart`);
+      window.location.href = `/app/exam/${s.id}`;
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message : "Could not restart.");
+    }
+  }
+
+  const answered = useMemo(() => questions.filter((x) => x.answer).length, [questions]);
+
+  return (
+    <div className="flex min-h-dvh flex-col bg-background text-foreground">
+      <header className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-border bg-card px-3 py-2">
+        <div>
+          <p className="text-sm font-semibold">{NAMES[mod.section]}, Module {mod.module_no}</p>
+          <p className="text-xs text-muted-foreground">{state.label}</p>
+        </div>
+        <div className="flex items-center gap-1">
+          {!online && <span className="flex items-center gap-1 text-sm text-warning"><WifiOff aria-hidden className="size-4" />Offline{pending ? `: ${pending} saved here` : ""}</span>}
+          <button onClick={() => setHideTimer(!hideTimer)} aria-label={hideTimer ? "Show timer" : "Hide timer"} className="grid min-h-11 min-w-11 place-items-center">
+            {hideTimer && !alert5 ? <Eye aria-hidden /> : <EyeOff aria-hidden />}
+          </button>
+          {(!hideTimer || alert5) && (
+            <span className={`min-w-14 text-lg font-bold tabular-nums ${alert5 ? "text-warning" : ""}`} role="timer" aria-live="off">
+              {clock(left)}
+            </span>
+          )}
+          {mod.section === "math" && (
+            <button onClick={() => setCalc(!calc)} aria-label="Calculator" aria-pressed={calc} className="grid min-h-11 min-w-11 place-items-center">
+              <CalculatorIcon aria-hidden />
+            </button>
+          )}
+        </div>
+      </header>
+      {alert5 && <p role="status" className="bg-muted px-3 py-1 text-center text-sm">5 minutes remaining.</p>}
+      {calc && <Calculator onClose={() => setCalc(false)} />}
+
+      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-5">
+        {view === "question" && q && (
+          <div className="flex flex-col gap-5">
+            <div className="flex items-center justify-between">
+              <p className="font-semibold">Question {q.position} of {questions.length}</p>
+              <button
+                onClick={() => change({ flagged: !q.flagged })}
+                aria-pressed={q.flagged}
+                className="flex min-h-11 items-center gap-1 rounded-md border border-border px-3 text-sm font-semibold"
+              >
+                <Bookmark aria-hidden className={`size-4 ${q.flagged ? "fill-current" : ""}`} />
+                {q.flagged ? "Marked for review" : "Mark for review"}
+              </button>
+            </div>
+            <QuestionBody q={q.question} />
+            {q.question.answer_type === "multiple_choice" ? (
+              <Choices
+                options={q.question.options ?? []}
+                value={q.answer}
+                eliminated={q.eliminated}
+                onPick={(l) => change({ answer: l })}
+                onEliminate={(l) =>
+                  change({ eliminated: q.eliminated.includes(l) ? q.eliminated.filter((e) => e !== l) : [...q.eliminated, l] })
+                }
+              />
+            ) : (
+              <SprInput value={q.answer ?? ""} onChange={(v) => change({ answer: v || null })} />
+            )}
+          </div>
+        )}
+        {view === "menu" && (
+          <Grid questions={questions} current={index} onPick={go} />
+        )}
+        {view === "review" && (
+          <div className="flex flex-col gap-4">
+            <h1 className="font-display text-2xl font-bold">Review your answers</h1>
+            <p>{answered} of {questions.length} answered. You cannot come back to this module after you finish it.</p>
+            <Grid questions={questions} current={-1} onPick={go} />
+            {!confirm ? (
+              <Button onClick={() => setConfirm(true)}>Finish module</Button>
+            ) : (
+              <div className="flex flex-col gap-3 rounded-md border border-border p-4">
+                <p>Finish now with {clock(left)} left? You will not be able to return.</p>
+                {state.mode === "mock" && (
+                  <p className="text-sm text-muted-foreground">
+                    On the real SAT you cannot end a module before the timer runs out. Examutor
+                    lets you, so you can move faster through practice.
+                  </p>
+                )}
+                <Button onClick={finish}>Yes, finish</Button>
+                <Button variant="ghost" onClick={() => setConfirm(false)}>Keep working</Button>
+              </div>
+            )}
+          </div>
+        )}
+        <ErrorNote message={error} />
+      </main>
+
+      <footer className="pb-safe sticky bottom-0 flex items-center justify-between gap-2 border-t border-border bg-card px-3 pt-2">
+        <Button variant="ghost" disabled={view !== "question" || index === 0} onClick={() => go(index - 1)}>Back</Button>
+        <button onClick={() => setView(view === "menu" ? "question" : "menu")} className="min-h-11 rounded-md bg-muted px-4 font-semibold" aria-expanded={view === "menu"}>
+          Question {q?.position} of {questions.length}
+        </button>
+        {index === questions.length - 1 && view === "question" ? (
+          <Button onClick={() => setView("review")}>Review</Button>
+        ) : (
+          <Button disabled={view !== "question"} onClick={() => go(index + 1)}>Next</Button>
+        )}
+      </footer>
+      <button onClick={restart} className="mx-auto mb-2 mt-1 text-xs text-muted-foreground underline">
+        Connection trouble? Start this mock again
+      </button>
+    </div>
+  );
+}
+
+function Grid({ questions, current, onPick }: { questions: ExamQuestion[]; current: number; onPick: (i: number) => void }) {
+  return (
+    <div>
+      <ul className="grid grid-cols-6 gap-2 sm:grid-cols-9">
+        {questions.map((x, i) => (
+          <li key={x.position}>
+            <button
+              onClick={() => onPick(i)}
+              aria-label={`Question ${x.position}, ${x.answer ? "answered" : "not answered"}${x.flagged ? ", marked for review" : ""}`}
+              className={`relative grid min-h-11 w-full place-items-center rounded-md border-2 font-semibold ${
+                x.answer ? "border-primary bg-muted" : "border-dashed border-border"
+              } ${i === current ? "ring-2 ring-ring" : ""}`}
+            >
+              {x.position}
+              {x.flagged && <Bookmark aria-hidden className="absolute -right-1 -top-1 size-4 fill-current" />}
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-3 text-sm text-muted-foreground">Solid border: answered. Dashed: not answered. Bookmark: marked for review.</p>
+    </div>
+  );
+}
