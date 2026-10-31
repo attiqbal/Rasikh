@@ -3,7 +3,13 @@
 import { useState } from "react";
 import { ApiError, newKey, post } from "@/lib/api";
 import { useMe } from "@/lib/session";
+import { StreakChip, useProgress } from "@/components/streak";
 import { Button, Card, ErrorNote, Field } from "@/components/ui";
+
+function StudentStreak({ id }: { id: string }) {
+  const p = useProgress(id);
+  return p ? <StreakChip n={p.streak.current} /> : null;
+}
 
 export default function Dashboard() {
   const { me, reload } = useMe();
@@ -34,7 +40,8 @@ export default function Dashboard() {
           <div className="flex items-center justify-between gap-3">
             <div>
               <h2 className="font-display text-xl font-bold">{s.nickname}</h2>
-              <p className="text-sm text-muted-foreground">Age {s.age_band}</p>
+              <p className="mb-1 text-sm text-muted-foreground">Age {s.age_band}</p>
+              {s.consents.guardian_consent && <StudentStreak id={s.id} />}
             </div>
             {s.consents.guardian_consent ? (
               <a href={`/app/s/${s.id}`} className="inline-flex min-h-11 items-center rounded-md bg-primary px-5 font-semibold text-primary-foreground">

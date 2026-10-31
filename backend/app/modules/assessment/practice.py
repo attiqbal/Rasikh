@@ -7,7 +7,7 @@ belongs to one student and is reachable only by that student's owners (inv. 7).
 
 import random
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from typing import Any
 from uuid import UUID
 
@@ -49,7 +49,7 @@ class PracticeService:
     rng: random.Random
 
     def create_set(self, user: User, student_id: UUID, selection: qb.Selection,
-                   count: int) -> PracticeSet:
+                   count: int, daily: date | None = None) -> PracticeSet:
         profile = self.identity.owned_profile(user, student_id)
         if not self.identity.has_consent(profile.id, "guardian_consent"):
             raise ConsentRequired
@@ -65,7 +65,8 @@ class PracticeService:
             raise NoQuestions
         pset = PracticeSet(student_profile_id=profile.id, selection={
             "section": selection.section, "domain": selection.domain,
-            "skill_id": selection.skill_id, "count": count})
+            "skill_id": selection.skill_id, "count": count,
+            **({"daily": daily.isoformat()} if daily else {})})
         self.db.add(pset)
         self.db.flush()
         for pos, qv in enumerate(versions, start=1):
@@ -73,6 +74,16 @@ class PracticeService:
                                      question_version_id=qv.id))
         self.db.flush()
         return pset
+
+    def daily_set(self, user: User, student_id: UUID, today: date, count: int) -> PracticeSet:
+        """Today's "Daily" set: the same one is returned however often it is asked for."""
+        profile = self.identity.owned_profile(user, student_id)
+        existing = self.db.scalar(select(PracticeSet).where(
+            PracticeSet.student_profile_id == profile.id,
+            PracticeSet.selection["daily"].astext == today.isoformat()))
+        if existing is not None:
+            return existing
+        return self.create_set(user, student_id, qb.Selection(), count, daily=today)
 
     def owned_set(self, user: User, set_id: UUID) -> PracticeSet:
         pset = self.db.get(PracticeSet, set_id)
