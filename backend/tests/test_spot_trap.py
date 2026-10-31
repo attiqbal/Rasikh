@@ -54,7 +54,7 @@ def _key(session: Session, round_id: str) -> str:
 def test_menus_hold_the_true_trap_and_marking_counts_matches() -> None:
     library = list(traps.load_all())
     codes = {"A": "ovr", "B": "punct", "D": "rev"}
-    menus = spot_trap.build_menus(codes, library, random.Random(1))
+    menus = spot_trap.build_menus(codes, library, random.Random(1))  # noqa: S311
     assert set(menus) == {"A", "B", "D"}
     for letter, menu in menus.items():
         assert codes[letter] in menu and len(menu) == len(set(menu)) == spot_trap.MENU_SIZE
@@ -102,7 +102,8 @@ def test_a_round_hides_the_key_then_the_traps_until_each_step(
     done = client.put(f"/api/v1/spot-trap/{rnd['id']}/traps", json={"traps": guesses},
                       headers=csrf).json()
     assert done["named"] and done["spotted"] == 2 and done["out_of"] == 3
-    assert done["results"][first]["right"] is False and done["results"][first]["code"] == true[first]
+    miss = done["results"][first]
+    assert miss["right"] is False and miss["code"] == true[first]
     assert done["results"][first]["trap"]["checklist"]
     assert done["feedback"]["correct_answer"] == key
     again = client.put(f"/api/v1/spot-trap/{rnd['id']}/traps", json={"traps": guesses},
