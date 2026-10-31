@@ -217,6 +217,8 @@ class PracticeItem(Base):
     __table_args__ = (
         UniqueConstraint("practice_set_id", "position"),
         UniqueConstraint("practice_set_id", "question_version_id"),
+        CheckConstraint("confidence in ('sure','think','guess')", name="confidence"),
+        CheckConstraint("hint_level_used between 0 and 3", name="hint_level_used"),
     )
 
     id: Mapped[uuid.UUID] = uuid_pk()
@@ -232,3 +234,7 @@ class PracticeItem(Base):
     time_ms: Mapped[int | None] = mapped_column(Integer)
     answered_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     spr_normaliser_version: Mapped[str | None] = mapped_column(String(24))
+    # Learning signals (PERSONALIZED_LEARNING 5). Study aids only: they never change correctness.
+    confidence: Mapped[str | None] = mapped_column(String(5))  # sure / think / guess, optional
+    hint_level_used: Mapped[int] = mapped_column(SmallInteger, default=0, server_default="0")
+    tutor_used: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")

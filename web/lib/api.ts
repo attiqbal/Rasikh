@@ -98,6 +98,8 @@ export type PracticeItem = {
   answered: boolean;
   your_answer?: string;
   correct?: boolean;
+  confidence?: "sure" | "think" | "guess" | null;
+  hint_level_used?: number;
   feedback?: Feedback;
 };
 export type PracticeSet = { id: string; status: string; items: PracticeItem[] };

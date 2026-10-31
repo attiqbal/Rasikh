@@ -29,3 +29,8 @@ AI tutor gateway with a stub provider (consent and add-on checks, no tutor durin
 - `GET /students/{id}/skills` lists every skill in `content/sat/blueprint/skills.json` with a level from `mastery-v1` (last 10 counted answers: not started; building; solid at 5+ answers and 70%+; mastered at 10 answers and 85%+), the number answered, and `focus`, the skill to practise next (weakest with at least 3 answers, else the first untouched one).
 - Counted answers are practice answers and answers in scored, non-restarted mocks (pretest slots excluded). The levels are a study aid and never feed scoring.
 - Web: `/app/s/{id}/skills` shows a ring per skill; tapping one starts a 10-question set in that skill.
+
+## Learning signals (2026-10-31, PERSONALIZED_LEARNING phase 1)
+- `PUT /practice-sets/{id}/items/{n}` takes an optional `confidence` (`sure`, `think` or `guess`), stored with the answer and returned with it. The app shows an optional "How sure are you?" tap once a choice is made; a confident miss gets a short "worth a second look" note.
+- Each practice item records `hint_level_used` (the highest hint level asked for before answering, stored or AI; asking again changes nothing) and `tutor_used` (any AI tutor turn on that question). Both are returned in the set view.
+- Study aids only: correctness is decided exactly as before, and none of these feed scoring, routing or `mastery-v1`. The approved `mastery-v2` (half evidence after a level 3 hint) will read `hint_level_used` in a later PR.

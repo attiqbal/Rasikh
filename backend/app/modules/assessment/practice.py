@@ -23,6 +23,7 @@ from app.modules.scoring import marking
 
 MAX_SET_SIZE = 20
 MAX_TIME_MS = 60 * 60 * 1000
+CONFIDENCE = ("sure", "think", "guess")
 
 
 class ConsentRequired(Exception):
@@ -123,13 +124,31 @@ class PracticeService:
                                      "answered": item.answered_at is not None}
             if item.answered_at is not None:
                 entry.update({"your_answer": item.answer, "correct": item.is_correct,
+                              "confidence": item.confidence,
                               "feedback": qb.feedback_view(qv)})
+            entry["hint_level_used"] = item.hint_level_used
             out.append(entry)
         return {"id": str(pset.id), "status": pset.status, "selection": pset.selection,
                 "items": out}
 
+    def record_help(self, user: User, set_id: UUID, position: int, *, hint_level: int = 0,
+                    tutor: bool = False) -> None:
+        """Note that help was used on a question (PERSONALIZED_LEARNING 5). Keeps the highest hint
+        level seen before the answer, so repeating a request changes nothing (inv. 6). Never
+        changes correctness."""
+        pset = self.owned_set(user, set_id)
+        item = self.db.scalar(select(PracticeItem).where(
+            PracticeItem.practice_set_id == pset.id, PracticeItem.position == position))
+        if item is None:
+            raise NotFound
+        if hint_level and item.answered_at is None:
+            item.hint_level_used = max(item.hint_level_used or 0, min(hint_level, 3))
+        if tutor:
+            item.tutor_used = True
+        self.db.flush()
+
     def answer(self, user: User, set_id: UUID, position: int, raw: str | None,
-               time_ms: int | None) -> dict[str, Any]:
+               time_ms: int | None, confidence: str | None = None) -> dict[str, Any]:
         pset = self.owned_set(user, set_id)
         item = self.db.scalar(select(PracticeItem).where(
             PracticeItem.practice_set_id == pset.id, PracticeItem.position == position))
@@ -139,6 +158,8 @@ class PracticeService:
         answer = marking.normalise_answer(qv.answer_type, raw)
         if answer is None or not answer:
             raise BadAnswer("Enter an answer.")
+        if confidence is not None and confidence not in CONFIDENCE:
+            raise BadAnswer("Confidence must be sure, think or guess.")
         if item.answered_at is not None:
             if item.answer != answer:
                 raise AlreadyAnswered
@@ -158,6 +179,7 @@ class PracticeService:
         item.answered_at = datetime.now(UTC)
         item.time_ms = min(max(time_ms or 0, 0), MAX_TIME_MS) if time_ms is not None else None
         item.spr_normaliser_version = marking.SPR_NORMALISER_VERSION
+        item.confidence = confidence
         self.db.flush()
         return self._result(item, qv)
 
@@ -200,4 +222,4 @@ class PracticeService:
     @staticmethod
     def _result(item: PracticeItem, qv: Any) -> dict[str, Any]:
         return {"position": item.position, "your_answer": item.answer, "correct": item.is_correct,
-                "feedback": qb.feedback_view(qv)}
+                "confidence": item.confidence, "feedback": qb.feedback_view(qv)}
