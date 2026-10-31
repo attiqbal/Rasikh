@@ -257,3 +257,18 @@ def test_author_only_drafts_are_never_served(
     r = client.post(f"/api/v1/students/{sid}/practice-sets", json={"count": 3},
                     headers={"Idempotency-Key": KEY, **csrf})
     assert r.status_code == 404
+
+
+@pytest.mark.usefixtures("bank")
+def test_fields_added_to_items_later_stay_hidden_until_released(session: Session) -> None:
+    from sqlalchemy import select
+
+    from app.modules.question_bank import service as qb
+    from app.modules.question_bank.models import QuestionVersion
+    qv = session.scalars(select(QuestionVersion).limit(1)).one()
+    qv.content = {**qv.content, "hints": ["h1"], "steps": ["s1"], "evidence_span": "x",
+                  "trap_type": "t"}
+    view = qb.public_view(qv)
+    for hidden in ("hints", "steps", "evidence_span", "trap_type", "correct_answer", "explanation"):
+        assert hidden not in view
+    assert view["stem"]

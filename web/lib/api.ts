@@ -89,6 +89,7 @@ export type Feedback = {
   correct_answer: string;
   explanation?: string;
   distractor_rationales?: Record<string, string> | null;
+  solution_steps?: string[];
 };
 export type PracticeItem = {
   position: number;

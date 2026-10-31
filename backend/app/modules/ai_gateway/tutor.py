@@ -52,6 +52,7 @@ class GroundedContext:
     explanation: str
     student_answer: str | None
     matches_key: Callable[[str], bool]
+    hints: tuple[str, ...] = ()  # human-written ladder from the item, levels 1 to 3
 
 
 @dataclass(frozen=True)
@@ -60,6 +61,11 @@ class TutorReply:
     source: str  # "ai" or "stored"
     outcome: str  # served, fell_back, refused, capped
     prompt_version: str = PROMPT_VERSION
+
+
+def fixed_hint(ctx: GroundedContext, level: int) -> str:
+    """The item's own hint for this level when it has one, otherwise generic wording."""
+    return ctx.hints[level - 1] if len(ctx.hints) >= level else _FIXED_HINTS[level]
 
 
 def mask_personal_data(text: str) -> str:
@@ -132,7 +138,9 @@ class TutorGateway:
     # ---- helpers ----
     @staticmethod
     def _stored(ctx: GroundedContext, mode: str, level: int) -> str:
-        return ctx.explanation if mode == "explain" else _FIXED_HINTS[level]
+        if mode == "explain":
+            return ctx.explanation
+        return fixed_hint(ctx, level)
 
     @staticmethod
     def _leaks_key(reply: str, ctx: GroundedContext) -> bool:

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ApiError, newKey, post } from "@/lib/api";
+import { ApiError, get, newKey, post } from "@/lib/api";
 import { Button } from "./ui";
 
 type Reply = { reply: string; source: string; outcome: string };
@@ -24,17 +24,32 @@ export function TutorPanel({
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<string | null>(null);
 
+  // Hints before answering come from the question's own written hint ladder: no AI, no consent.
+  async function nextHint() {
+    setBusy(true);
+    setNote(null);
+    try {
+      const r = await get<{ text: string }>(`/practice-sets/${setId}/items/${position}/hint?level=${level}`);
+      setTurns((t) => [...t, { a: r.text }]);
+      setLevel((l) => l + 1);
+    } catch (e) {
+      setNote(e instanceof ApiError ? e.message : "Could not get a hint. Try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function ask(message: string) {
+    if (!answered) return nextHint();
     setBusy(true);
     setNote(null);
     try {
       const r = await post<Reply>(
         `/practice-sets/${setId}/items/${position}/tutor`,
-        { mode: answered ? "explain" : "hint", level: answered ? 1 : level, message },
+        { mode: "explain", level: 1, message },
         newKey("tutor"),
       );
       setTurns((t) => [...t, { q: message || undefined, a: r.reply }]);
-      if (!answered) setLevel((l) => Math.min(3, l + 1));
       setMsg("");
     } catch (e) {
       if (e instanceof ApiError && e.status === 403) {

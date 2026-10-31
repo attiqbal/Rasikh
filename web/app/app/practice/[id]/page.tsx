@@ -1,9 +1,10 @@
 "use client";
 
-import { use, useEffect, useState } from "react";
+import { use, useCallback, useEffect, useMemo, useState } from "react";
 import { CheckCircle2, XCircle } from "lucide-react";
 import { ApiError, get, post, put, type PracticeItem, type PracticeSet } from "@/lib/api";
 import { Choices, QuestionBody, SprInput } from "@/components/question-view";
+import { Bar, Ring } from "@/components/progress";
 import { TutorPanel } from "@/components/tutor-panel";
 import { Button, Card, ErrorNote } from "@/components/ui";
 
@@ -14,6 +15,12 @@ type Summary = {
   by_skill: Record<string, { answered: number; correct: number; total: number }>;
 };
 
+/** Explanation split into short steps the student reveals one at a time. */
+function steps(text: string): string[] {
+  const parts = text.split(/(?<=[.!?])\s+(?=[A-Z0-9(])/).map((p) => p.trim()).filter(Boolean);
+  return parts.length ? parts : [text];
+}
+
 export default function PracticeRun({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const [set, setSet] = useState<PracticeSet | null>(null);
@@ -21,8 +28,9 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
   const [draft, setDraft] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [summary, setSummary] = useState<Summary | null>(null);
-  const [started] = useState(() => Date.now());
-  const [shownAt, setShownAt] = useState(started);
+  const [shownAt, setShownAt] = useState(() => Date.now());
+  const [revealed, setRevealed] = useState(1);
+  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     get<PracticeSet>(`/practice-sets/${id}`)
@@ -34,23 +42,23 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
       .catch((e) => setError(e instanceof ApiError ? e.message : "Could not load this set."));
   }, [id]);
 
-  if (error && !set) return <ErrorNote message={error} />;
-  if (!set) return <p>Loading…</p>;
-  if (summary) return <Done summary={summary} />;
+  const item: PracticeItem | undefined = set?.items[index];
+  const last = !!set && index === set.items.length - 1;
+  const isMc = item?.question.answer_type === "multiple_choice";
 
-  const item = set.items[index];
-  const last = index === set.items.length - 1;
-
-  async function submit(answer: string) {
+  const check = useCallback(async () => {
+    if (!set || !item || item.answered || !draft || busy) return;
     setError(null);
+    setBusy(true);
     try {
       const r = await put<{ correct: boolean; your_answer: string; feedback: PracticeItem["feedback"] }>(
         `/practice-sets/${id}/items/${item.position}`,
-        { answer, time_ms: Date.now() - shownAt },
+        { answer: draft, time_ms: Date.now() - shownAt },
       );
+      setRevealed(1);
       setSet({
-        ...set!,
-        items: set!.items.map((i) =>
+        ...set,
+        items: set.items.map((i) =>
           i.position === item.position
             ? { ...i, answered: true, your_answer: r.your_answer, correct: r.correct, feedback: r.feedback }
             : i,
@@ -58,55 +66,85 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
       });
     } catch (e) {
       setError(e instanceof ApiError ? e.message : "Could not save that answer.");
+    } finally {
+      setBusy(false);
     }
-  }
-  async function next() {
+  }, [set, item, draft, busy, id, shownAt]);
+
+  const next = useCallback(async () => {
+    if (!set) return;
     if (last) {
       setSummary(await post<Summary>(`/practice-sets/${id}/finish`));
     } else {
       setIndex(index + 1);
       setDraft("");
+      setRevealed(1);
       setShownAt(Date.now());
     }
-  }
+  }, [set, last, id, index]);
+
+  // Keyboard: A to D pick a choice, Enter checks or moves on. Ignored while typing in a box.
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      const t = e.target as HTMLElement;
+      if (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || e.metaKey || e.ctrlKey) return;
+      if (!item) return;
+      const k = e.key.toUpperCase();
+      if (isMc && !item.answered && "ABCD".includes(k) && k.length === 1) setDraft(k);
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (item.answered) void next();
+        else void check();
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [item, isMc, check, next]);
+
+  // Prefer the question's own worked steps; otherwise split the written explanation.
+  const explanation = useMemo(
+    () => (item?.feedback?.solution_steps?.length ? item.feedback.solution_steps : steps(item?.feedback?.explanation ?? "")),
+    [item?.feedback],
+  );
+
+  if (error && !set) return <ErrorNote message={error} />;
+  if (!set || !item) return <p>Loading…</p>;
+  if (summary) return <Done summary={summary} studentSet={set} />;
 
   const q = item.question;
+  const answeredCount = set.items.filter((i) => i.answered).length;
   return (
     <div className="flex flex-col gap-5">
-      <p className="text-sm font-medium text-muted-foreground" aria-live="polite">
-        Question {index + 1} of {set.items.length}
-      </p>
+      <div className="flex flex-col gap-2">
+        <p className="text-sm font-medium text-muted-foreground" aria-live="polite">
+          Question {index + 1} of {set.items.length}
+        </p>
+        <Bar value={answeredCount} max={set.items.length} label="Questions answered" />
+      </div>
       {q.unreviewed && (
         <p className="rounded-sm bg-accent px-3 py-2 text-sm font-medium text-accent-foreground">
           Draft question, not yet approved by a reviewer. Private testing only.
         </p>
       )}
       <QuestionBody q={q} />
-      {q.answer_type === "multiple_choice" ? (
+      {isMc ? (
         <Choices
           options={q.options ?? []}
           value={item.answered ? (item.your_answer ?? null) : draft || null}
           disabled={item.answered}
           correct={item.answered ? item.feedback?.correct_answer : undefined}
-          onPick={(l) => (item.answered ? undefined : submit(l))}
+          onPick={(l) => setDraft(l)}
         />
       ) : (
-        <div className="flex flex-col gap-3">
-          <SprInput value={item.answered ? (item.your_answer ?? "") : draft} disabled={item.answered} onChange={setDraft} />
-          {!item.answered && (
-            <Button onClick={() => submit(draft)} disabled={!draft}>
-              Check answer
-            </Button>
-          )}
-        </div>
+        <SprInput value={item.answered ? (item.your_answer ?? "") : draft} disabled={item.answered} onChange={setDraft} />
       )}
       <ErrorNote message={error} />
       {item.answered && (
-        <Card className="flex flex-col gap-3" >
+        <Card className="animate-rise flex flex-col gap-3">
           <p className="flex items-center gap-2 font-display text-xl font-bold" role="status">
             {item.correct ? (
               <>
-                <CheckCircle2 aria-hidden className="text-success" /> Correct
+                <CheckCircle2 aria-hidden className="animate-pop text-success" /> Correct
               </>
             ) : (
               <>
@@ -114,36 +152,73 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
               </>
             )}
           </p>
-          {item.feedback?.explanation && <p className="whitespace-pre-wrap">{item.feedback.explanation}</p>}
+          {explanation.slice(0, revealed).map((line, i) => (
+            <p key={i} className="animate-rise whitespace-pre-wrap">{line}</p>
+          ))}
+          {revealed < explanation.length && (
+            <div className="flex gap-2">
+              <Button variant="ghost" onClick={() => setRevealed(revealed + 1)}>Show next step</Button>
+              <button className="min-h-11 px-2 text-sm font-semibold underline" onClick={() => setRevealed(explanation.length)}>
+                Show all
+              </button>
+            </div>
+          )}
         </Card>
       )}
       <TutorPanel key={`${item.position}-${item.answered}`} setId={id} position={item.position} answered={item.answered} />
-      {item.answered && <Button onClick={next}>{last ? "Finish" : "Next question"}</Button>}
+      <div className="sticky bottom-[4.75rem] z-10 -mx-4 bg-background/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6">
+        {item.answered ? (
+          <Button className="w-full" onClick={next}>{last ? "Finish" : "Next question"}</Button>
+        ) : (
+          <Button className="w-full" onClick={check} disabled={!draft || busy}>
+            {busy ? "Checking…" : "Check answer"}
+          </Button>
+        )}
+        <p className="mt-1 hidden text-center text-xs text-muted-foreground sm:block">
+          Tip: press A to D to choose and Enter to continue.
+        </p>
+      </div>
     </div>
   );
 }
 
-function Done({ summary }: { summary: Summary }) {
+function Done({ summary }: { summary: Summary; studentSet: PracticeSet }) {
+  const pct = summary.total ? Math.round((summary.correct / summary.total) * 100) : 0;
   return (
-    <div className="flex flex-col gap-5">
-      <h1 className="font-display text-3xl font-bold">
-        {summary.correct} of {summary.total} correct
-      </h1>
+    <div className="flex flex-col items-center gap-5 text-center">
+      <h1 className="font-display text-3xl font-bold">Set done</h1>
+      <Ring value={summary.correct} max={summary.total} size={160}>
+        <p className="font-display text-4xl font-bold tabular-nums">{pct}%</p>
+        <p className="text-sm text-muted-foreground">{summary.correct} of {summary.total}</p>
+      </Ring>
       {summary.answered < summary.total && (
         <p className="text-muted-foreground">{summary.total - summary.answered} left unanswered.</p>
       )}
-      <Card>
-        <h2 className="mb-2 font-display text-xl font-bold">By skill</h2>
-        <ul className="flex flex-col gap-1">
+      <Card className="w-full text-left">
+        <h2 className="mb-3 font-display text-xl font-bold">By skill</h2>
+        <ul className="flex flex-col gap-3">
           {Object.entries(summary.by_skill).map(([skill, v]) => (
-            <li key={skill} className="flex justify-between">
-              <span>{skill}</span>
-              <span className="tabular-nums">{v.correct}/{v.total}</span>
+            <li key={skill} className="flex flex-col gap-1">
+              <div className="flex justify-between text-sm">
+                <span>{skill}</span>
+                <span className="tabular-nums">{v.correct}/{v.total}</span>
+              </div>
+              <Bar value={v.correct} max={v.total} label={`${skill} correct`} />
             </li>
           ))}
         </ul>
       </Card>
-      <a href="/app" className="font-semibold text-primary underline">Back home</a>
+      <div className="flex w-full flex-col gap-2">
+        {summary.correct < summary.answered && (
+          <p className="text-sm text-muted-foreground">
+            Questions you missed are now flashcards, so they come back until they stick.
+          </p>
+        )}
+        <a href="/app/practice" className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-5 font-semibold text-primary-foreground">
+          Another set
+        </a>
+        <a href="/app/learn" className="font-semibold text-primary underline">Review flashcards</a>
+      </div>
     </div>
   );
 }
