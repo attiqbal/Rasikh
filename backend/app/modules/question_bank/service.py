@@ -227,3 +227,8 @@ def pick_trap_item(db: Session, settings: Settings, allowed: set[str],
             (seen if vid in already_seen else unseen).append(qv)
     pool = unseen or seen
     return rng.choice(pool) if pool else None
+
+
+def section_of(db: Session, qv: QuestionVersion) -> str:
+    q = db.get(Question, qv.question_id)
+    return q.section if q else "unknown"

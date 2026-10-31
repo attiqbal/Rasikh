@@ -11,9 +11,12 @@ from sqlalchemy.orm import Session
 from app.api.deps import Principal, check_origin, current_principal, get_db, get_identity
 from app.config import Settings, get_settings
 from app.core import idempotency
+from app.modules.assessment.practice import PracticeService
+from app.modules.assessment.service import has_active_mock
 from app.modules.identity.service import IdentityService, NotFound
 from app.modules.learn import spot_trap as st
 from app.modules.learn import trap_profile, traps
+from app.modules.question_bank import service as qb
 
 router = APIRouter(prefix="/api/v1", tags=["traps"], dependencies=[Depends(check_origin)])
 Me = Annotated[Principal, Depends(current_principal)]
@@ -118,3 +121,33 @@ def name_traps(round_id: UUID, body: TrapsIn, who: Me, spot: Spot) -> dict[str, 
         return spot.view(spot.name_traps(who.user, round_id, body.traps))
     except (NotFound, st.AlreadyDone, st.BadInput) as exc:
         raise _errors(exc) from exc
+
+
+def get_practice(db: Db, identity: Identity, settings: Cfg) -> PracticeService:
+    return PracticeService(db, identity, settings, random.Random())  # noqa: S311
+
+
+@router.get("/practice-sets/{set_id}/items/{position}/safety-card")
+def safety_card(set_id: UUID, position: int, who: Me, settings: Cfg,
+                practice: Annotated[PracticeService, Depends(get_practice)]) -> dict[str, Any]:
+    """After a missed practice question: the trap the chosen option set, else the routine.
+
+    Practice only, and none while a mock is open (no help of any kind during a mock). Before
+    the answer is in, or after a correct answer, there is no card, so nothing about the options
+    is revealed early.
+    """
+    try:
+        found = practice.answered_item(who.user, set_id, position)
+        pset = practice.owned_set(who.user, set_id)
+    except NotFound as exc:
+        raise HTTPException(404, "Not found") from exc
+    if found is None or found[2] or has_active_mock(practice.db, pset.student_profile_id):
+        return {"kind": None, "card": None}
+    qv, answer, _ = found
+    code = qb.trap_codes(qv).get(answer)
+    trap = traps.find(settings, code) if code else None
+    if trap is not None and trap.kind == "trap":
+        return {"kind": "trap", "card": traps.card(trap)}
+    routine = traps.routine_for(settings, qb.section_of(practice.db, qv))
+    return {"kind": "routine" if routine else None,
+            "card": traps.card(routine) if routine else None}

@@ -197,3 +197,72 @@ def test_traps_that_catch_me_counts_practice_misses(
     for row in mine["traps"]:
         assert row["offered"] >= row["caught"] and row["name"]
     assert all(caught[c] >= mine["min_caught"] for c in mine["top"])
+
+
+def _answer_first(client: TestClient, session: Session, sid: str, csrf: dict[str, str],
+                  right: bool, **sel: object) -> tuple[str, str | None]:
+    pset = new_set(client, sid, csrf, key=f"card-{right}-{sel}", count=1, **sel)
+    key, raw, kind = session.execute(text(
+        "select v.content->>'correct_answer', v.content->'distractor_traps', v.answer_type "
+        "from assessment_practice_items i join question_bank_question_versions v "
+        "on v.id = i.question_version_id where i.practice_set_id = :s and i.position = 1"),
+        {"s": pset["id"]}).one()
+    url = f"/api/v1/practice-sets/{pset['id']}/items/1/safety-card"
+    assert client.get(url).json() == {"kind": None, "card": None}  # nothing before answering
+    others = "ABCD" if kind == "multiple_choice" else ["0.123", "0.456"]
+    pick = key if right else next(x for x in others if x != key)
+    r = client.put(f"/api/v1/practice-sets/{pset['id']}/items/1", json={"answer": pick},
+                   headers=csrf)
+    assert r.status_code == 200 and r.json()["correct"] is right, r.text
+    return url, (raw or {}).get(pick)
+
+
+@pytest.mark.usefixtures("private_testing")
+def test_a_miss_shows_the_safety_card_for_the_chosen_trap(
+    client: TestClient, mail: FakeEmailSender, session: Session
+) -> None:
+    _rw_bank(session)
+    sid, csrf = consented_student(client, mail)
+    url, code = _answer_first(client, session, sid, csrf, right=False)
+    got = client.get(url).json()
+    assert got["kind"] == "trap" and got["card"]["code"] == code
+    assert got["card"]["checklist"] and got["card"]["quick_check"]
+    url, _ = _answer_first(client, session, sid, csrf, right=True)
+    assert client.get(url).json() == {"kind": None, "card": None}
+
+
+@pytest.mark.usefixtures("private_testing")
+def test_a_math_miss_shows_the_math_routine_and_others_cannot_see_it(
+    client: TestClient, mail: FakeEmailSender, session: Session
+) -> None:
+    from tests.test_practice import _bank
+    _bank(session)
+    sid, csrf = consented_student(client, mail)
+    url, _ = _answer_first(client, session, sid, csrf, right=False, section="math")
+    got = client.get(url).json()
+    assert got["kind"] == "routine" and got["card"]["code"] == "math-routine"
+    client.cookies.clear()
+    signup(client, mail, "b@example.com")
+    sign_in(client, "b@example.com")
+    assert client.get(url).status_code == 404
+
+
+def test_no_card_while_trap_pages_are_unreviewed(
+    client: TestClient, mail: FakeEmailSender, session: Session
+) -> None:
+    _rw_bank(session)
+    sid, csrf = consented_student(client, mail)
+    url, _ = _answer_first(client, session, sid, csrf, right=False)
+    assert client.get(url).json() == {"kind": None, "card": None}
+
+
+@pytest.mark.usefixtures("private_testing")
+def test_no_card_while_a_mock_is_open(
+    client: TestClient, mail: FakeEmailSender, session: Session, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from app.modules.learn import traps_api
+    _rw_bank(session)
+    sid, csrf = consented_student(client, mail)
+    url, _ = _answer_first(client, session, sid, csrf, right=False)
+    monkeypatch.setattr(traps_api, "has_active_mock", lambda db, student_id: True)
+    assert client.get(url).json() == {"kind": None, "card": None}

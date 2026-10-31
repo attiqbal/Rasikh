@@ -102,6 +102,18 @@ class PracticeService:
             raise NotFound
         return pset, self._version(item), item.answer if item.answered_at else None
 
+    def answered_item(self, user: User, set_id: UUID,
+                      position: int) -> tuple[Any, str, bool] | None:
+        """(question version, the student's answer, correct?) once answered, else None."""
+        pset = self.owned_set(user, set_id)
+        item = self.db.scalar(select(PracticeItem).where(
+            PracticeItem.practice_set_id == pset.id, PracticeItem.position == position))
+        if item is None:
+            raise NotFound
+        if item.answered_at is None or item.answer is None or item.is_correct is None:
+            return None
+        return self._version(item), item.answer, item.is_correct
+
     def view(self, pset: PracticeSet) -> dict[str, Any]:
         items = self._items(pset)
         out: list[dict[str, Any]] = []
