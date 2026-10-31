@@ -7,8 +7,11 @@ from __future__ import annotations
 
 import json
 import random
+import re
 from fractions import Fraction
 from pathlib import Path
+
+from math_hints import HINTS
 
 ROOT = Path(__file__).resolve().parents[2]
 SKILLS = {
@@ -152,12 +155,46 @@ class Maker:
         n = len(templates)
         attempts = 0
         while len(self.items) < target and attempts < target * 60:
-            templates[attempts % n](self)
+            template = templates[attempts % n]
+            before = len(self.items)
+            template(self)
+            for item in self.items[before:]:
+                # Items from one template are near-clones: form assembly must not draw two of them.
+                item["clone_group"] = f"{self.skill_id}:{template.__name__}"
+                item["hints"] = list(HINTS[template.__name__])
+                item["solution_steps"] = with_answer(split_steps(item["explanation"]), key_text(item))
             attempts += 1
         if len(self.items) < target:
             raise RuntimeError(f"{self.skill_id}: only {len(self.items)}/{target} unique items")
         del self.items[target:]
         return self.items
+
+
+def split_steps(explanation: str) -> list[str]:
+    """One line per sentence of the worked solution (the explanation already goes step by step)."""
+    steps = [s.strip() for s in re.split(r"(?<=[.?])\s+(?=[A-Z(])", explanation) if s.strip()]
+    if len(steps) == 1:
+        # A one-sentence explanation still has a method and a result: split at the colon or ", so".
+        parts = [p.strip() for p in re.split(r":\s+|,\s+so\s+", steps[0].rstrip(".")) if p.strip()]
+        if len(parts) > 1:
+            steps = [p[0].upper() + p[1:] + ("." if not p.endswith(".") else "") for p in parts]
+    return steps
+
+
+def key_text(item: dict) -> str:
+    """The correct answer as the student would read it (the option text for multiple choice)."""
+    if item["answer_type"] != "multiple_choice":
+        return str(item["correct_answer"])
+    option = next(o for o in item["options"] if o.startswith(item["correct_answer"] + ")"))
+    return option[3:]
+
+
+def with_answer(steps: list[str], answer: str) -> list[str]:
+    """Make sure the last step reaches the answer, adding a closing line when the explanation stops short."""
+    boundary = rf"(?<![\w/.-]){re.escape(answer)}(?![\w/])"
+    if re.search(boundary, steps[-1]):
+        return steps
+    return [*steps, f"So the answer is {answer}."]
 
 
 def write_batch(path: Path, batch: str, items: list[dict], note: str) -> None:

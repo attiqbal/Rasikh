@@ -118,6 +118,22 @@
     "passage_id": {
       "type": "string"
     },
+    "hints": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {"type": "string"},
+      "description": "Hint ladder, level 1 first: a question pointing at the idea, the method, then the first move. Never states the key. Served one level at a time on request."
+    },
+    "solution_steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string"},
+      "description": "The worked solution, one line per step, last line reaching the answer. Released only after the student has answered."
+    },
+    "clone_group": {
+      "type": "string",
+      "description": "Template that produced a drill item. Items sharing a clone_group are near-clones: a form or a short set must not contain two of them."
+    },
     "author": {
       "type": "string"
     },
