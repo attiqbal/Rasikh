@@ -87,3 +87,14 @@ def test_another_guardian_cannot_read_or_save_progress(
     assert client.get(f"/api/v1/students/{sid}/lessons/{lid}").status_code == 404
     url = f"/api/v1/students/{sid}/lessons/{lid}/progress"
     assert client.put(url, json={"furthest_block": 1}, headers=csrf).status_code in (403, 404)
+
+
+@pytest.mark.usefixtures("private_test")
+def test_no_progress_is_saved_before_guardian_consent(
+    client: TestClient, mail: FakeEmailSender
+) -> None:
+    sid, csrf = consented_student(client, mail, confirm=False)
+    lid = client.get(f"/api/v1/students/{sid}/lessons").json()["lessons"][0]["lesson_id"]
+    r = client.put(f"/api/v1/students/{sid}/lessons/{lid}/progress", json={"furthest_block": 1},
+                   headers=csrf)
+    assert r.status_code == 403

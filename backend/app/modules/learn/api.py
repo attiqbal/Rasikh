@@ -161,6 +161,9 @@ def save_lesson_progress(
         profile = identity.owned_profile(who.user, student_id)
     except NotFound as exc:
         raise HTTPException(404, "Not found") from exc
+    if not identity.has_consent(profile.id, "guardian_consent"):
+        # nothing is recorded about a student until a guardian has confirmed consent
+        raise HTTPException(403, "A guardian must confirm consent first.")
     lesson = _lesson_or_404(lesson_id, settings)
     if body.furthest_block >= len(lesson.blocks):
         raise HTTPException(422, "That block does not exist.")
