@@ -171,6 +171,7 @@ def test_no_rounds_while_a_mock_is_open(
     assert _start(client, sid, csrf).status_code == 409
 
 
+@pytest.mark.usefixtures("draft_traps")
 def test_without_reviewed_trap_pages_the_game_is_not_offered(
     client: TestClient, mail: FakeEmailSender, session: Session
 ) -> None:
@@ -261,6 +262,7 @@ def test_a_math_miss_shows_the_math_routine_and_others_cannot_see_it(
     assert client.get(url).status_code == 404
 
 
+@pytest.mark.usefixtures("draft_traps")
 def test_no_card_while_trap_pages_are_unreviewed(
     client: TestClient, mail: FakeEmailSender, session: Session
 ) -> None:

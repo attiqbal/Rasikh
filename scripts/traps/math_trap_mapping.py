@@ -37,7 +37,7 @@ RULES: list[tuple[str, str, str]] = [
     ("m-unit", r"unit|conversion|minutes", "units or conversion"),
     ("m-rule", r"\bexponents?\b|discriminant|radicand|square root|square instead|cancell|factoris|middle term"
      r"|squares|outer and inner|cross terms|constant instead of its root|miscounted the root"
-     r"|two solutions are equal|sum and the difference",
+     r"|two solutions are equal|sum and the difference|swapped the factors",
      "misused an algebra rule"),
     ("m-rule", r"outlier|spread|the mean|means\b", "misused a statistics rule"),
     ("m-asked", r"major (arc|sector)", "found the other part of the circle"),
