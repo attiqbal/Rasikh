@@ -117,7 +117,7 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
           {item.feedback?.explanation && <p className="whitespace-pre-wrap">{item.feedback.explanation}</p>}
         </Card>
       )}
-      <TutorPanel key={item.position} setId={id} position={item.position} answered={item.answered} />
+      <TutorPanel key={`${item.position}-${item.answered}`} setId={id} position={item.position} answered={item.answered} />
       {item.answered && <Button onClick={next}>{last ? "Finish" : "Next question"}</Button>}
     </div>
   );
