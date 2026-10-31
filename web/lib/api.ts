@@ -191,7 +191,10 @@ export type LessonSummary = {
   furthest_block: number;
   completed: boolean;
 };
-export type Lesson = LessonSummary & { blocks: LessonBlock[] };
+export type Lesson = LessonSummary & {
+  blocks: LessonBlock[];
+  ask: { available: boolean; reason: string | null };
+};
 
 // ---- traps and pitfalls ----------------------------------------------------------------------
 

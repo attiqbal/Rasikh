@@ -217,3 +217,9 @@ Lessons are reviewed JSON files in `content/sat/lessons/` (`app/modules/learn/le
 ### Flashcard swipe (2026-10-31)
 
 On the flashcard screen, once the answer is shown, the card can be dragged right for "I knew it" or left for "Not yet" (90 px threshold), or rated with the right and left arrow keys. The two buttons stay, so swiping is a shortcut and never the only way. Rating still goes through `POST /flashcards/{id}/review`, so scheduling (`leitner-v1`) is unchanged and server-side.
+
+### Ask-in-lesson (2026-10-31)
+
+`POST /api/v1/students/{student}/lessons/{lesson}/ask` (`block`, `message`; needs an `Idempotency-Key`) answers a question from inside a lesson. It goes through the same gateway and the same gates as the practice tutor: guardian consent, the separate `ai_tutor` consent, the paid add-on, no use during a mock exam, the shared daily cap and rate limit. The gates live in one function (`app/api/tutor_access.py`) so the two tutors cannot disagree, and the lesson detail response says whether Ask is available and why not (the web app only shows it).
+
+The model sees only the lesson notes up to the section the student is on (never a checkpoint question, never the answer key of anything), fenced student text, and its own prompt `lesson-ask-v1`, stored on every interaction with mode `lesson` and the lesson id (`context_ref`, migration 0009). If it states a value that does not appear in the notes, or the provider fails or the cap is reached, the student sees stored text instead and the interaction records why. The provider is still the offline stub, so replies quote the current section until a real provider is chosen.

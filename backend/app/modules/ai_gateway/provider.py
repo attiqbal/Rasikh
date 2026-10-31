@@ -42,6 +42,11 @@ class StubProvider:
                      3: "Write the first step of the method and see what is left to find."
                      }[request.level]
             body = {"reply": reply, "stated_answer": None}
+        elif request.mode == "lesson":
+            idx = request.user.find("CURRENT:")
+            current = request.user[idx + 8:].split("</material>", 1)[0].strip() if idx >= 0 else ""
+            body = {"reply": ("From this part of the lesson: " + current[:240]).strip(),
+                    "stated_answer": None}
         else:
             marker = "EXPLANATION:"
             idx = request.user.find(marker)

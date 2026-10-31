@@ -11,6 +11,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.deps import Principal, check_origin, current_principal, get_db, get_identity
+from app.api.tutor_access import block_reason
 from app.config import Settings, get_settings
 from app.modules.assessment.service import answers_per_day
 from app.modules.identity.service import IdentityService, NotFound
@@ -144,9 +145,11 @@ def get_lesson(
     row = db.scalar(select(LessonProgress).where(
         LessonProgress.student_profile_id == profile.id,
         LessonProgress.lesson_id == lesson.lesson_id))
+    blocked = block_reason(db, identity, settings, profile.id)
     return {**lessons.public(lesson, detail=True),
             "furthest_block": row.furthest_block if row else 0,
-            "completed": bool(row and row.completed_at)}
+            "completed": bool(row and row.completed_at),
+            "ask": {"available": blocked is None, "reason": blocked[1] if blocked else None}}
 
 
 @router.put("/students/{student_id}/lessons/{lesson_id}/progress")
