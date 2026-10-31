@@ -1,10 +1,12 @@
 """HTTP API of assessment: practice sets (the mock exam engine arrives in a later PR)."""
 
 import random
+from datetime import UTC, datetime
 from typing import Annotated, Any
 from uuid import UUID
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Response, status
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, Response, status
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
@@ -17,6 +19,7 @@ from app.modules.question_bank.service import Selection
 
 router = APIRouter(prefix="/api/v1", tags=["practice"], dependencies=[Depends(check_origin)])
 Me = Annotated[Principal, Depends(current_principal)]
+DAILY_COUNT = 10
 
 
 def get_practice(
@@ -69,6 +72,23 @@ def create_set(
         raise HTTPException(422, str(exc)) from exc
     response.status_code = code
     return payload
+
+
+@router.post("/students/{student_id}/daily-set")
+def daily_set(student_id: UUID, who: Me, practice: Practice,
+              tz: Annotated[str, Query(max_length=64)] = "UTC") -> dict[str, Any]:
+    """Today's Daily 10 for the student's local day. Asking again returns the same set."""
+    try:
+        today = datetime.now(UTC).astimezone(ZoneInfo(tz)).date()
+        return practice.view(practice.daily_set(who.user, student_id, today, DAILY_COUNT))
+    except (ZoneInfoNotFoundError, ValueError) as exc:
+        raise HTTPException(422, "Unknown time zone.") from exc
+    except NotFound as exc:
+        raise HTTPException(404, "Not found") from exc
+    except pr.ConsentRequired as exc:
+        raise HTTPException(403, "A guardian must confirm consent before practice.") from exc
+    except pr.NoQuestions as exc:
+        raise HTTPException(404, "No questions are available yet.") from exc
 
 
 @router.get("/practice-sets/{set_id}")
