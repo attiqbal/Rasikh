@@ -24,3 +24,8 @@ AI tutor gateway with a stub provider (consent and add-on checks, no tutor durin
 - `GET /students/{id}/progress?tz=` returns the streak (`streak-v1`: consecutive local days with at least one answered practice question, alive until the day ends), today's answers against the goal (10), and the last 7 days. A day is the student's local day; the browser sends its IANA time zone.
 - `POST /students/{id}/daily-set?tz=` returns today's "Daily 10" for that local day (a mixed 10-question set, marked `selection.daily`); asking again returns the same set.
 - Motivation only: nothing here feeds scoring, and none of it appears inside a mock exam. Not built: streak freezes, a changeable goal, reminders.
+
+## Skill map (2026-10-31)
+- `GET /students/{id}/skills` lists every skill in `content/sat/blueprint/skills.json` with a level from `mastery-v1` (last 10 counted answers: not started; building; solid at 5+ answers and 70%+; mastered at 10 answers and 85%+), the number answered, and `focus`, the skill to practise next (weakest with at least 3 answers, else the first untouched one).
+- Counted answers are practice answers and answers in scored, non-restarted mocks (pretest slots excluded). The levels are a study aid and never feed scoring.
+- Web: `/app/s/{id}/skills` shows a ring per skill; tapping one starts a 10-question set in that skill.

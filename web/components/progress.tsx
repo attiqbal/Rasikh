@@ -9,15 +9,15 @@ export function Bar({ value, max, label }: { value: number; max: number; label: 
   );
 }
 
-export function Ring({ value, max, size = 120, children }: { value: number; max: number; size?: number; children?: React.ReactNode }) {
-  const r = (size - 14) / 2;
+export function Ring({ value, max, size = 120, stroke = "stroke-primary", thickness = 12, children }: { value: number; max: number; size?: number; stroke?: string; thickness?: number; children?: React.ReactNode }) {
+  const r = (size - thickness - 2) / 2;
   const c = 2 * Math.PI * r;
   const frac = max ? Math.min(1, value / max) : 0;
   return (
     <div className="relative grid place-items-center" style={{ width: size, height: size }}>
       <svg width={size} height={size} role="img" aria-label={`${value} of ${max}`} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={12} className="stroke-muted" />
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={12} strokeLinecap="round" className="stroke-primary transition-[stroke-dashoffset] duration-500" strokeDasharray={c} strokeDashoffset={c * (1 - frac)} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={thickness} className="stroke-muted" />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={thickness} strokeLinecap="round" className={`${stroke} transition-[stroke-dashoffset] duration-500`} strokeDasharray={c} strokeDashoffset={c * (1 - frac)} />
       </svg>
       <div className="absolute text-center">{children}</div>
     </div>

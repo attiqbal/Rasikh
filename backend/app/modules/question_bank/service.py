@@ -181,3 +181,14 @@ def stored_list(qv: QuestionVersion, field: str, limit: int) -> tuple[str, ...]:
 def skill_and_domain(db: Session, qv: QuestionVersion) -> tuple[str, str]:
     q = db.get(Question, qv.question_id)
     return (q.skill_id, q.domain) if q else ("unknown", "unknown")
+
+
+def skills_of(db: Session, version_ids: list[UUID]) -> dict[UUID, str]:
+    """Skill id of each question version."""
+    if not version_ids:
+        return {}
+    rows = db.execute(
+        select(QuestionVersion.id, Question.skill_id)
+        .join(Question, Question.id == QuestionVersion.question_id)
+        .where(QuestionVersion.id.in_(version_ids))).all()
+    return {vid: skill for vid, skill in rows}

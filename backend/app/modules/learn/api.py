@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session
 from app.api.deps import Principal, check_origin, current_principal, get_db, get_identity
 from app.modules.assessment.service import answers_per_day
 from app.modules.identity.service import IdentityService, NotFound
-from app.modules.learn import progress
+from app.modules.learn import progress, skills
 from app.modules.learn.flashcards import FlashcardService
 
 router = APIRouter(prefix="/api/v1", tags=["learn"], dependencies=[Depends(check_origin)])
@@ -78,3 +78,16 @@ def get_progress(
     now = datetime.now(UTC)
     per_day = answers_per_day(db, profile.id, zone, now - timedelta(days=progress.WINDOW_DAYS))
     return progress.summary(per_day, now.astimezone(zone))
+
+
+@router.get("/students/{student_id}/skills")
+def get_skill_map(
+    student_id: UUID, who: Me,
+    identity: Annotated[IdentityService, Depends(get_identity)],
+    db: Annotated[Session, Depends(get_db)],
+) -> dict[str, Any]:
+    try:
+        profile = identity.owned_profile(who.user, student_id)
+    except NotFound as exc:
+        raise HTTPException(404, "Not found") from exc
+    return skills.skill_map(db, profile.id)
