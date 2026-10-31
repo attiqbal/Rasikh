@@ -141,7 +141,7 @@ The learning loop (`BUILD_PLAN.md` 3A) can later add: completion rate and drop-o
 
 ## 7. Hosting and streaming
 
-We host the files ourselves rather than on YouTube: no ads, no recommendations to other channels, no third-party tracking of minors, and access can be limited to signed-in students.
+Inside the app we host the files ourselves rather than embedding YouTube: no ads, no recommendations to other channels, no third-party tracking of minors, and access can be limited to signed-in students. A public YouTube channel for free videos is covered in section 7A.
 
 | Host | Price (vendor page, 2026-10-30) | Example: 400 min stored, 1,000 students watching 60 min/month |
 | --- | --- | --- |
@@ -149,6 +149,56 @@ We host the files ourselves rather than on YouTube: no ads, no recommendations t
 | **Bunny Stream** (cheaper at scale) | From USD 0.01/GB stored, from USD 0.005/GB delivered, free encoding, USD 1 minimum ([pricing](https://bunny.net/pricing/stream/)); the "from" prices are the lowest tier and region | About 180 GB delivered at 480p: roughly USD 1 to 10/month depending on tier and region |
 
 Cloudflare Stream bills by minute, so cost is easy to predict, and it has signed URLs and caption tracks built in. Bunny becomes much cheaper as viewing grows. The code uses a `VideoHost` interface, so switching is a config change plus an adapter. Account creation is Atif's step.
+
+## 7A. YouTube as a public channel (added 2026-10-31)
+
+Question from Atif: keep the videos on YouTube for side income and link them to the app?
+
+**Recommendation: do both, with a split.** Publish the free funnel on a public Examutor YouTube channel. Inside the app, play our own ad-free copies from our own host. The same MP4 goes to both, so there's no extra production cost.
+
+| | Public YouTube channel | In the app (our host) |
+| --- | --- | --- |
+| Which videos | 5 orientation + all concept videos (about 42, R1) | All 102, including worked examples and traps (app-only extras) |
+| Purpose | Discovery, trust, sign-ups, possible ad income later | Teaching inside the study plan, linked to practice |
+| Ads | Yes, once monetised | None |
+| Tracking | YouTube's | Only our own watch progress (lesson version, percent watched) |
+
+### Monetisation: what it takes and what to expect
+- **YouTube Partner Programme today:** 1,000 subscribers plus 4,000 watch hours in 12 months (or 10M Shorts views in 90 days). A lower tier at 500 subscribers and 3,000 hours unlocks fan funding only, not ad revenue.
+- **From 1 February 2027, new applicants** need 1,000 subscribers plus **8,000** watch hours in 12 months (or 20M Shorts views in 90 days); existing partners are unaffected ([PPC Land, 12 Aug 2026](https://ppc.land/new-youtube-creators-face-8-000-hour-bar-for-ad-revenue-from-february-2027/), reporting YouTube's announcement; confirm on YouTube's help page before relying on it). A new channel is very unlikely to qualify before that date, so plan on the 8,000-hour bar.
+- **Expect small income at first.** Ad income for a niche channel builds slowly. Treat the channel as marketing that may become a side income, not as a revenue line in the business plan.
+- **AI content rules:** AI-assisted videos can be monetised. What YouTube refuses to pay for is "inauthentic" mass-produced or repetitive content, for example videos that differ only superficially or reuse the same narration ([summary of the July 2025 update](https://www.netinfluencer.com/youtube-clarifies-july-15-policy-update-repetitious-content-rebranded-as-inauthentic-content/)). Our videos each teach different, reviewed content, which is the allowed case, but a channel of ~40 videos with one template and one AI voice is a **real review risk**. To lower it: vary the openings and the examples; publish at a steady pace, not all at once; add Shorts cut from the traps videos; and consider a human voice-over for the YouTube versions later.
+- **AI disclosure:** YouTube requires its "altered or synthetic content" label for realistic content and for synthetic versions of a real person's voice. Our animations with a stock voice are clearly not realistic, so the toggle is likely not required, but our on-screen "AI-narrated" label stays in every video, and we say "AI-narrated" in each description too.
+- **Audience setting:** our videos are for ages 13 and up, so the channel and each video are set to **"No, it's not made for kids"**. "Made for kids" is meant for children under 13 and would switch off comments and personalised ads. YouTube has its own limits on ads and features for signed-in users under 18; we don't control those.
+
+### Why the app should not just embed YouTube
+- **Ads would play inside a paid product.** If the channel is monetised, embedded videos show the same ads; YouTube says the only way to stop ads on embeds is to turn embedding off ([YouTube Help](https://support.google.com/youtube/answer/132596)). Students who pay us, many of them minors, would see ads mid-lesson.
+- **Tracking of minors.** An embed loads YouTube's player and storage on our pages. "Privacy-enhanced mode" (youtube-nocookie.com) reduces this but does not remove it; one developer found storage set before the video was played ([test write-up](https://www.stefanjudis.com/blog/the-lie-of-youtubes-privacy-enhanced-embed-mode)). That conflicts with our "no third-party tracking" promise (`BUILD_PLAN.md` 1.6) and would need adding to `docs/legal/subprocessors.md` and the cookie notice.
+- **Less control:** recommended videos from other channels, no data-saver or audio-only mode of ours, no exact link between a video and practice results, and YouTube can remove or demonetise a video at any time.
+- **What an embed would save:** hosting at about USD 5 to 65 a month at our early scale (section 7). That is small next to the costs above.
+
+If Atif still prefers embedding to save cost early on, the minimum is: privacy-enhanced embeds, click-to-load (nothing from YouTube loads until the student taps play), the channel left un-monetised, and the notices updated.
+
+### Channel structure and SEO
+- **Channel name:** "Examutor". The SAT name goes in titles and descriptions, never in the channel name or logo.
+- **Playlists** by section and domain, in curriculum order: Orientation; R&W: Information and Ideas, Craft and Structure, Expression of Ideas, Standard English Conventions; Math: Algebra, Advanced Math, Problem-Solving and Data Analysis, Geometry and Trigonometry.
+- **Titles:** describe the skill, then the context, for example "Systems of Linear Equations Explained | Digital SAT Math | Examutor". No "official", no score promises.
+- **Descriptions:** a 2-line summary; chapter timestamps (one per scene); "Practise this skill free on Examutor" plus a link; "AI-narrated. Written and checked by Examutor reviewers."; the College Board disclaimer.
+- **Captions:** upload our exact WebVTT files instead of YouTube's auto-captions, which are better for accessibility and for search.
+- **Shorts:** 30 to 60-second vertical cuts of the traps videos and "Your turn" moments. They need a vertical render (one more output setting).
+- **Comments:** many viewers will be 13 to 17. Hold comments for review or allow only approved ones until someone can moderate them.
+
+### Legal and naming caveats (not legal advice)
+- "SAT" is a College Board trademark. Using it to describe what the videos cover ("for the digital SAT") is the normal practice, together with the disclaimer already in every video. Don't use College Board or Bluebook logos, screenshots or real questions in videos or thumbnails, and don't imply endorsement ("official", "approved").
+- The channel must be owned by Atif's own Google account (or a brand account Atif controls), never by a contractor.
+- Add YouTube to the lawyer review list: privacy notice wording on links to YouTube, and AdSense tax and payment terms when the channel is monetised.
+
+### Decisions for Atif
+1. Approve the split: concept and orientation videos public on YouTube; all 102 in the app from our own host.
+2. Channel name ("Examutor" recommended) and which Google account owns it.
+3. Comment setting at launch (held for review recommended).
+4. Whether to make Shorts (needs vertical renders).
+5. Apply for monetisation when eligible: yes or no (it can wait).
 
 ## 8. Where it fits in the code and build order
 
