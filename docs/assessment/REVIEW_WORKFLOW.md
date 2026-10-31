@@ -207,3 +207,11 @@ Suggested order: (1) a 50-item calibration batch reviewed by everyone involved, 
 - The blind-solve API never returns the key or explanation before the solve is submitted.
 - A drill family with a key error in its sample cannot be accepted.
 - Every review record stores `checklist_version`.
+
+## Delegated review of 2026-10-31
+
+Atif delegated the first review of the whole bank to an AI reviewer ("check everything in detail by yourself, and
+consider it approved by me"). It approved 2,495 items, 36 trap pages and 2 lessons, held 12 items, and is **provisional**:
+no human read the items, so the two-human rule above is waived, not met. What was done, what was held back and the
+known risks are in `DELEGATED_REVIEW_2026-10-31.md`. The approved versions are listed in
+`content/sat/review/approvals.json`; any edit to an approved item needs a new version and a new review.

@@ -17,7 +17,7 @@ import math_hard as H  # noqa: E402
 import math_figures as FG  # noqa: E402
 import math_hard2 as H2  # noqa: E402
 import math_psd as P  # noqa: E402
-from common import ROOT, Maker, apply_versions, write_batch  # noqa: E402
+from common import ROOT, Maker, apply_approvals, apply_versions, write_batch  # noqa: E402
 
 PLAN = [
     ("MATH-ALG-01", "M-ALG01", A.ALG01, 90), ("MATH-ALG-02", "M-ALG02", A.ALG02, 80), ("MATH-ALG-03", "M-ALG03", A.ALG03, 70),
@@ -46,7 +46,7 @@ PLAN = [
 # the first bank was 60% typed, so about half of those items become multiple choice with generic numeric distractors.
 MC_RATE = 0.6
 NOTE = ("Drill tier: parametric items with machine-verified keys. Repetitive by design; not exam-grade. "
-        "Need human review before any student sees them.")
+        "Approved only through content/sat/review/approvals.json (delegated AI review, provisional).")
 
 
 def build(strict: bool = True) -> dict[str, list[dict]]:
@@ -65,6 +65,7 @@ def build(strict: bool = True) -> dict[str, list[dict]]:
         for it in items:
             bands.apply_band(it)
         apply_versions(items)
+        apply_approvals(items)
     return out
 
 

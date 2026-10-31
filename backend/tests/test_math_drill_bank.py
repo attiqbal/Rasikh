@@ -44,7 +44,7 @@ def test_every_item_valid_draft_and_unique() -> None:
     ids, stems = set(), set()
     for it in ITEMS:
         jsonschema.validate(it, SCHEMA)
-        assert it["status"] == "draft" and it["tier"] == "drill"
+        assert it["status"] in {"draft", "approved"} and it["tier"] == "drill"
         assert it["question_id"] not in ids
         ids.add(it["question_id"])
         key = (it.get("stimulus", ""), it["stem"], it.get("figure", {}).get("alt_text", ""))

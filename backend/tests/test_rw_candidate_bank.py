@@ -20,12 +20,12 @@ ITEMS = load("rw-candidate-*.json")
 ALL = load("*.json")
 
 
-def test_every_item_is_a_valid_unapproved_candidate() -> None:
+def test_every_item_is_a_valid_candidate() -> None:
     assert len(ITEMS) >= 250
     for it in ITEMS:
         jsonschema.validate(it, SCHEMA)
-        assert it["status"] == "draft"
-        assert it["tier"] == "exam_grade_candidate"
+        assert it["status"] in {"draft", "approved"}  # see content/sat/review/approvals.json
+        assert it["tier"] in {"exam_grade_candidate", "exam_grade"}
         assert it["section"] == "reading_writing"
         assert "independent blind solve" in it["validation_results"]["key_verified_by"]
 

@@ -103,7 +103,7 @@ def adv01_radical(m: Maker):
     n_ = sq * nn
     m.mc(4, f"Which expression is equivalent to sqrt({n_})?", f"{int(r)}sqrt({nn})",
          [(f"{sq}sqrt({nn})", "took the square instead of the square root"), (f"{int(r) * nn}sqrt({nn})", "multiplied the coefficient by the remaining factor"),
-          (f"{int(r)}sqrt({n_})", "pulled out the root but left the whole radicand"), (f"{nn}sqrt({int(r)})", "swapped the factors"),
+          (f"{nn}sqrt({int(r)})", "swapped the factors"),  # "left the whole radicand" has the same value as "took the square"
           (f"{int(r) + 1}sqrt({nn})", "miscounted the root")],
          f"{n_} = {sq} * {nn}, so sqrt({n_}) = sqrt({sq}) * sqrt({nn}) = {int(r)}sqrt({nn}).", vf=str)
 

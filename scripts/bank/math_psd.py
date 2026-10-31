@@ -176,7 +176,7 @@ def psd03_outlier(m: Maker):
          "The mean increases more than the median does",
          [("The median increases more than the mean does", "reversed the effect of a high outlier"), ("The mean and the median increase by the same amount", "treated both measures as equally sensitive to an outlier"),
           ("The median increases but the mean does not change", "forgot that adding a value always changes the mean"), ("The mean increases and the median decreases", "wrong direction for the median")],
-         f"The mean is pulled up by the high value ({fmt(Fraction(sum(base), 5))} to {fmt(Fraction(sum(both), 6))}); the median moves little ({median(base)} to {median(both)}).", vf=str, verified="computed")
+         f"The mean is pulled up by the high value ({fmt(float(Fraction(sum(base), 5)))} to {fmt(float(Fraction(sum(both), 6)))}); the median moves little ({fmt(float(median(base)))} to {fmt(float(median(both)))}).", vf=str, verified="computed")
 
 
 # ---------------- PSD-04 models / tables
@@ -210,7 +210,7 @@ def psd04_rate(m: Maker):
     r = R(m, 3, 15)
     v1 = R(m, 10, 60)
     v2 = v1 + r * (t2 - t1)
-    m.spr(3, f"The water level in a tank is {v1} cm at {t1} hours and {v2} cm at {t2} hours. What is the average rate of change of the water level, in centimeters per hour, from {t1} to {t2} hours?", r,
+    m.spr(3, f"The water level in a tank is {v1} cm at hour {t1} and {v2} cm at hour {t2}. What is the average rate of change of the water level, in centimeters per hour, from hour {t1} to hour {t2}?", r,
           f"({v2} - {v1}) / ({t2} - {t1}) = {v2 - v1}/{t2 - t1} = {r}.")
 
 

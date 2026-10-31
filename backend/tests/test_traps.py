@@ -56,7 +56,9 @@ def test_pages_are_draft_original_and_complete() -> None:
     for path in sorted(traps.TRAP_DIR.glob("*.json")):
         raw = json.loads(path.read_text())
         assert path.stem == raw["code"]
-        assert raw["status"] == "draft"  # new content stays draft until a person reviews it
+        assert raw["status"] in {"draft", "approved"}  # new pages stay draft until reviewed
+        if raw["status"] == "approved":
+            assert raw["reviewer"] and raw["review_date"] and raw["review_method"]
         assert raw["provenance"] == "original_ai_assisted"
         assert "College Board" in raw["copyright_declaration"]  # the not-copied declaration
         trap = traps.validate(raw)
@@ -82,6 +84,7 @@ def private_testing() -> Iterator[None]:
     app.dependency_overrides.pop(get_settings, None)
 
 
+@pytest.mark.usefixtures("draft_traps")
 def test_draft_pages_are_hidden_by_default(client: TestClient, mail: FakeEmailSender) -> None:
     signup(client, mail)
     sign_in(client)
@@ -89,7 +92,15 @@ def test_draft_pages_are_hidden_by_default(client: TestClient, mail: FakeEmailSe
     assert client.get("/api/v1/traps/ovr").status_code == 404
 
 
-@pytest.mark.usefixtures("private_testing")
+def test_approved_pages_are_served_by_default(client: TestClient, mail: FakeEmailSender) -> None:
+    signup(client, mail)
+    sign_in(client)
+    listed = client.get("/api/v1/traps").json()["traps"]
+    assert len(listed) == len(traps.load_all()) and not any(t["unreviewed"] for t in listed)
+    assert client.get("/api/v1/traps/ovr").status_code == 200
+
+
+@pytest.mark.usefixtures("private_testing", "draft_traps")
 def test_private_testing_serves_labelled_drafts(client: TestClient, mail: FakeEmailSender) -> None:
     assert client.get("/api/v1/traps").status_code == 401  # signed-in users only
     signup(client, mail)
