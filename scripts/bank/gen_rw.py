@@ -21,6 +21,7 @@ import rw_balance_iai2  # noqa: E402
 import rw_balance_iai3  # noqa: E402
 import rw_balance_misc  # noqa: E402
 import rw_cas1  # noqa: E402
+import rw_data  # noqa: E402
 import rw_eoi1  # noqa: E402
 import rw_errata  # noqa: E402
 import rw_evidence  # noqa: E402
@@ -61,6 +62,8 @@ def build() -> dict[str, list[dict]]:
         rw_b4.iai4(), rw_b4.iai1(), rw_b4.cas2(), rw_b4.iai2(), rw_b4.iai3(), rw_b4.cas3(),
         # longer synthesis, cross-text and inference items (after the competitor review)
         rw_long2.synthesis(), rw_long2.cross_text(), rw_long2.inference(),
+        # generated data-table items; every key is checked by a predicate over the table
+        rw_data.build(),
     ]
     out: dict[str, list[dict]] = {d: [] for d in FILES}
     for items in parts:
