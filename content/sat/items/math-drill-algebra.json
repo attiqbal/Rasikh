@@ -17879,6 +17879,1191 @@
     "No other point gives a larger value.",
     "So the answer is 126."
    ]
+  },
+  {
+   "question_id": "EX-M-ALG02F-0001",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "The graph of a line in the xy-plane is shown. Which of the following is an equation of the line?",
+   "correct_answer": "A",
+   "explanation": "The line crosses the y-axis at (0, 4), so the y-intercept is 4. Going from (0, 4) to (1, 1), x rises by 1 and y changes by -3, so the slope is -3. The equation is y = -3x + 4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" width=\"340\" height=\"300\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"300\" fill=\"#ffffff\"/><clipPath id=\"c\"><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\"/></clipPath><path d=\"M40 14V270M68.6 14V270M97.2 14V270M125.8 14V270M154.4 14V270M183 14V270M211.6 14V270M240.2 14V270M268.8 14V270M297.4 14V270M326 14V270M40 270H326M40 244.4H326M40 218.8H326M40 193.2H326M40 167.6H326M40 142H326M40 116.4H326M40 90.8H326M40 65.2H326M40 39.6H326M40 14H326\" stroke=\"#e5e7eb\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-5</text><text x=\"68.6\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-4</text><text x=\"97.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-3</text><text x=\"125.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"154.4\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-1</text><text x=\"183\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"211.6\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><text x=\"240.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"268.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><text x=\"297.4\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"326\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"35\" y=\"273.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-10</text><text x=\"35\" y=\"247.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-8</text><text x=\"35\" y=\"222.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-6</text><text x=\"35\" y=\"196.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-4</text><text x=\"35\" y=\"171.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"35\" y=\"145.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"35\" y=\"119.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"35\" y=\"94.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"35\" y=\"68.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"35\" y=\"43.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">8</text><text x=\"35\" y=\"17.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\" fill=\"none\" stroke=\"#374151\" stroke-width=\"1\"/><path d=\"M183 14V270\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M40 142H326\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"318\" y=\"137\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">x</text><text x=\"190\" y=\"28\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">y</text><g clip-path=\"url(#c)\"><path d=\"M40 -101.2L326 282.8\" stroke=\"#6d28d9\" stroke-width=\"3\" fill=\"none\"/></g><circle cx=\"183\" cy=\"90.8\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"191\" y=\"82.8\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(0, 4)</text><circle cx=\"211.6\" cy=\"129.2\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"219.6\" y=\"121.2\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(1, 1)</text></svg>",
+    "alt_text": "A line in the xy-plane passes through the points (0, 4) and (1, 1), both labelled. Gridlines are 2 units apart vertically and 1 unit apart horizontally."
+   },
+   "calculator_allowed": true,
+   "options": [
+    "A) y = -3x + 4",
+    "B) y = 3x + 4",
+    "C) y = -3x - 4",
+    "D) y = 4x - 3"
+   ],
+   "distractor_rationales": {
+    "B": "used the right intercept but the wrong sign for the slope",
+    "C": "used the right slope but the wrong sign for the intercept",
+    "D": "swapped the slope and the y-intercept"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:fig_equation_of_line",
+   "hints": [
+    "Where does the line cross the y-axis, and how far does y move when x goes up by one?",
+    "Read the y-intercept and the slope from the two labelled points, then write the equation in slope-intercept form.",
+    "Subtract the y-values of the two labelled points to get the slope, and use the point on the y-axis for the constant."
+   ],
+   "solution_steps": [
+    "The line crosses the y-axis at (0, 4), so the y-intercept is 4.",
+    "Going from (0, 4) to (1, 1), x rises by 1 and y changes by -3, so the slope is -3.",
+    "The equation is y = -3x + 4."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG02F-0002",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "The graph of a line in the xy-plane is shown. Which of the following is an equation of the line?",
+   "correct_answer": "C",
+   "explanation": "The line crosses the y-axis at (0, -2), so the y-intercept is -2. Going from (0, -2) to (1, -3), x rises by 1 and y changes by -1, so the slope is -1. The equation is y = -x - 2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" width=\"340\" height=\"300\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"300\" fill=\"#ffffff\"/><clipPath id=\"c\"><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\"/></clipPath><path d=\"M40 14V270M68.6 14V270M97.2 14V270M125.8 14V270M154.4 14V270M183 14V270M211.6 14V270M240.2 14V270M268.8 14V270M297.4 14V270M326 14V270M40 270H326M40 244.4H326M40 218.8H326M40 193.2H326M40 167.6H326M40 142H326M40 116.4H326M40 90.8H326M40 65.2H326M40 39.6H326M40 14H326\" stroke=\"#e5e7eb\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-5</text><text x=\"68.6\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-4</text><text x=\"97.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-3</text><text x=\"125.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"154.4\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-1</text><text x=\"183\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"211.6\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><text x=\"240.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"268.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><text x=\"297.4\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"326\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"35\" y=\"273.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-10</text><text x=\"35\" y=\"247.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-8</text><text x=\"35\" y=\"222.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-6</text><text x=\"35\" y=\"196.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-4</text><text x=\"35\" y=\"171.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"35\" y=\"145.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"35\" y=\"119.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"35\" y=\"94.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"35\" y=\"68.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"35\" y=\"43.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">8</text><text x=\"35\" y=\"17.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\" fill=\"none\" stroke=\"#374151\" stroke-width=\"1\"/><path d=\"M183 14V270\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M40 142H326\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"318\" y=\"137\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">x</text><text x=\"190\" y=\"28\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">y</text><g clip-path=\"url(#c)\"><path d=\"M40 103.6L326 231.6\" stroke=\"#6d28d9\" stroke-width=\"3\" fill=\"none\"/></g><circle cx=\"183\" cy=\"167.6\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"191\" y=\"159.6\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(0, -2)</text><circle cx=\"211.6\" cy=\"180.4\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"219.6\" y=\"172.4\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(1, -3)</text></svg>",
+    "alt_text": "A line in the xy-plane passes through the points (0, -2) and (1, -3), both labelled. Gridlines are 2 units apart vertically and 1 unit apart horizontally."
+   },
+   "calculator_allowed": true,
+   "options": [
+    "A) y = x - 2",
+    "B) y = -x + 2",
+    "C) y = -x - 2",
+    "D) y = -2x - 1"
+   ],
+   "distractor_rationales": {
+    "A": "used the right intercept but the wrong sign for the slope",
+    "B": "used the right slope but the wrong sign for the intercept",
+    "D": "swapped the slope and the y-intercept"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:fig_equation_of_line",
+   "hints": [
+    "Where does the line cross the y-axis, and how far does y move when x goes up by one?",
+    "Read the y-intercept and the slope from the two labelled points, then write the equation in slope-intercept form.",
+    "Subtract the y-values of the two labelled points to get the slope, and use the point on the y-axis for the constant."
+   ],
+   "solution_steps": [
+    "The line crosses the y-axis at (0, -2), so the y-intercept is -2.",
+    "Going from (0, -2) to (1, -3), x rises by 1 and y changes by -1, so the slope is -1.",
+    "The equation is y = -x - 2."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG02F-0003",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "The graph of a line in the xy-plane is shown. Which of the following is an equation of the line?",
+   "correct_answer": "A",
+   "explanation": "The line crosses the y-axis at (0, 1), so the y-intercept is 1. Going from (0, 1) to (1, 0), x rises by 1 and y changes by -1, so the slope is -1. The equation is y = -x + 1.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" width=\"340\" height=\"300\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"300\" fill=\"#ffffff\"/><clipPath id=\"c\"><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\"/></clipPath><path d=\"M40 14V270M68.6 14V270M97.2 14V270M125.8 14V270M154.4 14V270M183 14V270M211.6 14V270M240.2 14V270M268.8 14V270M297.4 14V270M326 14V270M40 270H326M40 244.4H326M40 218.8H326M40 193.2H326M40 167.6H326M40 142H326M40 116.4H326M40 90.8H326M40 65.2H326M40 39.6H326M40 14H326\" stroke=\"#e5e7eb\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-5</text><text x=\"68.6\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-4</text><text x=\"97.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-3</text><text x=\"125.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"154.4\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-1</text><text x=\"183\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"211.6\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><text x=\"240.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"268.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><text x=\"297.4\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"326\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"35\" y=\"273.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-10</text><text x=\"35\" y=\"247.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-8</text><text x=\"35\" y=\"222.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-6</text><text x=\"35\" y=\"196.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-4</text><text x=\"35\" y=\"171.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"35\" y=\"145.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"35\" y=\"119.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"35\" y=\"94.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"35\" y=\"68.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"35\" y=\"43.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">8</text><text x=\"35\" y=\"17.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\" fill=\"none\" stroke=\"#374151\" stroke-width=\"1\"/><path d=\"M183 14V270\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M40 142H326\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"318\" y=\"137\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">x</text><text x=\"190\" y=\"28\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">y</text><g clip-path=\"url(#c)\"><path d=\"M40 65.2L326 193.2\" stroke=\"#6d28d9\" stroke-width=\"3\" fill=\"none\"/></g><circle cx=\"183\" cy=\"129.2\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"191\" y=\"121.2\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(0, 1)</text><circle cx=\"211.6\" cy=\"142\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"219.6\" y=\"134\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(1, 0)</text></svg>",
+    "alt_text": "A line in the xy-plane passes through the points (0, 1) and (1, 0), both labelled. Gridlines are 2 units apart vertically and 1 unit apart horizontally."
+   },
+   "calculator_allowed": true,
+   "options": [
+    "A) y = -x + 1",
+    "B) y = x + 1",
+    "C) y = -x - 1",
+    "D) y = x - 1"
+   ],
+   "distractor_rationales": {
+    "B": "used the right intercept but the wrong sign for the slope",
+    "C": "used the right slope but the wrong sign for the intercept",
+    "D": "swapped the slope and the y-intercept"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:fig_equation_of_line",
+   "hints": [
+    "Where does the line cross the y-axis, and how far does y move when x goes up by one?",
+    "Read the y-intercept and the slope from the two labelled points, then write the equation in slope-intercept form.",
+    "Subtract the y-values of the two labelled points to get the slope, and use the point on the y-axis for the constant."
+   ],
+   "solution_steps": [
+    "The line crosses the y-axis at (0, 1), so the y-intercept is 1.",
+    "Going from (0, 1) to (1, 0), x rises by 1 and y changes by -1, so the slope is -1.",
+    "The equation is y = -x + 1."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG02F-0004",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "The graph of a line in the xy-plane is shown. Which of the following is an equation of the line?",
+   "correct_answer": "C",
+   "explanation": "The line crosses the y-axis at (0, 4), so the y-intercept is 4. Going from (0, 4) to (1, 3), x rises by 1 and y changes by -1, so the slope is -1. The equation is y = -x + 4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" width=\"340\" height=\"300\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"300\" fill=\"#ffffff\"/><clipPath id=\"c\"><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\"/></clipPath><path d=\"M40 14V270M68.6 14V270M97.2 14V270M125.8 14V270M154.4 14V270M183 14V270M211.6 14V270M240.2 14V270M268.8 14V270M297.4 14V270M326 14V270M40 270H326M40 244.4H326M40 218.8H326M40 193.2H326M40 167.6H326M40 142H326M40 116.4H326M40 90.8H326M40 65.2H326M40 39.6H326M40 14H326\" stroke=\"#e5e7eb\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-5</text><text x=\"68.6\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-4</text><text x=\"97.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-3</text><text x=\"125.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"154.4\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-1</text><text x=\"183\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"211.6\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><text x=\"240.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"268.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><text x=\"297.4\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"326\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"35\" y=\"273.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-10</text><text x=\"35\" y=\"247.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-8</text><text x=\"35\" y=\"222.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-6</text><text x=\"35\" y=\"196.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-4</text><text x=\"35\" y=\"171.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"35\" y=\"145.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"35\" y=\"119.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"35\" y=\"94.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"35\" y=\"68.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"35\" y=\"43.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">8</text><text x=\"35\" y=\"17.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\" fill=\"none\" stroke=\"#374151\" stroke-width=\"1\"/><path d=\"M183 14V270\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M40 142H326\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"318\" y=\"137\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">x</text><text x=\"190\" y=\"28\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">y</text><g clip-path=\"url(#c)\"><path d=\"M40 26.8L326 154.8\" stroke=\"#6d28d9\" stroke-width=\"3\" fill=\"none\"/></g><circle cx=\"183\" cy=\"90.8\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"191\" y=\"82.8\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(0, 4)</text><circle cx=\"211.6\" cy=\"103.6\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"219.6\" y=\"95.6\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(1, 3)</text></svg>",
+    "alt_text": "A line in the xy-plane passes through the points (0, 4) and (1, 3), both labelled. Gridlines are 2 units apart vertically and 1 unit apart horizontally."
+   },
+   "calculator_allowed": true,
+   "options": [
+    "A) y = x + 4",
+    "B) y = -x - 4",
+    "C) y = -x + 4",
+    "D) y = 4x - 1"
+   ],
+   "distractor_rationales": {
+    "A": "used the right intercept but the wrong sign for the slope",
+    "B": "used the right slope but the wrong sign for the intercept",
+    "D": "swapped the slope and the y-intercept"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:fig_equation_of_line",
+   "hints": [
+    "Where does the line cross the y-axis, and how far does y move when x goes up by one?",
+    "Read the y-intercept and the slope from the two labelled points, then write the equation in slope-intercept form.",
+    "Subtract the y-values of the two labelled points to get the slope, and use the point on the y-axis for the constant."
+   ],
+   "solution_steps": [
+    "The line crosses the y-axis at (0, 4), so the y-intercept is 4.",
+    "Going from (0, 4) to (1, 3), x rises by 1 and y changes by -1, so the slope is -1.",
+    "The equation is y = -x + 4."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG02F-0005",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "The graph of a line in the xy-plane is shown. Which of the following is an equation of the line?",
+   "correct_answer": "C",
+   "explanation": "The line crosses the y-axis at (0, 2), so the y-intercept is 2. Going from (0, 2) to (1, -2), x rises by 1 and y changes by -4, so the slope is -4. The equation is y = -4x + 2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" width=\"340\" height=\"300\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"300\" fill=\"#ffffff\"/><clipPath id=\"c\"><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\"/></clipPath><path d=\"M40 14V270M68.6 14V270M97.2 14V270M125.8 14V270M154.4 14V270M183 14V270M211.6 14V270M240.2 14V270M268.8 14V270M297.4 14V270M326 14V270M40 270H326M40 244.4H326M40 218.8H326M40 193.2H326M40 167.6H326M40 142H326M40 116.4H326M40 90.8H326M40 65.2H326M40 39.6H326M40 14H326\" stroke=\"#e5e7eb\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-5</text><text x=\"68.6\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-4</text><text x=\"97.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-3</text><text x=\"125.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"154.4\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-1</text><text x=\"183\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"211.6\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><text x=\"240.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"268.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><text x=\"297.4\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"326\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"35\" y=\"273.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-10</text><text x=\"35\" y=\"247.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-8</text><text x=\"35\" y=\"222.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-6</text><text x=\"35\" y=\"196.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-4</text><text x=\"35\" y=\"171.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"35\" y=\"145.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"35\" y=\"119.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"35\" y=\"94.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"35\" y=\"68.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"35\" y=\"43.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">8</text><text x=\"35\" y=\"17.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\" fill=\"none\" stroke=\"#374151\" stroke-width=\"1\"/><path d=\"M183 14V270\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M40 142H326\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"318\" y=\"137\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">x</text><text x=\"190\" y=\"28\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">y</text><g clip-path=\"url(#c)\"><path d=\"M40 -139.6L326 372.4\" stroke=\"#6d28d9\" stroke-width=\"3\" fill=\"none\"/></g><circle cx=\"183\" cy=\"116.4\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"191\" y=\"108.4\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(0, 2)</text><circle cx=\"211.6\" cy=\"167.6\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"219.6\" y=\"159.6\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(1, -2)</text></svg>",
+    "alt_text": "A line in the xy-plane passes through the points (0, 2) and (1, -2), both labelled. Gridlines are 2 units apart vertically and 1 unit apart horizontally."
+   },
+   "calculator_allowed": true,
+   "options": [
+    "A) y = 4x + 2",
+    "B) y = -4x - 2",
+    "C) y = -4x + 2",
+    "D) y = 2x - 4"
+   ],
+   "distractor_rationales": {
+    "A": "used the right intercept but the wrong sign for the slope",
+    "B": "used the right slope but the wrong sign for the intercept",
+    "D": "swapped the slope and the y-intercept"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:fig_equation_of_line",
+   "hints": [
+    "Where does the line cross the y-axis, and how far does y move when x goes up by one?",
+    "Read the y-intercept and the slope from the two labelled points, then write the equation in slope-intercept form.",
+    "Subtract the y-values of the two labelled points to get the slope, and use the point on the y-axis for the constant."
+   ],
+   "solution_steps": [
+    "The line crosses the y-axis at (0, 2), so the y-intercept is 2.",
+    "Going from (0, 2) to (1, -2), x rises by 1 and y changes by -4, so the slope is -4.",
+    "The equation is y = -4x + 2."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG02F-0006",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "The graph of a line in the xy-plane is shown. Which of the following is an equation of the line?",
+   "correct_answer": "D",
+   "explanation": "The line crosses the y-axis at (0, -4), so the y-intercept is -4. Going from (0, -4) to (1, -1), x rises by 1 and y changes by 3, so the slope is 3. The equation is y = 3x - 4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" width=\"340\" height=\"300\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"300\" fill=\"#ffffff\"/><clipPath id=\"c\"><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\"/></clipPath><path d=\"M40 14V270M68.6 14V270M97.2 14V270M125.8 14V270M154.4 14V270M183 14V270M211.6 14V270M240.2 14V270M268.8 14V270M297.4 14V270M326 14V270M40 270H326M40 244.4H326M40 218.8H326M40 193.2H326M40 167.6H326M40 142H326M40 116.4H326M40 90.8H326M40 65.2H326M40 39.6H326M40 14H326\" stroke=\"#e5e7eb\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-5</text><text x=\"68.6\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-4</text><text x=\"97.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-3</text><text x=\"125.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"154.4\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-1</text><text x=\"183\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"211.6\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><text x=\"240.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"268.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><text x=\"297.4\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"326\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"35\" y=\"273.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-10</text><text x=\"35\" y=\"247.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-8</text><text x=\"35\" y=\"222.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-6</text><text x=\"35\" y=\"196.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-4</text><text x=\"35\" y=\"171.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"35\" y=\"145.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"35\" y=\"119.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"35\" y=\"94.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"35\" y=\"68.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"35\" y=\"43.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">8</text><text x=\"35\" y=\"17.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\" fill=\"none\" stroke=\"#374151\" stroke-width=\"1\"/><path d=\"M183 14V270\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M40 142H326\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"318\" y=\"137\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">x</text><text x=\"190\" y=\"28\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">y</text><g clip-path=\"url(#c)\"><path d=\"M40 385.2L326 1.2\" stroke=\"#6d28d9\" stroke-width=\"3\" fill=\"none\"/></g><circle cx=\"183\" cy=\"193.2\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"191\" y=\"185.2\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(0, -4)</text><circle cx=\"211.6\" cy=\"154.8\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"219.6\" y=\"146.8\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(1, -1)</text></svg>",
+    "alt_text": "A line in the xy-plane passes through the points (0, -4) and (1, -1), both labelled. Gridlines are 2 units apart vertically and 1 unit apart horizontally."
+   },
+   "calculator_allowed": true,
+   "options": [
+    "A) y = -3x - 4",
+    "B) y = 3x + 4",
+    "C) y = -4x + 3",
+    "D) y = 3x - 4"
+   ],
+   "distractor_rationales": {
+    "A": "used the right intercept but the wrong sign for the slope",
+    "B": "used the right slope but the wrong sign for the intercept",
+    "C": "swapped the slope and the y-intercept"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:fig_equation_of_line",
+   "hints": [
+    "Where does the line cross the y-axis, and how far does y move when x goes up by one?",
+    "Read the y-intercept and the slope from the two labelled points, then write the equation in slope-intercept form.",
+    "Subtract the y-values of the two labelled points to get the slope, and use the point on the y-axis for the constant."
+   ],
+   "solution_steps": [
+    "The line crosses the y-axis at (0, -4), so the y-intercept is -4.",
+    "Going from (0, -4) to (1, -1), x rises by 1 and y changes by 3, so the slope is 3.",
+    "The equation is y = 3x - 4."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG02F-0007",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "The graph of a line in the xy-plane is shown. Which of the following is an equation of the line?",
+   "correct_answer": "C",
+   "explanation": "The line crosses the y-axis at (0, 4), so the y-intercept is 4. Going from (0, 4) to (1, 5), x rises by 1 and y changes by 1, so the slope is 1. The equation is y = x + 4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" width=\"340\" height=\"300\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"300\" fill=\"#ffffff\"/><clipPath id=\"c\"><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\"/></clipPath><path d=\"M40 14V270M68.6 14V270M97.2 14V270M125.8 14V270M154.4 14V270M183 14V270M211.6 14V270M240.2 14V270M268.8 14V270M297.4 14V270M326 14V270M40 270H326M40 244.4H326M40 218.8H326M40 193.2H326M40 167.6H326M40 142H326M40 116.4H326M40 90.8H326M40 65.2H326M40 39.6H326M40 14H326\" stroke=\"#e5e7eb\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-5</text><text x=\"68.6\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-4</text><text x=\"97.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-3</text><text x=\"125.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"154.4\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-1</text><text x=\"183\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"211.6\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><text x=\"240.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"268.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><text x=\"297.4\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"326\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"35\" y=\"273.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-10</text><text x=\"35\" y=\"247.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-8</text><text x=\"35\" y=\"222.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-6</text><text x=\"35\" y=\"196.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-4</text><text x=\"35\" y=\"171.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"35\" y=\"145.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"35\" y=\"119.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"35\" y=\"94.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"35\" y=\"68.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"35\" y=\"43.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">8</text><text x=\"35\" y=\"17.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\" fill=\"none\" stroke=\"#374151\" stroke-width=\"1\"/><path d=\"M183 14V270\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M40 142H326\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"318\" y=\"137\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">x</text><text x=\"190\" y=\"28\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">y</text><g clip-path=\"url(#c)\"><path d=\"M40 154.8L326 26.8\" stroke=\"#6d28d9\" stroke-width=\"3\" fill=\"none\"/></g><circle cx=\"183\" cy=\"90.8\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"191\" y=\"82.8\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(0, 4)</text><circle cx=\"211.6\" cy=\"78\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"219.6\" y=\"70\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(1, 5)</text></svg>",
+    "alt_text": "A line in the xy-plane passes through the points (0, 4) and (1, 5), both labelled. Gridlines are 2 units apart vertically and 1 unit apart horizontally."
+   },
+   "calculator_allowed": true,
+   "options": [
+    "A) y = -x + 4",
+    "B) y = x - 4",
+    "C) y = x + 4",
+    "D) y = 4x + 1"
+   ],
+   "distractor_rationales": {
+    "A": "used the right intercept but the wrong sign for the slope",
+    "B": "used the right slope but the wrong sign for the intercept",
+    "D": "swapped the slope and the y-intercept"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:fig_equation_of_line",
+   "hints": [
+    "Where does the line cross the y-axis, and how far does y move when x goes up by one?",
+    "Read the y-intercept and the slope from the two labelled points, then write the equation in slope-intercept form.",
+    "Subtract the y-values of the two labelled points to get the slope, and use the point on the y-axis for the constant."
+   ],
+   "solution_steps": [
+    "The line crosses the y-axis at (0, 4), so the y-intercept is 4.",
+    "Going from (0, 4) to (1, 5), x rises by 1 and y changes by 1, so the slope is 1.",
+    "The equation is y = x + 4."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG02F-0008",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "The graph of a line in the xy-plane is shown. Which of the following is an equation of the line?",
+   "correct_answer": "B",
+   "explanation": "The line crosses the y-axis at (0, -2), so the y-intercept is -2. Going from (0, -2) to (1, 0), x rises by 1 and y changes by 2, so the slope is 2. The equation is y = 2x - 2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" width=\"340\" height=\"300\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"300\" fill=\"#ffffff\"/><clipPath id=\"c\"><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\"/></clipPath><path d=\"M40 14V270M68.6 14V270M97.2 14V270M125.8 14V270M154.4 14V270M183 14V270M211.6 14V270M240.2 14V270M268.8 14V270M297.4 14V270M326 14V270M40 270H326M40 244.4H326M40 218.8H326M40 193.2H326M40 167.6H326M40 142H326M40 116.4H326M40 90.8H326M40 65.2H326M40 39.6H326M40 14H326\" stroke=\"#e5e7eb\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-5</text><text x=\"68.6\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-4</text><text x=\"97.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-3</text><text x=\"125.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"154.4\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-1</text><text x=\"183\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"211.6\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><text x=\"240.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"268.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><text x=\"297.4\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"326\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"35\" y=\"273.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-10</text><text x=\"35\" y=\"247.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-8</text><text x=\"35\" y=\"222.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-6</text><text x=\"35\" y=\"196.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-4</text><text x=\"35\" y=\"171.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"35\" y=\"145.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"35\" y=\"119.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"35\" y=\"94.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"35\" y=\"68.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"35\" y=\"43.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">8</text><text x=\"35\" y=\"17.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\" fill=\"none\" stroke=\"#374151\" stroke-width=\"1\"/><path d=\"M183 14V270\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M40 142H326\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"318\" y=\"137\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">x</text><text x=\"190\" y=\"28\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">y</text><g clip-path=\"url(#c)\"><path d=\"M40 295.6L326 39.6\" stroke=\"#6d28d9\" stroke-width=\"3\" fill=\"none\"/></g><circle cx=\"183\" cy=\"167.6\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"191\" y=\"159.6\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(0, -2)</text><circle cx=\"211.6\" cy=\"142\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"219.6\" y=\"134\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(1, 0)</text></svg>",
+    "alt_text": "A line in the xy-plane passes through the points (0, -2) and (1, 0), both labelled. Gridlines are 2 units apart vertically and 1 unit apart horizontally."
+   },
+   "calculator_allowed": true,
+   "options": [
+    "A) y = -2x - 2",
+    "B) y = 2x - 2",
+    "C) y = 2x + 2",
+    "D) y = -2x + 2"
+   ],
+   "distractor_rationales": {
+    "A": "used the right intercept but the wrong sign for the slope",
+    "C": "used the right slope but the wrong sign for the intercept",
+    "D": "swapped the slope and the y-intercept"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:fig_equation_of_line",
+   "hints": [
+    "Where does the line cross the y-axis, and how far does y move when x goes up by one?",
+    "Read the y-intercept and the slope from the two labelled points, then write the equation in slope-intercept form.",
+    "Subtract the y-values of the two labelled points to get the slope, and use the point on the y-axis for the constant."
+   ],
+   "solution_steps": [
+    "The line crosses the y-axis at (0, -2), so the y-intercept is -2.",
+    "Going from (0, -2) to (1, 0), x rises by 1 and y changes by 2, so the slope is 2.",
+    "The equation is y = 2x - 2."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG02F-0009",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "The graph of a line in the xy-plane is shown. Which of the following is an equation of the line?",
+   "correct_answer": "D",
+   "explanation": "The line crosses the y-axis at (0, 4), so the y-intercept is 4. Going from (0, 4) to (1, 2), x rises by 1 and y changes by -2, so the slope is -2. The equation is y = -2x + 4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" width=\"340\" height=\"300\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"300\" fill=\"#ffffff\"/><clipPath id=\"c\"><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\"/></clipPath><path d=\"M40 14V270M68.6 14V270M97.2 14V270M125.8 14V270M154.4 14V270M183 14V270M211.6 14V270M240.2 14V270M268.8 14V270M297.4 14V270M326 14V270M40 270H326M40 244.4H326M40 218.8H326M40 193.2H326M40 167.6H326M40 142H326M40 116.4H326M40 90.8H326M40 65.2H326M40 39.6H326M40 14H326\" stroke=\"#e5e7eb\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-5</text><text x=\"68.6\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-4</text><text x=\"97.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-3</text><text x=\"125.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"154.4\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-1</text><text x=\"183\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"211.6\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><text x=\"240.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"268.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><text x=\"297.4\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"326\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"35\" y=\"273.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-10</text><text x=\"35\" y=\"247.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-8</text><text x=\"35\" y=\"222.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-6</text><text x=\"35\" y=\"196.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-4</text><text x=\"35\" y=\"171.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"35\" y=\"145.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"35\" y=\"119.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"35\" y=\"94.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"35\" y=\"68.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"35\" y=\"43.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">8</text><text x=\"35\" y=\"17.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\" fill=\"none\" stroke=\"#374151\" stroke-width=\"1\"/><path d=\"M183 14V270\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M40 142H326\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"318\" y=\"137\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">x</text><text x=\"190\" y=\"28\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">y</text><g clip-path=\"url(#c)\"><path d=\"M40 -37.2L326 218.8\" stroke=\"#6d28d9\" stroke-width=\"3\" fill=\"none\"/></g><circle cx=\"183\" cy=\"90.8\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"191\" y=\"82.8\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(0, 4)</text><circle cx=\"211.6\" cy=\"116.4\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"219.6\" y=\"108.4\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(1, 2)</text></svg>",
+    "alt_text": "A line in the xy-plane passes through the points (0, 4) and (1, 2), both labelled. Gridlines are 2 units apart vertically and 1 unit apart horizontally."
+   },
+   "calculator_allowed": true,
+   "options": [
+    "A) y = 2x + 4",
+    "B) y = -2x - 4",
+    "C) y = 4x - 2",
+    "D) y = -2x + 4"
+   ],
+   "distractor_rationales": {
+    "A": "used the right intercept but the wrong sign for the slope",
+    "B": "used the right slope but the wrong sign for the intercept",
+    "C": "swapped the slope and the y-intercept"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:fig_equation_of_line",
+   "hints": [
+    "Where does the line cross the y-axis, and how far does y move when x goes up by one?",
+    "Read the y-intercept and the slope from the two labelled points, then write the equation in slope-intercept form.",
+    "Subtract the y-values of the two labelled points to get the slope, and use the point on the y-axis for the constant."
+   ],
+   "solution_steps": [
+    "The line crosses the y-axis at (0, 4), so the y-intercept is 4.",
+    "Going from (0, 4) to (1, 2), x rises by 1 and y changes by -2, so the slope is -2.",
+    "The equation is y = -2x + 4."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG02F-0010",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "The graph of a line in the xy-plane is shown. Which of the following is an equation of the line?",
+   "correct_answer": "B",
+   "explanation": "The line crosses the y-axis at (0, -5), so the y-intercept is -5. Going from (0, -5) to (1, -8), x rises by 1 and y changes by -3, so the slope is -3. The equation is y = -3x - 5.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" width=\"340\" height=\"300\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"300\" fill=\"#ffffff\"/><clipPath id=\"c\"><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\"/></clipPath><path d=\"M40 14V270M68.6 14V270M97.2 14V270M125.8 14V270M154.4 14V270M183 14V270M211.6 14V270M240.2 14V270M268.8 14V270M297.4 14V270M326 14V270M40 270H326M40 244.4H326M40 218.8H326M40 193.2H326M40 167.6H326M40 142H326M40 116.4H326M40 90.8H326M40 65.2H326M40 39.6H326M40 14H326\" stroke=\"#e5e7eb\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-5</text><text x=\"68.6\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-4</text><text x=\"97.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-3</text><text x=\"125.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"154.4\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-1</text><text x=\"183\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"211.6\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><text x=\"240.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"268.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><text x=\"297.4\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"326\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"35\" y=\"273.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-10</text><text x=\"35\" y=\"247.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-8</text><text x=\"35\" y=\"222.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-6</text><text x=\"35\" y=\"196.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-4</text><text x=\"35\" y=\"171.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"35\" y=\"145.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"35\" y=\"119.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"35\" y=\"94.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"35\" y=\"68.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"35\" y=\"43.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">8</text><text x=\"35\" y=\"17.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\" fill=\"none\" stroke=\"#374151\" stroke-width=\"1\"/><path d=\"M183 14V270\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M40 142H326\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"318\" y=\"137\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">x</text><text x=\"190\" y=\"28\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">y</text><g clip-path=\"url(#c)\"><path d=\"M40 14L326 398\" stroke=\"#6d28d9\" stroke-width=\"3\" fill=\"none\"/></g><circle cx=\"183\" cy=\"206\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"191\" y=\"198\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(0, -5)</text><circle cx=\"211.6\" cy=\"244.4\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"219.6\" y=\"236.4\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(1, -8)</text></svg>",
+    "alt_text": "A line in the xy-plane passes through the points (0, -5) and (1, -8), both labelled. Gridlines are 2 units apart vertically and 1 unit apart horizontally."
+   },
+   "calculator_allowed": true,
+   "options": [
+    "A) y = 3x - 5",
+    "B) y = -3x - 5",
+    "C) y = -3x + 5",
+    "D) y = -5x - 3"
+   ],
+   "distractor_rationales": {
+    "A": "used the right intercept but the wrong sign for the slope",
+    "C": "used the right slope but the wrong sign for the intercept",
+    "D": "swapped the slope and the y-intercept"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:fig_equation_of_line",
+   "hints": [
+    "Where does the line cross the y-axis, and how far does y move when x goes up by one?",
+    "Read the y-intercept and the slope from the two labelled points, then write the equation in slope-intercept form.",
+    "Subtract the y-values of the two labelled points to get the slope, and use the point on the y-axis for the constant."
+   ],
+   "solution_steps": [
+    "The line crosses the y-axis at (0, -5), so the y-intercept is -5.",
+    "Going from (0, -5) to (1, -8), x rises by 1 and y changes by -3, so the slope is -3.",
+    "The equation is y = -3x - 5."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG03F-0001",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "stem": "A line in the xy-plane is shown with two points marked. What is the slope of the line?",
+   "correct_answer": "A",
+   "explanation": "Read the marked points as (-6, -3) and (-3, -4). The rise is -4 - (-3) = -1 and the run is -3 - (-6) = 3. The slope is rise over run = -1/3 = -1/3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" width=\"340\" height=\"300\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"300\" fill=\"#ffffff\"/><clipPath id=\"c\"><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\"/></clipPath><path d=\"M40 14V270M63.8 14V270M87.7 14V270M111.5 14V270M135.3 14V270M159.2 14V270M183 14V270M206.8 14V270M230.7 14V270M254.5 14V270M278.3 14V270M302.2 14V270M326 14V270M40 270H326M40 248.7H326M40 227.3H326M40 206H326M40 184.7H326M40 163.3H326M40 142H326M40 120.7H326M40 99.3H326M40 78H326M40 56.7H326M40 35.3H326M40 14H326\" stroke=\"#e5e7eb\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-6</text><text x=\"63.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-5</text><text x=\"87.7\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-4</text><text x=\"111.5\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-3</text><text x=\"135.3\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"159.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-1</text><text x=\"183\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"206.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><text x=\"230.7\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"254.5\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><text x=\"278.3\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"302.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"326\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"35\" y=\"273.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-6</text><text x=\"35\" y=\"252.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-5</text><text x=\"35\" y=\"230.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-4</text><text x=\"35\" y=\"209.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-3</text><text x=\"35\" y=\"188.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"35\" y=\"166.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-1</text><text x=\"35\" y=\"145.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"35\" y=\"124.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><text x=\"35\" y=\"102.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"35\" y=\"81.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><text x=\"35\" y=\"60.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"35\" y=\"38.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"35\" y=\"17.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\" fill=\"none\" stroke=\"#374151\" stroke-width=\"1\"/><path d=\"M183 14V270\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M40 142H326\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"318\" y=\"137\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">x</text><text x=\"190\" y=\"28\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">y</text><g clip-path=\"url(#c)\"><path d=\"M40 206L326 291.3\" stroke=\"#6d28d9\" stroke-width=\"3\" fill=\"none\"/></g><circle cx=\"40\" cy=\"206\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"111.5\" cy=\"227.3\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/></svg>",
+    "alt_text": "A line in the xy-plane with gridlines every 1 unit passes through the two marked points (-6, -3) and (-3, -4)."
+   },
+   "calculator_allowed": true,
+   "options": [
+    "A) -1/3",
+    "B) -3",
+    "C) 1/3",
+    "D) 3"
+   ],
+   "distractor_rationales": {
+    "B": "flipped the ratio: run over rise",
+    "C": "right size, wrong sign",
+    "D": "flipped the ratio and the sign"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:fig_slope",
+   "hints": [
+    "From one marked point to the other, how far do you move up or down, and how far across?",
+    "Slope is the rise divided by the run, so read both from the gridlines and watch the direction of the line.",
+    "Read the coordinates of both marked points, subtract the y-values for the rise and the x-values for the run, and divide."
+   ],
+   "solution_steps": [
+    "Read the marked points as (-6, -3) and (-3, -4).",
+    "The rise is -4 - (-3) = -1 and the run is -3 - (-6) = 3.",
+    "The slope is rise over run = -1/3 = -1/3."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG03F-0002",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "stem": "A line in the xy-plane is shown with two points marked. What is the slope of the line?",
+   "correct_answer": "B",
+   "explanation": "Read the marked points as (-2, 0) and (0, 6). The rise is 6 - 0 = 6 and the run is 0 - (-2) = 2. The slope is rise over run = 6/2 = 3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" width=\"340\" height=\"300\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"300\" fill=\"#ffffff\"/><clipPath id=\"c\"><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\"/></clipPath><path d=\"M40 14V270M63.8 14V270M87.7 14V270M111.5 14V270M135.3 14V270M159.2 14V270M183 14V270M206.8 14V270M230.7 14V270M254.5 14V270M278.3 14V270M302.2 14V270M326 14V270M40 270H326M40 248.7H326M40 227.3H326M40 206H326M40 184.7H326M40 163.3H326M40 142H326M40 120.7H326M40 99.3H326M40 78H326M40 56.7H326M40 35.3H326M40 14H326\" stroke=\"#e5e7eb\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-6</text><text x=\"63.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-5</text><text x=\"87.7\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-4</text><text x=\"111.5\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-3</text><text x=\"135.3\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"159.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-1</text><text x=\"183\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"206.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><text x=\"230.7\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"254.5\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><text x=\"278.3\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"302.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"326\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"35\" y=\"273.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-6</text><text x=\"35\" y=\"252.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-5</text><text x=\"35\" y=\"230.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-4</text><text x=\"35\" y=\"209.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-3</text><text x=\"35\" y=\"188.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"35\" y=\"166.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-1</text><text x=\"35\" y=\"145.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"35\" y=\"124.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><text x=\"35\" y=\"102.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"35\" y=\"81.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><text x=\"35\" y=\"60.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"35\" y=\"38.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"35\" y=\"17.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\" fill=\"none\" stroke=\"#374151\" stroke-width=\"1\"/><path d=\"M183 14V270\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M40 142H326\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"318\" y=\"137\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">x</text><text x=\"190\" y=\"28\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">y</text><g clip-path=\"url(#c)\"><path d=\"M40 398L326 -370\" stroke=\"#6d28d9\" stroke-width=\"3\" fill=\"none\"/></g><circle cx=\"135.3\" cy=\"142\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"183\" cy=\"14\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/></svg>",
+    "alt_text": "A line in the xy-plane with gridlines every 1 unit passes through the two marked points (-2, 0) and (0, 6)."
+   },
+   "calculator_allowed": true,
+   "options": [
+    "A) 1/3",
+    "B) 3",
+    "C) -3",
+    "D) -1/3"
+   ],
+   "distractor_rationales": {
+    "A": "flipped the ratio: run over rise",
+    "C": "right size, wrong sign",
+    "D": "flipped the ratio and the sign"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:fig_slope",
+   "hints": [
+    "From one marked point to the other, how far do you move up or down, and how far across?",
+    "Slope is the rise divided by the run, so read both from the gridlines and watch the direction of the line.",
+    "Read the coordinates of both marked points, subtract the y-values for the rise and the x-values for the run, and divide."
+   ],
+   "solution_steps": [
+    "Read the marked points as (-2, 0) and (0, 6).",
+    "The rise is 6 - 0 = 6 and the run is 0 - (-2) = 2.",
+    "The slope is rise over run = 6/2 = 3."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG03F-0003",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 3,
+   "answer_type": "student_produced_response",
+   "stem": "The graph of a line in the xy-plane is shown. What is the y-coordinate of the point on the line whose x-coordinate is 8?",
+   "correct_answer": "-25",
+   "explanation": "The line passes through (0, -1) and (2, -7). The slope is (-7 - (-1))/(2 - 0) = -3 and the y-intercept is -1, so y = -3x - 1. At x = 8, y = -3(8) - 1 = -25.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" width=\"340\" height=\"300\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"300\" fill=\"#ffffff\"/><clipPath id=\"c\"><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\"/></clipPath><path d=\"M40 14V270M75.8 14V270M111.5 14V270M147.2 14V270M183 14V270M218.8 14V270M254.5 14V270M290.2 14V270M326 14V270M40 270H326M40 246.7H326M40 223.5H326M40 200.2H326M40 176.9H326M40 153.6H326M40 130.4H326M40 107.1H326M40 83.8H326M40 60.5H326M40 37.3H326M40 14H326\" stroke=\"#e5e7eb\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"75.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-1</text><text x=\"111.5\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"147.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><text x=\"183\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"218.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><text x=\"254.5\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"290.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"326\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"35\" y=\"273.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-9</text><text x=\"35\" y=\"250.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-8</text><text x=\"35\" y=\"227\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-7</text><text x=\"35\" y=\"203.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-6</text><text x=\"35\" y=\"180.4\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-5</text><text x=\"35\" y=\"157.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-4</text><text x=\"35\" y=\"133.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-3</text><text x=\"35\" y=\"110.6\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"35\" y=\"87.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-1</text><text x=\"35\" y=\"64\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"35\" y=\"40.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><text x=\"35\" y=\"17.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\" fill=\"none\" stroke=\"#374151\" stroke-width=\"1\"/><path d=\"M111.5 14V270\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M40 60.5H326\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"318\" y=\"55.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">x</text><text x=\"118.5\" y=\"28\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">y</text><g clip-path=\"url(#c)\"><path d=\"M40 -55.8L326 502.7\" stroke=\"#6d28d9\" stroke-width=\"3\" fill=\"none\"/></g><circle cx=\"111.5\" cy=\"83.8\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"119.5\" y=\"75.8\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(0, -1)</text><circle cx=\"183\" cy=\"223.5\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"191\" y=\"215.5\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(2, -7)</text></svg>",
+    "alt_text": "A line in the xy-plane passes through the labelled points (0, -1) and (2, -7)."
+   },
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-25",
+    "-25.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:fig_line_value",
+   "hints": [
+    "What does the line do to y every time x goes up by one?",
+    "Use the two labelled points to find the slope, write the equation of the line, then substitute the new x-value.",
+    "Divide the change in y by the change in x, use the point on the y-axis for the constant, and put the requested x into the equation."
+   ],
+   "solution_steps": [
+    "The line passes through (0, -1) and (2, -7).",
+    "The slope is (-7 - (-1))/(2 - 0) = -3 and the y-intercept is -1, so y = -3x - 1.",
+    "At x = 8, y = -3(8) - 1 = -25."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG03F-0004",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "stem": "A line in the xy-plane is shown with two points marked. What is the slope of the line?",
+   "correct_answer": "B",
+   "explanation": "Read the marked points as (3, 2) and (5, 5). The rise is 5 - 2 = 3 and the run is 5 - 3 = 2. The slope is rise over run = 3/2 = 3/2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" width=\"340\" height=\"300\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"300\" fill=\"#ffffff\"/><clipPath id=\"c\"><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\"/></clipPath><path d=\"M40 14V270M63.8 14V270M87.7 14V270M111.5 14V270M135.3 14V270M159.2 14V270M183 14V270M206.8 14V270M230.7 14V270M254.5 14V270M278.3 14V270M302.2 14V270M326 14V270M40 270H326M40 248.7H326M40 227.3H326M40 206H326M40 184.7H326M40 163.3H326M40 142H326M40 120.7H326M40 99.3H326M40 78H326M40 56.7H326M40 35.3H326M40 14H326\" stroke=\"#e5e7eb\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-6</text><text x=\"63.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-5</text><text x=\"87.7\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-4</text><text x=\"111.5\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-3</text><text x=\"135.3\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"159.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-1</text><text x=\"183\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"206.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><text x=\"230.7\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"254.5\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><text x=\"278.3\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"302.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"326\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"35\" y=\"273.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-6</text><text x=\"35\" y=\"252.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-5</text><text x=\"35\" y=\"230.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-4</text><text x=\"35\" y=\"209.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-3</text><text x=\"35\" y=\"188.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"35\" y=\"166.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-1</text><text x=\"35\" y=\"145.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"35\" y=\"124.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><text x=\"35\" y=\"102.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"35\" y=\"81.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><text x=\"35\" y=\"60.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"35\" y=\"38.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"35\" y=\"17.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\" fill=\"none\" stroke=\"#374151\" stroke-width=\"1\"/><path d=\"M183 14V270\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M40 142H326\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"318\" y=\"137\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">x</text><text x=\"190\" y=\"28\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">y</text><g clip-path=\"url(#c)\"><path d=\"M40 387.3L326 3.3\" stroke=\"#6d28d9\" stroke-width=\"3\" fill=\"none\"/></g><circle cx=\"254.5\" cy=\"99.3\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"302.2\" cy=\"35.3\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/></svg>",
+    "alt_text": "A line in the xy-plane with gridlines every 1 unit passes through the two marked points (3, 2) and (5, 5)."
+   },
+   "calculator_allowed": true,
+   "options": [
+    "A) 2/3",
+    "B) 3/2",
+    "C) -3/2",
+    "D) -2/3"
+   ],
+   "distractor_rationales": {
+    "A": "flipped the ratio: run over rise",
+    "C": "right size, wrong sign",
+    "D": "flipped the ratio and the sign"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:fig_slope",
+   "hints": [
+    "From one marked point to the other, how far do you move up or down, and how far across?",
+    "Slope is the rise divided by the run, so read both from the gridlines and watch the direction of the line.",
+    "Read the coordinates of both marked points, subtract the y-values for the rise and the x-values for the run, and divide."
+   ],
+   "solution_steps": [
+    "Read the marked points as (3, 2) and (5, 5).",
+    "The rise is 5 - 2 = 3 and the run is 5 - 3 = 2.",
+    "The slope is rise over run = 3/2 = 3/2."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG03F-0005",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 3,
+   "answer_type": "student_produced_response",
+   "stem": "The graph of a line in the xy-plane is shown. What is the y-coordinate of the point on the line whose x-coordinate is 8?",
+   "correct_answer": "28",
+   "explanation": "The line passes through (0, -4) and (1, 0). The slope is (0 - (-4))/(1 - 0) = 4 and the y-intercept is -4, so y = 4x - 4. At x = 8, y = 4(8) - 4 = 28.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" width=\"340\" height=\"300\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"300\" fill=\"#ffffff\"/><clipPath id=\"c\"><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\"/></clipPath><path d=\"M40 14V270M75.8 14V270M111.5 14V270M147.2 14V270M183 14V270M218.8 14V270M254.5 14V270M290.2 14V270M326 14V270M40 270H326M40 238H326M40 206H326M40 174H326M40 142H326M40 110H326M40 78H326M40 46H326M40 14H326\" stroke=\"#e5e7eb\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"75.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-1</text><text x=\"111.5\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"147.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><text x=\"183\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"218.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><text x=\"254.5\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"290.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"326\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"35\" y=\"273.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-6</text><text x=\"35\" y=\"241.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-5</text><text x=\"35\" y=\"209.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-4</text><text x=\"35\" y=\"177.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-3</text><text x=\"35\" y=\"145.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"35\" y=\"113.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-1</text><text x=\"35\" y=\"81.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"35\" y=\"49.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><text x=\"35\" y=\"17.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\" fill=\"none\" stroke=\"#374151\" stroke-width=\"1\"/><path d=\"M111.5 14V270\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M40 78H326\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"318\" y=\"73\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">x</text><text x=\"118.5\" y=\"28\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">y</text><g clip-path=\"url(#c)\"><path d=\"M40 462L326 -562\" stroke=\"#6d28d9\" stroke-width=\"3\" fill=\"none\"/></g><circle cx=\"111.5\" cy=\"206\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"119.5\" y=\"198\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(0, -4)</text><circle cx=\"147.2\" cy=\"78\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"155.2\" y=\"70\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(1, 0)</text></svg>",
+    "alt_text": "A line in the xy-plane passes through the labelled points (0, -4) and (1, 0)."
+   },
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "28",
+    "28.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:fig_line_value",
+   "hints": [
+    "What does the line do to y every time x goes up by one?",
+    "Use the two labelled points to find the slope, write the equation of the line, then substitute the new x-value.",
+    "Divide the change in y by the change in x, use the point on the y-axis for the constant, and put the requested x into the equation."
+   ],
+   "solution_steps": [
+    "The line passes through (0, -4) and (1, 0).",
+    "The slope is (0 - (-4))/(1 - 0) = 4 and the y-intercept is -4, so y = 4x - 4.",
+    "At x = 8, y = 4(8) - 4 = 28."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG03F-0006",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 3,
+   "answer_type": "student_produced_response",
+   "stem": "The graph of a line in the xy-plane is shown. What is the y-coordinate of the point on the line whose x-coordinate is 6?",
+   "correct_answer": "20",
+   "explanation": "The line passes through (0, 2) and (1, 5). The slope is (5 - 2)/(1 - 0) = 3 and the y-intercept is 2, so y = 3x + 2. At x = 6, y = 3(6) + 2 = 20.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" width=\"340\" height=\"300\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"300\" fill=\"#ffffff\"/><clipPath id=\"c\"><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\"/></clipPath><path d=\"M40 14V270M75.8 14V270M111.5 14V270M147.2 14V270M183 14V270M218.8 14V270M254.5 14V270M290.2 14V270M326 14V270M40 270H326M40 241.6H326M40 213.1H326M40 184.7H326M40 156.2H326M40 127.8H326M40 99.3H326M40 70.9H326M40 42.4H326M40 14H326\" stroke=\"#e5e7eb\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"75.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-1</text><text x=\"111.5\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"147.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><text x=\"183\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"218.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><text x=\"254.5\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"290.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"326\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"35\" y=\"273.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"35\" y=\"245.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-1</text><text x=\"35\" y=\"216.6\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"35\" y=\"188.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><text x=\"35\" y=\"159.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"35\" y=\"131.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><text x=\"35\" y=\"102.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"35\" y=\"74.4\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"35\" y=\"45.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"35\" y=\"17.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">7</text><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\" fill=\"none\" stroke=\"#374151\" stroke-width=\"1\"/><path d=\"M111.5 14V270\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M40 213.1H326\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"318\" y=\"208.1\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">x</text><text x=\"118.5\" y=\"28\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">y</text><g clip-path=\"url(#c)\"><path d=\"M40 326.9L326 -355.8\" stroke=\"#6d28d9\" stroke-width=\"3\" fill=\"none\"/></g><circle cx=\"111.5\" cy=\"156.2\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"119.5\" y=\"148.2\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(0, 2)</text><circle cx=\"147.2\" cy=\"70.9\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"155.2\" y=\"62.9\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(1, 5)</text></svg>",
+    "alt_text": "A line in the xy-plane passes through the labelled points (0, 2) and (1, 5)."
+   },
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "20",
+    "20.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:fig_line_value",
+   "hints": [
+    "What does the line do to y every time x goes up by one?",
+    "Use the two labelled points to find the slope, write the equation of the line, then substitute the new x-value.",
+    "Divide the change in y by the change in x, use the point on the y-axis for the constant, and put the requested x into the equation."
+   ],
+   "solution_steps": [
+    "The line passes through (0, 2) and (1, 5).",
+    "The slope is (5 - 2)/(1 - 0) = 3 and the y-intercept is 2, so y = 3x + 2.",
+    "At x = 6, y = 3(6) + 2 = 20."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG03F-0007",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "stem": "A line in the xy-plane is shown with two points marked. What is the slope of the line?",
+   "correct_answer": "C",
+   "explanation": "Read the marked points as (-6, -2) and (-4, 4). The rise is 4 - (-2) = 6 and the run is -4 - (-6) = 2. The slope is rise over run = 6/2 = 3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" width=\"340\" height=\"300\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"300\" fill=\"#ffffff\"/><clipPath id=\"c\"><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\"/></clipPath><path d=\"M40 14V270M63.8 14V270M87.7 14V270M111.5 14V270M135.3 14V270M159.2 14V270M183 14V270M206.8 14V270M230.7 14V270M254.5 14V270M278.3 14V270M302.2 14V270M326 14V270M40 270H326M40 248.7H326M40 227.3H326M40 206H326M40 184.7H326M40 163.3H326M40 142H326M40 120.7H326M40 99.3H326M40 78H326M40 56.7H326M40 35.3H326M40 14H326\" stroke=\"#e5e7eb\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-6</text><text x=\"63.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-5</text><text x=\"87.7\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-4</text><text x=\"111.5\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-3</text><text x=\"135.3\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"159.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-1</text><text x=\"183\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"206.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><text x=\"230.7\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"254.5\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><text x=\"278.3\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"302.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"326\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"35\" y=\"273.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-6</text><text x=\"35\" y=\"252.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-5</text><text x=\"35\" y=\"230.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-4</text><text x=\"35\" y=\"209.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-3</text><text x=\"35\" y=\"188.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"35\" y=\"166.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-1</text><text x=\"35\" y=\"145.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"35\" y=\"124.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><text x=\"35\" y=\"102.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"35\" y=\"81.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><text x=\"35\" y=\"60.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"35\" y=\"38.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"35\" y=\"17.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\" fill=\"none\" stroke=\"#374151\" stroke-width=\"1\"/><path d=\"M183 14V270\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M40 142H326\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"318\" y=\"137\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">x</text><text x=\"190\" y=\"28\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">y</text><g clip-path=\"url(#c)\"><path d=\"M40 184.7L326 -583.3\" stroke=\"#6d28d9\" stroke-width=\"3\" fill=\"none\"/></g><circle cx=\"40\" cy=\"184.7\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"87.7\" cy=\"56.7\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/></svg>",
+    "alt_text": "A line in the xy-plane with gridlines every 1 unit passes through the two marked points (-6, -2) and (-4, 4)."
+   },
+   "calculator_allowed": true,
+   "options": [
+    "A) 1/3",
+    "B) -3",
+    "C) 3",
+    "D) -1/3"
+   ],
+   "distractor_rationales": {
+    "A": "flipped the ratio: run over rise",
+    "B": "right size, wrong sign",
+    "D": "flipped the ratio and the sign"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:fig_slope",
+   "hints": [
+    "From one marked point to the other, how far do you move up or down, and how far across?",
+    "Slope is the rise divided by the run, so read both from the gridlines and watch the direction of the line.",
+    "Read the coordinates of both marked points, subtract the y-values for the rise and the x-values for the run, and divide."
+   ],
+   "solution_steps": [
+    "Read the marked points as (-6, -2) and (-4, 4).",
+    "The rise is 4 - (-2) = 6 and the run is -4 - (-6) = 2.",
+    "The slope is rise over run = 6/2 = 3."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG03F-0008",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 3,
+   "answer_type": "student_produced_response",
+   "stem": "The graph of a line in the xy-plane is shown. What is the y-coordinate of the point on the line whose x-coordinate is 7?",
+   "correct_answer": "17",
+   "explanation": "The line passes through (0, 3) and (3, 9). The slope is (9 - 3)/(3 - 0) = 2 and the y-intercept is 3, so y = 2x + 3. At x = 7, y = 2(7) + 3 = 17.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" width=\"340\" height=\"300\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"300\" fill=\"#ffffff\"/><clipPath id=\"c\"><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\"/></clipPath><path d=\"M40 14V270M75.8 14V270M111.5 14V270M147.2 14V270M183 14V270M218.8 14V270M254.5 14V270M290.2 14V270M326 14V270M40 270H326M40 233.4H326M40 196.9H326M40 160.3H326M40 123.7H326M40 87.1H326M40 50.6H326M40 14H326\" stroke=\"#e5e7eb\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"75.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-1</text><text x=\"111.5\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"147.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><text x=\"183\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"218.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><text x=\"254.5\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"290.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"326\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"35\" y=\"273.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"35\" y=\"236.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"35\" y=\"200.4\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"35\" y=\"163.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"35\" y=\"127.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"35\" y=\"90.6\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">8</text><text x=\"35\" y=\"54.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><text x=\"35\" y=\"17.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">12</text><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\" fill=\"none\" stroke=\"#374151\" stroke-width=\"1\"/><path d=\"M111.5 14V270\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M40 233.4H326\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"318\" y=\"228.4\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">x</text><text x=\"118.5\" y=\"28\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">y</text><g clip-path=\"url(#c)\"><path d=\"M40 251.7L326 -40.9\" stroke=\"#6d28d9\" stroke-width=\"3\" fill=\"none\"/></g><circle cx=\"111.5\" cy=\"178.6\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"119.5\" y=\"170.6\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(0, 3)</text><circle cx=\"218.8\" cy=\"68.9\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"226.8\" y=\"60.9\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(3, 9)</text></svg>",
+    "alt_text": "A line in the xy-plane passes through the labelled points (0, 3) and (3, 9)."
+   },
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "17",
+    "17.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:fig_line_value",
+   "hints": [
+    "What does the line do to y every time x goes up by one?",
+    "Use the two labelled points to find the slope, write the equation of the line, then substitute the new x-value.",
+    "Divide the change in y by the change in x, use the point on the y-axis for the constant, and put the requested x into the equation."
+   ],
+   "solution_steps": [
+    "The line passes through (0, 3) and (3, 9).",
+    "The slope is (9 - 3)/(3 - 0) = 2 and the y-intercept is 3, so y = 2x + 3.",
+    "At x = 7, y = 2(7) + 3 = 17."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG03F-0009",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 3,
+   "answer_type": "student_produced_response",
+   "stem": "The graph of a line in the xy-plane is shown. What is the y-coordinate of the point on the line whose x-coordinate is 7?",
+   "correct_answer": "24",
+   "explanation": "The line passes through (0, 3) and (1, 6). The slope is (6 - 3)/(1 - 0) = 3 and the y-intercept is 3, so y = 3x + 3. At x = 7, y = 3(7) + 3 = 24.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" width=\"340\" height=\"300\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"300\" fill=\"#ffffff\"/><clipPath id=\"c\"><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\"/></clipPath><path d=\"M40 14V270M75.8 14V270M111.5 14V270M147.2 14V270M183 14V270M218.8 14V270M254.5 14V270M290.2 14V270M326 14V270M40 270H326M40 244.4H326M40 218.8H326M40 193.2H326M40 167.6H326M40 142H326M40 116.4H326M40 90.8H326M40 65.2H326M40 39.6H326M40 14H326\" stroke=\"#e5e7eb\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"75.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-1</text><text x=\"111.5\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"147.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><text x=\"183\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"218.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><text x=\"254.5\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"290.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"326\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"35\" y=\"273.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"35\" y=\"247.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-1</text><text x=\"35\" y=\"222.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"35\" y=\"196.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><text x=\"35\" y=\"171.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"35\" y=\"145.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><text x=\"35\" y=\"119.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"35\" y=\"94.3\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"35\" y=\"68.7\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"35\" y=\"43.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">7</text><text x=\"35\" y=\"17.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">8</text><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\" fill=\"none\" stroke=\"#374151\" stroke-width=\"1\"/><path d=\"M111.5 14V270\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M40 218.8H326\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"318\" y=\"213.8\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">x</text><text x=\"118.5\" y=\"28\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">y</text><g clip-path=\"url(#c)\"><path d=\"M40 295.6L326 -318.8\" stroke=\"#6d28d9\" stroke-width=\"3\" fill=\"none\"/></g><circle cx=\"111.5\" cy=\"142\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"119.5\" y=\"134\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(0, 3)</text><circle cx=\"147.2\" cy=\"65.2\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"155.2\" y=\"57.2\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(1, 6)</text></svg>",
+    "alt_text": "A line in the xy-plane passes through the labelled points (0, 3) and (1, 6)."
+   },
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "24",
+    "24.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:fig_line_value",
+   "hints": [
+    "What does the line do to y every time x goes up by one?",
+    "Use the two labelled points to find the slope, write the equation of the line, then substitute the new x-value.",
+    "Divide the change in y by the change in x, use the point on the y-axis for the constant, and put the requested x into the equation."
+   ],
+   "solution_steps": [
+    "The line passes through (0, 3) and (1, 6).",
+    "The slope is (6 - 3)/(1 - 0) = 3 and the y-intercept is 3, so y = 3x + 3.",
+    "At x = 7, y = 3(7) + 3 = 24."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG03F-0010",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 3,
+   "answer_type": "student_produced_response",
+   "stem": "The graph of a line in the xy-plane is shown. What is the y-coordinate of the point on the line whose x-coordinate is 7?",
+   "correct_answer": "26",
+   "explanation": "The line passes through (0, 5) and (2, 11). The slope is (11 - 5)/(2 - 0) = 3 and the y-intercept is 5, so y = 3x + 5. At x = 7, y = 3(7) + 5 = 26.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" width=\"340\" height=\"300\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"300\" fill=\"#ffffff\"/><clipPath id=\"c\"><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\"/></clipPath><path d=\"M40 14V270M75.8 14V270M111.5 14V270M147.2 14V270M183 14V270M218.8 14V270M254.5 14V270M290.2 14V270M326 14V270M40 270H326M40 238H326M40 206H326M40 174H326M40 142H326M40 110H326M40 78H326M40 46H326M40 14H326\" stroke=\"#e5e7eb\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"75.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-1</text><text x=\"111.5\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"147.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><text x=\"183\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"218.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><text x=\"254.5\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"290.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"326\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"35\" y=\"273.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"35\" y=\"241.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"35\" y=\"209.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"35\" y=\"177.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"35\" y=\"145.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"35\" y=\"113.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">8</text><text x=\"35\" y=\"81.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">10</text><text x=\"35\" y=\"49.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">12</text><text x=\"35\" y=\"17.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">14</text><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\" fill=\"none\" stroke=\"#374151\" stroke-width=\"1\"/><path d=\"M111.5 14V270\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M40 238H326\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"318\" y=\"233\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">x</text><text x=\"118.5\" y=\"28\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">y</text><g clip-path=\"url(#c)\"><path d=\"M40 254L326 -130\" stroke=\"#6d28d9\" stroke-width=\"3\" fill=\"none\"/></g><circle cx=\"111.5\" cy=\"158\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"119.5\" y=\"150\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(0, 5)</text><circle cx=\"183\" cy=\"62\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"191\" y=\"54\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(2, 11)</text></svg>",
+    "alt_text": "A line in the xy-plane passes through the labelled points (0, 5) and (2, 11)."
+   },
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "26",
+    "26.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:fig_line_value",
+   "hints": [
+    "What does the line do to y every time x goes up by one?",
+    "Use the two labelled points to find the slope, write the equation of the line, then substitute the new x-value.",
+    "Divide the change in y by the change in x, use the point on the y-axis for the constant, and put the requested x into the equation."
+   ],
+   "solution_steps": [
+    "The line passes through (0, 5) and (2, 11).",
+    "The slope is (11 - 5)/(2 - 0) = 3 and the y-intercept is 5, so y = 3x + 5.",
+    "At x = 7, y = 3(7) + 5 = 26."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG03F-0011",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "stem": "A line in the xy-plane is shown with two points marked. What is the slope of the line?",
+   "correct_answer": "C",
+   "explanation": "Read the marked points as (0, -1) and (2, 2). The rise is 2 - (-1) = 3 and the run is 2 - 0 = 2. The slope is rise over run = 3/2 = 3/2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" width=\"340\" height=\"300\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"300\" fill=\"#ffffff\"/><clipPath id=\"c\"><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\"/></clipPath><path d=\"M40 14V270M63.8 14V270M87.7 14V270M111.5 14V270M135.3 14V270M159.2 14V270M183 14V270M206.8 14V270M230.7 14V270M254.5 14V270M278.3 14V270M302.2 14V270M326 14V270M40 270H326M40 248.7H326M40 227.3H326M40 206H326M40 184.7H326M40 163.3H326M40 142H326M40 120.7H326M40 99.3H326M40 78H326M40 56.7H326M40 35.3H326M40 14H326\" stroke=\"#e5e7eb\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-6</text><text x=\"63.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-5</text><text x=\"87.7\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-4</text><text x=\"111.5\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-3</text><text x=\"135.3\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"159.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-1</text><text x=\"183\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"206.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><text x=\"230.7\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"254.5\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><text x=\"278.3\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"302.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"326\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"35\" y=\"273.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-6</text><text x=\"35\" y=\"252.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-5</text><text x=\"35\" y=\"230.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-4</text><text x=\"35\" y=\"209.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-3</text><text x=\"35\" y=\"188.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"35\" y=\"166.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-1</text><text x=\"35\" y=\"145.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"35\" y=\"124.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><text x=\"35\" y=\"102.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"35\" y=\"81.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><text x=\"35\" y=\"60.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"35\" y=\"38.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"35\" y=\"17.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\" fill=\"none\" stroke=\"#374151\" stroke-width=\"1\"/><path d=\"M183 14V270\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M40 142H326\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"318\" y=\"137\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">x</text><text x=\"190\" y=\"28\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">y</text><g clip-path=\"url(#c)\"><path d=\"M40 355.3L326 -28.7\" stroke=\"#6d28d9\" stroke-width=\"3\" fill=\"none\"/></g><circle cx=\"183\" cy=\"163.3\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"230.7\" cy=\"99.3\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/></svg>",
+    "alt_text": "A line in the xy-plane with gridlines every 1 unit passes through the two marked points (0, -1) and (2, 2)."
+   },
+   "calculator_allowed": true,
+   "options": [
+    "A) 2/3",
+    "B) -3/2",
+    "C) 3/2",
+    "D) -2/3"
+   ],
+   "distractor_rationales": {
+    "A": "flipped the ratio: run over rise",
+    "B": "right size, wrong sign",
+    "D": "flipped the ratio and the sign"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:fig_slope",
+   "hints": [
+    "From one marked point to the other, how far do you move up or down, and how far across?",
+    "Slope is the rise divided by the run, so read both from the gridlines and watch the direction of the line.",
+    "Read the coordinates of both marked points, subtract the y-values for the rise and the x-values for the run, and divide."
+   ],
+   "solution_steps": [
+    "Read the marked points as (0, -1) and (2, 2).",
+    "The rise is 2 - (-1) = 3 and the run is 2 - 0 = 2.",
+    "The slope is rise over run = 3/2 = 3/2."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG03F-0012",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 3,
+   "answer_type": "student_produced_response",
+   "stem": "The graph of a line in the xy-plane is shown. What is the y-coordinate of the point on the line whose x-coordinate is 7?",
+   "correct_answer": "-32",
+   "explanation": "The line passes through (0, -4) and (1, -8). The slope is (-8 - (-4))/(1 - 0) = -4 and the y-intercept is -4, so y = -4x - 4. At x = 7, y = -4(7) - 4 = -32.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" width=\"340\" height=\"300\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"300\" fill=\"#ffffff\"/><clipPath id=\"c\"><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\"/></clipPath><path d=\"M40 14V270M75.8 14V270M111.5 14V270M147.2 14V270M183 14V270M218.8 14V270M254.5 14V270M290.2 14V270M326 14V270M40 270H326M40 248.7H326M40 227.3H326M40 206H326M40 184.7H326M40 163.3H326M40 142H326M40 120.7H326M40 99.3H326M40 78H326M40 56.7H326M40 35.3H326M40 14H326\" stroke=\"#e5e7eb\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"75.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-1</text><text x=\"111.5\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"147.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><text x=\"183\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"218.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><text x=\"254.5\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"290.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"326\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"35\" y=\"273.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-10</text><text x=\"35\" y=\"252.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-9</text><text x=\"35\" y=\"230.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-8</text><text x=\"35\" y=\"209.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-7</text><text x=\"35\" y=\"188.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-6</text><text x=\"35\" y=\"166.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-5</text><text x=\"35\" y=\"145.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-4</text><text x=\"35\" y=\"124.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-3</text><text x=\"35\" y=\"102.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"35\" y=\"81.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-1</text><text x=\"35\" y=\"60.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"35\" y=\"38.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><text x=\"35\" y=\"17.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\" fill=\"none\" stroke=\"#374151\" stroke-width=\"1\"/><path d=\"M111.5 14V270\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M40 56.7H326\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"318\" y=\"51.7\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">x</text><text x=\"118.5\" y=\"28\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">y</text><g clip-path=\"url(#c)\"><path d=\"M40 -28.7L326 654\" stroke=\"#6d28d9\" stroke-width=\"3\" fill=\"none\"/></g><circle cx=\"111.5\" cy=\"142\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"119.5\" y=\"134\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(0, -4)</text><circle cx=\"147.2\" cy=\"227.3\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"155.2\" y=\"219.3\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(1, -8)</text></svg>",
+    "alt_text": "A line in the xy-plane passes through the labelled points (0, -4) and (1, -8)."
+   },
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-32",
+    "-32.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:fig_line_value",
+   "hints": [
+    "What does the line do to y every time x goes up by one?",
+    "Use the two labelled points to find the slope, write the equation of the line, then substitute the new x-value.",
+    "Divide the change in y by the change in x, use the point on the y-axis for the constant, and put the requested x into the equation."
+   ],
+   "solution_steps": [
+    "The line passes through (0, -4) and (1, -8).",
+    "The slope is (-8 - (-4))/(1 - 0) = -4 and the y-intercept is -4, so y = -4x - 4.",
+    "At x = 7, y = -4(7) - 4 = -32."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG03F-0013",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 3,
+   "answer_type": "student_produced_response",
+   "stem": "The graph of a line in the xy-plane is shown. What is the y-coordinate of the point on the line whose x-coordinate is 7?",
+   "correct_answer": "25",
+   "explanation": "The line passes through (0, -3) and (2, 5). The slope is (5 - (-3))/(2 - 0) = 4 and the y-intercept is -3, so y = 4x - 3. At x = 7, y = 4(7) - 3 = 25.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" width=\"340\" height=\"300\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"300\" fill=\"#ffffff\"/><clipPath id=\"c\"><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\"/></clipPath><path d=\"M40 14V270M75.8 14V270M111.5 14V270M147.2 14V270M183 14V270M218.8 14V270M254.5 14V270M290.2 14V270M326 14V270M40 270H326M40 248.7H326M40 227.3H326M40 206H326M40 184.7H326M40 163.3H326M40 142H326M40 120.7H326M40 99.3H326M40 78H326M40 56.7H326M40 35.3H326M40 14H326\" stroke=\"#e5e7eb\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"75.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-1</text><text x=\"111.5\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"147.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><text x=\"183\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"218.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><text x=\"254.5\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"290.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"326\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"35\" y=\"273.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-5</text><text x=\"35\" y=\"252.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-4</text><text x=\"35\" y=\"230.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-3</text><text x=\"35\" y=\"209.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"35\" y=\"188.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-1</text><text x=\"35\" y=\"166.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"35\" y=\"145.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><text x=\"35\" y=\"124.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"35\" y=\"102.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><text x=\"35\" y=\"81.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"35\" y=\"60.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"35\" y=\"38.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"35\" y=\"17.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">7</text><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\" fill=\"none\" stroke=\"#374151\" stroke-width=\"1\"/><path d=\"M111.5 14V270\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M40 163.3H326\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"318\" y=\"158.3\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">x</text><text x=\"118.5\" y=\"28\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">y</text><g clip-path=\"url(#c)\"><path d=\"M40 398L326 -284.7\" stroke=\"#6d28d9\" stroke-width=\"3\" fill=\"none\"/></g><circle cx=\"111.5\" cy=\"227.3\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"119.5\" y=\"219.3\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(0, -3)</text><circle cx=\"183\" cy=\"56.7\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"191\" y=\"48.7\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(2, 5)</text></svg>",
+    "alt_text": "A line in the xy-plane passes through the labelled points (0, -3) and (2, 5)."
+   },
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "25",
+    "25.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:fig_line_value",
+   "hints": [
+    "What does the line do to y every time x goes up by one?",
+    "Use the two labelled points to find the slope, write the equation of the line, then substitute the new x-value.",
+    "Divide the change in y by the change in x, use the point on the y-axis for the constant, and put the requested x into the equation."
+   ],
+   "solution_steps": [
+    "The line passes through (0, -3) and (2, 5).",
+    "The slope is (5 - (-3))/(2 - 0) = 4 and the y-intercept is -3, so y = 4x - 3.",
+    "At x = 7, y = 4(7) - 3 = 25."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG03F-0014",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 3,
+   "answer_type": "student_produced_response",
+   "stem": "The graph of a line in the xy-plane is shown. What is the y-coordinate of the point on the line whose x-coordinate is 5?",
+   "correct_answer": "-16",
+   "explanation": "The line passes through (0, -1) and (3, -10). The slope is (-10 - (-1))/(3 - 0) = -3 and the y-intercept is -1, so y = -3x - 1. At x = 5, y = -3(5) - 1 = -16.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" width=\"340\" height=\"300\" font-family=\"Arial, sans-serif\" font-size=\"12\"><rect width=\"340\" height=\"300\" fill=\"#ffffff\"/><clipPath id=\"c\"><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\"/></clipPath><path d=\"M40 14V270M75.8 14V270M111.5 14V270M147.2 14V270M183 14V270M218.8 14V270M254.5 14V270M290.2 14V270M326 14V270M40 270H326M40 233.4H326M40 196.9H326M40 160.3H326M40 123.7H326M40 87.1H326M40 50.6H326M40 14H326\" stroke=\"#e5e7eb\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"75.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-1</text><text x=\"111.5\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"147.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">1</text><text x=\"183\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><text x=\"218.8\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">3</text><text x=\"254.5\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">4</text><text x=\"290.2\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">5</text><text x=\"326\" y=\"285\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">6</text><text x=\"35\" y=\"273.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-12</text><text x=\"35\" y=\"236.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-10</text><text x=\"35\" y=\"200.4\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-8</text><text x=\"35\" y=\"163.8\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-6</text><text x=\"35\" y=\"127.2\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-4</text><text x=\"35\" y=\"90.6\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">-2</text><text x=\"35\" y=\"54.1\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">0</text><text x=\"35\" y=\"17.5\" text-anchor=\"end\" font-size=\"10\" font-weight=\"normal\" fill=\"#1f2937\">2</text><rect x=\"40\" y=\"14\" width=\"286\" height=\"256\" fill=\"none\" stroke=\"#374151\" stroke-width=\"1\"/><path d=\"M111.5 14V270\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M40 50.6H326\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"318\" y=\"45.6\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">x</text><text x=\"118.5\" y=\"28\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">y</text><g clip-path=\"url(#c)\"><path d=\"M40 -40.9L326 398\" stroke=\"#6d28d9\" stroke-width=\"3\" fill=\"none\"/></g><circle cx=\"111.5\" cy=\"68.9\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"119.5\" y=\"60.9\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(0, -1)</text><circle cx=\"218.8\" cy=\"233.4\" r=\"4\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"226.8\" y=\"225.4\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">(3, -10)</text></svg>",
+    "alt_text": "A line in the xy-plane passes through the labelled points (0, -1) and (3, -10)."
+   },
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-16",
+    "-16.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:fig_line_value",
+   "hints": [
+    "What does the line do to y every time x goes up by one?",
+    "Use the two labelled points to find the slope, write the equation of the line, then substitute the new x-value.",
+    "Divide the change in y by the change in x, use the point on the y-axis for the constant, and put the requested x into the equation."
+   ],
+   "solution_steps": [
+    "The line passes through (0, -1) and (3, -10).",
+    "The slope is (-10 - (-1))/(3 - 0) = -3 and the y-intercept is -1, so y = -3x - 1.",
+    "At x = 5, y = -3(5) - 1 = -16."
+   ]
   }
  ]
 }

@@ -45,7 +45,8 @@ def test_ids_and_questions_are_unique_across_the_whole_bank() -> None:
     for it in ALL:
         assert it["question_id"] not in ids, it["question_id"]
         ids.add(it["question_id"])
-        key = (it.get("stimulus", ""), it["stem"], tuple(it.get("options", [])))
+        figure_alt = it.get("figure", {}).get("alt_text", "")
+        key = (it.get("stimulus", ""), it["stem"], tuple(it.get("options", [])), figure_alt)
         assert key not in keys, it["question_id"]
         keys.add(key)
 

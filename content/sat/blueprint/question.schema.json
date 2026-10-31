@@ -94,6 +94,10 @@
         "asset": {
           "type": "string"
         },
+        "svg": {
+          "type": "string",
+          "maxLength": 12000
+        },
         "alt_text": {
           "type": "string"
         }

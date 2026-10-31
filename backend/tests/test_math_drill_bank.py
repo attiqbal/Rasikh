@@ -16,10 +16,10 @@ REPO = Path(__file__).resolve().parents[2]
 ITEMS_DIR = REPO / "content" / "sat" / "items"
 SCHEMA = json.loads((REPO / "content/sat/blueprint/question.schema.json").read_text())
 EXPECTED = {
-    "Algebra": 400,
-    "Advanced Math": 680,
-    "Problem-Solving and Data Analysis": 430,
-    "Geometry and Trigonometry": 302,
+    "Algebra": 424,
+    "Advanced Math": 692,
+    "Problem-Solving and Data Analysis": 454,
+    "Geometry and Trigonometry": 325,
 }
 
 
@@ -47,7 +47,7 @@ def test_every_item_valid_draft_and_unique() -> None:
         assert it["status"] == "draft" and it["tier"] == "drill"
         assert it["question_id"] not in ids
         ids.add(it["question_id"])
-        key = (it.get("stimulus", ""), it["stem"])
+        key = (it.get("stimulus", ""), it["stem"], it.get("figure", {}).get("alt_text", ""))
         assert key not in stems, it["question_id"]
         stems.add(key)
 
@@ -303,3 +303,4 @@ def test_hints_and_steps_are_not_shown_while_answering() -> None:
     shown = service.public_view(qv)  # type: ignore[arg-type]
     for field in ("hints", "solution_steps", "evidence_span", "correct_answer", "explanation"):
         assert field not in shown, field
+

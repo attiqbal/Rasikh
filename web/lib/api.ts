@@ -80,6 +80,7 @@ export type Question = {
   answer_type: "multiple_choice" | "student_produced_response";
   stem: string;
   stimulus?: string;
+  figure?: { asset: string; svg?: string; alt_text: string };
   options?: string[];
   section: string;
   unreviewed?: boolean;
