@@ -143,6 +143,25 @@ Request (Atif, 2026-10-31): "make something like NotebookLM". Reading chosen: a 
 - Same gates as the tutor: guardian consent for the AI feature, the paid add-on entitlement, off during any mock exam, per-student turn caps and a global budget, fallback to plain text sources when the AI is off or over budget.
 - Data sent to the provider: the student's question and the retrieved source chunks (our own content), a random session id, nothing that identifies the student. Embedding our own sources sends no student data at all.
 
+### 3C.1 The Learn hub (Atif's clarification, 2026-10-31)
+
+Atif wants the notebook to be a whole learning hub: **lecture videos, flashcards, quizzes, and interactive AI tuition where students can ask questions, even between videos.** So the notebook is the engine under a `learn` module, and the student sees lessons.
+
+**Lesson structure**: a lesson teaches one skill (for example "Linear equations in one variable") as an ordered list of blocks:
+1. **Video segment** (2 to 5 minutes, from the lecture video plan) with transcript and timestamps.
+2. **Checkpoint question** between segments: one real practice question, marked by the server; a wrong answer shows the matching explanation and offers to replay the segment.
+3. **Ask a question**: a button on every video and checkpoint. It pauses the video and opens the tutor with the exact moment as context (lesson, segment, timestamp, the transcript text around it). The answer is grounded in the lesson's transcript, skill notes and the explanations of its questions, with citations that jump back to the moment in the video. Questions between videos work the same way, from the lesson page.
+4. **Flashcards** for the skill: key formulas, rules and traps, plus automatic cards from the student's own misses.
+5. **End-of-lesson quiz**: a practice set on the skill. Results feed the skill evidence that drives the study plan.
+
+**Flashcards**: spaced repetition with a simple, deterministic schedule (Leitner boxes: right moves up and waits longer, wrong goes back to box 1), computed on the server so the next due date is reproducible and testable. Card text comes from reviewed content only. AI may suggest extra cards from a student's misses, but they enter the deck only after the same checks as the tutor.
+
+**Access**: videos, flashcards and quizzes are core features (no AI, no extra consent beyond the guardian consent for the account). **Ask** uses the AI tutor, so it needs the paid AI add-on and the guardian's AI consent, is off during mock exams, and is capped per student. Without it, a student still sees the transcript and the lesson's written notes.
+
+**Tables** (new `learn` module): `learn_lessons`, `learn_blocks` (kind, order, video asset, transcript segments with timestamps, linked question version ids), `learn_flashcards`, `learn_card_state` (student, card, box, due date), `learn_progress`, plus the notebook tables from 3C.
+
+**Build order**: (1) learn data model and lesson API with text lessons and checkpoint questions; (2) flashcards with the Leitner scheduler and tests; (3) lesson quiz via practice sets and progress; (4) video blocks once the first pilot lesson is rendered; (5) Ask, after the tutor gateway. Content is the long pole: lessons and cards must be written and reviewed like questions (a "lesson" review status, no unreviewed lesson shown to students).
+
 **Student uploads (not in v1)**: NotebookLM's headline feature is uploading your own documents. For a service used by minors that brings copyright risk (students will upload College Board PDFs), personal data inside uploads (names, schools), and prompt-injection text hidden in files. If wanted later: typed or pasted text notes first, private to the student, size-capped, scanned for emails and phone numbers, never used for training, deleted with the account, and a clear "do not upload copyrighted test content" notice. Full PDF upload only after a lawyer reviews it. **Decision needed from Atif.**
 
 **Build order**: after the tutor gateway (PR 4b), because it reuses the gateway, consent checks and budget caps. The first slice is the mistakes notebook and Ask over approved explanations (all content we already have). Skill notes are the long pole and need writing and review.
