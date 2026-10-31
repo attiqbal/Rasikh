@@ -1,0 +1,78 @@
+"""Lessons: short, original, reviewed teaching units for one skill.
+
+Lessons live in `content/sat/lessons/*.json` so people can review them like questions. A lesson
+is shown to students only once its status is `approved` (or, for a private test with
+`EXAMUTOR_SERVE_UNREVIEWED_ITEMS`, while it is still a draft, clearly labelled). Block kinds:
+text, worked_example, key_points, and checkpoint (a real practice question on the lesson's
+skill, drawn and marked by the practice engine, never by the lesson file).
+"""
+
+import json
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+from app.config import Settings
+
+LESSON_DIR = Path(__file__).resolve().parents[4] / "content/sat/lessons"
+BLOCK_KINDS = ("text", "worked_example", "key_points", "checkpoint")
+SERVABLE = ("approved",)
+
+
+class LessonError(ValueError):
+    pass
+
+
+@dataclass(frozen=True)
+class Lesson:
+    lesson_id: str
+    skill_id: str
+    title: str
+    summary: str
+    minutes: int
+    status: str
+    version: int
+    blocks: tuple[dict[str, Any], ...]
+
+    @property
+    def unreviewed(self) -> bool:
+        return self.status not in SERVABLE
+
+
+def validate(raw: dict[str, Any]) -> Lesson:
+    try:
+        blocks = tuple(raw["blocks"])
+        for b in blocks:
+            if b["type"] not in BLOCK_KINDS:
+                raise LessonError(f"unknown block type {b['type']!r}")
+            if b["type"] == "worked_example" and not (b.get("problem") and b.get("steps")):
+                raise LessonError("a worked example needs a problem and steps")
+            if b["type"] == "text" and not b.get("body"):
+                raise LessonError("a text block needs a body")
+            if b["type"] == "key_points" and not b.get("items"):
+                raise LessonError("key points need items")
+        if not any(b["type"] == "checkpoint" for b in blocks):
+            raise LessonError("a lesson needs at least one checkpoint")
+        return Lesson(raw["lesson_id"], raw["skill_id"], raw["title"], raw["summary"],
+                      int(raw["minutes"]), raw["status"], int(raw["version"]), blocks)
+    except KeyError as exc:
+        raise LessonError(f"missing field {exc}") from exc
+
+
+def load_all(directory: Path = LESSON_DIR) -> list[Lesson]:
+    return [validate(json.loads(p.read_text())) for p in sorted(directory.glob("*.json"))]
+
+
+def visible(settings: Settings) -> list[Lesson]:
+    return [lesson for lesson in load_all()
+            if not lesson.unreviewed or settings.serve_unreviewed_items]
+
+
+def public(lesson: Lesson, detail: bool = False) -> dict[str, Any]:
+    out: dict[str, Any] = {
+        "lesson_id": lesson.lesson_id, "skill_id": lesson.skill_id, "title": lesson.title,
+        "summary": lesson.summary, "minutes": lesson.minutes, "unreviewed": lesson.unreviewed,
+        "version": lesson.version}
+    if detail:
+        out["blocks"] = list(lesson.blocks)
+    return out

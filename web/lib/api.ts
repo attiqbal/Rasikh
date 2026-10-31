@@ -167,3 +167,26 @@ export type SkillRow = {
   recent_accuracy: number | null;
 };
 export type SkillMap = { skills: SkillRow[]; focus: string | null };
+
+export type LessonBlock = {
+  type: "text" | "worked_example" | "key_points" | "checkpoint";
+  title?: string;
+  body?: string;
+  problem?: string;
+  steps?: string[];
+  answer?: string;
+  items?: string[];
+  prompt?: string;
+};
+export type LessonSummary = {
+  lesson_id: string;
+  skill_id: string;
+  title: string;
+  summary: string;
+  minutes: number;
+  unreviewed: boolean;
+  version: number;
+  furthest_block: number;
+  completed: boolean;
+};
+export type Lesson = LessonSummary & { blocks: LessonBlock[] };

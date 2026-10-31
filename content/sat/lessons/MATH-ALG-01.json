@@ -1,0 +1,68 @@
+{
+  "lesson_id": "LESSON-MATH-ALG-01",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "MATH-ALG-01",
+  "title": "Linear equations in one variable",
+  "summary": "Solve for the unknown by undoing operations in reverse order, and spot the equations with no solution or every solution.",
+  "minutes": 8,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "What the question is really asking",
+      "body": "An equation says two things are equal. Solving it means finding the value of the unknown that keeps them equal.\n\nThe one rule you need: whatever you do to one side, do to the other. Add, subtract, multiply or divide both sides by the same thing and the equation stays true.\n\nYour job is to get the unknown alone on one side. Work backwards: undo the last thing that was done to it first."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: one unknown, a few steps",
+      "problem": "A taxi charges a flat $4 plus $3 for each mile. A ride costs $22 in total. How many miles was the ride?",
+      "steps": [
+        "Write the cost as an equation. With m miles the cost is 4 + 3m, so 4 + 3m = 22.",
+        "Undo the addition first. Subtract 4 from both sides: 3m = 18.",
+        "Undo the multiplication. Divide both sides by 3: m = 6.",
+        "Check by putting it back: 4 + 3(6) = 4 + 18 = 22. It works, so the ride was 6 miles."
+      ],
+      "answer": "6 miles"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a real practice question on this skill. Take your time."
+    },
+    {
+      "type": "text",
+      "title": "Unknown on both sides",
+      "body": "Sometimes the unknown appears on both sides, like 5x + 2 = 3x + 14.\n\nCollect the unknowns on one side and the plain numbers on the other. Subtract 3x from both sides to get 2x + 2 = 14. Subtract 2 from both sides to get 2x = 12. Divide by 2 to get x = 6.\n\nIf there are brackets, expand them first: 2(x + 3) means 2x + 6, not 2x + 3."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: when the answer is not a single number",
+      "problem": "For what value of k does 3(x + 2) = 3x + k have infinitely many solutions?",
+      "steps": [
+        "Expand the left side: 3x + 6 = 3x + k.",
+        "The 3x on each side cancels, leaving 6 = k.",
+        "If k is 6, both sides are always equal, whatever x is. That is infinitely many solutions.",
+        "If k were any other number, the sides could never match and there would be no solution."
+      ],
+      "answer": "k = 6"
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Do the same thing to both sides, and undo operations in reverse order.",
+        "Expand brackets before collecting terms.",
+        "Always put your answer back into the original equation to check it.",
+        "After the unknowns cancel: a true statement like 6 = 6 means infinitely many solutions, a false one like 6 = 9 means no solution."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}
