@@ -13553,6 +13553,606 @@
     "difficulty_basis": "author"
    },
    "clone_group": "MATH-ALG-03:h_no_solution_system"
+  },
+  {
+   "question_id": "EX-M-ALG05H2-0001",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "If x and y are positive integers such that 4x + 6y <= 41, what is the greatest possible value of 4x + 3y?",
+   "correct_answer": "35",
+   "explanation": "Test the integer points that satisfy 4x + 6y <= 41. The best one is x = 8, y = 1: 4(8) + 6(1) = 38, which is at most 41, and it gives 4(8) + 3(1) = 35. No other point gives a larger value.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "35",
+    "35.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:h2_integer_region"
+  },
+  {
+   "question_id": "EX-M-ALG05H2-0002",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "If x and y are positive integers such that 6x + 2y <= 33, what is the greatest possible value of 2x + 6y?",
+   "correct_answer": "80",
+   "explanation": "Test the integer points that satisfy 6x + 2y <= 33. The best one is x = 1, y = 13: 6(1) + 2(13) = 32, which is at most 33, and it gives 2(1) + 6(13) = 80. No other point gives a larger value.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "80",
+    "80.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:h2_integer_region"
+  },
+  {
+   "question_id": "EX-M-ALG05H2-0003",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "If x and y are positive integers such that 5x + 2y <= 35, what is the greatest possible value of x + 5y?",
+   "correct_answer": "76",
+   "explanation": "Test the integer points that satisfy 5x + 2y <= 35. The best one is x = 1, y = 15: 5(1) + 2(15) = 35, which is at most 35, and it gives 1(1) + 5(15) = 76. No other point gives a larger value.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "76",
+    "76.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:h2_integer_region"
+  },
+  {
+   "question_id": "EX-M-ALG05H2-0004",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "If x and y are positive integers such that 6x + 3y <= 45, what is the greatest possible value of 6x + 5y?",
+   "correct_answer": "71",
+   "explanation": "Test the integer points that satisfy 6x + 3y <= 45. The best one is x = 1, y = 13: 6(1) + 3(13) = 45, which is at most 45, and it gives 6(1) + 5(13) = 71. No other point gives a larger value.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "71",
+    "71.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:h2_integer_region"
+  },
+  {
+   "question_id": "EX-M-ALG05H2-0005",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "If x and y are positive integers such that 4x + 5y <= 29, what is the greatest possible value of x + 4y?",
+   "correct_answer": "21",
+   "explanation": "Test the integer points that satisfy 4x + 5y <= 29. The best one is x = 1, y = 5: 4(1) + 5(5) = 29, which is at most 29, and it gives 1(1) + 4(5) = 21. No other point gives a larger value.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "21",
+    "21.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:h2_integer_region"
+  },
+  {
+   "question_id": "EX-M-ALG05H2-0006",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "If x and y are positive integers such that 2x + 4y <= 46, what is the greatest possible value of 3x + 5y?",
+   "correct_answer": "68",
+   "explanation": "Test the integer points that satisfy 2x + 4y <= 46. The best one is x = 21, y = 1: 2(21) + 4(1) = 46, which is at most 46, and it gives 3(21) + 5(1) = 68. No other point gives a larger value.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "68",
+    "68.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:h2_integer_region"
+  },
+  {
+   "question_id": "EX-M-ALG05H2-0007",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "If x and y are positive integers such that 5x + 4y <= 25, what is the greatest possible value of 3x + 6y?",
+   "correct_answer": "33",
+   "explanation": "Test the integer points that satisfy 5x + 4y <= 25. The best one is x = 1, y = 5: 5(1) + 4(5) = 25, which is at most 25, and it gives 3(1) + 6(5) = 33. No other point gives a larger value.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "33",
+    "33.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:h2_integer_region"
+  },
+  {
+   "question_id": "EX-M-ALG05H2-0008",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "If x and y are positive integers such that 3x + 2y <= 46, what is the greatest possible value of 3x + 4y?",
+   "correct_answer": "87",
+   "explanation": "Test the integer points that satisfy 3x + 2y <= 46. The best one is x = 1, y = 21: 3(1) + 2(21) = 45, which is at most 46, and it gives 3(1) + 4(21) = 87. No other point gives a larger value.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "87",
+    "87.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:h2_integer_region"
+  },
+  {
+   "question_id": "EX-M-ALG05H2-0009",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "If x and y are positive integers such that 7x + 5y <= 44, what is the greatest possible value of 4x + 6y?",
+   "correct_answer": "46",
+   "explanation": "Test the integer points that satisfy 7x + 5y <= 44. The best one is x = 1, y = 7: 7(1) + 5(7) = 42, which is at most 44, and it gives 4(1) + 6(7) = 46. No other point gives a larger value.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "46",
+    "46.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:h2_integer_region"
+  },
+  {
+   "question_id": "EX-M-ALG05H2-0010",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "If x and y are positive integers such that 3x + 6y <= 60, what is the greatest possible value of 4x + y?",
+   "correct_answer": "73",
+   "explanation": "Test the integer points that satisfy 3x + 6y <= 60. The best one is x = 18, y = 1: 3(18) + 6(1) = 60, which is at most 60, and it gives 4(18) + 1(1) = 73. No other point gives a larger value.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "73",
+    "73.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:h2_integer_region"
+  },
+  {
+   "question_id": "EX-M-ALG05H2-0011",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "If x and y are positive integers such that 2x + 6y <= 27, what is the greatest possible value of 5x + 6y?",
+   "correct_answer": "56",
+   "explanation": "Test the integer points that satisfy 2x + 6y <= 27. The best one is x = 10, y = 1: 2(10) + 6(1) = 26, which is at most 27, and it gives 5(10) + 6(1) = 56. No other point gives a larger value.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "56",
+    "56.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:h2_integer_region"
+  },
+  {
+   "question_id": "EX-M-ALG05H2-0012",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "If x and y are positive integers such that 6x + 2y <= 40, what is the greatest possible value of x + 3y?",
+   "correct_answer": "52",
+   "explanation": "Test the integer points that satisfy 6x + 2y <= 40. The best one is x = 1, y = 17: 6(1) + 2(17) = 40, which is at most 40, and it gives 1(1) + 3(17) = 52. No other point gives a larger value.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "52",
+    "52.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:h2_integer_region"
+  },
+  {
+   "question_id": "EX-M-ALG05H2-0013",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "If x and y are positive integers such that 7x + 4y <= 59, what is the greatest possible value of 4x + 6y?",
+   "correct_answer": "82",
+   "explanation": "Test the integer points that satisfy 7x + 4y <= 59. The best one is x = 1, y = 13: 7(1) + 4(13) = 59, which is at most 59, and it gives 4(1) + 6(13) = 82. No other point gives a larger value.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "82",
+    "82.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:h2_integer_region"
+  },
+  {
+   "question_id": "EX-M-ALG05H2-0014",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "If x and y are positive integers such that 5x + 2y <= 27, what is the greatest possible value of 3x + 2y?",
+   "correct_answer": "25",
+   "explanation": "Test the integer points that satisfy 5x + 2y <= 27. The best one is x = 1, y = 11: 5(1) + 2(11) = 27, which is at most 27, and it gives 3(1) + 2(11) = 25. No other point gives a larger value.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "25",
+    "25.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:h2_integer_region"
+  },
+  {
+   "question_id": "EX-M-ALG05H2-0015",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "If x and y are positive integers such that 3x + 7y <= 52, what is the greatest possible value of 4x + y?",
+   "correct_answer": "61",
+   "explanation": "Test the integer points that satisfy 3x + 7y <= 52. The best one is x = 15, y = 1: 3(15) + 7(1) = 52, which is at most 52, and it gives 4(15) + 1(1) = 61. No other point gives a larger value.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "61",
+    "61.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:h2_integer_region"
+  },
+  {
+   "question_id": "EX-M-ALG05H2-0016",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "If x and y are positive integers such that 7x + 3y <= 40, what is the greatest possible value of x + 6y?",
+   "correct_answer": "67",
+   "explanation": "Test the integer points that satisfy 7x + 3y <= 40. The best one is x = 1, y = 11: 7(1) + 3(11) = 40, which is at most 40, and it gives 1(1) + 6(11) = 67. No other point gives a larger value.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "67",
+    "67.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:h2_integer_region"
+  },
+  {
+   "question_id": "EX-M-ALG05H2-0017",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "If x and y are positive integers such that 5x + 6y <= 38, what is the greatest possible value of x + 5y?",
+   "correct_answer": "26",
+   "explanation": "Test the integer points that satisfy 5x + 6y <= 38. The best one is x = 1, y = 5: 5(1) + 6(5) = 35, which is at most 38, and it gives 1(1) + 5(5) = 26. No other point gives a larger value.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "26",
+    "26.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:h2_integer_region"
+  },
+  {
+   "question_id": "EX-M-ALG05H2-0018",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "If x and y are positive integers such that 7x + 2y <= 26, what is the greatest possible value of 5x + 3y?",
+   "correct_answer": "32",
+   "explanation": "Test the integer points that satisfy 7x + 2y <= 26. The best one is x = 1, y = 9: 7(1) + 2(9) = 25, which is at most 26, and it gives 5(1) + 3(9) = 32. No other point gives a larger value.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "32",
+    "32.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:h2_integer_region"
+  },
+  {
+   "question_id": "EX-M-ALG05H2-0019",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "If x and y are positive integers such that 6x + 2y <= 28, what is the greatest possible value of 5x + y?",
+   "correct_answer": "22",
+   "explanation": "Test the integer points that satisfy 6x + 2y <= 28. The best one is x = 4, y = 2: 6(4) + 2(2) = 28, which is at most 28, and it gives 5(4) + 1(2) = 22. No other point gives a larger value.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "22",
+    "22.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:h2_integer_region"
+  },
+  {
+   "question_id": "EX-M-ALG05H2-0020",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "If x and y are positive integers such that 2x + 6y <= 46, what is the greatest possible value of 6x + 6y?",
+   "correct_answer": "126",
+   "explanation": "Test the integer points that satisfy 2x + 6y <= 46. The best one is x = 20, y = 1: 2(20) + 6(1) = 46, which is at most 46, and it gives 6(20) + 6(1) = 126. No other point gives a larger value.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "126",
+    "126.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:h2_integer_region"
   }
  ]
 }

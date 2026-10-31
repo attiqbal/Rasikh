@@ -20726,6 +20726,3223 @@
     "difficulty_basis": "author"
    },
    "clone_group": "MATH-ADV-03:h_exp_bases"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0001",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The equation x^2 - 19x + c = 0, where c is a constant, has two real solutions that differ by 9. What is the value of c?",
+   "correct_answer": "D",
+   "explanation": "Call the solutions p and q. Then p + q = 19 and p - q = 9, so p = 14 and q = 5. The product of the solutions is c = 14 * 5 = 70.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 361/4",
+    "B) 221/2",
+    "C) 171",
+    "D) 70"
+   ],
+   "distractor_rationales": {
+    "A": "assumed the two solutions are equal",
+    "B": "added the squares instead of subtracting",
+    "C": "multiplied the sum and the difference"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_roots_differ"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0002",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The line y = -5x - 7 intersects the parabola y = x^2 + 6x + 11 at two points in the xy-plane. What is the product of the y-coordinates of the two points?",
+   "correct_answer": "114",
+   "explanation": "Setting the expressions equal gives x^2 + 11x + 18 = 0, so the x-coordinates add to -11 and multiply to 18. Each y-coordinate comes from the line, so the product of the two y-coordinates is (m*x1 + n)(m*x2 + n) = m^2(x1*x2) + mn(x1 + x2) + n^2 with m = -5 and n = -7. That is 450 - 385 + 49 = 114.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "114",
+    "114.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_line_parabola"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0003",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "For real numbers x and y, x + y = 3 and x^2 + y^2 = 25. What is the value of (x - y)^2?",
+   "correct_answer": "41",
+   "explanation": "Since (x - y)^2 = 2(x^2 + y^2) - (x + y)^2, it equals 2(25) - 3^2 = 41.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "41",
+    "41.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_sum_product"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0004",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The line y = -2x - 1 intersects the parabola y = x^2 - x - 7 at two points in the xy-plane. What is the product of the y-coordinates of the two points?",
+   "correct_answer": "-25",
+   "explanation": "Setting the expressions equal gives x^2 + x - 6 = 0, so the x-coordinates add to -1 and multiply to -6. Each y-coordinate comes from the line, so the product of the two y-coordinates is (m*x1 + n)(m*x2 + n) = m^2(x1*x2) + mn(x1 + x2) + n^2 with m = -2 and n = -1. That is -24 - 2 + 1 = -25.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-25",
+    "-25.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_line_parabola"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0005",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The line y = -2x + 6 intersects the parabola y = x^2 - 6x + 4 at two points in the xy-plane. What is the product of the y-coordinates of the two points?",
+   "correct_answer": "-20",
+   "explanation": "Setting the expressions equal gives x^2 - 4x - 2 = 0, so the x-coordinates add to 4 and multiply to -2. Each y-coordinate comes from the line, so the product of the two y-coordinates is (m*x1 + n)(m*x2 + n) = m^2(x1*x2) + mn(x1 + x2) + n^2 with m = -2 and n = 6. That is -8 - 48 + 36 = -20.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-20",
+    "-20.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_line_parabola"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0006",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The equation x^2 - 17x + c = 0, where c is a constant, has two real solutions that differ by 11. What is the value of c?",
+   "correct_answer": "D",
+   "explanation": "Call the solutions p and q. Then p + q = 17 and p - q = 11, so p = 14 and q = 3. The product of the solutions is c = 14 * 3 = 42.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 289/4",
+    "B) 205/2",
+    "C) 187",
+    "D) 42"
+   ],
+   "distractor_rationales": {
+    "A": "assumed the two solutions are equal",
+    "B": "added the squares instead of subtracting",
+    "C": "multiplied the sum and the difference"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_roots_differ"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0007",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The line y = 4x + 1 intersects the parabola y = x^2 - 6x - 10 at two points in the xy-plane. What is the product of the y-coordinates of the two points?",
+   "correct_answer": "-135",
+   "explanation": "Setting the expressions equal gives x^2 - 10x - 11 = 0, so the x-coordinates add to 10 and multiply to -11. Each y-coordinate comes from the line, so the product of the two y-coordinates is (m*x1 + n)(m*x2 + n) = m^2(x1*x2) + mn(x1 + x2) + n^2 with m = 4 and n = 1. That is -176 + 40 + 1 = -135.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-135",
+    "-135.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_line_parabola"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0008",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The line y = 5x + 9 intersects the parabola y = x^2 + x + 11 at two points in the xy-plane. What is the product of the y-coordinates of the two points?",
+   "correct_answer": "311",
+   "explanation": "Setting the expressions equal gives x^2 - 4x + 2 = 0, so the x-coordinates add to 4 and multiply to 2. Each y-coordinate comes from the line, so the product of the two y-coordinates is (m*x1 + n)(m*x2 + n) = m^2(x1*x2) + mn(x1 + x2) + n^2 with m = 5 and n = 9. That is 50 + 180 + 81 = 311.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "311",
+    "311.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_line_parabola"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0009",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The equation x^2 - 20x + c = 0, where c is a constant, has two real solutions that differ by 8. What is the value of c?",
+   "correct_answer": "B",
+   "explanation": "Call the solutions p and q. Then p + q = 20 and p - q = 8, so p = 14 and q = 6. The product of the solutions is c = 14 * 6 = 84.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 100",
+    "B) 84",
+    "C) 116",
+    "D) 160"
+   ],
+   "distractor_rationales": {
+    "A": "assumed the two solutions are equal",
+    "C": "added the squares instead of subtracting",
+    "D": "multiplied the sum and the difference"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_roots_differ"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0010",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "For real numbers x and y, x + y = 5 and x^2 + y^2 = 25. What is the value of (x - y)^2?",
+   "correct_answer": "25",
+   "explanation": "Since (x - y)^2 = 2(x^2 + y^2) - (x + y)^2, it equals 2(25) - 5^2 = 25.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "25",
+    "25.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_sum_product"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0011",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The line y = -2x + 5 intersects the parabola y = x^2 + x - 7 at two points in the xy-plane. What is the product of the y-coordinates of the two points?",
+   "correct_answer": "7",
+   "explanation": "Setting the expressions equal gives x^2 + 3x - 12 = 0, so the x-coordinates add to -3 and multiply to -12. Each y-coordinate comes from the line, so the product of the two y-coordinates is (m*x1 + n)(m*x2 + n) = m^2(x1*x2) + mn(x1 + x2) + n^2 with m = -2 and n = 5. That is -48 + 30 + 25 = 7.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "7",
+    "7.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_line_parabola"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0012",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "For real numbers x and y, x + y = 7 and x^2 + y^2 = 37. What is the value of (x - y)^2?",
+   "correct_answer": "25",
+   "explanation": "Since (x - y)^2 = 2(x^2 + y^2) - (x + y)^2, it equals 2(37) - 7^2 = 25.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "25",
+    "25.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_sum_product"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0013",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The line y = -6x + 6 intersects the parabola y = x^2 + 3x + 9 at two points in the xy-plane. What is the product of the y-coordinates of the two points?",
+   "correct_answer": "468",
+   "explanation": "Setting the expressions equal gives x^2 + 9x + 3 = 0, so the x-coordinates add to -9 and multiply to 3. Each y-coordinate comes from the line, so the product of the two y-coordinates is (m*x1 + n)(m*x2 + n) = m^2(x1*x2) + mn(x1 + x2) + n^2 with m = -6 and n = 6. That is 108 + 324 + 36 = 468.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "468",
+    "468.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_line_parabola"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0014",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The line y = x + 7 intersects the parabola y = x^2 - 4x + 2 at two points in the xy-plane. What is the product of the y-coordinates of the two points?",
+   "correct_answer": "79",
+   "explanation": "Setting the expressions equal gives x^2 - 5x - 5 = 0, so the x-coordinates add to 5 and multiply to -5. Each y-coordinate comes from the line, so the product of the two y-coordinates is (m*x1 + n)(m*x2 + n) = m^2(x1*x2) + mn(x1 + x2) + n^2 with m = 1 and n = 7. That is -5 + 35 + 49 = 79.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "79",
+    "79.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_line_parabola"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0015",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The line y = 4x + 8 intersects the parabola y = x^2 - 7 at two points in the xy-plane. What is the product of the y-coordinates of the two points?",
+   "correct_answer": "-48",
+   "explanation": "Setting the expressions equal gives x^2 - 4x - 15 = 0, so the x-coordinates add to 4 and multiply to -15. Each y-coordinate comes from the line, so the product of the two y-coordinates is (m*x1 + n)(m*x2 + n) = m^2(x1*x2) + mn(x1 + x2) + n^2 with m = 4 and n = 8. That is -240 + 128 + 64 = -48.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-48",
+    "-48.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_line_parabola"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0016",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The equation x^2 - 18x + c = 0, where c is a constant, has two real solutions that differ by 2. What is the value of c?",
+   "correct_answer": "D",
+   "explanation": "Call the solutions p and q. Then p + q = 18 and p - q = 2, so p = 10 and q = 8. The product of the solutions is c = 10 * 8 = 80.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 81",
+    "B) 82",
+    "C) 36",
+    "D) 80"
+   ],
+   "distractor_rationales": {
+    "A": "assumed the two solutions are equal",
+    "B": "added the squares instead of subtracting",
+    "C": "multiplied the sum and the difference"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_roots_differ"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0017",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The line y = -6x + 7 intersects the parabola y = x^2 - 3x - 7 at two points in the xy-plane. What is the product of the y-coordinates of the two points?",
+   "correct_answer": "-329",
+   "explanation": "Setting the expressions equal gives x^2 + 3x - 14 = 0, so the x-coordinates add to -3 and multiply to -14. Each y-coordinate comes from the line, so the product of the two y-coordinates is (m*x1 + n)(m*x2 + n) = m^2(x1*x2) + mn(x1 + x2) + n^2 with m = -6 and n = 7. That is -504 + 126 + 49 = -329.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-329",
+    "-329.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_line_parabola"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0018",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The line y = -4x + 3 intersects the parabola y = x^2 + 3x - 5 at two points in the xy-plane. What is the product of the y-coordinates of the two points?",
+   "correct_answer": "-35",
+   "explanation": "Setting the expressions equal gives x^2 + 7x - 8 = 0, so the x-coordinates add to -7 and multiply to -8. Each y-coordinate comes from the line, so the product of the two y-coordinates is (m*x1 + n)(m*x2 + n) = m^2(x1*x2) + mn(x1 + x2) + n^2 with m = -4 and n = 3. That is -128 + 84 + 9 = -35.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-35",
+    "-35.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_line_parabola"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0019",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "For real numbers x and y, x + y = 3 and x^2 + y^2 = 27. What is the value of (x - y)^2?",
+   "correct_answer": "45",
+   "explanation": "Since (x - y)^2 = 2(x^2 + y^2) - (x + y)^2, it equals 2(27) - 3^2 = 45.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "45",
+    "45.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_sum_product"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0020",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The line y = 3x + 7 intersects the parabola y = x^2 - 2x + 5 at two points in the xy-plane. What is the product of the y-coordinates of the two points?",
+   "correct_answer": "136",
+   "explanation": "Setting the expressions equal gives x^2 - 5x - 2 = 0, so the x-coordinates add to 5 and multiply to -2. Each y-coordinate comes from the line, so the product of the two y-coordinates is (m*x1 + n)(m*x2 + n) = m^2(x1*x2) + mn(x1 + x2) + n^2 with m = 3 and n = 7. That is -18 + 105 + 49 = 136.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "136",
+    "136.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_line_parabola"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0021",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "For real numbers x and y, x + y = 5 and x^2 + y^2 = 23. What is the value of xy?",
+   "correct_answer": "1",
+   "explanation": "Square the first equation: x^2 + 2xy + y^2 = 25. Subtracting x^2 + y^2 = 23 leaves 2xy = 2, so xy = 1.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "1",
+    "1.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_sum_product"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0022",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The equation x^2 - 15x + c = 0, where c is a constant, has two real solutions that differ by 11. What is the value of c?",
+   "correct_answer": "D",
+   "explanation": "Call the solutions p and q. Then p + q = 15 and p - q = 11, so p = 13 and q = 2. The product of the solutions is c = 13 * 2 = 26.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 225/4",
+    "B) 173/2",
+    "C) 165",
+    "D) 26"
+   ],
+   "distractor_rationales": {
+    "A": "assumed the two solutions are equal",
+    "B": "added the squares instead of subtracting",
+    "C": "multiplied the sum and the difference"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_roots_differ"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0023",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The equation x^2 - 8x + c = 0, where c is a constant, has two real solutions that differ by 4. What is the value of c?",
+   "correct_answer": "A",
+   "explanation": "Call the solutions p and q. Then p + q = 8 and p - q = 4, so p = 6 and q = 2. The product of the solutions is c = 6 * 2 = 12.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 12",
+    "B) 16",
+    "C) 20",
+    "D) 32"
+   ],
+   "distractor_rationales": {
+    "B": "assumed the two solutions are equal",
+    "C": "added the squares instead of subtracting",
+    "D": "multiplied the sum and the difference"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_roots_differ"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0024",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "For real numbers x and y, x + y = 5 and x^2 + y^2 = 29. What is the value of xy?",
+   "correct_answer": "-2",
+   "explanation": "Square the first equation: x^2 + 2xy + y^2 = 25. Subtracting x^2 + y^2 = 29 leaves 2xy = -4, so xy = -2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-2",
+    "-2.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_sum_product"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0025",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The line y = 3x - 5 intersects the parabola y = x^2 + 5x - 11 at two points in the xy-plane. What is the product of the y-coordinates of the two points?",
+   "correct_answer": "1",
+   "explanation": "Setting the expressions equal gives x^2 + 2x - 6 = 0, so the x-coordinates add to -2 and multiply to -6. Each y-coordinate comes from the line, so the product of the two y-coordinates is (m*x1 + n)(m*x2 + n) = m^2(x1*x2) + mn(x1 + x2) + n^2 with m = 3 and n = -5. That is -54 + 30 + 25 = 1.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "1",
+    "1.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_line_parabola"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0026",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "For real numbers x and y, x + y = 6 and x^2 + y^2 = 24. What is the value of (x - y)^2?",
+   "correct_answer": "12",
+   "explanation": "Since (x - y)^2 = 2(x^2 + y^2) - (x + y)^2, it equals 2(24) - 6^2 = 12.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "12",
+    "12.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_sum_product"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0027",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The equation x^2 - 11x + c = 0, where c is a constant, has two real solutions that differ by 7. What is the value of c?",
+   "correct_answer": "B",
+   "explanation": "Call the solutions p and q. Then p + q = 11 and p - q = 7, so p = 9 and q = 2. The product of the solutions is c = 9 * 2 = 18.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 121/4",
+    "B) 18",
+    "C) 85/2",
+    "D) 77"
+   ],
+   "distractor_rationales": {
+    "A": "assumed the two solutions are equal",
+    "C": "added the squares instead of subtracting",
+    "D": "multiplied the sum and the difference"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_roots_differ"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0028",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The line y = -5x + 9 intersects the parabola y = x^2 + x - 9 at two points in the xy-plane. What is the product of the y-coordinates of the two points?",
+   "correct_answer": "-99",
+   "explanation": "Setting the expressions equal gives x^2 + 6x - 18 = 0, so the x-coordinates add to -6 and multiply to -18. Each y-coordinate comes from the line, so the product of the two y-coordinates is (m*x1 + n)(m*x2 + n) = m^2(x1*x2) + mn(x1 + x2) + n^2 with m = -5 and n = 9. That is -450 + 270 + 81 = -99.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-99",
+    "-99.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_line_parabola"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0029",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The line y = 5x + 9 intersects the parabola y = x^2 + 6x - 3 at two points in the xy-plane. What is the product of the y-coordinates of the two points?",
+   "correct_answer": "-264",
+   "explanation": "Setting the expressions equal gives x^2 + x - 12 = 0, so the x-coordinates add to -1 and multiply to -12. Each y-coordinate comes from the line, so the product of the two y-coordinates is (m*x1 + n)(m*x2 + n) = m^2(x1*x2) + mn(x1 + x2) + n^2 with m = 5 and n = 9. That is -300 - 45 + 81 = -264.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-264",
+    "-264.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_line_parabola"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0030",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "For real numbers x and y, x + y = 9 and x^2 + y^2 = 55. What is the value of xy?",
+   "correct_answer": "13",
+   "explanation": "Square the first equation: x^2 + 2xy + y^2 = 81. Subtracting x^2 + y^2 = 55 leaves 2xy = 26, so xy = 13.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "13",
+    "13.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_sum_product"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0031",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The line y = 6x + 5 intersects the parabola y = x^2 - 3x + 2 at two points in the xy-plane. What is the product of the y-coordinates of the two points?",
+   "correct_answer": "187",
+   "explanation": "Setting the expressions equal gives x^2 - 9x - 3 = 0, so the x-coordinates add to 9 and multiply to -3. Each y-coordinate comes from the line, so the product of the two y-coordinates is (m*x1 + n)(m*x2 + n) = m^2(x1*x2) + mn(x1 + x2) + n^2 with m = 6 and n = 5. That is -108 + 270 + 25 = 187.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "187",
+    "187.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_line_parabola"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0032",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The line y = -6x - 8 intersects the parabola y = x^2 + 7x + 10 at two points in the xy-plane. What is the product of the y-coordinates of the two points?",
+   "correct_answer": "88",
+   "explanation": "Setting the expressions equal gives x^2 + 13x + 18 = 0, so the x-coordinates add to -13 and multiply to 18. Each y-coordinate comes from the line, so the product of the two y-coordinates is (m*x1 + n)(m*x2 + n) = m^2(x1*x2) + mn(x1 + x2) + n^2 with m = -6 and n = -8. That is 648 - 624 + 64 = 88.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "88",
+    "88.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_line_parabola"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0033",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The equation x^2 - 16x + c = 0, where c is a constant, has two real solutions that differ by 2. What is the value of c?",
+   "correct_answer": "A",
+   "explanation": "Call the solutions p and q. Then p + q = 16 and p - q = 2, so p = 9 and q = 7. The product of the solutions is c = 9 * 7 = 63.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 63",
+    "B) 64",
+    "C) 65",
+    "D) 32"
+   ],
+   "distractor_rationales": {
+    "B": "assumed the two solutions are equal",
+    "C": "added the squares instead of subtracting",
+    "D": "multiplied the sum and the difference"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_roots_differ"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0034",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The line y = -5x - 1 intersects the parabola y = x^2 - 6x - 1 at two points in the xy-plane. What is the product of the y-coordinates of the two points?",
+   "correct_answer": "6",
+   "explanation": "Setting the expressions equal gives x^2 - x = 0, so the x-coordinates add to 1 and multiply to 0. Each y-coordinate comes from the line, so the product of the two y-coordinates is (m*x1 + n)(m*x2 + n) = m^2(x1*x2) + mn(x1 + x2) + n^2 with m = -5 and n = -1. That is 5 + 1 = 6.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "6",
+    "6.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_line_parabola"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0035",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The equation x^2 - 19x + c = 0, where c is a constant, has two real solutions that differ by 11. What is the value of c?",
+   "correct_answer": "B",
+   "explanation": "Call the solutions p and q. Then p + q = 19 and p - q = 11, so p = 15 and q = 4. The product of the solutions is c = 15 * 4 = 60.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 361/4",
+    "B) 60",
+    "C) 241/2",
+    "D) 209"
+   ],
+   "distractor_rationales": {
+    "A": "assumed the two solutions are equal",
+    "C": "added the squares instead of subtracting",
+    "D": "multiplied the sum and the difference"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_roots_differ"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0036",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The equation x^2 - 20x + c = 0, where c is a constant, has two real solutions that differ by 4. What is the value of c?",
+   "correct_answer": "A",
+   "explanation": "Call the solutions p and q. Then p + q = 20 and p - q = 4, so p = 12 and q = 8. The product of the solutions is c = 12 * 8 = 96.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 96",
+    "B) 100",
+    "C) 104",
+    "D) 80"
+   ],
+   "distractor_rationales": {
+    "B": "assumed the two solutions are equal",
+    "C": "added the squares instead of subtracting",
+    "D": "multiplied the sum and the difference"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_roots_differ"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0037",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The line y = 6x - 9 intersects the parabola y = x^2 - x - 7 at two points in the xy-plane. What is the product of the y-coordinates of the two points?",
+   "correct_answer": "-225",
+   "explanation": "Setting the expressions equal gives x^2 - 7x + 2 = 0, so the x-coordinates add to 7 and multiply to 2. Each y-coordinate comes from the line, so the product of the two y-coordinates is (m*x1 + n)(m*x2 + n) = m^2(x1*x2) + mn(x1 + x2) + n^2 with m = 6 and n = -9. That is 72 - 378 + 81 = -225.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-225",
+    "-225.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_line_parabola"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0038",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "For real numbers x and y, x + y = 6 and x^2 + y^2 = 28. What is the value of (x - y)^2?",
+   "correct_answer": "20",
+   "explanation": "Since (x - y)^2 = 2(x^2 + y^2) - (x + y)^2, it equals 2(28) - 6^2 = 20.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "20",
+    "20.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_sum_product"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0039",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The line y = -6x + 2 intersects the parabola y = x^2 - 3x + 2 at two points in the xy-plane. What is the product of the y-coordinates of the two points?",
+   "correct_answer": "40",
+   "explanation": "Setting the expressions equal gives x^2 + 3x = 0, so the x-coordinates add to -3 and multiply to 0. Each y-coordinate comes from the line, so the product of the two y-coordinates is (m*x1 + n)(m*x2 + n) = m^2(x1*x2) + mn(x1 + x2) + n^2 with m = -6 and n = 2. That is 36 + 4 = 40.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "40",
+    "40.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_line_parabola"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0040",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The line y = 4x + 6 intersects the parabola y = x^2 - x + 7 at two points in the xy-plane. What is the product of the y-coordinates of the two points?",
+   "correct_answer": "172",
+   "explanation": "Setting the expressions equal gives x^2 - 5x + 1 = 0, so the x-coordinates add to 5 and multiply to 1. Each y-coordinate comes from the line, so the product of the two y-coordinates is (m*x1 + n)(m*x2 + n) = m^2(x1*x2) + mn(x1 + x2) + n^2 with m = 4 and n = 6. That is 16 + 120 + 36 = 172.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "172",
+    "172.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_line_parabola"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0041",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "For real numbers x and y, x + y = 6 and x^2 + y^2 = 82. What is the value of xy?",
+   "correct_answer": "-23",
+   "explanation": "Square the first equation: x^2 + 2xy + y^2 = 36. Subtracting x^2 + y^2 = 82 leaves 2xy = -46, so xy = -23.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-23",
+    "-23.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_sum_product"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0042",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The line y = -6x + 3 intersects the parabola y = x^2 + 5x + 1 at two points in the xy-plane. What is the product of the y-coordinates of the two points?",
+   "correct_answer": "135",
+   "explanation": "Setting the expressions equal gives x^2 + 11x - 2 = 0, so the x-coordinates add to -11 and multiply to -2. Each y-coordinate comes from the line, so the product of the two y-coordinates is (m*x1 + n)(m*x2 + n) = m^2(x1*x2) + mn(x1 + x2) + n^2 with m = -6 and n = 3. That is -72 + 198 + 9 = 135.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "135",
+    "135.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_line_parabola"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0043",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "For real numbers x and y, x + y = 3 and x^2 + y^2 = 51. What is the value of xy?",
+   "correct_answer": "-21",
+   "explanation": "Square the first equation: x^2 + 2xy + y^2 = 9. Subtracting x^2 + y^2 = 51 leaves 2xy = -42, so xy = -21.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-21",
+    "-21.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_sum_product"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0044",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The line y = 3x + 9 intersects the parabola y = x^2 + 7x + 4 at two points in the xy-plane. What is the product of the y-coordinates of the two points?",
+   "correct_answer": "-72",
+   "explanation": "Setting the expressions equal gives x^2 + 4x - 5 = 0, so the x-coordinates add to -4 and multiply to -5. Each y-coordinate comes from the line, so the product of the two y-coordinates is (m*x1 + n)(m*x2 + n) = m^2(x1*x2) + mn(x1 + x2) + n^2 with m = 3 and n = 9. That is -45 - 108 + 81 = -72.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-72",
+    "-72.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_line_parabola"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0045",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "For real numbers x and y, x + y = 6 and x^2 + y^2 = 74. What is the value of xy?",
+   "correct_answer": "-19",
+   "explanation": "Square the first equation: x^2 + 2xy + y^2 = 36. Subtracting x^2 + y^2 = 74 leaves 2xy = -38, so xy = -19.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-19",
+    "-19.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_sum_product"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0046",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The line y = 6x - 5 intersects the parabola y = x^2 - 6x - 2 at two points in the xy-plane. What is the product of the y-coordinates of the two points?",
+   "correct_answer": "-227",
+   "explanation": "Setting the expressions equal gives x^2 - 12x + 3 = 0, so the x-coordinates add to 12 and multiply to 3. Each y-coordinate comes from the line, so the product of the two y-coordinates is (m*x1 + n)(m*x2 + n) = m^2(x1*x2) + mn(x1 + x2) + n^2 with m = 6 and n = -5. That is 108 - 360 + 25 = -227.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-227",
+    "-227.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_line_parabola"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0047",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The line y = -3x - 5 intersects the parabola y = x^2 - 7x - 6 at two points in the xy-plane. What is the product of the y-coordinates of the two points?",
+   "correct_answer": "76",
+   "explanation": "Setting the expressions equal gives x^2 - 4x - 1 = 0, so the x-coordinates add to 4 and multiply to -1. Each y-coordinate comes from the line, so the product of the two y-coordinates is (m*x1 + n)(m*x2 + n) = m^2(x1*x2) + mn(x1 + x2) + n^2 with m = -3 and n = -5. That is -9 + 60 + 25 = 76.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "76",
+    "76.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_line_parabola"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0048",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "For real numbers x and y, x + y = 10 and x^2 + y^2 = 68. What is the value of (x - y)^2?",
+   "correct_answer": "36",
+   "explanation": "Since (x - y)^2 = 2(x^2 + y^2) - (x + y)^2, it equals 2(68) - 10^2 = 36.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "36",
+    "36.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_sum_product"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0049",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The line y = 4x + 6 intersects the parabola y = x^2 + 2x - 10 at two points in the xy-plane. What is the product of the y-coordinates of the two points?",
+   "correct_answer": "-172",
+   "explanation": "Setting the expressions equal gives x^2 - 2x - 16 = 0, so the x-coordinates add to 2 and multiply to -16. Each y-coordinate comes from the line, so the product of the two y-coordinates is (m*x1 + n)(m*x2 + n) = m^2(x1*x2) + mn(x1 + x2) + n^2 with m = 4 and n = 6. That is -256 + 48 + 36 = -172.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-172",
+    "-172.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_line_parabola"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0050",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The line y = -x + 4 intersects the parabola y = x^2 at two points in the xy-plane. What is the product of the y-coordinates of the two points?",
+   "correct_answer": "16",
+   "explanation": "Setting the expressions equal gives x^2 + x - 4 = 0, so the x-coordinates add to -1 and multiply to -4. Each y-coordinate comes from the line, so the product of the two y-coordinates is (m*x1 + n)(m*x2 + n) = m^2(x1*x2) + mn(x1 + x2) + n^2 with m = -1 and n = 4. That is -4 + 4 + 16 = 16.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "16",
+    "16.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_line_parabola"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0051",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The line y = 6x + 1 intersects the parabola y = x^2 - 2x + 9 at two points in the xy-plane. What is the product of the y-coordinates of the two points?",
+   "correct_answer": "337",
+   "explanation": "Setting the expressions equal gives x^2 - 8x + 8 = 0, so the x-coordinates add to 8 and multiply to 8. Each y-coordinate comes from the line, so the product of the two y-coordinates is (m*x1 + n)(m*x2 + n) = m^2(x1*x2) + mn(x1 + x2) + n^2 with m = 6 and n = 1. That is 288 + 48 + 1 = 337.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "337",
+    "337.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_line_parabola"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0052",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The line y = 2x + 5 intersects the parabola y = x^2 - 5x + 8 at two points in the xy-plane. What is the product of the y-coordinates of the two points?",
+   "correct_answer": "107",
+   "explanation": "Setting the expressions equal gives x^2 - 7x + 3 = 0, so the x-coordinates add to 7 and multiply to 3. Each y-coordinate comes from the line, so the product of the two y-coordinates is (m*x1 + n)(m*x2 + n) = m^2(x1*x2) + mn(x1 + x2) + n^2 with m = 2 and n = 5. That is 12 + 70 + 25 = 107.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "107",
+    "107.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_line_parabola"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0053",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The equation x^2 - 16x + c = 0, where c is a constant, has two real solutions that differ by 8. What is the value of c?",
+   "correct_answer": "B",
+   "explanation": "Call the solutions p and q. Then p + q = 16 and p - q = 8, so p = 12 and q = 4. The product of the solutions is c = 12 * 4 = 48.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 64",
+    "B) 48",
+    "C) 80",
+    "D) 128"
+   ],
+   "distractor_rationales": {
+    "A": "assumed the two solutions are equal",
+    "C": "added the squares instead of subtracting",
+    "D": "multiplied the sum and the difference"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_roots_differ"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0054",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The line y = 4x + 7 intersects the parabola y = x^2 - 8x + 10 at two points in the xy-plane. What is the product of the y-coordinates of the two points?",
+   "correct_answer": "433",
+   "explanation": "Setting the expressions equal gives x^2 - 12x + 3 = 0, so the x-coordinates add to 12 and multiply to 3. Each y-coordinate comes from the line, so the product of the two y-coordinates is (m*x1 + n)(m*x2 + n) = m^2(x1*x2) + mn(x1 + x2) + n^2 with m = 4 and n = 7. That is 48 + 336 + 49 = 433.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "433",
+    "433.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_line_parabola"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0055",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The line y = 3x - 3 intersects the parabola y = x^2 + 8x - 6 at two points in the xy-plane. What is the product of the y-coordinates of the two points?",
+   "correct_answer": "27",
+   "explanation": "Setting the expressions equal gives x^2 + 5x - 3 = 0, so the x-coordinates add to -5 and multiply to -3. Each y-coordinate comes from the line, so the product of the two y-coordinates is (m*x1 + n)(m*x2 + n) = m^2(x1*x2) + mn(x1 + x2) + n^2 with m = 3 and n = -3. That is -27 + 45 + 9 = 27.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "27",
+    "27.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_line_parabola"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0056",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "For real numbers x and y, x + y = 8 and x^2 + y^2 = 84. What is the value of (x - y)^2?",
+   "correct_answer": "104",
+   "explanation": "Since (x - y)^2 = 2(x^2 + y^2) - (x + y)^2, it equals 2(84) - 8^2 = 104.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "104",
+    "104.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_sum_product"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0057",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The line y = 6x + 2 intersects the parabola y = x^2 - x - 1 at two points in the xy-plane. What is the product of the y-coordinates of the two points?",
+   "correct_answer": "-20",
+   "explanation": "Setting the expressions equal gives x^2 - 7x - 3 = 0, so the x-coordinates add to 7 and multiply to -3. Each y-coordinate comes from the line, so the product of the two y-coordinates is (m*x1 + n)(m*x2 + n) = m^2(x1*x2) + mn(x1 + x2) + n^2 with m = 6 and n = 2. That is -108 + 84 + 4 = -20.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-20",
+    "-20.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_line_parabola"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0058",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The line y = 2x + 9 intersects the parabola y = x^2 + x - 4 at two points in the xy-plane. What is the product of the y-coordinates of the two points?",
+   "correct_answer": "47",
+   "explanation": "Setting the expressions equal gives x^2 - x - 13 = 0, so the x-coordinates add to 1 and multiply to -13. Each y-coordinate comes from the line, so the product of the two y-coordinates is (m*x1 + n)(m*x2 + n) = m^2(x1*x2) + mn(x1 + x2) + n^2 with m = 2 and n = 9. That is -52 + 18 + 81 = 47.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "47",
+    "47.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_line_parabola"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0059",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "For real numbers x and y, x + y = 4 and x^2 + y^2 = 48. What is the value of xy?",
+   "correct_answer": "-16",
+   "explanation": "Square the first equation: x^2 + 2xy + y^2 = 16. Subtracting x^2 + y^2 = 48 leaves 2xy = -32, so xy = -16.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-16",
+    "-16.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_sum_product"
+  },
+  {
+   "question_id": "EX-M-ADV02H2-0060",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The line y = -2x + 8 intersects the parabola y = x^2 - 8x - 3 at two points in the xy-plane. What is the product of the y-coordinates of the two points?",
+   "correct_answer": "-76",
+   "explanation": "Setting the expressions equal gives x^2 - 6x - 11 = 0, so the x-coordinates add to 6 and multiply to -11. Each y-coordinate comes from the line, so the product of the two y-coordinates is (m*x1 + n)(m*x2 + n) = m^2(x1*x2) + mn(x1 + x2) + n^2 with m = -2 and n = 8. That is -44 - 96 + 64 = -76.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-76",
+    "-76.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-02:h2_line_parabola"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0001",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The function f is defined by f(x) = ab^x, where a and b are positive constants. If f(3) = 24 and f(6) = 72, what is the value of f(9)?",
+   "correct_answer": "D",
+   "explanation": "Going from x = 3 to x = 6 multiplies the output by b^3 = 72/24 = 3. Going another 3 units multiplies by 3 again: 72 * 3 = 216.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 120",
+    "B) 1944",
+    "C) 648",
+    "D) 216"
+   ],
+   "distractor_rationales": {
+    "A": "treated the growth as linear instead of exponential",
+    "B": "used the ratio over n units as the ratio for one unit",
+    "C": "applied the ratio twice more instead of once"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_exp_extend"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0002",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The polynomial p(x) = x^3 + kx^2 - 3x - 27 has x + 3 as a factor, where k is a constant. What is the value of k?",
+   "correct_answer": "5",
+   "explanation": "Since x + 3 is a factor, p(-3) = 0, which is -45 + 9k = 0. So 9k = 45 and k = 5.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "5",
+    "5.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_factor_theorem"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0003",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The function f is defined by f(x) = ab^x, where a and b are positive constants. If f(3) = 6 and f(7) = 24, what is the value of f(11)?",
+   "correct_answer": "B",
+   "explanation": "Going from x = 3 to x = 7 multiplies the output by b^4 = 24/6 = 4. Going another 4 units multiplies by 4 again: 24 * 4 = 96.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 42",
+    "B) 96",
+    "C) 6144",
+    "D) 384"
+   ],
+   "distractor_rationales": {
+    "A": "treated the growth as linear instead of exponential",
+    "C": "used the ratio over n units as the ratio for one unit",
+    "D": "applied the ratio twice more instead of once"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_exp_extend"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0004",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The polynomial p(x) = x^3 + kx^2 + 9x - 46 has x - 2 as a factor, where k is a constant. What is the value of k?",
+   "correct_answer": "5",
+   "explanation": "Since x - 2 is a factor, p(2) = 0, which is -20 + 4k = 0. So 4k = 20 and k = 5.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "5",
+    "5.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_factor_theorem"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0005",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The function f is defined by f(x) = ab^x, where a and b are positive constants. If f(3) = 12 and f(6) = 48, what is the value of f(9)?",
+   "correct_answer": "B",
+   "explanation": "Going from x = 3 to x = 6 multiplies the output by b^3 = 48/12 = 4. Going another 3 units multiplies by 4 again: 48 * 4 = 192.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 84",
+    "B) 192",
+    "C) 3072",
+    "D) 768"
+   ],
+   "distractor_rationales": {
+    "A": "treated the growth as linear instead of exponential",
+    "C": "used the ratio over n units as the ratio for one unit",
+    "D": "applied the ratio twice more instead of once"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_exp_extend"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0006",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The polynomial p(x) = x^3 + kx^2 - x - 78 has x - 3 as a factor, where k is a constant. What is the value of k?",
+   "correct_answer": "6",
+   "explanation": "Since x - 3 is a factor, p(3) = 0, which is -54 + 9k = 0. So 9k = 54 and k = 6.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "6",
+    "6.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_factor_theorem"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0007",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The function f is defined by f(x) = ab^x, where a and b are positive constants. If f(1) = 18 and f(3) = 54, what is the value of f(5)?",
+   "correct_answer": "D",
+   "explanation": "Going from x = 1 to x = 3 multiplies the output by b^2 = 54/18 = 3. Going another 2 units multiplies by 3 again: 54 * 3 = 162.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 90",
+    "B) 486",
+    "C) 72",
+    "D) 162"
+   ],
+   "distractor_rationales": {
+    "A": "treated the growth as linear instead of exponential",
+    "B": "used the ratio over n units as the ratio for one unit",
+    "C": "added the first output to the second"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_exp_extend"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0008",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The polynomial p(x) = x^3 + kx^2 - 8x + 16 has x + 2 as a factor, where k is a constant. What is the value of k?",
+   "correct_answer": "-6",
+   "explanation": "Since x + 2 is a factor, p(-2) = 0, which is 24 + 4k = 0. So 4k = -24 and k = -6.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-6",
+    "-6.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_factor_theorem"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0009",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The function f is defined by f(x) = ab^x, where a and b are positive constants. If f(1) = 24 and f(5) = 48, what is the value of f(9)?",
+   "correct_answer": "B",
+   "explanation": "Going from x = 1 to x = 5 multiplies the output by b^4 = 48/24 = 2. Going another 4 units multiplies by 2 again: 48 * 2 = 96.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 72",
+    "B) 96",
+    "C) 768",
+    "D) 192"
+   ],
+   "distractor_rationales": {
+    "A": "treated the growth as linear instead of exponential",
+    "C": "used the ratio over n units as the ratio for one unit",
+    "D": "applied the ratio twice more instead of once"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_exp_extend"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0010",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The polynomial p(x) = x^3 + kx^2 - 9x + 27 has x + 3 as a factor, where k is a constant. What is the value of k?",
+   "correct_answer": "-3",
+   "explanation": "Since x + 3 is a factor, p(-3) = 0, which is 27 + 9k = 0. So 9k = -27 and k = -3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-3",
+    "-3.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_factor_theorem"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0011",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The function f is defined by f(x) = ab^x, where a and b are positive constants. If f(3) = 18 and f(5) = 72, what is the value of f(7)?",
+   "correct_answer": "B",
+   "explanation": "Going from x = 3 to x = 5 multiplies the output by b^2 = 72/18 = 4. Going another 2 units multiplies by 4 again: 72 * 4 = 288.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 126",
+    "B) 288",
+    "C) 1152",
+    "D) 90"
+   ],
+   "distractor_rationales": {
+    "A": "treated the growth as linear instead of exponential",
+    "C": "used the ratio over n units as the ratio for one unit",
+    "D": "added the first output to the second"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_exp_extend"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0012",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The polynomial p(x) = x^3 + kx^2 + 6x - 27 has x - 3 as a factor, where k is a constant. What is the value of k?",
+   "correct_answer": "-2",
+   "explanation": "Since x - 3 is a factor, p(3) = 0, which is 18 + 9k = 0. So 9k = -18 and k = -2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-2",
+    "-2.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_factor_theorem"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0013",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The function f is defined by f(x) = ab^x, where a and b are positive constants. If f(3) = 4 and f(7) = 16, what is the value of f(11)?",
+   "correct_answer": "B",
+   "explanation": "Going from x = 3 to x = 7 multiplies the output by b^4 = 16/4 = 4. Going another 4 units multiplies by 4 again: 16 * 4 = 64.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 28",
+    "B) 64",
+    "C) 4096",
+    "D) 256"
+   ],
+   "distractor_rationales": {
+    "A": "treated the growth as linear instead of exponential",
+    "C": "used the ratio over n units as the ratio for one unit",
+    "D": "applied the ratio twice more instead of once"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_exp_extend"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0014",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The polynomial p(x) = x^3 + kx^2 - 7x + 42 has x + 3 as a factor, where k is a constant. What is the value of k?",
+   "correct_answer": "-4",
+   "explanation": "Since x + 3 is a factor, p(-3) = 0, which is 36 + 9k = 0. So 9k = -36 and k = -4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-4",
+    "-4.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_factor_theorem"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0015",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The function f is defined by f(x) = ab^x, where a and b are positive constants. If f(1) = 4 and f(5) = 16, what is the value of f(9)?",
+   "correct_answer": "C",
+   "explanation": "Going from x = 1 to x = 5 multiplies the output by b^4 = 16/4 = 4. Going another 4 units multiplies by 4 again: 16 * 4 = 64.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 28",
+    "B) 4096",
+    "C) 64",
+    "D) 256"
+   ],
+   "distractor_rationales": {
+    "A": "treated the growth as linear instead of exponential",
+    "B": "used the ratio over n units as the ratio for one unit",
+    "D": "applied the ratio twice more instead of once"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_exp_extend"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0016",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The polynomial p(x) = x^3 + kx^2 + 7x - 57 has x - 3 as a factor, where k is a constant. What is the value of k?",
+   "correct_answer": "1",
+   "explanation": "Since x - 3 is a factor, p(3) = 0, which is -9 + 9k = 0. So 9k = 9 and k = 1.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "1",
+    "1.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_factor_theorem"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0017",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The function f is defined by f(x) = ab^x, where a and b are positive constants. If f(2) = 6 and f(4) = 30, what is the value of f(6)?",
+   "correct_answer": "C",
+   "explanation": "Going from x = 2 to x = 4 multiplies the output by b^2 = 30/6 = 5. Going another 2 units multiplies by 5 again: 30 * 5 = 150.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 54",
+    "B) 750",
+    "C) 150",
+    "D) 36"
+   ],
+   "distractor_rationales": {
+    "A": "treated the growth as linear instead of exponential",
+    "B": "used the ratio over n units as the ratio for one unit",
+    "D": "added the first output to the second"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_exp_extend"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0018",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The polynomial p(x) = x^3 + kx^2 + 2x - 42 has x - 3 as a factor, where k is a constant. What is the value of k?",
+   "correct_answer": "1",
+   "explanation": "Since x - 3 is a factor, p(3) = 0, which is -9 + 9k = 0. So 9k = 9 and k = 1.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "1",
+    "1.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_factor_theorem"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0019",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The function f is defined by f(x) = ab^x, where a and b are positive constants. If f(2) = 4 and f(6) = 20, what is the value of f(10)?",
+   "correct_answer": "D",
+   "explanation": "Going from x = 2 to x = 6 multiplies the output by b^4 = 20/4 = 5. Going another 4 units multiplies by 5 again: 20 * 5 = 100.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 36",
+    "B) 12500",
+    "C) 500",
+    "D) 100"
+   ],
+   "distractor_rationales": {
+    "A": "treated the growth as linear instead of exponential",
+    "B": "used the ratio over n units as the ratio for one unit",
+    "C": "applied the ratio twice more instead of once"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_exp_extend"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0020",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The polynomial p(x) = x^3 + kx^2 + 9x - 90 has x - 3 as a factor, where k is a constant. What is the value of k?",
+   "correct_answer": "4",
+   "explanation": "Since x - 3 is a factor, p(3) = 0, which is -36 + 9k = 0. So 9k = 36 and k = 4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "4",
+    "4.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_factor_theorem"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0021",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The function f is defined by f(x) = ab^x, where a and b are positive constants. If f(2) = 3 and f(5) = 15, what is the value of f(8)?",
+   "correct_answer": "C",
+   "explanation": "Going from x = 2 to x = 5 multiplies the output by b^3 = 15/3 = 5. Going another 3 units multiplies by 5 again: 15 * 5 = 75.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 27",
+    "B) 1875",
+    "C) 75",
+    "D) 375"
+   ],
+   "distractor_rationales": {
+    "A": "treated the growth as linear instead of exponential",
+    "B": "used the ratio over n units as the ratio for one unit",
+    "D": "applied the ratio twice more instead of once"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_exp_extend"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0022",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The polynomial p(x) = x^3 + kx^2 - 2x - 33 has x + 3 as a factor, where k is a constant. What is the value of k?",
+   "correct_answer": "6",
+   "explanation": "Since x + 3 is a factor, p(-3) = 0, which is -54 + 9k = 0. So 9k = 54 and k = 6.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "6",
+    "6.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_factor_theorem"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0023",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The function f is defined by f(x) = ab^x, where a and b are positive constants. If f(1) = 3 and f(4) = 9, what is the value of f(7)?",
+   "correct_answer": "B",
+   "explanation": "Going from x = 1 to x = 4 multiplies the output by b^3 = 9/3 = 3. Going another 3 units multiplies by 3 again: 9 * 3 = 27.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 15",
+    "B) 27",
+    "C) 243",
+    "D) 81"
+   ],
+   "distractor_rationales": {
+    "A": "treated the growth as linear instead of exponential",
+    "C": "used the ratio over n units as the ratio for one unit",
+    "D": "applied the ratio twice more instead of once"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_exp_extend"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0024",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The polynomial p(x) = x^3 + kx^2 - 5x + 22 has x - 2 as a factor, where k is a constant. What is the value of k?",
+   "correct_answer": "-5",
+   "explanation": "Since x - 2 is a factor, p(2) = 0, which is 20 + 4k = 0. So 4k = -20 and k = -5.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-5",
+    "-5.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_factor_theorem"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0025",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The function f is defined by f(x) = ab^x, where a and b are positive constants. If f(1) = 12 and f(5) = 24, what is the value of f(9)?",
+   "correct_answer": "A",
+   "explanation": "Going from x = 1 to x = 5 multiplies the output by b^4 = 24/12 = 2. Going another 4 units multiplies by 2 again: 24 * 2 = 48.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 48",
+    "B) 36",
+    "C) 384",
+    "D) 96"
+   ],
+   "distractor_rationales": {
+    "B": "treated the growth as linear instead of exponential",
+    "C": "used the ratio over n units as the ratio for one unit",
+    "D": "applied the ratio twice more instead of once"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_exp_extend"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0026",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The polynomial p(x) = x^3 + kx^2 + 8x - 78 has x - 3 as a factor, where k is a constant. What is the value of k?",
+   "correct_answer": "3",
+   "explanation": "Since x - 3 is a factor, p(3) = 0, which is -27 + 9k = 0. So 9k = 27 and k = 3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "3",
+    "3.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_factor_theorem"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0027",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The function f is defined by f(x) = ab^x, where a and b are positive constants. If f(3) = 8 and f(5) = 40, what is the value of f(7)?",
+   "correct_answer": "D",
+   "explanation": "Going from x = 3 to x = 5 multiplies the output by b^2 = 40/8 = 5. Going another 2 units multiplies by 5 again: 40 * 5 = 200.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 72",
+    "B) 1000",
+    "C) 48",
+    "D) 200"
+   ],
+   "distractor_rationales": {
+    "A": "treated the growth as linear instead of exponential",
+    "B": "used the ratio over n units as the ratio for one unit",
+    "C": "added the first output to the second"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_exp_extend"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0028",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The polynomial p(x) = x^3 + kx^2 - x + 21 has x - 3 as a factor, where k is a constant. What is the value of k?",
+   "correct_answer": "-5",
+   "explanation": "Since x - 3 is a factor, p(3) = 0, which is 45 + 9k = 0. So 9k = -45 and k = -5.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-5",
+    "-5.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_factor_theorem"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0029",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The function f is defined by f(x) = ab^x, where a and b are positive constants. If f(1) = 2 and f(4) = 6, what is the value of f(7)?",
+   "correct_answer": "D",
+   "explanation": "Going from x = 1 to x = 4 multiplies the output by b^3 = 6/2 = 3. Going another 3 units multiplies by 3 again: 6 * 3 = 18.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 10",
+    "B) 162",
+    "C) 54",
+    "D) 18"
+   ],
+   "distractor_rationales": {
+    "A": "treated the growth as linear instead of exponential",
+    "B": "used the ratio over n units as the ratio for one unit",
+    "C": "applied the ratio twice more instead of once"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_exp_extend"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0030",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The polynomial p(x) = x^3 + kx^2 + 3x - 6 has x - 2 as a factor, where k is a constant. What is the value of k?",
+   "correct_answer": "-2",
+   "explanation": "Since x - 2 is a factor, p(2) = 0, which is 8 + 4k = 0. So 4k = -8 and k = -2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-2",
+    "-2.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_factor_theorem"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0031",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The function f is defined by f(x) = ab^x, where a and b are positive constants. If f(2) = 4 and f(4) = 12, what is the value of f(6)?",
+   "correct_answer": "D",
+   "explanation": "Going from x = 2 to x = 4 multiplies the output by b^2 = 12/4 = 3. Going another 2 units multiplies by 3 again: 12 * 3 = 36.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 20",
+    "B) 108",
+    "C) 16",
+    "D) 36"
+   ],
+   "distractor_rationales": {
+    "A": "treated the growth as linear instead of exponential",
+    "B": "used the ratio over n units as the ratio for one unit",
+    "C": "added the first output to the second"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_exp_extend"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0032",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The polynomial p(x) = x^3 + kx^2 + x - 84 has x - 3 as a factor, where k is a constant. What is the value of k?",
+   "correct_answer": "6",
+   "explanation": "Since x - 3 is a factor, p(3) = 0, which is -54 + 9k = 0. So 9k = 54 and k = 6.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "6",
+    "6.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_factor_theorem"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0033",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The function f is defined by f(x) = ab^x, where a and b are positive constants. If f(1) = 7 and f(5) = 28, what is the value of f(9)?",
+   "correct_answer": "B",
+   "explanation": "Going from x = 1 to x = 5 multiplies the output by b^4 = 28/7 = 4. Going another 4 units multiplies by 4 again: 28 * 4 = 112.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 49",
+    "B) 112",
+    "C) 7168",
+    "D) 448"
+   ],
+   "distractor_rationales": {
+    "A": "treated the growth as linear instead of exponential",
+    "C": "used the ratio over n units as the ratio for one unit",
+    "D": "applied the ratio twice more instead of once"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_exp_extend"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0034",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The polynomial p(x) = x^3 + kx^2 + x - 12 has x - 3 as a factor, where k is a constant. What is the value of k?",
+   "correct_answer": "-2",
+   "explanation": "Since x - 3 is a factor, p(3) = 0, which is 18 + 9k = 0. So 9k = -18 and k = -2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-2",
+    "-2.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_factor_theorem"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0035",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The function f is defined by f(x) = ab^x, where a and b are positive constants. If f(1) = 4 and f(3) = 20, what is the value of f(5)?",
+   "correct_answer": "B",
+   "explanation": "Going from x = 1 to x = 3 multiplies the output by b^2 = 20/4 = 5. Going another 2 units multiplies by 5 again: 20 * 5 = 100.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 36",
+    "B) 100",
+    "C) 500",
+    "D) 24"
+   ],
+   "distractor_rationales": {
+    "A": "treated the growth as linear instead of exponential",
+    "C": "used the ratio over n units as the ratio for one unit",
+    "D": "added the first output to the second"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_exp_extend"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0036",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The polynomial p(x) = x^3 + kx^2 + x - 75 has x - 3 as a factor, where k is a constant. What is the value of k?",
+   "correct_answer": "5",
+   "explanation": "Since x - 3 is a factor, p(3) = 0, which is -45 + 9k = 0. So 9k = 45 and k = 5.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "5",
+    "5.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_factor_theorem"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0037",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The function f is defined by f(x) = ab^x, where a and b are positive constants. If f(1) = 16 and f(4) = 80, what is the value of f(7)?",
+   "correct_answer": "C",
+   "explanation": "Going from x = 1 to x = 4 multiplies the output by b^3 = 80/16 = 5. Going another 3 units multiplies by 5 again: 80 * 5 = 400.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 144",
+    "B) 10000",
+    "C) 400",
+    "D) 2000"
+   ],
+   "distractor_rationales": {
+    "A": "treated the growth as linear instead of exponential",
+    "B": "used the ratio over n units as the ratio for one unit",
+    "D": "applied the ratio twice more instead of once"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_exp_extend"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0038",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The polynomial p(x) = x^3 + kx^2 + 5x - 30 has x - 2 as a factor, where k is a constant. What is the value of k?",
+   "correct_answer": "3",
+   "explanation": "Since x - 2 is a factor, p(2) = 0, which is -12 + 4k = 0. So 4k = 12 and k = 3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "3",
+    "3.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_factor_theorem"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0039",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The function f is defined by f(x) = ab^x, where a and b are positive constants. If f(2) = 4 and f(6) = 12, what is the value of f(10)?",
+   "correct_answer": "C",
+   "explanation": "Going from x = 2 to x = 6 multiplies the output by b^4 = 12/4 = 3. Going another 4 units multiplies by 3 again: 12 * 3 = 36.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 20",
+    "B) 972",
+    "C) 36",
+    "D) 108"
+   ],
+   "distractor_rationales": {
+    "A": "treated the growth as linear instead of exponential",
+    "B": "used the ratio over n units as the ratio for one unit",
+    "D": "applied the ratio twice more instead of once"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_exp_extend"
+  },
+  {
+   "question_id": "EX-M-ADV03H2-0040",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The polynomial p(x) = x^3 + kx^2 + 4x - 8 has x - 2 as a factor, where k is a constant. What is the value of k?",
+   "correct_answer": "-2",
+   "explanation": "Since x - 2 is a factor, p(2) = 0, which is 8 + 4k = 0. So 4k = -8 and k = -2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-2",
+    "-2.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-03:h2_factor_theorem"
   }
  ]
 }

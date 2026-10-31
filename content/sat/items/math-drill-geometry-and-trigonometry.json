@@ -8934,6 +8934,1706 @@
     "difficulty_basis": "author"
    },
    "clone_group": "MATH-GEO-04:geo04_complete"
+  },
+  {
+   "question_id": "EX-M-GEO01H2-0001",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A right circular cylinder has a radius of 6 centimeters and contains water to a depth of 16 centimeters. A solid sphere with a radius of 6 centimeters is placed in the cylinder and is completely covered by the water, and no water spills. By how many centimeters does the water level rise?",
+   "correct_answer": "A",
+   "explanation": "The rise in volume equals the sphere's volume: (4/3)pi(6)^3 = 288pi cubic centimeters. That volume spreads over the base area pi(6)^2 = 36pi, so the water rises 288/36 = 8 centimeters.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 8",
+    "B) 6",
+    "C) 48",
+    "D) 4"
+   ],
+   "distractor_rationales": {
+    "B": "left out the factor 4/3 in the sphere's volume",
+    "C": "divided by the radius instead of the base area",
+    "D": "used the sphere's surface area instead of its volume"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+  },
+  {
+   "question_id": "EX-M-GEO01H2-0002",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A right circular cylinder has a radius of 3 centimeters and contains water to a depth of 8 centimeters. A solid sphere with a radius of 3 centimeters is placed in the cylinder and is completely covered by the water, and no water spills. By how many centimeters does the water level rise?",
+   "correct_answer": "C",
+   "explanation": "The rise in volume equals the sphere's volume: (4/3)pi(3)^3 = 36pi cubic centimeters. That volume spreads over the base area pi(3)^2 = 9pi, so the water rises 36/9 = 4 centimeters.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 3",
+    "B) 12",
+    "C) 4",
+    "D) 32"
+   ],
+   "distractor_rationales": {
+    "A": "left out the factor 4/3 in the sphere's volume",
+    "B": "divided by the radius instead of the base area",
+    "D": "used the sphere's diameter as its radius"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+  },
+  {
+   "question_id": "EX-M-GEO01H2-0003",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A right circular cylinder has a radius of 6 centimeters and contains water to a depth of 13 centimeters. A solid sphere with a radius of 6 centimeters is placed in the cylinder and is completely covered by the water, and no water spills. By how many centimeters does the water level rise?",
+   "correct_answer": "B",
+   "explanation": "The rise in volume equals the sphere's volume: (4/3)pi(6)^3 = 288pi cubic centimeters. That volume spreads over the base area pi(6)^2 = 36pi, so the water rises 288/36 = 8 centimeters.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 6",
+    "B) 8",
+    "C) 48",
+    "D) 4"
+   ],
+   "distractor_rationales": {
+    "A": "left out the factor 4/3 in the sphere's volume",
+    "C": "divided by the radius instead of the base area",
+    "D": "used the sphere's surface area instead of its volume"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+  },
+  {
+   "question_id": "EX-M-GEO01H2-0004",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A right circular cylinder has a radius of 12 centimeters and contains water to a depth of 17 centimeters. A solid sphere with a radius of 6 centimeters is placed in the cylinder and is completely covered by the water, and no water spills. By how many centimeters does the water level rise?",
+   "correct_answer": "A",
+   "explanation": "The rise in volume equals the sphere's volume: (4/3)pi(6)^3 = 288pi cubic centimeters. That volume spreads over the base area pi(12)^2 = 144pi, so the water rises 288/144 = 2 centimeters.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 2",
+    "B) 3/2",
+    "C) 24",
+    "D) 1"
+   ],
+   "distractor_rationales": {
+    "B": "left out the factor 4/3 in the sphere's volume",
+    "C": "divided by the radius instead of the base area",
+    "D": "used the sphere's surface area instead of its volume"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+  },
+  {
+   "question_id": "EX-M-GEO01H2-0005",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A right circular cylinder has a radius of 6 centimeters and contains water to a depth of 17 centimeters. A solid sphere with a radius of 6 centimeters is placed in the cylinder and is completely covered by the water, and no water spills. By how many centimeters does the water level rise?",
+   "correct_answer": "B",
+   "explanation": "The rise in volume equals the sphere's volume: (4/3)pi(6)^3 = 288pi cubic centimeters. That volume spreads over the base area pi(6)^2 = 36pi, so the water rises 288/36 = 8 centimeters.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 6",
+    "B) 8",
+    "C) 48",
+    "D) 4"
+   ],
+   "distractor_rationales": {
+    "A": "left out the factor 4/3 in the sphere's volume",
+    "C": "divided by the radius instead of the base area",
+    "D": "used the sphere's surface area instead of its volume"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+  },
+  {
+   "question_id": "EX-M-GEO01H2-0006",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A right circular cylinder has a radius of 12 centimeters and contains water to a depth of 14 centimeters. A solid sphere with a radius of 6 centimeters is placed in the cylinder and is completely covered by the water, and no water spills. By how many centimeters does the water level rise?",
+   "correct_answer": "B",
+   "explanation": "The rise in volume equals the sphere's volume: (4/3)pi(6)^3 = 288pi cubic centimeters. That volume spreads over the base area pi(12)^2 = 144pi, so the water rises 288/144 = 2 centimeters.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 3/2",
+    "B) 2",
+    "C) 24",
+    "D) 1"
+   ],
+   "distractor_rationales": {
+    "A": "left out the factor 4/3 in the sphere's volume",
+    "C": "divided by the radius instead of the base area",
+    "D": "used the sphere's surface area instead of its volume"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+  },
+  {
+   "question_id": "EX-M-GEO01H2-0007",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A right circular cylinder has a radius of 12 centimeters and contains water to a depth of 13 centimeters. A solid sphere with a radius of 6 centimeters is placed in the cylinder and is completely covered by the water, and no water spills. By how many centimeters does the water level rise?",
+   "correct_answer": "D",
+   "explanation": "The rise in volume equals the sphere's volume: (4/3)pi(6)^3 = 288pi cubic centimeters. That volume spreads over the base area pi(12)^2 = 144pi, so the water rises 288/144 = 2 centimeters.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 3/2",
+    "B) 24",
+    "C) 1",
+    "D) 2"
+   ],
+   "distractor_rationales": {
+    "A": "left out the factor 4/3 in the sphere's volume",
+    "B": "divided by the radius instead of the base area",
+    "C": "used the sphere's surface area instead of its volume"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+  },
+  {
+   "question_id": "EX-M-GEO01H2-0008",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A right circular cylinder has a radius of 3 centimeters and contains water to a depth of 7 centimeters. A solid sphere with a radius of 3 centimeters is placed in the cylinder and is completely covered by the water, and no water spills. By how many centimeters does the water level rise?",
+   "correct_answer": "B",
+   "explanation": "The rise in volume equals the sphere's volume: (4/3)pi(3)^3 = 36pi cubic centimeters. That volume spreads over the base area pi(3)^2 = 9pi, so the water rises 36/9 = 4 centimeters.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 3",
+    "B) 4",
+    "C) 12",
+    "D) 32"
+   ],
+   "distractor_rationales": {
+    "A": "left out the factor 4/3 in the sphere's volume",
+    "C": "divided by the radius instead of the base area",
+    "D": "used the sphere's diameter as its radius"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+  },
+  {
+   "question_id": "EX-M-GEO01H2-0009",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A right circular cylinder has a radius of 6 centimeters and contains water to a depth of 18 centimeters. A solid sphere with a radius of 6 centimeters is placed in the cylinder and is completely covered by the water, and no water spills. By how many centimeters does the water level rise?",
+   "correct_answer": "C",
+   "explanation": "The rise in volume equals the sphere's volume: (4/3)pi(6)^3 = 288pi cubic centimeters. That volume spreads over the base area pi(6)^2 = 36pi, so the water rises 288/36 = 8 centimeters.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 6",
+    "B) 48",
+    "C) 8",
+    "D) 4"
+   ],
+   "distractor_rationales": {
+    "A": "left out the factor 4/3 in the sphere's volume",
+    "B": "divided by the radius instead of the base area",
+    "D": "used the sphere's surface area instead of its volume"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+  },
+  {
+   "question_id": "EX-M-GEO01H2-0010",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A right circular cylinder has a radius of 6 centimeters and contains water to a depth of 8 centimeters. A solid sphere with a radius of 3 centimeters is placed in the cylinder and is completely covered by the water, and no water spills. By how many centimeters does the water level rise?",
+   "correct_answer": "A",
+   "explanation": "The rise in volume equals the sphere's volume: (4/3)pi(3)^3 = 36pi cubic centimeters. That volume spreads over the base area pi(6)^2 = 36pi, so the water rises 36/36 = 1 centimeters.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 1",
+    "B) 3/4",
+    "C) 6",
+    "D) 8"
+   ],
+   "distractor_rationales": {
+    "B": "left out the factor 4/3 in the sphere's volume",
+    "C": "divided by the radius instead of the base area",
+    "D": "used the sphere's diameter as its radius"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+  },
+  {
+   "question_id": "EX-M-GEO01H2-0011",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A right circular cylinder has a radius of 6 centimeters and contains water to a depth of 9 centimeters. A solid sphere with a radius of 3 centimeters is placed in the cylinder and is completely covered by the water, and no water spills. By how many centimeters does the water level rise?",
+   "correct_answer": "A",
+   "explanation": "The rise in volume equals the sphere's volume: (4/3)pi(3)^3 = 36pi cubic centimeters. That volume spreads over the base area pi(6)^2 = 36pi, so the water rises 36/36 = 1 centimeters.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 1",
+    "B) 3/4",
+    "C) 6",
+    "D) 8"
+   ],
+   "distractor_rationales": {
+    "B": "left out the factor 4/3 in the sphere's volume",
+    "C": "divided by the radius instead of the base area",
+    "D": "used the sphere's diameter as its radius"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+  },
+  {
+   "question_id": "EX-M-GEO01H2-0012",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A right circular cylinder has a radius of 12 centimeters and contains water to a depth of 16 centimeters. A solid sphere with a radius of 6 centimeters is placed in the cylinder and is completely covered by the water, and no water spills. By how many centimeters does the water level rise?",
+   "correct_answer": "D",
+   "explanation": "The rise in volume equals the sphere's volume: (4/3)pi(6)^3 = 288pi cubic centimeters. That volume spreads over the base area pi(12)^2 = 144pi, so the water rises 288/144 = 2 centimeters.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 3/2",
+    "B) 24",
+    "C) 1",
+    "D) 2"
+   ],
+   "distractor_rationales": {
+    "A": "left out the factor 4/3 in the sphere's volume",
+    "B": "divided by the radius instead of the base area",
+    "C": "used the sphere's surface area instead of its volume"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+  },
+  {
+   "question_id": "EX-M-GEO01H2-0013",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A right circular cylinder has a radius of 12 centimeters and contains water to a depth of 18 centimeters. A solid sphere with a radius of 6 centimeters is placed in the cylinder and is completely covered by the water, and no water spills. By how many centimeters does the water level rise?",
+   "correct_answer": "D",
+   "explanation": "The rise in volume equals the sphere's volume: (4/3)pi(6)^3 = 288pi cubic centimeters. That volume spreads over the base area pi(12)^2 = 144pi, so the water rises 288/144 = 2 centimeters.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 3/2",
+    "B) 24",
+    "C) 1",
+    "D) 2"
+   ],
+   "distractor_rationales": {
+    "A": "left out the factor 4/3 in the sphere's volume",
+    "B": "divided by the radius instead of the base area",
+    "C": "used the sphere's surface area instead of its volume"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+  },
+  {
+   "question_id": "EX-M-GEO01H2-0014",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A right circular cylinder has a radius of 6 centimeters and contains water to a depth of 10 centimeters. A solid sphere with a radius of 3 centimeters is placed in the cylinder and is completely covered by the water, and no water spills. By how many centimeters does the water level rise?",
+   "correct_answer": "A",
+   "explanation": "The rise in volume equals the sphere's volume: (4/3)pi(3)^3 = 36pi cubic centimeters. That volume spreads over the base area pi(6)^2 = 36pi, so the water rises 36/36 = 1 centimeters.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 1",
+    "B) 3/4",
+    "C) 6",
+    "D) 8"
+   ],
+   "distractor_rationales": {
+    "B": "left out the factor 4/3 in the sphere's volume",
+    "C": "divided by the radius instead of the base area",
+    "D": "used the sphere's diameter as its radius"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+  },
+  {
+   "question_id": "EX-M-GEO01H2-0015",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A right circular cylinder has a radius of 3 centimeters and contains water to a depth of 12 centimeters. A solid sphere with a radius of 3 centimeters is placed in the cylinder and is completely covered by the water, and no water spills. By how many centimeters does the water level rise?",
+   "correct_answer": "A",
+   "explanation": "The rise in volume equals the sphere's volume: (4/3)pi(3)^3 = 36pi cubic centimeters. That volume spreads over the base area pi(3)^2 = 9pi, so the water rises 36/9 = 4 centimeters.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 4",
+    "B) 3",
+    "C) 12",
+    "D) 32"
+   ],
+   "distractor_rationales": {
+    "B": "left out the factor 4/3 in the sphere's volume",
+    "C": "divided by the radius instead of the base area",
+    "D": "used the sphere's diameter as its radius"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+  },
+  {
+   "question_id": "EX-M-GEO01H2-0016",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A right circular cylinder has a radius of 6 centimeters and contains water to a depth of 11 centimeters. A solid sphere with a radius of 3 centimeters is placed in the cylinder and is completely covered by the water, and no water spills. By how many centimeters does the water level rise?",
+   "correct_answer": "B",
+   "explanation": "The rise in volume equals the sphere's volume: (4/3)pi(3)^3 = 36pi cubic centimeters. That volume spreads over the base area pi(6)^2 = 36pi, so the water rises 36/36 = 1 centimeters.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 3/4",
+    "B) 1",
+    "C) 6",
+    "D) 8"
+   ],
+   "distractor_rationales": {
+    "A": "left out the factor 4/3 in the sphere's volume",
+    "C": "divided by the radius instead of the base area",
+    "D": "used the sphere's diameter as its radius"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+  },
+  {
+   "question_id": "EX-M-GEO01H2-0017",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A right circular cylinder has a radius of 3 centimeters and contains water to a depth of 9 centimeters. A solid sphere with a radius of 3 centimeters is placed in the cylinder and is completely covered by the water, and no water spills. By how many centimeters does the water level rise?",
+   "correct_answer": "A",
+   "explanation": "The rise in volume equals the sphere's volume: (4/3)pi(3)^3 = 36pi cubic centimeters. That volume spreads over the base area pi(3)^2 = 9pi, so the water rises 36/9 = 4 centimeters.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 4",
+    "B) 3",
+    "C) 12",
+    "D) 32"
+   ],
+   "distractor_rationales": {
+    "B": "left out the factor 4/3 in the sphere's volume",
+    "C": "divided by the radius instead of the base area",
+    "D": "used the sphere's diameter as its radius"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+  },
+  {
+   "question_id": "EX-M-GEO01H2-0018",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A right circular cylinder has a radius of 3 centimeters and contains water to a depth of 10 centimeters. A solid sphere with a radius of 3 centimeters is placed in the cylinder and is completely covered by the water, and no water spills. By how many centimeters does the water level rise?",
+   "correct_answer": "A",
+   "explanation": "The rise in volume equals the sphere's volume: (4/3)pi(3)^3 = 36pi cubic centimeters. That volume spreads over the base area pi(3)^2 = 9pi, so the water rises 36/9 = 4 centimeters.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 4",
+    "B) 3",
+    "C) 12",
+    "D) 32"
+   ],
+   "distractor_rationales": {
+    "B": "left out the factor 4/3 in the sphere's volume",
+    "C": "divided by the radius instead of the base area",
+    "D": "used the sphere's diameter as its radius"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+  },
+  {
+   "question_id": "EX-M-GEO01H2-0019",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A right circular cylinder has a radius of 3 centimeters and contains water to a depth of 11 centimeters. A solid sphere with a radius of 3 centimeters is placed in the cylinder and is completely covered by the water, and no water spills. By how many centimeters does the water level rise?",
+   "correct_answer": "D",
+   "explanation": "The rise in volume equals the sphere's volume: (4/3)pi(3)^3 = 36pi cubic centimeters. That volume spreads over the base area pi(3)^2 = 9pi, so the water rises 36/9 = 4 centimeters.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 3",
+    "B) 12",
+    "C) 32",
+    "D) 4"
+   ],
+   "distractor_rationales": {
+    "A": "left out the factor 4/3 in the sphere's volume",
+    "B": "divided by the radius instead of the base area",
+    "C": "used the sphere's diameter as its radius"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+  },
+  {
+   "question_id": "EX-M-GEO01H2-0020",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A right circular cylinder has a radius of 12 centimeters and contains water to a depth of 15 centimeters. A solid sphere with a radius of 6 centimeters is placed in the cylinder and is completely covered by the water, and no water spills. By how many centimeters does the water level rise?",
+   "correct_answer": "D",
+   "explanation": "The rise in volume equals the sphere's volume: (4/3)pi(6)^3 = 288pi cubic centimeters. That volume spreads over the base area pi(12)^2 = 144pi, so the water rises 288/144 = 2 centimeters.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 3/2",
+    "B) 24",
+    "C) 1",
+    "D) 2"
+   ],
+   "distractor_rationales": {
+    "A": "left out the factor 4/3 in the sphere's volume",
+    "B": "divided by the radius instead of the base area",
+    "C": "used the sphere's surface area instead of its volume"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-01:h2_sphere_rise"
+  },
+  {
+   "question_id": "EX-M-GEO02H2-0001",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In right triangle ABC, the right angle is at C. The altitude from C meets hypotenuse AB at D, with AD = 64 and DB = 256. What is the area of triangle ABC?",
+   "correct_answer": "20480",
+   "explanation": "In a right triangle the altitude to the hypotenuse satisfies CD^2 = AD * DB = 64 * 256 = 16384, so CD = 128. The hypotenuse is AB = 64 + 256 = 320, so the area is (1/2)(320)(128) = 20480.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "20480",
+    "20480.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:h2_altitude"
+  },
+  {
+   "question_id": "EX-M-GEO02H2-0002",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In right triangle ABC, the right angle is at C. The altitude from C meets hypotenuse AB at D, with AD = 1 and DB = 16. What is the area of triangle ABC?",
+   "correct_answer": "34",
+   "explanation": "In a right triangle the altitude to the hypotenuse satisfies CD^2 = AD * DB = 1 * 16 = 16, so CD = 4. The hypotenuse is AB = 1 + 16 = 17, so the area is (1/2)(17)(4) = 34.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "34",
+    "34.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:h2_altitude"
+  },
+  {
+   "question_id": "EX-M-GEO02H2-0003",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In right triangle ABC, the right angle is at C. The altitude from C meets hypotenuse AB at D, with AD = 12 and DB = 75. What is the area of triangle ABC?",
+   "correct_answer": "1305",
+   "explanation": "In a right triangle the altitude to the hypotenuse satisfies CD^2 = AD * DB = 12 * 75 = 900, so CD = 30. The hypotenuse is AB = 12 + 75 = 87, so the area is (1/2)(87)(30) = 1305.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "1305",
+    "1305.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:h2_altitude"
+  },
+  {
+   "question_id": "EX-M-GEO02H2-0004",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In right triangle ABC, the right angle is at C. The altitude from C meets hypotenuse AB at D, with AD = 18 and DB = 72. What is the area of triangle ABC?",
+   "correct_answer": "1620",
+   "explanation": "In a right triangle the altitude to the hypotenuse satisfies CD^2 = AD * DB = 18 * 72 = 1296, so CD = 36. The hypotenuse is AB = 18 + 72 = 90, so the area is (1/2)(90)(36) = 1620.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "1620",
+    "1620.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:h2_altitude"
+  },
+  {
+   "question_id": "EX-M-GEO02H2-0005",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In right triangle ABC, the right angle is at C. The altitude from C meets hypotenuse AB at D, with AD = 2 and DB = 72. What is the area of triangle ABC?",
+   "correct_answer": "444",
+   "explanation": "In a right triangle the altitude to the hypotenuse satisfies CD^2 = AD * DB = 2 * 72 = 144, so CD = 12. The hypotenuse is AB = 2 + 72 = 74, so the area is (1/2)(74)(12) = 444.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "444",
+    "444.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:h2_altitude"
+  },
+  {
+   "question_id": "EX-M-GEO02H2-0006",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In right triangle ABC, the right angle is at C. The altitude from C meets hypotenuse AB at D, with AD = 4 and DB = 64. What is the area of triangle ABC?",
+   "correct_answer": "544",
+   "explanation": "In a right triangle the altitude to the hypotenuse satisfies CD^2 = AD * DB = 4 * 64 = 256, so CD = 16. The hypotenuse is AB = 4 + 64 = 68, so the area is (1/2)(68)(16) = 544.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "544",
+    "544.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:h2_altitude"
+  },
+  {
+   "question_id": "EX-M-GEO02H2-0007",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In right triangle ABC, the right angle is at C. The altitude from C meets hypotenuse AB at D, with AD = 100 and DB = 256. What is the area of triangle ABC?",
+   "correct_answer": "28480",
+   "explanation": "In a right triangle the altitude to the hypotenuse satisfies CD^2 = AD * DB = 100 * 256 = 25600, so CD = 160. The hypotenuse is AB = 100 + 256 = 356, so the area is (1/2)(356)(160) = 28480.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "28480",
+    "28480.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:h2_altitude"
+  },
+  {
+   "question_id": "EX-M-GEO02H2-0008",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In right triangle ABC, the right angle is at C. The altitude from C meets hypotenuse AB at D, with AD = 1 and DB = 49. What is the area of triangle ABC?",
+   "correct_answer": "175",
+   "explanation": "In a right triangle the altitude to the hypotenuse satisfies CD^2 = AD * DB = 1 * 49 = 49, so CD = 7. The hypotenuse is AB = 1 + 49 = 50, so the area is (1/2)(50)(7) = 175.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "175",
+    "175.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:h2_altitude"
+  },
+  {
+   "question_id": "EX-M-GEO02H2-0009",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In right triangle ABC, the right angle is at C. The altitude from C meets hypotenuse AB at D, with AD = 16 and DB = 49. What is the area of triangle ABC?",
+   "correct_answer": "910",
+   "explanation": "In a right triangle the altitude to the hypotenuse satisfies CD^2 = AD * DB = 16 * 49 = 784, so CD = 28. The hypotenuse is AB = 16 + 49 = 65, so the area is (1/2)(65)(28) = 910.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "910",
+    "910.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:h2_altitude"
+  },
+  {
+   "question_id": "EX-M-GEO02H2-0010",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In right triangle ABC, the right angle is at C. The altitude from C meets hypotenuse AB at D, with AD = 9 and DB = 64. What is the area of triangle ABC?",
+   "correct_answer": "876",
+   "explanation": "In a right triangle the altitude to the hypotenuse satisfies CD^2 = AD * DB = 9 * 64 = 576, so CD = 24. The hypotenuse is AB = 9 + 64 = 73, so the area is (1/2)(73)(24) = 876.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "876",
+    "876.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:h2_altitude"
+  },
+  {
+   "question_id": "EX-M-GEO02H2-0011",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In right triangle ABC, the right angle is at C. The altitude from C meets hypotenuse AB at D, with AD = 75 and DB = 192. What is the area of triangle ABC?",
+   "correct_answer": "16020",
+   "explanation": "In a right triangle the altitude to the hypotenuse satisfies CD^2 = AD * DB = 75 * 192 = 14400, so CD = 120. The hypotenuse is AB = 75 + 192 = 267, so the area is (1/2)(267)(120) = 16020.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "16020",
+    "16020.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:h2_altitude"
+  },
+  {
+   "question_id": "EX-M-GEO02H2-0012",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In right triangle ABC, the right angle is at C. The altitude from C meets hypotenuse AB at D, with AD = 2 and DB = 128. What is the area of triangle ABC?",
+   "correct_answer": "1040",
+   "explanation": "In a right triangle the altitude to the hypotenuse satisfies CD^2 = AD * DB = 2 * 128 = 256, so CD = 16. The hypotenuse is AB = 2 + 128 = 130, so the area is (1/2)(130)(16) = 1040.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "1040",
+    "1040.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-02:h2_altitude"
+  },
+  {
+   "question_id": "EX-M-GEO04H2-0001",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "Point P is 80 units from the center O of a circle with radius 48. The two lines through P that are tangent to the circle touch it at A and B. What is the area of quadrilateral OAPB?",
+   "correct_answer": "3072",
+   "explanation": "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A. Then AP = sqrt(80^2 - 48^2) = 64. Triangle OAP has area (1/2)(48)(64) = 1536, and OAPB is two such triangles, so its area is 3072.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "3072",
+    "3072.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+  },
+  {
+   "question_id": "EX-M-GEO04H2-0002",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "Point P is 75 units from the center O of a circle with radius 45. The two lines through P that are tangent to the circle touch it at A and B. What is the area of quadrilateral OAPB?",
+   "correct_answer": "2700",
+   "explanation": "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A. Then AP = sqrt(75^2 - 45^2) = 60. Triangle OAP has area (1/2)(45)(60) = 1350, and OAPB is two such triangles, so its area is 2700.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "2700",
+    "2700.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+  },
+  {
+   "question_id": "EX-M-GEO04H2-0003",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "Point P is 85 units from the center O of a circle with radius 51. The two lines through P that are tangent to the circle touch it at A and B. What is the area of quadrilateral OAPB?",
+   "correct_answer": "3468",
+   "explanation": "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A. Then AP = sqrt(85^2 - 51^2) = 68. Triangle OAP has area (1/2)(51)(68) = 1734, and OAPB is two such triangles, so its area is 3468.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "3468",
+    "3468.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+  },
+  {
+   "question_id": "EX-M-GEO04H2-0004",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "Point P is 90 units from the center O of a circle with radius 54. The two lines through P that are tangent to the circle touch it at A and B. What is the area of quadrilateral OAPB?",
+   "correct_answer": "3888",
+   "explanation": "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A. Then AP = sqrt(90^2 - 54^2) = 72. Triangle OAP has area (1/2)(54)(72) = 1944, and OAPB is two such triangles, so its area is 3888.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "3888",
+    "3888.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+  },
+  {
+   "question_id": "EX-M-GEO04H2-0005",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "Point P is 25 units from the center O of a circle with radius 15. The two lines through P that are tangent to the circle touch it at A and B. What is the area of quadrilateral OAPB?",
+   "correct_answer": "300",
+   "explanation": "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A. Then AP = sqrt(25^2 - 15^2) = 20. Triangle OAP has area (1/2)(15)(20) = 150, and OAPB is two such triangles, so its area is 300.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "300",
+    "300.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+  },
+  {
+   "question_id": "EX-M-GEO04H2-0006",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "Point P is 40 units from the center O of a circle with radius 24. The two lines through P that are tangent to the circle touch it at A and B. What is the area of quadrilateral OAPB?",
+   "correct_answer": "768",
+   "explanation": "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A. Then AP = sqrt(40^2 - 24^2) = 32. Triangle OAP has area (1/2)(24)(32) = 384, and OAPB is two such triangles, so its area is 768.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "768",
+    "768.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+  },
+  {
+   "question_id": "EX-M-GEO04H2-0007",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "Point P is 20 units from the center O of a circle with radius 12. The two lines through P that are tangent to the circle touch it at A and B. What is the area of quadrilateral OAPB?",
+   "correct_answer": "192",
+   "explanation": "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A. Then AP = sqrt(20^2 - 12^2) = 16. Triangle OAP has area (1/2)(12)(16) = 96, and OAPB is two such triangles, so its area is 192.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "192",
+    "192.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+  },
+  {
+   "question_id": "EX-M-GEO04H2-0008",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "Point P is 5 units from the center O of a circle with radius 3. The two lines through P that are tangent to the circle touch it at A and B. What is the area of quadrilateral OAPB?",
+   "correct_answer": "12",
+   "explanation": "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A. Then AP = sqrt(5^2 - 3^2) = 4. Triangle OAP has area (1/2)(3)(4) = 6, and OAPB is two such triangles, so its area is 12.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "12",
+    "12.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+  },
+  {
+   "question_id": "EX-M-GEO04H2-0009",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "Point P is 45 units from the center O of a circle with radius 27. The two lines through P that are tangent to the circle touch it at A and B. What is the area of quadrilateral OAPB?",
+   "correct_answer": "972",
+   "explanation": "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A. Then AP = sqrt(45^2 - 27^2) = 36. Triangle OAP has area (1/2)(27)(36) = 486, and OAPB is two such triangles, so its area is 972.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "972",
+    "972.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+  },
+  {
+   "question_id": "EX-M-GEO04H2-0010",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "Point P is 35 units from the center O of a circle with radius 21. The two lines through P that are tangent to the circle touch it at A and B. What is the area of quadrilateral OAPB?",
+   "correct_answer": "588",
+   "explanation": "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A. Then AP = sqrt(35^2 - 21^2) = 28. Triangle OAP has area (1/2)(21)(28) = 294, and OAPB is two such triangles, so its area is 588.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "588",
+    "588.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+  },
+  {
+   "question_id": "EX-M-GEO04H2-0011",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "Point P is 65 units from the center O of a circle with radius 39. The two lines through P that are tangent to the circle touch it at A and B. What is the area of quadrilateral OAPB?",
+   "correct_answer": "2028",
+   "explanation": "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A. Then AP = sqrt(65^2 - 39^2) = 52. Triangle OAP has area (1/2)(39)(52) = 1014, and OAPB is two such triangles, so its area is 2028.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "2028",
+    "2028.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+  },
+  {
+   "question_id": "EX-M-GEO04H2-0012",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "Point P is 70 units from the center O of a circle with radius 42. The two lines through P that are tangent to the circle touch it at A and B. What is the area of quadrilateral OAPB?",
+   "correct_answer": "2352",
+   "explanation": "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A. Then AP = sqrt(70^2 - 42^2) = 56. Triangle OAP has area (1/2)(42)(56) = 1176, and OAPB is two such triangles, so its area is 2352.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "2352",
+    "2352.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+  },
+  {
+   "question_id": "EX-M-GEO04H2-0013",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "Point P is 95 units from the center O of a circle with radius 57. The two lines through P that are tangent to the circle touch it at A and B. What is the area of quadrilateral OAPB?",
+   "correct_answer": "4332",
+   "explanation": "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A. Then AP = sqrt(95^2 - 57^2) = 76. Triangle OAP has area (1/2)(57)(76) = 2166, and OAPB is two such triangles, so its area is 4332.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "4332",
+    "4332.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+  },
+  {
+   "question_id": "EX-M-GEO04H2-0014",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "Point P is 55 units from the center O of a circle with radius 33. The two lines through P that are tangent to the circle touch it at A and B. What is the area of quadrilateral OAPB?",
+   "correct_answer": "1452",
+   "explanation": "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A. Then AP = sqrt(55^2 - 33^2) = 44. Triangle OAP has area (1/2)(33)(44) = 726, and OAPB is two such triangles, so its area is 1452.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "1452",
+    "1452.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+  },
+  {
+   "question_id": "EX-M-GEO04H2-0015",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "Point P is 100 units from the center O of a circle with radius 60. The two lines through P that are tangent to the circle touch it at A and B. What is the area of quadrilateral OAPB?",
+   "correct_answer": "4800",
+   "explanation": "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A. Then AP = sqrt(100^2 - 60^2) = 80. Triangle OAP has area (1/2)(60)(80) = 2400, and OAPB is two such triangles, so its area is 4800.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "4800",
+    "4800.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+  },
+  {
+   "question_id": "EX-M-GEO04H2-0016",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "Point P is 10 units from the center O of a circle with radius 6. The two lines through P that are tangent to the circle touch it at A and B. What is the area of quadrilateral OAPB?",
+   "correct_answer": "48",
+   "explanation": "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A. Then AP = sqrt(10^2 - 6^2) = 8. Triangle OAP has area (1/2)(6)(8) = 24, and OAPB is two such triangles, so its area is 48.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "48",
+    "48.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+  },
+  {
+   "question_id": "EX-M-GEO04H2-0017",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "Point P is 30 units from the center O of a circle with radius 18. The two lines through P that are tangent to the circle touch it at A and B. What is the area of quadrilateral OAPB?",
+   "correct_answer": "432",
+   "explanation": "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A. Then AP = sqrt(30^2 - 18^2) = 24. Triangle OAP has area (1/2)(18)(24) = 216, and OAPB is two such triangles, so its area is 432.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "432",
+    "432.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+  },
+  {
+   "question_id": "EX-M-GEO04H2-0018",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "Point P is 15 units from the center O of a circle with radius 9. The two lines through P that are tangent to the circle touch it at A and B. What is the area of quadrilateral OAPB?",
+   "correct_answer": "108",
+   "explanation": "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A. Then AP = sqrt(15^2 - 9^2) = 12. Triangle OAP has area (1/2)(9)(12) = 54, and OAPB is two such triangles, so its area is 108.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "108",
+    "108.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+  },
+  {
+   "question_id": "EX-M-GEO04H2-0019",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "Point P is 60 units from the center O of a circle with radius 36. The two lines through P that are tangent to the circle touch it at A and B. What is the area of quadrilateral OAPB?",
+   "correct_answer": "1728",
+   "explanation": "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A. Then AP = sqrt(60^2 - 36^2) = 48. Triangle OAP has area (1/2)(36)(48) = 864, and OAPB is two such triangles, so its area is 1728.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "1728",
+    "1728.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-04:h2_tangent_quad"
+  },
+  {
+   "question_id": "EX-M-GEO04H2-0020",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "Point P is 50 units from the center O of a circle with radius 30. The two lines through P that are tangent to the circle touch it at A and B. What is the area of quadrilateral OAPB?",
+   "correct_answer": "1200",
+   "explanation": "A tangent is perpendicular to the radius at the point of tangency, so triangle OAP has a right angle at A. Then AP = sqrt(50^2 - 30^2) = 40. Triangle OAP has area (1/2)(30)(40) = 600, and OAPB is two such triangles, so its area is 1200.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "1200",
+    "1200.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-04:h2_tangent_quad"
   }
  ]
 }
