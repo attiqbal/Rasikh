@@ -23,6 +23,7 @@ import rw_balance_misc  # noqa: E402
 import rw_cas1  # noqa: E402
 import rw_eoi1  # noqa: E402
 import rw_errata  # noqa: E402
+import rw_evidence  # noqa: E402
 import rw_iai3_fix  # noqa: E402
 import rw_long1  # noqa: E402
 import rw_long2  # noqa: E402
@@ -72,7 +73,7 @@ def build() -> dict[str, list[dict]]:
             it = rw_errata.apply(it, rw_balance_iai2.BALANCE)
             it = rw_errata.apply(it, rw_balance_misc.BALANCE)
             it = rw_transitions.improve(it)
-            out[it["domain"]].append(rw_errata.apply_band(it))
+            out[it["domain"]].append(rw_evidence.annotate(rw_errata.apply_band(it)))
     for items in out.values():
         apply_versions(items)
     return out
