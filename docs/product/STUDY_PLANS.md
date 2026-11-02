@@ -30,9 +30,15 @@ Every resource stays free for members: the question bank, the 102 lecture videos
 | Skill map | 30 skills, `mastery-v1` | Placement, weekly re-plan, progress report |
 | Personal Daily 10, `plan-v1` idea | Designed in PERSONALIZED_LEARNING.md (item H) | The free plan's daily mix; paid plans extend it |
 
+**Materials added with this PR (2026-11-02).**
+- *Readings:* draft lessons for the 28 skills that had none (30 of 30 skills now have one), in the existing lesson format. Math answers are recomputed by a test. All status `draft`; none is human-reviewed.
+- *Exercise sets:* `content/sat/exercises/video-exercises.json` gives each of the 102 videos a practice set rule (5 questions after a concept video, 8 after worked examples, 6 trap-focused after a traps video; 5 orientation videos have none). Three sets have too few fresh questions and are flagged: EOI-02 concept (7 questions in range), PSD-07 concept (0 in range) and PSD-07 worked (7).
+- *New questions:* 32 Reading and Writing questions on word-for-word excerpts from public-domain novels (Austen, Edgeworth, Chesterton), licence `public-domain-literature` recorded per item with its source locator. Draft; a ChatGPT solve and check packet is in the project folder at `review/chatgpt-open-pd/`.
+- *Licence findings:* OpenStax is CC BY-NC-SA (non-commercial), so it is **not usable** for a paid product. Illustrative Mathematics first edition is CC BY 4.0 and could supply Math lesson material with attribution, but nothing is imported. See `content/sat/blueprint/source_register.json`.
+
 **Readings.** The ebook PDFs in the project folder (for example "Circles in the Coordinate Plane") have unknown authorship. Unless Atif wrote them or holds the rights, plans must not use them; readings come from our own lesson notes instead (decision D7).
 
-**Bank depth per skill (drafts, before review).** Math is deep (35 to 351 per skill). R&W is thin in places: Cross-text 24, Textual evidence 25, Text structure 31, Rhetorical synthesis 36. A Mastery student does roughly 2,000 to 2,500 practice questions plus 6 mocks, so R&W needs about 40 more items in each thin skill before Mastery launches, and every scheduled item must be reviewed and approved first (the existing content-review bottleneck).
+**Bank depth per skill (drafts, before review).** Math is deep (35 to 351 per skill). R&W is thin in places: Cross-text 24, Textual evidence 25 (plus 8 new), Text structure 31 (plus 8 new), Rhetorical synthesis 36. A Mastery student does roughly 2,000 to 2,500 practice questions plus 6 mocks, so R&W needs about 40 more items in each thin skill before Mastery launches, and every scheduled item must be reviewed and approved first (the existing content-review bottleneck).
 
 ## 4. Placement
 

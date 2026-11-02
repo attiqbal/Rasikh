@@ -60,3 +60,18 @@ def test_geometry_answers() -> None:
     assert 2 * sp.pi * 6 * sp.Rational(120, 360) == 4 * sp.pi
     circle = sp.expand((x - 3) ** 2 + (y + 2) ** 2 - 25)
     assert circle == x**2 + y**2 - 6 * x + 4 * y - 12
+
+
+def test_every_video_has_an_exercise_set_for_a_real_skill() -> None:
+    raw = json.loads((LESSONS.parent / "exercises" / "video-exercises.json").read_text())
+    skills = {
+        sk["skill_id"]
+        for sk in json.loads((LESSONS.parent / "blueprint" / "skills.json").read_text())["skills"]
+    }
+    entries = raw["exercises"]
+    assert len(entries) == 102 and len({e["video"] for e in entries}) == 102
+    for e in entries:
+        if e["exercise"] is None:
+            assert e["video"].startswith("ORIENT_")
+        else:
+            assert e["skill_id"] in skills and e["exercise"]["questions"] >= 5

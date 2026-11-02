@@ -1,0 +1,1592 @@
+{
+ "version": 1,
+ "rule": "Draw `questions` approved items for skill_id within the difficulty band, not seen in the last 14 days; for a traps set prefer items whose distractors carry trap codes the student has fallen for. Marking and mastery use the normal practice engine.",
+ "exercises": [
+  {
+   "video": "ORIENT_intro-01",
+   "order": 1,
+   "exercise": null,
+   "note": "Orientation video: no question set."
+  },
+  {
+   "video": "ORIENT_intro-02",
+   "order": 2,
+   "exercise": null,
+   "note": "Orientation video: no question set."
+  },
+  {
+   "video": "ORIENT_intro-03",
+   "order": 3,
+   "exercise": null,
+   "note": "Orientation video: no question set."
+  },
+  {
+   "video": "ORIENT_intro-04",
+   "order": 4,
+   "exercise": null,
+   "note": "Orientation video: no question set."
+  },
+  {
+   "video": "ORIENT_intro-05",
+   "order": 5,
+   "exercise": null,
+   "note": "Orientation video: no question set."
+  },
+  {
+   "video": "RW-IAI-01_concept-01",
+   "order": 6,
+   "skill_id": "RW-IAI-01",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-RW-IAI-01_concept-01",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 22
+   }
+  },
+  {
+   "video": "RW-IAI-01_worked-01",
+   "order": 7,
+   "skill_id": "RW-IAI-01",
+   "kind": "worked",
+   "exercise": {
+    "id": "EXSET-RW-IAI-01_worked-01",
+    "purpose": "Practise the method from the worked examples",
+    "questions": 8,
+    "difficulty_min": 2,
+    "difficulty_max": 4,
+    "mode": "untimed_with_hints",
+    "pool_size": 29
+   }
+  },
+  {
+   "video": "RW-IAI-01_traps-01",
+   "order": 8,
+   "skill_id": "RW-IAI-01",
+   "kind": "traps",
+   "exercise": {
+    "id": "EXSET-RW-IAI-01_traps-01",
+    "purpose": "Practise spotting the traps",
+    "questions": 6,
+    "difficulty_min": 2,
+    "difficulty_max": 5,
+    "mode": "untimed_trap_focus",
+    "pool_size": 38,
+    "trap_codes_in_pool": [
+     "det",
+     "misread",
+     "opp",
+     "ovr",
+     "rev",
+     "scope",
+     "unsup"
+    ]
+   }
+  },
+  {
+   "video": "RW-IAI-02_concept-01",
+   "order": 9,
+   "skill_id": "RW-IAI-02",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-RW-IAI-02_concept-01",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 12
+   }
+  },
+  {
+   "video": "RW-IAI-02_worked-01",
+   "order": 10,
+   "skill_id": "RW-IAI-02",
+   "kind": "worked",
+   "exercise": {
+    "id": "EXSET-RW-IAI-02_worked-01",
+    "purpose": "Practise the method from the worked examples",
+    "questions": 8,
+    "difficulty_min": 2,
+    "difficulty_max": 4,
+    "mode": "untimed_with_hints",
+    "pool_size": 17
+   }
+  },
+  {
+   "video": "RW-IAI-02_traps-01",
+   "order": 11,
+   "skill_id": "RW-IAI-02",
+   "kind": "traps",
+   "exercise": {
+    "id": "EXSET-RW-IAI-02_traps-01",
+    "purpose": "Practise spotting the traps",
+    "questions": 6,
+    "difficulty_min": 2,
+    "difficulty_max": 5,
+    "mode": "untimed_trap_focus",
+    "pool_size": 25,
+    "trap_codes_in_pool": [
+     "data",
+     "det",
+     "irr",
+     "opp",
+     "part",
+     "rev",
+     "scope",
+     "unsup"
+    ]
+   }
+  },
+  {
+   "video": "RW-IAI-03_concept-01",
+   "order": 12,
+   "skill_id": "RW-IAI-03",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-RW-IAI-03_concept-01",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 17
+   }
+  },
+  {
+   "video": "RW-IAI-03_worked-01",
+   "order": 13,
+   "skill_id": "RW-IAI-03",
+   "kind": "worked",
+   "exercise": {
+    "id": "EXSET-RW-IAI-03_worked-01",
+    "purpose": "Practise the method from the worked examples",
+    "questions": 8,
+    "difficulty_min": 2,
+    "difficulty_max": 4,
+    "mode": "untimed_with_hints",
+    "pool_size": 32
+   }
+  },
+  {
+   "video": "RW-IAI-03_traps-01",
+   "order": 14,
+   "skill_id": "RW-IAI-03",
+   "kind": "traps",
+   "exercise": {
+    "id": "EXSET-RW-IAI-03_traps-01",
+    "purpose": "Practise spotting the traps",
+    "questions": 6,
+    "difficulty_min": 2,
+    "difficulty_max": 5,
+    "mode": "untimed_trap_focus",
+    "pool_size": 47,
+    "trap_codes_in_pool": [
+     "data",
+     "misread",
+     "rev"
+    ]
+   }
+  },
+  {
+   "video": "RW-IAI-04_concept-01",
+   "order": 15,
+   "skill_id": "RW-IAI-04",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-RW-IAI-04_concept-01",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 13
+   }
+  },
+  {
+   "video": "RW-IAI-04_worked-01",
+   "order": 16,
+   "skill_id": "RW-IAI-04",
+   "kind": "worked",
+   "exercise": {
+    "id": "EXSET-RW-IAI-04_worked-01",
+    "purpose": "Practise the method from the worked examples",
+    "questions": 8,
+    "difficulty_min": 2,
+    "difficulty_max": 4,
+    "mode": "untimed_with_hints",
+    "pool_size": 26
+   }
+  },
+  {
+   "video": "RW-IAI-04_traps-01",
+   "order": 17,
+   "skill_id": "RW-IAI-04",
+   "kind": "traps",
+   "exercise": {
+    "id": "EXSET-RW-IAI-04_traps-01",
+    "purpose": "Practise spotting the traps",
+    "questions": 6,
+    "difficulty_min": 2,
+    "difficulty_max": 5,
+    "mode": "untimed_trap_focus",
+    "pool_size": 38,
+    "trap_codes_in_pool": [
+     "det",
+     "irr",
+     "opp",
+     "ovr",
+     "rev",
+     "scope",
+     "unsup"
+    ]
+   }
+  },
+  {
+   "video": "RW-CAS-01_concept-01",
+   "order": 18,
+   "skill_id": "RW-CAS-01",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-RW-CAS-01_concept-01",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 52
+   }
+  },
+  {
+   "video": "RW-CAS-01_worked-01",
+   "order": 19,
+   "skill_id": "RW-CAS-01",
+   "kind": "worked",
+   "exercise": {
+    "id": "EXSET-RW-CAS-01_worked-01",
+    "purpose": "Practise the method from the worked examples",
+    "questions": 8,
+    "difficulty_min": 2,
+    "difficulty_max": 4,
+    "mode": "untimed_with_hints",
+    "pool_size": 72
+   }
+  },
+  {
+   "video": "RW-CAS-01_traps-01",
+   "order": 20,
+   "skill_id": "RW-CAS-01",
+   "kind": "traps",
+   "exercise": {
+    "id": "EXSET-RW-CAS-01_traps-01",
+    "purpose": "Practise spotting the traps",
+    "questions": 6,
+    "difficulty_min": 2,
+    "difficulty_max": 5,
+    "mode": "untimed_trap_focus",
+    "pool_size": 84,
+    "trap_codes_in_pool": [
+     "det",
+     "irr",
+     "opp",
+     "tone",
+     "unsup",
+     "word"
+    ]
+   }
+  },
+  {
+   "video": "RW-CAS-02_concept-01",
+   "order": 21,
+   "skill_id": "RW-CAS-02",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-RW-CAS-02_concept-01",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 22
+   }
+  },
+  {
+   "video": "RW-CAS-02_worked-01",
+   "order": 22,
+   "skill_id": "RW-CAS-02",
+   "kind": "worked",
+   "exercise": {
+    "id": "EXSET-RW-CAS-02_worked-01",
+    "purpose": "Practise the method from the worked examples",
+    "questions": 8,
+    "difficulty_min": 2,
+    "difficulty_max": 4,
+    "mode": "untimed_with_hints",
+    "pool_size": 30
+   }
+  },
+  {
+   "video": "RW-CAS-02_traps-01",
+   "order": 23,
+   "skill_id": "RW-CAS-02",
+   "kind": "traps",
+   "exercise": {
+    "id": "EXSET-RW-CAS-02_traps-01",
+    "purpose": "Practise spotting the traps",
+    "questions": 6,
+    "difficulty_min": 2,
+    "difficulty_max": 5,
+    "mode": "untimed_trap_focus",
+    "pool_size": 34,
+    "trap_codes_in_pool": [
+     "det",
+     "fig",
+     "irr",
+     "misread",
+     "opp",
+     "ovr",
+     "part",
+     "rev",
+     "scope",
+     "unsup"
+    ]
+   }
+  },
+  {
+   "video": "RW-CAS-03_concept-01",
+   "order": 24,
+   "skill_id": "RW-CAS-03",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-RW-CAS-03_concept-01",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 12
+   }
+  },
+  {
+   "video": "RW-CAS-03_worked-01",
+   "order": 25,
+   "skill_id": "RW-CAS-03",
+   "kind": "worked",
+   "exercise": {
+    "id": "EXSET-RW-CAS-03_worked-01",
+    "purpose": "Practise the method from the worked examples",
+    "questions": 8,
+    "difficulty_min": 2,
+    "difficulty_max": 4,
+    "mode": "untimed_with_hints",
+    "pool_size": 17
+   }
+  },
+  {
+   "video": "RW-CAS-03_traps-01",
+   "order": 26,
+   "skill_id": "RW-CAS-03",
+   "kind": "traps",
+   "exercise": {
+    "id": "EXSET-RW-CAS-03_traps-01",
+    "purpose": "Practise spotting the traps",
+    "questions": 6,
+    "difficulty_min": 2,
+    "difficulty_max": 5,
+    "mode": "untimed_trap_focus",
+    "pool_size": 22,
+    "trap_codes_in_pool": [
+     "det",
+     "ovr",
+     "part",
+     "rev",
+     "unsup"
+    ]
+   }
+  },
+  {
+   "video": "RW-EOI-01_concept-01",
+   "order": 27,
+   "skill_id": "RW-EOI-01",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-RW-EOI-01_concept-01",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 52
+   }
+  },
+  {
+   "video": "RW-EOI-01_worked-01",
+   "order": 28,
+   "skill_id": "RW-EOI-01",
+   "kind": "worked",
+   "exercise": {
+    "id": "EXSET-RW-EOI-01_worked-01",
+    "purpose": "Practise the method from the worked examples",
+    "questions": 8,
+    "difficulty_min": 2,
+    "difficulty_max": 4,
+    "mode": "untimed_with_hints",
+    "pool_size": 73
+   }
+  },
+  {
+   "video": "RW-EOI-01_traps-01",
+   "order": 29,
+   "skill_id": "RW-EOI-01",
+   "kind": "traps",
+   "exercise": {
+    "id": "EXSET-RW-EOI-01_traps-01",
+    "purpose": "Practise spotting the traps",
+    "questions": 6,
+    "difficulty_min": 2,
+    "difficulty_max": 5,
+    "mode": "untimed_trap_focus",
+    "pool_size": 86,
+    "trap_codes_in_pool": [
+     "rel"
+    ]
+   }
+  },
+  {
+   "video": "RW-EOI-02_concept-01",
+   "order": 30,
+   "skill_id": "RW-EOI-02",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-RW-EOI-02_concept-01",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 7,
+    "needs_more_items": true
+   }
+  },
+  {
+   "video": "RW-EOI-02_worked-01",
+   "order": 31,
+   "skill_id": "RW-EOI-02",
+   "kind": "worked",
+   "exercise": {
+    "id": "EXSET-RW-EOI-02_worked-01",
+    "purpose": "Practise the method from the worked examples",
+    "questions": 8,
+    "difficulty_min": 2,
+    "difficulty_max": 4,
+    "mode": "untimed_with_hints",
+    "pool_size": 17
+   }
+  },
+  {
+   "video": "RW-EOI-02_traps-01",
+   "order": 32,
+   "skill_id": "RW-EOI-02",
+   "kind": "traps",
+   "exercise": {
+    "id": "EXSET-RW-EOI-02_traps-01",
+    "purpose": "Practise spotting the traps",
+    "questions": 6,
+    "difficulty_min": 2,
+    "difficulty_max": 5,
+    "mode": "untimed_trap_focus",
+    "pool_size": 27,
+    "trap_codes_in_pool": [
+     "goal",
+     "ovr",
+     "rev",
+     "unsup"
+    ]
+   }
+  },
+  {
+   "video": "RW-SEC-01_concept-01",
+   "order": 33,
+   "skill_id": "RW-SEC-01",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-RW-SEC-01_concept-01",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 32
+   }
+  },
+  {
+   "video": "RW-SEC-01_concept-02",
+   "order": 34,
+   "skill_id": "RW-SEC-01",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-RW-SEC-01_concept-02",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 32
+   }
+  },
+  {
+   "video": "RW-SEC-01_worked-01",
+   "order": 35,
+   "skill_id": "RW-SEC-01",
+   "kind": "worked",
+   "exercise": {
+    "id": "EXSET-RW-SEC-01_worked-01",
+    "purpose": "Practise the method from the worked examples",
+    "questions": 8,
+    "difficulty_min": 2,
+    "difficulty_max": 4,
+    "mode": "untimed_with_hints",
+    "pool_size": 65
+   }
+  },
+  {
+   "video": "RW-SEC-01_traps-01",
+   "order": 36,
+   "skill_id": "RW-SEC-01",
+   "kind": "traps",
+   "exercise": {
+    "id": "EXSET-RW-SEC-01_traps-01",
+    "purpose": "Practise spotting the traps",
+    "questions": 6,
+    "difficulty_min": 2,
+    "difficulty_max": 5,
+    "mode": "untimed_trap_focus",
+    "pool_size": 79,
+    "trap_codes_in_pool": [
+     "punct"
+    ]
+   }
+  },
+  {
+   "video": "RW-SEC-02_concept-01",
+   "order": 37,
+   "skill_id": "RW-SEC-02",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-RW-SEC-02_concept-01",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 39
+   }
+  },
+  {
+   "video": "RW-SEC-02_concept-02",
+   "order": 38,
+   "skill_id": "RW-SEC-02",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-RW-SEC-02_concept-02",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 39
+   }
+  },
+  {
+   "video": "RW-SEC-02_concept-03",
+   "order": 39,
+   "skill_id": "RW-SEC-02",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-RW-SEC-02_concept-03",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 39
+   }
+  },
+  {
+   "video": "RW-SEC-02_worked-01",
+   "order": 40,
+   "skill_id": "RW-SEC-02",
+   "kind": "worked",
+   "exercise": {
+    "id": "EXSET-RW-SEC-02_worked-01",
+    "purpose": "Practise the method from the worked examples",
+    "questions": 8,
+    "difficulty_min": 2,
+    "difficulty_max": 4,
+    "mode": "untimed_with_hints",
+    "pool_size": 72
+   }
+  },
+  {
+   "video": "RW-SEC-02_traps-01",
+   "order": 41,
+   "skill_id": "RW-SEC-02",
+   "kind": "traps",
+   "exercise": {
+    "id": "EXSET-RW-SEC-02_traps-01",
+    "purpose": "Practise spotting the traps",
+    "questions": 6,
+    "difficulty_min": 2,
+    "difficulty_max": 5,
+    "mode": "untimed_trap_focus",
+    "pool_size": 85,
+    "trap_codes_in_pool": [
+     "agr",
+     "mod",
+     "par",
+     "tense",
+     "word"
+    ]
+   }
+  },
+  {
+   "video": "MATH-ALG-01_concept-01",
+   "order": 42,
+   "skill_id": "MATH-ALG-01",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-MATH-ALG-01_concept-01",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 64
+   }
+  },
+  {
+   "video": "MATH-ALG-01_worked-01",
+   "order": 43,
+   "skill_id": "MATH-ALG-01",
+   "kind": "worked",
+   "exercise": {
+    "id": "EXSET-MATH-ALG-01_worked-01",
+    "purpose": "Practise the method from the worked examples",
+    "questions": 8,
+    "difficulty_min": 2,
+    "difficulty_max": 4,
+    "mode": "untimed_with_hints",
+    "pool_size": 52
+   }
+  },
+  {
+   "video": "MATH-ALG-01_traps-01",
+   "order": 44,
+   "skill_id": "MATH-ALG-01",
+   "kind": "traps",
+   "exercise": {
+    "id": "EXSET-MATH-ALG-01_traps-01",
+    "purpose": "Practise spotting the traps",
+    "questions": 6,
+    "difficulty_min": 2,
+    "difficulty_max": 5,
+    "mode": "untimed_trap_focus",
+    "pool_size": 75,
+    "trap_codes_in_pool": []
+   }
+  },
+  {
+   "video": "MATH-ALG-02_concept-01",
+   "order": 45,
+   "skill_id": "MATH-ALG-02",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-MATH-ALG-02_concept-01",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 76
+   }
+  },
+  {
+   "video": "MATH-ALG-02_worked-01",
+   "order": 46,
+   "skill_id": "MATH-ALG-02",
+   "kind": "worked",
+   "exercise": {
+    "id": "EXSET-MATH-ALG-02_worked-01",
+    "purpose": "Practise the method from the worked examples",
+    "questions": 8,
+    "difficulty_min": 2,
+    "difficulty_max": 4,
+    "mode": "untimed_with_hints",
+    "pool_size": 90
+   }
+  },
+  {
+   "video": "MATH-ALG-02_traps-01",
+   "order": 47,
+   "skill_id": "MATH-ALG-02",
+   "kind": "traps",
+   "exercise": {
+    "id": "EXSET-MATH-ALG-02_traps-01",
+    "purpose": "Practise spotting the traps",
+    "questions": 6,
+    "difficulty_min": 2,
+    "difficulty_max": 5,
+    "mode": "untimed_trap_focus",
+    "pool_size": 90,
+    "trap_codes_in_pool": []
+   }
+  },
+  {
+   "video": "MATH-ALG-03_concept-01",
+   "order": 48,
+   "skill_id": "MATH-ALG-03",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-MATH-ALG-03_concept-01",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 68
+   }
+  },
+  {
+   "video": "MATH-ALG-03_worked-01",
+   "order": 49,
+   "skill_id": "MATH-ALG-03",
+   "kind": "worked",
+   "exercise": {
+    "id": "EXSET-MATH-ALG-03_worked-01",
+    "purpose": "Practise the method from the worked examples",
+    "questions": 8,
+    "difficulty_min": 2,
+    "difficulty_max": 4,
+    "mode": "untimed_with_hints",
+    "pool_size": 71
+   }
+  },
+  {
+   "video": "MATH-ALG-03_traps-01",
+   "order": 50,
+   "skill_id": "MATH-ALG-03",
+   "kind": "traps",
+   "exercise": {
+    "id": "EXSET-MATH-ALG-03_traps-01",
+    "purpose": "Practise spotting the traps",
+    "questions": 6,
+    "difficulty_min": 2,
+    "difficulty_max": 5,
+    "mode": "untimed_trap_focus",
+    "pool_size": 114,
+    "trap_codes_in_pool": []
+   }
+  },
+  {
+   "video": "MATH-ALG-04_concept-01",
+   "order": 51,
+   "skill_id": "MATH-ALG-04",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-MATH-ALG-04_concept-01",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 19
+   }
+  },
+  {
+   "video": "MATH-ALG-04_worked-01",
+   "order": 52,
+   "skill_id": "MATH-ALG-04",
+   "kind": "worked",
+   "exercise": {
+    "id": "EXSET-MATH-ALG-04_worked-01",
+    "purpose": "Practise the method from the worked examples",
+    "questions": 8,
+    "difficulty_min": 2,
+    "difficulty_max": 4,
+    "mode": "untimed_with_hints",
+    "pool_size": 60
+   }
+  },
+  {
+   "video": "MATH-ALG-04_traps-01",
+   "order": 53,
+   "skill_id": "MATH-ALG-04",
+   "kind": "traps",
+   "exercise": {
+    "id": "EXSET-MATH-ALG-04_traps-01",
+    "purpose": "Practise spotting the traps",
+    "questions": 6,
+    "difficulty_min": 2,
+    "difficulty_max": 5,
+    "mode": "untimed_trap_focus",
+    "pool_size": 71,
+    "trap_codes_in_pool": []
+   }
+  },
+  {
+   "video": "MATH-ALG-05_concept-01",
+   "order": 54,
+   "skill_id": "MATH-ALG-05",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-MATH-ALG-05_concept-01",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 29
+   }
+  },
+  {
+   "video": "MATH-ALG-05_worked-01",
+   "order": 55,
+   "skill_id": "MATH-ALG-05",
+   "kind": "worked",
+   "exercise": {
+    "id": "EXSET-MATH-ALG-05_worked-01",
+    "purpose": "Practise the method from the worked examples",
+    "questions": 8,
+    "difficulty_min": 2,
+    "difficulty_max": 4,
+    "mode": "untimed_with_hints",
+    "pool_size": 40
+   }
+  },
+  {
+   "video": "MATH-ALG-05_traps-01",
+   "order": 56,
+   "skill_id": "MATH-ALG-05",
+   "kind": "traps",
+   "exercise": {
+    "id": "EXSET-MATH-ALG-05_traps-01",
+    "purpose": "Practise spotting the traps",
+    "questions": 6,
+    "difficulty_min": 2,
+    "difficulty_max": 5,
+    "mode": "untimed_trap_focus",
+    "pool_size": 40,
+    "trap_codes_in_pool": []
+   }
+  },
+  {
+   "video": "MATH-ADV-01_concept-01",
+   "order": 57,
+   "skill_id": "MATH-ADV-01",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-MATH-ADV-01_concept-01",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 86
+   }
+  },
+  {
+   "video": "MATH-ADV-01_worked-01",
+   "order": 58,
+   "skill_id": "MATH-ADV-01",
+   "kind": "worked",
+   "exercise": {
+    "id": "EXSET-MATH-ADV-01_worked-01",
+    "purpose": "Practise the method from the worked examples",
+    "questions": 8,
+    "difficulty_min": 2,
+    "difficulty_max": 4,
+    "mode": "untimed_with_hints",
+    "pool_size": 124
+   }
+  },
+  {
+   "video": "MATH-ADV-01_traps-01",
+   "order": 59,
+   "skill_id": "MATH-ADV-01",
+   "kind": "traps",
+   "exercise": {
+    "id": "EXSET-MATH-ADV-01_traps-01",
+    "purpose": "Practise spotting the traps",
+    "questions": 6,
+    "difficulty_min": 2,
+    "difficulty_max": 5,
+    "mode": "untimed_trap_focus",
+    "pool_size": 130,
+    "trap_codes_in_pool": []
+   }
+  },
+  {
+   "video": "MATH-ADV-02_concept-01",
+   "order": 60,
+   "skill_id": "MATH-ADV-02",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-MATH-ADV-02_concept-01",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 45
+   }
+  },
+  {
+   "video": "MATH-ADV-02_concept-02",
+   "order": 61,
+   "skill_id": "MATH-ADV-02",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-MATH-ADV-02_concept-02",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 45
+   }
+  },
+  {
+   "video": "MATH-ADV-02_worked-01",
+   "order": 62,
+   "skill_id": "MATH-ADV-02",
+   "kind": "worked",
+   "exercise": {
+    "id": "EXSET-MATH-ADV-02_worked-01",
+    "purpose": "Practise the method from the worked examples",
+    "questions": 8,
+    "difficulty_min": 2,
+    "difficulty_max": 4,
+    "mode": "untimed_with_hints",
+    "pool_size": 104
+   }
+  },
+  {
+   "video": "MATH-ADV-02_traps-01",
+   "order": 63,
+   "skill_id": "MATH-ADV-02",
+   "kind": "traps",
+   "exercise": {
+    "id": "EXSET-MATH-ADV-02_traps-01",
+    "purpose": "Practise spotting the traps",
+    "questions": 6,
+    "difficulty_min": 2,
+    "difficulty_max": 5,
+    "mode": "untimed_trap_focus",
+    "pool_size": 141,
+    "trap_codes_in_pool": []
+   }
+  },
+  {
+   "video": "MATH-ADV-03_concept-01",
+   "order": 64,
+   "skill_id": "MATH-ADV-03",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-MATH-ADV-03_concept-01",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 62
+   }
+  },
+  {
+   "video": "MATH-ADV-03_concept-02",
+   "order": 65,
+   "skill_id": "MATH-ADV-03",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-MATH-ADV-03_concept-02",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 62
+   }
+  },
+  {
+   "video": "MATH-ADV-03_concept-03",
+   "order": 66,
+   "skill_id": "MATH-ADV-03",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-MATH-ADV-03_concept-03",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 62
+   }
+  },
+  {
+   "video": "MATH-ADV-03_worked-01",
+   "order": 67,
+   "skill_id": "MATH-ADV-03",
+   "kind": "worked",
+   "exercise": {
+    "id": "EXSET-MATH-ADV-03_worked-01",
+    "purpose": "Practise the method from the worked examples",
+    "questions": 8,
+    "difficulty_min": 2,
+    "difficulty_max": 4,
+    "mode": "untimed_with_hints",
+    "pool_size": 131
+   }
+  },
+  {
+   "video": "MATH-ADV-03_traps-01",
+   "order": 68,
+   "skill_id": "MATH-ADV-03",
+   "kind": "traps",
+   "exercise": {
+    "id": "EXSET-MATH-ADV-03_traps-01",
+    "purpose": "Practise spotting the traps",
+    "questions": 6,
+    "difficulty_min": 2,
+    "difficulty_max": 5,
+    "mode": "untimed_trap_focus",
+    "pool_size": 167,
+    "trap_codes_in_pool": []
+   }
+  },
+  {
+   "video": "MATH-PSD-01_concept-01",
+   "order": 69,
+   "skill_id": "MATH-PSD-01",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-MATH-PSD-01_concept-01",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 30
+   }
+  },
+  {
+   "video": "MATH-PSD-01_worked-01",
+   "order": 70,
+   "skill_id": "MATH-PSD-01",
+   "kind": "worked",
+   "exercise": {
+    "id": "EXSET-MATH-PSD-01_worked-01",
+    "purpose": "Practise the method from the worked examples",
+    "questions": 8,
+    "difficulty_min": 2,
+    "difficulty_max": 4,
+    "mode": "untimed_with_hints",
+    "pool_size": 60
+   }
+  },
+  {
+   "video": "MATH-PSD-01_traps-01",
+   "order": 71,
+   "skill_id": "MATH-PSD-01",
+   "kind": "traps",
+   "exercise": {
+    "id": "EXSET-MATH-PSD-01_traps-01",
+    "purpose": "Practise spotting the traps",
+    "questions": 6,
+    "difficulty_min": 2,
+    "difficulty_max": 5,
+    "mode": "untimed_trap_focus",
+    "pool_size": 60,
+    "trap_codes_in_pool": []
+   }
+  },
+  {
+   "video": "MATH-PSD-02_concept-01",
+   "order": 72,
+   "skill_id": "MATH-PSD-02",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-MATH-PSD-02_concept-01",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 42
+   }
+  },
+  {
+   "video": "MATH-PSD-02_worked-01",
+   "order": 73,
+   "skill_id": "MATH-PSD-02",
+   "kind": "worked",
+   "exercise": {
+    "id": "EXSET-MATH-PSD-02_worked-01",
+    "purpose": "Practise the method from the worked examples",
+    "questions": 8,
+    "difficulty_min": 2,
+    "difficulty_max": 4,
+    "mode": "untimed_with_hints",
+    "pool_size": 48
+   }
+  },
+  {
+   "video": "MATH-PSD-02_traps-01",
+   "order": 74,
+   "skill_id": "MATH-PSD-02",
+   "kind": "traps",
+   "exercise": {
+    "id": "EXSET-MATH-PSD-02_traps-01",
+    "purpose": "Practise spotting the traps",
+    "questions": 6,
+    "difficulty_min": 2,
+    "difficulty_max": 5,
+    "mode": "untimed_trap_focus",
+    "pool_size": 48,
+    "trap_codes_in_pool": []
+   }
+  },
+  {
+   "video": "MATH-PSD-03_concept-01",
+   "order": 75,
+   "skill_id": "MATH-PSD-03",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-MATH-PSD-03_concept-01",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 38
+   }
+  },
+  {
+   "video": "MATH-PSD-03_worked-01",
+   "order": 76,
+   "skill_id": "MATH-PSD-03",
+   "kind": "worked",
+   "exercise": {
+    "id": "EXSET-MATH-PSD-03_worked-01",
+    "purpose": "Practise the method from the worked examples",
+    "questions": 8,
+    "difficulty_min": 2,
+    "difficulty_max": 4,
+    "mode": "untimed_with_hints",
+    "pool_size": 70
+   }
+  },
+  {
+   "video": "MATH-PSD-03_traps-01",
+   "order": 77,
+   "skill_id": "MATH-PSD-03",
+   "kind": "traps",
+   "exercise": {
+    "id": "EXSET-MATH-PSD-03_traps-01",
+    "purpose": "Practise spotting the traps",
+    "questions": 6,
+    "difficulty_min": 2,
+    "difficulty_max": 5,
+    "mode": "untimed_trap_focus",
+    "pool_size": 85,
+    "trap_codes_in_pool": []
+   }
+  },
+  {
+   "video": "MATH-PSD-04_concept-01",
+   "order": 78,
+   "skill_id": "MATH-PSD-04",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-MATH-PSD-04_concept-01",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 58
+   }
+  },
+  {
+   "video": "MATH-PSD-04_worked-01",
+   "order": 79,
+   "skill_id": "MATH-PSD-04",
+   "kind": "worked",
+   "exercise": {
+    "id": "EXSET-MATH-PSD-04_worked-01",
+    "purpose": "Practise the method from the worked examples",
+    "questions": 8,
+    "difficulty_min": 2,
+    "difficulty_max": 4,
+    "mode": "untimed_with_hints",
+    "pool_size": 58
+   }
+  },
+  {
+   "video": "MATH-PSD-04_traps-01",
+   "order": 80,
+   "skill_id": "MATH-PSD-04",
+   "kind": "traps",
+   "exercise": {
+    "id": "EXSET-MATH-PSD-04_traps-01",
+    "purpose": "Practise spotting the traps",
+    "questions": 6,
+    "difficulty_min": 2,
+    "difficulty_max": 5,
+    "mode": "untimed_trap_focus",
+    "pool_size": 58,
+    "trap_codes_in_pool": []
+   }
+  },
+  {
+   "video": "MATH-PSD-05_concept-01",
+   "order": 81,
+   "skill_id": "MATH-PSD-05",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-MATH-PSD-05_concept-01",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 33
+   }
+  },
+  {
+   "video": "MATH-PSD-05_worked-01",
+   "order": 82,
+   "skill_id": "MATH-PSD-05",
+   "kind": "worked",
+   "exercise": {
+    "id": "EXSET-MATH-PSD-05_worked-01",
+    "purpose": "Practise the method from the worked examples",
+    "questions": 8,
+    "difficulty_min": 2,
+    "difficulty_max": 4,
+    "mode": "untimed_with_hints",
+    "pool_size": 51
+   }
+  },
+  {
+   "video": "MATH-PSD-05_traps-01",
+   "order": 83,
+   "skill_id": "MATH-PSD-05",
+   "kind": "traps",
+   "exercise": {
+    "id": "EXSET-MATH-PSD-05_traps-01",
+    "purpose": "Practise spotting the traps",
+    "questions": 6,
+    "difficulty_min": 2,
+    "difficulty_max": 5,
+    "mode": "untimed_trap_focus",
+    "pool_size": 51,
+    "trap_codes_in_pool": []
+   }
+  },
+  {
+   "video": "MATH-PSD-06_concept-01",
+   "order": 84,
+   "skill_id": "MATH-PSD-06",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-MATH-PSD-06_concept-01",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 19
+   }
+  },
+  {
+   "video": "MATH-PSD-06_worked-01",
+   "order": 85,
+   "skill_id": "MATH-PSD-06",
+   "kind": "worked",
+   "exercise": {
+    "id": "EXSET-MATH-PSD-06_worked-01",
+    "purpose": "Practise the method from the worked examples",
+    "questions": 8,
+    "difficulty_min": 2,
+    "difficulty_max": 4,
+    "mode": "untimed_with_hints",
+    "pool_size": 35
+   }
+  },
+  {
+   "video": "MATH-PSD-06_traps-01",
+   "order": 86,
+   "skill_id": "MATH-PSD-06",
+   "kind": "traps",
+   "exercise": {
+    "id": "EXSET-MATH-PSD-06_traps-01",
+    "purpose": "Practise spotting the traps",
+    "questions": 6,
+    "difficulty_min": 2,
+    "difficulty_max": 5,
+    "mode": "untimed_trap_focus",
+    "pool_size": 35,
+    "trap_codes_in_pool": []
+   }
+  },
+  {
+   "video": "MATH-PSD-07_concept-01",
+   "order": 87,
+   "skill_id": "MATH-PSD-07",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-MATH-PSD-07_concept-01",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 0,
+    "needs_more_items": true
+   }
+  },
+  {
+   "video": "MATH-PSD-07_worked-01",
+   "order": 88,
+   "skill_id": "MATH-PSD-07",
+   "kind": "worked",
+   "exercise": {
+    "id": "EXSET-MATH-PSD-07_worked-01",
+    "purpose": "Practise the method from the worked examples",
+    "questions": 8,
+    "difficulty_min": 2,
+    "difficulty_max": 4,
+    "mode": "untimed_with_hints",
+    "pool_size": 7,
+    "needs_more_items": true
+   }
+  },
+  {
+   "video": "MATH-PSD-07_traps-01",
+   "order": 89,
+   "skill_id": "MATH-PSD-07",
+   "kind": "traps",
+   "exercise": {
+    "id": "EXSET-MATH-PSD-07_traps-01",
+    "purpose": "Practise spotting the traps",
+    "questions": 6,
+    "difficulty_min": 2,
+    "difficulty_max": 5,
+    "mode": "untimed_trap_focus",
+    "pool_size": 35,
+    "trap_codes_in_pool": []
+   }
+  },
+  {
+   "video": "MATH-GEO-01_concept-01",
+   "order": 90,
+   "skill_id": "MATH-GEO-01",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-MATH-GEO-01_concept-01",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 73
+   }
+  },
+  {
+   "video": "MATH-GEO-01_worked-01",
+   "order": 91,
+   "skill_id": "MATH-GEO-01",
+   "kind": "worked",
+   "exercise": {
+    "id": "EXSET-MATH-GEO-01_worked-01",
+    "purpose": "Practise the method from the worked examples",
+    "questions": 8,
+    "difficulty_min": 2,
+    "difficulty_max": 4,
+    "mode": "untimed_with_hints",
+    "pool_size": 73
+   }
+  },
+  {
+   "video": "MATH-GEO-01_traps-01",
+   "order": 92,
+   "skill_id": "MATH-GEO-01",
+   "kind": "traps",
+   "exercise": {
+    "id": "EXSET-MATH-GEO-01_traps-01",
+    "purpose": "Practise spotting the traps",
+    "questions": 6,
+    "difficulty_min": 2,
+    "difficulty_max": 5,
+    "mode": "untimed_trap_focus",
+    "pool_size": 73,
+    "trap_codes_in_pool": []
+   }
+  },
+  {
+   "video": "MATH-GEO-02_concept-01",
+   "order": 93,
+   "skill_id": "MATH-GEO-02",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-MATH-GEO-02_concept-01",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 58
+   }
+  },
+  {
+   "video": "MATH-GEO-02_worked-01",
+   "order": 94,
+   "skill_id": "MATH-GEO-02",
+   "kind": "worked",
+   "exercise": {
+    "id": "EXSET-MATH-GEO-02_worked-01",
+    "purpose": "Practise the method from the worked examples",
+    "questions": 8,
+    "difficulty_min": 2,
+    "difficulty_max": 4,
+    "mode": "untimed_with_hints",
+    "pool_size": 65
+   }
+  },
+  {
+   "video": "MATH-GEO-02_traps-01",
+   "order": 95,
+   "skill_id": "MATH-GEO-02",
+   "kind": "traps",
+   "exercise": {
+    "id": "EXSET-MATH-GEO-02_traps-01",
+    "purpose": "Practise spotting the traps",
+    "questions": 6,
+    "difficulty_min": 2,
+    "difficulty_max": 5,
+    "mode": "untimed_trap_focus",
+    "pool_size": 65,
+    "trap_codes_in_pool": []
+   }
+  },
+  {
+   "video": "MATH-GEO-03_concept-01",
+   "order": 96,
+   "skill_id": "MATH-GEO-03",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-MATH-GEO-03_concept-01",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 35
+   }
+  },
+  {
+   "video": "MATH-GEO-03_concept-02",
+   "order": 97,
+   "skill_id": "MATH-GEO-03",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-MATH-GEO-03_concept-02",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 35
+   }
+  },
+  {
+   "video": "MATH-GEO-03_worked-01",
+   "order": 98,
+   "skill_id": "MATH-GEO-03",
+   "kind": "worked",
+   "exercise": {
+    "id": "EXSET-MATH-GEO-03_worked-01",
+    "purpose": "Practise the method from the worked examples",
+    "questions": 8,
+    "difficulty_min": 2,
+    "difficulty_max": 4,
+    "mode": "untimed_with_hints",
+    "pool_size": 55
+   }
+  },
+  {
+   "video": "MATH-GEO-03_traps-01",
+   "order": 99,
+   "skill_id": "MATH-GEO-03",
+   "kind": "traps",
+   "exercise": {
+    "id": "EXSET-MATH-GEO-03_traps-01",
+    "purpose": "Practise spotting the traps",
+    "questions": 6,
+    "difficulty_min": 2,
+    "difficulty_max": 5,
+    "mode": "untimed_trap_focus",
+    "pool_size": 76,
+    "trap_codes_in_pool": []
+   }
+  },
+  {
+   "video": "MATH-GEO-04_concept-01",
+   "order": 100,
+   "skill_id": "MATH-GEO-04",
+   "kind": "concept",
+   "exercise": {
+    "id": "EXSET-MATH-GEO-04_concept-01",
+    "purpose": "Check you understood the idea",
+    "questions": 5,
+    "difficulty_min": 1,
+    "difficulty_max": 3,
+    "mode": "untimed_with_hints",
+    "pool_size": 12
+   }
+  },
+  {
+   "video": "MATH-GEO-04_worked-01",
+   "order": 101,
+   "skill_id": "MATH-GEO-04",
+   "kind": "worked",
+   "exercise": {
+    "id": "EXSET-MATH-GEO-04_worked-01",
+    "purpose": "Practise the method from the worked examples",
+    "questions": 8,
+    "difficulty_min": 2,
+    "difficulty_max": 4,
+    "mode": "untimed_with_hints",
+    "pool_size": 17
+   }
+  },
+  {
+   "video": "MATH-GEO-04_traps-01",
+   "order": 102,
+   "skill_id": "MATH-GEO-04",
+   "kind": "traps",
+   "exercise": {
+    "id": "EXSET-MATH-GEO-04_traps-01",
+    "purpose": "Practise spotting the traps",
+    "questions": 6,
+    "difficulty_min": 2,
+    "difficulty_max": 5,
+    "mode": "untimed_trap_focus",
+    "pool_size": 41,
+    "trap_codes_in_pool": []
+   }
+  }
+ ]
+}

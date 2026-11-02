@@ -1,6 +1,6 @@
 """Export the draft bank as ChatGPT review packets (blind solve, then check).
 
-Usage: python scripts/review/chatgpt_export.py OUT_DIR [--batch-size 50]
+Usage: python scripts/review/chatgpt_export.py OUT_DIR [--batch-size 50] [--only 'rw-open-*.json']
 
 For each batch two Markdown files are written:
   batch-NNN-1-solve.md  questions with no keys or explanations (blind solve)
@@ -108,9 +108,9 @@ Packet version: {packet}. Checklist version: {checklist}. Bank hash: {bank_hash}
 """
 
 
-def load_items() -> list[dict]:
+def load_items(pattern: str = "*.json") -> list[dict]:
     items: list[dict] = []
-    for path in sorted(ITEMS.glob("*.json")):
+    for path in sorted(ITEMS.glob(pattern)):
         data = json.loads(path.read_text())
         items.extend(data["items"] if isinstance(data, dict) else data)
     return items
@@ -160,7 +160,7 @@ def check_md(batch: str, items: list[dict]) -> str:
 def main(argv: list[str]) -> None:
     out = Path(argv[0])
     size = int(argv[argv.index("--batch-size") + 1]) if "--batch-size" in argv else 50
-    items = load_items()
+    items = load_items(argv[argv.index("--only") + 1] if "--only" in argv else "*.json")
     out.mkdir(parents=True, exist_ok=True)
     (out / "results").mkdir(exist_ok=True)
     batches = [items[i : i + size] for i in range(0, len(items), size)]

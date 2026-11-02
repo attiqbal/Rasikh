@@ -41,6 +41,18 @@ def test_structure_matches_verified_totals() -> None:
 
 def test_no_unlicensed_source_is_usable() -> None:
     reg = load("source_register.json")["sources"]
-    allowed = {"reference_only", "blocked_pending_provenance", "prohibited", "unconfirmed"}
+    allowed = {"reference_only", "blocked_pending_provenance", "prohibited", "unconfirmed",
+               "candidate_not_used", "usable"}
     assert {r["status"] for r in reg} <= allowed
-    assert "usable" not in {r["status"] for r in reg}
+    # A usable source needs an id, a URL and a written licence check; nothing else may be used.
+    usable = {r["id"] for r in reg if r["status"] == "usable"}
+    for r in reg:
+        if r["status"] == "usable":
+            assert r["url"] and "Checked 20" in r["detail"], r["source"]
+    # Every item from an outside source must name a usable register entry and record its locator.
+    items_dir = BP.parent / "items"
+    for path in items_dir.glob("*.json"):
+        for it in json.loads(path.read_text())["items"]:
+            if it["provenance"] == "licensed_open":
+                assert it["license_source"] in usable, it["question_id"]
+                assert it["source_text"]["excerpt"] == "verbatim", it["question_id"]
