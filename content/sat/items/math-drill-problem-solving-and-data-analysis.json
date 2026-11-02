@@ -5,7 +5,7 @@
  "items": [
   {
    "question_id": "EX-M-PSD01-0001",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -55,11 +55,16 @@
     "There are 8 parts in all, so each part is 16/8 = 2.",
     "Red paint is 6 parts: 12."
    ],
+   "distractor_traps": {
+    "B": "m-factor",
+    "C": "m-slip",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD01-0002",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -108,6 +113,11 @@
     "54 km/h is 54000 m per 60 minutes.",
     "In 25 minutes: 54000 * 25/60 = 22500 m."
    ],
+   "distractor_traps": {
+    "B": "m-unit",
+    "C": "m-unit",
+    "D": "m-unit"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -204,7 +214,7 @@
   },
   {
    "question_id": "EX-M-PSD01-0005",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -253,6 +263,11 @@
     "12 km/h is 12000 m per 60 minutes.",
     "In 25 minutes: 12000 * 25/60 = 5000 m."
    ],
+   "distractor_traps": {
+    "A": "m-unit",
+    "C": "m-unit",
+    "D": "m-unit"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -302,7 +317,7 @@
   },
   {
    "question_id": "EX-M-PSD01-0007",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -352,11 +367,16 @@
     "Each centimeter is 3 km.",
     "17 cm is 51 km."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-factor",
+    "C": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD01-0008",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -406,11 +426,16 @@
     "There are 9 parts in all, so each part is 36/9 = 4.",
     "Flour is 2 parts: 8."
    ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "B": "m-slip",
+    "C": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD01-0009",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -459,11 +484,16 @@
     "54 km/h is 54000 m per 60 minutes.",
     "In 10 minutes: 54000 * 10/60 = 9000 m."
    ],
+   "distractor_traps": {
+    "B": "m-unit",
+    "C": "m-unit",
+    "D": "m-unit"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD01-0010",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -512,6 +542,11 @@
    "solution_steps": [
     "Together they make 20 parts per hour. 80 / 20 = 4 hours."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-factor",
+    "C": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -608,7 +643,7 @@
   },
   {
    "question_id": "EX-M-PSD01-0013",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -657,11 +692,16 @@
     "42 km/h is 42000 m per 60 minutes.",
     "In 20 minutes: 42000 * 20/60 = 14000 m."
    ],
+   "distractor_traps": {
+    "A": "m-unit",
+    "C": "m-unit",
+    "D": "m-unit"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD01-0014",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -710,6 +750,11 @@
    "solution_steps": [
     "Together they make 30 parts per hour. 150 / 30 = 5 hours."
    ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "C": "m-slip",
+    "D": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -760,7 +805,7 @@
   },
   {
    "question_id": "EX-M-PSD01-0016",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -810,11 +855,16 @@
     "There are 7 parts in all, so each part is 14/7 = 2.",
     "Flour is 2 parts: 4."
    ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-slip",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD01-0017",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -863,6 +913,11 @@
     "36 km/h is 36000 m per 60 minutes.",
     "In 25 minutes: 36000 * 25/60 = 15000 m."
    ],
+   "distractor_traps": {
+    "A": "m-unit",
+    "B": "m-unit",
+    "C": "m-unit"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -959,7 +1014,7 @@
   },
   {
    "question_id": "EX-M-PSD01-0020",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -1009,11 +1064,16 @@
     "There are 7 parts in all, so each part is 49/7 = 7.",
     "Red paint is 5 parts: 35."
    ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "C": "m-sign",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD01-0021",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -1062,11 +1122,16 @@
     "30 km/h is 30000 m per 60 minutes.",
     "In 25 minutes: 30000 * 25/60 = 12500 m."
    ],
+   "distractor_traps": {
+    "A": "m-unit",
+    "C": "m-unit",
+    "D": "m-unit"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD01-0022",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -1115,6 +1180,11 @@
    "solution_steps": [
     "Together they make 45 parts per hour. 90 / 45 = 2 hours."
    ],
+   "distractor_traps": {
+    "B": "m-sign",
+    "C": "m-factor",
+    "D": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -1165,7 +1235,7 @@
   },
   {
    "question_id": "EX-M-PSD01-0024",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -1214,11 +1284,16 @@
     "24 km/h is 24000 m per 60 minutes.",
     "In 25 minutes: 24000 * 25/60 = 10000 m."
    ],
+   "distractor_traps": {
+    "A": "m-unit",
+    "B": "m-unit",
+    "D": "m-unit"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD01-0025",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -1267,11 +1342,16 @@
    "solution_steps": [
     "Together they make 55 parts per hour. 220 / 55 = 4 hours."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "C": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD01-0026",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -1321,11 +1401,16 @@
     "There are 11 parts in all, so each part is 55/11 = 5.",
     "Juice concentrate is 5 parts: 25."
    ],
+   "distractor_traps": {
+    "A": "m-extra",
+    "B": "m-sign",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD01-0027",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -1374,6 +1459,11 @@
     "36 km/h is 36000 m per 60 minutes.",
     "In 10 minutes: 36000 * 10/60 = 6000 m."
    ],
+   "distractor_traps": {
+    "A": "m-unit",
+    "C": "m-unit",
+    "D": "m-unit"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -1423,7 +1513,7 @@
   },
   {
    "question_id": "EX-M-PSD01-0029",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -1473,6 +1563,11 @@
     "Each centimeter is 2 km.",
     "7 cm is 14 km."
    ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-extra",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -1523,7 +1618,7 @@
   },
   {
    "question_id": "EX-M-PSD01-0031",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -1572,11 +1667,16 @@
     "42 km/h is 42000 m per 60 minutes.",
     "In 25 minutes: 42000 * 25/60 = 17500 m."
    ],
+   "distractor_traps": {
+    "A": "m-unit",
+    "B": "m-unit",
+    "C": "m-unit"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD01-0032",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -1625,6 +1725,11 @@
    "solution_steps": [
     "Together they make 40 parts per hour. 240 / 40 = 6 hours."
    ],
+   "distractor_traps": {
+    "B": "m-factor",
+    "C": "m-extra",
+    "D": "m-sign"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -1675,7 +1780,7 @@
   },
   {
    "question_id": "EX-M-PSD01-0034",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -1725,11 +1830,16 @@
     "There are 9 parts in all, so each part is 54/9 = 6.",
     "Red paint is 3 parts: 18."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-extra",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD01-0035",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -1778,11 +1888,16 @@
     "48 km/h is 48000 m per 60 minutes.",
     "In 20 minutes: 48000 * 20/60 = 16000 m."
    ],
+   "distractor_traps": {
+    "B": "m-unit",
+    "C": "m-unit",
+    "D": "m-unit"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD01-0036",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -1832,11 +1947,16 @@
    "solution_steps": [
     "Together they make 20 parts per hour. 100 / 20 = 5 hours."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-extra",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD01-0037",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -1886,11 +2006,16 @@
     "There are 9 parts in all, so each part is 72/9 = 8.",
     "Red paint is 5 parts: 40."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-slip",
+    "D": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD01-0038",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -1939,6 +2064,11 @@
     "42 km/h is 42000 m per 60 minutes.",
     "In 10 minutes: 42000 * 10/60 = 7000 m."
    ],
+   "distractor_traps": {
+    "A": "m-unit",
+    "B": "m-unit",
+    "D": "m-unit"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -2080,7 +2210,7 @@
   },
   {
    "question_id": "EX-M-PSD01-0042",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -2129,11 +2259,16 @@
     "48 km/h is 48000 m per 60 minutes.",
     "In 25 minutes: 48000 * 25/60 = 20000 m."
    ],
+   "distractor_traps": {
+    "A": "m-unit",
+    "B": "m-unit",
+    "C": "m-unit"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD01-0043",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -2182,6 +2317,11 @@
    "solution_steps": [
     "Together they make 50 parts per hour. 250 / 50 = 5 hours."
    ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "C": "m-extra",
+    "D": "m-sign"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -2232,7 +2372,7 @@
   },
   {
    "question_id": "EX-M-PSD01-0045",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -2281,11 +2421,16 @@
    "solution_steps": [
     "Together they make 45 parts per hour. 225 / 45 = 5 hours."
    ],
+   "distractor_traps": {
+    "B": "m-factor",
+    "C": "m-slip",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD01-0046",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -2335,11 +2480,16 @@
     "There are 9 parts in all, so each part is 45/9 = 5.",
     "Juice concentrate is 4 parts: 20."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-slip",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD01-0047",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -2388,11 +2538,16 @@
     "18 km/h is 18000 m per 60 minutes.",
     "In 10 minutes: 18000 * 10/60 = 3000 m."
    ],
+   "distractor_traps": {
+    "A": "m-unit",
+    "B": "m-unit",
+    "D": "m-unit"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD01-0048",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -2441,11 +2596,16 @@
    "solution_steps": [
     "Together they make 35 parts per hour. 105 / 35 = 3 hours."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "D": "m-sign"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD01-0049",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -2495,11 +2655,16 @@
     "Each centimeter is 7 km.",
     "10 cm is 70 km."
    ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-slip",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD01-0050",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -2549,11 +2714,16 @@
     "There are 10 parts in all, so each part is 80/10 = 8.",
     "Red paint is 3 parts: 24."
    ],
+   "distractor_traps": {
+    "A": "m-extra",
+    "C": "m-slip",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD01-0051",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -2602,11 +2772,16 @@
     "30 km/h is 30000 m per 60 minutes.",
     "In 30 minutes: 30000 * 30/60 = 15000 m."
    ],
+   "distractor_traps": {
+    "A": "m-unit",
+    "C": "m-unit",
+    "D": "m-unit"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD01-0052",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -2656,11 +2831,16 @@
    "solution_steps": [
     "Together they make 45 parts per hour. 180 / 45 = 4 hours."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-sign",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD01-0053",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -2710,6 +2890,11 @@
     "Each centimeter is 13/10 km.",
     "20 cm is 26 km."
    ],
+   "distractor_traps": {
+    "B": "m-sign",
+    "C": "m-slip",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -2760,7 +2945,7 @@
   },
   {
    "question_id": "EX-M-PSD01-0055",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -2810,11 +2995,16 @@
     "There are 8 parts in all, so each part is 24/8 = 3.",
     "Red paint is 5 parts: 15."
    ],
+   "distractor_traps": {
+    "A": "m-extra",
+    "B": "m-factor",
+    "C": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD01-0056",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -2863,11 +3053,16 @@
     "30 km/h is 30000 m per 60 minutes.",
     "In 10 minutes: 30000 * 10/60 = 5000 m."
    ],
+   "distractor_traps": {
+    "B": "m-unit",
+    "C": "m-unit",
+    "D": "m-unit"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD01-0057",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -2916,6 +3111,11 @@
    "solution_steps": [
     "Together they make 55 parts per hour. 330 / 55 = 6 hours."
    ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-sign",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -2966,7 +3166,7 @@
   },
   {
    "question_id": "EX-M-PSD01-0059",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -3015,11 +3215,16 @@
     "54 km/h is 54000 m per 60 minutes.",
     "In 30 minutes: 54000 * 30/60 = 27000 m."
    ],
+   "distractor_traps": {
+    "B": "m-unit",
+    "C": "m-unit",
+    "D": "m-unit"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD01-0060",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -3068,6 +3273,11 @@
    "solution_steps": [
     "Together they make 50 parts per hour. 300 / 50 = 6 hours."
    ],
+   "distractor_traps": {
+    "B": "m-extra",
+    "C": "m-factor",
+    "D": "m-sign"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -3117,7 +3327,7 @@
   },
   {
    "question_id": "EX-M-PSD02-0002",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -3166,11 +3376,16 @@
     "The increase is $26.",
     "Divided by the original price: 26/130 = 20%."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "C": "m-percent",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02-0003",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -3221,11 +3436,16 @@
     "0.60 * P = 150.",
     "P = 250."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "C": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02-0004",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -3274,11 +3494,16 @@
    "solution_steps": [
     "75% of 580 is 75/100 * 580 = 435."
    ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-factor",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02-0005",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -3327,11 +3552,16 @@
     "The increase is $22.",
     "Divided by the original price: 22/220 = 10%."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "C": "m-percent",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02-0006",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -3382,11 +3612,16 @@
     "0.90 * P = 198.",
     "P = 220."
    ],
+   "distractor_traps": {
+    "B": "m-sign",
+    "C": "m-slip",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02-0007",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -3435,11 +3670,16 @@
    "solution_steps": [
     "25% of 460 is 25/100 * 460 = 115."
    ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-slip",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02-0008",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -3488,11 +3728,16 @@
     "The increase is $17.",
     "Divided by the original price: 17/170 = 10%."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "C": "m-percent",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02-0009",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -3543,11 +3788,16 @@
     "0.70 * P = 140.",
     "P = 200."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02-0010",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -3596,11 +3846,16 @@
    "solution_steps": [
     "40% of 60 is 40/100 * 60 = 24."
    ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-sign",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02-0011",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -3649,6 +3904,11 @@
     "The increase is $108.",
     "Divided by the original price: 108/270 = 40%."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "B": "m-percent",
+    "C": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -3700,7 +3960,7 @@
   },
   {
    "question_id": "EX-M-PSD02-0013",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -3749,11 +4009,16 @@
    "solution_steps": [
     "10% of 520 is 10/100 * 520 = 52."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-factor",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02-0014",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -3802,6 +4067,11 @@
     "250 * 6/5 * 4/5 = 240.",
     "So the answer is $240."
    ],
+   "distractor_traps": {
+    "B": "m-percent",
+    "C": "m-percent",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -3853,7 +4123,7 @@
   },
   {
    "question_id": "EX-M-PSD02-0016",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -3902,11 +4172,16 @@
    "solution_steps": [
     "5% of 320 is 5/100 * 320 = 16."
    ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-factor",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02-0017",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -3955,11 +4230,16 @@
     "The increase is $66.",
     "Divided by the original price: 66/330 = 20%."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "C": "m-percent",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02-0018",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -4008,6 +4288,11 @@
     "120 * 3/2 * 3/5 = 108.",
     "So the answer is $108."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "C": "m-percent",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -4057,7 +4342,7 @@
   },
   {
    "question_id": "EX-M-PSD02-0020",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -4106,11 +4391,16 @@
     "The increase is $15.",
     "Divided by the original price: 15/150 = 10%."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "B": "m-percent",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02-0021",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -4161,11 +4451,16 @@
     "0.75 * P = 105.",
     "P = 140."
    ],
+   "distractor_traps": {
+    "A": "m-extra",
+    "B": "m-sign",
+    "C": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02-0022",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -4214,11 +4509,16 @@
    "solution_steps": [
     "15% of 300 is 15/100 * 300 = 45."
    ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-slip",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02-0023",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -4267,6 +4567,11 @@
     "220 * 3/2 * 4/5 = 264.",
     "So the answer is $264."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "B": "m-percent",
+    "C": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -4408,7 +4713,7 @@
   },
   {
    "question_id": "EX-M-PSD02-0027",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -4457,6 +4762,11 @@
     "The increase is $75.",
     "Divided by the original price: 75/250 = 30%."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "C": "m-percent",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -4506,7 +4816,7 @@
   },
   {
    "question_id": "EX-M-PSD02-0029",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -4555,6 +4865,11 @@
     "The increase is $25.",
     "Divided by the original price: 25/50 = 50%."
    ],
+   "distractor_traps": {
+    "B": "m-percent",
+    "C": "m-percent",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -4604,7 +4919,7 @@
   },
   {
    "question_id": "EX-M-PSD02-0031",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -4653,11 +4968,16 @@
     "The increase is $80.",
     "Divided by the original price: 80/200 = 40%."
    ],
+   "distractor_traps": {
+    "B": "m-percent",
+    "C": "m-percent",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02-0032",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -4708,6 +5028,11 @@
     "0.60 * P = 180.",
     "P = 300."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -4757,7 +5082,7 @@
   },
   {
    "question_id": "EX-M-PSD02-0034",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -4806,11 +5131,16 @@
     "The increase is $55.",
     "Divided by the original price: 55/110 = 50%."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "B": "m-percent",
+    "C": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02-0035",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -4859,6 +5189,11 @@
     "60 * 3/2 * 3/5 = 54.",
     "So the answer is $54."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "B": "m-percent",
+    "C": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -4908,7 +5243,7 @@
   },
   {
    "question_id": "EX-M-PSD02-0037",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -4957,11 +5292,16 @@
     "The increase is $6.",
     "Divided by the original price: 6/60 = 10%."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "B": "m-percent",
+    "C": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02-0038",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -5010,11 +5350,16 @@
     "270 * 6/5 * 3/4 = 243.",
     "So the answer is $243."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "C": "m-percent",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02-0039",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -5065,6 +5410,11 @@
     "0.60 * P = 72.",
     "P = 120."
    ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-sign",
+    "C": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -5114,7 +5464,7 @@
   },
   {
    "question_id": "EX-M-PSD02-0041",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -5163,11 +5513,16 @@
     "The increase is $34.",
     "Divided by the original price: 34/170 = 20%."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "B": "m-percent",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02-0042",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -5216,6 +5571,11 @@
     "150 * 11/10 * 4/5 = 132.",
     "So the answer is $132."
    ],
+   "distractor_traps": {
+    "B": "m-percent",
+    "C": "m-percent",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -5267,7 +5627,7 @@
   },
   {
    "question_id": "EX-M-PSD02-0044",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -5316,11 +5676,16 @@
    "solution_steps": [
     "20% of 80 is 20/100 * 80 = 16."
    ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-factor",
+    "D": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02-0045",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -5369,11 +5734,16 @@
     "170 * 3/2 * 4/5 = 204.",
     "So the answer is $204."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "C": "m-percent",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02-0046",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -5424,11 +5794,16 @@
     "0.80 * P = 144.",
     "P = 180."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-factor",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02-0047",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -5477,11 +5852,16 @@
    "solution_steps": [
     "10% of 660 is 10/100 * 660 = 66."
    ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "C": "m-extra",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02-0048",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -5530,11 +5910,16 @@
     "The increase is $28.",
     "Divided by the original price: 28/140 = 20%."
    ],
+   "distractor_traps": {
+    "B": "m-percent",
+    "C": "m-percent",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02-0049",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -5583,11 +5968,16 @@
     "210 * 3/2 * 4/5 = 252.",
     "So the answer is $252."
    ],
+   "distractor_traps": {
+    "B": "m-percent",
+    "C": "m-percent",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02-0050",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -5638,11 +6028,16 @@
     "0.60 * P = 54.",
     "P = 90."
    ],
+   "distractor_traps": {
+    "B": "m-factor",
+    "C": "m-extra",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02-0051",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -5691,11 +6086,16 @@
    "solution_steps": [
     "30% of 540 is 30/100 * 540 = 162."
    ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-extra",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02-0052",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -5744,6 +6144,11 @@
     "280 * 5/4 * 9/10 = 315.",
     "So the answer is $315."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "C": "m-percent",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -5795,7 +6200,7 @@
   },
   {
    "question_id": "EX-M-PSD02-0054",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -5844,11 +6249,16 @@
    "solution_steps": [
     "15% of 360 is 15/100 * 360 = 54."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-slip",
+    "D": "m-sign"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02-0055",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -5897,11 +6307,16 @@
     "The increase is $60.",
     "Divided by the original price: 60/150 = 40%."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "C": "m-percent",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02-0056",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -5950,6 +6365,11 @@
     "110 * 3/2 * 4/5 = 132.",
     "So the answer is $132."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "C": "m-percent",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -6046,7 +6466,7 @@
   },
   {
    "question_id": "EX-M-PSD02-0059",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -6095,11 +6515,16 @@
     "The increase is $8.",
     "Divided by the original price: 8/80 = 10%."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "C": "m-percent",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02-0060",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -6150,11 +6575,16 @@
     "0.70 * P = 147.",
     "P = 210."
    ],
+   "distractor_traps": {
+    "A": "m-extra",
+    "B": "m-sign",
+    "C": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0001",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -6204,11 +6634,16 @@
     "Ordered: 3, 16, 26, 26, 38.",
     "The median is 26."
    ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "C": "m-slip",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0002",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -6259,11 +6694,16 @@
     "Adding 18 gives 88.",
     "Divided by 8: 11."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "C": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0003",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -6313,11 +6753,16 @@
     "The total needed is 83 * 7 = 581.",
     "The current total is 523, so the next score must be 58."
    ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-factor",
+    "D": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0004",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -6366,11 +6811,16 @@
     "The mean is pulled up by the high value (21 to 34.83); the median moves little (20 to 24.5).",
     "So the answer is The mean increases more than the median does."
    ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "B": "m-rule",
+    "D": "m-rule"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0005",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -6420,11 +6870,16 @@
     "The sum is 33 + 21 + 17 + 3 + 26 + 32 = 132.",
     "Divided by 6 values: 22."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0006",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -6475,11 +6930,16 @@
     "Adding 47 gives 351.",
     "Divided by 9: 39."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "C": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0007",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -6529,11 +6989,16 @@
     "The total needed is 77 * 4 = 308.",
     "The current total is 262, so the next score must be 46."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "C": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0008",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -6582,11 +7047,16 @@
     "The mean is pulled up by the high value (17 to 25.67); the median moves little (14 to 17.5).",
     "So the answer is The mean increases more than the median does."
    ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "C": "m-rule",
+    "D": "m-rule"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0009",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -6636,11 +7106,16 @@
     "The sum is 39 + 8 + 28 + 30 + 3 + 11 + 14 = 133.",
     "Divided by 7 values: 19."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-factor",
+    "D": "m-sign"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0010",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -6691,11 +7166,16 @@
     "Adding 28 gives 112.",
     "Divided by 7: 16."
    ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-slip",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0011",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -6745,11 +7225,16 @@
     "The total needed is 79 * 6 = 474.",
     "The current total is 422, so the next score must be 52."
    ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-extra",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0012",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -6798,11 +7283,16 @@
     "The mean is pulled up by the high value (23.4 to 29.83); the median moves little (26 to 27).",
     "So the answer is The mean increases more than the median does."
    ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "B": "m-rule",
+    "D": "m-rule"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0013",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -6852,11 +7342,16 @@
     "The sum is 27 + 45 + 23 + 36 + 22 + 3 = 156.",
     "Divided by 6 values: 26."
    ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-slip",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0014",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -6907,11 +7402,16 @@
     "Adding 17 gives 65.",
     "Divided by 5: 13."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-factor",
+    "C": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0015",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -6961,11 +7461,16 @@
     "The total needed is 82 * 7 = 574.",
     "The current total is 501, so the next score must be 73."
    ],
+   "distractor_traps": {
+    "B": "m-extra",
+    "C": "m-slip",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0016",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -7014,11 +7519,16 @@
     "The mean is pulled up by the high value (18.4 to 30.17); the median moves little (18 to 21.5).",
     "So the answer is The mean increases more than the median does."
    ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "B": "m-rule",
+    "C": "m-rule"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0017",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -7068,11 +7578,16 @@
     "Ordered: 3, 8, 19, 20, 21.",
     "The range is 21 - 3 = 18."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0018",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -7123,11 +7638,16 @@
     "Adding 15 gives 55.",
     "Divided by 5: 11."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-slip",
+    "D": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0019",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -7176,6 +7696,11 @@
     "The mean is pulled up by the high value (17.8 to 31); the median moves little (16 to 20.5).",
     "So the answer is The mean increases more than the median does."
    ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "B": "m-rule",
+    "D": "m-rule"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -7226,7 +7751,7 @@
   },
   {
    "question_id": "EX-M-PSD03-0021",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -7277,11 +7802,16 @@
     "Adding 61 gives 189.",
     "Divided by 9: 21."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-factor",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0022",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -7330,6 +7860,11 @@
     "The mean is pulled up by the high value (27.2 to 36.5); the median moves little (29 to 29.5).",
     "So the answer is The mean increases more than the median does."
    ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "B": "m-rule",
+    "C": "m-rule"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -7473,7 +8008,7 @@
   },
   {
    "question_id": "EX-M-PSD03-0026",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -7522,6 +8057,11 @@
     "The mean is pulled up by the high value (22 to 30.33); the median moves little (24 to 25.5).",
     "So the answer is The mean increases more than the median does."
    ],
+   "distractor_traps": {
+    "B": "m-rule",
+    "C": "m-rule",
+    "D": "m-rule"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -7573,7 +8113,7 @@
   },
   {
    "question_id": "EX-M-PSD03-0028",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -7622,6 +8162,11 @@
     "The mean is pulled up by the high value (21.8 to 33.67); the median moves little (20 to 23.5).",
     "So the answer is The mean increases more than the median does."
    ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "B": "m-rule",
+    "C": "m-rule"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -7719,7 +8264,7 @@
   },
   {
    "question_id": "EX-M-PSD03-0031",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -7769,11 +8314,16 @@
     "The total needed is 84 * 6 = 504.",
     "The current total is 423, so the next score must be 81."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-factor",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0032",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -7822,6 +8372,11 @@
     "The mean is pulled up by the high value (18.4 to 30.5); the median moves little (13 to 20).",
     "So the answer is The mean increases more than the median does."
    ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "B": "m-rule",
+    "C": "m-rule"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -7872,7 +8427,7 @@
   },
   {
    "question_id": "EX-M-PSD03-0034",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -7923,6 +8478,11 @@
     "Adding 38 gives 170.",
     "Divided by 5: 34."
    ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-slip",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -7973,7 +8533,7 @@
   },
   {
    "question_id": "EX-M-PSD03-0036",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -8022,6 +8582,11 @@
     "The mean is pulled up by the high value (20.8 to 28.83); the median moves little (23 to 26).",
     "So the answer is The mean increases more than the median does."
    ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "B": "m-rule",
+    "C": "m-rule"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -8072,7 +8637,7 @@
   },
   {
    "question_id": "EX-M-PSD03-0038",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -8123,11 +8688,16 @@
     "Adding 78 gives 342.",
     "Divided by 9: 38."
    ],
+   "distractor_traps": {
+    "B": "m-factor",
+    "C": "m-factor",
+    "D": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0039",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -8177,11 +8747,16 @@
     "The total needed is 76 * 4 = 304.",
     "The current total is 232, so the next score must be 72."
    ],
+   "distractor_traps": {
+    "B": "m-factor",
+    "C": "m-slip",
+    "D": "m-sign"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0040",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -8230,11 +8805,16 @@
     "The mean is pulled up by the high value (23.8 to 34.17); the median moves little (26 to 26.5).",
     "So the answer is The mean increases more than the median does."
    ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "B": "m-rule",
+    "C": "m-rule"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0041",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -8284,6 +8864,11 @@
     "The sum is 11 + 33 + 37 + 24 + 24 + 15 = 144.",
     "Divided by 6 values: 24."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-factor",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -8381,7 +8966,7 @@
   },
   {
    "question_id": "EX-M-PSD03-0044",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -8430,11 +9015,16 @@
     "The mean is pulled up by the high value (18.2 to 31.83); the median moves little (15 to 17.5).",
     "So the answer is The mean increases more than the median does."
    ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "C": "m-rule",
+    "D": "m-rule"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0045",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -8484,11 +9074,16 @@
     "The sum is 23 + 8 + 37 + 6 + 4 + 6 = 84.",
     "Divided by 6 values: 14."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "C": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0046",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -8539,6 +9134,11 @@
     "Adding 52 gives 192.",
     "Divided by 6: 32."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-slip",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -8589,7 +9189,7 @@
   },
   {
    "question_id": "EX-M-PSD03-0048",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -8638,11 +9238,16 @@
     "The mean is pulled up by the high value (21.4 to 33.67); the median moves little (21 to 25).",
     "So the answer is The mean increases more than the median does."
    ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "B": "m-rule",
+    "D": "m-rule"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0049",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -8692,11 +9297,16 @@
     "Ordered: 13, 20, 21, 26, 27, 33, 39.",
     "The range is 39 - 13 = 26."
    ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "C": "m-factor",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0050",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -8747,11 +9357,16 @@
     "Adding 47 gives 115.",
     "Divided by 5: 23."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "C": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0051",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -8801,11 +9416,16 @@
     "The total needed is 77 * 7 = 539.",
     "The current total is 503, so the next score must be 36."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-sign",
+    "D": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0052",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -8854,6 +9474,11 @@
     "The mean is pulled up by the high value (14.4 to 21); the median moves little (12 to 14).",
     "So the answer is The mean increases more than the median does."
    ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "B": "m-rule",
+    "D": "m-rule"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -8904,7 +9529,7 @@
   },
   {
    "question_id": "EX-M-PSD03-0054",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -8955,11 +9580,16 @@
     "Adding 56 gives 156.",
     "Divided by 6: 26."
    ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-extra",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0055",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -9009,11 +9639,16 @@
     "The total needed is 81 * 6 = 486.",
     "The current total is 395, so the next score must be 91."
    ],
+   "distractor_traps": {
+    "B": "m-extra",
+    "C": "m-slip",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0056",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -9062,11 +9697,16 @@
     "The mean is pulled up by the high value (14.6 to 26); the median moves little (12 to 15).",
     "So the answer is The mean increases more than the median does."
    ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "B": "m-rule",
+    "D": "m-rule"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0057",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -9116,11 +9756,16 @@
     "Ordered: 3, 9, 23, 23, 26, 37.",
     "The median is 23."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-factor",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0058",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -9171,11 +9816,16 @@
     "Adding 38 gives 140.",
     "Divided by 7: 20."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0059",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -9225,11 +9875,16 @@
     "The total needed is 84 * 4 = 336.",
     "The current total is 268, so the next score must be 68."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-factor",
+    "C": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03-0060",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -9278,11 +9933,16 @@
     "The mean is pulled up by the high value (20.8 to 29); the median moves little (23 to 25.5).",
     "So the answer is The mean increases more than the median does."
    ],
+   "distractor_traps": {
+    "B": "m-rule",
+    "C": "m-rule",
+    "D": "m-rule"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0001",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -9332,11 +9992,16 @@
     "Substitute x = 12.",
     "5(12) + 26 = 86."
    ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "B": "m-extra",
+    "C": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0002",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -9385,6 +10050,11 @@
     "The slope is the change in predicted y for a 1-unit increase in x.",
     "So the answer is Each extra hour of sunlight adds 5 centimeters to the predicted height."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-read",
+    "C": "m-read"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -9434,7 +10104,7 @@
   },
   {
    "question_id": "EX-M-PSD04-0004",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -9484,11 +10154,16 @@
     "The juniors total 79, and 40 take the bus.",
     "40/79."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0005",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -9538,11 +10213,16 @@
     "Substitute x = 16.",
     "2(16) + 12 = 44."
    ],
+   "distractor_traps": {
+    "A": "m-extra",
+    "B": "m-slip",
+    "C": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0006",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -9591,11 +10271,16 @@
     "The slope is the change in predicted y for a 1-unit increase in x.",
     "So the answer is Each extra hour of sunlight adds 4 centimeters to the predicted height."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "C": "m-read",
+    "D": "m-read"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0007",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -9644,11 +10329,16 @@
    "solution_steps": [
     "(119 - 29) / (10 - 0) = 90/10 = 9."
    ],
+   "distractor_traps": {
+    "A": "m-extra",
+    "B": "m-slip",
+    "C": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0008",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -9699,11 +10389,16 @@
     "56/110.",
     "So the answer is 28/55."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "C": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0009",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -9753,11 +10448,16 @@
     "Substitute x = 10.",
     "3(10) + 33 = 63."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "C": "m-sign"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0010",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -9806,11 +10506,16 @@
     "The slope is the change in predicted y for a 1-unit increase in x.",
     "So the answer is Each extra hour of sunlight adds 9 centimeters to the predicted height."
    ],
+   "distractor_traps": {
+    "B": "m-asked",
+    "C": "m-read",
+    "D": "m-read"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0011",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -9859,11 +10564,16 @@
    "solution_steps": [
     "(57 - 33) / (8 - 2) = 24/6 = 4."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "C": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0012",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -9913,11 +10623,16 @@
     "The seniors total 68, and 29 take the bus.",
     "29/68."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "C": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0013",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -9967,11 +10682,16 @@
     "Substitute x = 23.",
     "2(23) + 14 = 60."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-sign",
+    "C": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0014",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -10020,11 +10740,16 @@
     "The slope is the change in predicted y for a 1-unit increase in x.",
     "So the answer is Each extra hour of sunlight adds 2 centimeters to the predicted height."
    ],
+   "distractor_traps": {
+    "B": "m-asked",
+    "C": "m-read",
+    "D": "m-read"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0015",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -10073,11 +10798,16 @@
    "solution_steps": [
     "(70 - 35) / (8 - 1) = 35/7 = 5."
    ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-slip",
+    "D": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0016",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -10128,6 +10858,11 @@
     "39/66.",
     "So the answer is 13/22."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -10178,7 +10913,7 @@
   },
   {
    "question_id": "EX-M-PSD04-0018",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -10227,11 +10962,16 @@
     "The slope is the change in predicted y for a 1-unit increase in x.",
     "So the answer is Each extra hour of sunlight adds 5 centimeters to the predicted height."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "C": "m-read",
+    "D": "m-read"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0019",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -10280,11 +11020,16 @@
    "solution_steps": [
     "(114 - 18) / (12 - 0) = 96/12 = 8."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-slip",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0020",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -10335,6 +11080,11 @@
     "54/90.",
     "So the answer is 3/5."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -10385,7 +11135,7 @@
   },
   {
    "question_id": "EX-M-PSD04-0022",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -10434,6 +11184,11 @@
     "The slope is the change in predicted y for a 1-unit increase in x.",
     "So the answer is Each extra hour of sunlight adds 8 centimeters to the predicted height."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-read",
+    "C": "m-read"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -10483,7 +11238,7 @@
   },
   {
    "question_id": "EX-M-PSD04-0024",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -10534,11 +11289,16 @@
     "40/50.",
     "So the answer is 4/5."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0025",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -10588,11 +11348,16 @@
     "Substitute x = 12.",
     "5(12) + 16 = 76."
    ],
+   "distractor_traps": {
+    "A": "m-extra",
+    "B": "m-slip",
+    "D": "m-sign"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0026",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -10641,11 +11406,16 @@
     "The slope is the change in predicted y for a 1-unit increase in x.",
     "So the answer is Each extra hour of sunlight adds 5 centimeters to the predicted height."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-read",
+    "C": "m-read"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0027",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -10694,11 +11464,16 @@
    "solution_steps": [
     "(95 - 47) / (7 - 1) = 48/6 = 8."
    ],
+   "distractor_traps": {
+    "B": "m-extra",
+    "C": "m-factor",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0028",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -10748,11 +11523,16 @@
     "The juniors total 112, and 53 take the bus.",
     "53/112."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "C": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0029",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -10802,11 +11582,16 @@
     "Substitute x = 7.",
     "4(7) + 55 = 83."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-sign",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0030",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -10855,6 +11640,11 @@
     "The slope is the change in predicted y for a 1-unit increase in x.",
     "So the answer is Each extra hour of sunlight adds 9 centimeters to the predicted height."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-read",
+    "D": "m-read"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -10904,7 +11694,7 @@
   },
   {
    "question_id": "EX-M-PSD04-0032",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -10955,11 +11745,16 @@
     "34/50.",
     "So the answer is 17/25."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0033",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11009,11 +11804,16 @@
     "Substitute x = 11.",
     "5(11) + 44 = 99."
    ],
+   "distractor_traps": {
+    "A": "m-extra",
+    "B": "m-slip",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0034",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11062,11 +11862,16 @@
     "The slope is the change in predicted y for a 1-unit increase in x.",
     "So the answer is Each extra hour of sunlight adds 2 centimeters to the predicted height."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-read",
+    "D": "m-read"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0035",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11115,11 +11920,16 @@
    "solution_steps": [
     "(101 - 23) / (9 - 3) = 78/6 = 13."
    ],
+   "distractor_traps": {
+    "B": "m-extra",
+    "C": "m-slip",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0036",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11169,11 +11979,16 @@
     "The juniors total 91, and 46 take the bus.",
     "46/91."
    ],
+   "distractor_traps": {
+    "B": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0037",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11223,11 +12038,16 @@
     "Substitute x = 12.",
     "4(12) + 51 = 99."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "C": "m-sign"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0038",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11276,11 +12096,16 @@
    "solution_steps": [
     "(95 - 35) / (11 - 1) = 60/10 = 6."
    ],
+   "distractor_traps": {
+    "A": "m-extra",
+    "B": "m-slip",
+    "C": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0039",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11331,6 +12156,11 @@
     "60/117.",
     "So the answer is 20/39."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "C": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -11381,7 +12211,7 @@
   },
   {
    "question_id": "EX-M-PSD04-0041",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11430,11 +12260,16 @@
     "The slope is the change in predicted y for a 1-unit increase in x.",
     "So the answer is Each extra hour of sunlight adds 5 centimeters to the predicted height."
    ],
+   "distractor_traps": {
+    "B": "m-asked",
+    "C": "m-read",
+    "D": "m-read"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0042",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11483,11 +12318,16 @@
    "solution_steps": [
     "(123 - 33) / (12 - 3) = 90/9 = 10."
    ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "C": "m-slip",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0043",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11537,11 +12377,16 @@
     "The juniors total 78, and 19 take the bus.",
     "19/78."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0044",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11591,11 +12436,16 @@
     "Substitute x = 12.",
     "6(12) + 42 = 114."
    ],
+   "distractor_traps": {
+    "A": "m-extra",
+    "B": "m-factor",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0045",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11644,6 +12494,11 @@
     "The slope is the change in predicted y for a 1-unit increase in x.",
     "So the answer is Each extra hour of sunlight adds 5 centimeters to the predicted height."
    ],
+   "distractor_traps": {
+    "B": "m-asked",
+    "C": "m-read",
+    "D": "m-read"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -11693,7 +12548,7 @@
   },
   {
    "question_id": "EX-M-PSD04-0047",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11744,11 +12599,16 @@
     "24/76.",
     "So the answer is 6/19."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0048",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11798,11 +12658,16 @@
     "Substitute x = 7.",
     "4(7) + 14 = 42."
    ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "C": "m-extra",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0049",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11851,11 +12716,16 @@
     "The slope is the change in predicted y for a 1-unit increase in x.",
     "So the answer is Each extra hour of sunlight adds 7 centimeters to the predicted height."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-read",
+    "D": "m-read"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD04-0050",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11904,11 +12774,16 @@
    "solution_steps": [
     "(151 - 43) / (12 - 3) = 108/9 = 12."
    ],
+   "distractor_traps": {
+    "B": "m-factor",
+    "C": "m-slip",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD05-0001",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -11957,11 +12832,16 @@
     "12 of the 28 marbles are red.",
     "The probability is 3/7."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "C": "m-setup",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD05-0002",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -12012,6 +12892,11 @@
     "38/76.",
     "So the answer is 1/2."
    ],
+   "distractor_traps": {
+    "B": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -12065,7 +12950,7 @@
   },
   {
    "question_id": "EX-M-PSD05-0004",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -12114,11 +12999,16 @@
     "6 of the 20 marbles are red.",
     "The probability is 3/10."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-setup",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD05-0005",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -12168,6 +13058,11 @@
     "Among the 73 who chose the in-person option, 45 are under 25.",
     "45/73."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "C": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -12220,7 +13115,7 @@
   },
   {
    "question_id": "EX-M-PSD05-0007",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -12269,11 +13164,16 @@
     "9 of the 16 marbles are green.",
     "The probability is 9/16."
    ],
+   "distractor_traps": {
+    "B": "m-formula",
+    "C": "m-setup",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD05-0008",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -12324,6 +13224,11 @@
     "16/62.",
     "So the answer is 8/31."
    ],
+   "distractor_traps": {
+    "B": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -12377,7 +13282,7 @@
   },
   {
    "question_id": "EX-M-PSD05-0010",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -12426,11 +13331,16 @@
     "10 of the 31 marbles are green.",
     "The probability is 10/31."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "C": "m-setup",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD05-0011",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -12481,6 +13391,11 @@
     "30/65.",
     "So the answer is 6/13."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -12532,7 +13447,7 @@
   },
   {
    "question_id": "EX-M-PSD05-0013",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -12581,11 +13496,16 @@
     "2 of the 15 marbles are blue.",
     "The probability is 2/15."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-setup",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD05-0014",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -12635,6 +13555,11 @@
     "Among the 75 who chose the online option, 34 are under 25.",
     "34/75."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -12686,7 +13611,7 @@
   },
   {
    "question_id": "EX-M-PSD05-0016",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -12736,6 +13661,11 @@
     "Among the 56 who chose the online option, 37 are under 25.",
     "37/56."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "C": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -12787,7 +13717,7 @@
   },
   {
    "question_id": "EX-M-PSD05-0018",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -12836,11 +13766,16 @@
     "9 of the 29 marbles are green.",
     "The probability is 9/29."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "C": "m-setup",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD05-0019",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -12890,6 +13825,11 @@
     "Among the 43 who chose the in-person option, 13 are under 25.",
     "13/43."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -12941,7 +13881,7 @@
   },
   {
    "question_id": "EX-M-PSD05-0021",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -12990,11 +13930,16 @@
     "12 of the 25 marbles are green.",
     "The probability is 12/25."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-setup",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD05-0022",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -13045,6 +13990,11 @@
     "21/39.",
     "So the answer is 7/13."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -13098,7 +14048,7 @@
   },
   {
    "question_id": "EX-M-PSD05-0024",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -13147,11 +14097,16 @@
     "8 of the 23 marbles are blue.",
     "The probability is 8/23."
    ],
+   "distractor_traps": {
+    "B": "m-formula",
+    "C": "m-setup",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD05-0025",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -13201,6 +14156,11 @@
     "Among the 26 who chose the online option, 11 are under 25.",
     "11/26."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "C": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -13252,7 +14212,7 @@
   },
   {
    "question_id": "EX-M-PSD05-0027",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -13301,11 +14261,16 @@
     "12 of the 28 marbles are blue.",
     "The probability is 3/7."
    ],
+   "distractor_traps": {
+    "B": "m-formula",
+    "C": "m-setup",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD05-0028",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -13355,6 +14320,11 @@
     "Among the 74 who chose the in-person option, 29 are under 25.",
     "29/74."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -13407,7 +14377,7 @@
   },
   {
    "question_id": "EX-M-PSD05-0030",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -13456,11 +14426,16 @@
     "9 of the 25 marbles are green.",
     "The probability is 9/25."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-setup",
+    "C": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD05-0031",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -13511,6 +14486,11 @@
     "42/60.",
     "So the answer is 7/10."
    ],
+   "distractor_traps": {
+    "B": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -13562,7 +14542,7 @@
   },
   {
    "question_id": "EX-M-PSD05-0033",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -13611,11 +14591,16 @@
     "5 of the 17 marbles are red.",
     "The probability is 5/17."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-setup",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD05-0034",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -13665,6 +14650,11 @@
     "Among the 29 who chose the online option, 19 are under 25.",
     "19/29."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -13716,7 +14706,7 @@
   },
   {
    "question_id": "EX-M-PSD05-0036",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -13765,11 +14755,16 @@
     "2 of the 13 marbles are blue.",
     "The probability is 2/13."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-setup",
+    "C": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD05-0037",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -13819,11 +14814,16 @@
     "Among the 70 who chose the online option, 29 are under 25.",
     "29/70."
    ],
+   "distractor_traps": {
+    "B": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD05-0038",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -13872,11 +14872,16 @@
     "4 of the 25 marbles are green.",
     "The probability is 4/25."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "C": "m-setup",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD05-0039",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -13926,6 +14931,11 @@
     "Among the 67 who chose the in-person option, 26 are under 25.",
     "26/67."
    ],
+   "distractor_traps": {
+    "B": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -13977,7 +14987,7 @@
   },
   {
    "question_id": "EX-M-PSD05-0041",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -14026,11 +15036,16 @@
     "6 of the 19 marbles are red.",
     "The probability is 6/19."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-setup",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD05-0042",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -14080,6 +15095,11 @@
     "Among the 73 who chose the online option, 41 are under 25.",
     "41/73."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "C": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -14131,7 +15151,7 @@
   },
   {
    "question_id": "EX-M-PSD05-0044",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -14180,11 +15200,16 @@
     "6 of the 15 marbles are blue.",
     "The probability is 2/5."
    ],
+   "distractor_traps": {
+    "B": "m-formula",
+    "C": "m-setup",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD05-0045",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -14234,6 +15259,11 @@
     "Among the 82 who chose the in-person option, 49 are under 25.",
     "49/82."
    ],
+   "distractor_traps": {
+    "B": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -14286,7 +15316,7 @@
   },
   {
    "question_id": "EX-M-PSD05-0047",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -14335,11 +15365,16 @@
     "3 of the 13 marbles are red.",
     "The probability is 3/13."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-setup",
+    "C": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD05-0048",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -14389,6 +15424,11 @@
     "Among the 59 who chose the in-person option, 23 are under 25.",
     "23/59."
    ],
+   "distractor_traps": {
+    "B": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -14440,7 +15480,7 @@
   },
   {
    "question_id": "EX-M-PSD05-0050",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -14489,11 +15529,16 @@
     "7 of the 22 marbles are green.",
     "The probability is 7/22."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-setup",
+    "C": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD06-0001",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -14543,11 +15588,16 @@
     "The sample proportion is 7/100.",
     "Applied to the population: 7500 * 7/100 = 525."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-extra",
+    "C": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD06-0002",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -14597,11 +15647,16 @@
     "The sample proportion is 90/500.",
     "Applied to the population: 10000 * 90/500 = 1800."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-factor",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD06-0003",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -14650,11 +15705,16 @@
     "The plausible range is 40 +/- 6, from 34% to 46%.",
     "Only 45% is inside that range; the others fall just outside it."
    ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "B": "m-rule",
+    "D": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD06-0004",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -14704,11 +15764,16 @@
     "The sample proportion is 38/250.",
     "Applied to the population: 17500 * 38/250 = 2660."
    ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-slip",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD06-0005",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -14757,11 +15822,16 @@
     "The plausible range is 54 +/- 2, from 52% to 56%.",
     "Only 55% is inside that range; the others fall just outside it."
    ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "C": "m-rule",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD06-0006",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -14811,11 +15881,16 @@
     "The sample proportion is 6/100.",
     "Applied to the population: 14000 * 6/100 = 840."
    ],
+   "distractor_traps": {
+    "A": "m-extra",
+    "C": "m-slip",
+    "D": "m-sign"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD06-0007",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -14864,6 +15939,11 @@
     "The plausible range is 43 +/- 6, from 37% to 49%.",
     "Only 48% is inside that range; the others fall just outside it."
    ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "C": "m-rule",
+    "D": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -14913,7 +15993,7 @@
   },
   {
    "question_id": "EX-M-PSD06-0009",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -14962,11 +16042,16 @@
     "The plausible range is 66 +/- 3, from 63% to 69%.",
     "Only 68% is inside that range; the others fall just outside it."
    ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "B": "m-rule",
+    "C": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD06-0010",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -15016,6 +16101,11 @@
     "The sample proportion is 5/100.",
     "Applied to the population: 19500 * 5/100 = 975."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-extra",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -15066,7 +16156,7 @@
   },
   {
    "question_id": "EX-M-PSD06-0012",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -15115,6 +16205,11 @@
     "The plausible range is 63 +/- 5, from 58% to 68%.",
     "Only 67% is inside that range; the others fall just outside it."
    ],
+   "distractor_traps": {
+    "B": "m-rule",
+    "C": "m-rule",
+    "D": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -15164,7 +16259,7 @@
   },
   {
    "question_id": "EX-M-PSD06-0014",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -15213,6 +16308,11 @@
     "The plausible range is 60 +/- 5, from 55% to 65%.",
     "Only 64% is inside that range; the others fall just outside it."
    ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "C": "m-rule",
+    "D": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -15262,7 +16362,7 @@
   },
   {
    "question_id": "EX-M-PSD06-0016",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -15311,6 +16411,11 @@
     "The plausible range is 39 +/- 6, from 33% to 45%.",
     "Only 44% is inside that range; the others fall just outside it."
    ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "B": "m-rule",
+    "D": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -15360,7 +16465,7 @@
   },
   {
    "question_id": "EX-M-PSD06-0018",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -15409,6 +16514,11 @@
     "The plausible range is 64 +/- 3, from 61% to 67%.",
     "Only 66% is inside that range; the others fall just outside it."
    ],
+   "distractor_traps": {
+    "B": "m-rule",
+    "C": "m-rule",
+    "D": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -15459,7 +16569,7 @@
   },
   {
    "question_id": "EX-M-PSD06-0020",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -15509,11 +16619,16 @@
     "The sample proportion is 18/200.",
     "Applied to the population: 18000 * 18/200 = 1620."
    ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-slip",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD06-0021",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -15562,11 +16677,16 @@
     "The plausible range is 38 +/- 2, from 36% to 40%.",
     "Only 39% is inside that range; the others fall just outside it."
    ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "C": "m-rule",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD06-0022",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -15616,11 +16736,16 @@
     "The sample proportion is 155/500.",
     "Applied to the population: 7500 * 155/500 = 2325."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-sign",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD06-0023",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -15669,11 +16794,16 @@
     "The plausible range is 68 +/- 6, from 62% to 74%.",
     "Only 73% is inside that range; the others fall just outside it."
    ],
+   "distractor_traps": {
+    "B": "m-rule",
+    "C": "m-rule",
+    "D": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD06-0024",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -15723,11 +16853,16 @@
     "The sample proportion is 35/500.",
     "Applied to the population: 9000 * 35/500 = 630."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-extra",
+    "C": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD06-0025",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -15776,6 +16911,11 @@
     "The plausible range is 45 +/- 2, from 43% to 47%.",
     "Only 46% is inside that range; the others fall just outside it."
    ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "B": "m-rule",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -15826,7 +16966,7 @@
   },
   {
    "question_id": "EX-M-PSD06-0027",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -15875,6 +17015,11 @@
     "The plausible range is 59 +/- 5, from 54% to 64%.",
     "Only 63% is inside that range; the others fall just outside it."
    ],
+   "distractor_traps": {
+    "B": "m-rule",
+    "C": "m-rule",
+    "D": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -15924,7 +17069,7 @@
   },
   {
    "question_id": "EX-M-PSD06-0029",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -15973,6 +17118,11 @@
     "The plausible range is 59 +/- 6, from 53% to 65%.",
     "Only 64% is inside that range; the others fall just outside it."
    ],
+   "distractor_traps": {
+    "B": "m-rule",
+    "C": "m-rule",
+    "D": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -16023,7 +17173,7 @@
   },
   {
    "question_id": "EX-M-PSD06-0031",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -16072,11 +17222,16 @@
     "The plausible range is 62 +/- 6, from 56% to 68%.",
     "Only 67% is inside that range; the others fall just outside it."
    ],
+   "distractor_traps": {
+    "B": "m-rule",
+    "C": "m-rule",
+    "D": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD06-0032",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -16126,11 +17281,16 @@
     "The sample proportion is 200/500.",
     "Applied to the population: 4000 * 200/500 = 1600."
    ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-slip",
+    "D": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD06-0033",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -16179,11 +17339,16 @@
     "The plausible range is 67 +/- 5, from 62% to 72%.",
     "Only 71% is inside that range; the others fall just outside it."
    ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "C": "m-rule",
+    "D": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD06-0034",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -16232,6 +17397,11 @@
     "The plausible range is 31 +/- 3, from 28% to 34%.",
     "Only 33% is inside that range; the others fall just outside it."
    ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "B": "m-rule",
+    "D": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -16281,7 +17451,7 @@
   },
   {
    "question_id": "EX-M-PSD07-0001",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -16330,11 +17500,16 @@
     "Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).",
     "So the answer is The results can reasonably be generalized to all 2100 students at the school."
    ],
+   "distractor_traps": {
+    "B": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD07-0002",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -16383,11 +17558,16 @@
     "Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).",
     "So the answer is The study shows an association but cannot show that coffee causes headaches."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "C": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD07-0003",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -16436,11 +17616,16 @@
     "Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).",
     "So the answer is The results may not represent all internet users because respondents chose themselves."
    ],
+   "distractor_traps": {
+    "B": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD07-0004",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -16489,11 +17674,16 @@
     "Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).",
     "So the answer is The results can reasonably be generalized to all 500 students at the school."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD07-0005",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -16542,11 +17732,16 @@
     "Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).",
     "So the answer is The routine likely caused better sleep among volunteers like these."
    ],
+   "distractor_traps": {
+    "B": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD07-0006",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -16595,11 +17790,16 @@
     "Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).",
     "So the answer is The routine likely caused better sleep among volunteers like these."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD07-0007",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -16649,11 +17849,16 @@
     "Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).",
     "So the answer is The results can reasonably be generalized to all 1200 students at the school."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD07-0008",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -16703,11 +17908,16 @@
     "Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).",
     "So the answer is The routine likely caused better sleep among volunteers like these."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "C": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD07-0009",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -16756,11 +17966,16 @@
     "Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).",
     "So the answer is The results may not represent all internet users because respondents chose themselves."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD07-0010",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -16809,11 +18024,16 @@
     "Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).",
     "So the answer is The study shows an association but cannot show that coffee causes headaches."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD07-0011",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -16862,11 +18082,16 @@
     "Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).",
     "So the answer is The results may not represent all internet users because respondents chose themselves."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD07-0012",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -16915,11 +18140,16 @@
     "Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).",
     "So the answer is The study shows an association but cannot show that coffee causes headaches."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "C": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD07-0013",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -16968,11 +18198,16 @@
     "Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).",
     "So the answer is The study shows an association but cannot show that coffee causes headaches."
    ],
+   "distractor_traps": {
+    "B": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD07-0014",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -17021,11 +18256,16 @@
     "Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).",
     "So the answer is The results can reasonably be generalized to all 1100 students at the school."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "C": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD07-0015",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -17074,11 +18314,16 @@
     "Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).",
     "So the answer is The routine likely caused better sleep among volunteers like these."
    ],
+   "distractor_traps": {
+    "B": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD07-0016",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -17128,11 +18373,16 @@
     "Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).",
     "So the answer is The results may not represent all internet users because respondents chose themselves."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD07-0017",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -17181,11 +18431,16 @@
     "Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).",
     "So the answer is The results may not represent all internet users because respondents chose themselves."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "C": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD07-0018",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -17234,11 +18489,16 @@
     "Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).",
     "So the answer is The study shows an association but cannot show that coffee causes headaches."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD07-0019",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -17288,11 +18548,16 @@
     "Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).",
     "So the answer is The routine likely caused better sleep among volunteers like these."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD07-0020",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -17341,11 +18606,16 @@
     "Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).",
     "So the answer is The results can reasonably be generalized to all 1500 students at the school."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD07-0021",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -17394,11 +18664,16 @@
     "Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).",
     "So the answer is The routine likely caused better sleep among volunteers like these."
    ],
+   "distractor_traps": {
+    "B": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD07-0022",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -17447,11 +18722,16 @@
     "Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).",
     "So the answer is The results can reasonably be generalized to all 500 students at the school."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD07-0023",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -17501,11 +18781,16 @@
     "Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).",
     "So the answer is The study shows an association but cannot show that coffee causes headaches."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD07-0024",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -17554,11 +18839,16 @@
     "Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).",
     "So the answer is The results may not represent all internet users because respondents chose themselves."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "C": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD07-0025",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -17607,11 +18897,16 @@
     "Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).",
     "So the answer is The routine likely caused better sleep among volunteers like these."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD07-0026",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -17660,11 +18955,16 @@
     "Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).",
     "So the answer is The results may not represent all internet users because respondents chose themselves."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "C": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD07-0027",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -17714,11 +19014,16 @@
     "Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).",
     "So the answer is The results can reasonably be generalized to all 2300 students at the school."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD07-0028",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -17767,11 +19072,16 @@
     "Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).",
     "So the answer is The results can reasonably be generalized to all 1700 students at the school."
    ],
+   "distractor_traps": {
+    "B": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD07-0029",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -17820,11 +19130,16 @@
     "Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).",
     "So the answer is The results can reasonably be generalized to all 800 students at the school."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD07-0030",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -17873,11 +19188,16 @@
     "Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).",
     "So the answer is The results may not represent all internet users because respondents chose themselves."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD07-0031",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -17926,11 +19246,16 @@
     "Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).",
     "So the answer is The results may not represent all internet users because respondents chose themselves."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD07-0032",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -17979,11 +19304,16 @@
     "Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).",
     "So the answer is The results can reasonably be generalized to all 2800 students at the school."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "C": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD07-0033",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -18032,11 +19362,16 @@
     "Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).",
     "So the answer is The routine likely caused better sleep among volunteers like these."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "C": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD07-0034",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -18086,11 +19421,16 @@
     "Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).",
     "So the answer is The routine likely caused better sleep among volunteers like these."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "C": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD07-0035",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -18139,6 +19479,11 @@
     "Consider how the sample was chosen (for generalizing) and whether participants were randomly assigned (for cause).",
     "So the answer is The results can reasonably be generalized to all 1100 students at the school."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -19063,7 +20408,7 @@
   },
   {
    "question_id": "EX-M-PSD02H2-0001",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -19112,11 +20457,16 @@
     "The final price is the original times 1.5 times 0.8, which is 1.2 times the original.",
     "So the original is 192 divided by 1.2, which is $160."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "C": "m-percent",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02H2-0002",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -19165,11 +20515,16 @@
     "The final price is the original times 1.5 times 0.6, which is 0.9 times the original.",
     "So the original is 108 divided by 0.9, which is $120."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "B": "m-percent",
+    "C": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02H2-0003",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -19218,11 +20573,16 @@
     "The final price is the original times 1.25 times 0.75, which is 0.9375 times the original.",
     "So the original is 525 divided by 0.9375, which is $560."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "C": "m-percent",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02H2-0004",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -19271,11 +20631,16 @@
     "The final price is the original times 1.5 times 0.75, which is 1.125 times the original.",
     "So the original is 90 divided by 1.125, which is $80."
    ],
+   "distractor_traps": {
+    "B": "m-percent",
+    "C": "m-percent",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02H2-0005",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -19324,11 +20689,16 @@
     "The final price is the original times 1.5 times 0.6, which is 0.9 times the original.",
     "So the original is 144 divided by 0.9, which is $160."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "B": "m-percent",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02H2-0006",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -19377,11 +20747,16 @@
     "The final price is the original times 1.5 times 0.75, which is 1.125 times the original.",
     "So the original is 495 divided by 1.125, which is $440."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "B": "m-percent",
+    "C": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02H2-0007",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -19430,11 +20805,16 @@
     "The final price is the original times 1.2 times 0.6, which is 0.72 times the original.",
     "So the original is 288 divided by 0.72, which is $400."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "C": "m-percent",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02H2-0008",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -19483,11 +20863,16 @@
     "The final price is the original times 1.5 times 0.6, which is 0.9 times the original.",
     "So the original is 234 divided by 0.9, which is $260."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "B": "m-percent",
+    "C": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02H2-0009",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -19536,11 +20921,16 @@
     "The final price is the original times 1.5 times 0.6, which is 0.9 times the original.",
     "So the original is 198 divided by 0.9, which is $220."
    ],
+   "distractor_traps": {
+    "B": "m-percent",
+    "C": "m-percent",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02H2-0010",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -19589,11 +20979,16 @@
     "The final price is the original times 1.5 times 0.8, which is 1.2 times the original.",
     "So the original is 168 divided by 1.2, which is $140."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "B": "m-percent",
+    "C": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02H2-0011",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -19642,11 +21037,16 @@
     "The final price is the original times 1.5 times 0.6, which is 0.9 times the original.",
     "So the original is 72 divided by 0.9, which is $80."
    ],
+   "distractor_traps": {
+    "B": "m-percent",
+    "C": "m-percent",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02H2-0012",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -19695,11 +21095,16 @@
     "The final price is the original times 1.5 times 0.8, which is 1.2 times the original.",
     "So the original is 480 divided by 1.2, which is $400."
    ],
+   "distractor_traps": {
+    "B": "m-percent",
+    "C": "m-percent",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02H2-0013",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -19748,11 +21153,16 @@
     "The final price is the original times 1.5 times 0.8, which is 1.2 times the original.",
     "So the original is 288 divided by 1.2, which is $240."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "B": "m-percent",
+    "C": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02H2-0014",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -19801,11 +21211,16 @@
     "The final price is the original times 1.25 times 0.75, which is 0.9375 times the original.",
     "So the original is 450 divided by 0.9375, which is $480."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "C": "m-percent",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02H2-0015",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -19854,11 +21269,16 @@
     "The final price is the original times 1.2 times 0.8, which is 0.96 times the original.",
     "So the original is 480 divided by 0.96, which is $500."
    ],
+   "distractor_traps": {
+    "B": "m-percent",
+    "C": "m-percent",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02H2-0016",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -19907,11 +21327,16 @@
     "The final price is the original times 1.2 times 0.6, which is 0.72 times the original.",
     "So the original is 144 divided by 0.72, which is $200."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "C": "m-percent",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02H2-0017",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -19960,11 +21385,16 @@
     "The final price is the original times 1.5 times 0.6, which is 0.9 times the original.",
     "So the original is 486 divided by 0.9, which is $540."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "C": "m-percent",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02H2-0018",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -20013,11 +21443,16 @@
     "The final price is the original times 1.2 times 0.75, which is 0.9 times the original.",
     "So the original is 360 divided by 0.9, which is $400."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "B": "m-percent",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02H2-0019",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -20066,11 +21501,16 @@
     "The final price is the original times 1.5 times 0.6, which is 0.9 times the original.",
     "So the original is 504 divided by 0.9, which is $560."
    ],
+   "distractor_traps": {
+    "B": "m-percent",
+    "C": "m-percent",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02H2-0020",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -20119,11 +21559,16 @@
     "The final price is the original times 1.5 times 0.8, which is 1.2 times the original.",
     "So the original is 360 divided by 1.2, which is $300."
    ],
+   "distractor_traps": {
+    "B": "m-percent",
+    "C": "m-percent",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03H2-0001",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -20173,11 +21618,16 @@
     "Q's values are closer to the mean than P's, so Q has the smaller standard deviation.",
     "So the answer is The means are equal, and P has the greater standard deviation."
    ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "B": "m-rule",
+    "D": "m-stop"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03H2-0002",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -20227,11 +21677,16 @@
     "Q's values are farther from the mean than P's, so Q has the greater standard deviation.",
     "So the answer is The means are equal, and Q has the greater standard deviation."
    ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "C": "m-rule",
+    "D": "m-stop"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03H2-0003",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -20281,11 +21736,16 @@
     "Q's values are closer to the mean than P's, so Q has the smaller standard deviation.",
     "So the answer is The means are equal, and P has the greater standard deviation."
    ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "C": "m-rule",
+    "D": "m-stop"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03H2-0004",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -20335,11 +21795,16 @@
     "Q's values are farther from the mean than P's, so Q has the greater standard deviation.",
     "So the answer is The means are equal, and Q has the greater standard deviation."
    ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "C": "m-rule",
+    "D": "m-stop"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03H2-0005",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -20389,11 +21854,16 @@
     "Q's values are closer to the mean than P's, so Q has the smaller standard deviation.",
     "So the answer is The means are equal, and P has the greater standard deviation."
    ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "C": "m-rule",
+    "D": "m-stop"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03H2-0006",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -20443,11 +21913,16 @@
     "Q's values are farther from the mean than P's, so Q has the greater standard deviation.",
     "So the answer is The means are equal, and Q has the greater standard deviation."
    ],
+   "distractor_traps": {
+    "B": "m-rule",
+    "C": "m-rule",
+    "D": "m-stop"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03H2-0007",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -20497,11 +21972,16 @@
     "Q's values are closer to the mean than P's, so Q has the smaller standard deviation.",
     "So the answer is The means are equal, and P has the greater standard deviation."
    ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "B": "m-rule",
+    "D": "m-stop"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03H2-0008",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -20551,11 +22031,16 @@
     "Q's values are closer to the mean than P's, so Q has the smaller standard deviation.",
     "So the answer is The means are equal, and P has the greater standard deviation."
    ],
+   "distractor_traps": {
+    "B": "m-rule",
+    "C": "m-rule",
+    "D": "m-stop"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03H2-0009",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -20605,11 +22090,16 @@
     "Q's values are farther from the mean than P's, so Q has the greater standard deviation.",
     "So the answer is The means are equal, and Q has the greater standard deviation."
    ],
+   "distractor_traps": {
+    "B": "m-rule",
+    "C": "m-rule",
+    "D": "m-stop"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03H2-0010",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -20659,11 +22149,16 @@
     "Q's values are farther from the mean than P's, so Q has the greater standard deviation.",
     "So the answer is The means are equal, and Q has the greater standard deviation."
    ],
+   "distractor_traps": {
+    "B": "m-rule",
+    "C": "m-rule",
+    "D": "m-stop"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03H2-0011",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -20713,11 +22208,16 @@
     "Q's values are closer to the mean than P's, so Q has the smaller standard deviation.",
     "So the answer is The means are equal, and P has the greater standard deviation."
    ],
+   "distractor_traps": {
+    "B": "m-rule",
+    "C": "m-rule",
+    "D": "m-stop"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03H2-0012",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -20767,11 +22267,16 @@
     "Q's values are farther from the mean than P's, so Q has the greater standard deviation.",
     "So the answer is The means are equal, and Q has the greater standard deviation."
    ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "B": "m-rule",
+    "C": "m-stop"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03H2-0013",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -20821,11 +22326,16 @@
     "Q's values are farther from the mean than P's, so Q has the greater standard deviation.",
     "So the answer is The means are equal, and Q has the greater standard deviation."
    ],
+   "distractor_traps": {
+    "B": "m-rule",
+    "C": "m-rule",
+    "D": "m-stop"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03H2-0014",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -20875,11 +22385,16 @@
     "Q's values are farther from the mean than P's, so Q has the greater standard deviation.",
     "So the answer is The means are equal, and Q has the greater standard deviation."
    ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "B": "m-rule",
+    "D": "m-stop"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD03H2-0015",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -20929,6 +22444,11 @@
     "Q's values are closer to the mean than P's, so Q has the smaller standard deviation.",
     "So the answer is The means are equal, and P has the greater standard deviation."
    ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "B": "m-rule",
+    "D": "m-stop"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -22083,7 +23603,7 @@
   },
   {
    "question_id": "EX-M-PSD02F-0001",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -22138,11 +23658,16 @@
     "The percent is 98/200 * 100 = 49.",
     "So the answer is 49%."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "B": "m-asked",
+    "C": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02F-0002",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -22197,11 +23722,16 @@
     "The percent is 16/50 * 100 = 32.",
     "So the answer is 32%."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "C": "m-asked",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02F-0003",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -22256,11 +23786,16 @@
     "The percent is 4/50 * 100 = 8.",
     "So the answer is 8%."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "B": "m-asked",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02F-0004",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -22315,11 +23850,16 @@
     "The percent is 34/200 * 100 = 17.",
     "So the answer is 17%."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "B": "m-asked",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02F-0005",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -22374,11 +23914,16 @@
     "The percent is 44/200 * 100 = 22.",
     "So the answer is 22%."
    ],
+   "distractor_traps": {
+    "B": "m-percent",
+    "C": "m-asked",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-PSD02F-0006",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
@@ -22433,6 +23978,11 @@
     "The percent is 9/25 * 100 = 36.",
     "So the answer is 36%."
    ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "B": "m-asked",
+    "D": "m-percent"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {

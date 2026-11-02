@@ -33,6 +33,7 @@ from app.modules.question_bank import service as qb
 
 METHOD = "spot-trap-v1"
 MENU_SIZE = 4
+NOT_SPOTTABLE = {"m-slip"}
 
 
 class ConsentRequired(Exception):
@@ -57,11 +58,13 @@ class BadInput(ValueError):
 
 def build_menus(codes: dict[str, str], library: list[traps.Trap],
                 rng: random.Random) -> dict[str, list[str]]:
-    """For each wrong letter: its true code plus decoys, same family first, shuffled."""
-    pool = [t for t in library if t.kind == "trap" and t.section == "reading_writing"]
-    family = {t.code: t.family for t in pool}
+    """For each wrong letter: its true code plus decoys from the same section (Reading and Writing
+    or Math), same family first, shuffled."""
+    section = {t.code: t.section for t in library if t.kind == "trap"}
     menus: dict[str, list[str]] = {}
     for letter, true in sorted(codes.items()):
+        pool = [t for t in library if t.kind == "trap" and t.section == section.get(true)]
+        family = {t.code: t.family for t in pool}
         same = [t.code for t in pool if t.family == family.get(true) and t.code != true]
         other = [t.code for t in pool if t.family != family.get(true)]
         rng.shuffle(same)
@@ -90,13 +93,15 @@ class SpotTrapService:
             raise ConsentRequired
         if has_active_mock(self.db, profile.id):
             raise MockOpen
-        library = [t for t in traps.visible(self.settings)
-                   if t.kind == "trap" and t.section == "reading_writing"]
+        library = [t for t in traps.visible(self.settings) if t.kind == "trap"]
         if not library:
             raise NoRounds
         seen = set(self.db.scalars(select(TrapRound.question_version_id).where(
             TrapRound.student_profile_id == profile.id)))
-        qv = qb.pick_trap_item(self.db, self.settings, {t.code for t in library}, seen, self.rng)
+        # A careless slip is not something you can spot by reasoning about the options, so items
+        # with a slip option (mostly generic numeric distractors) are left out of the game.
+        allowed = {t.code for t in library} - NOT_SPOTTABLE
+        qv = qb.pick_trap_item(self.db, self.settings, allowed, seen, self.rng)
         if qv is None:
             raise NoRounds
         rnd = TrapRound(student_profile_id=profile.id, question_version_id=qv.id,

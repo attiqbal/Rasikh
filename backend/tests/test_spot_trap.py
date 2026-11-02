@@ -76,6 +76,42 @@ def test_menus_hold_the_true_trap_and_marking_counts_matches() -> None:
     assert spot_trap.mark(codes, {"A": "ovr", "B": "agr", "D": "rev"}) == 2
 
 
+def test_math_menus_use_math_decoys_only() -> None:
+    library = list(traps.load_all())
+    codes = {"A": "m-sign", "C": "m-factor", "D": "m-stop"}
+    menus = spot_trap.build_menus(codes, library, random.Random(2))  # noqa: S311
+    for letter, menu in menus.items():
+        assert codes[letter] in menu and len(menu) == len(set(menu)) == spot_trap.MENU_SIZE
+        assert all(c.startswith("m-") for c in menu), menu
+
+
+@pytest.mark.usefixtures("private_testing")
+def test_math_rounds_skip_items_with_a_careless_slip_option(
+    client: TestClient, mail: FakeEmailSender, session: Session
+) -> None:
+    math = [i for i in load_dir(DEFAULT_DIR)
+            if i["section"] == "math" and i.get("distractor_traps")]
+    slip = [i for i in math if "m-slip" in i["distractor_traps"].values()][:3]
+    clean = [i for i in math if "m-slip" not in i["distractor_traps"].values()][:3]
+    assert slip and clean
+    for item in slip + clean:
+        item["status"] = "published"
+    import_items(session, slip + clean)
+    sid, csrf = consented_student(client, mail)
+    picked = set()
+    for n in range(len(clean)):
+        r = _start(client, sid, csrf, key=f"spot-math-{n}")
+        assert r.status_code == 201, r.text
+        picked.add(r.json()["question"]["question_id"])
+        rid = r.json()["id"]
+        key = _key(session, rid)
+        menus = client.put(f"/api/v1/spot-trap/{rid}/answer",
+                           json={"answer": next(x for x in "ABCD" if x != key)},
+                           headers=csrf).json().get("menus") or {}
+        assert menus and all(c["code"].startswith("m-") for menu in menus.values() for c in menu)
+    assert picked == {i["question_id"] for i in clean}
+
+
 @pytest.mark.usefixtures("private_testing")
 def test_a_round_hides_the_key_then_the_traps_until_each_step(
     client: TestClient, mail: FakeEmailSender, session: Session
@@ -247,15 +283,18 @@ def test_a_miss_shows_the_safety_card_for_the_chosen_trap(
 
 
 @pytest.mark.usefixtures("private_testing")
-def test_a_math_miss_shows_the_math_routine_and_others_cannot_see_it(
+def test_a_math_miss_shows_its_trap_or_the_math_routine_and_others_cannot_see_it(
     client: TestClient, mail: FakeEmailSender, session: Session
 ) -> None:
     from tests.test_practice import _bank
     _bank(session)
     sid, csrf = consented_student(client, mail)
-    url, _ = _answer_first(client, session, sid, csrf, right=False, section="math")
+    url, code = _answer_first(client, session, sid, csrf, right=False, section="math")
     got = client.get(url).json()
-    assert got["kind"] == "routine" and got["card"]["code"] == "math-routine"
+    if code:  # a tagged multiple-choice item: the card for the Math trap the student chose
+        assert got["kind"] == "trap" and got["card"]["code"] == code and code.startswith("m-")
+    else:  # a typed answer has no options, so no trap: the Math safe-answer routine
+        assert got["kind"] == "routine" and got["card"]["code"] == "math-routine"
     client.cookies.clear()
     signup(client, mail, "b@example.com")
     sign_in(client, "b@example.com")

@@ -67,3 +67,22 @@ def test_regenerating_keeps_reviewer_columns(
     again = {r["pattern"]: r for r in csv.DictReader(sheet.open(newline=""))}
     assert again[rows[0]["pattern"]]["reviewed_code"] == "m-setup"
     assert again[rows[0]["pattern"]]["reviewer_note"] == "checked"
+
+
+def test_every_math_multiple_choice_item_is_fully_tagged_from_the_review() -> None:
+    import json
+
+    m = _mod()
+    reviewed = {p: r["reviewed_code"] for p, r in m.read_sheet().items()}
+    tagged = 0
+    for f in sorted((ROOT / "content/sat/items").glob("math-drill-*.json")):
+        for item in json.loads(f.read_text())["items"]:
+            if item["answer_type"] != "multiple_choice":
+                assert "distractor_traps" not in item
+                continue
+            rats, codes = item["distractor_rationales"], item["distractor_traps"]
+            assert set(codes) == set(rats), item["question_id"]
+            for letter, why in rats.items():
+                assert codes[letter] == reviewed[m.pattern(why)], item["question_id"]
+            tagged += 1
+    assert tagged > 1000

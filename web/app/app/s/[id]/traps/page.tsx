@@ -50,7 +50,7 @@ export default function MyTrapsPage({ params }: { params: Promise<{ id: string }
         <h2 className="font-display text-xl font-bold">All traps you have met</h2>
         {caught.length === 0 ? (
           <p className="text-sm text-muted-foreground">
-            No trap has caught you yet in Reading and Writing practice. Keep practising and this fills in.
+            No trap has caught you yet in practice. Keep practising and this fills in.
           </p>
         ) : (
           <ul className="flex flex-col gap-4">
@@ -69,7 +69,7 @@ export default function MyTrapsPage({ params }: { params: Promise<{ id: string }
           </ul>
         )}
         <p className="text-xs text-muted-foreground">
-          Counts come from your Reading and Writing practice answers. Math traps are added once Math questions are tagged.
+          Counts come from your practice answers in Reading and Writing and in Math multiple-choice questions.
         </p>
       </Card>
       <a href="/app/traps" className="font-semibold text-primary underline">Browse the trap library</a>

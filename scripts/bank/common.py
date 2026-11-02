@@ -5,6 +5,7 @@ re-running them reproduces the committed JSON exactly (checked in tests).
 """
 from __future__ import annotations
 
+import csv
 import json
 import random
 import re
@@ -270,3 +271,34 @@ def quad(b: int, c: int) -> str:
     if c:
         out += f" {'+' if c > 0 else '-'} {abs(c)}"
     return out
+
+
+MATH_TRAP_SHEET = ROOT / "content/sat/review/math_trap_mapping.csv"
+
+
+def rationale_pattern(text: str) -> str:
+    """A wrong-answer rationale with its numbers replaced by #, as in the trap mapping sheet."""
+    return re.sub(r"-?\d+(?:[./]\d+)*", "#", text.strip())
+
+
+def apply_math_traps(items: list[dict]) -> list[dict]:
+    """Tag each wrong option of a Math multiple-choice item with its reviewed trap code (m-*).
+
+    The code comes from the reviewed column of content/sat/review/math_trap_mapping.csv
+    (PERSONALIZED_LEARNING 4.1 A). An item is tagged only when every wrong option's rationale has a
+    reviewed code, so no item is ever half tagged; a rationale missing from the sheet raises, so a new
+    template cannot ship untagged by accident.
+    """
+    with MATH_TRAP_SHEET.open(newline="") as fh:
+        reviewed = {r["pattern"]: r["reviewed_code"] for r in csv.DictReader(fh) if r["reviewed_code"]}
+    for it in items:
+        rats = it.get("distractor_rationales") or {}
+        if it["answer_type"] != "multiple_choice" or not rats:
+            continue
+        missing = [why for why in rats.values() if rationale_pattern(why) not in reviewed]
+        if missing:
+            raise KeyError(f"{it['question_id']}: no reviewed trap code for {missing}; "
+                           "run scripts/traps/math_trap_mapping.py propose and review the new rows")
+        it["distractor_traps"] = {letter: reviewed[rationale_pattern(why)]
+                                  for letter, why in sorted(rats.items())}
+    return items
