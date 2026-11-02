@@ -21,7 +21,7 @@ Every resource stays free for members: the question bank, the 102 lecture videos
 
 | Resource | Today | Used by plans as |
 | --- | --- | --- |
-| Lecture videos | 102 planned: 5 orientation, then per skill a concept video (R1 priority, 41 videos), worked examples and traps (R2). MATH-ALG-04 concept-01 approved; the rest are being produced on RunPod | "Watch" blocks |
+| Lecture videos | All 102 rendered (checked 2026-11-02 in Atif's folder: 101 series files at 720p plus the approved MATH-ALG-04 pilot, all with audio, about 6 hours in total, every length within its brief). Only the pilot has been content-reviewed so far | "Watch" blocks |
 | Text lessons | 2 (MATH-ALG-01, RW-SEC-01), drafts | "Read" blocks; one per skill is needed |
 | Question bank | 2,507 original items, all draft (1,903 Math, 604 R&W) | "Try" (checkpoint) and "Practise" blocks |
 | Traps | 21 R&W and 13 Math trap codes, trap library, Spot the trap, trap profile | Weekly "trap drill" blocks |
@@ -217,7 +217,7 @@ Sizes are rough solo-engineer days, including tests.
 
 About 38 working days for 1 to 11. A private test can run with PRs 1 to 5 and 8 using comp passes before any real payment is taken.
 
-**Launch gates:** reviewed items cover every scheduled slot; R1 videos (41) published for Sprint and Prep, all 102 for Mastery; 60% routing cut approved (mocks); email provider chosen; payment account live; lawyer review done.
+**Launch gates:** reviewed items cover every scheduled slot; R1 videos (41) content-reviewed for Sprint and Prep, all 102 for Mastery (all are rendered; review is the gate); 60% routing cut approved (mocks); email provider chosen; payment account live; lawyer review done.
 
 ## 13. Open decisions for Atif
 
@@ -230,4 +230,4 @@ About 38 working days for 1 to 11. A private test can run with PRs 1 to 5 and 8 
 | D5 | AI tutor inside Prep and Mastery, or always separate | Separate at launch; revisit after a month of real cost data |
 | D6 | Refund terms | 14 days, full, no questions |
 | D7 | The ebook PDFs in the project folder: are they yours to use as readings? | Use only if you wrote them or hold the rights; otherwise readings come from our lesson notes |
-| D8 | Launch order | Prep first (largest market, needs only R1 videos), then Sprint, then Mastery once all 102 videos and the R&W top-up are done |
+| D8 | Launch order | Prep first (largest market, needs only the 41 R1 videos reviewed), then Sprint, then Mastery once all 102 videos are reviewed and the R&W top-up is done |
