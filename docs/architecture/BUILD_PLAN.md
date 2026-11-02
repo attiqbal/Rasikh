@@ -208,7 +208,7 @@ Lawyer review of `docs/legal/`; hosting and email sign-ups (Atif creates the acc
 
 Built: accounts and guardian consent; practice sets; AI tutor gateway and endpoint (stub provider, paid add-on and consent gates, off during mocks); mock exam engine; flashcards from misses (`leitner-v1`); text lessons (below); web app (sign-up and sign-in, consent, dashboard, practice with hint and explain, mock exam focus mode with offline saving, results, flashcards).
 
-Not built yet: video lesson blocks, Ask-in-lesson, notebook retrieval (3C), score estimate (needs approved item parameters), admin and review tools, learning-loop jobs (3A), billing, real AI provider adapter, Playwright and accessibility checks in CI, hosting and deployment.
+Not built yet: video lesson blocks, Ask-in-lesson, notebook retrieval (3C), score estimate (needs approved item parameters), admin and review tools, learning-loop jobs (3A), billing, real AI provider adapter, hosting and deployment.
 
 ### Lessons (text, built 2026-10-31)
 
@@ -223,3 +223,7 @@ On the flashcard screen, once the answer is shown, the card can be dragged right
 `POST /api/v1/students/{student}/lessons/{lesson}/ask` (`block`, `message`; needs an `Idempotency-Key`) answers a question from inside a lesson. It goes through the same gateway and the same gates as the practice tutor: guardian consent, the separate `ai_tutor` consent, the paid add-on, no use during a mock exam, the shared daily cap and rate limit. The gates live in one function (`app/api/tutor_access.py`) so the two tutors cannot disagree, and the lesson detail response says whether Ask is available and why not (the web app only shows it).
 
 The model sees only the lesson notes up to the section the student is on (never a checkpoint question, never the answer key of anything), fenced student text, and its own prompt `lesson-ask-v1`, stored on every interaction with mode `lesson` and the lesson id (`context_ref`, migration 0009). If it states a value that does not appear in the notes, or the provider fails or the cap is reached, the student sees stored text instead and the interaction records why. The provider is still the offline stub, so replies quote the current section until a real provider is chosen.
+
+### Browser and accessibility checks in CI (2026-11-02)
+
+The `e2e` job in `.github/workflows/ci.yml` starts the API on a throwaway Postgres seeded by `backend/scripts/seed_e2e.py` (one guardian, one consented student with AI tutor consent, 80 reviewed-draft questions) and runs Playwright (`web/e2e`) in a phone-sized Chromium: sign in once, student page, skill map, practise a question, finish a lesson and ask the tutor, flashcards. Every page it visits gets an axe scan (WCAG 2 A and AA tags) that fails on serious or critical findings. It cannot prove a page is accessible; it catches the common failures. To run it locally: seed, start the API with `EXAMUTOR_SERVE_UNREVIEWED_ITEMS=true EXAMUTOR_AI_TUTOR_ACCESS=all`, then `cd web && npm run build && npm run e2e` (set `EXAMUTOR_CHROMIUM_PATH` to use an installed Chromium). The private-test settings are for that database only. The first run found and fixed three real problems: unnamed streak dots, answer choices that broke list semantics, and a frame where Continue was enabled before a lesson exercise was done.

@@ -1,0 +1,34 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, type Page } from "@playwright/test";
+
+export const EMAIL = "e2e@example.com";
+export const PASSWORD = "correct horse battery staple 42"; // seeded by backend/scripts/seed_e2e.py
+
+/**
+ * Fails on anything an automated check calls serious or critical. It cannot prove a page is
+ * accessible, only catch the common failures (contrast, missing names, bad roles).
+ */
+export async function accessible(page: Page, name: string) {
+  const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+  const bad = result.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(bad.map((v) => `${name}: ${v.id} (${v.nodes.length}) ${v.help}`)).toEqual([]);
+}
+
+/** From a signed-in session, opens the seeded student's page and returns its path. */
+export async function openStudent(page: Page): Promise<string> {
+  await page.goto("/app");
+  await page.click('a:has-text("Open")');
+  await page.waitForURL("**/app/s/*");
+  return new URL(page.url()).pathname;
+}
+
+/** Picks the first choice (or types a number) and presses Check answer. */
+export async function answerQuestion(page: Page) {
+  const radio = page.getByRole("radio").first();
+  const spr = page.locator("input[inputmode=decimal]");
+  await expect(radio.or(spr)).toBeVisible();
+  if (await radio.count()) await radio.click();
+  else await spr.fill("1");
+  await page.getByRole("button", { name: "Check answer" }).click();
+  await expect(page.getByRole("status")).toBeVisible();
+}

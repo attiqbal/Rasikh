@@ -40,6 +40,61 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run build
+  e2e:
+    # Real browser on a phone-sized screen against the real API and a seeded throwaway database:
+    # sign in, practise, finish a lesson, ask the tutor, flashcards, with an axe accessibility
+    # scan on every page it visits. Private-test settings (drafts served, tutor on) are for this
+    # database only.
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: examutor
+          POSTGRES_PASSWORD: examutor
+          POSTGRES_DB: examutor
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U examutor" --health-interval 5s --health-retries 10
+    env:
+      EXAMUTOR_DATABASE_URL: postgresql+psycopg://examutor:examutor@localhost:5432/examutor
+      EXAMUTOR_SERVE_UNREVIEWED_ITEMS: "true"
+      EXAMUTOR_AI_TUTOR_ACCESS: all
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: web/package-lock.json }
+      - name: Start the API on a seeded database
+        working-directory: backend
+        run: |
+          uv sync
+          uv run alembic upgrade head
+          uv run python -m scripts.seed_e2e
+          nohup uv run uvicorn app.main:app --port 8000 > "$RUNNER_TEMP/api.log" 2>&1 &
+          for i in $(seq 1 30); do
+            curl -fs http://localhost:8000/api/v1/health && exit 0
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/api.log"
+          exit 1
+      - name: Build the web app and install the browser
+        working-directory: web
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npm run build
+      - name: Browser checks
+        working-directory: web
+        run: npm run e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: e2e-traces
+          path: |
+            web/test-results
+            ${{ runner.temp }}/api.log
+          if-no-files-found: ignore
   secrets:
     runs-on: ubuntu-latest
     steps:

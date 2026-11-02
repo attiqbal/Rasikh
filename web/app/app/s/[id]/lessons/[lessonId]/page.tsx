@@ -8,6 +8,10 @@ import { Bar } from "@/components/progress";
 import { LessonAsk } from "@/components/lesson-ask";
 import { Button, Card, ErrorNote } from "@/components/ui";
 
+// A worked example or checkpoint must be finished before Continue; its own component then
+// reports when it is. Starting not-ready avoids a frame where Continue is wrongly enabled.
+const needsWork = (b: { type: string } | undefined) => b?.type === "worked_example" || b?.type === "checkpoint";
+
 // One block at a time with Continue. Worked examples reveal a step per tap. A checkpoint is a
 // real practice question on the lesson's skill, marked by the server like any practice answer.
 export default function LessonPlayer({ params }: { params: Promise<{ id: string; lessonId: string }> }) {
@@ -21,7 +25,9 @@ export default function LessonPlayer({ params }: { params: Promise<{ id: string;
     get<Lesson>(`/students/${id}/lessons/${lessonId}`)
       .then((l) => {
         setLesson(l);
-        setIndex(l.completed ? 0 : Math.min(l.furthest_block, l.blocks.length - 1));
+        const start = l.completed ? 0 : Math.min(l.furthest_block, l.blocks.length - 1);
+        setIndex(start);
+        setReady(!needsWork(l.blocks[start]));
       })
       .catch((e) => setError(e instanceof ApiError ? e.message : "Could not load this lesson."));
   }, [id, lessonId]);
@@ -38,7 +44,7 @@ export default function LessonPlayer({ params }: { params: Promise<{ id: string;
     if (last) setLesson({ ...lesson, completed: true });
     else {
       setIndex(target);
-      setReady(true);
+      setReady(!needsWork(lesson.blocks[target]));
     }
   }, [lesson, last, index, id, lessonId]);
 
