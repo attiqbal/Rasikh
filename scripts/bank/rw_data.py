@@ -7,6 +7,7 @@ does not rest on the author's reading. Wrong options are all the same mistake: a
 from __future__ import annotations
 
 import random
+import sys
 from collections.abc import Callable
 
 from rw_build import Entries
@@ -18,15 +19,15 @@ Claim = tuple[str, bool]  # (text of the option, whether the table supports it)
 
 # (intro, column heading, singular measure, unit text, rows, low, high, step)
 CATEGORY = [
-    ("A city parks department recorded the average daily attendance at five parks.", "Park", "average daily attendance", " visitors",
+    ("A city parks department recorded the average daily attendance at four parks.", "Park", "average daily attendance", " visitors",
      ["Cedar Park", "Lakeview Park", "Hill Park", "Mill Park", "Harbor Park"], 120, 900, 5),
-    ("A teacher compared the average quiz score of five classes.", "Class", "average quiz score", " points",
+    ("A teacher compared the average quiz score of four classes.", "Class", "average quiz score", " points",
      ["Period 1", "Period 2", "Period 3", "Period 4", "Period 5"], 58, 96, 1),
-    ("A botanist weighed seeds from five plant species.", "Species", "average seed mass", " mg",
+    ("A botanist weighed seeds from four plant species.", "Species", "average seed mass", " mg",
      ["Sorrel", "Yarrow", "Mallow", "Vetch", "Fennel"], 12, 95, 1),
-    ("A café tracked how many orders each of five drinks received in an average week.", "Drink", "average weekly order count", " orders",
+    ("A café tracked how many orders each of four drinks received in an average week.", "Drink", "average weekly order count", " orders",
      ["Latte", "Mocha", "Chai", "Cider", "Cocoa"], 40, 380, 5),
-    ("A lab measured the average battery life of five phone models, in hours.", "Model", "average battery life", " hours",
+    ("A lab measured the average battery life of four phone models, in hours.", "Model", "average battery life", " hours",
      ["Model A", "Model B", "Model C", "Model D", "Model E"], 9, 34, 1),
 ]
 # (intro, measure, unit, year words, low, high)
@@ -84,6 +85,8 @@ def add(e: Entries, band: int, intro: str, rows: list[list[str]], claims: list[C
     if any(it["stimulus"] == stimulus for it in e.items):
         return False
     e.add(band, STEM, correct, wrongs, expl, stimulus=stimulus)
+    # Same-template tables share wording: a form should not draw two of them.
+    e.items[-1]["clone_group"] = f"RW-IAI-03:{sys._getframe(1).f_code.co_name}"
     return True
 
 

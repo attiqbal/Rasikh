@@ -34,7 +34,7 @@ import rw_sec1  # noqa: E402
 import rw_sec2  # noqa: E402
 import rw_synth  # noqa: E402
 import rw_transitions  # noqa: E402
-from common import ROOT, apply_versions, write_batch  # noqa: E402
+from common import ROOT, apply_approvals, apply_versions, write_batch  # noqa: E402
 
 FILES = {
     "Standard English Conventions": "standard-english-conventions",
@@ -42,8 +42,8 @@ FILES = {
     "Craft and Structure": "craft-and-structure",
     "Information and Ideas": "information-and-ideas",
 }
-NOTE = ("Exam-grade candidates: individually written, not parametric. Keys are author-checked only. "
-        "Each item still needs an independent blind solve and human review before it can be approved.")
+NOTE = ("Exam-grade candidates: individually written, not parametric. Keys were checked by independent blind solves. "
+        "Approved only through content/sat/review/approvals.json (delegated AI review, provisional).")
 
 
 def build() -> dict[str, list[dict]]:
@@ -79,6 +79,7 @@ def build() -> dict[str, list[dict]]:
             out[it["domain"]].append(rw_evidence.annotate(rw_errata.apply_band(it)))
     for items in out.values():
         apply_versions(items)
+        apply_approvals(items)
     return out
 
 

@@ -23,10 +23,23 @@ from common import ROOT, VERSIONS_FILE  # noqa: E402
 VOLATILE = {"version", "created_at", "updated_at", "clone_group", "hints", "solution_steps", "evidence_span", "distractor_traps"}
 
 
-def content(item: dict) -> str:
-    """Item text and metadata that a student or reviewer sees; provenance bookkeeping does not need a new version."""
-    kept = {k: v for k, v in item.items() if k not in VOLATILE}
-    kept["validation_results"] = {k: v for k, v in item.get("validation_results", {}).items() if k != "difficulty_basis"}
+# Review bookkeeping: stamping a first approval on a draft does not change the question, so it needs no new version.
+APPROVAL_FIELDS = {"status", "reviewer", "second_reviewer", "tier"}
+FROZEN = ("approved", "published", "retired")
+
+
+def content(item: dict, baseline_status: str = "draft") -> str:
+    """Item text and metadata that a student or reviewer sees; provenance bookkeeping does not need a new version.
+
+    Once a version is approved it is frozen (the importer rejects any change to it), so every field counts except
+    the dates and the version itself.
+    """
+    if baseline_status in FROZEN:
+        kept = {k: v for k, v in item.items() if k not in {"version", "created_at", "updated_at"}}
+        return json.dumps(kept, sort_keys=True)
+    kept = {k: v for k, v in item.items() if k not in VOLATILE | APPROVAL_FIELDS}
+    kept["validation_results"] = {k: v for k, v in item.get("validation_results", {}).items()
+                                  if k not in {"difficulty_basis", "approval", "key_verified_by"}}
     return json.dumps(kept, sort_keys=True)
 
 
@@ -51,7 +64,7 @@ def main(rw_ref: str, math_ref: str) -> None:
     bumped = 0
     for it in fresh:
         old = base.get(it["question_id"])
-        if old is None or content(old) == content(it):
+        if old is None or content(old, old.get("status", "draft")) == content(it, old.get("status", "draft")):
             continue
         want = old["version"] + 1
         if pinned.get(it["question_id"], 0) < want:

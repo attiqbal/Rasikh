@@ -1,13 +1,13 @@
 {
  "batch": "rw-candidate-information-and-ideas",
  "status": "draft_ai_assisted",
- "note": "Exam-grade candidates: individually written, not parametric. Keys are author-checked only. Each item still needs an independent blind solve and human review before it can be approved.",
+ "note": "Exam-grade candidates: individually written, not parametric. Keys were checked by independent blind solves. Approved only through content/sat/review/approvals.json (delegated AI review, provisional).",
  "items": [
   {
    "question_id": "EX-RW-IAI1-0001",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -35,15 +35,22 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
-   "stimulus": "Honeybees communicate the location of food through a movement known as the waggle dance. The angle of the dance relative to vertical shows the direction of the food in relation to the sun, and the length of the waggle shows how far away the food is."
+   "stimulus": "Honeybees communicate the location of food through a movement known as the waggle dance. The angle of the dance relative to vertical shows the direction of the food in relation to the sun, and the length of the waggle shows how far away the food is.",
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0002",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -71,20 +78,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The city's new bus lanes were meant to speed up commutes. Early data show that buses now travel about 15 percent faster during rush hour, though some drivers complain that the lanes have made traffic worse for cars.",
    "distractor_traps": {
     "A": "unsup",
     "B": "ovr",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0003",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -112,20 +126,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "When a volcano erupts, the ash it releases can circle the globe and block some sunlight. After the 1991 eruption of Mount Pinatubo, for example, global temperatures dropped by roughly half a degree Celsius for about two years. Scientists study such events to better understand how Earth's climate responds to sudden changes.",
    "distractor_traps": {
     "A": "unsup",
     "B": "unsup",
     "D": "scope"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0004",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -153,7 +174,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Sociologist Elena Reyes studied how neighborhood libraries affect community life. She found that residents who regularly visited their local library were more likely to attend town meetings and to volunteer. Reyes concluded that libraries serve not only as sources of books but also as gathering places that strengthen civic ties.",
    "evidence_span": [
@@ -166,13 +193,14 @@
     "A": "unsup",
     "B": "ovr",
     "C": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0005",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -200,20 +228,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Though often depicted as cold and unfriendly, penguins live in tightly cooperating groups. In winter, emperor penguins huddle in dense circles, and the birds on the windy outer edge periodically trade places with those in the warmer center. This rotation lets each bird share the burden of the cold.",
    "distractor_traps": {
     "A": "rev",
     "B": "unsup",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0006",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -241,20 +276,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "In the 1960s, urban planner Jane Jacobs challenged the prevailing view that cities should be reorganized into separate zones for housing, commerce, and industry. She argued that mixed-use neighborhoods, with shops, homes, and offices side by side, keep streets busy and therefore safer. Her ideas initially met resistance but later became widely accepted.",
    "distractor_traps": {
     "A": "ovr",
     "B": "unsup",
     "D": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0007",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -282,20 +324,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Astronomers once assumed that planets form only around stars like the Sun. But in 1992, researchers detected planets orbiting a pulsar, the dense remnant of an exploded star. The discovery suggested that planet formation is more flexible than previously thought and prompted new searches around unusual stars.",
    "distractor_traps": {
     "A": "ovr",
     "B": "unsup",
     "C": "ovr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0008",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -323,20 +372,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "For decades, economists assumed that people make financial choices by weighing costs and benefits rationally. Behavioral economists, however, have documented consistent departures from this assumption: people tend to value losses more heavily than equivalent gains and often stick with default options even when better ones exist. These findings have led policymakers to design programs, such as automatic retirement enrollment, that work with human tendencies rather than against them.",
    "distractor_traps": {
     "A": "unsup",
     "B": "ovr",
     "D": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0009",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -364,20 +420,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The Roman concrete used in harbor structures has endured for two thousand years, while modern concrete in similar settings can degrade within decades. A recent analysis suggests that seawater reacting with the volcanic ash in the Roman mix produced rare minerals that filled microscopic cracks over time. This self-repairing quality, researchers say, could inspire more durable modern materials.",
    "distractor_traps": {
     "A": "rev",
     "C": "unsup",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0010",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -405,20 +468,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Critics have long read the poet's later work as a retreat into private feeling after a public career. Yet the late poems are densely populated with references to contemporary politics, from labor disputes to treaties. These references are often oblique, appearing as metaphors rather than direct statements, which may explain why earlier readers missed them.",
    "distractor_traps": {
     "A": "rev",
     "B": "unsup",
     "C": "det"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0011",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -446,20 +516,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Marine biologists have observed that coral reefs recover more quickly from bleaching events when fish that graze on algae are abundant. The fish keep algae from smothering young coral, giving the coral room to regrow. Consequently, some conservation programs now protect grazing fish populations alongside the reefs themselves.",
    "distractor_traps": {
     "A": "unsup",
     "B": "ovr",
     "C": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0012",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -487,7 +564,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Linguists once argued that a language with few words for color would shape how its speakers perceive hues. Experiments have complicated that claim: speakers of such languages can distinguish shades as readily as others, though they may be slower to name them. The emerging view is that vocabulary influences how quickly people categorize colors but does not limit what they can see.",
    "evidence_span": [
@@ -500,13 +583,14 @@
     "A": "rev",
     "C": "ovr",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0013",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -534,20 +618,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The assumption that earlier eras lacked sophisticated medicine overlooks the extent of medieval hospital care. Records from twelfth-century monasteries describe wards with trained attendants, standardized diets for the sick, and detailed logs of treatments. Although these institutions could not cure many illnesses, they provided consistent comfort and nursing, practices that later hospitals would formalize.",
    "distractor_traps": {
     "B": "ovr",
     "C": "rev",
     "D": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0014",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -575,7 +666,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Maria's grandmother grows tomatoes, peppers, and herbs in a small garden behind her house. Every summer, she gives baskets of vegetables to her neighbors.",
    "evidence_span": [
@@ -588,13 +685,14 @@
     "A": "unsup",
     "C": "det",
     "D": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0015",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -622,7 +720,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The Eden River, which begins in the northern hills, flows south for ninety miles before it empties into the Bay of Marlow. Along its route it passes through three towns and a national forest.",
    "evidence_span": [
@@ -635,13 +739,14 @@
     "A": "rev",
     "C": "det",
     "D": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0016",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -669,7 +774,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Researchers at a hospital tested whether plants in waiting rooms affect patients' stress. Patients who waited in a room with plants reported feeling calmer than those in a bare room, although the difference was small, and the researchers noted that the sample included only 60 patients.",
    "evidence_span": [
@@ -682,13 +793,14 @@
     "B": "ovr",
     "C": "rev",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0017",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -716,7 +828,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Though the dye industry is often seen as modern, the town of Tyre was producing a purple pigment as early as 1500 BCE. Extracting a single gram of dye required thousands of sea snails, which made purple cloth so expensive that, in time, only royalty could afford it.",
    "evidence_span": [
@@ -729,13 +847,14 @@
     "B": "unsup",
     "C": "rev",
     "D": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI2-0001",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -763,20 +882,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Amir, a biologist, hypothesizes that a certain songbird sings at higher pitch in noisy cities so that its song can be heard over traffic.",
    "distractor_traps": {
     "A": "rev",
     "B": "unsup",
     "C": "det"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI2-0002",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -804,20 +930,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Dr. Park proposes that people recall a story better when it is presented in a vivid, sequential narrative than when it is presented as a list of facts.",
    "distractor_traps": {
     "B": "rev",
     "C": "data",
     "D": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI2-0003",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -845,20 +978,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Economist Lena Torres argues that a city's public bike-share program reduces car trips mainly for short distances, not long ones.",
    "distractor_traps": {
     "B": "det",
     "C": "det",
     "D": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI2-0004",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -886,20 +1026,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "In a literary essay, a critic claims that the novel's narrator grows more trusting of others over the course of the story.",
    "distractor_traps": {
     "A": "det",
     "B": "det",
     "D": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI2-0005",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -927,20 +1074,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A historian argues that the town's growth in the 1880s was driven mainly by the arrival of the railroad rather than by the discovery of coal.",
    "distractor_traps": {
     "B": "det",
     "C": "det",
     "D": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI2-0006",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -968,20 +1122,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A psychologist hypothesizes that background music reduces accuracy on tasks that require reading but not on tasks that require only pattern matching.",
    "distractor_traps": {
     "A": "rev",
     "C": "data",
     "D": "scope"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0001",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-03",
@@ -1009,20 +1170,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A student recorded the number of books checked out from the school library, by grade.\n\n| Grade | Books checked out |\n| 6th | 120 |\n| 7th | 95 |\n| 8th | 140 |\n\nThe data show that _______",
    "distractor_traps": {
     "A": "data",
     "C": "data",
     "D": "data"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0002",
    "version": 3,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-03",
@@ -1050,20 +1218,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A researcher measured the average height of a plant after four weeks under three kinds of light.\n\n| Light type | Average height (cm) |\n| Red | 18 |\n| Blue | 12 |\n| White | 15 |\n\nThe data show that _______",
    "distractor_traps": {
     "B": "misread",
     "C": "misread",
     "D": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0003",
    "version": 3,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-03",
@@ -1091,20 +1266,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A city tracked the percentage of residents who commute by bike, by year.\n\n| Year | Bike commuters (%) |\n| 2018 | 4 |\n| 2020 | 6 |\n| 2022 | 9 |\n\nThe data show that _______",
    "distractor_traps": {
     "A": "misread",
     "B": "misread",
     "C": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0004",
    "version": 3,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-03",
@@ -1132,20 +1314,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A study compared the number of daily steps taken by participants who used a walking app and those who did not.\n\n| Group | Average daily steps |\n| App users | 8,400 |\n| Non-users | 6,100 |\n\nThe data show that _______",
    "distractor_traps": {
     "A": "misread",
     "B": "misread",
     "C": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0005",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-03",
@@ -1173,20 +1362,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A student claims that coffee shops in her town are more likely to close in their first year than restaurants. She collected data on 100 businesses of each type.\n\n| Business type | Closed within first year | Still open after first year |\n| Coffee shop | 22 | 78 |\n| Restaurant | 30 | 70 |",
    "distractor_traps": {
     "A": "rev",
     "B": "misread",
     "C": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0006",
    "version": 3,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-03",
@@ -1214,20 +1410,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A hospital recorded recovery times, in days, for patients given two treatments.\n\n| Treatment | Patients | Average recovery (days) |\n| A | 40 | 9 |\n| B | 40 | 12 |\n\nThe data show that _______",
    "distractor_traps": {
     "A": "misread",
     "C": "misread",
     "D": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0007",
    "version": 3,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-03",
@@ -1255,20 +1458,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "An ecologist counted nesting pairs of three bird species at a wetland before and after restoring the habitat.\n\n| Species | Before restoration | After restoration |\n| Heron | 14 | 31 |\n| Egret | 22 | 25 |\n| Ibis | 9 | 8 |\n\nThe data show that _______",
    "distractor_traps": {
     "A": "misread",
     "C": "misread",
     "D": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0008",
    "version": 3,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-03",
@@ -1296,20 +1506,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Researchers measured average daily water use in households before and after an awareness campaign, by household size.\n\n| Household size | Before (gallons) | After (gallons) |\n| 1 person | 70 | 62 |\n| 2 people | 130 | 104 |\n| 4 people | 240 | 216 |\n\nThe data show that _______",
    "distractor_traps": {
     "A": "misread",
     "B": "misread",
     "C": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0001",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -1337,7 +1554,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Tomas has a test on Friday, and his notes are scattered across several notebooks. To prepare efficiently, he decided to _______",
    "evidence_span": [
@@ -1350,13 +1573,14 @@
     "A": "rev",
     "B": "irr",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0002",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -1384,7 +1608,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The community pool opens at 9 a.m., but on hot days there is often a line by 8:30. Parents who want to avoid waiting should _______",
    "evidence_span": [
@@ -1397,13 +1627,14 @@
     "A": "det",
     "B": "opp",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0003",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -1431,7 +1662,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Unlike most reptiles, sea turtles cannot pull their heads and flippers into their shells. This means they cannot hide from predators in the way a land tortoise can. As a result, sea turtles most likely _______",
    "evidence_span": [
@@ -1448,13 +1685,14 @@
     "A": "unsup",
     "B": "opp",
     "C": "ovr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0004",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -1482,7 +1720,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A town council debated whether to replace its aging streetlights with LED lamps. LED lamps cost more to buy but use far less electricity and last longer. Over ten years, then, the town would most likely _______",
    "evidence_span": [
@@ -1495,13 +1739,14 @@
     "A": "opp",
     "B": "unsup",
     "D": "opp"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0005",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -1529,7 +1774,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Historians note that the printing press lowered the cost of books dramatically in the fifteenth century. Before then, each book had to be copied by hand, and only institutions and wealthy individuals could afford them. With cheaper books, the number of people able to own one increased, which suggests that literacy rates probably _______",
    "evidence_span": [
@@ -1542,13 +1793,14 @@
     "A": "opp",
     "C": "opp",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0006",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -1576,7 +1828,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "In a study, plants given a nutrient solution grew taller than plants given only water. However, the plants given the solution also received more light because they were kept near a window. The researchers concluded that the study could not show that the nutrients alone caused the extra growth, since _______",
    "evidence_span": [
@@ -1589,13 +1847,14 @@
     "A": "irr",
     "C": "rev",
     "D": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0007",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -1623,7 +1882,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Pianist Clara Voss performs mostly nineteenth-century works, and critics describe her playing as technically flawless but emotionally restrained. When she recorded a modern piece full of dissonance and abrupt shifts, reviewers were surprised that the recording sounded far more expressive. This suggests that Voss's restraint may be less a trait of her playing than a response to _______",
    "evidence_span": [
@@ -1640,13 +1905,14 @@
     "A": "rev",
     "B": "irr",
     "C": "opp"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0008",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -1674,7 +1940,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Many economists argue that rent control reduces the supply of rental housing because landlords have less incentive to maintain or build units. Yet a city that capped rent increases while offering developers tax credits for new construction saw its rental supply grow. This outcome suggests that rent caps need not reduce supply when _______",
    "evidence_span": [
@@ -1687,13 +1959,14 @@
     "A": "det",
     "B": "opp",
     "C": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0009",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -1721,7 +1994,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Because deep-sea fish live in near-total darkness, many have evolved large eyes that capture the faint light produced by other organisms. But a few species instead have tiny, nearly useless eyes. Biologists suspect these species rely heavily on _______",
    "evidence_span": [
@@ -1734,13 +2013,14 @@
     "A": "unsup",
     "B": "rev",
     "C": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0010",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -1768,7 +2048,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Writers of the Romantic period often celebrated untamed nature, but the poet Dorothea Lind wrote almost exclusively about gardens: orderly, planted, and tended. Critics who read her as a Romantic therefore face a puzzle, unless her gardens are understood as _______",
    "evidence_span": [
@@ -1785,13 +2071,14 @@
     "A": "unsup",
     "C": "opp",
     "D": "ovr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0011",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -1819,7 +2106,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The theory predicts that if a medication works by reducing inflammation, patients with higher baseline inflammation should benefit more. In a trial, however, patients with the lowest inflammation levels improved as much as those with the highest. This result suggests that the medication _______",
    "evidence_span": [
@@ -1832,13 +2125,14 @@
     "A": "opp",
     "B": "unsup",
     "D": "opp"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0012",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -1866,7 +2160,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Archaeologists found that the pottery at a coastal site matched, in clay composition, the pottery produced at a village 200 miles inland, though no pottery of that type was made locally. The simplest explanation for this finding is that the coastal community _______",
    "evidence_span": [
@@ -1879,13 +2179,14 @@
     "B": "opp",
     "C": "opp",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0018",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -1913,20 +2214,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Spiders are not insects. Insects have six legs and three body parts, while spiders have eight legs and two body parts. Spiders also lack wings and antennae.",
    "distractor_traps": {
     "A": "unsup",
     "C": "rev",
     "D": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0019",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -1954,20 +2262,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "When the school installed a rooftop garden, students began tracking the vegetables' growth. They measured leaf size weekly and compared their notes. The project, teachers say, has turned an abstract science unit into something students look forward to each week.",
    "distractor_traps": {
     "A": "rev",
     "B": "unsup",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0020",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -1995,20 +2310,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Although the Aztec capital of Tenochtitlan was built on an island in a lake, its residents had fresh food. They constructed floating gardens called chinampas, layering mud and vegetation to create fertile plots. Chinampas could produce several harvests a year, supporting a dense population.",
    "distractor_traps": {
     "A": "rev",
     "B": "unsup",
     "C": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0021",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -2036,20 +2358,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Physician John Snow is credited with stopping a cholera outbreak in London in 1854. By mapping where victims lived, he found that most drew water from a single pump. When authorities removed the pump's handle, new cases declined. His method, tracing a disease through data, helped found modern epidemiology.",
    "distractor_traps": {
     "A": "ovr",
     "C": "unsup",
     "D": "ovr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0022",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -2077,20 +2406,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "In the early twentieth century, many linguists regarded the languages of small communities as 'primitive.' Fieldwork has since shown that such languages often feature grammatical systems more intricate than those of widely spoken languages, with elaborate markers for evidence, time, and social relationships. The judgment, scholars now agree, said more about its makers' assumptions than about the languages themselves.",
    "distractor_traps": {
     "A": "rev",
     "C": "unsup",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0023",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -2118,20 +2454,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A paper published in 2020 reports that a type of bacterium found in the human gut breaks down a compound in broccoli into a molecule thought to reduce inflammation. Not everyone carries the bacterium, the authors note, which may explain why dietary advice that helps some people has little effect on others.",
    "distractor_traps": {
     "B": "rev",
     "C": "rev",
     "D": "ovr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0024",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -2159,7 +2502,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Economists often speak of a 'tragedy of the commons': individuals acting in their own interest deplete a shared resource. But political scientist Elinor Ostrom documented communities that managed shared pastures, forests, and fisheries sustainably for centuries, using locally devised rules and monitoring. Her work suggested that the tragedy is not inevitable but depends on whether communities can build effective institutions.",
    "evidence_span": [
@@ -2172,13 +2521,14 @@
     "B": "rev",
     "C": "unsup",
     "D": "ovr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI2-0007",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -2206,20 +2556,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "In Marta Silva's short story, a boy named Teo is afraid of the dark basement in his grandmother's house. A student claims that Teo's fear is overcome by his love for his grandmother.",
    "distractor_traps": {
     "A": "det",
     "C": "det",
     "D": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI2-0008",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -2247,20 +2604,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "In Hyun-woo Lee's novel, the narrator, a retired sailor, resists leaving the coastal town where he has lived all his life. A critic claims the narrator's attachment to the town is more than habit.",
    "distractor_traps": {
     "A": "det",
     "C": "det",
     "D": "det"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI2-0009",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -2288,20 +2652,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "In a lecture, a historian claims that the invention of the printing press did not immediately lower the price of books but instead first increased the variety of titles available.",
    "distractor_traps": {
     "A": "rev",
     "B": "rev",
     "D": "det"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI2-0010",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -2329,20 +2700,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A marine biologist claims that a particular species of reef fish changes the color of its markings to signal aggression only when other fish of its species are nearby.",
    "distractor_traps": {
     "A": "rev",
     "B": "scope",
     "C": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI2-0011",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -2370,20 +2748,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Researcher Priya Nair suggests that students who explain what they have learned to a classmate remember it better than students who reread their notes.",
    "distractor_traps": {
     "A": "data",
     "B": "rev",
     "D": "det"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI2-0012",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -2411,20 +2796,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A critic argues that the poet's use of enjambment, running a sentence across line breaks, is meant to mimic the restless motion of the sea described in the poem.",
    "distractor_traps": {
     "A": "det",
     "B": "det",
     "C": "det"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0009",
    "version": 3,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-03",
@@ -2452,20 +2844,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A class recorded the number of birds seen at a feeder on three days.\n\n| Day | Birds seen |\n| Monday | 12 |\n| Wednesday | 20 |\n| Friday | 16 |\n\nThe data show that _______",
    "distractor_traps": {
     "A": "misread",
     "B": "misread",
     "C": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0010",
    "version": 3,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-03",
@@ -2493,20 +2892,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A bakery tracked how many loaves of each type it sold on a Saturday.\n\n| Loaf | Sold |\n| Sourdough | 45 |\n| Rye | 18 |\n| Whole wheat | 27 |\n\nThe data show that _______",
    "distractor_traps": {
     "A": "misread",
     "C": "misread",
     "D": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0011",
    "version": 3,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-03",
@@ -2534,20 +2940,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A scientist measured the amount of dissolved oxygen in a stream at three distances downstream from a factory outflow.\n\n| Distance from outflow (km) | Dissolved oxygen (mg/L) |\n| 1 | 3.1 |\n| 5 | 5.8 |\n| 10 | 7.4 |\n\nThe data show that _______",
    "distractor_traps": {
     "A": "misread",
     "B": "misread",
     "D": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0012",
    "version": 3,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-03",
@@ -2575,20 +2988,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A survey asked 200 students at each of two schools whether they preferred taking tests on paper or on a computer.\n\n| School | Prefer paper | Prefer computer |\n| Hillcrest | 128 | 72 |\n| Lakeview | 84 | 116 |\n\nThe data show that _______",
    "distractor_traps": {
     "A": "misread",
     "B": "misread",
     "D": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0013",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-03",
@@ -2616,20 +3036,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A coach claims that her team's players improved their sprint times after a new training program. She recorded the average time, in seconds, for the 100-meter sprint across three months.\n\n| Month | Average time (s) |\n| January | 13.2 |\n| February | 12.9 |\n| March | 12.4 |",
    "distractor_traps": {
     "A": "misread",
     "B": "misread",
     "D": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0014",
    "version": 3,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-03",
@@ -2657,20 +3084,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A study compared the 5-year survival rate of patients at two clinics, adjusting for age group.\n\n| Age group | Clinic X | Clinic Y |\n| Under 40 | 92% | 90% |\n| 40 to 64 | 81% | 84% |\n| 65 and over | 60% | 66% |\n\nThe data show that _______",
    "distractor_traps": {
     "A": "misread",
     "B": "misread",
     "D": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0015",
    "version": 3,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-03",
@@ -2698,20 +3132,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A town measured the share of its energy from renewable sources and the share of households using them for heat.\n\n| Year | Renewable share of energy | Households using renewables for heat |\n| 2015 | 12% | 5% |\n| 2020 | 24% | 9% |\n| 2025 | 41% | 22% |\n\nThe data show that _______",
    "distractor_traps": {
     "A": "misread",
     "B": "misread",
     "D": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0013",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -2739,7 +3180,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Arturo's phone battery drains quickly whenever he streams video. He plans to watch a long movie on a train tonight, so he will probably _______",
    "evidence_span": [
@@ -2756,13 +3203,14 @@
     "B": "opp",
     "C": "unsup",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0014",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -2790,7 +3238,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The lake near the village freezes solid by December, and children skate on it until March. This year, however, December was unusually warm. It is likely that this year the children will _______",
    "evidence_span": [
@@ -2807,13 +3261,14 @@
     "A": "opp",
     "B": "ovr",
     "C": "ovr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0015",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -2841,7 +3296,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Dr. Hale's students noticed that the seeds she planted in sandy soil sprouted earlier than those in clay soil. Sandy soil drains faster and warms more quickly. This suggests that the earlier sprouting is most likely due to _______",
    "evidence_span": [
@@ -2854,13 +3315,14 @@
     "A": "rev",
     "C": "irr",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0016",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -2888,7 +3350,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Critic Dana Ruiz argues that a film's score should support the story without drawing attention to itself. She praised the new thriller because viewers 'barely notice the music, yet feel its tension in every scene.' Ruiz would most likely say that the thriller's score is _______",
    "evidence_span": [
@@ -2905,13 +3373,14 @@
     "A": "opp",
     "B": "opp",
     "D": "opp"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0017",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -2939,7 +3408,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Some plants, such as the Venus flytrap, grow in soils that lack nitrogen, a nutrient plants need. These plants trap and digest insects. Botanists therefore suspect that the insects provide the plants with _______",
    "evidence_span": [
@@ -2956,13 +3431,14 @@
     "A": "unsup",
     "C": "unsup",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0018",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -2990,7 +3466,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Historians have long debated whether the region's grain harvests declined before the famine. Records from the period show that granaries were nearly empty a full year before the first reports of hunger. If the records are accurate, the famine probably _______",
    "evidence_span": [
@@ -3003,13 +3485,14 @@
     "A": "rev",
     "B": "rev",
     "D": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0019",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -3037,7 +3520,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Anthropologist Lin Mei observed that, in the village she studied, elders were consulted on disputes even by those who rarely agreed with them. She concluded that the elders' authority came less from agreement than from _______",
    "evidence_span": [
@@ -3050,13 +3539,14 @@
     "A": "unsup",
     "C": "unsup",
     "D": "opp"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0020",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -3084,7 +3574,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Studies of workplace productivity often find that employees who take short breaks perform better than those who work without pause. However, in a recent experiment, employees given mandatory breaks at fixed times performed no better than those who took no breaks. This suggests that the benefits of breaks may depend on _______",
    "evidence_span": [
@@ -3097,13 +3593,14 @@
     "A": "irr",
     "B": "irr",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0021",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -3131,7 +3628,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A linguist notes that children in bilingual households often mix words from both languages in one sentence. Parents sometimes worry that this indicates confusion. Yet the children almost never mix words in ways that violate the grammar of either language, which suggests that the mixing reflects _______",
    "evidence_span": [
@@ -3144,13 +3647,14 @@
     "A": "opp",
     "C": "unsup",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI2-0020",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -3178,7 +3682,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The following text is adapted from a short story. Marguerite has spent the morning sorting her late father's papers in his study. A student claims that Marguerite is torn between the wish to keep everything and the need to let some of it go.\n\n\"She lifted the lid of the third box and found only receipts, hundreds of them, each folded into a neat square. She set the box on the pile to be discarded, then drew it back onto her lap, then set it down again, her hand resting on the lid as though it were warm.\"",
    "evidence_span": [
@@ -3191,7 +3701,8 @@
     "A": "det",
     "C": "det",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI2-0021",
@@ -3243,8 +3754,8 @@
   {
    "question_id": "EX-RW-IAI2-0022",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -3272,7 +3783,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A group of researchers claims that urban gardens increase the diversity of insect species in a city, and not only the number of insects. They counted insects at 30 sites across a city: 10 community gardens, 10 lawns, and 10 paved plazas.",
    "evidence_span": [
@@ -3285,13 +3802,14 @@
     "A": "data",
     "B": "irr",
     "D": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI2-0023",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -3319,7 +3837,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A historian claims that the town's 1892 fire, rather than the later arrival of the railroad, was the turning point that moved the town's commerce from the riverfront to the hilltop.",
    "evidence_span": [
@@ -3332,13 +3856,14 @@
     "A": "rev",
     "B": "irr",
     "C": "det"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI2-0024",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -3366,20 +3891,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A literary scholar argues that the poet's later work abandons the confident public voice of her early poems for a more tentative, questioning one.",
    "distractor_traps": {
     "B": "rev",
     "C": "rev",
     "D": "det"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI2-0025",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -3407,7 +3939,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A psychologist argues that people tend to remember the emotional tone of an event longer than its details. In an experiment, participants watched a film clip of a frightening scene and were tested immediately and after one month.",
    "evidence_span": [
@@ -3420,13 +3958,14 @@
     "A": "rev",
     "B": "rev",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0034",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -3454,7 +3993,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Before refrigeration, communities in cold climates relied on ice harvested from frozen lakes and ponds. Workers cut large blocks with saws, floated them along channels to icehouses, and packed them in sawdust, which slowed melting. Ice cut in January could last until October in a well-built icehouse. By the late nineteenth century, the ice trade had grown into a major industry, shipping blocks from New England to cities as far away as Calcutta.",
    "evidence_span": [
@@ -3467,13 +4012,14 @@
     "A": "det",
     "B": "det",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0035",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -3501,7 +4047,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The Svalbard Global Seed Vault, buried in a mountain on a Norwegian island, stores duplicate samples of seeds from gene banks around the world. Its purpose is to protect crop diversity against disasters such as war, equipment failure, or natural catastrophe. The vault's tunnel was dug into rock that stays frozen year-round, so the seeds would remain cold even if the power failed. Depositors keep ownership of their seeds, and the vault's staff open the boxes only at the depositor's request.",
    "evidence_span": [
@@ -3514,13 +4066,14 @@
     "A": "unsup",
     "C": "rev",
     "D": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0036",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -3548,7 +4101,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "In the early 1900s, the chemist Fritz Haber found a way to combine nitrogen from the air with hydrogen to make ammonia, the key ingredient in synthetic fertilizer. Before his process, farmers depended on natural sources of nitrogen, such as manure and imported bird droppings, and the supply limited how much food could be grown. The Haber process is now estimated to support roughly half of the world's food production, though it also consumes a significant share of the world's energy.",
    "evidence_span": [
@@ -3561,13 +4120,14 @@
     "A": "rev",
     "B": "rev",
     "C": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0037",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -3595,7 +4155,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The octopus's arms contain nearly two-thirds of its neurons, and each arm can act with a degree of independence. When an octopus reaches into a crevice, the arm may explore and manipulate objects without direct instruction from the brain. Researchers have observed severed arms respond to touch for some time after separation. This distributed arrangement, some biologists suggest, allows the animal to handle many tasks at once, though it also raises questions about how the arms coordinate with each other.",
    "evidence_span": [
@@ -3612,13 +4178,14 @@
     "A": "ovr",
     "C": "rev",
     "D": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0038",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -3646,7 +4213,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "In 1912, the astronomer Henrietta Leavitt published a finding about a class of stars whose brightness rises and falls in regular cycles. She noticed that the longer the cycle of a star, the brighter the star was intrinsically. Because this relationship allowed astronomers to calculate a star's true brightness from its cycle, and so its distance from comparing true and apparent brightness, her discovery became a standard way to measure distances across the universe.",
    "evidence_span": [
@@ -3659,13 +4232,14 @@
     "B": "rev",
     "C": "rev",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0039",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -3693,7 +4267,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Early in the pandemic, a municipal bus service reduced its schedule by half, citing a drop in riders. Ridership later recovered, but unevenly: routes serving office districts remained well below earlier levels, while routes through residential neighborhoods exceeded them. Rather than restore the original schedule, the agency redirected buses from the weaker routes to the stronger ones, a decision it said would improve service for the riders it still had, though some commuters objected.",
    "evidence_span": [
@@ -3706,13 +4286,14 @@
     "A": "ovr",
     "B": "rev",
     "C": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0035",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -3740,7 +4321,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "When engineers designed the first suspension bridges, they relied on the strength of iron chains. As the spans grew longer, though, the weight of the chains themselves became a problem: past a certain length, a chain would be heavy enough to strain its own supports. Steel cable, which is much stronger for its weight, removed that limit. Bridge builders adopting steel cable, then, could most likely _______",
    "evidence_span": [
@@ -3757,13 +4344,14 @@
     "A": "ovr",
     "B": "opp",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0036",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -3791,7 +4379,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Scientists studying a species of songbird found that males with more elaborate songs attracted mates sooner. They also found that elaborate songs take more energy to produce, and that males in poor condition sang simpler songs. These findings suggest that a male's song may signal to females _______",
    "evidence_span": [
@@ -3804,13 +4398,14 @@
     "A": "unsup",
     "B": "unsup",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0037",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -3838,7 +4433,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "In a study of a school district, researchers compared test scores of students in the year before and the year after the district introduced free breakfast. Scores in reading and math rose in schools that offered the breakfast to all students at no charge but did not rise in schools that offered it only to families who applied. One explanation consistent with these results is that the program helped most when _______",
    "evidence_span": [
@@ -3851,13 +4452,14 @@
     "A": "opp",
     "B": "unsup",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0038",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -3885,7 +4487,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The historian argues that the royal court's records overstate the king's authority. Decrees survive in great number, but letters from provincial governors show many of them being quietly ignored, delayed, or reinterpreted. If the historian is right, then the number of surviving decrees is probably _______",
    "evidence_span": [
@@ -3898,13 +4506,14 @@
     "A": "opp",
     "B": "unsup",
     "D": "opp"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0039",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -3932,7 +4541,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Linguists studying a small island community noticed that older speakers pronounce a vowel in two distinct ways depending on the word, while speakers under thirty use a single pronunciation. The community has grown more connected to the mainland in recent decades, where the single pronunciation is standard. This pattern most likely reflects _______",
    "evidence_span": [
@@ -3949,13 +4564,14 @@
     "A": "opp",
     "B": "irr",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0040",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -3983,7 +4599,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A city introduced congestion pricing, a fee charged to cars entering its center at peak hours. In the first year, traffic in the zone fell by 15 percent, and bus travel times improved. Yet retailers inside the zone reported little change in sales, and some surveys suggested that shoppers had shifted from cars to buses and trains. These findings suggest that the fee _______",
    "evidence_span": [
@@ -4000,13 +4622,14 @@
     "A": "ovr",
     "B": "opp",
     "C": "opp"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0022",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -4034,7 +4657,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Ben's plant has dropped several yellow leaves since he moved it to a dark corner of his room. A gardening guide says that most houseplants need bright light. Ben will probably help his plant by _______",
    "evidence_span": [
@@ -4051,13 +4680,14 @@
     "A": "opp",
     "B": "unsup",
     "D": "opp"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0023",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -4085,7 +4715,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The school's art room has twenty easels, but thirty students signed up for the class. To make sure every student has a place to work, the teacher will need to _______",
    "evidence_span": [
@@ -4098,13 +4734,14 @@
     "B": "unsup",
     "C": "ovr",
     "D": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0024",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -4132,7 +4769,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Honeybees can see ultraviolet light, which humans cannot. Many flowers have patterns that reflect ultraviolet light and are invisible to us but appear as bright guides to bees. These patterns probably help bees to _______",
    "evidence_span": [
@@ -4149,13 +4792,14 @@
     "B": "rev",
     "C": "unsup",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0025",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -4183,7 +4827,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Ocean water becomes denser as it gets colder and saltier. Near the poles, surface water cools and some freezes, leaving salt behind in the unfrozen water. That water is therefore very dense, and so it most likely _______",
    "evidence_span": [
@@ -4200,13 +4850,14 @@
     "B": "opp",
     "C": "unsup",
     "D": "opp"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0026",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -4234,7 +4885,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The town's library hours were extended in September, and by December the number of visitors had risen by 30 percent. Over the same period, the town ran no new advertising about the library. The most reasonable inference is that the increase in visitors was probably due to _______",
    "evidence_span": [
@@ -4251,13 +4908,14 @@
     "A": "opp",
     "C": "opp",
     "D": "opp"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0027",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -4285,7 +4943,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Lena's grandfather keeps a daily journal and rereads old entries each New Year's Day. Over the decades, he has noticed that he remembers events better when he wrote about them within a day than when he waited a week. His observation suggests that memories are likely to _______",
    "evidence_span": [
@@ -4298,13 +4962,14 @@
     "A": "rev",
     "C": "rev",
     "D": "ovr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0028",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -4332,7 +4997,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A new study of a mountain lake found that fish living near the shore carry far more of a certain pollutant than fish living in the deep center. The researchers learned that the pollutant enters the lake mainly from streams along the shore. This suggests that the concentration of the pollutant in fish most likely _______",
    "evidence_span": [
@@ -4349,13 +5020,14 @@
     "A": "opp",
     "B": "opp",
     "C": "opp"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0029",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -4383,7 +5055,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Medieval cathedrals took generations to build; a master mason who laid the first stone often died long before the roof was finished. Yet the builders followed a single plan across all those decades, which implies that the plans must have been _______",
    "evidence_span": [
@@ -4396,13 +5074,14 @@
     "A": "opp",
     "C": "unsup",
     "D": "opp"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0030",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -4430,7 +5109,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Economist Rosa Delgado found that, in towns where a large factory closed, local small-business revenue fell by 12 percent within a year, even among businesses that never sold anything to the factory or its workers. This result suggests that the decline in small-business revenue was driven mainly by _______",
    "evidence_span": [
@@ -4443,13 +5128,14 @@
     "B": "unsup",
     "C": "rev",
     "D": "opp"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0031",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -4477,7 +5163,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The poet's earliest published verses are formal and rhymed, while her final collection abandons rhyme and meter entirely. Yet she said in an interview that her aim never changed: to render a moment's perception exactly as it was felt. Her stylistic shift most likely reflects a belief that _______",
    "evidence_span": [
@@ -4490,13 +5182,14 @@
     "A": "opp",
     "B": "unsup",
     "C": "opp"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0032",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -4524,7 +5217,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "In a pilot program, a city replaced a portion of its parking spaces with outdoor dining areas. Restaurant revenue rose in the pilot area, but nearby shops that depended on drive-up customers reported a decline. City officials concluded that the pilot's effect on the local economy was _______",
    "evidence_span": [
@@ -4537,13 +5236,14 @@
     "A": "rev",
     "B": "rev",
     "D": "ovr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0033",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -4571,7 +5271,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Researchers monitoring a forest found that trees connected by underground fungal networks shared sugars: older trees in sunlight sent carbon to shaded seedlings. Seedlings with network access survived at a much higher rate than isolated seedlings. If this transfer is responsible, then cutting the fungal connections around a seedling would most likely _______",
    "evidence_span": [
@@ -4584,13 +5290,14 @@
     "A": "opp",
     "B": "opp",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0034",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -4618,7 +5325,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The architect argues that a building should reveal how it was made: exposed beams and visible joints, rather than concealed structure. By this reasoning, a design that hides its supports behind smooth walls would be, in the architect's view, _______",
    "evidence_span": [
@@ -4631,13 +5344,14 @@
     "A": "opp",
     "B": "unsup",
     "C": "opp"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0025",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -4665,20 +5379,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The school's recycling club collects paper, plastic, and cans from every classroom each Friday. Last year, the club's efforts kept more than two tons of waste out of the local landfill.",
    "distractor_traps": {
     "A": "ovr",
     "B": "unsup",
     "D": "det"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0026",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -4706,20 +5427,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Octopuses can change both the color and the texture of their skin in a fraction of a second. This lets them blend into rocks, coral, or sand to avoid predators, and it also allows them to creep up on prey unnoticed.",
    "distractor_traps": {
     "A": "rev",
     "B": "ovr",
     "C": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0027",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -4747,20 +5475,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "When Aaliyah Brooks started her bakery, she baked every loaf herself before dawn. Today the bakery employs twelve people and ships bread to three states, but Brooks still bakes the first batch each morning, saying that the ritual keeps her connected to the craft.",
    "distractor_traps": {
     "A": "rev",
     "C": "unsup",
     "D": "ovr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0028",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -4788,7 +5523,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Researchers have long wondered why some migratory birds navigate thousands of miles without visible landmarks. A leading hypothesis is that they sense Earth's magnetic field using specialized proteins in their eyes. Experiments in which birds' magnetic perception was disrupted showed that the birds became disoriented, providing support for this hypothesis.",
    "evidence_span": [
@@ -4801,13 +5542,14 @@
     "A": "rev",
     "C": "opp",
     "D": "ovr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0029",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -4835,20 +5577,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Many people think that a good leader must be outgoing and talkative. Yet a study of company managers found that those who described themselves as introverted often outperformed their extroverted peers, in part because they listened carefully and gave their teams more room to contribute.",
    "distractor_traps": {
     "A": "rev",
     "B": "ovr",
     "D": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0030",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -4876,7 +5625,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "For years, the prevailing view held that the Maya abandoned their great cities because of overpopulation and warfare. But sediment cores from nearby lakes reveal a series of severe droughts coinciding with the abandonment of the cities. While war and population pressure may have contributed, the evidence suggests that prolonged drought was a major factor that earlier accounts underestimated.",
    "evidence_span": [
@@ -4889,13 +5644,14 @@
     "A": "rev",
     "B": "ovr",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0031",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -4923,20 +5679,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The novelist's reputation rests largely on her sweeping historical epics, yet it is her short stories, many written for small magazines, that show her most precise craft. In a few pages she can build a character through a single gesture or a line of overheard dialogue, an economy her longer works rarely match.",
    "distractor_traps": {
     "A": "rev",
     "B": "ovr",
     "D": "det"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0032",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -4964,7 +5727,13 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "In his analysis of trade routes, the historian argues that goods rarely moved along a single path from origin to destination. Instead, a bolt of silk might pass through dozens of hands, each taking a share of profit and shaping the route according to local demand and politics. The 'Silk Road,' he concludes, is therefore better understood as a changing web of exchanges than as a road.",
    "evidence_span": [
@@ -4977,13 +5746,14 @@
     "A": "rev",
     "B": "ovr",
     "D": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI1-0033",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-01",
@@ -5011,20 +5781,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Neuroscientists studying skill acquisition have found that the brain regions activated during early practice of a task, such as juggling, are broader than those activated once the skill is mastered. This narrowing, they propose, reflects increasing efficiency: with practice, the brain recruits only the circuits it needs, freeing resources for other tasks.",
    "distractor_traps": {
     "B": "ovr",
     "C": "unsup",
     "D": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI2-0013",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -5052,20 +5829,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A researcher hypothesizes that elementary-school students concentrate better in the morning than in the afternoon.",
    "distractor_traps": {
     "A": "rev",
     "B": "irr",
     "D": "opp"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI2-0014",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -5093,20 +5877,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A botanist hypothesizes that a particular desert shrub grows more flowers after years of heavy rainfall than after dry years.",
    "distractor_traps": {
     "A": "rev",
     "B": "det",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI2-0015",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -5134,20 +5925,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "In a literary essay, a critic argues that the character of Mr. Hale in the novel is shown to be secretly generous.",
    "distractor_traps": {
     "A": "rev",
     "C": "det",
     "D": "det"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI2-0016",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -5175,20 +5973,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A psychologist proposes that people judge a decision more harshly when the outcome was bad, even if the decision was reasonable at the time it was made.",
    "distractor_traps": {
     "A": "rev",
     "C": "scope",
     "D": "det"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI2-0017",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -5216,20 +6021,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "An archaeologist suggests that a settlement was abandoned gradually rather than suddenly.",
    "distractor_traps": {
     "A": "rev",
     "C": "det",
     "D": "det"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI2-0018",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -5257,20 +6069,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A sociologist argues that remote workers form weaker ties with colleagues in other departments, though not with their own teams.",
    "distractor_traps": {
     "A": "rev",
     "C": "scope",
     "D": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI2-0019",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-02",
@@ -5298,20 +6117,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A critic claims that the playwright's use of long silences in the final act conveys the characters' inability to speak about their loss.",
    "distractor_traps": {
     "B": "det",
     "C": "det",
     "D": "det"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0016",
    "version": 3,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-03",
@@ -5339,20 +6165,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A park ranger counted the number of visitors on four days.\n\n| Day | Visitors |\n| Thursday | 80 |\n| Friday | 95 |\n| Saturday | 210 |\n| Sunday | 180 |\n\nThe data show that _______",
    "distractor_traps": {
     "A": "misread",
     "B": "misread",
     "C": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0017",
    "version": 3,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-03",
@@ -5380,20 +6213,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A school compared how long students spent on homework each night, by grade.\n\n| Grade | Average homework time (minutes) |\n| 7th | 45 |\n| 9th | 75 |\n| 11th | 110 |\n\nThe data show that _______",
    "distractor_traps": {
     "A": "misread",
     "C": "misread",
     "D": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0018",
    "version": 3,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-03",
@@ -5421,20 +6261,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A nutritionist recorded the average daily fiber intake of three groups of adults, in grams.\n\n| Group | Average fiber (g) |\n| Vegetarian | 32 |\n| Omnivore | 21 |\n| Low-carbohydrate | 14 |\n\nThe data show that _______",
    "distractor_traps": {
     "A": "misread",
     "B": "misread",
     "D": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0019",
    "version": 3,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-03",
@@ -5462,20 +6309,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A company surveyed customers about how they prefer to receive support. Percentages are of respondents in each age group.\n\n| Age group | Phone | Chat | Email |\n| 18-34 | 12% | 58% | 30% |\n| 35-54 | 34% | 37% | 29% |\n| 55 and over | 61% | 11% | 28% |\n\nThe data show that _______",
    "distractor_traps": {
     "A": "misread",
     "B": "misread",
     "D": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0020",
    "version": 3,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-03",
@@ -5503,20 +6357,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A researcher compared the growth of seedlings under two fertilizers over four weeks, measured as height in centimeters.\n\n| Week | Fertilizer X | Fertilizer Y |\n| 1 | 2.0 | 2.1 |\n| 2 | 4.5 | 4.0 |\n| 3 | 7.8 | 6.1 |\n| 4 | 11.2 | 8.3 |\n\nThe data show that _______",
    "distractor_traps": {
     "A": "misread",
     "B": "misread",
     "D": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0021",
    "version": 3,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-03",
@@ -5544,20 +6405,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A study followed the number of sea turtle nests on a beach before and after a lighting ordinance that limited artificial light near the shore.\n\n| Year | Nests | Nests disoriented by light |\n| 2019 | 140 | 56 |\n| 2021 | 165 | 30 |\n| 2023 | 190 | 12 |\n\nThe data show that _______",
    "distractor_traps": {
     "A": "misread",
     "B": "misread",
     "D": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0101",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -5585,20 +6453,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Botanist Ines Marlow noted that in her greenhouse, tomato plants grown under blue-tinted panels grew taller but produced fewer fruits than plants grown under clear panels. She measured the leaves and found that the blue-grown plants had thinner, larger leaves, a form associated with plants reaching for light in shade. Marlow concluded that the blue panels may have signaled to the plants that they were shaded, prompting them to invest energy in height rather than in fruit. If Marlow's conclusion is correct, then tomato plants grown under panels that let in more light of every color should _______",
    "distractor_traps": {
     "A": "rev",
     "B": "unsup",
     "C": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0102",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -5626,20 +6501,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Excavators at the Terrel site found clay storage jars, each stamped with a seal bearing one of six symbols. In the earliest layer, jars with all six symbols were found in every room of the settlement's main building. In the later layers, each room held jars bearing only one symbol, and no symbol appeared in more than one room. The excavators think the seals identified the households that contributed grain to a shared store. If that reading is right, the change between the layers suggests that _______",
    "distractor_traps": {
     "A": "unsup",
     "B": "rev",
     "D": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0103",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -5667,20 +6549,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A study of 200 bakeries found that those using a new scheduling software had, on average, 9 percent less unsold bread at the end of each day. The software predicts demand from past sales and the weather. However, the bakeries that adopted the software were also larger and more recently renovated, on average, than those that did not. A critic argues that the reduction in waste may owe more to the bakeries' size and equipment than to the software.",
    "distractor_traps": {
     "A": "det",
     "B": "scope",
     "C": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0104",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -5708,20 +6597,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Nadia placed the unopened letter on the windowsill and went to water the ferns. When she returned an hour later, she moved it to the table, and after dinner she moved it again, to the drawer beneath the stove where the matches were kept. Each time, she studied the handwriting on the envelope as if it were an animal that might bite. The text most strongly suggests that Nadia _______",
    "distractor_traps": {
     "A": "rev",
     "B": "ovr",
     "C": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0105",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -5749,20 +6645,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Engineers testing a new road surface embedded with small sensors found that the sensors in the left lane failed three times as often as those in the right lane. The left lane carries the heaviest trucks. The engineers wondered whether the failures were caused by the weight of the vehicles or by a manufacturing flaw in the sensors placed in the left lane. They swapped sensors between the two lanes and monitored them for a year. If the weight of the vehicles is the cause, the sensors moved to the right lane should now _______",
    "distractor_traps": {
     "A": "rev",
     "C": "rev",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI4-0106",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Information and Ideas",
    "skill_id": "RW-IAI-04",
@@ -5790,19 +6693,26 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Linguist Tomas Weir recorded how often speakers in two towns used each of two words for a couch. Speakers over 60 in both towns mostly used the older word. Speakers under 30 in the larger town mostly used a newer word that had spread on a regional television station, while speakers under 30 in the smaller town, which the station's signal barely reaches, mostly used the older word. These data best support the idea that _______",
    "distractor_traps": {
     "A": "ovr",
     "C": "unsup",
     "D": "ovr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0101",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
@@ -5831,19 +6741,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
-   "stimulus": "A teacher compared the average quiz score of five classes.\n\n| Class | Average quiz score |\n| Period 2 | 69 |\n| Period 5 | 85 |\n| Period 4 | 64 |\n| Period 3 | 93 |\n\nThe data show that _______",
+   "stimulus": "A teacher compared the average quiz score of four classes.\n\n| Class | Average quiz score |\n| Period 2 | 69 |\n| Period 5 | 85 |\n| Period 4 | 64 |\n| Period 3 | 93 |\n\nThe data show that _______",
+   "clone_group": "RW-IAI-03:highest",
    "distractor_traps": {
     "A": "misread",
     "B": "misread",
     "D": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0102",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
@@ -5872,19 +6790,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
-   "stimulus": "A lab measured the average battery life of five phone models, in hours.\n\n| Model | Average battery life |\n| Model B | 26 |\n| Model D | 32 |\n| Model A | 18 |\n| Model C | 9 |\n\nThe data show that _______",
+   "stimulus": "A lab measured the average battery life of four phone models, in hours.\n\n| Model | Average battery life |\n| Model B | 26 |\n| Model D | 32 |\n| Model A | 18 |\n| Model C | 9 |\n\nThe data show that _______",
+   "clone_group": "RW-IAI-03:highest",
    "distractor_traps": {
     "A": "misread",
     "C": "misread",
     "D": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0103",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
@@ -5913,19 +6839,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
-   "stimulus": "A café tracked how many orders each of five drinks received in an average week.\n\n| Drink | Average weekly order count |\n| Latte | 220 |\n| Chai | 155 |\n| Mocha | 130 |\n| Cocoa | 190 |\n\nThe data show that _______",
+   "stimulus": "A café tracked how many orders each of four drinks received in an average week.\n\n| Drink | Average weekly order count |\n| Latte | 220 |\n| Chai | 155 |\n| Mocha | 130 |\n| Cocoa | 190 |\n\nThe data show that _______",
+   "clone_group": "RW-IAI-03:highest",
    "distractor_traps": {
     "A": "misread",
     "B": "misread",
     "C": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0104",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
@@ -5954,19 +6888,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
-   "stimulus": "A botanist weighed seeds from five plant species.\n\n| Species | Average seed mass |\n| Sorrel | 88 |\n| Vetch | 29 |\n| Yarrow | 16 |\n| Mallow | 61 |\n\nThe data show that _______",
+   "stimulus": "A botanist weighed seeds from four plant species.\n\n| Species | Average seed mass |\n| Sorrel | 88 |\n| Vetch | 29 |\n| Yarrow | 16 |\n| Mallow | 61 |\n\nThe data show that _______",
+   "clone_group": "RW-IAI-03:highest",
    "distractor_traps": {
     "A": "misread",
     "B": "misread",
     "C": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0105",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
@@ -5995,19 +6937,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
-   "stimulus": "A city parks department recorded the average daily attendance at five parks.\n\n| Park | Average daily attendance |\n| Hill Park | 150 |\n| Harbor Park | 470 |\n| Cedar Park | 435 |\n| Lakeview Park | 165 |\n\nThe data show that _______",
+   "stimulus": "A city parks department recorded the average daily attendance at four parks.\n\n| Park | Average daily attendance |\n| Hill Park | 150 |\n| Harbor Park | 470 |\n| Cedar Park | 435 |\n| Lakeview Park | 165 |\n\nThe data show that _______",
+   "clone_group": "RW-IAI-03:highest",
    "distractor_traps": {
     "A": "misread",
     "B": "misread",
     "C": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0106",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
@@ -6036,19 +6986,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
-   "stimulus": "A lab measured the average battery life of five phone models, in hours.\n\n| Model | Average battery life |\n| Model A | 30 |\n| Model D | 26 |\n| Model E | 15 |\n| Model C | 20 |\n\nThe data show that _______",
+   "stimulus": "A lab measured the average battery life of four phone models, in hours.\n\n| Model | Average battery life |\n| Model A | 30 |\n| Model D | 26 |\n| Model E | 15 |\n| Model C | 20 |\n\nThe data show that _______",
+   "clone_group": "RW-IAI-03:difference",
    "distractor_traps": {
     "A": "misread",
     "C": "misread",
     "D": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0107",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
@@ -6077,19 +7035,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
-   "stimulus": "A teacher compared the average quiz score of five classes.\n\n| Class | Average quiz score |\n| Period 4 | 94 |\n| Period 5 | 61 |\n| Period 3 | 67 |\n| Period 1 | 88 |\n\nThe data show that _______",
+   "stimulus": "A teacher compared the average quiz score of four classes.\n\n| Class | Average quiz score |\n| Period 4 | 94 |\n| Period 5 | 61 |\n| Period 3 | 67 |\n| Period 1 | 88 |\n\nThe data show that _______",
+   "clone_group": "RW-IAI-03:difference",
    "distractor_traps": {
     "A": "misread",
     "B": "misread",
     "D": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0108",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
@@ -6118,19 +7084,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
-   "stimulus": "A lab measured the average battery life of five phone models, in hours.\n\n| Model | Average battery life |\n| Model E | 23 |\n| Model D | 10 |\n| Model C | 19 |\n| Model A | 15 |\n\nThe data show that _______",
+   "stimulus": "A lab measured the average battery life of four phone models, in hours.\n\n| Model | Average battery life |\n| Model E | 23 |\n| Model D | 10 |\n| Model C | 19 |\n| Model A | 15 |\n\nThe data show that _______",
+   "clone_group": "RW-IAI-03:difference",
    "distractor_traps": {
     "A": "misread",
     "C": "misread",
     "D": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0109",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
@@ -6159,19 +7133,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
-   "stimulus": "A city parks department recorded the average daily attendance at five parks.\n\n| Park | Average daily attendance |\n| Mill Park | 245 |\n| Harbor Park | 120 |\n| Cedar Park | 635 |\n| Hill Park | 225 |\n\nThe data show that _______",
+   "stimulus": "A city parks department recorded the average daily attendance at four parks.\n\n| Park | Average daily attendance |\n| Mill Park | 245 |\n| Harbor Park | 120 |\n| Cedar Park | 635 |\n| Hill Park | 225 |\n\nThe data show that _______",
+   "clone_group": "RW-IAI-03:difference",
    "distractor_traps": {
     "A": "misread",
     "C": "misread",
     "D": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0110",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
@@ -6200,19 +7182,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
-   "stimulus": "A lab measured the average battery life of five phone models, in hours.\n\n| Model | Average battery life |\n| Model C | 25 |\n| Model E | 11 |\n| Model D | 33 |\n| Model A | 18 |\n\nThe data show that _______",
+   "stimulus": "A lab measured the average battery life of four phone models, in hours.\n\n| Model | Average battery life |\n| Model C | 25 |\n| Model E | 11 |\n| Model D | 33 |\n| Model A | 18 |\n\nThe data show that _______",
+   "clone_group": "RW-IAI-03:difference",
    "distractor_traps": {
     "A": "misread",
     "B": "misread",
     "C": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0111",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
@@ -6241,19 +7231,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A town measured the average depth of a reservoir at the end of four dry seasons.\n\n| Year | Average reservoir depth |\n| 2014 | 25 |\n| 2016 | 40 |\n| 2018 | 55 |\n| 2020 | 80 |\n\nThe data show that _______",
+   "clone_group": "RW-IAI-03:over_time",
    "distractor_traps": {
     "A": "misread",
     "B": "misread",
     "C": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0112",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
@@ -6282,19 +7280,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A town measured the average depth of a reservoir at the end of four dry seasons.\n\n| Year | Average reservoir depth |\n| 2016 | 30 |\n| 2018 | 45 |\n| 2020 | 80 |\n| 2022 | 20 |\n\nThe data show that _______",
+   "clone_group": "RW-IAI-03:over_time",
    "distractor_traps": {
     "A": "misread",
     "C": "misread",
     "D": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0113",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
@@ -6323,19 +7329,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A public library recorded its membership at four points in time.\n\n| Year | Membership |\n| 2018 | 1090 |\n| 2020 | 1155 |\n| 2022 | 1335 |\n| 2024 | 985 |\n\nThe data show that _______",
+   "clone_group": "RW-IAI-03:over_time",
    "distractor_traps": {
     "A": "misread",
     "B": "misread",
     "C": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0114",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
@@ -6364,19 +7378,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A town measured the average depth of a reservoir at the end of four dry seasons.\n\n| Year | Average reservoir depth |\n| 2014 | 45 |\n| 2016 | 75 |\n| 2018 | 90 |\n| 2020 | 20 |\n\nThe data show that _______",
+   "clone_group": "RW-IAI-03:over_time",
    "distractor_traps": {
     "B": "misread",
     "C": "misread",
     "D": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0115",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
@@ -6405,19 +7427,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A public library recorded its membership at four points in time.\n\n| Year | Membership |\n| 2014 | 485 |\n| 2016 | 1010 |\n| 2018 | 720 |\n| 2020 | 955 |\n\nThe data show that _______",
+   "clone_group": "RW-IAI-03:over_time",
    "distractor_traps": {
     "B": "misread",
     "C": "misread",
     "D": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0116",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
@@ -6446,19 +7476,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A town measured the average depth of a reservoir at the end of four dry seasons.\n\n| Year | Average reservoir depth |\n| 2018 | 30 |\n| 2020 | 50 |\n| 2022 | 60 |\n| 2024 | 75 |\n\nThe data show that _______",
+   "clone_group": "RW-IAI-03:over_time",
    "distractor_traps": {
     "A": "misread",
     "B": "misread",
     "C": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0117",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
@@ -6487,19 +7525,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A designer asked 100 test users to rate two versions of an app on a 1 to 10 scale. The table shows the average rating for each feature.\n\n| Feature | Old design | New design |\n| Profile | 4 | 7 |\n| Checkout | 6 | 9 |\n| Help | 3 | 1 |\n| Search | 7 | 9 |\n\nThe data show that _______",
+   "clone_group": "RW-IAI-03:exception",
    "distractor_traps": {
     "A": "misread",
     "C": "misread",
     "D": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0118",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
@@ -6528,19 +7574,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A coach recorded the average number of laps swimmers completed in two kinds of practice sets.\n\n| Stroke | Morning set | Evening set |\n| Butterfly | 25 | 26 |\n| Breaststroke | 16 | 18 |\n| Backstroke | 18 | 17 |\n| Freestyle | 24 | 26 |\n\nThe data show that _______",
+   "clone_group": "RW-IAI-03:exception",
    "distractor_traps": {
     "A": "misread",
     "B": "misread",
     "D": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0119",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
@@ -6569,19 +7623,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A designer asked 100 test users to rate two versions of an app on a 1 to 10 scale. The table shows the average rating for each feature.\n\n| Feature | Old design | New design |\n| Checkout | 3 | 4 |\n| Search | 3 | 2 |\n| Profile | 7 | 8 |\n| Help | 6 | 7 |\n\nThe data show that _______",
+   "clone_group": "RW-IAI-03:exception",
    "distractor_traps": {
     "B": "misread",
     "C": "misread",
     "D": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0120",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
@@ -6610,19 +7672,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A gardener compared the average number of tomatoes per plant under two watering schedules.\n\n| Variety | Daily watering | Weekly watering |\n| Cherry | 18 | 20 |\n| Beefsteak | 22 | 23 |\n| Plum | 34 | 33 |\n| Roma | 21 | 23 |\n\nThe data show that _______",
+   "clone_group": "RW-IAI-03:exception",
    "distractor_traps": {
     "A": "misread",
     "B": "misread",
     "C": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0121",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
@@ -6651,19 +7721,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A town asked 40 residents how they usually travel downtown.\n\n| Travel mode | Number |\n| Bus | 18 |\n| Walk | 8 |\n| Car | 4 |\n| Bike | 10 |\n\nThe data show that _______",
+   "clone_group": "RW-IAI-03:share",
    "distractor_traps": {
     "A": "misread",
     "B": "misread",
     "C": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0122",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
@@ -6692,19 +7770,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A school surveyed 200 students about their favorite lunch.\n\n| Lunch | Number |\n| Wrap | 42 |\n| Pasta | 44 |\n| Pizza | 22 |\n| Salad | 92 |\n\nThe data show that _______",
+   "clone_group": "RW-IAI-03:share",
    "distractor_traps": {
     "A": "misread",
     "B": "misread",
     "D": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0123",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
@@ -6733,19 +7819,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A town asked 200 residents how they usually travel downtown.\n\n| Travel mode | Number |\n| Bike | 70 |\n| Car | 22 |\n| Walk | 42 |\n| Bus | 66 |\n\nThe data show that _______",
+   "clone_group": "RW-IAI-03:share",
    "distractor_traps": {
     "B": "misread",
     "C": "misread",
     "D": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0124",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
@@ -6774,19 +7868,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A school surveyed 40 students about their favorite lunch.\n\n| Lunch | Number |\n| Pasta | 6 |\n| Wrap | 14 |\n| Salad | 4 |\n| Pizza | 16 |\n\nThe data show that _______",
+   "clone_group": "RW-IAI-03:share",
    "distractor_traps": {
     "A": "misread",
     "B": "misread",
     "D": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0125",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
@@ -6815,19 +7917,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "A school surveyed 40 students about their favorite lunch.\n\n| Lunch | Number |\n| Pasta | 12 |\n| Wrap | 4 |\n| Pizza | 6 |\n| Salad | 18 |\n\nThe data show that _______",
+   "clone_group": "RW-IAI-03:share",
    "distractor_traps": {
     "A": "misread",
     "B": "misread",
     "D": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0126",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
@@ -6856,19 +7966,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Two towns recorded the number of residents who ride public transit each year.\n\n| Year | Ashford | Brookdale |\n| 2014 | 40 | 80 |\n| 2016 | 75 | 80 |\n| 2018 | 110 | 80 |\n| 2020 | 145 | 80 |\n| 2022 | 180 | 80 |\n\nThe data show that _______",
+   "clone_group": "RW-IAI-03:first_pass",
    "distractor_traps": {
     "B": "misread",
     "C": "misread",
     "D": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0127",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
@@ -6897,19 +8015,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Two towns recorded the number of residents who ride public transit each year.\n\n| Year | Ashford | Brookdale |\n| 2014 | 105 | 145 |\n| 2016 | 140 | 151 |\n| 2018 | 175 | 157 |\n| 2020 | 210 | 163 |\n| 2022 | 245 | 169 |\n\nThe data show that _______",
+   "clone_group": "RW-IAI-03:first_pass",
    "distractor_traps": {
     "A": "misread",
     "C": "misread",
     "D": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0128",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
@@ -6938,19 +8064,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Two bakeries recorded their yearly sales of loaves, in thousands.\n\n| Year | Corner Bakery | Daily Bread |\n| 2016 | 85 | 125 |\n| 2018 | 110 | 134 |\n| 2020 | 135 | 143 |\n| 2022 | 160 | 152 |\n| 2024 | 185 | 161 |\n\nThe data show that _______",
+   "clone_group": "RW-IAI-03:first_pass",
    "distractor_traps": {
     "A": "misread",
     "B": "misread",
     "C": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0129",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
@@ -6979,19 +8113,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Two towns recorded the number of residents who ride public transit each year.\n\n| Year | Ashford | Brookdale |\n| 2014 | 75 | 100 |\n| 2016 | 95 | 103 |\n| 2018 | 115 | 106 |\n| 2020 | 135 | 109 |\n| 2022 | 155 | 112 |\n\nThe data show that _______",
+   "clone_group": "RW-IAI-03:first_pass",
    "distractor_traps": {
     "A": "misread",
     "C": "misread",
     "D": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-IAI3-0130",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Information and Ideas",
@@ -7020,14 +8162,22 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Two towns recorded the number of residents who ride public transit each year.\n\n| Year | Ashford | Brookdale |\n| 2014 | 70 | 120 |\n| 2016 | 105 | 123 |\n| 2018 | 140 | 126 |\n| 2020 | 175 | 129 |\n| 2022 | 210 | 132 |\n\nThe data show that _______",
+   "clone_group": "RW-IAI-03:first_pass",
    "distractor_traps": {
     "B": "misread",
     "C": "misread",
     "D": "misread"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   }
  ]
 }

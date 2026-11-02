@@ -167,7 +167,7 @@ def h2_sphere_rise(m: Maker):
     m.mc(6, f"A right circular cylinder has a radius of {r} centimeters and contains water to a depth of {h} centimeters. A solid sphere with a radius of {s} centimeters is placed in the cylinder and is completely covered by the water, and no water spills. By how many centimeters does the water level rise?", int(ans),
          [(Fraction(s**3, r * r), "left out the factor 4/3 in the sphere's volume"), (Fraction(4 * s**3, 3 * r), "divided by the radius instead of the base area"),
           (Fraction(4 * s * s, r * r), "used the sphere's surface area instead of its volume"), (8 * ans, "used the sphere's diameter as its radius")],
-         f"The rise in volume equals the sphere's volume: (4/3)pi({s})^3 = {4 * s**3 // 3}pi cubic centimeters. That volume spreads over the base area pi({r})^2 = {r * r}pi, so the water rises {4 * s**3 // 3}/{r * r} = {int(ans)} centimeters.", vf=fmt, verified="sympy")
+         f"The rise in volume equals the sphere's volume: (4/3)pi({s})^3 = {4 * s**3 // 3}pi cubic centimeters. That volume spreads over the base area pi({r})^2 = {r * r}pi, so the water rises {4 * s**3 // 3}/{r * r} = {int(ans)} centimeter{'' if int(ans) == 1 else 's'}.", vf=fmt, verified="sympy")
 
 
 # ---------------- PSD
@@ -222,7 +222,7 @@ def h2_bayes(m: Maker):
     ans = num / den * 100
     if ans.denominator != 1 or qa == qb:
         return
-    people = 1000
+    people = 10000  # large enough that every count in the worked solution is a whole number
     m.spr(7, f"In a survey, {pa}% of the respondents were members of a gym. Of the members, {qa}% also owned a bicycle, and of the respondents who were not members, {qb}% owned a bicycle. "
              "What percent of the respondents who owned a bicycle were gym members?", int(ans),
           f"Imagine {people} respondents. {people * pa // 100} are members and {people * pa * qa // 10000} of them own a bicycle. {people - people * pa // 100} are not members and {(people - people * pa // 100) * qb // 100} of them own a bicycle. "

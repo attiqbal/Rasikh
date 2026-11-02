@@ -6,7 +6,7 @@
     {
       "question_id": "EX-B001-001",
       "version": 1,
-      "status": "draft",
+      "status": "approved",
       "section": "math",
       "domain": "Algebra",
       "skill_id": "MATH-ALG-01",
@@ -21,17 +21,25 @@
       "estimated_time_seconds": 75,
       "created_at": "2026-10-30",
       "updated_at": "2026-10-30",
-      "validation_results": {},
+      "validation_results": {
+        "approval": {
+          "approval_id": "delegated-2026-10-31",
+          "date": "2026-10-31",
+          "method": "delegated-ai-review-v1",
+          "provisional": true
+        }
+      },
       "accepted_answers": [
         "7",
         "7.0"
       ],
-      "calculator_allowed": true
+      "calculator_allowed": true,
+      "reviewer": "Atif (delegated, AI-verified)"
     },
     {
       "question_id": "EX-B001-002",
       "version": 1,
-      "status": "draft",
+      "status": "approved",
       "section": "math",
       "domain": "Algebra",
       "skill_id": "MATH-ALG-04",
@@ -46,17 +54,25 @@
       "estimated_time_seconds": 75,
       "created_at": "2026-10-30",
       "updated_at": "2026-10-30",
-      "validation_results": {},
+      "validation_results": {
+        "approval": {
+          "approval_id": "delegated-2026-10-31",
+          "date": "2026-10-31",
+          "method": "delegated-ai-review-v1",
+          "provisional": true
+        }
+      },
       "accepted_answers": [
         "6",
         "6.0"
       ],
-      "calculator_allowed": true
+      "calculator_allowed": true,
+      "reviewer": "Atif (delegated, AI-verified)"
     },
     {
       "question_id": "EX-B001-003",
       "version": 1,
-      "status": "draft",
+      "status": "approved",
       "section": "math",
       "domain": "Advanced Math",
       "skill_id": "MATH-ADV-02",
@@ -71,7 +87,14 @@
       "estimated_time_seconds": 75,
       "created_at": "2026-10-30",
       "updated_at": "2026-10-30",
-      "validation_results": {},
+      "validation_results": {
+        "approval": {
+          "approval_id": "delegated-2026-10-31",
+          "date": "2026-10-31",
+          "method": "delegated-ai-review-v1",
+          "provisional": true
+        }
+      },
       "options": [
         "A) 2",
         "B) 5",
@@ -83,12 +106,13 @@
         "B": "The coefficient of x with its sign flipped.",
         "D": "The constant term's magnitude, not a root."
       },
-      "calculator_allowed": true
+      "calculator_allowed": true,
+      "reviewer": "Atif (delegated, AI-verified)"
     },
     {
       "question_id": "EX-B001-004",
       "version": 1,
-      "status": "draft",
+      "status": "approved",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill_id": "MATH-PSD-02",
@@ -103,7 +127,14 @@
       "estimated_time_seconds": 75,
       "created_at": "2026-10-30",
       "updated_at": "2026-10-30",
-      "validation_results": {},
+      "validation_results": {
+        "approval": {
+          "approval_id": "delegated-2026-10-31",
+          "date": "2026-10-31",
+          "method": "delegated-ai-review-v1",
+          "provisional": true
+        }
+      },
       "options": [
         "A) $60",
         "B) $72",
@@ -115,12 +146,13 @@
         "C": "Treats the net change as 20 - 25 = -5 percent of 80.",
         "D": "Assumes the increase and decrease cancel."
       },
-      "calculator_allowed": true
+      "calculator_allowed": true,
+      "reviewer": "Atif (delegated, AI-verified)"
     },
     {
       "question_id": "EX-B001-005",
       "version": 1,
-      "status": "draft",
+      "status": "approved",
       "section": "math",
       "domain": "Geometry and Trigonometry",
       "skill_id": "MATH-GEO-03",
@@ -135,17 +167,25 @@
       "estimated_time_seconds": 75,
       "created_at": "2026-10-30",
       "updated_at": "2026-10-30",
-      "validation_results": {},
+      "validation_results": {
+        "approval": {
+          "approval_id": "delegated-2026-10-31",
+          "date": "2026-10-31",
+          "method": "delegated-ai-review-v1",
+          "provisional": true
+        }
+      },
       "accepted_answers": [
         "24",
         "24.0"
       ],
-      "calculator_allowed": true
+      "calculator_allowed": true,
+      "reviewer": "Atif (delegated, AI-verified)"
     },
     {
       "question_id": "EX-B001-006",
       "version": 1,
-      "status": "draft",
+      "status": "approved",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill_id": "MATH-PSD-05",
@@ -160,7 +200,14 @@
       "estimated_time_seconds": 75,
       "created_at": "2026-10-30",
       "updated_at": "2026-10-30",
-      "validation_results": {},
+      "validation_results": {
+        "approval": {
+          "approval_id": "delegated-2026-10-31",
+          "date": "2026-10-31",
+          "method": "delegated-ai-review-v1",
+          "provisional": true
+        }
+      },
       "options": [
         "A) 4/13",
         "B) 2/15",
@@ -172,12 +219,13 @@
         "C": "40/100: uses the number of under-30 members as the denominator.",
         "D": "90/130: the probability of the other age group."
       },
-      "calculator_allowed": true
+      "calculator_allowed": true,
+      "reviewer": "Atif (delegated, AI-verified)"
     },
     {
       "question_id": "EX-B001-007",
       "version": 1,
-      "status": "draft",
+      "status": "approved",
       "section": "math",
       "domain": "Advanced Math",
       "skill_id": "MATH-ADV-03",
@@ -192,17 +240,24 @@
       "estimated_time_seconds": 75,
       "created_at": "2026-10-30",
       "updated_at": "2026-10-30",
-      "validation_results": {},
+      "validation_results": {
+        "approval": {
+          "approval_id": "delegated-2026-10-31",
+          "date": "2026-10-31",
+          "method": "delegated-ai-review-v1",
+          "provisional": true
+        }
+      },
       "accepted_answers": [
-        "8000",
-        "8,000"
+        "8000"
       ],
-      "calculator_allowed": true
+      "calculator_allowed": true,
+      "reviewer": "Atif (delegated, AI-verified)"
     },
     {
       "question_id": "EX-B001-008",
       "version": 1,
-      "status": "draft",
+      "status": "approved",
       "section": "math",
       "domain": "Geometry and Trigonometry",
       "skill_id": "MATH-GEO-04",
@@ -217,12 +272,20 @@
       "estimated_time_seconds": 75,
       "created_at": "2026-10-30",
       "updated_at": "2026-10-30",
-      "validation_results": {},
+      "validation_results": {
+        "approval": {
+          "approval_id": "delegated-2026-10-31",
+          "date": "2026-10-31",
+          "method": "delegated-ai-review-v1",
+          "provisional": true
+        }
+      },
       "accepted_answers": [
         "14",
         "14.0"
       ],
-      "calculator_allowed": true
+      "calculator_allowed": true,
+      "reviewer": "Atif (delegated, AI-verified)"
     },
     {
       "question_id": "EX-B001-009",
@@ -261,7 +324,7 @@
     {
       "question_id": "EX-B001-010",
       "version": 1,
-      "status": "draft",
+      "status": "approved",
       "section": "reading_writing",
       "domain": "Expression of Ideas",
       "skill_id": "RW-EOI-01",
@@ -276,7 +339,14 @@
       "estimated_time_seconds": 45,
       "created_at": "2026-10-30",
       "updated_at": "2026-10-30",
-      "validation_results": {},
+      "validation_results": {
+        "approval": {
+          "approval_id": "delegated-2026-10-31",
+          "date": "2026-10-31",
+          "method": "delegated-ai-review-v1",
+          "provisional": true
+        }
+      },
       "stimulus": "Many commuters assume that an electric bus costs more to run than a diesel bus. _______ a city pilot program found that its electric buses cost about 30 percent less per mile once fuel and maintenance were counted.",
       "options": [
         "A) Similarly,",
@@ -288,12 +358,13 @@
         "A": "Signals agreement; the finding contradicts the assumption.",
         "C": "Signals a result of the assumption; the finding is not caused by it.",
         "D": "Signals a parallel event in time, not a contrast."
-      }
+      },
+      "reviewer": "Atif (delegated, AI-verified)"
     },
     {
       "question_id": "EX-B001-011",
       "version": 1,
-      "status": "draft",
+      "status": "approved",
       "section": "reading_writing",
       "domain": "Standard English Conventions",
       "skill_id": "RW-SEC-01",
@@ -308,7 +379,14 @@
       "estimated_time_seconds": 45,
       "created_at": "2026-10-30",
       "updated_at": "2026-10-30",
-      "validation_results": {},
+      "validation_results": {
+        "approval": {
+          "approval_id": "delegated-2026-10-31",
+          "date": "2026-10-31",
+          "method": "delegated-ai-review-v1",
+          "provisional": true
+        }
+      },
       "stimulus": "Dr. Okafor's team studied three variables _______ soil moisture, soil temperature, and the number of earthworms per square meter.",
       "options": [
         "A) variables,",
@@ -320,12 +398,13 @@
         "A": "A comma would leave the list unmarked as an elaboration and read as an incomplete appositive.",
         "B": "A semicolon must join two independent clauses; the list is not one.",
         "D": "'And' makes the sentence read as if the team studied variables and soil moisture, a different thing."
-      }
+      },
+      "reviewer": "Atif (delegated, AI-verified)"
     },
     {
       "question_id": "EX-B001-012",
       "version": 1,
-      "status": "draft",
+      "status": "approved",
       "section": "reading_writing",
       "domain": "Standard English Conventions",
       "skill_id": "RW-SEC-02",
@@ -340,7 +419,14 @@
       "estimated_time_seconds": 45,
       "created_at": "2026-10-30",
       "updated_at": "2026-10-30",
-      "validation_results": {},
+      "validation_results": {
+        "approval": {
+          "approval_id": "delegated-2026-10-31",
+          "date": "2026-10-31",
+          "method": "delegated-ai-review-v1",
+          "provisional": true
+        }
+      },
       "stimulus": "The collection of letters, which were donated by several families in the town, _______ now stored in a climate-controlled archive.",
       "options": [
         "A) are",
@@ -352,12 +438,13 @@
         "A": "Agrees with 'letters', the nearest plural noun, not the subject.",
         "C": "Plural and past tense; neither fits 'now stored'.",
         "D": "Plural form; the subject is singular."
-      }
+      },
+      "reviewer": "Atif (delegated, AI-verified)"
     },
     {
       "question_id": "EX-B001-013",
       "version": 1,
-      "status": "draft",
+      "status": "approved",
       "section": "reading_writing",
       "domain": "Information and Ideas",
       "skill_id": "RW-IAI-03",
@@ -372,7 +459,14 @@
       "estimated_time_seconds": 60,
       "created_at": "2026-10-30",
       "updated_at": "2026-10-30",
-      "validation_results": {},
+      "validation_results": {
+        "approval": {
+          "approval_id": "delegated-2026-10-31",
+          "date": "2026-10-31",
+          "method": "delegated-ai-review-v1",
+          "provisional": true
+        }
+      },
       "stimulus": "Average daily visitors to Pine Lake Park, by season\n\n| Season | Average daily visitors |\n| --- | --- |\n| Spring | 420 |\n| Summer | 910 |\n| Fall | 530 |\n| Winter | 140 |",
       "options": [
         "A) The park averaged 910 visitors a day in summer but only 420 in spring.",
@@ -384,12 +478,13 @@
         "B": "True (530 vs 140) but compares the wrong seasons.",
         "C": "True but does not compare summer and spring.",
         "D": "True (910 - 530) but compares summer with fall."
-      }
+      },
+      "reviewer": "Atif (delegated, AI-verified)"
     },
     {
       "question_id": "EX-B001-014",
       "version": 2,
-      "status": "draft",
+      "status": "approved",
       "section": "reading_writing",
       "domain": "Information and Ideas",
       "skill_id": "RW-IAI-04",
@@ -404,7 +499,14 @@
       "estimated_time_seconds": 75,
       "created_at": "2026-10-30",
       "updated_at": "2026-10-30",
-      "validation_results": {},
+      "validation_results": {
+        "approval": {
+          "approval_id": "delegated-2026-10-31",
+          "date": "2026-10-31",
+          "method": "delegated-ai-review-v1",
+          "provisional": true
+        }
+      },
       "stimulus": "Researchers tested an irrigation sensor on tomato plants. Plants watered only when the sensor detected dry soil used about 40 percent less water than plants on a fixed daily schedule, yet the two groups produced the same weight of fruit. The researchers noted that the study covered a single growing season. These results suggest that sensor-based watering may save water without lowering yield, but _______",
       "options": [
         "A) the sensors may have reduced fruit quality in ways the study did not measure.",
@@ -416,7 +518,8 @@
         "A": "Speculation: nothing in the text suggests the sensors affected fruit quality.",
         "C": "Contradicted: the fixed-schedule plants produced the same weight of fruit.",
         "D": "Not supported: the text says nothing about the cost of using sensors."
-      }
+      },
+      "reviewer": "Atif (delegated, AI-verified)"
     }
   ]
 }

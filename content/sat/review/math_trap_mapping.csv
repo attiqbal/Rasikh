@@ -7,26 +7,24 @@ Double the correct value: skipped a division by #.,249,m-factor,answer off by a 
 Half the correct value: divided one time too many.,145,m-factor,answer off by a factor of 2,EX-M-ADV02-0013: Half the correct value: divided one time too many.,m-factor,
 overreaches what the design supports,105,m-read,"misread the graph, table, model or study",EX-M-PSD07-0001: overreaches what the design supports,m-asked,"No code fits ""overreaching from a study design"" exactly; closest is answering a bigger question than the design supports. Consider a future stats-reasoning trap page."
 wrong discriminant reasoning,72,m-rule,misused an algebra rule,EX-M-ADV02-0004: wrong discriminant reasoning,m-rule,
-flipped one sign,46,m-sign,sign error,EX-M-ADV01-0002: flipped one sign,m-sign,
+flipped one sign,50,m-sign,sign error,EX-M-ADV01-0002: flipped one sign,m-sign,
 "gives #, which is not less than #",36,m-asked,answered a different quantity than asked,"EX-M-ALG05-0003: gives 27, which is not less than 27",m-rule,Accepted the boundary value for a strict inequality: misused the inequality rule.
 used the wrong side ratio,36,m-formula,wrong or misremembered formula,EX-M-GEO03-0004: used the wrong side ratio,m-formula,
 forgot to square the radius,31,m-formula,wrong or misremembered formula,EX-M-GEO01-0003: forgot to square the radius,m-formula,
 forgot to subtract the denominator's exponent,27,m-rule,misused an algebra rule,EX-M-ADV01-0005: forgot to subtract the denominator's exponent,m-rule,
 multiplied the exponents,27,m-rule,misused an algebra rule,EX-M-ADV01-0005: multiplied the exponents,m-rule,
 added the exponent of the denominator,26,m-rule,misused an algebra rule,EX-M-ADV01-0005: added the exponent of the denominator,m-rule,
-added the constants instead of multiplying them,24,m-setup,set up the wrong equation from the words,EX-M-ADV01-0001: added the constants instead of multiplying them,m-rule,"Expanding a bracket: algebra rule, not a word-problem setup."
-added the outer and inner terms' coefficients incorrectly,24,m-rule,misused an algebra rule,EX-M-ADV01-0001: added the outer and inner terms' coefficients incorrectly,m-rule,
-added the exponents,23,m-rule,misused an algebra rule,EX-M-ADV01-0003: added the exponents,m-rule,
+added the constants instead of multiplying them,25,m-setup,set up the wrong equation from the words,EX-M-ADV01-0001: added the constants instead of multiplying them,m-rule,"Expanding a bracket: algebra rule, not a word-problem setup."
+added the outer and inner terms' coefficients incorrectly,25,m-rule,misused an algebra rule,EX-M-ADV01-0001: added the outer and inner terms' coefficients incorrectly,m-rule,
 dropped the middle term,23,m-rule,misused an algebra rule,EX-M-ADV01-0001: dropped the middle term,m-rule,
-sign error on the x terms,23,m-sign,sign error,EX-M-ADV01-0003: sign error on the x terms,m-sign,
-subtracted the second polynomial,23,m-setup,set up the wrong equation from the words,EX-M-ADV01-0003: subtracted the second polynomial,m-sign,Subtracted instead of adding the second polynomial: a sign/operation flip.
+flipped both signs,23,m-sign,sign error,EX-M-ADV01-0002: flipped both signs,m-sign,
+added the exponents,21,m-rule,misused an algebra rule,EX-M-ADV01-0003: added the exponents,m-rule,
 conversion factor inverted or wrong,21,m-unit,units or conversion,EX-M-GEO03-0005: conversion factor inverted or wrong,m-unit,
-flipped both signs,21,m-sign,sign error,EX-M-ADV01-0002: flipped both signs,m-sign,
+sign error on the x terms,21,m-sign,sign error,EX-M-ADV01-0003: sign error on the x terms,m-sign,
+subtracted the second polynomial,21,m-setup,set up the wrong equation from the words,EX-M-ADV01-0003: subtracted the second polynomial,m-sign,Subtracted instead of adding the second polynomial: a sign/operation flip.
 combined the two percents into one net change,20,m-percent,percent change,EX-M-PSD02H2-0001: combined the two percents into one net change,m-percent,
 divided by the radius instead of the base area,20,m-formula,wrong or misremembered formula,EX-M-GEO01H2-0001: divided by the radius instead of the base area,m-formula,
 left out the factor # in the sphere's volume,20,m-formula,wrong or misremembered formula,EX-M-GEO01H2-0001: left out the factor 4/3 in the sphere's volume,m-formula,
-pulled out the root but left the whole radicand,20,m-rule,misused an algebra rule,EX-M-ADV01-0006: pulled out the root but left the whole radicand,m-rule,
-took the square instead of the square root,20,m-rule,misused an algebra rule,EX-M-ADV01-0006: took the square instead of the square root,m-rule,
 treated every ticket as the same price,20,m-setup,set up the wrong equation from the words,EX-M-ALG02-0003: treated every ticket as the same price,m-setup,
 treated the growth as linear instead of exponential,20,m-setup,chose the wrong kind of model,EX-M-ADV03H2-0001: treated the growth as linear instead of exponential,m-setup,
 undid each change with the opposite percent of the final price,20,m-percent,percent change,EX-M-PSD02H2-0001: undid each change with the opposite percent of the final price,m-percent,
@@ -41,12 +39,14 @@ forgot to divide by a,19,m-stop,stopped one step early,EX-M-ALG01-0002: forgot t
 read the rate as a total,19,m-read,"misread the graph, table, model or study",EX-M-ALG02-0002: read the rate as a total,m-read,
 swapped the two prices,19,m-setup,set up the wrong equation from the words,EX-M-ALG02-0003: swapped the two prices,m-setup,
 algebra slip when isolating the variable,18,m-slip,arithmetic or algebra slip,EX-M-ADV01-0004: algebra slip when isolating the variable,m-slip,
+multiplied the coefficient by the remaining factor,18,m-setup,set up the wrong equation from the words,EX-M-ADV01-0006: multiplied the coefficient by the remaining factor,m-rule,Simplifying a radical (sqrt(54)): radical rule.
+swapped the factors,18,m-rule,misused an algebra rule,EX-M-ADV01-0006: swapped the factors,m-rule,"Simplifying a radical: swapped the outside and inside factors (radical rule). Reviewed by Atif (delegated, AI-verified), 2026-10-31."
+took the square instead of the square root,18,m-rule,misused an algebra rule,EX-M-ADV01-0006: took the square instead of the square root,m-rule,
 assumed each colour is equally likely,17,m-setup,set up the wrong equation from the words,EX-M-PSD05-0001: assumed each colour is equally likely,m-setup,
 compared favourable to unfavourable,17,m-setup,set up the wrong equation from the words,EX-M-PSD05-0001: compared favourable to unfavourable,m-formula,Odds (favourable to unfavourable) instead of probability (favourable over total).
 forgot to divide by the change in x,17,m-stop,stopped one step early,EX-M-ALG03-0001: forgot to divide by the change in x,m-stop,
 gave the complement,17,m-asked,answered a different quantity than asked,EX-M-PSD05-0001: gave the complement,m-asked,
 ignored the condition,17,m-asked,answered a different quantity than asked,EX-M-PSD05-0002: ignored the condition,m-asked,
-multiplied the coefficient by the remaining factor,17,m-setup,set up the wrong equation from the words,EX-M-ADV01-0006: multiplied the coefficient by the remaining factor,m-rule,Simplifying a radical (sqrt(54)): radical rule.
 sign error,17,m-sign,sign error,EX-M-ALG03-0001: sign error,m-sign,
 used the whole group as the denominator,17,m-asked,answered a different quantity than asked,EX-M-PSD05-0002: used the whole group as the denominator,m-asked,
 divided instead of multiplying by time,16,m-setup,set up the wrong equation from the words,EX-M-PSD01-0002: divided instead of multiplying by time,m-unit,Unit-conversion item (speed x minutes): conversion direction.
@@ -105,16 +105,16 @@ used the sphere's surface area instead of its volume,10,m-formula,wrong or misre
 found the major arc instead,9,m-asked,found the other part of the circle,EX-M-GEO04-0003: found the major arc instead,m-asked,
 used the diameter as the radius of the hole,9,m-formula,wrong or misremembered formula,EX-M-GEO01-0006: used the diameter as the radius of the hole,m-factor,Radius vs diameter mix-up.
 added the lengths instead of using a proportion,8,m-setup,set up the wrong equation from the words,EX-M-GEO02F-0001: added the lengths instead of using a proportion,m-setup,
+cancelled incorrectly,8,m-rule,misused an algebra rule,EX-M-ADV01-0007: cancelled incorrectly,m-rule,
+sign error in the factorisation,8,m-sign,sign error,EX-M-ADV01-0007: sign error in the factorisation,m-sign,
 used the area formula,8,m-formula,wrong or misremembered formula,EX-M-GEO01-0009: used the area formula,m-formula,
+used the constant instead of its root,8,m-rule,misused an algebra rule,EX-M-ADV01-0007: used the constant instead of its root,m-rule,
 used the radius as the circumference factor,8,m-formula,wrong or misremembered formula,EX-M-GEO01-0009: used the radius as the circumference factor,m-formula,
-cancelled incorrectly,7,m-rule,misused an algebra rule,EX-M-ADV01-0007: cancelled incorrectly,m-rule,
 doubled the diameter,7,m-formula,wrong or misremembered formula,EX-M-GEO01-0015: doubled the diameter,m-factor,Radius vs diameter mix-up (diameter treated as radius).
 found the major sector instead,7,m-asked,found the other part of the circle,EX-M-GEO04-0004: found the major sector instead,m-asked,
 scaled by DB over AD instead of AB over AD,7,m-setup,set up the wrong equation from the words,EX-M-GEO02F-0001: scaled by DB over AD instead of AB over AD,m-setup,
 set up the ratio with DB instead of AD,7,m-setup,set up the wrong equation from the words,EX-M-GEO02F-0001: set up the ratio with DB instead of AD,m-setup,
-sign error in the factorisation,7,m-sign,sign error,EX-M-ADV01-0007: sign error in the factorisation,m-sign,
 used the circumference of the hole,7,m-formula,wrong or misremembered formula,EX-M-GEO01-0018: used the circumference of the hole,m-formula,
-used the constant instead of its root,7,m-rule,misused an algebra rule,EX-M-ADV01-0007: used the constant instead of its root,m-rule,
 added the first output to the second,6,m-setup,set up the wrong equation from the words,EX-M-ADV03H2-0007: added the first output to the second,m-setup,Added outputs instead of multiplying: wrong (linear) model for an exponential.
 compared with the tallest bar instead of the total,6,m-asked,answered a different quantity than asked,EX-M-PSD02F-0001: compared with the tallest bar instead of the total,m-percent,"Wrong base for the percent (tallest bar, not the total)."
 found the percent of everyone who did not choose it,6,m-percent,percent change,EX-M-PSD02F-0001: found the percent of everyone who did not choose it,m-asked,"Gave the complement, as in the ""gave the complement"" row."
@@ -128,16 +128,15 @@ doubled the volume,4,m-formula,wrong or misremembered formula,EX-M-GEO01-0023: d
 forgot to take a fraction of the circle,4,m-formula,wrong or misremembered formula,EX-M-GEO04-0007: forgot to take a fraction of the circle,m-formula,
 used the arc length formula,4,m-formula,wrong or misremembered formula,EX-M-GEO04-0004: used the arc length formula,m-formula,
 doubled the area of the hole,3,m-formula,wrong or misremembered formula,EX-M-GEO01-0029: doubled the area of the hole,m-factor,Off by exactly a factor of 2.
-miscounted the root,3,m-rule,misused an algebra rule,EX-M-ADV01-0088: miscounted the root,m-rule,
 one point above the interval,3,m-asked,answered a different quantity than asked,EX-M-PSD06-0005: one point above the interval,m-asked,
 used the circumference formula,3,m-formula,wrong or misremembered formula,EX-M-GEO01-0003: used the circumference formula,m-formula,
 added all the marked lengths,2,m-formula,wrong or misremembered formula,EX-M-GEO02F-0002: added all the marked lengths,m-formula,
 arithmetic slip,2,m-slip,arithmetic or algebra slip,EX-M-ALG03-0039: arithmetic slip,m-slip,
 off by one in the factors,2,m-slip,arithmetic or algebra slip,EX-M-ADV01-0027: off by one in the factors,m-slip,
+subtracted the cross terms,2,m-rule,misused an algebra rule,EX-M-ADV01-0008: subtracted the cross terms,m-rule,
 added half of the arc length a second time,1,m-formula,wrong or misremembered formula,EX-M-GEO04-0038: added half of the arc length a second time,m-extra,Counted part of the arc a second time: one step too many.
 attached each price to the wrong variable,1,m-setup,set up the wrong equation from the words,EX-M-ALG02-0074: attached each price to the wrong variable,m-setup,
 conditioned on age instead of choice,1,m-asked,answered a different quantity than asked,EX-M-PSD05-0002: conditioned on age instead of choice,m-asked,
 divided the exponents,1,m-rule,misused an algebra rule,EX-M-ADV01-0012: divided the exponents,m-rule,
-subtracted the cross terms,1,m-rule,misused an algebra rule,EX-M-ADV01-0008: subtracted the cross terms,m-rule,
 used the diameter in the area formula,1,m-formula,wrong or misremembered formula,EX-M-GEO01-0009: used the diameter in the area formula,m-factor,Radius vs diameter mix-up.
 used the diameter squared,1,m-formula,wrong or misremembered formula,EX-M-GEO01-0042: used the diameter squared,m-factor,Radius vs diameter mix-up.

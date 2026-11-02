@@ -148,7 +148,8 @@ def geo03_special(m: Maker):
     s = R(m, 2, 12)
     which = m.rng.choice([("45-45-90", f"{s}sqrt(2)", f"A 45-45-90 right triangle has legs of length {s}. What is the length of its hypotenuse?", [f"{2 * s}", f"{s}sqrt(3)", f"{s}"]),
                           ("30-60-90", f"{2 * s}", f"In a 30-60-90 right triangle, the shorter leg has length {s}. What is the length of the hypotenuse?", [f"{s}sqrt(3)", f"{s}sqrt(2)", f"{3 * s}"])])
-    m.mc(4, which[2], which[1], [(w, "used the wrong side ratio") for w in which[3]], f"Use the {which[0]} side ratios.", vf=str, verified="formula")
+    m.mc(4, which[2], which[1], [(w, "used the wrong side ratio") for w in which[3]], (f"In a 45-45-90 triangle the hypotenuse is the leg times sqrt(2), so it is {s}sqrt(2)." if which[0] == "45-45-90" else
+          f"In a 30-60-90 triangle the hypotenuse is twice the shorter leg, so it is 2 * {s} = {2 * s}."), vf=str, verified="formula")
 
 
 def geo03_radians(m: Maker):

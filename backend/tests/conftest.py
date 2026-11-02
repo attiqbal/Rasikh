@@ -5,9 +5,11 @@ If the server is unreachable the DB tests skip locally, and fail in CI (CI=true)
 service can never make the suite silently green.
 """
 
+import json
 import os
 import uuid
 from collections.abc import Iterator
+from pathlib import Path
 
 import pytest
 from alembic import command
@@ -22,6 +24,7 @@ from app.api import deps
 from app.core.email import FakeEmailSender
 from app.core.ratelimit import MemoryRateLimiter
 from app.main import app
+from app.modules.learn import traps
 
 ADMIN_URL = os.environ.get(
     "EXAMUTOR_TEST_DATABASE_URL", "postgresql+psycopg://examutor:examutor@localhost:5432/postgres"
@@ -85,3 +88,14 @@ def client(session: Session, mail: FakeEmailSender) -> Iterator[TestClient]:
     with TestClient(app) as c:
         yield c
     app.dependency_overrides.clear()
+
+
+@pytest.fixture
+def draft_traps(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """The committed trap pages are approved; tests of draft gating need draft copies."""
+    for f in traps.TRAP_DIR.glob("*.json"):
+        raw = json.loads(f.read_text())
+        raw["status"] = "draft"
+        (tmp_path / f.name).write_text(json.dumps(raw))
+    original = traps.load_all
+    monkeypatch.setattr(traps, "load_all", lambda directory=tmp_path: original(directory))

@@ -1,6 +1,8 @@
 """Lessons: file validation, draft gating, ownership, forward-only progress."""
 
+import json
 from collections.abc import Iterator
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -19,6 +21,17 @@ def private_test() -> Iterator[None]:
     app.dependency_overrides[get_settings] = lambda: settings
     yield
     app.dependency_overrides.pop(get_settings, None)
+
+
+@pytest.fixture
+def draft_lessons(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """The committed lessons are approved; these tests need draft copies."""
+    for f in lessons.LESSON_DIR.glob("*.json"):
+        raw = json.loads(f.read_text())
+        raw["status"] = "draft"
+        (tmp_path / f.name).write_text(json.dumps(raw))
+    original = lessons.load_all
+    monkeypatch.setattr(lessons, "load_all", lambda directory=tmp_path: original(directory))
 
 
 def test_every_lesson_file_is_valid_and_points_at_a_real_skill() -> None:
@@ -43,6 +56,7 @@ def test_a_lesson_without_a_checkpoint_is_rejected() -> None:
         lessons.validate(raw)
 
 
+@pytest.mark.usefixtures("draft_lessons")
 def test_draft_lessons_stay_hidden_unless_this_is_a_private_test(
     client: TestClient, mail: FakeEmailSender
 ) -> None:
@@ -52,7 +66,15 @@ def test_draft_lessons_stay_hidden_unless_this_is_a_private_test(
     assert client.get(f"/api/v1/students/{sid}/lessons/{first}").status_code == 404
 
 
-@pytest.mark.usefixtures("private_test")
+def test_approved_lessons_are_served_without_the_private_test_switch(
+    client: TestClient, mail: FakeEmailSender
+) -> None:
+    sid, _csrf = consented_student(client, mail)
+    listed = client.get(f"/api/v1/students/{sid}/lessons").json()["lessons"]
+    assert listed and not any(x["unreviewed"] for x in listed)
+
+
+@pytest.mark.usefixtures("private_test", "draft_lessons")
 def test_progress_only_moves_forward(client: TestClient, mail: FakeEmailSender) -> None:
     sid, csrf = consented_student(client, mail)
     listed = client.get(f"/api/v1/students/{sid}/lessons").json()["lessons"]

@@ -86,7 +86,7 @@ def alg02_two_points(m: Maker):
     rate, base = R(m, 5, 40), R(m, 10, 80)
     t1, t2 = R(m, 1, 4), R(m, 5, 9)
     c1, c2 = base + rate * t1, base + rate * t2
-    m.spr(3, f"A plumber charges a fixed visit fee plus an hourly rate. For a {t1}-hour job {nm} paid ${c1}, and for a {t2}-hour job {nm} paid ${c2}. What is the plumber's hourly rate, in dollars?",
+    m.spr(3, f"A plumber charges a fixed visit fee plus an hourly rate. For a job of {t1} hours {nm} paid ${c1}, and for a job of {t2} hours {nm} paid ${c2}. What is the plumber's hourly rate, in dollars?",
           rate, f"The rate is the slope: ({c2} - {c1}) / ({t2} - {t1}) = {c2 - c1} / {t2 - t1} = {rate}.")
 
 
@@ -107,7 +107,7 @@ def alg02_model(m: Maker):
     t0 = R(m, 100, 400)
     # Build the total from whole ticket counts (derived from the same draw) so it is always reachable.
     total = a * (6 + t0 % 17) + s * (8 + t0 // 7 % 23)
-    m.mc(4, f"Tickets to a school play cost ${a} for adults and ${s} for students. A total of ${total} was collected. If a adult tickets and s student tickets were sold, which equation represents this situation?",
+    m.mc(4, f"Tickets to a school play cost ${a} for adults and ${s} for students. A total of ${total} was collected. If a is the number of adult tickets sold and s is the number of student tickets sold, which equation represents this situation?",
          f"{a}a + {s}s = {total}",
          [(f"{s}a + {a}s = {total}", "swapped the two prices"), (f"{a}a + {s}s = {a + s}", "used the sum of prices as the total"), (f"{a + s}(a + s) = {total}", "treated every ticket as the same price"), (f"{a}s + {s}a = {total}", "attached each price to the wrong variable")],
          f"Adult revenue is {a} times the number of adult tickets and student revenue is {s} times the number of student tickets; together they equal {total}.", vf=str)
@@ -180,7 +180,9 @@ def alg04_elim(m: Maker):
     assert sol[x] == xv and sol[y] == yv
     pick = m.rng.choice(["x", "y"])
     m.spr(3, f"{cf(a)}x + {cf(b)}y = {e1}\n{cf(c)}x - {cf(d)}y = {e2}\n\nThe two lines described by these equations meet at the point (x, y). What is the value of {pick}?",
-          xv if pick == "x" else yv, f"Solving the system gives x = {xv} and y = {yv}.")
+          xv if pick == "x" else yv,
+          f"Multiply the first equation by {d} and the second by {b}, then add the results to eliminate y: {a * d + b * c}x = {d * e1 + b * e2}, so x = {xv}. "
+          f"Substituting x = {xv} into the first equation gives y = {yv}.")
 
 
 def alg04_word(m: Maker):

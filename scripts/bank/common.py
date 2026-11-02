@@ -147,7 +147,9 @@ class Maker:
         acc = [a, *extra]
         if isinstance(answer, int):
             acc.append(f"{answer}.0")
-        d["accepted_answers"] = list(dict.fromkeys(acc))
+        # Only forms a student can type: digits with one "." or "/", up to 5 characters (6 with a minus sign).
+        typable = [x for x in acc if re.fullmatch(r"-?[0-9]*[./]?[0-9]*", x) and len(x) <= (6 if x.startswith("-") else 5)]
+        d["accepted_answers"] = list(dict.fromkeys([a, *typable]))
         d["validation_results"] = {"key_verified_by": verified}
         self.items.append(d)
         return True
@@ -172,6 +174,17 @@ class Maker:
         return self.items
 
 
+_NOT_PROSE = {"sqrt", "sin", "cos", "tan", "log", "ln", "pi", "abs", "cot", "sec", "csc"}
+
+
+def _sentence_case(part: str) -> str:
+    """Capitalise a step only when it opens with an ordinary word; a variable or function name keeps its case."""
+    first = re.match(r"[A-Za-z]+", part)
+    if first and len(first.group()) >= 2 and first.group().lower() not in _NOT_PROSE and first.group()[0].islower():
+        return part[0].upper() + part[1:]
+    return part
+
+
 def split_steps(explanation: str) -> list[str]:
     """One line per sentence of the worked solution (the explanation already goes step by step)."""
     steps = [s.strip() for s in re.split(r"(?<=[.?])\s+(?=[A-Z(])", explanation) if s.strip()]
@@ -179,7 +192,7 @@ def split_steps(explanation: str) -> list[str]:
         # A one-sentence explanation still has a method and a result: split at the colon or ", so".
         parts = [p.strip() for p in re.split(r":\s+|,\s+so\s+", steps[0].rstrip(".")) if p.strip()]
         if len(parts) > 1:
-            steps = [p[0].upper() + p[1:] + ("." if not p.endswith(".") else "") for p in parts]
+            steps = [_sentence_case(p) + ("." if not p.endswith(".") else "") for p in parts]
     return steps
 
 
@@ -215,6 +228,32 @@ def apply_versions(items: list[dict]) -> list[dict]:
     pinned = json.loads(VERSIONS_FILE.read_text()) if VERSIONS_FILE.exists() else {}
     for it in items:
         it["version"] = max(it["version"], pinned.get(it["question_id"], 0))
+    return items
+
+
+APPROVALS_FILE = ROOT / "content/sat/review/approvals.json"
+
+
+def load_approvals() -> dict:
+    return json.loads(APPROVALS_FILE.read_text()) if APPROVALS_FILE.exists() else {"items": {}}
+
+
+def apply_approvals(items: list[dict]) -> list[dict]:
+    """Stamp `approved` on every item whose current version appears in content/sat/review/approvals.json.
+
+    The record names the exact version a reviewer approved. An edit moves the item to a new version (bump_versions.py),
+    so the record no longer matches and the item goes back to draft until it is reviewed again (invariant 4).
+    """
+    rec = load_approvals()
+    for it in items:
+        if rec["items"].get(it["question_id"]) != it["version"]:
+            continue
+        it["status"] = "approved"
+        it["reviewer"] = rec["reviewer"]
+        it["validation_results"]["approval"] = {
+            "approval_id": rec["approval_id"], "date": rec["date"], "method": rec["method_id"], "provisional": True}
+        if it.get("tier") == "exam_grade_candidate" and not it.get("clone_group"):
+            it["tier"] = "exam_grade"  # individually written and independently solved; provisional until pilot statistics
     return items
 
 

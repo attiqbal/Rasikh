@@ -48,7 +48,7 @@ def build() -> list[dict]:
     A(4, "The committee asked the engineers to explain _______ the bridge's central support had cracked.", "why", f"why,|{P}", f"why;|{P}", f"why:|{P}", "No punctuation splits the verb 'explain' from its object clause.")
     A(3, "Many people think that the best way to learn a language _______ is to live where it is spoken.", "is", f", is|{P}", f"; is|{P}", f": is|{P}", "No comma separates the subject phrase from its verb.")
     # --- dashes and other joins
-    A(4, "The oldest tree in the park _______ a giant sequoia planted in 1890 _______ was damaged in the storm.", "- a giant sequoia planted in 1890 -", f", a giant sequoia planted in 1890 -|{P}", f"- a giant sequoia planted in 1890;|{P}", f"; a giant sequoia planted in 1890,|{P}", "Dashes must be used in pairs, or commas in pairs; mixing marks is incorrect.")
+    A(4, "The oldest tree in the park _______ was damaged in the storm.", "- a giant sequoia planted in 1890 -", f", a giant sequoia planted in 1890 -|{P}", f"- a giant sequoia planted in 1890;|{P}", f"; a giant sequoia planted in 1890,|{P}", "Dashes must be used in pairs, or commas in pairs; mixing marks is incorrect.")
     A(4, "The delegates arrived from every region of the country _______ some traveling more than two days to reach the capital.", ", with", f"; with|{P}", f": with|{P}", f"with|{P}", "A comma attaches the modifying phrase 'with some traveling...' to the complete clause.")
     A(4, "Kofi planned the trip carefully _______ he booked the flights, reserved the hotel, and arranged for a guide.", ":", f",|{P}", f";,|{P}", f"-,|{P}", "The second clause elaborates the first and is introduced by a colon.")
     # --- end punctuation and indirect questions

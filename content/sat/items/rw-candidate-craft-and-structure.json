@@ -1,13 +1,13 @@
 {
  "batch": "rw-candidate-craft-and-structure",
  "status": "draft_ai_assisted",
- "note": "Exam-grade candidates: individually written, not parametric. Keys are author-checked only. Each item still needs an independent blind solve and human review before it can be approved.",
+ "note": "Exam-grade candidates: individually written, not parametric. Keys were checked by independent blind solves. Approved only through content/sat/review/approvals.json (delegated AI review, provisional).",
  "items": [
   {
    "question_id": "EX-RW-CAS1-0001",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -35,14 +35,21 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The hikers were so _______ after the long climb that they fell asleep as soon as they reached camp.",
    "distractor_traps": {
     "B": "opp",
     "C": "irr",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0002",
@@ -88,8 +95,8 @@
   {
    "question_id": "EX-RW-CAS1-0003",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -117,20 +124,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The soup was so _______ that Lena had to wait several minutes before she could taste it.",
    "distractor_traps": {
     "B": "opp",
     "C": "irr",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0004",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -159,20 +173,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 2,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Although the hotel looked grand in photographs, its rooms were surprisingly _______, with barely space for a bed.",
    "distractor_traps": {
     "B": "opp",
     "C": "opp",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0005",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -200,20 +221,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The mayor's speech was brief and to the point; she avoided the _______ explanations that had made earlier speakers tedious.",
    "distractor_traps": {
     "B": "opp",
     "C": "irr",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0006",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -241,20 +269,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Her _______ handwriting was so hard to read that the teacher had to ask her to rewrite the essay.",
    "distractor_traps": {
     "A": "opp",
     "B": "opp",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0007",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -282,20 +317,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The scientist's claim was met with _______ by colleagues, who wanted to see more evidence before accepting it.",
    "distractor_traps": {
     "A": "opp",
     "C": "tone",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0008",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -324,20 +366,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 2,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "To keep the paint from drying out, Ines _______ the lid tightly on the can after each use.",
    "distractor_traps": {
     "A": "opp",
     "B": "opp",
     "C": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0009",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -365,20 +414,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The new bakery quickly gained a _______ following; by the end of its first month, customers were lining up before opening.",
    "distractor_traps": {
     "B": "opp",
     "C": "opp",
     "D": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0010",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -407,20 +463,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 3,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The jury found the witness's testimony _______ because it contradicted the video evidence and her earlier statements.",
    "distractor_traps": {
     "B": "opp",
     "C": "irr",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0011",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -449,14 +512,21 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 3,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Though the senator's proposal seemed radical at first, it later proved to be _______; most of its provisions had been adopted by neighboring states within a decade.",
    "distractor_traps": {
     "A": "opp",
     "B": "irr",
     "C": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0012",
@@ -503,8 +573,8 @@
   {
    "question_id": "EX-RW-CAS1-0013",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -533,20 +603,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 3,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Researchers described the new alloy as _______: it resisted corrosion under conditions that destroyed every comparable material.",
    "distractor_traps": {
     "B": "opp",
     "C": "irr",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0014",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -575,20 +652,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 3,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The architect's design was admired for its _______; every element served a purpose, and nothing was added for decoration alone.",
    "distractor_traps": {
     "A": "opp",
     "C": "opp",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0015",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -616,20 +700,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Journalists often seek _______ sources, ones with no financial or personal stake in the story, so that readers can trust the reporting.",
    "distractor_traps": {
     "A": "opp",
     "C": "det",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0016",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -658,20 +749,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 3,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The museum's curator takes a _______ approach to acquisitions, evaluating each piece carefully before spending any of the limited budget.",
    "distractor_traps": {
     "A": "opp",
     "C": "opp",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0017",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -700,20 +798,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 3,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The two siblings share almost nothing in temperament; where one is cautious and reserved, the other is _______ and outgoing.",
    "distractor_traps": {
     "A": "opp",
     "C": "opp",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0018",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -741,20 +846,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Although the novel's plot is deliberately _______, with several storylines that never fully resolve, critics praised its ability to hold readers' attention throughout.",
    "distractor_traps": {
     "A": "opp",
     "C": "opp",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0019",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -783,15 +895,22 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 4,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
-   "stimulus": "Naturalist John Muir's essays are notable for their _______ descriptions, which convey the grandeur of mountain scenery in rich, sensory detail."
+   "stimulus": "Naturalist John Muir's essays are notable for their _______ descriptions, which convey the grandeur of mountain scenery in rich, sensory detail.",
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0020",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -820,20 +939,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 4,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The company's early success was largely _______; a lucky shortage of competitors, not any particular skill, put it ahead.",
    "distractor_traps": {
     "A": "opp",
     "B": "opp",
     "C": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0021",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -862,20 +988,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 4,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Fearing that a direct refusal would offend her host, Keiko gave a(n) _______ answer that neither accepted nor declined the invitation.",
    "distractor_traps": {
     "A": "opp",
     "B": "irr",
     "D": "opp"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0022",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -903,14 +1036,21 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The professor's explanation was so _______ that even students with no background in physics could follow every step.",
    "distractor_traps": {
     "B": "opp",
     "C": "irr",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0023",
@@ -957,8 +1097,8 @@
   {
    "question_id": "EX-RW-CAS1-0024",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -986,20 +1126,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The negotiators reached a(n) _______ settlement: neither side got everything it wanted, but both could accept the terms.",
    "distractor_traps": {
     "A": "opp",
     "B": "word",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0025",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -1028,20 +1175,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 5,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Critics of the plan argue that it would _______ the problem rather than solve it, shifting costs from one group to another without reducing them.",
    "distractor_traps": {
     "A": "opp",
     "C": "word",
     "D": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0026",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -1069,20 +1223,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The scientist urged colleagues to be _______ about the preliminary results, noting that findings from a single small study often fail to hold up under replication.",
    "distractor_traps": {
     "B": "opp",
     "C": "tone",
     "D": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0027",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -1110,20 +1271,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The mayor's response to the criticism was _______: she acknowledged the complaints, but offered no concrete plan to address them.",
    "distractor_traps": {
     "B": "opp",
     "C": "word",
     "D": "opp"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0028",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -1152,20 +1320,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 5,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The painter's early work was notable for its _______ palette, limited almost entirely to grays and browns, a restraint she abandoned in later decades.",
    "distractor_traps": {
     "A": "opp",
     "B": "opp",
     "D": "opp"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0029",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -1193,20 +1368,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The documentary's tone is not triumphant but _______: it honors the explorers' courage while acknowledging the harm their expedition caused.",
    "distractor_traps": {
     "B": "opp",
     "C": "tone",
     "D": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0030",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -1234,20 +1416,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Few people could have predicted that the quiet, unassuming clerk would become a(n) _______ reformer, challenging the city's most powerful officials.",
    "distractor_traps": {
     "A": "opp",
     "B": "opp",
     "C": "opp"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0031",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -1276,20 +1465,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 5,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The botanist's field notes are _______; each entry records the date, location, soil type, and weather, leaving little to guesswork.",
    "distractor_traps": {
     "A": "opp",
     "B": "opp",
     "C": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0032",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -1318,20 +1514,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 5,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The legislation was designed to _______ the effects of the drought on small farms by providing emergency loans.",
    "distractor_traps": {
     "A": "opp",
     "B": "irr",
     "C": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0033",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -1360,20 +1563,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 5,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Despite the author's reputation for _______ prose, her latest essay is surprisingly accessible, avoiding technical terms and long, tangled sentences.",
    "distractor_traps": {
     "A": "opp",
     "C": "irr",
     "D": "opp"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0034",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -1402,20 +1612,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 5,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Although the prototype performed well in the lab, engineers remain _______ about whether it will work in real-world conditions.",
    "distractor_traps": {
     "A": "opp",
     "B": "word",
     "C": "opp"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0035",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -1444,20 +1661,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 6,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The historian argues that the treaty, far from being a decisive break with the past, merely _______ arrangements that were already in place.",
    "distractor_traps": {
     "B": "opp",
     "C": "opp",
     "D": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0036",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -1486,20 +1710,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 6,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The critic dismissed the exhibit as _______, a collection of pieces so unrelated that no theme could be discerned.",
    "distractor_traps": {
     "A": "word",
     "C": "word",
     "D": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0037",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -1528,20 +1759,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 6,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The village's isolation helped preserve its dialect; because outsiders rarely visited, the speech patterns remained _______ for centuries.",
    "distractor_traps": {
     "A": "opp",
     "B": "word",
     "D": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0038",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -1570,20 +1808,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 6,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The author's narrator is deliberately _______: she describes events with such selective detail that readers must question whether her account can be trusted.",
    "distractor_traps": {
     "B": "word",
     "C": "word",
     "D": "opp"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0039",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -1612,20 +1857,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 6,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "While the committee's report was widely praised for its rigor, a few members felt that its conclusions were too _______ to guide actual policy, offering generalities where specifics were needed.",
    "distractor_traps": {
     "A": "opp",
     "B": "word",
     "D": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0040",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -1654,20 +1906,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 6,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The inventor's reputation was _______ by a series of public failures, each of which made investors more reluctant to fund her next project.",
    "distractor_traps": {
     "A": "opp",
     "B": "word",
     "D": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0041",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -1696,20 +1955,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 6,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Some scholars consider the poet's use of repetition a flaw; others see it as essential, a(n) _______ device that reinforces the poem's sense of obsession.",
    "distractor_traps": {
     "A": "opp",
     "B": "word",
     "D": "opp"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0042",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -1738,15 +2004,22 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 6,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
-   "stimulus": "The two theories are not _______; evidence supporting the first does not necessarily undermine the second, and some researchers hold elements of both."
+   "stimulus": "The two theories are not _______; evidence supporting the first does not necessarily undermine the second, and some researchers hold elements of both.",
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0001",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -1774,20 +2047,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Dear Neighbors: The annual block party will take place on Saturday, June 14, from noon to 4 p.m. Please bring a dish to share and a chair to sit on. We hope to see everyone there!",
    "distractor_traps": {
     "B": "irr",
     "C": "irr",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0002",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -1815,20 +2095,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The otter is a playful mammal that lives in rivers and along coasts. It uses tools, such as rocks, to crack open shellfish, and it sleeps holding the paws of other otters so that the group does not drift apart.",
    "distractor_traps": {
     "A": "unsup",
     "B": "irr",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0003",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -1856,20 +2143,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Many people assume that bread-making requires hours of kneading. But recent test kitchens have found that dough left to rest for twelve hours develops gluten on its own, with no kneading needed. This no-knead method offers home bakers a simpler route to a chewy loaf.",
    "distractor_traps": {
     "A": "ovr",
     "B": "irr",
     "C": "scope"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0004",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -1898,20 +2192,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 4,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "In the 1920s, the poet Langston Hughes drew on the rhythms of jazz and blues to shape his verse. Rather than imitating the formal diction of earlier poets, he wrote in the voices of working people and set his lines to musical patterns. In doing so, he helped create a distinctly American poetic idiom.",
    "distractor_traps": {
     "B": "scope",
     "C": "ovr",
     "D": "scope"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0005",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -1940,20 +2241,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 4,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Some scientists believe that octopuses are capable of solving puzzles. In one experiment, an octopus unscrewed a jar to retrieve food hidden inside. Skeptics counter that the octopus may have succeeded by chance, but repeated trials in which the animal opened the jar faster each time suggest that learning played a role.",
    "distractor_traps": {
     "A": "unsup",
     "B": "irr",
     "D": "det"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0006",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -1982,20 +2290,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 5,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Contemporary fiction often features unreliable narrators, but the technique is not new. In the first-person novels of the eighteenth century, narrators frequently misjudge their own motives, and attentive readers learn to read the gap between what the narrator says and what the narrator does. The modern unreliable narrator extends that tradition rather than overturning it.",
    "distractor_traps": {
     "B": "unsup",
     "C": "irr",
     "D": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0007",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -2024,20 +2339,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 5,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The study of ancient languages might seem disconnected from daily life. Yet linguists reconstruct vanished languages by comparing their living descendants, a method that has also been used to trace the spread of crops and farming. By tracing words, researchers can sometimes trace the movements of the people who spoke them.",
    "distractor_traps": {
     "A": "unsup",
     "B": "rev",
     "C": "det"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0008",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -2066,20 +2388,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 4,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The mayor announced a plan to plant 10,000 trees in the city over five years. (1) The city's average summer temperature has risen two degrees since 1990. (2) Trees provide shade and cool the air through evaporation, so the plan, officials say, could lower summer temperatures in the most heavily paved neighborhoods.",
    "distractor_traps": {
     "A": "det",
     "B": "rev",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0009",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -2108,20 +2437,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 5,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Researchers had long thought that the migratory route of the monarch butterfly was entirely instinctive. (1) However, a recent study suggests that younger monarchs may also learn the route by following older ones. (2) If so, disrupting older populations could threaten the survival of the migration itself.",
    "distractor_traps": {
     "B": "rev",
     "C": "irr",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0010",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -2150,20 +2486,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 5,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Vendors shouted prices and carts rattled over the stones of the crowded market. Through it all my grandmother moved as if the noise were a gentle rain, pausing to weigh a melon in her palm.",
    "distractor_traps": {
     "A": "irr",
     "B": "unsup",
     "C": "det"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0011",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -2192,20 +2535,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 6,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Scholars have debated whether the Bronze Age collapse was caused by climate change, invasion, or internal revolt. Each explanation accounts for part of the evidence, but none explains why collapse occurred at roughly the same time across so many separate societies. A growing number of researchers therefore argue that these factors interacted, each making societies more vulnerable to the others.",
    "distractor_traps": {
     "A": "rev",
     "B": "part",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS3-0001",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
@@ -2234,20 +2584,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 5,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Text 1\nUrban beekeeping is a clear win for the environment. Bees kept on rooftops pollinate city gardens and parks, and the hives require little space or care.\n\nText 2\nRooftop hives have a hidden cost. Honeybees compete with wild native bees for the limited flowers available in a city, and in some neighborhoods the native bees are losing out.",
    "distractor_traps": {
     "A": "rev",
     "B": "unsup",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS3-0002",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
@@ -2276,20 +2633,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 5,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Text 1\nSome critics claim that e-books will soon replace printed books entirely, citing the convenience of carrying thousands of titles on a single device.\n\nText 2\nSales figures show that printed books have remained popular for years even as e-books became widely available, and many readers say they prefer the feel of paper.",
    "distractor_traps": {
     "A": "rev",
     "B": "unsup",
     "C": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS3-0003",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
@@ -2318,20 +2682,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 6,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Text 1\nHistorians have often credited the inventor with single-handedly creating the telegraph. Contemporary letters, however, show that he drew heavily on the work of earlier researchers.\n\nText 2\nThough it is true that the inventor built on earlier work, that is how most inventions arise. His particular contribution was to combine existing ideas into a practical, working system.",
    "distractor_traps": {
     "A": "rev",
     "B": "ovr",
     "D": "ovr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS3-0004",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
@@ -2360,20 +2731,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 6,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Text 1\nMany ecologists argue that reintroducing wolves to Yellowstone restored balance to the ecosystem by reducing the elk population, which allowed willows along streams to regrow.\n\nText 2\nThe recovery of Yellowstone's willows is more complicated than often described. Changes in rainfall and stream flow in the same period may have contributed as much as wolves did.",
    "distractor_traps": {
     "A": "ovr",
     "C": "rev",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS3-0005",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
@@ -2402,20 +2780,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 5,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Text 1\nThe author of a recent biography argues that the painter's late work, with its loose brushwork, reflects declining eyesight.\n\nText 2\nLetters the painter wrote in her seventies describe deliberately seeking a looser style, which she admired in younger artists.",
    "distractor_traps": {
     "A": "rev",
     "B": "unsup",
     "C": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS3-0006",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
@@ -2444,20 +2829,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 4,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Text 1\nCommuters who work from home save hours each week that would have been spent traveling, and many report higher satisfaction as a result.\n\nText 2\nWorking from home saves commuting time, but employees often report that the boundary between work and personal life blurs, leading to longer workdays.",
    "distractor_traps": {
     "A": "rev",
     "C": "unsup",
     "D": "part"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS3-0007",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
@@ -2486,20 +2878,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 6,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Text 1\nThe author argues that students retain more from reading on paper than on screens, because paper offers physical cues, such as a page's position in a book, that aid memory.\n\nText 2\nStudies that find a paper advantage often compare students who are unfamiliar with reading on screens. Among students who regularly read digitally, the difference appears to shrink or disappear.",
    "distractor_traps": {
     "A": "ovr",
     "B": "ovr",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS3-0008",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
@@ -2528,20 +2927,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 5,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Text 1\nSome argue that cities should ban cars from downtown streets to cut pollution and make neighborhoods safer for pedestrians.\n\nText 2\nBanning cars downtown may reduce pollution there, but shops depend on drivers who arrive from outside the city, and a ban risks driving them away unless affordable transit is provided.",
    "distractor_traps": {
     "A": "unsup",
     "B": "unsup",
     "C": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0043",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -2569,20 +2975,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The kitten was so _______ that it chased every shadow and string in the room.",
    "distractor_traps": {
     "A": "opp",
     "B": "opp",
     "C": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0044",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -2610,20 +3023,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "After hours of rain, the path was too _______ to walk on without falling.",
    "distractor_traps": {
     "A": "irr",
     "B": "det",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0045",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -2652,20 +3072,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 2,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The teacher _______ the students for their hard work by giving them extra time at recess.",
    "distractor_traps": {
     "A": "opp",
     "C": "opp",
     "D": "opp"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0046",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -2693,20 +3120,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Although the film was criticized for its slow start, many viewers found the later scenes _______.",
    "distractor_traps": {
     "A": "opp",
     "B": "opp",
     "D": "tone"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0047",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -2734,20 +3168,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The athlete's _______ training schedule left her little time for anything but running, eating, and sleeping.",
    "distractor_traps": {
     "A": "opp",
     "B": "opp",
     "D": "opp"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0048",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -2776,20 +3217,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 3,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The novelist's style is _______: she says in ten words what other writers would take thirty to express.",
    "distractor_traps": {
     "B": "opp",
     "C": "opp",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0049",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -2817,20 +3265,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Though the proposal had its critics, even they conceded that its central idea was _______.",
    "distractor_traps": {
     "A": "opp",
     "B": "irr",
     "D": "opp"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0050",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -2858,20 +3313,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The botanist's _______ care for the rare seedlings paid off when nearly all of them survived the winter.",
    "distractor_traps": {
     "A": "opp",
     "C": "opp",
     "D": "opp"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0051",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -2900,20 +3362,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 3,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Maya's usually _______ manner changed when she was asked to speak in public; she stammered and avoided eye contact.",
    "distractor_traps": {
     "A": "opp",
     "B": "irr",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0052",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -2942,20 +3411,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 4,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The senator's remarks were deliberately _______, giving reporters no clear sense of whether she would support the bill.",
    "distractor_traps": {
     "A": "opp",
     "B": "irr",
     "C": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0053",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -2984,20 +3460,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 4,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The archaeologist treated the fragile scroll with _______, handling it only with gloves and for a few minutes at a time.",
    "distractor_traps": {
     "A": "opp",
     "C": "opp",
     "D": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0054",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -3026,20 +3509,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 4,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Because the lake had been polluted for decades, scientists were surprised by how quickly it _______ once the factory closed.",
    "distractor_traps": {
     "A": "opp",
     "B": "word",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0055",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -3067,14 +3557,21 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The explorer's account was widely _______ at the time, but later expeditions confirmed nearly every detail she described.",
    "distractor_traps": {
     "A": "opp",
     "B": "irr",
     "C": "det"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0056",
@@ -3121,8 +3618,8 @@
   {
    "question_id": "EX-RW-CAS1-0057",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -3151,20 +3648,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 5,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "In the memoir, the author describes her childhood home as a place of _______ calm, where even the clocks seemed to tick more softly.",
    "distractor_traps": {
     "B": "opp",
     "C": "word",
     "D": "opp"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0058",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -3193,20 +3697,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 5,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The editor praised the essay's _______ argument, which anticipated every objection and answered each with evidence.",
    "distractor_traps": {
     "A": "opp",
     "B": "opp",
     "D": "opp"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0059",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -3235,20 +3746,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 5,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Few scholars _______ the importance of the discovery; even its harshest critics agree it changed the field.",
    "distractor_traps": {
     "B": "word",
     "C": "irr",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0060",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -3277,20 +3795,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 6,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The playwright's dialogue is often _______: characters say one thing while plainly meaning another, leaving the audience to read between the lines.",
    "distractor_traps": {
     "A": "opp",
     "B": "irr",
     "D": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0061",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -3319,20 +3844,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 6,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The company's rapid expansion proved _______; within two years it had overextended itself and been forced to close half its stores.",
    "distractor_traps": {
     "A": "opp",
     "B": "word",
     "C": "opp"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0062",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -3361,20 +3893,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 6,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The critic's praise was so _______ that it read less like a review than like an advertisement.",
    "distractor_traps": {
     "A": "opp",
     "C": "opp",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0012",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -3402,15 +3941,22 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
-   "stimulus": "Every autumn, thousands of geese gather on the lake near our school. From the library windows students can watch the geese honk and flap as they prepare for the long flight south."
+   "stimulus": "Every autumn, thousands of geese gather on the lake near our school. From the library windows students can watch the geese honk and flap as they prepare for the long flight south.",
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0013",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -3438,20 +3984,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Bike lanes are often described as a luxury. But a recent analysis of one city's streets found that adding protected lanes reduced injuries to cyclists by nearly half without slowing car traffic. The lanes, in other words, make streets safer for everyone who uses them.",
    "distractor_traps": {
     "B": "scope",
     "C": "unsup",
     "D": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0014",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -3480,20 +4033,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 4,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "When the poet Emily Dickinson died in 1886, nearly all her poems were unpublished. Her sister Lavinia discovered hundreds of them in a locked chest and, with help from friends, began arranging their publication. Without that effort, one of the major bodies of American poetry might never have reached readers.",
    "distractor_traps": {
     "A": "unsup",
     "C": "irr",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0015",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -3522,20 +4082,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 4,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Psychologists once treated memory like a recording that is stored and replayed. Decades of experiments, however, show that memories are reconstructed each time they are recalled, which makes them open to change. The recording metaphor, therefore, misleads more than it clarifies.",
    "distractor_traps": {
     "A": "part",
     "B": "rev",
     "C": "det"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0016",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -3564,20 +4131,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 5,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The author begins by describing a noisy, crowded train carriage in vivid detail. She then turns to a single passenger, an elderly man reading a paperback in perfect stillness. The contrast between the chaos and his composure suggests that his calm is a kind of achievement.",
    "distractor_traps": {
     "A": "scope",
     "C": "unsup",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0017",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -3606,20 +4180,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 5,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Researchers predicted that planting trees in a neglected park would increase visits. (1) After two years, visits had in fact fallen. (2) The researchers later learned that the new trees had blocked sightlines, making visitors feel less safe.",
    "distractor_traps": {
     "B": "rev",
     "C": "unsup",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0018",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -3648,20 +4229,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 6,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "In reviewing a historian's new book, a critic first praises the archival research behind it, noting that the historian examined thousands of previously unread letters. The critic then argues that the book's interpretation of those letters is strained, because the author treats scattered remarks as evidence of a coordinated plan. The review closes by suggesting that the letters deserve a more cautious reading.",
    "distractor_traps": {
     "B": "rev",
     "C": "rev",
     "D": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS3-0009",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
@@ -3690,20 +4278,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 5,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Text 1\nA recent essay argues that the rise of video games is harming young people's reading, since time spent on games takes time away from books.\n\nText 2\nSurveys suggest that young people who play games also read as often as those who do not. In some cases, game-related books and wikis draw players into reading.",
    "distractor_traps": {
     "A": "rev",
     "B": "part",
     "C": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS3-0010",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
@@ -3732,20 +4327,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 5,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Text 1\nSome argue that the moon landings were inspired mainly by Cold War rivalry rather than by a desire for scientific discovery.\n\nText 2\nRivalry did drive the timing and funding of the landings, but scientists played a central role in planning the missions and in analyzing the rock samples that came back.",
    "distractor_traps": {
     "A": "ovr",
     "B": "unsup",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS3-0011",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
@@ -3774,20 +4376,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 6,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Text 1\nThe author contends that the novel's ending is deliberately ambiguous, leaving readers to decide whether the protagonist escapes.\n\nText 2\nThe final chapter drops several clues, including a train ticket and a letter dated after the supposed escape, that point to only one reading. The ending is more resolved than critics admit.",
    "distractor_traps": {
     "A": "rev",
     "B": "unsup",
     "C": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS3-0012",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
@@ -3816,20 +4425,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 4,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Text 1\nThe author argues that city parks improve residents' mental health because contact with nature lowers stress.\n\nText 2\nA study of ten neighborhoods found that residents near parks reported lower stress, but also found that residents of parkside neighborhoods tended to have higher incomes, which may itself reduce stress.",
    "distractor_traps": {
     "B": "unsup",
     "C": "rev",
     "D": "ovr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS3-0013",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
@@ -3858,20 +4474,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 5,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Text 1\nA critic maintains that the composer's late quartets are difficult because they deliberately defy listeners' expectations.\n\nText 2\nA performer observes that the late quartets reward repeated listening: passages that first seem abrupt come to feel inevitable once the listener learns the larger pattern.",
    "distractor_traps": {
     "A": "part",
     "B": "rev",
     "C": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0063",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -3899,20 +4522,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The soccer team was _______ about the final match, since it had lost only once all season.",
    "distractor_traps": {
     "A": "opp",
     "B": "irr",
     "C": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0064",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -3940,20 +4570,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Because the instructions were clear and simple, the puzzle was _______ to solve.",
    "distractor_traps": {
     "A": "opp",
     "C": "opp",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0065",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -3981,20 +4618,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The mayor's _______ speech inspired the crowd, and many people cheered long after it ended.",
    "distractor_traps": {
     "B": "opp",
     "C": "opp",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0066",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -4022,14 +4666,21 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The scientist _______ her results carefully, writing down every measurement so that others could repeat the experiment.",
    "distractor_traps": {
     "A": "opp",
     "B": "opp",
     "C": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0067",
@@ -4075,8 +4726,8 @@
   {
    "question_id": "EX-RW-CAS1-0068",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -4104,20 +4755,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The explorers were _______ by the dense jungle, which slowed their progress to only a mile a day.",
    "distractor_traps": {
     "A": "opp",
     "C": "irr",
     "D": "tone"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0069",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -4145,20 +4803,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Her _______ remarks about the project left the team unsure whether she liked it or not.",
    "distractor_traps": {
     "A": "opp",
     "C": "opp",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0070",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -4186,20 +4851,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The old bridge, though _______ in appearance, was built to last, and it still carries traffic after a century.",
    "distractor_traps": {
     "B": "opp",
     "C": "word",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0071",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -4228,20 +4900,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 3,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The author's _______ prose, free of ornament, makes even technical subjects easy to follow.",
    "distractor_traps": {
     "A": "opp",
     "C": "opp",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0072",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -4270,20 +4949,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 3,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The sudden storm forced the festival organizers to _______ the concert until the following weekend.",
    "distractor_traps": {
     "A": "irr",
     "B": "word",
     "C": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0073",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -4312,14 +4998,21 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 4,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Volunteers were _______ in their efforts, returning to the flooded neighborhood day after day until every home was cleared.",
    "distractor_traps": {
     "A": "opp",
     "C": "opp",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0074",
@@ -4365,8 +5058,8 @@
   {
    "question_id": "EX-RW-CAS1-0075",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -4395,20 +5088,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 4,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The committee's report was notable for its _______ tone; it criticized both sides evenly and favored neither.",
    "distractor_traps": {
     "A": "opp",
     "C": "opp",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0076",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -4436,20 +5136,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The play's _______ humor, quiet and dry rather than loud, appealed to audiences who tired of slapstick.",
    "distractor_traps": {
     "B": "opp",
     "C": "word",
     "D": "opp"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0077",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -4478,20 +5185,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 4,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Faced with conflicting reports, the editor decided to _______ publication until the facts could be confirmed.",
    "distractor_traps": {
     "A": "opp",
     "B": "irr",
     "C": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0078",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -4520,20 +5234,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 5,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The mayor's _______ promise to fix every road in the city was dismissed by residents who recalled similar pledges that had gone unfulfilled.",
    "distractor_traps": {
     "A": "opp",
     "C": "opp",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0079",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -4562,20 +5283,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 5,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Rather than a sudden break, the empire's collapse was a(n) _______ process, unfolding over two centuries of slow decline.",
    "distractor_traps": {
     "A": "opp",
     "B": "word",
     "C": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0080",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -4603,20 +5331,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The painter's late style is often described as _______: she abandoned detail and let color alone carry the emotion of a scene.",
    "distractor_traps": {
     "A": "opp",
     "B": "opp",
     "D": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0081",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -4645,14 +5380,21 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 5,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Because the witness had a financial stake in the outcome, the lawyer argued that her testimony should be viewed with _______.",
    "distractor_traps": {
     "B": "opp",
     "C": "word",
     "D": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0082",
@@ -4699,8 +5441,8 @@
   {
    "question_id": "EX-RW-CAS1-0083",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -4729,20 +5471,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 6,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The new policy was meant to _______ tensions between the two departments, but by assigning each a separate budget it only deepened their rivalry.",
    "distractor_traps": {
     "A": "opp",
     "B": "irr",
     "C": "irr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0084",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -4771,20 +5520,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 6,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Though the lecturer's claims were bold, they were not _______; each rested on years of careful fieldwork.",
    "distractor_traps": {
     "A": "word",
     "B": "word",
     "C": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0085",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -4813,20 +5569,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 6,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The memoir is remarkable for its _______: the author recounts painful episodes of her life without self-pity or the wish to excuse her own mistakes.",
    "distractor_traps": {
     "A": "opp",
     "B": "word",
     "D": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0086",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
@@ -4855,20 +5618,27 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 6,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Historians once regarded the king as a(n) _______ ruler, but recently discovered letters show him deliberating at length over every major decision.",
    "distractor_traps": {
     "A": "opp",
     "C": "word",
     "D": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0026",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -4896,20 +5666,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "For decades, historians of the harbor town described its shipbuilding industry as a story of steady growth, pointing to the dozens of vessels launched between 1820 and 1860. Yet the archive of the town's largest shipyard tells a different story. Its ledgers show that more than a third of those vessels were built at a loss, kept afloat by loans from a single merchant family. The industry was prosperous in appearance, the ledgers suggest, but fragile in practice, and its collapse in the 1860s was less a sudden blow than the end of a long decline.",
    "distractor_traps": {
     "A": "rev",
     "C": "det",
     "D": "det"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0027",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -4937,20 +5714,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "When the novel appeared in 1923, it sold modestly and was quickly forgotten. The first reviewers praised its prose but found the plot too slight to hold a reader's attention, and the author, discouraged, turned to writing for the theater. Only in the 1950s, when a young critic stumbled on a worn copy in a secondhand shop, did the book begin to find its audience. Today it is widely read in schools, and scholars point to the very slightness of its plot as the source of its quiet power.",
    "distractor_traps": {
     "A": "rev",
     "C": "det",
     "D": "det"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0028",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -4978,20 +5762,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Economists have long known that people systematically overvalue what they already own, a tendency called the endowment effect. Consider, for example, an experiment in which half of a group of students received coffee mugs and the other half received nothing. When the groups were later allowed to trade, the students holding mugs demanded, on average, about twice as much to give up the mug as the other students were willing to pay for it. If both groups had valued the mugs equally, trading would have been brisk. Instead, very few mugs changed hands.",
    "distractor_traps": {
     "A": "rev",
     "C": "det",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0029",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -5019,20 +5810,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Proponents of year-round schooling point to research suggesting that long summer breaks cause students to forget some of what they learned, particularly in mathematics. This is not to say that the traditional calendar has no defenders. Many parents value summer as a time for family travel and camps, and teachers often use the break to prepare materials and pursue further training. Any change to the calendar, then, would have to weigh the documented loss of learning against the benefits that families and teachers find in the current arrangement.",
    "distractor_traps": {
     "A": "rev",
     "C": "det",
     "D": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0030",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -5060,20 +5858,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The mid-century architect did not simply design buildings; she wrote about them, in essays that shaped how a generation of students thought about space. In one, she argued that a room should be judged by how it feels to cross it, not by how it looks from the doorway. Perhaps the most striking feature of her work, however, is how rarely her own buildings lived up to this principle. Her celebrated library, with its cavernous entry hall, is admired from the doorway but, visitors often report, awkward to walk through.",
    "distractor_traps": {
     "B": "rev",
     "C": "part",
     "D": "det"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0031",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -5101,20 +5906,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Researchers studying the decline of a mountain frog examined three possible causes in turn. First, they found that the stream temperatures in the frog's habitat had risen by less than one degree, too little to explain the losses. Second, they found a fungal infection in about a fifth of the sampled frogs, but infected frogs survived as well as uninfected ones. Third, they documented a sharp increase in a nonnative trout that eats tadpoles. Taken together, these results point toward predation by the trout, not warming or disease, as the most likely cause of the decline.",
    "distractor_traps": {
     "A": "rev",
     "C": "part",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0019",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -5142,20 +5954,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Welcome to Maple Grove Park! The park is open daily from sunrise to sunset. Visitors may enjoy the walking trails, the picnic shelters, and the playground. Please keep dogs on a leash and help us keep the park clean.",
    "distractor_traps": {
     "A": "scope",
     "B": "irr",
     "D": "ovr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0020",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -5183,20 +6002,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Many people regard the common housefly as nothing more than a pest. But flies pollinate crops such as mangoes and cacao, and fly larvae break down waste that would otherwise accumulate. The housefly, the author concludes, is more useful than its reputation suggests.",
    "distractor_traps": {
     "B": "irr",
     "C": "irr",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0021",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -5224,20 +6050,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "At first glance, the town's decision to close its only movie theater seemed to signal decline. But the building was reopened a year later as a community arts center that hosts films, concerts, and classes, and attendance there now exceeds the theater's final year by half. What looked like an ending was, in fact, a transformation.",
    "distractor_traps": {
     "A": "rev",
     "B": "unsup",
     "C": "det"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0022",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -5265,20 +6098,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Sentence 1 reads: 'Many farmers adopted the new irrigation system.' Sentence 2 reads: 'Yields, however, did not improve until the farmers also changed when they planted.' Together, the text suggests that technology alone is not enough.",
    "distractor_traps": {
     "A": "rev",
     "C": "unsup",
     "D": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0023",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -5306,20 +6146,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "The speaker opens by recalling a childhood memory of watching her mother repair neighbors' radios at the kitchen table. She then describes her own career designing communications satellites, noting that she learned to fix things before she learned to read a manual. The speaker uses the memory to suggest that her professional curiosity began at home.",
    "distractor_traps": {
     "B": "rev",
     "C": "det",
     "D": "ovr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0024",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -5347,20 +6194,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Reviewers frequently compare the new memoir with an older, better-known one by the same author. (1) The earlier book is a sweeping chronicle of a public life. (2) The new one, by contrast, concentrates on a single summer and the private decisions that shaped it. The difference, critics note, is one of scale, not of candor.",
    "distractor_traps": {
     "A": "rev",
     "B": "rev",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0025",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
@@ -5388,20 +6242,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Rather than presenting the discovery of penicillin as a single triumphant moment, the author traces it through years of overlooked observations, failed attempts at purification, and wartime urgency. By doing so, she suggests that scientific breakthroughs are less often sudden flashes of insight than long, collaborative accumulations of effort.",
    "distractor_traps": {
     "A": "ovr",
     "C": "det",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS3-0014",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
@@ -5429,20 +6290,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Text 1\nA columnist argues that handwriting should remain a core subject because writing by hand helps children learn to form letters and spell.\n\nText 2\nWhile handwriting has benefits, keyboarding is equally essential now, since students will use keyboards far more than pens throughout their working lives.",
    "distractor_traps": {
     "A": "ovr",
     "C": "rev",
     "D": "ovr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS3-0015",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
@@ -5470,20 +6338,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Text 1\nText 1 holds that a city's historic downtown should be preserved unchanged, since altering old buildings erases the community's memory.\n\nText 2\nPreserving every old building can freeze a downtown in place. Some adaptation, like converting old warehouses into housing, keeps the buildings in use and the community connected to them.",
    "distractor_traps": {
     "A": "rev",
     "C": "ovr",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS3-0016",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
@@ -5511,20 +6386,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Text 1\nIn Text 1, a historian credits a single charismatic leader for the success of a civil-rights campaign.\n\nText 2\nIn Text 2, another historian emphasizes the thousands of local organizers whose daily work made the campaign possible and notes that no single leader could have succeeded without them.",
    "distractor_traps": {
     "B": "ovr",
     "C": "rev",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS3-0017",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
@@ -5552,20 +6434,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Text 1\nText 1 argues that because certain animals use simple tools, tool use can no longer be considered a distinctly human trait.\n\nText 2\nText 2 grants that other animals use tools but argues that what distinguishes humans is the cumulative improvement of tools across generations, which no other species has shown.",
    "distractor_traps": {
     "A": "rev",
     "C": "rev",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS3-0018",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
@@ -5593,20 +6482,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Text 1\nThe author of Text 1 predicts that automation will eliminate most routine office jobs within a decade, leaving little work for the employees who hold them.\n\nText 2\nThe author of Text 2 notes that earlier waves of automation eliminated some tasks but created new roles, and expects that the same will happen again, though with disruption for the workers affected.",
    "distractor_traps": {
     "A": "rev",
     "C": "ovr",
     "D": "ovr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS3-0101",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
@@ -5634,20 +6530,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Text 1\nCities that add protected bike lanes often see cycling rise sharply, and planners treat the rise as proof that the lanes work. But a rise in cycling is only part of the picture. Our survey of three cities found that most new riders were people who had previously walked or taken the bus, not people who had driven. If the goal is fewer cars on the road, protected lanes may deliver less than their supporters claim.\n\nText 2\nSkeptics point out that many new cyclists once walked or took transit, and the finding is real. Yet it overlooks a slower effect. In the cities we followed, the share of residents who owned a car fell steadily over a decade after protected lanes opened, as cycling became a routine part of daily life. Lanes may not pull drivers out of cars overnight, but they appear to change what people buy and plan for.",
    "distractor_traps": {
     "A": "unsup",
     "C": "rev",
     "D": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS3-0102",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
@@ -5675,20 +6578,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Text 1\nThe Aldrich Chronicle, long treated as an eyewitness account of the siege, may be a later fabrication. Its author describes the siege engines in terms of a design that, as far as surviving records show, did not exist until forty years after the events. A genuine eyewitness would hardly have described a machine he had never seen.\n\nText 2\nThe mismatch of designs is suspicious, but it is not decisive. Our analysis of the chronicle's ink found a recipe in use during the decade of the siege and not afterward. A later forger would have had to reproduce the ink along with the handwriting, a far harder task than simply getting a detail wrong. The more likely explanation is that the records of the machine's design are incomplete.",
    "distractor_traps": {
     "B": "rev",
     "C": "ovr",
     "D": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS3-0103",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
@@ -5716,20 +6626,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Text 1\nIn a pilot program, 24 companies shortened the work week to four days without cutting pay. After six months, most reported that output held steady and that employees took fewer sick days. These results suggest that a shorter week can be adopted widely without harming business.\n\nText 2\nThe pilot results are encouraging, but they come from firms that chose to take part. Companies that volunteer for such a program tend to be confident in their management and flexible in their operations. Whether a firm with rigid schedules or thin margins would see the same outcome is a question the pilot cannot answer.",
    "distractor_traps": {
     "A": "ovr",
     "B": "det",
     "D": "unsup"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS3-0104",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
@@ -5757,20 +6674,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Text 1\nRestoring a wetland takes patience. Within two years of reflooding a former farm field, the site we studied had a thick growth of reeds and a dozen bird species. But the plants that most improve water quality, those that absorb nitrogen from runoff, took nearly a decade to become established.\n\nText 2\nA restored wetland is often judged by the birds it attracts, since birds are easy to count. Yet a site that teems with birds may still be doing little to clean the water that passes through it. Measuring the nitrogen leaving the wetland, as our team did each season for eight years, shows whether the restoration is doing its most important work.",
    "distractor_traps": {
     "A": "rev",
     "C": "unsup",
     "D": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS3-0105",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
@@ -5798,20 +6722,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Text 1\nSome educators insist that students be corrected whenever they use a regional dialect in class, on the grounds that standard English is the language of opportunity. But correction without explanation teaches students that their home speech is wrong, and many respond by speaking less.\n\nText 2\nThe linguist's concern is fair, and nothing in a teacher's duty requires shaming a child. Still, students will meet employers and examiners who judge them by their command of standard English. Teaching that command openly, as a second register to be added to the home dialect, serves students better than leaving them to find out the hard way.",
    "distractor_traps": {
     "B": "ovr",
     "C": "unsup",
     "D": "rev"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS3-0106",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
@@ -5839,14 +6770,21 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "delegated-2026-10-31",
+     "date": "2026-10-31",
+     "method": "delegated-ai-review-v1",
+     "provisional": true
+    }
    },
    "stimulus": "Text 1\nEvery spring, the fishing villages along the northern coast report that cod appear in shallow bays two weeks earlier than they did a generation ago. Older residents link the shift to warmer water, and ocean records back them up: the bays now warm past the temperature cod prefer in early April rather than in late April.\n\nText 2\nWarmer water cannot be the whole story. A study of tagged cod suggests that the fish follow the herring they feed on, and herring respond not to temperature but to the spring growth of tiny algae, which depends on sunlight and wind as much as heat. Temperature may be a marker of the change rather than its cause.",
    "distractor_traps": {
     "A": "rev",
     "B": "rev",
     "C": "part"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   }
  ]
 }

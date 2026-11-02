@@ -169,7 +169,7 @@ def fig_slope(m: Maker):
          [(1 / s, "flipped the ratio: run over rise"), (-s, "right size, wrong sign"), (-1 / s, "flipped the ratio and the sign"),
           (Fraction(abs(dy), 1), "used the rise only")],
          f"Read the marked points as {pt(x1, y1)} and {pt(x2, y2)}. The rise is {y2} - {par(y1)} = {y2 - y1} and the run is {x2} - {par(x1)} = {x2 - x1}. "
-         f"The slope is rise over run = {y2 - y1}/{x2 - x1} = {fmt(s)}.", figure=figure(pl.svg(), alt))
+         f"The slope is rise over run = {y2 - y1}/{x2 - x1}" + ("" if fmt(s) == f"{y2 - y1}/{x2 - x1}" else f" = {fmt(s)}") + ".", figure=figure(pl.svg(), alt))
 
 
 def fig_line_value(m: Maker):
@@ -251,7 +251,7 @@ def fig_parabola_a(m: Maker):
     alt = f"A parabola in the xy-plane crosses the x-axis at the labelled points {pt(p, 0)} and {pt(q, 0)} and the y-axis at the labelled point {pt(0, c)}."
     assert sp.expand(a * (0 - p) * (0 - q)) == c
     m.spr(5, "The graph of the quadratic function f in the xy-plane is shown. If f(x) = a(x - p)(x - q), where a, p and q are constants and p < q, what is the value of a?", a,
-          f"The x-intercepts are {p} and {q}, so p = {p} and q = {q}. The graph passes through {pt(0, c)}, so f(0) = a({par(-p) if p else 0})({par(-q) if q else 0}) = {c}. "
+          f"The x-intercepts are {p} and {q}, so p = {p} and q = {q}. The graph passes through {pt(0, c)}, so f(0) = a({-p})({-q}) = {c}. "
           f"Since (0 - {par(p)})(0 - {par(q)}) = {p * q}, a = {c}/{par(p * q)} = {a}.", figure=figure(pl.svg(), alt))
 
 
@@ -452,7 +452,7 @@ def fig_bar_percent(m: Maker):
               (Fraction(counts[i] * 100, max(counts)), "compared with the tallest bar instead of the total"), (pct + 10, "estimated instead of calculating")]
     m.mc(2, f"The bar chart shows how {total} students answered a survey. What percent of the students chose {labels[i]}?", pct, wrongs,
          f"The bars add up to {' + '.join(map(str, counts))} = {total} students, and {counts[i]} chose {labels[i]}. "
-         f"The percent is {counts[i]}/{total} * 100 = {pct}.", vf=lambda v: f"{fmt(v)}%", figure=figure(svg, alt))
+         f"The percent is {counts[i]}/{total} * 100 = {pct}.", vf=lambda v: (f"{float(v):.1f}".rstrip("0").rstrip(".") if isinstance(v, Fraction) and v.denominator != 1 else fmt(v)) + "%", figure=figure(svg, alt))
 
 
 FIGURES = {
