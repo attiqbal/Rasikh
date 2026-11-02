@@ -263,3 +263,53 @@ export type SpotRound = {
   results?: Record<string, { guess: string | null; code: string; right: boolean; trap?: TrapCard }>;
   feedback?: Feedback;
 };
+
+export type PlanSummary = {
+  plan_id: string;
+  version: number;
+  title: string;
+  days: number;
+  weeks: number;
+  summary: string;
+  best_for: string;
+  target_minutes_per_day: number;
+  study_days: number;
+  mocks: number;
+  videos: number;
+  practice_questions: number;
+  unreviewed: boolean;
+};
+export type PlanTask = {
+  key: string;
+  type: "video" | "reading" | "practice" | "spot_trap" | "flashcards" | "mock" | "mock_review" | "focus";
+  title: string;
+  minutes: number;
+  done: boolean;
+  ref?: string;
+  skill_id?: string | null;
+  skills?: { skill_id: string; name: string; level: string }[];
+};
+export type PlanDay = {
+  day: number;
+  date: string;
+  kind: string;
+  minutes: number;
+  tasks: PlanTask[];
+  complete: boolean;
+};
+export type PlanState =
+  | { enrolled: false }
+  | {
+      enrolled: true;
+      plan_id: string;
+      title: string;
+      day: number;
+      days: number;
+      start_date: string;
+      end_date: string;
+      status: "not_started" | "in_progress" | "finished";
+      progress: { done: number; total: number; percent: number; overdue: number };
+      today: PlanDay | null;
+      catch_up: PlanDay | null;
+      error?: string;
+    };
