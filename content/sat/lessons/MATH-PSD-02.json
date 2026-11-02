@@ -1,0 +1,61 @@
+{
+  "lesson_id": "LESSON-MATH-PSD-02",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "MATH-PSD-02",
+  "title": "Percentages",
+  "summary": "Find a percent of a number, percent change, and the original value before a change.",
+  "minutes": 8,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "One multiplier for each change",
+      "body": "A percent increase of p% multiplies by (1 + p/100). A decrease multiplies by (1 - p/100). So a 15% increase is × 1.15 and a 15% decrease is × 0.85.\n\nPercent change = (new - old) / old × 100. Always divide by the old value."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: two changes in a row",
+      "problem": "A jacket costs $80. It is marked up 25%, then the new price is cut by 20%. What is the final price?",
+      "steps": [
+        "Increase: 80 × 1.25 = 100.",
+        "Decrease: 100 × 0.80 = 80.",
+        "The final price is $80, the same as the start. A 25% rise and a 20% fall cancel here; a 20% rise and a 20% fall would not."
+      ],
+      "answer": "$80"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a real practice question on this skill. Take your time."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: find the original",
+      "problem": "After a 30% discount, a game costs $42. What was the original price?",
+      "steps": [
+        "The sale price is 70% of the original: 0.70 × P = 42.",
+        "P = 42 ÷ 0.70 = 60.",
+        "Do not add 30% of 42 back on: that gives 54.60, which is wrong."
+      ],
+      "answer": "$60"
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Increase by p%: multiply by 1 + p/100. Decrease: 1 - p/100.",
+        "Percent change divides by the original value.",
+        "Successive changes multiply; they do not add.",
+        "To undo a change, divide by the multiplier."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

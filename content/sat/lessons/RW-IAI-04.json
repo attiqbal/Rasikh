@@ -1,0 +1,56 @@
+{
+  "lesson_id": "LESSON-RW-IAI-04",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "RW-IAI-04",
+  "title": "Inferences",
+  "summary": "Finish a text with the conclusion that follows most logically from what it says, without adding outside assumptions.",
+  "minutes": 8,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "What an inference is here",
+      "body": "An inference question gives you a short argument with the last step missing. You pick the ending that must follow from what is already said.\n\nOn this test, a good inference is a small, safe step. It is not a bold guess. If you need to add a fact the text never gave you, the choice is too far."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: the smallest safe step",
+      "problem": "A text says a plant grows only in soil with a lot of iron. Scientists found the plant growing on a hillside. Therefore, _______",
+      "steps": [
+        "List what we know: the plant needs iron-rich soil, and it grows on this hillside.",
+        "Put them together: the hillside soil must be rich in iron.",
+        "A choice saying the hillside has the most iron in the region adds 'most' and is not supported.",
+        "A choice saying the plant will spread to other hills adds a prediction the text never supports."
+      ],
+      "answer": "The soil on the hillside likely contains a lot of iron"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a real practice question on this skill. Take your time."
+    },
+    {
+      "type": "text",
+      "title": "Follow the logic words",
+      "body": "Look for words that show the structure of the argument: however, because, although, only, unless. They tell you which way the conclusion has to go.\n\nIf the text sets up a contrast (scientists expected X, however...), the ending usually completes the surprise. If it sets up a rule (only when...), the ending applies the rule."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Pick the conclusion that must be true, not one that might be true.",
+        "Do not add outside knowledge or new facts.",
+        "Watch the logic words: however, only, unless, because.",
+        "Extreme words (always, never, all) are usually too strong."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

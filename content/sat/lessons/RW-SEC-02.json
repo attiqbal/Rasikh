@@ -1,0 +1,55 @@
+{
+  "lesson_id": "LESSON-RW-SEC-02",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "RW-SEC-02",
+  "title": "Form, structure and sense",
+  "summary": "Make verbs agree with their subjects, keep tenses consistent, and choose the right pronoun, possessive and modifier.",
+  "minutes": 9,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Find the real subject",
+      "body": "Agreement questions hide the subject. In 'The list of new rules _______ posted on the wall', the subject is 'list', not 'rules'. So the verb is 'was', not 'were'.\n\nCross out phrases that start with of, with, along with or that, and the subject is easier to see."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: subject and verb",
+      "problem": "The collection of letters written by early settlers _______ now kept in the city museum.",
+      "steps": [
+        "Cross out 'of letters written by early settlers'.",
+        "What is left: The collection _______ now kept.",
+        "'Collection' is singular, so the verb is 'is'."
+      ],
+      "answer": "is"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a real practice question on this skill. Take your time."
+    },
+    {
+      "type": "text",
+      "title": "Tense, pronouns and possessives",
+      "body": "Tense: match the time frame the rest of the text uses. If the text tells a past event, stay in the past unless a clue word (now, today) shifts it.\n\nPronouns: 'it' and 'its' for a singular thing, 'they' and 'their' for plural. 'Its' is possessive; 'it's' means 'it is'.\n\nPossessives: one student's book, two students' books, the children's books.\n\nModifiers: a describing phrase at the start of a sentence must describe the word right after the comma. 'Walking to school, the rain started' says the rain was walking."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Cross out the extra phrase to find the subject.",
+        "Keep the tense the text is already using.",
+        "Its means belonging to it; it's means it is.",
+        "An opening describing phrase must sit next to the thing it describes."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

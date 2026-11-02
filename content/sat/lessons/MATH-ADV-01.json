@@ -1,0 +1,55 @@
+{
+  "lesson_id": "LESSON-MATH-ADV-01",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "MATH-ADV-01",
+  "title": "Equivalent expressions",
+  "summary": "Expand, factor and simplify expressions, including exponents and fractions, to rewrite them in a useful form.",
+  "minutes": 9,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Same value, different form",
+      "body": "Two expressions are equivalent if they give the same value for every x. The test often asks you to rewrite an expression or pick the equivalent form.\n\nMain tools: distribute, collect like terms, factor out a common factor, and use exponent rules: x^a · x^b = x^(a+b), (x^a)^b = x^(ab), x^(-a) = 1/x^a."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: expand and collect",
+      "problem": "Which expression is equivalent to (2x + 3)(x - 4) + 5x?",
+      "steps": [
+        "Expand: 2x·x + 2x·(-4) + 3·x + 3·(-4) = 2x^2 - 8x + 3x - 12.",
+        "Simplify: 2x^2 - 5x - 12.",
+        "Add 5x: 2x^2 - 12."
+      ],
+      "answer": "2x^2 - 12"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a real practice question on this skill. Take your time."
+    },
+    {
+      "type": "text",
+      "title": "Factoring patterns",
+      "body": "Difference of squares: a^2 - b^2 = (a - b)(a + b). So x^2 - 49 = (x - 7)(x + 7).\n\nPerfect square: (a + b)^2 = a^2 + 2ab + b^2. A common mistake is writing (x + 3)^2 as x^2 + 9; it is x^2 + 6x + 9.\n\nA quick check for any answer: put x = 2 into both the original and your answer. If they differ, something went wrong."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Distribute every term: (a + b)(c + d) has four products.",
+        "(x + 3)^2 is x^2 + 6x + 9, not x^2 + 9.",
+        "Multiply powers by adding exponents; raise a power by multiplying them.",
+        "Test by putting a small number in for x."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

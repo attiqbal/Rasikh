@@ -1,0 +1,56 @@
+{
+  "lesson_id": "LESSON-RW-EOI-02",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "RW-EOI-02",
+  "title": "Rhetorical synthesis (notes questions)",
+  "summary": "Use a student's notes to write a sentence that meets one specific goal.",
+  "minutes": 8,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "The goal is the whole question",
+      "body": "You get a list of notes and a goal, such as 'emphasise a difference between the two studies' or 'introduce the scientist to a new audience'. Every choice is accurate to the notes. Only one meets the goal.\n\nSo read the goal first and underline its key words. You barely need the notes until you check the final answer."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: meet the exact goal",
+      "problem": "Notes: Lake A is 40 metres deep. Lake B is 12 metres deep. Both lakes formed from glaciers. Goal: emphasise a difference between the two lakes.",
+      "steps": [
+        "The goal word is 'difference'.",
+        "A choice saying both lakes formed from glaciers states a similarity, so it fails.",
+        "A choice giving only Lake A's depth does not compare anything.",
+        "A choice saying Lake A, at 40 metres, is more than three times as deep as Lake B, at 12 metres, states a difference."
+      ],
+      "answer": "The choice comparing the two depths"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a real practice question on this skill. Take your time."
+    },
+    {
+      "type": "text",
+      "title": "Audience and purpose goals",
+      "body": "Some goals name an audience: 'for readers unfamiliar with the topic'. Those need a choice that explains or defines things, not one that assumes knowledge.\n\nOther goals name a purpose: 'present the study's aim and method'. Check that the choice includes both the aim and the method, not just one."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Read the goal first and underline its key words.",
+        "All choices are true to the notes; only one meets the goal.",
+        "Check every part of the goal is met.",
+        "Audience goals need explanation; comparison goals need two things compared."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

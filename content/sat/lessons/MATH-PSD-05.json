@@ -1,0 +1,55 @@
+{
+  "lesson_id": "LESSON-MATH-PSD-05",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "MATH-PSD-05",
+  "title": "Probability and conditional probability",
+  "summary": "Find probabilities from tables, including 'given that' questions where the denominator changes.",
+  "minutes": 8,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Favourable over total",
+      "body": "Probability = number of favourable outcomes / total number of outcomes.\n\nIn a two-way table, the key is choosing the right total. 'Given that' or 'of the' tells you to use only that row or column as the total."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: given that",
+      "problem": "A survey of 200 students: 90 play a sport. Of those 90, 36 also play an instrument. Of the 110 who do not play a sport, 44 play an instrument. If a student who plays an instrument is chosen at random, what is the probability they also play a sport?",
+      "steps": [
+        "'Given that they play an instrument': the total is everyone who plays an instrument, 36 + 44 = 80.",
+        "Of those, 36 play a sport.",
+        "Probability = 36 / 80 = 0.45."
+      ],
+      "answer": "0.45"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a real practice question on this skill. Take your time."
+    },
+    {
+      "type": "text",
+      "title": "Common traps",
+      "body": "Using the grand total (200) when the question restricts the group. Using the wrong row instead of the column. Reading 'of the sport players, what fraction play an instrument' (36/90) when the question asks the reverse (36/80).\n\nWrite the denominator in words before you calculate: 'out of all instrument players'."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Probability = favourable / total.",
+        "'Given that' shrinks the total to that group.",
+        "P(A given B) is usually not the same as P(B given A).",
+        "Name the denominator in words before calculating."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

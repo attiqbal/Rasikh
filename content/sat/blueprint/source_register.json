@@ -34,8 +34,29 @@
     {
       "source": "OpenStax math textbooks",
       "url": "https://openstax.org/",
-      "status": "unconfirmed",
-      "detail": "Licence not confirmed from the page fetched. Confirm exact licence and attribution wording before use; useful only as skill content for Math, not SAT-format items."
+      "status": "prohibited",
+      "detail": "Superseded by openstax-ncsa: CC BY-NC-SA, non-commercial."
+    },
+    {
+      "id": "public-domain-literature",
+      "source": "Public-domain literary texts (Project Gutenberg etexts, as packaged in the NLTK gutenberg corpus)",
+      "url": "https://www.gutenberg.org/policy/permission.html",
+      "status": "usable",
+      "detail": "Austen (d. 1817), Edgeworth (d. 1849), Melville (d. 1891), Chesterton (d. 1936): all in the public domain in the US and in life-plus-70 countries. Project Gutenberg states that for its public-domain items 'as you please' includes any commercial use. Rules: quote passages word for word and record the locator in source_text; do not use the Project Gutenberg name or trademark (commercial trademark use needs royalties); do not claim copyright in the passage; do not use modern editions, introductions or notes, which can carry their own copyright; check an author's death year before adding any new author. Questions, choices and explanations are original Examutor writing. Checked 2026-11-02."
+    },
+    {
+      "id": "openstax-ncsa",
+      "source": "OpenStax textbooks",
+      "url": "https://help.openstax.org/s/article/Commercial-use-under-the-Creative-Commons-License",
+      "status": "prohibited",
+      "detail": "Checked 2026-11-02: published under CC BY-NC-SA 4.0 ('not for commercial purposes', adaptations must be NC-SA). Examutor sells study plans, so do not use unless OpenStax gives written permission."
+    },
+    {
+      "id": "illustrative-mathematics-k12",
+      "source": "Illustrative Mathematics K-12 Math (first edition, 2019-2021)",
+      "url": "https://www.illustrativemathematics.org/terms-of-use",
+      "status": "candidate_not_used",
+      "detail": "Checked 2026-11-02: CC BY 4.0, commercial use allowed with attribution and no use of the IM name/marks. The newer v.360 edition is CC BY-NC and must not be used. Nothing imported yet; any use needs the attribution wording from the terms page."
     }
   ]
 }

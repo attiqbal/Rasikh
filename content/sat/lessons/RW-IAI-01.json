@@ -1,0 +1,56 @@
+{
+  "lesson_id": "LESSON-RW-IAI-01",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "RW-IAI-01",
+  "title": "Central ideas and details",
+  "summary": "Find what a short text is mostly about, and tell the main point apart from the details that support it.",
+  "minutes": 8,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Main idea versus detail",
+      "body": "Every short text has one job: to make a point. The main idea is that point in a sentence. Details are the facts, examples and descriptions the writer uses to support it.\n\nA quick test: if a sentence could be removed and the text would still make its point, it is a detail. If removing it leaves the reader asking 'so what?', it is the main idea."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: sum it up in your own words",
+      "problem": "A text describes how a town council planted trees along a busy road. It notes that summer temperatures on the road dropped by a few degrees, that more people began walking there, and that local shops reported more customers. Which choice best states the main idea?",
+      "steps": [
+        "Before looking at the choices, say the point in one line: the trees made the road cooler and busier with walkers and shoppers.",
+        "A choice about temperature alone is only one detail, so it is too narrow.",
+        "A choice about all city planning is too broad: the text is about one road.",
+        "Pick the choice that covers all the details without adding new claims."
+      ],
+      "answer": "Planting trees improved the road in several ways: cooler, more walkable and better for shops"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a real practice question on this skill. Take your time."
+    },
+    {
+      "type": "text",
+      "title": "The three wrong-answer shapes",
+      "body": "Wrong choices on main-idea questions usually fall into three shapes.\n\nToo narrow: true, but only one detail. Too broad: sounds important but goes beyond what the text covers. Off target: uses words from the text but says something it never says.\n\nWhen two choices both look right, prefer the one that a reader of the whole text would agree with, not one that needs an extra step of guessing."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Say the main idea in your own words before reading the choices.",
+        "The right answer covers the whole text, not one sentence of it.",
+        "Cross out choices that are too narrow, too broad or off target.",
+        "For a detail question, find the exact sentence that answers it and match it."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

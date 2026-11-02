@@ -1,0 +1,55 @@
+{
+  "lesson_id": "LESSON-MATH-GEO-03",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "MATH-GEO-03",
+  "title": "Right triangles and trigonometry",
+  "summary": "Use the Pythagorean theorem, special right triangles and sine, cosine and tangent.",
+  "minutes": 10,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Pythagoras and SOH CAH TOA",
+      "body": "In a right triangle with legs a and b and hypotenuse c: a^2 + b^2 = c^2.\n\nFor an acute angle θ: sin θ = opposite / hypotenuse, cos θ = adjacent / hypotenuse, tan θ = opposite / adjacent.\n\nSpecial triangles: 45-45-90 has sides x, x, x√2. 30-60-90 has sides x, x√3, 2x."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: find a side",
+      "problem": "A ladder 13 m long leans against a wall. Its foot is 5 m from the wall. How high up the wall does it reach?",
+      "steps": [
+        "The ladder is the hypotenuse: 5^2 + h^2 = 13^2.",
+        "25 + h^2 = 169, so h^2 = 144.",
+        "h = 12."
+      ],
+      "answer": "12 m"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a real practice question on this skill. Take your time."
+    },
+    {
+      "type": "text",
+      "title": "Complementary angles",
+      "body": "In a right triangle the two acute angles add to 90°. So sin of one equals cos of the other: sin x° = cos(90 - x)°.\n\nExample: if sin A = 0.6 in a right triangle, then cos B = 0.6 where B is the other acute angle."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "a^2 + b^2 = c^2, with c the hypotenuse.",
+        "SOH CAH TOA, from the angle's point of view.",
+        "Learn the 3-4-5, 5-12-13, 45-45-90 and 30-60-90 triangles.",
+        "sin x° = cos(90 - x)°."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

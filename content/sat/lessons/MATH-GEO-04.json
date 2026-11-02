@@ -1,0 +1,62 @@
+{
+  "lesson_id": "LESSON-MATH-GEO-04",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "MATH-GEO-04",
+  "title": "Circles",
+  "summary": "Work with arc length, sector area, radians and the equation of a circle.",
+  "minutes": 10,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Parts of a circle",
+      "body": "Circumference 2πr, area πr^2. An arc or sector is a fraction of the whole: the fraction is the central angle / 360° (or / 2π in radians).\n\nRadians: 180° = π radians. So 90° = π/2 and 60° = π/3."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: arc length",
+      "problem": "A circle has radius 6. Find the length of the arc cut off by a central angle of 120°.",
+      "steps": [
+        "Fraction of the circle: 120 / 360 = 1/3.",
+        "Circumference: 2π × 6 = 12π.",
+        "Arc length: 12π / 3 = 4π."
+      ],
+      "answer": "4π"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a real practice question on this skill. Take your time."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: equation of a circle",
+      "problem": "Find the center and radius of x^2 + y^2 - 6x + 4y - 12 = 0.",
+      "steps": [
+        "Group: (x^2 - 6x) + (y^2 + 4y) = 12.",
+        "Complete the squares: (x - 3)^2 - 9 + (y + 2)^2 - 4 = 12.",
+        "(x - 3)^2 + (y + 2)^2 = 25.",
+        "Center (3, -2), radius 5."
+      ],
+      "answer": "Center (3, -2), radius 5"
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "(x - h)^2 + (y - k)^2 = r^2 has center (h, k) and radius r.",
+        "Watch the signs: (y + 2)^2 means k = -2.",
+        "Arc and sector = (angle / 360°) × the whole.",
+        "180° = π radians."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

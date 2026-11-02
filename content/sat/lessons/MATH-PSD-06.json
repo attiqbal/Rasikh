@@ -1,0 +1,55 @@
+{
+  "lesson_id": "LESSON-MATH-PSD-06",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "MATH-PSD-06",
+  "title": "Inference from sample statistics and margin of error",
+  "summary": "Draw conclusions about a population from a random sample and read a margin of error correctly.",
+  "minutes": 8,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "From a sample to a population",
+      "body": "If a sample is chosen at random from a population, its results can be used to estimate the whole population. If 30% of a random sample of 400 voters in a city support a plan, about 30% of all voters in that city probably do.\n\nA sample only represents the group it was drawn from. A survey of one school's students says nothing reliable about all students in the country."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: scale up an estimate",
+      "problem": "A random sample of 250 of a town's 12,000 households found that 40 own an electric car. Estimate the number of households in the town that own one.",
+      "steps": [
+        "Sample proportion: 40 / 250 = 0.16.",
+        "Scale up: 0.16 × 12,000 = 1,920.",
+        "This is an estimate, not an exact count."
+      ],
+      "answer": "About 1,920 households"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a real practice question on this skill. Take your time."
+    },
+    {
+      "type": "text",
+      "title": "Margin of error",
+      "body": "A result of 52% with a margin of error of 3% means the true value is plausibly between 49% and 55%. It does not mean the value is certainly in that range, and it does not mean 52% is exact.\n\nLarger random samples give smaller margins of error. A biased sample is not fixed by making it bigger."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Random samples let you generalise to the population they came from.",
+        "Estimate = sample proportion × population size.",
+        "Estimate ± margin of error gives a plausible range.",
+        "Bigger random samples shrink the margin of error."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

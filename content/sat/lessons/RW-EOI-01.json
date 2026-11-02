@@ -1,0 +1,56 @@
+{
+  "lesson_id": "LESSON-RW-EOI-01",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "RW-EOI-01",
+  "title": "Transitions",
+  "summary": "Pick the linking word or phrase that shows the real relationship between two ideas.",
+  "minutes": 7,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Name the relationship, then the word",
+      "body": "Read the sentence before the blank and the sentence after it. Ask how they relate. Then pick the word that names that relationship.\n\nThe main families: adding (also, furthermore), contrast (however, nevertheless), cause and result (therefore, as a result), example (for instance), sequence (then, finally), and similarity (similarly, likewise)."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: result or contrast?",
+      "problem": "The bridge was closed for repairs for three months. _______, traffic on the nearby ferry doubled.",
+      "steps": [
+        "The first sentence gives a cause: the bridge closed.",
+        "The second gives what happened because of it: more people took the ferry.",
+        "That is cause and result, so 'As a result' fits.",
+        "'However' would suggest a surprise, and 'For example' would need the second sentence to be an instance of the first."
+      ],
+      "answer": "As a result"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a real practice question on this skill. Take your time."
+    },
+    {
+      "type": "text",
+      "title": "Watch the trap pairs",
+      "body": "Two contrast words are not always interchangeable. 'However' shows a simple contrast. 'Nevertheless' means 'in spite of that'. 'Instead' means one thing replaced another.\n\nSimilarly, 'therefore' is a logical conclusion, while 'then' is just time order. Read the two ideas aloud with your choice between them and listen for whether it makes sense."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Ignore the choices until you have named the relationship.",
+        "Contrast, result, addition, example, sequence and similarity are the main families.",
+        "Within a family, check the exact shade of meaning.",
+        "Read the two sentences with the word between them to test it."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}
