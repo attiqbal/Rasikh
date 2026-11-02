@@ -1,0 +1,55 @@
+{
+  "lesson_id": "LESSON-MATH-PSD-04",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "MATH-PSD-04",
+  "title": "Two-variable data: models and scatterplots",
+  "summary": "Read a scatterplot and its line of best fit, and interpret slope and predictions in context.",
+  "minutes": 8,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "The line of best fit",
+      "body": "A scatterplot shows pairs of values. A line of best fit runs through the middle of the points. Its slope is the predicted change in y for each 1-unit increase in x.\n\nPositive association: as x increases, y tends to increase. Negative: y tends to decrease. A curved pattern may suggest an exponential or quadratic model."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: interpret the model",
+      "problem": "A line of best fit for hours studied (x) and quiz score (y) is y = 4.5x + 52. What does 4.5 mean, and what score does the model predict for 6 hours?",
+      "steps": [
+        "4.5 is the slope: for each extra hour studied, the predicted score rises by 4.5 points.",
+        "Prediction for 6 hours: 4.5(6) + 52 = 27 + 52 = 79.",
+        "'Predicted' matters: a real student might score above or below the line."
+      ],
+      "answer": "Each extra hour adds about 4.5 points; predicted score 79"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a real practice question on this skill. Take your time."
+    },
+    {
+      "type": "text",
+      "title": "Residuals and limits",
+      "body": "A residual is actual minus predicted. A point above the line has a positive residual.\n\nDo not trust predictions far outside the data range, and remember that association does not show that one thing causes the other."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Slope: predicted change in y per 1 unit of x, in context.",
+        "Plug x into the model for a prediction.",
+        "Residual = actual - predicted.",
+        "A scatterplot shows association, not cause."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

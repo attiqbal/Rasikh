@@ -1,0 +1,54 @@
+{
+  "lesson_id": "LESSON-MATH-GEO-01",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "MATH-GEO-01",
+  "title": "Area and volume",
+  "summary": "Use area and volume formulas, and see how scaling a length changes area and volume.",
+  "minutes": 8,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Use the reference sheet, but know the ideas",
+      "body": "Formulas you will use: rectangle area lw, triangle ½bh, circle πr^2, box volume lwh, cylinder πr^2h, cone ⅓πr^2h, sphere (4/3)πr^3.\n\nMany questions combine shapes: find each piece and add or subtract."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a cylinder",
+      "problem": "A cylindrical tank has radius 3 m and height 10 m. What is its volume, in cubic metres?",
+      "steps": [
+        "V = πr^2h = π × 9 × 10.",
+        "V = 90π, about 282.7 cubic metres."
+      ],
+      "answer": "90π cubic metres"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a real practice question on this skill. Take your time."
+    },
+    {
+      "type": "text",
+      "title": "Scaling",
+      "body": "If every length is multiplied by k, area is multiplied by k^2 and volume by k^3.\n\nExample: doubling the radius of a sphere multiplies its volume by 8, not 2."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Break complex shapes into simple ones.",
+        "Square units for area, cubic units for volume.",
+        "Scale lengths by k: area × k^2, volume × k^3.",
+        "Keep π in the answer unless the choices are decimals."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

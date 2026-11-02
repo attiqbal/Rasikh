@@ -1,0 +1,50 @@
+{
+  "lesson_id": "LESSON-MATH-PSD-07",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "MATH-PSD-07",
+  "title": "Evaluating statistical claims",
+  "summary": "Judge what a study can and cannot show: random sampling, random assignment and cause.",
+  "minutes": 7,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Two kinds of random",
+      "body": "Random sampling (choosing who is in the study at random from a population) lets you generalise results to that population.\n\nRandom assignment (randomly putting participants into treatment groups) lets you conclude cause and effect. An observational study with no random assignment can show association only."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: what can we conclude?",
+      "problem": "Researchers asked volunteers whether they drink tea and measured their sleep. Tea drinkers slept less on average. Can we conclude tea causes less sleep?",
+      "steps": [
+        "The participants were volunteers, not a random sample, so results may not apply to everyone.",
+        "Nobody was randomly assigned to drink tea, so this is observational.",
+        "We can say there is an association among these volunteers, not that tea causes less sleep."
+      ],
+      "answer": "No; only an association among the volunteers studied"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a real practice question on this skill. Take your time."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Random sampling lets you generalise to the population sampled.",
+        "Random assignment lets you claim cause and effect.",
+        "Without random assignment: association only.",
+        "Volunteers and convenience samples limit who the results apply to."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

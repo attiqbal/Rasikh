@@ -1,0 +1,55 @@
+{
+  "lesson_id": "LESSON-RW-CAS-01",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "RW-CAS-01",
+  "title": "Words in context",
+  "summary": "Choose the word that fits both the meaning and the tone of the sentence it completes.",
+  "minutes": 7,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Predict before you look",
+      "body": "Cover the choices. Read the sentence and fill the blank with your own simple word. Then pick the choice closest to your word.\n\nThe clues are almost always nearby: a contrast word (but, although), a cause (because, so) or a description that restates the missing idea."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: use the contrast",
+      "problem": "Although the scientist's early results were _______, later experiments confirmed her theory beyond doubt.",
+      "steps": [
+        "'Although' sets up a contrast with 'confirmed beyond doubt'.",
+        "So the early results must have been unclear or uncertain.",
+        "A word like 'inconclusive' fits. A word like 'impressive' does not contrast. A word like 'false' is too strong, since the theory turned out right."
+      ],
+      "answer": "inconclusive"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a real practice question on this skill. Take your time."
+    },
+    {
+      "type": "text",
+      "title": "Common meaning versus meaning here",
+      "body": "Some questions ask what a familiar word means in this sentence. A word like 'sharp' can mean pointed, clever, sudden or harsh. Replace the word with each choice and read the sentence again; only one keeps the meaning.\n\nPrecision matters too. 'Big' and 'enormous' are close, but if the text says the change was slight, neither fits."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Predict your own word before reading the choices.",
+        "Look for contrast and cause words near the blank.",
+        "Plug each choice back into the sentence.",
+        "Match the strength and tone, not just the general meaning."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

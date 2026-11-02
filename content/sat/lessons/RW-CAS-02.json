@@ -1,0 +1,56 @@
+{
+  "lesson_id": "LESSON-RW-CAS-02",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "RW-CAS-02",
+  "title": "Text structure and purpose",
+  "summary": "Say what a text, or one sentence in it, is doing: describing, arguing, contrasting, giving an example or raising a problem.",
+  "minutes": 8,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Describe the job, not the topic",
+      "body": "A purpose question asks why the writer wrote the text or a sentence. The answer is a verb: to describe, to explain, to argue, to contrast, to question, to illustrate.\n\nMany wrong choices name the right topic with the wrong verb. A text about volcanoes might describe one, argue about one or challenge an old theory about one."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: the role of one sentence",
+      "problem": "A text: Many people assume octopuses are solitary. Divers recently filmed dozens of octopuses sharing dens in one bay. The finding suggests some species are more social than expected. What is the function of the first sentence?",
+      "steps": [
+        "Ask what the rest of the text does with the first sentence. It challenges it.",
+        "So the first sentence sets up a common belief that the rest of the text questions.",
+        "A choice saying it 'presents the main finding' is wrong: the finding comes second.",
+        "A choice saying it 'gives evidence for the conclusion' is wrong: it is the view being challenged."
+      ],
+      "answer": "It presents a common assumption that the rest of the text calls into question"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a real practice question on this skill. Take your time."
+    },
+    {
+      "type": "text",
+      "title": "Map the text in three words",
+      "body": "Before reading the choices, label each sentence with a short tag: claim, example, contrast, result, question. Then the overall structure is easy to see, for example 'old view, new finding, conclusion'.\n\nMatch the choice to your map. If a choice mentions something your map does not have, such as a solution or a comparison of two studies, cross it out."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "The answer is a verb: what the writer is doing.",
+        "Tag each sentence: claim, example, contrast, result.",
+        "For one sentence, ask how the rest of the text uses it.",
+        "Right topic with the wrong verb is the most common trap."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

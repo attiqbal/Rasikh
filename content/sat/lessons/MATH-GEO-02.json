@@ -1,0 +1,55 @@
+{
+  "lesson_id": "LESSON-MATH-GEO-02",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "MATH-GEO-02",
+  "title": "Lines, angles and triangles",
+  "summary": "Use angle rules, parallel lines and similar triangles to find missing angles and lengths.",
+  "minutes": 9,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Angle facts",
+      "body": "Angles on a straight line add to 180°. Angles around a point add to 360°. A triangle's angles add to 180°. Vertical angles are equal.\n\nWhen a line crosses two parallel lines, corresponding angles are equal, alternate interior angles are equal, and co-interior (same-side) angles add to 180°."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: similar triangles",
+      "problem": "Triangle ABC is similar to triangle DEF, with AB = 6, BC = 8 and DE = 9. Find EF.",
+      "steps": [
+        "Similar triangles have sides in the same ratio.",
+        "Scale factor from ABC to DEF: 9 / 6 = 1.5.",
+        "EF = 8 × 1.5 = 12."
+      ],
+      "answer": "EF = 12"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a real practice question on this skill. Take your time."
+    },
+    {
+      "type": "text",
+      "title": "When are triangles similar?",
+      "body": "Two triangles are similar if two pairs of angles are equal. A line drawn parallel to one side of a triangle cuts off a smaller similar triangle.\n\nSimilar triangles have equal angles and proportional sides; congruent triangles are the same size as well."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Triangle angles sum to 180°; a straight line is 180°.",
+        "Parallel lines: corresponding and alternate angles are equal.",
+        "Similar triangles: match corresponding sides, then use one scale factor.",
+        "Mark what you know on the figure before calculating."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

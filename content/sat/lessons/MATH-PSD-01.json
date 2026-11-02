@@ -1,0 +1,55 @@
+{
+  "lesson_id": "LESSON-MATH-PSD-01",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "MATH-PSD-01",
+  "title": "Ratios, rates, proportions and units",
+  "summary": "Set up proportions, convert units step by step, and keep track of what each number means.",
+  "minutes": 8,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Keep the units in the calculation",
+      "body": "Write units next to every number and treat them like factors that cancel. To convert 90 km per hour to metres per second: 90 km/h × 1000 m/km ÷ 3600 s/h = 25 m/s.\n\nA proportion says two ratios are equal: 3/4 = x/20. Cross-multiply: 4x = 60, x = 15."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a recipe",
+      "problem": "A recipe uses 3 cups of flour for 24 cookies. How much flour is needed for 40 cookies?",
+      "steps": [
+        "Set up a proportion with the same units on the same level: 3/24 = f/40.",
+        "Cross-multiply: 24f = 120.",
+        "f = 5."
+      ],
+      "answer": "5 cups"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a real practice question on this skill. Take your time."
+    },
+    {
+      "type": "text",
+      "title": "Rates and unit rates",
+      "body": "A unit rate is the amount per one unit: 150 km in 2.5 hours is 60 km per hour. Comparing unit rates is the cleanest way to decide which deal is better or which car is faster.\n\nWatch for questions that ask for the rate in different units from the ones given, such as minutes instead of hours."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Write units on every number and cancel them.",
+        "Keep like units on the same level of a proportion.",
+        "Find the unit rate to compare.",
+        "Check which unit the answer must be in."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

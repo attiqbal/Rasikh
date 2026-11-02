@@ -1,0 +1,56 @@
+{
+  "lesson_id": "LESSON-RW-CAS-03",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "RW-CAS-03",
+  "title": "Cross-text connections",
+  "summary": "Compare two short texts on the same topic and predict how one author would respond to the other.",
+  "minutes": 9,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Find each author's main point first",
+      "body": "Two short texts share a topic but usually not a view. Before reading the question, write a few words for each: what does Text 1 claim, and what does Text 2 claim?\n\nThen find the relationship. Does Text 2 agree, disagree, add a condition, or offer a different explanation?"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: how would the author respond?",
+      "problem": "Text 1: A historian argues that a city grew because of its port. Text 2: Another historian notes that the city grew fastest after a railway arrived, decades after the port opened. How would the author of Text 2 most likely respond to Text 1?",
+      "steps": [
+        "Text 1 main point: the port caused the growth.",
+        "Text 2 main point: the fastest growth came with the railway.",
+        "So Text 2's author would say the port was not the main cause, or not the only one.",
+        "A choice saying Text 2's author would reject that the port mattered at all is too strong: Text 2 only says the railway mattered more."
+      ],
+      "answer": "By arguing that the railway, not the port alone, best explains the city's growth"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a real practice question on this skill. Take your time."
+    },
+    {
+      "type": "text",
+      "title": "Strength matters",
+      "body": "Disagreement comes in sizes. 'Completely wrong' is rare; 'incomplete' or 'overstated' is common. Choose the choice that matches how strongly the second text actually pushes back.\n\nAlso check direction: the question may ask how Text 1's author would respond to Text 2. Keep the names straight."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Summarise each text in a few words before reading the choices.",
+        "Name the relationship: agree, disagree, qualify or add.",
+        "Match the strength of the disagreement.",
+        "Check which author is responding to which."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "lesson_id": "LESSON-MATH-ALG-05",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "MATH-ALG-05",
+  "title": "Linear inequalities",
+  "summary": "Solve and write inequalities, and remember to flip the sign when you multiply or divide by a negative.",
+  "minutes": 8,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Like equations, with one twist",
+      "body": "Solve an inequality exactly like an equation, with one extra rule: when you multiply or divide both sides by a negative number, flip the inequality sign.\n\nExample: -2x > 8. Divide by -2 and flip: x < -4. Check with x = -5: -2(-5) = 10, which is greater than 8. Correct."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a budget",
+      "problem": "A student has $50 and spends $8 on a ticket. Snacks cost $3 each. What is the greatest number of snacks the student can buy?",
+      "steps": [
+        "Write it: 8 + 3s ≤ 50.",
+        "Subtract 8: 3s ≤ 42.",
+        "Divide by 3: s ≤ 14.",
+        "The greatest whole number of snacks is 14. Check: 8 + 3(14) = 50, exactly the budget."
+      ],
+      "answer": "14 snacks"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a real practice question on this skill. Take your time."
+    },
+    {
+      "type": "text",
+      "title": "Words to symbols",
+      "body": "At least means ≥. At most and no more than mean ≤. More than means >. Fewer than means <.\n\nFor a graph of y > 2x + 1, the boundary line is dashed (points on it are not included) and the region above it is shaded. For ≥ the line is solid."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Flip the sign when multiplying or dividing by a negative.",
+        "At least is ≥; at most is ≤.",
+        "In word problems, check whether the answer must be a whole number.",
+        "Dashed line for < or >, solid line for ≤ or ≥."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

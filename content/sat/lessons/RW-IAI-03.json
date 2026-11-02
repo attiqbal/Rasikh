@@ -1,0 +1,56 @@
+{
+  "lesson_id": "LESSON-RW-IAI-03",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "RW-IAI-03",
+  "title": "Command of evidence: quantitative",
+  "summary": "Read a table or graph closely enough to pick the choice that uses the data correctly to finish a claim.",
+  "minutes": 9,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Read the text first, then the graphic",
+      "body": "These questions pair a short text with a table or graph. The text tells you what claim is being made. The graphic holds the numbers.\n\nRead the text first and note what it wants to show. Then read the title, the labels and the units of the graphic before looking at any numbers."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: the right comparison",
+      "problem": "A student claims that recycling at her school increased between 2021 and 2024. A table shows the tonnes recycled: 2021, 12; 2022, 15; 2023, 14; 2024, 18. Which choice most effectively uses the data to support the claim?",
+      "steps": [
+        "Check each choice for accuracy first. 'Recycling rose every year' is false: it fell from 15 in 2022 to 14 in 2023.",
+        "'Recycling fell from 2022 to 2023' is accurate, but it does not support a claim about an increase.",
+        "'The school recycled 18 tonnes in 2024' is accurate but gives no comparison, so it cannot show an increase.",
+        "'Recycling rose from 12 tonnes in 2021 to 18 tonnes in 2024' is accurate and shows the increase the claim describes."
+      ],
+      "answer": "Recycling rose from 12 tonnes in 2021 to 18 tonnes in 2024"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a real practice question on this skill. Take your time."
+    },
+    {
+      "type": "text",
+      "title": "Two checks for every choice",
+      "body": "Every choice must pass two checks. Is it accurate? Every number and comparison must match the graphic. Is it relevant? It must help the claim in the text, not just describe the data.\n\nWatch for the wrong row or column, a comparison in the wrong direction, and words like 'all', 'every' or 'only' that the data does not back up."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Read the text's claim first, then the title, labels and units.",
+        "A choice must be accurate and must support the claim.",
+        "Check the direction of every comparison.",
+        "Be wary of 'every', 'all' and 'only'."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

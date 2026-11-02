@@ -1,0 +1,55 @@
+{
+  "lesson_id": "LESSON-MATH-ADV-03",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "MATH-ADV-03",
+  "title": "Nonlinear functions",
+  "summary": "Read quadratic and exponential functions: vertex, roots, growth factor and what each number means in context.",
+  "minutes": 10,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Quadratics: three useful forms",
+      "body": "Standard form y = ax^2 + bx + c: c is the y-intercept. Factored form y = a(x - r)(x - s): r and s are the x-intercepts. Vertex form y = a(x - h)^2 + k: the vertex is (h, k).\n\nIf a is positive the parabola opens up and the vertex is a minimum; if negative, it opens down and the vertex is a maximum."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a ball's height",
+      "problem": "The height of a ball is h(t) = -5(t - 2)^2 + 25 metres after t seconds. What is the greatest height, and when does it hit the ground?",
+      "steps": [
+        "Vertex form: the vertex is (2, 25), and a = -5 is negative, so 25 m at t = 2 is the greatest height.",
+        "It hits the ground when h = 0: -5(t - 2)^2 + 25 = 0, so (t - 2)^2 = 5.",
+        "t - 2 = √5 (the positive root, since time goes forward), so t = 2 + √5, about 4.24 seconds."
+      ],
+      "answer": "Greatest height 25 m; it lands after about 4.24 seconds"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a real practice question on this skill. Take your time."
+    },
+    {
+      "type": "text",
+      "title": "Exponential growth and decay",
+      "body": "f(t) = a · b^t. The starting value is a. Each step multiplies by b. If b > 1 it grows by (b - 1) as a percent; if 0 < b < 1 it shrinks by (1 - b).\n\nExample: 500(1.04)^t grows 4% each year from 500. 800(0.9)^t loses 10% each step. Linear functions add the same amount each step; exponential functions multiply by the same factor."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Vertex form shows the maximum or minimum directly.",
+        "Factored form shows the x-intercepts.",
+        "In a·b^t, a is the start and b is the growth factor.",
+        "Linear adds a constant amount; exponential multiplies by a constant factor."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}
