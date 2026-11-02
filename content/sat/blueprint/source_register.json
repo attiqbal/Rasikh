@@ -36,6 +36,14 @@
       "url": "https://openstax.org/",
       "status": "unconfirmed",
       "detail": "Licence not confirmed from the page fetched. Confirm exact licence and attribution wording before use; useful only as skill content for Math, not SAT-format items."
+    },
+    {
+      "id": "public-domain-literature",
+      "source": "Public-domain novels and stories (Project Gutenberg texts)",
+      "url": "https://www.gutenberg.org/policy/permission.html",
+      "status": "usable",
+      "licence": "Public domain. Works used were published 1811-1914 by authors who died before 1940 (Austen, Melville, Chesterton), so they are public domain in the US and in life-plus-70 countries. Project Gutenberg's permission page states that quotes need no permission, including for commercial products. We do not use the Project Gutenberg name or trademark.",
+      "detail": "Used only for short word-for-word excerpts and quotations inside Reading and Writing items. Claims, stems, other options and explanations are original. Each item records license_source = this id and names the work in copyright_declaration. Excerpts were checked word for word against the Gutenberg text when written (see scripts/bank/rw_pd.py). Added 2026-11-02."
     }
   ]
 }

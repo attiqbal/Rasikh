@@ -41,6 +41,13 @@ def test_structure_matches_verified_totals() -> None:
 
 def test_no_unlicensed_source_is_usable() -> None:
     reg = load("source_register.json")["sources"]
-    allowed = {"reference_only", "blocked_pending_provenance", "prohibited", "unconfirmed"}
+    allowed = {
+        "usable", "reference_only", "blocked_pending_provenance", "prohibited", "unconfirmed",
+    }
     assert {r["status"] for r in reg} <= allowed
-    assert "usable" not in {r["status"] for r in reg}
+    # A source becomes usable only with an id items can cite and its licence recorded.
+    for r in reg:
+        if r["status"] == "usable":
+            assert r.get("id") and r.get("licence") and r.get("url"), r["source"]
+    # Only public-domain text is usable so far; anything else needs a licence review first.
+    assert {r["id"] for r in reg if r["status"] == "usable"} == {"public-domain-literature"}
