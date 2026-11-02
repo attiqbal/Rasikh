@@ -44,7 +44,7 @@ export function Choices({
   onEliminate?: (letter: string) => void;
 }) {
   return (
-    <ul className="flex flex-col gap-2" role="radiogroup" aria-label="Answer choices">
+    <div className="flex flex-col gap-2" role="radiogroup" aria-label="Answer choices">
       {options.map((text, i) => {
         const letter = "ABCD"[i];
         const picked = value === letter;
@@ -52,7 +52,7 @@ export function Choices({
         const isRight = correct === letter;
         const marker = correct ? (isRight ? "Correct answer" : picked ? "Your answer" : "") : "";
         return (
-          <li key={letter} className="flex items-stretch gap-2">
+          <div key={letter} className="flex items-stretch gap-2">
             <button
               role="radio"
               aria-checked={picked}
@@ -78,10 +78,10 @@ export function Choices({
                 {crossed ? "↺" : "✕"}
               </button>
             )}
-          </li>
+          </div>
         );
       })}
-    </ul>
+    </div>
   );
 }
 

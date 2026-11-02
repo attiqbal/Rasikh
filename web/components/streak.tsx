@@ -78,6 +78,7 @@ export function DailyCard({ studentId }: { studentId: string }) {
         {p.week.map((d) => (
           <li key={d.date} className="flex flex-col items-center gap-1 text-xs text-muted-foreground">
             <span
+              role="img"
               className={`grid size-8 place-items-center rounded-full border-2 ${d.active ? "border-primary bg-primary text-primary-foreground" : "border-dashed border-border"}`}
               aria-label={`${d.date}: ${d.active ? "practised" : "no practice"}`}
             >

@@ -1,0 +1,25 @@
+{
+  "cookies": [
+    {
+      "name": "examutor_session",
+      "value": "q2p-oiDmHuMRSCm4r36lHD8ypOBqWT2UZxOJW0ibrkU",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1796172282.059466,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "http://localhost:3000",
+      "localStorage": [
+        {
+          "name": "examutor.csrf",
+          "value": "m_mGGKG25ey21RIJYRefr5EQBmojyVKqOqDuPNoH3o4"
+        }
+      ]
+    }
+  ]
+}
