@@ -12,7 +12,7 @@ The 6-month Mastery plan schedules about 2,000 to 2,500 practice questions, 5 mo
 
 This is one student. Different students may overlap, so the targets are a minimum, not a ceiling. Mock forms do not yet exclude items a student has seen in practice; the planner should do that once plans are built.
 
-## 2. Counts and gaps (draft items, after batch 1 below)
+## 2. Counts and gaps (draft items, after batches 1 and 2 below)
 
 "Hard" = author difficulty 6 or 7 on the 1 to 7 band scale.
 
@@ -20,9 +20,9 @@ This is one student. Different students may overlap, so the targets are a minimu
 | --- | --- | ---: | ---: | ---: | ---: |
 | RW-CAS-01 | Words in context | 86 | 0 | 178 | 92 |
 | RW-CAS-02 | Text structure and purpose | 71 | 19 | 142 | 71 |
-| RW-CAS-03 | Cross-text connections | 24 | 2 | 68 | 44 |
+| RW-CAS-03 | Cross-text connections | 64 | 17 | 68 | 4 |
 | RW-EOI-01 | Transitions | 95 | 4 | 152 | 57 |
-| RW-EOI-02 | Rhetorical synthesis | 36 | 9 | 152 | 116 |
+| RW-EOI-02 | Rhetorical synthesis | 77 | 25 | 152 | 75 |
 | RW-IAI-01 | Central ideas and details | 39 | 6 | 104 | 65 |
 | RW-IAI-02 | Command of evidence: textual | 65 | 21 | 113 | 48 |
 | RW-IAI-03 | Command of evidence: quantitative | 52 | 5 | 105 | 53 |
@@ -49,7 +49,7 @@ This is one student. Different students may overlap, so the targets are a minimu
 | MATH-PSD-06 | Inference from samples, margin of error | 35 | 0 | 64 | 29 |
 | MATH-PSD-07 | Evaluating statistical claims | 35 | 0 | 64 | 29 |
 
-**Totals:** R&W needs about 755 more items; Math about 113.
+**Totals:** R&W needs about 674 more items; Math about 113.
 
 ## 3. What this means
 
@@ -69,7 +69,7 @@ This is one student. Different students may overlap, so the targets are a minimu
 | Batch | Skills | Items | Status |
 | --- | --- | ---: | --- |
 | 1 | Textual evidence (+40: 10 literary quotation, 30 finding incl. 10 "weaken"), Text structure and purpose (+40: 13 literary excerpt, 27 informational) | 80 | this PR |
-| 2 | Rhetorical synthesis (+40), Cross-text connections (+40) | 80 | next |
+| 2 | Rhetorical synthesis (+41), Cross-text connections (+40) | 81 | this PR |
 | 3 | Central ideas (+40, literary heavy), Inferences (+40) | 80 | |
 | 4 | Words in context (+40, half hard), Boundaries and Form (+40, hard) | 80 | |
 | 5 | Quantitative evidence (+40, generated tables with predicate-checked keys), Transitions (+40) | 80 | |

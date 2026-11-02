@@ -26,6 +26,8 @@ STANDARD_PROMPTS = [
     r"while researching a topic, a student has taken the following notes",
     r"which finding, if true, would most directly (support|weaken)",
     r"which quotation from [^?]* most effectively illustrates the claim",
+    r"based on the texts, how would the author of text 2 most likely respond to [^?]*",
+    r"which choice best describes the relationship between the two texts",
     r"based on the texts, how would the author of text 2 most likely view",
     r"the student wants to (emphasize|present|introduce|explain|highlight|contrast|announce)",
 ]

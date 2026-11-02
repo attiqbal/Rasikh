@@ -7500,6 +7500,1646 @@
     "B": "det",
     "C": "ovr"
    }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0201",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim made by the author of Text 1?",
+   "correct_answer": "C",
+   "explanation": "Pires accepts the flat average but shows it hides a drop for poorer students, so 'no academic harm' overstates the case.",
+   "options": [
+    "A) By agreeing that the four-day week does no academic harm, since the average scores in the two kinds of districts were the same.",
+    "B) By arguing that the four-day week does not actually save districts money, because many families pay for programs on the fifth day.",
+    "C) By arguing that the overall average conceals harm to some students, so the claim that the shorter week does no harm is too broad.",
+    "D) By suggesting that the Orrin study measured test scores incorrectly, since it looked at districts rather than at single schools."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "B": "Not supported by anything stated in the text.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nMany people assume that the four-day school week, adopted by some rural districts, harms learning. But a study of districts in the state of Orrin found that test scores in four-day districts were no lower than in five-day districts. The shorter week, it seems, does no academic harm and saves districts money on buses and heating.\n\nText 2\nResearcher Ana Pires examined the same Orrin districts more closely. She found that scores held steady for students from families who could pay for programs on the fifth day, but fell for students whose families could not. An average that stays flat, she warns, can hide a loss for the students with the fewest options.",
+   "distractor_traps": {
+    "A": "opp",
+    "B": "unsup",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0202",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the account of Vellan's abandonment in Text 1?",
+   "correct_answer": "B",
+   "explanation": "Text 2 accepts the flood damage but uses the upper town to show residents stayed until about 1400.",
+   "options": [
+    "A) By arguing that no flood ever reached Vellan, since the upper town shows no sign of flood damage at all.",
+    "B) By granting the flood damage but arguing that people kept living in Vellan for decades afterward.",
+    "C) By agreeing that Vellan was abandoned almost overnight, since trade with nearby villages ended in 1342.",
+    "D) By suggesting that the coins found in the lower town were dated incorrectly by the scholars who studied them."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "C": "Reverses a relationship stated in the text.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nFor years, scholars believed that the medieval town of Vellan was abandoned suddenly after a flood in 1342. Flood deposits cover the lower town, and no coins dated after 1342 have been found there. The flood, in this account, ended life in Vellan almost overnight.\n\nText 2\nExcavations in Vellan's upper town, above the flood line, tell a slower story. Houses there were rebuilt and repaired until about 1400, and pottery shows that trade with nearby villages continued for decades. The flood clearly damaged the lower town, but residents seem to have moved uphill rather than leaving.",
+   "distractor_traps": {
+    "A": "opp",
+    "C": "rev",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0203",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, which choice best describes how the information in Text 2 relates to the claim in Text 1?",
+   "correct_answer": "D",
+   "explanation": "Grades predict first-year ratings (partial support) but not later ones (a limit).",
+   "options": [
+    "A) It supports the claim by showing that grades predict how well workers are rated throughout their careers at the company.",
+    "B) It contradicts the claim by showing that grades never predicted how well workers were rated, even in their first year.",
+    "C) It is unrelated to the claim, since it describes how often workers ask colleagues for feedback rather than their grades.",
+    "D) It qualifies the claim by showing that grades predict performance at first but lose their value after a few years."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "B": "Overstates what the text supports.",
+    "C": "Not connected to the text or the question."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nHiring managers often say that a candidate's grades are the best sign of how well that person will do on the job. Grades, the argument goes, measure both ability and effort, and they are easy to compare across schools.\n\nText 2\nA study of 4,000 workers at the Calder Group found that college grades predicted job ratings in a worker's first year, but not after the third year. By then, ratings were better predicted by how often workers asked colleagues for feedback. Grades, the authors conclude, tell an employer less over time.",
+   "distractor_traps": {
+    "A": "opp",
+    "B": "ovr",
+    "C": "irr"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0204",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best describes the relationship between the two texts?",
+   "correct_answer": "D",
+   "explanation": "Letters showing a circle of painters and their advice challenge the 'loner' picture.",
+   "options": [
+    "A) Text 2 gives further examples that support the picture of Brandt presented in Text 1.",
+    "B) Text 2 describes the subjects of Brandt's paintings in more detail than Text 1 does.",
+    "C) Text 2 explains why Brandt moved to her mountain studio, which Text 1 does not mention.",
+    "D) Text 2 uses new evidence to challenge the picture of Brandt presented in Text 1."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "B": "A true detail from the text, but not what the question asks for.",
+    "C": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nThe painter Ilse Brandt is usually described as a loner who worked in isolation in her mountain studio. Her landscapes, with their empty valleys and single trees, seem to confirm this picture of an artist who wanted nothing to do with other people.\n\nText 2\nBrandt's letters, published last year, show a different side. She wrote weekly to a circle of six painters, sent them sketches for comment, and changed several paintings after their advice. The empty landscapes, it turns out, were shaped by a lively conversation.",
+   "distractor_traps": {
+    "A": "opp",
+    "B": "det",
+    "C": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0205",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim made by the author of Text 1?",
+   "correct_answer": "A",
+   "explanation": "In Marrow, new rooftop power displaced solar-farm power, so 'every home reduces emissions' does not hold everywhere.",
+   "options": [
+    "A) By arguing that rooftop panels do not always reduce emissions, because in some places they replace power that is already clean.",
+    "B) By agreeing that each rooftop panel reduces emissions, since every panel produces electricity during the sunny middle of the day.",
+    "C) By arguing that rooftop panels increase emissions, since engineers in Marrow had to burn more gas to balance the grid.",
+    "D) By suggesting that large solar farms are less efficient than rooftop panels at producing electricity on sunny afternoons."
+   ],
+   "distractor_rationales": {
+    "B": "Means the opposite of what the context requires.",
+    "C": "Not supported by anything stated in the text.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nSupporters of rooftop solar panels argue that every home that installs them reduces a city's carbon emissions. Each panel, after all, produces electricity that would otherwise come from the city's coal and gas plants.\n\nText 2\nIn the city of Marrow, most electricity at midday already comes from a large solar farm, and on sunny afternoons the grid has more solar power than it can use. Engineers there found that new rooftop panels mostly displaced power from the solar farm, not from fossil fuel plants. Where and when panels produce power, they note, decides what they replace.",
+   "distractor_traps": {
+    "B": "opp",
+    "C": "unsup",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0206",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the view of word learning described in Text 1?",
+   "correct_answer": "A",
+   "explanation": "Adeyemi found most new words came from overheard talk, contradicting the 'direct teaching' view.",
+   "options": [
+    "A) By arguing that overheard conversation, not direct labeling, explains most of the words that toddlers learn.",
+    "B) By agreeing that direct labeling explains most word learning, since children who heard more labels learned fastest.",
+    "C) By arguing that toddlers learn very few words before the age of two, whatever their parents do.",
+    "D) By suggesting that the linguists studied too few families to reach any conclusion about word learning."
+   ],
+   "distractor_rationales": {
+    "B": "Means the opposite of what the context requires.",
+    "C": "Not supported by anything stated in the text.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nSome linguists argue that children learn new words mainly through direct teaching: a parent points at a dog and says 'dog.' On this view, children who hear more labeled objects will learn words fastest.\n\nText 2\nPsychologist Kemi Adeyemi recorded families at home for six months. Most new words that toddlers learned were never pointed out to them; they appeared in ordinary conversation between adults. Children who simply overheard more talk learned words fastest, Adeyemi found, whether or not anyone labeled objects for them.",
+   "distractor_traps": {
+    "B": "opp",
+    "C": "unsup",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0207",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best describes the relationship between the two texts?",
+   "correct_answer": "A",
+   "explanation": "Ellery's results (doubled visits by older residents) support adding benches.",
+   "options": [
+    "A) Text 2 describes a result that supports the proposal made in Text 1.",
+    "B) Text 2 describes a result that argues against the proposal made in Text 1.",
+    "C) Text 2 explains how much the benches in Text 1's proposal would cost.",
+    "D) Text 2 suggests a different way to bring older residents into parks."
+   ],
+   "distractor_rationales": {
+    "B": "Means the opposite of what the context requires.",
+    "C": "Not supported by anything stated in the text.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 60,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nCity parks need more benches. Older residents often avoid parks without places to rest, and benches make paths more welcoming to everyone. Adding a bench every 100 meters along main paths would cost little and bring more people outdoors.\n\nText 2\nWhen the town of Ellery added benches along its river path, visits by residents over 65 doubled within a year. Park staff also reported that families stayed longer. Small changes in seating, the town's report concludes, can have a large effect on who uses a park.",
+   "distractor_traps": {
+    "B": "opp",
+    "C": "unsup",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0208",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to Varga's explanation in Text 1?",
+   "correct_answer": "B",
+   "explanation": "Okafor points to the company's mass hiring at double pay, implying organization may not have mattered.",
+   "options": [
+    "A) By agreeing that the strike failed mainly because the workers were divided and could not agree on their demands.",
+    "B) By suggesting that the company's actions might have defeated even a well-organized strike.",
+    "C) By arguing that the strike succeeded, since the company had to pay its replacement workers double wages.",
+    "D) By suggesting that the company records were written after the strike to make the workers look disorganized."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "C": "Reverses a relationship stated in the text.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nThe historian Lena Varga argues that the 1888 railway strike in Corran failed because the workers were poorly organized. Without a clear leader, she writes, the strikers could not agree on demands, and the company exploited their divisions.\n\nText 2\nCompany records tell another story. They show that the railway hired 600 replacement workers from three nearby cities within a week of the strike's start, paying them double wages. Even a perfectly united union, historian Paul Okafor notes, would have struggled against an employer willing to spend so much to break it.",
+   "distractor_traps": {
+    "A": "opp",
+    "C": "rev",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0209",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, which choice describes a view that both authors would most likely share?",
+   "correct_answer": "C",
+   "explanation": "Text 1 states the threat; Text 2 studies survival of heat waves and calls Tavu one hopeful site, so both treat warming as a threat.",
+   "options": [
+    "A) Most coral reefs will adapt quickly to warming oceans.",
+    "B) Heat-tolerant algae have no effect on the survival of corals.",
+    "C) Warming oceans pose a serious threat to coral reefs.",
+    "D) The reefs around Tavu are the healthiest reefs in the world."
+   ],
+   "distractor_rationales": {
+    "A": "Overstates what the text supports.",
+    "B": "Means the opposite of what the context requires.",
+    "D": "Overstates what the text supports."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nCoral reefs worldwide are declining as oceans warm, and many scientists fear that reefs cannot adapt quickly enough. Most corals grow slowly, and a single severe heat wave can kill large parts of a reef.\n\nText 2\nOn the reefs around the island of Tavu, marine biologist Rosa Lin found corals that survived three heat waves in ten years. These corals carry algae that tolerate heat, and young corals nearby are picking up the same algae. Lin cautions that Tavu is one site, but it shows that some reefs may adapt faster than expected.",
+   "distractor_traps": {
+    "A": "ovr",
+    "B": "opp",
+    "D": "ovr"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0210",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to Brandt's proposal in Text 1?",
+   "correct_answer": "D",
+   "explanation": "Moreno locates the problem in cheap, unshaded glass, which undercuts a blanket limit.",
+   "options": [
+    "A) By agreeing that cities should limit glass, since all glass towers use more energy than other buildings.",
+    "B) By arguing that glass towers lose less heat in winter than buildings with ordinary walls.",
+    "C) By suggesting that cities should build fewer tall buildings of any kind to save energy.",
+    "D) By arguing that limiting glass is unnecessary if buildings use better glass and shading."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "B": "Overstates what the text supports.",
+    "C": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nArchitect Ivo Brandt argues that tall glass towers waste energy. Glass lets in heat in summer and loses it in winter, so glass buildings need large heating and cooling systems. Cities that care about energy, he says, should limit glass in new buildings.\n\nText 2\nEngineer Sela Moreno studied glass towers built after 2015. Those with double-layered glass and outside shades used about as much energy as buildings with ordinary walls. The problem, Moreno argues, is not glass itself but cheap glass used without shading.",
+   "distractor_traps": {
+    "A": "opp",
+    "B": "ovr",
+    "C": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0211",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, which choice best describes how the information in Text 2 relates to the claim in Text 1?",
+   "correct_answer": "A",
+   "explanation": "Jobs barely changed, but hours fell: the cost shows up differently than Text 1 predicts.",
+   "options": [
+    "A) It complicates the claim by suggesting the effect appears in fewer hours rather than fewer jobs.",
+    "B) It strongly supports the claim, since teen employment in Pellam fell sharply after the minimum wage rose.",
+    "C) It disproves the claim, since teen workers in Pellam ended up working more hours than before the raise.",
+    "D) It is unrelated to the claim, since it compares two cities rather than studying the workers in one city."
+   ],
+   "distractor_rationales": {
+    "B": "Overstates what the text supports.",
+    "C": "Means the opposite of what the context requires.",
+    "D": "Not connected to the text or the question."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nMany economists hold that raising a city's minimum wage reduces the number of jobs for young workers, since employers respond to higher costs by hiring fewer people. This effect, they argue, falls hardest on teenagers looking for their first job.\n\nText 2\nWhen the city of Pellam raised its minimum wage by 15 percent, economists compared teen employment there with a neighboring city that did not. Teen employment in Pellam fell by about 1 percent, a change smaller than the usual year-to-year variation. Hours per worker, however, fell by nearly 6 percent.",
+   "distractor_traps": {
+    "B": "ovr",
+    "C": "opp",
+    "D": "irr"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0212",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim made by the author of Text 1?",
+   "correct_answer": "B",
+   "explanation": "Text 2 accepts recording ('record usage') but adds marking ('and mark it').",
+   "options": [
+    "A) By arguing that dictionaries should never include popular uses of words such as 'literally' that differ from the original meaning.",
+    "B) By agreeing that dictionaries should record common uses but adding that they should mark disputed ones.",
+    "C) By agreeing completely that a dictionary's only job is to record how people actually use words, without any comment at all.",
+    "D) By suggesting that students and translators should rely less on dictionaries and more on the advice of their teachers."
+   ],
+   "distractor_rationales": {
+    "A": "Overstates what the text supports.",
+    "C": "Means the opposite of what the context requires.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nDictionaries should record how people actually use words, not tell them how they ought to use them. When most speakers use 'literally' to add emphasis, a dictionary that ignores this use fails its readers.\n\nText 2\nA dictionary is consulted by students, translators and writers who need guidance, not just a record. If a dictionary lists every popular use without comment, readers lose the information that some uses are still widely considered errors in formal writing. Good dictionaries record usage and mark it.",
+   "distractor_traps": {
+    "A": "ovr",
+    "C": "opp",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0213",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim made by the author of Text 1?",
+   "correct_answer": "B",
+   "explanation": "Lenz confirms better winter survival but reports smaller chicks with lower survival in spring.",
+   "options": [
+    "A) By arguing that fed birds are less likely than unfed birds to survive the winter months in Darnholm.",
+    "B) By granting that feeding aids winter survival but arguing it may harm the birds' young.",
+    "C) By agreeing that feeding garden birds in winter benefits them, with no costs appearing at any time of year.",
+    "D) By suggesting that birdwatchers should feed birds only in spring, when chicks need the most energy."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "C": "Means the opposite of what the context requires.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nMany birdwatchers believe that feeding garden birds in winter helps them survive cold weather. Feeders provide energy when natural food is scarce, and studies show that fed birds are more likely to live until spring.\n\nText 2\nEcologist Hugo Lenz studied blue tits in Darnholm. Fed birds did survive the winter at higher rates. But in spring, the chicks of fed birds were smaller and fewer survived, perhaps because the parents had grown used to feeder food that was poor for raising young. Feeding, Lenz suggests, has costs that appear only later.",
+   "distractor_traps": {
+    "A": "opp",
+    "C": "opp",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0214",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best describes the relationship between the two texts?",
+   "correct_answer": "B",
+   "explanation": "The manuscripts show the 'copied' sound was built through many revisions.",
+   "options": [
+    "A) Text 2 argues that the dialogue praised in Text 1 is not realistic and should not be admired.",
+    "B) Text 2 shows that the quality praised in Text 1 comes from careful revision.",
+    "C) Text 2 lists the novels in which Quell's dialogue is most realistic, as described in Text 1.",
+    "D) Text 2 suggests that Quell based her characters on real people she overheard speaking."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "C": "Not supported by anything stated in the text.",
+    "D": "Reverses a relationship stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nCritics often praise the novelist Dara Quell for her realistic dialogue, which seems copied from everyday speech. Her characters interrupt, repeat themselves and trail off, just as real people do.\n\nText 2\nQuell's manuscripts reveal how hard she worked to sound unplanned. Drafts show her rewriting single exchanges a dozen times, adding pauses and false starts that were not in the first version. The everyday sound of her dialogue, it seems, is carefully built.",
+   "distractor_traps": {
+    "A": "opp",
+    "C": "unsup",
+    "D": "rev"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0215",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim made by the author of Text 1?",
+   "correct_answer": "B",
+   "explanation": "Paint reduced crashes on most streets but not at busy intersections.",
+   "options": [
+    "A) By arguing that green paint increases crashes between cars and bikes at intersections.",
+    "B) By agreeing that green paint helps but noting that some places need stronger protection.",
+    "C) By agreeing that green paint alone makes every street safe for people riding bikes.",
+    "D) By suggesting that cities should stop building bike lanes on busy streets."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "C": "Overstates what the text supports.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 60,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nCities should paint bike lanes bright green. Colored lanes are easier for drivers to see, and studies in several cities found fewer crashes between cars and bikes after lanes were painted.\n\nText 2\nIn Ostra, green paint reduced crashes on most streets. At busy intersections, however, crashes stayed the same until the city added raised curbs between cars and bikes. Paint helps, the city's traffic office concluded, but at the most dangerous spots it is not enough.",
+   "distractor_traps": {
+    "A": "opp",
+    "C": "ovr",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0216",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to Reyes's conclusion in Text 1?",
+   "correct_answer": "B",
+   "explanation": "Sato cites food-preparation evidence and proposes multiple uses, 'ceremonial among them'.",
+   "options": [
+    "A) By agreeing that the platforms were used only for religious ceremonies and never for ordinary activities.",
+    "B) By suggesting that the platforms were probably used for daily activities as well as for ceremonies.",
+    "C) By arguing that the platforms were not aligned with the rising sun, as Reyes had claimed in his work.",
+    "D) By suggesting that the grinding stones and hearths were brought to the platforms long after they were built."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "C": "Not supported by anything stated in the text.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nArchaeologist Tomas Reyes argues that the large stone platforms at Kula were built for religious ceremonies. Their careful construction and their alignment with the rising sun, he says, show that they were sacred places, not everyday spaces.\n\nText 2\nExcavations at Kula have uncovered grinding stones, cooking hearths and thousands of animal bones on the platforms. Archaeologist Mei Sato notes that sacred sites elsewhere in the region rarely show such signs of daily food preparation. The platforms, she suggests, may have served many purposes, ceremonial among them.",
+   "distractor_traps": {
+    "A": "opp",
+    "C": "unsup",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0217",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, which choice best describes how the information in Text 2 relates to the claim in Text 1?",
+   "correct_answer": "C",
+   "explanation": "The screen gap appears only for long texts under time pressure.",
+   "options": [
+    "A) It shows that the claim is false, since students remembered just as much from every text read on screen.",
+    "B) It shows that the claim is true in all cases, since students remembered less whenever they read on screens.",
+    "C) It shows that the claim holds only under certain conditions, such as long texts read in a hurry.",
+    "D) It shows that teachers misjudge how much time students spend reading texts that are longer than 1,000 words."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "B": "Overstates what the text supports.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nReading on screens, many teachers believe, hurts comprehension. Students skim digital texts and remember less than when they read the same text on paper.\n\nText 2\nIn a study of 900 students, researchers found that students who read on screens did remember less, but only for texts longer than about 1,000 words and only when they had little time. For short texts, or when students were not rushed, scores on screen and on paper were the same.",
+   "distractor_traps": {
+    "A": "opp",
+    "B": "ovr",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0218",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim made by the author of Text 1?",
+   "correct_answer": "D",
+   "explanation": "Patel concedes the feeling may stay out of reach but claims science can know its structure.",
+   "options": [
+    "A) By arguing that science will one day allow people to feel exactly what a bat feels when it hunts in the dark.",
+    "B) By agreeing that any description of a bat's experience is only guesswork that science cannot improve upon.",
+    "C) By suggesting that bats' senses are in fact very similar to human senses, so the problem is easily solved.",
+    "D) By conceding that a bat's feelings may be unknowable while arguing that science can still learn much."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "B": "Means the opposite of what the context requires.",
+    "C": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nSome philosophers argue that we cannot truly know what another animal experiences. Because a bat's senses are so unlike ours, they say, any description of what it is like to be a bat is guesswork, and science cannot close the gap.\n\nText 2\nNeuroscientist Asha Patel agrees that we may never feel what a bat feels. But she argues that science can still learn a great deal about a bat's experience: which sounds it notices, which it ignores, how quickly it reacts. Knowing the structure of an experience, she writes, is real knowledge, even if the feeling itself stays out of reach.",
+   "distractor_traps": {
+    "A": "opp",
+    "B": "opp",
+    "C": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0219",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the argument for a new road in Text 1?",
+   "correct_answer": "C",
+   "explanation": "Belmora got more tourists but less spending because they drove past.",
+   "options": [
+    "A) By agreeing that a faster road will raise spending in the village's shops and cafés.",
+    "B) By arguing that the current road to the coast is safer than any new road would be.",
+    "C) By warning that a faster road may lead visitors to pass through without stopping.",
+    "D) By suggesting that Harn should build hotels before it builds any new road."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "B": "Not supported by anything stated in the text.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nThe village of Harn should build a new road to the coast. The current road is narrow and winding, and a faster route would bring tourists, who would spend money in the village's shops and cafés.\n\nText 2\nWhen the town of Belmora built a fast road to the coast in 2010, the number of tourists passing through tripled. But spending in town fell: visitors now drove straight past to the beaches. A road that brings people closer, Belmora's council found, can also take them away faster.",
+   "distractor_traps": {
+    "A": "opp",
+    "B": "unsup",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0220",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the belief about teaching order in Text 1?",
+   "correct_answer": "C",
+   "explanation": "Her ear-first students read as well and improvised better.",
+   "options": [
+    "A) By agreeing that students who learn by ear first develop bad habits that later make reading music harder.",
+    "B) By arguing that children should never be taught to read music, since playing by ear is always more useful.",
+    "C) By suggesting that learning by ear first does not prevent good reading skills and may bring other benefits.",
+    "D) By suggesting that music teachers should give beginners fewer lessons in their first year of study."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "B": "Overstates what the text supports.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nMusic teachers have long believed that children should learn to read notes before they learn to play by ear. Reading, they argue, gives students a firm foundation and keeps them from developing bad habits.\n\nText 2\nTeacher Mika Sato tried the reverse with 40 beginners: a year of playing by ear first, then reading. After two years, her students read music as well as students taught the usual way, and they were better at playing with others and at improvising. Order, Sato suggests, may matter less than teachers assume.",
+   "distractor_traps": {
+    "A": "opp",
+    "B": "ovr",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0221",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim made by the author of Text 1?",
+   "correct_answer": "A",
+   "explanation": "Buyers kept expensive items longer but did not buy fewer items overall.",
+   "options": [
+    "A) By suggesting that better-made clothes alone do not reduce how many clothes people buy.",
+    "B) By agreeing that buying better-made clothes is the simplest way to reduce clothing waste.",
+    "C) By arguing that fast fashion does not create a large amount of waste.",
+    "D) By suggesting that expensive clothes wear out faster than cheap clothes."
+   ],
+   "distractor_rationales": {
+    "B": "Means the opposite of what the context requires.",
+    "C": "Means the opposite of what the context requires.",
+    "D": "Reverses a relationship stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nFast fashion, with its cheap clothes made to be worn a few times, creates huge amounts of waste. Buying fewer, better-made clothes is the simplest way to reduce it.\n\nText 2\nResearchers who tracked 500 households found that people who bought more expensive clothes did keep each item longer. But they did not buy fewer items overall; many simply added the expensive clothes to their usual purchases. Price alone, the researchers conclude, does not reduce how much people buy.",
+   "distractor_traps": {
+    "B": "opp",
+    "C": "opp",
+    "D": "rev"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0222",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best describes the relationship between the two texts?",
+   "correct_answer": "B",
+   "explanation": "Eleven assistants and credited solutions challenge the 'lone genius' picture.",
+   "options": [
+    "A) Text 2 offers evidence that supports the description of Callan given in Text 1.",
+    "B) Text 2 offers evidence that challenges the description of Callan given in Text 1.",
+    "C) Text 2 explains how the loom described in Text 1 was used in factories.",
+    "D) Text 2 questions whether the loom described in Text 1 was invented in 1821."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "C": "Not supported by anything stated in the text.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nHistorians have often called the inventor Rosa Callan a lone genius who designed the first steam-powered loom by herself in 1821.\n\nText 2\nCallan's workshop records list eleven assistants, two of whom are credited in her own notes with solving the problem of the loom's thread tension. Historian Eli Moss argues that Callan was a gifted leader of a team, and that the loom was a shared achievement.",
+   "distractor_traps": {
+    "A": "opp",
+    "C": "unsup",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0223",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, which choice best describes how the information in Text 2 relates to the claim in Text 1?",
+   "correct_answer": "D",
+   "explanation": "Lowest rates were at seven hours, and long sleep may reflect illness.",
+   "options": [
+    "A) It confirms that adults who sleep eight hours or more have the lowest rates of heart disease of any group.",
+    "B) It shows that the amount of sleep adults get has no connection to their rates of heart disease.",
+    "C) It shows that adults who sleep less than seven hours are healthier than adults who sleep more.",
+    "D) It suggests that eight hours may not be best and that the link to health is not simple."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "B": "Overstates what the text supports.",
+    "C": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nResearchers who study sleep often recommend that adults get eight hours a night. Adults who sleep less, studies show, have higher rates of heart disease.\n\nText 2\nA study of 20,000 adults found that heart disease rates were lowest among those who slept about seven hours, and slightly higher among those who slept eight or more. The researchers caution that illness can cause people to sleep longer, so long sleep may be a sign of poor health rather than its cause.",
+   "distractor_traps": {
+    "A": "opp",
+    "B": "ovr",
+    "C": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0224",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim made by the author of Text 1?",
+   "correct_answer": "A",
+   "explanation": "The principal does not reject gardens but says they need 'a plan and a caretaker'.",
+   "options": [
+    "A) By agreeing that gardens can help but warning that they need ongoing care.",
+    "B) By arguing that students learn nothing about science from working in a school garden.",
+    "C) By agreeing that every school should build a garden without any further planning.",
+    "D) By suggesting that school gardens should grow flowers instead of vegetables."
+   ],
+   "distractor_rationales": {
+    "B": "Means the opposite of what the context requires.",
+    "C": "Means the opposite of what the context requires.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 60,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nEvery school should have a garden. Students who grow vegetables learn science outdoors, eat more healthily and enjoy coming to school.\n\nText 2\nAt Linden School, the new garden was popular at first. But no one was paid to look after it in summer, and by September the beds were full of weeds. A garden, the principal now says, needs a plan and a caretaker, not just enthusiasm.",
+   "distractor_traps": {
+    "B": "opp",
+    "C": "opp",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0225",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the explanation of the frogs' colors in Text 1?",
+   "correct_answer": "D",
+   "explanation": "Ruiz adds mate choice and says the explanations are 'not exclusive', so she supplements rather than rejects.",
+   "options": [
+    "A) By arguing that the frogs' colors have nothing to do with predators and are explained only by mate choice.",
+    "B) By agreeing that predators alone explain the frogs' colors, as the earlier biologists assumed.",
+    "C) By suggesting that poison dart frogs are not actually dangerous for predators to eat.",
+    "D) By suggesting that the explanation is incomplete, since mate choice may also have played a part."
+   ],
+   "distractor_rationales": {
+    "A": "Overstates what the text supports.",
+    "B": "Means the opposite of what the context requires.",
+    "C": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nBiologists long assumed that the bright colors of poison dart frogs evolved to warn predators. A frog that is easy to see and dangerous to eat, the reasoning goes, will be avoided by predators that learn to connect its color with a bad experience.\n\nText 2\nBiologist Clara Ruiz found that in one population of dart frogs, the brightest males were also chosen most often by females, whatever their toxicity. Bright color, she suggests, may have been shaped by mate choice as well as by predators. The two explanations, Ruiz notes, are not exclusive.",
+   "distractor_traps": {
+    "A": "ovr",
+    "B": "opp",
+    "C": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0226",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim made by the author of Text 1?",
+   "correct_answer": "A",
+   "explanation": "Rising visits for non-book services show libraries changing, not fading.",
+   "options": [
+    "A) By arguing that libraries remain important because they offer services beyond printed books.",
+    "B) By agreeing that libraries are less important now that most people find information online.",
+    "C) By arguing that most visitors to libraries still come mainly to borrow printed books.",
+    "D) By suggesting that libraries should stop offering free internet access to visitors."
+   ],
+   "distractor_rationales": {
+    "B": "Means the opposite of what the context requires.",
+    "C": "Reverses a relationship stated in the text.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nPublic libraries are becoming less important. As more books and information move online, fewer people need a building full of printed books.\n\nText 2\nVisits to the Halden Public Library rose by 20 percent over the past five years. Most visitors came not for books but for free internet access, job-search help, children's programs and a quiet place to study. Libraries, the head librarian says, are changing what they offer, not disappearing.",
+   "distractor_traps": {
+    "B": "opp",
+    "C": "rev",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0227",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, which choice describes a view that both authors would most likely share?",
+   "correct_answer": "B",
+   "explanation": "Both texts agree homework does little for young students; Text 2 adds a benefit for older ones.",
+   "options": [
+    "A) Homework should be banned for students of all ages.",
+    "B) Homework is of little benefit to young students.",
+    "C) Homework improves test scores for students under 11.",
+    "D) Homework causes stress mainly for older students."
+   ],
+   "distractor_rationales": {
+    "A": "Overstates what the text supports.",
+    "C": "Means the opposite of what the context requires.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nCritics of homework argue that it does little for young students. In the early grades, they say, homework adds stress for families without improving learning.\n\nText 2\nA review of 60 studies found that homework had almost no effect on test scores for students under 11, but a clear positive effect for students aged 14 to 18. The value of homework, the authors conclude, depends a great deal on age.",
+   "distractor_traps": {
+    "A": "ovr",
+    "C": "opp",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0228",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the view of Rostami's late works in Text 1?",
+   "correct_answer": "A",
+   "explanation": "Exact borders alongside loose figures suggest choice, not lost skill.",
+   "options": [
+    "A) By arguing that the looser lines were deliberate, since Rostami stayed precise where he chose.",
+    "B) By agreeing that Rostami's skill declined late in his life, since his borders became looser and less exact.",
+    "C) By arguing that Rostami's late works are less important because they show ordinary subjects such as laborers.",
+    "D) By suggesting that Rostami's late works were painted by his students rather than by Rostami himself."
+   ],
+   "distractor_rationales": {
+    "B": "Reverses a relationship stated in the text.",
+    "C": "Not supported by anything stated in the text.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nMany art historians treat the miniature painter Kian Rostami's late works as signs of declining skill. The figures are looser and the lines less exact than in his earlier paintings.\n\nText 2\nScholar Nadia Karimi points out that Rostami's late works also introduce new subjects, such as laborers and old men, and that his loose lines appear only in figures, never in the borders, which remain exact. The change, she argues, looks like a deliberate new style, not a loss of control.",
+   "distractor_traps": {
+    "B": "rev",
+    "C": "unsup",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0229",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, which choice best describes how the information in Text 2 relates to the claim in Text 1?",
+   "correct_answer": "B",
+   "explanation": "Only about 10 percent of trips replaced car trips.",
+   "options": [
+    "A) It strengthens the claim by showing that most scooter trips replace car trips.",
+    "B) It undermines the claim by showing that few scooter trips replace car trips.",
+    "C) It is unrelated to the claim, since it describes walking and bus rides.",
+    "D) It shows that scooters cause more pollution than buses."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "C": "Not connected to the text or the question.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nElectric scooters, many city officials argue, take cars off the road. Each scooter trip is one less short car trip, and that means less traffic and pollution.\n\nText 2\nSurveys of scooter riders in three cities found that most scooter trips replaced walking or bus rides. Only about 10 percent replaced a car or taxi trip. Scooters, the survey's authors conclude, do less to cut car traffic than their supporters say.",
+   "distractor_traps": {
+    "A": "opp",
+    "C": "irr",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0230",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to Holm's argument in Text 1?",
+   "correct_answer": "D",
+   "explanation": "Vidal's condition ('only if its money stays there') rejects 'always'.",
+   "options": [
+    "A) By agreeing that tourism always benefits a region, since tourism spending in Tarvo rose sharply over the decade she studied.",
+    "B) By arguing that tourism always harms a region, since housing costs in Tarvo rose as the number of visitors went up.",
+    "C) By suggesting that Tarvo should stop welcoming tourists until it has built enough housing for its seasonal workers.",
+    "D) By arguing that tourism helps a region only when the money visitors spend stays in the region."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "B": "Overstates what the text supports.",
+    "C": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nEconomist Lars Holm argues that tourism always benefits a region's economy. Visitors spend money in hotels, restaurants and shops, and that money supports local jobs.\n\nText 2\nIn the mountain region of Tarvo, tourism spending rose sharply over a decade. But most hotels belonged to companies based elsewhere, and many jobs went to seasonal workers from outside the region. Local incomes barely changed, and housing costs rose. Tourism, economist Ana Vidal writes, benefits a region only if its money stays there.",
+   "distractor_traps": {
+    "A": "opp",
+    "B": "ovr",
+    "C": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0231",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim made by the author of Text 1?",
+   "correct_answer": "D",
+   "explanation": "Tanaka shares the right to information but adds interpretation.",
+   "options": [
+    "A) By arguing that patients should not be told survival rates because the numbers are often misread.",
+    "B) By agreeing that patients should receive the full statistics with no further explanation from their doctors.",
+    "C) By suggesting that survival rates for most illnesses are not accurate enough to be shared with patients.",
+    "D) By agreeing that patients should have the numbers but adding that doctors should explain them."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "B": "Means the opposite of what the context requires.",
+    "C": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nSome physicians argue that patients should always be told the full statistics about their illness, including survival rates. Patients, they say, have a right to complete information.\n\nText 2\nPhysician Hiro Tanaka agrees that patients have a right to information, but he notes that many patients misread statistics, taking an average as a personal prediction. Doctors, he argues, should share the numbers along with an explanation of what they do and do not mean for one person.",
+   "distractor_traps": {
+    "A": "opp",
+    "B": "opp",
+    "C": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0232",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, which choice best describes how the information in Text 2 relates to the claim in Text 1?",
+   "correct_answer": "A",
+   "explanation": "Wild insects improved fruit set even where honeybees were abundant.",
+   "options": [
+    "A) It challenges the claim by showing that wild insects do work honeybees cannot replace.",
+    "B) It supports the claim by showing that adding honeybee hives makes up for any lack of wild insects.",
+    "C) It is unrelated to the claim, since it discusses flies and beetles rather than bees.",
+    "D) It shows that honeybees visit a narrower range of flowers than wild insects do."
+   ],
+   "distractor_rationales": {
+    "B": "Means the opposite of what the context requires.",
+    "C": "Not connected to the text or the question.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nMany people think the honeybee is the most important pollinator of food crops. Farmers rent hives each spring, and honeybees visit a wide range of flowers.\n\nText 2\nA study of 40 farms on five continents found that wild insects, such as solitary bees, flies and beetles, improved fruit set on crops even where honeybees were abundant. Adding more honeybee hives did not make up for a lack of wild insects. Wild pollinators, the authors conclude, play a role honeybees cannot fill.",
+   "distractor_traps": {
+    "B": "opp",
+    "C": "irr",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0233",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim made by the author of Text 1?",
+   "correct_answer": "A",
+   "explanation": "Adults were faster on grammar and vocabulary; children were better only at pronunciation.",
+   "options": [
+    "A) By arguing that children are not better at everything, since adults learned grammar and vocabulary faster.",
+    "B) By agreeing that children learn all parts of a new language faster and more easily than adults do.",
+    "C) By arguing that adults develop more native-like pronunciation than children when learning a new language.",
+    "D) By suggesting that six months is not enough time for anyone to learn the grammar of a new language."
+   ],
+   "distractor_rationales": {
+    "B": "Means the opposite of what the context requires.",
+    "C": "Reverses a relationship stated in the text.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nLearning a second language, many people believe, is much easier for children than for adults. Children seem to pick up new languages effortlessly.\n\nText 2\nIn a study of adults and children taking the same six-month language course, adults learned grammar and vocabulary faster. Children, however, developed more native-like pronunciation over several years. The question, the researchers suggest, is not who learns faster but which skills develop best at which age.",
+   "distractor_traps": {
+    "B": "opp",
+    "C": "rev",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0234",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best describes the relationship between the two texts?",
+   "correct_answer": "C",
+   "explanation": "Fenwick's results support Lind, with the bus network as a caution.",
+   "options": [
+    "A) Text 2 reports an example that shows Text 1's proposal harmed local shops.",
+    "B) Text 2 explains why Text 1's proposal cannot work in cities with good bus networks.",
+    "C) Text 2 gives an example supporting Text 1's proposal and notes a condition that helped.",
+    "D) Text 2 rejects Text 1's proposal in favor of building more parking lots downtown."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "B": "Reverses a relationship stated in the text.",
+    "D": "Means the opposite of what the context requires."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nUrban planner Oda Lind argues that cities should replace parking lots with housing. Parking takes up valuable land near jobs and transit, and new housing there would let more people live without cars.\n\nText 2\nIn the city of Fenwick, three downtown lots were replaced by apartments in 2018. Residents of the new buildings owned half as many cars as the city average, and nearby shops reported no loss of customers. Planner Jun Park calls the results encouraging but notes that Fenwick has an unusually good bus network.",
+   "distractor_traps": {
+    "A": "opp",
+    "B": "rev",
+    "D": "opp"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0235",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the usual reading of Varga's poems in Text 1?",
+   "correct_answer": "B",
+   "explanation": "Brooks reads the nature imagery as a way of writing about the war.",
+   "options": [
+    "A) By agreeing that Varga's poems are only about nature and have no connection to history.",
+    "B) By suggesting that the nature in Varga's poems is also a way of writing about his country's war.",
+    "C) By arguing that Varga's poems describe rivers and forests carelessly and with little detail.",
+    "D) By suggesting that Varga wrote his poems before the civil war began in his country."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "C": "Means the opposite of what the context requires.",
+    "D": "Reverses a relationship stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nThe poet Tomas Varga is often read as a nature poet. His poems describe rivers, forests and birds in loving detail.\n\nText 2\nCritic Maya Brooks notes that almost every one of Varga's nature poems was written in the years after his country's civil war, and that the rivers in them often carry wreckage or cross borders. The poems, she argues, use nature to write about a history that could not be described directly.",
+   "distractor_traps": {
+    "A": "opp",
+    "C": "opp",
+    "D": "rev"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0236",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best describes the relationship between the two texts?",
+   "correct_answer": "D",
+   "explanation": "Marlow's later start gave more sleep and fewer students asleep in class.",
+   "options": [
+    "A) Text 2 describes a change that failed to produce the benefits Text 1 predicts.",
+    "B) Text 2 argues that bus schedules matter more than student sleep.",
+    "C) Text 2 explains why teenagers fall asleep later than adults.",
+    "D) Text 2 describes a change that produced the benefits Text 1 predicts."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "B": "Not supported by anything stated in the text.",
+    "C": "A true detail from the text, but not what the question asks for."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 60,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nSchools should start later in the morning. Teenagers' bodies naturally fall asleep later, and early start times leave many students tired in class.\n\nText 2\nWhen the Marlow district moved its high school start from 7:30 to 8:30, students slept about 40 minutes more on school nights, and fewer fell asleep in class. Bus schedules had to change, but the district says the benefits were worth it.",
+   "distractor_traps": {
+    "A": "opp",
+    "B": "unsup",
+    "C": "det"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0237",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim made by the author of Text 1?",
+   "correct_answer": "D",
+   "explanation": "Moreau grants books made reading useful but credits schools for making it possible.",
+   "options": [
+    "A) By agreeing that the printing press alone explains the spread of literacy, whether or not schools were founded.",
+    "B) By arguing that printed books had no effect on literacy, since regions with many presses had low literacy.",
+    "C) By suggesting that towns founded schools mainly to train workers to operate the printing presses in each region.",
+    "D) By arguing that the press alone does not explain the spread, since schools were also needed."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "B": "Overstates what the text supports.",
+    "C": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nSome historians argue that the printing press caused the rapid spread of literacy in Europe. Cheaper books, they say, gave ordinary people a reason and a means to learn to read.\n\nText 2\nHistorian Ines Moreau notes that literacy rose most quickly in regions where towns founded new schools, and slowly in regions with many presses but few schools. Printed books, she argues, made literacy more useful, but schools made it possible.",
+   "distractor_traps": {
+    "A": "opp",
+    "B": "ovr",
+    "C": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0238",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim made by the author of Text 1?",
+   "correct_answer": "C",
+   "explanation": "The Varna program raised a wild population above 1,000; Pell limits the claim to some zoos.",
+   "options": [
+    "A) By agreeing that zoos cannot help wild animals because they are located far from the animals' habitats.",
+    "B) By arguing that all zoos release most of their animals into the wild after a few years in captivity.",
+    "C) By arguing that some zoos do help, citing a program that restored a wild population.",
+    "D) By suggesting that the amber reed frog was never in danger in the protected forest."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "B": "Overstates what the text supports.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nZoos, critics say, cannot help wild animals. Animals in zoos live far from their habitats, and few are ever released into the wild.\n\nText 2\nThe Varna Zoo bred 300 amber reed frogs and released them into a protected forest, where the wild population had fallen to under 100. Five years later, the forest held more than 1,000 of the frogs. Zoo director Ana Pell says breeding programs can help species, though only some zoos run them.",
+   "distractor_traps": {
+    "A": "opp",
+    "B": "ovr",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0239",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim made by the author of Text 1?",
+   "correct_answer": "D",
+   "explanation": "Same calories, same weight loss; the hunger note is a possible indirect effect, not a direct one.",
+   "options": [
+    "A) By agreeing that food eaten late at night causes more weight gain than the same food eaten earlier in the day.",
+    "B) By arguing that people who eat their largest meal at noon always lose more weight than people who eat late.",
+    "C) By suggesting that nutrition guides should advise people to skip breakfast so that they eat less during the day.",
+    "D) By suggesting that late eating does not itself cause weight gain, though it might affect hunger in daily life."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "B": "Overstates what the text supports.",
+    "C": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nMany nutrition guides advise people to avoid eating late at night, claiming that food eaten in the evening is more likely to cause weight gain than the same food eaten earlier.\n\nText 2\nIn a twelve-week trial, researchers gave two groups the same meals and the same number of calories, with one group eating its largest meal at 8 p.m. and the other at noon. Both groups lost about the same amount of weight. The late eaters did report feeling hungrier the next morning, which the authors say may matter outside a controlled trial.",
+   "distractor_traps": {
+    "A": "opp",
+    "B": "ovr",
+    "C": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS3-0240",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the texts, how would the author of Text 2 most likely respond to Weil's view in Text 1?",
+   "correct_answer": "D",
+   "explanation": "Diallo's drivers made the same choice but had different results; judging by results makes luck decisive, which she treats as a problem for Weil.",
+   "options": [
+    "A) By agreeing that the second driver acted worse than the first, since only the second driver hit a pedestrian.",
+    "B) By arguing that drivers who run red lights at night should be judged less harshly than drivers who do so by day.",
+    "C) By suggesting that people's intentions can never be known, so actions must always be judged by their results.",
+    "D) By pointing to a case in which judging only by results seems to let chance determine how a person is judged."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "B": "Not supported by anything stated in the text.",
+    "C": "Means the opposite of what the context requires."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Text 1\nThe philosopher Jonas Weil argues that people should judge an action only by its results. If two actions lead to the same outcome, he writes, they are equally good or equally bad, whatever the person intended.\n\nText 2\nPhilosopher Amara Diallo asks readers to imagine two drivers who each run a red light at night. One hits no one; the other, through bad luck, hits a pedestrian. Most people judge the second driver more harshly, Diallo notes, yet both made the same choice. If results alone decided, she argues, luck would decide how good a person is.",
+   "distractor_traps": {
+    "A": "opp",
+    "B": "unsup",
+    "C": "opp"
+   }
   }
  ]
 }

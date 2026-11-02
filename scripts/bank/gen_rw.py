@@ -34,6 +34,8 @@ import rw_sec1  # noqa: E402
 import rw_sec2  # noqa: E402
 import rw_synth  # noqa: E402
 import rw_topup_cas2  # noqa: E402
+import rw_topup_cas3  # noqa: E402
+import rw_topup_eoi2  # noqa: E402
 import rw_topup_iai2  # noqa: E402
 import rw_transitions  # noqa: E402
 from common import ROOT, apply_versions, write_batch  # noqa: E402
@@ -68,6 +70,8 @@ def build() -> dict[str, list[dict]]:
         rw_data.build(),
         # coverage top-up batch 1 (2026-11-02): textual evidence and text structure, incl. public-domain excerpts
         rw_topup_iai2.literary(), rw_topup_iai2.findings(), rw_topup_cas2.literary(), rw_topup_cas2.informational(),
+        # coverage top-up batch 2 (2026-11-02): rhetorical synthesis and cross-text
+        rw_topup_eoi2.build(), rw_topup_cas3.build(),
     ]
     out: dict[str, list[dict]] = {d: [] for d in FILES}
     for items in parts:
