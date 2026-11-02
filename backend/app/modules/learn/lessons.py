@@ -76,3 +76,25 @@ def public(lesson: Lesson, detail: bool = False) -> dict[str, Any]:
     if detail:
         out["blocks"] = list(lesson.blocks)
     return out
+
+
+def block_text(block: dict[str, Any]) -> str:
+    """A block as plain notes for the tutor. A checkpoint has none: it is a practice question."""
+    kind = block["type"]
+    if kind == "text":
+        return f"{block.get('title', '')}. {block['body']}".strip(". ")
+    if kind == "key_points":
+        return f"{block.get('title', '')}: " + " ".join(block["items"])
+    if kind == "worked_example":
+        steps = " ".join(f"Step {i}: {s}" for i, s in enumerate(block["steps"], 1))
+        return f"{block.get('title', '')}. Problem: {block['problem']} {steps} Answer: " \
+               f"{block.get('answer', '')}"
+    return ""
+
+
+def notes_upto(lesson: Lesson, block_index: int, limit: int = 6000) -> tuple[str, str]:
+    """(notes before the current block, the current block) for blocks the student has reached."""
+    reached = [block_text(b) for b in lesson.blocks[: block_index + 1]]
+    current = reached[-1] if reached else ""
+    before = " ".join(t for t in reached[:-1] if t)
+    return before[-limit:], current[:limit]

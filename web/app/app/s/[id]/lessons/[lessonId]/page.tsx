@@ -5,6 +5,7 @@ import { CheckCircle2, XCircle } from "lucide-react";
 import { ApiError, get, newKey, post, put, type Lesson, type LessonBlock, type PracticeItem, type PracticeSet } from "@/lib/api";
 import { Choices, QuestionBody, SprInput } from "@/components/question-view";
 import { Bar } from "@/components/progress";
+import { LessonAsk } from "@/components/lesson-ask";
 import { Button, Card, ErrorNote } from "@/components/ui";
 
 // One block at a time with Continue. Worked examples reveal a step per tap. A checkpoint is a
@@ -72,6 +73,14 @@ export default function LessonPlayer({ params }: { params: Promise<{ id: string;
       )}
       <ErrorNote message={error} />
       <BlockView key={`${lesson.lesson_id}-${index}`} block={block} skillId={lesson.skill_id} studentId={id} onReady={setReady} />
+      <LessonAsk
+        key={`ask-${index}`}
+        studentId={id}
+        lessonId={lessonId}
+        block={index}
+        available={lesson.ask.available}
+        reason={lesson.ask.reason}
+      />
       <div className="sticky bottom-[4.75rem] z-10 -mx-4 bg-background/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6">
         <Button className="w-full" onClick={advance} disabled={!ready}>
           {last ? "Finish lesson" : "Continue"}

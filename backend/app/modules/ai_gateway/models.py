@@ -12,7 +12,7 @@ from app.db import Base, created_at_col, uuid_pk
 class TutorInteraction(Base):
     __tablename__ = "ai_gateway_interactions"
     __table_args__ = (
-        CheckConstraint("mode in ('hint','explain')", name="mode"),
+        CheckConstraint("mode in ('hint','explain','lesson')", name="mode"),
         CheckConstraint("outcome in ('served','fell_back','refused','capped')", name="outcome"),
     )
 
@@ -20,6 +20,7 @@ class TutorInteraction(Base):
     # No foreign key: erasing a student deletes their rows explicitly, and logs outlive nothing.
     student_profile_id: Mapped[uuid.UUID] = mapped_column(Uuid, index=True)
     question_version_id: Mapped[uuid.UUID | None] = mapped_column(Uuid)
+    context_ref: Mapped[str | None] = mapped_column(String(64))  # e.g. the lesson asked about
     mode: Mapped[str] = mapped_column(String(8))
     level: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     prompt_version: Mapped[str] = mapped_column(String(24))

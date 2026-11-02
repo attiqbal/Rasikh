@@ -19,15 +19,17 @@ from app.api.deps import (
     get_limiter,
     limit,
 )
+from app.api.tutor_access import block_reason
 from app.config import Settings, get_settings
-from app.core import entitlements, idempotency
+from app.core import idempotency
 from app.core.ratelimit import RateLimiter
 from app.modules.ai_gateway.provider import build_provider
-from app.modules.ai_gateway.tutor import GroundedContext, TutorGateway, fixed_hint
+from app.modules.ai_gateway.tutor import GroundedContext, LessonContext, TutorGateway, fixed_hint
 from app.modules.assessment import practice as pr
 from app.modules.assessment.api import get_practice
 from app.modules.assessment.service import has_active_mock
 from app.modules.identity.service import IdentityService, NotFound
+from app.modules.learn import lessons
 from app.modules.question_bank import service as qb
 from app.modules.scoring import marking
 
@@ -75,12 +77,9 @@ def ask_tutor(
     except NotFound as exc:
         raise HTTPException(404, "Not found") from exc
     student_id = pset.student_profile_id
-    if not (identity.has_consent(student_id, "guardian_consent")
-            and identity.has_consent(student_id, "ai_tutor")
-            and entitlements.has_ai_tutor(settings, student_id)):
-        raise HTTPException(403, "The AI tutor is not switched on for this student.")
-    if has_active_mock(db, student_id):
-        raise HTTPException(409, "The tutor is off during a mock exam.")
+    blocked = block_reason(db, identity, settings, student_id)
+    if blocked:
+        raise HTTPException(*blocked)
     if body.mode == "hint" and answer is not None:
         raise HTTPException(409, "Hints are for questions you have not answered yet.")
     if body.mode == "explain" and answer is None:
@@ -105,6 +104,55 @@ def ask_tutor(
         raise HTTPException(409, "This Idempotency-Key was used for a different request.") from exc
     return payload
 
+
+
+class LessonAsk(BaseModel):
+    block: int = Field(ge=0, le=100)  # the section the student is on
+    message: str = Field(min_length=1, max_length=600)
+
+
+@router.post("/students/{student_id}/lessons/{lesson_id}/ask")
+def ask_about_lesson(
+    student_id: UUID, lesson_id: str, body: LessonAsk, request: Request, who: Me,
+    db: Annotated[Session, Depends(get_db)],
+    identity: Annotated[IdentityService, Depends(get_identity)],
+    settings: Annotated[Settings, Depends(get_settings)],
+    limiter: Annotated[RateLimiter, Depends(get_limiter)],
+    idempotency_key: Annotated[str, Header(min_length=8, max_length=128)],
+) -> dict[str, Any]:
+    """Ask a question from inside a lesson. Answered from the lesson notes the student has
+    reached; same consent, add-on, mock lock and daily cap as the practice tutor."""
+    try:
+        profile = identity.owned_profile(who.user, student_id)
+    except NotFound as exc:
+        raise HTTPException(404, "Not found") from exc
+    lesson = next((x for x in lessons.visible(settings) if x.lesson_id == lesson_id), None)
+    if lesson is None or body.block >= len(lesson.blocks):
+        raise HTTPException(404, "Not found")
+    blocked = block_reason(db, identity, settings, profile.id)
+    if blocked:
+        raise HTTPException(*blocked)
+    limit(request, limiter, "tutor", str(who.user.id), 20, 60)
+    before, current = lessons.notes_upto(lesson, body.block)
+    ctx = LessonContext(
+        ref=lesson.lesson_id, title=lesson.title, notes=before, current=current,
+        fallback="The tutor could not answer just now. Reread this section, or try the "
+                 "checkpoint question and use the written explanation after it.")
+
+    def action() -> tuple[int, dict[str, Any]]:
+        gateway = TutorGateway(db, build_provider(settings.ai_provider), settings.ai_provider,
+                               settings.ai_tutor_daily_cap)
+        reply = gateway.ask_lesson(profile.id, ctx, body.message)
+        return 200, {"reply": reply.text, "source": reply.source, "outcome": reply.outcome,
+                     "prompt_version": reply.prompt_version}
+
+    try:
+        _code, payload = idempotency.run_once(
+            db, who.user.id, idempotency_key, "POST",
+            f"/students/{student_id}/lessons/{lesson_id}/ask", body.model_dump(), action)
+    except idempotency.IdempotencyConflict as exc:
+        raise HTTPException(409, "This Idempotency-Key was used for a different request.") from exc
+    return payload
 
 
 @router.get("/practice-sets/{set_id}/items/{position}/hint")

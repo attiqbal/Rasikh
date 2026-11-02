@@ -17,7 +17,12 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from app.modules.ai_gateway.models import TutorInteraction
-from app.modules.ai_gateway.prompts import PROMPT_VERSION, SYSTEM
+from app.modules.ai_gateway.prompts import (
+    LESSON_PROMPT_VERSION,
+    LESSON_SYSTEM,
+    PROMPT_VERSION,
+    SYSTEM,
+)
 from app.modules.ai_gateway.provider import (
     AIProvider,
     ProviderError,
@@ -53,6 +58,18 @@ class GroundedContext:
     student_answer: str | None
     matches_key: Callable[[str], bool]
     hints: tuple[str, ...] = ()  # human-written ladder from the item, levels 1 to 3
+
+
+@dataclass(frozen=True)
+class LessonContext:
+    """What the tutor may use to answer a question about a lesson: the notes the student has
+    reached, as plain text (never the checkpoint question). No personal data."""
+
+    ref: str  # lesson id, stored with the interaction
+    title: str
+    notes: str  # everything before the current section
+    current: str  # the section the student is on
+    fallback: str  # stored, human-written text shown when the AI cannot or may not answer
 
 
 @dataclass(frozen=True)
@@ -101,6 +118,41 @@ class TutorGateway:
                 TutorInteraction.created_at >= since,
                 TutorInteraction.outcome.in_(("served", "fell_back"))),
         ) or 0)
+
+    def ask_lesson(self, student_id: UUID, ctx: LessonContext, message: str) -> TutorReply:
+        """Answer a student's question from the lesson notes only. Nothing here can change a
+        score, and a stated value must appear in the notes or the stored fallback is shown."""
+        masked = mask_personal_data(message.strip())
+        if not masked:
+            raise ValueError("bad tutor request")
+        pv, ref = LESSON_PROMPT_VERSION, ctx.ref
+
+        def done(outcome: str, text: str, source: str, tin: int, tout: int,
+                 reason: str | None) -> TutorReply:
+            return self._finish(student_id, None, "lesson", 0, masked, outcome, text, source,
+                                tin, tout, reason, pv, ref)
+
+        if _CRISIS.search(masked):
+            return done("refused", CRISIS_REPLY, "stored", 0, 0, "safety_message")
+        if self.turns_today(student_id) >= self.daily_cap:
+            return done("capped", ctx.fallback, "stored", 0, 0, "daily_cap")
+        material = (f"<material>\nLESSON: {ctx.title}\nNOTES SO FAR: {ctx.notes}\n"
+                    f"CURRENT: {ctx.current}\n</material>\n"
+                    f"<student_message>{masked}</student_message>")
+        try:
+            result = self.provider.complete(ProviderRequest(LESSON_SYSTEM, material, "lesson", 0))
+            data = json.loads(result.text)
+            reply, stated = data["reply"], data.get("stated_answer")
+            if not isinstance(reply, str) or not reply.strip():
+                raise ValueError("empty reply")
+            if stated is not None and not (
+                    isinstance(stated, str) and stated.strip()
+                    and stated.strip().lower() in f"{ctx.notes} {ctx.current}".lower()):
+                return done("fell_back", ctx.fallback, "stored", result.tokens_in,
+                            result.tokens_out, "stated_value_not_in_lesson")
+            return done("served", reply.strip(), "ai", result.tokens_in, result.tokens_out, None)
+        except (ProviderError, ValueError, KeyError, TypeError) as exc:
+            return done("fell_back", ctx.fallback, "stored", 0, 0, type(exc).__name__)
 
     def ask(self, student_id: UUID, version_id: UUID | None, ctx: GroundedContext, mode: str,
             level: int, message: str = "") -> TutorReply:
@@ -156,15 +208,17 @@ class TutorGateway:
 
     def _finish(self, student_id: UUID, version_id: UUID | None, mode: str, level: int,
                 message: str, outcome: str, text: str, source: str, tin: int, tout: int,
-                reason: str | None) -> TutorReply:
+                reason: str | None, prompt_version: str = PROMPT_VERSION,
+                context_ref: str | None = None) -> TutorReply:
         now = self._now()
         self.db.add(TutorInteraction(
             student_profile_id=student_id, question_version_id=version_id, mode=mode, level=level,
-            prompt_version=PROMPT_VERSION, model=self.model_label, outcome=outcome,
+            context_ref=context_ref, prompt_version=prompt_version, model=self.model_label,
+            outcome=outcome,
             fallback_reason=reason, tokens_in=tin, tokens_out=tout,
             student_message=message or None, reply=text, expires_at=now + RETENTION))
         self.db.flush()
-        return TutorReply(text, source, outcome)
+        return TutorReply(text, source, outcome, prompt_version)
 
 
 def erase_student(db: Session, student_id: UUID) -> int:
