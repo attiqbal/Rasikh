@@ -1,6 +1,8 @@
-# Study plans (paid packages)
+# Study plan engine and schedules (paid packages)
 
 Status: draft for Atif's review, 2026-11-02. Plans ship as `status: draft` and are hidden from
+Note: PR #50 proposes the commercial side (packages, pricing, entitlement model) in `docs/product/STUDY_PLANS.md`. This document covers the schedule engine that PR does not build. The package names and the entitlement function need reconciling before either merges.
+
 students until a human approves each one. Nobody can enrol until `EXAMUTOR_STUDY_PLAN_ACCESS` is
 switched on (it defaults to `off`).
 
