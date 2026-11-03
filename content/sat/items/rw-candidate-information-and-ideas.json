@@ -15365,6 +15365,826 @@
     "B": "unsup",
     "C": "opp"
    }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0301",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Dunn's hypothesis?",
+   "correct_answer": "D",
+   "explanation": "Birds learning to avoid the spots after a bad experience shows the spots act as a warning.",
+   "options": [
+    "A) Tarlo newts with larger orange spots tend to be older than newts with smaller spots.",
+    "B) Birds attacked clay models with orange spots and plain clay models at about the same rate.",
+    "C) Tarlo newts spend most of the day hidden under logs and stones.",
+    "D) Birds that had eaten a Tarlo newt later avoided spotted clay models but attacked plain ones."
+   ],
+   "distractor_rationales": {
+    "A": "Not connected to the text or the question.",
+    "B": "Means the opposite of what the context requires.",
+    "C": "A true detail from the text, but not what the question asks for."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Ecologist Rhea Dunn hypothesizes that the bright orange spots on the Tarlo newt warn birds that the newt is poisonous.",
+   "distractor_traps": {
+    "A": "irr",
+    "B": "opp",
+    "C": "det"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0302",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly weaken Wade's argument?",
+   "correct_answer": "D",
+   "explanation": "A decline that began before the highway existed cannot be explained mainly by the highway.",
+   "options": [
+    "A) Several shops in Ferris closed within two years after the highway opened.",
+    "B) The highway was built mainly to carry goods from mines in the hills.",
+    "C) Ferris was founded about fifty years before the highway was built.",
+    "D) Ferris's population had already fallen by a third before the highway was planned."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "B": "Not connected to the text or the question.",
+    "C": "Not connected to the text or the question."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Historian Juno Wade argues that the town of Ferris declined in the 1890s mainly because a new highway bypassed it.",
+   "distractor_traps": {
+    "A": "opp",
+    "B": "irr",
+    "C": "irr"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0303",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Arno's claim?",
+   "correct_answer": "B",
+   "explanation": "A higher finishing rate with a visible bar supports the claim.",
+   "options": [
+    "A) In a follow-up survey, most users said they preferred blue progress bars to green ones of the same size.",
+    "B) Users who saw a progress bar finished an online survey 30 percent more often than users who saw no bar.",
+    "C) Users who saw a progress bar rated the survey as slightly more difficult than users who did not see one.",
+    "D) Users who saw a progress bar and users who saw no bar finished the online survey at almost exactly the same rate."
+   ],
+   "distractor_rationales": {
+    "A": "Not connected to the text or the question.",
+    "C": "Not connected to the text or the question.",
+    "D": "Means the opposite of what the context requires."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Psychologist Lev Arno claims that people are more likely to finish a task when they can see a progress bar.",
+   "distractor_traps": {
+    "A": "irr",
+    "C": "irr",
+    "D": "opp"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0304",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Fenn's hypothesis?",
+   "correct_answer": "C",
+   "explanation": "Blocking wind alone, with rain unchanged, made the plants taller, which isolates wind as the cause.",
+   "options": [
+    "A) Cliff daisies on the north face of Mount Brin grow, on average, about twice as tall as those on the south face.",
+    "B) Weather records show that the north face of Mount Brin receives somewhat more rain each year than the south face.",
+    "C) With rainfall unchanged, south-face daisies grew as tall as northern ones once windbreaks were built.",
+    "D) Cliff daisies on both faces of the mountain grew taller when they were watered more often, whatever the wind."
+   ],
+   "distractor_rationales": {
+    "A": "A true detail from the text, but not what the question asks for.",
+    "B": "Not supported by anything stated in the text.",
+    "D": "Means the opposite of what the context requires."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Botanist Oriel Fenn hypothesizes that the cliff daisy grows taller on the north face of Mount Brin because the north face receives less wind, not because it receives more rain.",
+   "distractor_traps": {
+    "A": "det",
+    "B": "unsup",
+    "D": "opp"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0305",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Velde's argument?",
+   "correct_answer": "B",
+   "explanation": "A rise only near the market links the increase to the market.",
+   "options": [
+    "A) Most of the vendors who sell at the market live on farms outside the town and drive in early each morning.",
+    "B) Sales rose 15 percent at shops within a block of the market but did not change at shops farther away.",
+    "C) Sales at shops near the market and at shops across town changed by about the same amount after it opened.",
+    "D) The market is open only on Saturdays, from early morning until shortly after lunchtime, in the main square."
+   ],
+   "distractor_rationales": {
+    "A": "Not connected to the text or the question.",
+    "C": "Means the opposite of what the context requires.",
+    "D": "A true detail from the text, but not what the question asks for."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Economist Tara Velde argues that the town's new farmers' market increased sales at nearby shops.",
+   "distractor_traps": {
+    "A": "irr",
+    "C": "opp",
+    "D": "det"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0306",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Moro's claim?",
+   "correct_answer": "B",
+   "explanation": "Other birds reacting to the call by hiding shows it works as a warning.",
+   "options": [
+    "A) Grey jays make their shrill calls far more often in spring, when they nest, than they do in autumn.",
+    "B) When recordings of the calls were played, small birds nearby stopped feeding and hid in bushes.",
+    "C) Grey jays often make the same shrill calls when there are no hawks or other predators anywhere nearby.",
+    "D) Hawks in the area hunt grey jays less often than they hunt smaller birds such as finches and sparrows."
+   ],
+   "distractor_rationales": {
+    "A": "Not connected to the text or the question.",
+    "C": "Means the opposite of what the context requires.",
+    "D": "Not connected to the text or the question."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Zoologist Kai Moro claims that the shrill calls of grey jays warn other birds of nearby hawks.",
+   "distractor_traps": {
+    "A": "irr",
+    "C": "opp",
+    "D": "irr"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0307",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Esk's argument?",
+   "correct_answer": "D",
+   "explanation": "With parents held equal, children without older siblings used less dialect, pointing to siblings as the source.",
+   "options": [
+    "A) Parents in Orlo use the local dialect at home more often than they use it at work or in shops in town.",
+    "B) Children in Orlo who have older siblings and children with no siblings used the dialect equally often.",
+    "C) The Orlo dialect has hundreds of words for farming and weather that are not found in the national language.",
+    "D) With parents using the dialect equally, only children used fewer dialect words than children with older siblings."
+   ],
+   "distractor_rationales": {
+    "A": "Not connected to the text or the question.",
+    "B": "Means the opposite of what the context requires.",
+    "C": "Not connected to the text or the question."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Linguist Mara Esk argues that children in the village of Orlo learn the local dialect mainly from older siblings rather than from parents.",
+   "distractor_traps": {
+    "A": "irr",
+    "B": "opp",
+    "C": "irr"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0308",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Lindt's claim?",
+   "correct_answer": "B",
+   "explanation": "Less standing water after rain supports the flood-reduction claim.",
+   "options": [
+    "A) The new paving stones cost about a third more to buy and lay than the ordinary asphalt that most streets use.",
+    "B) After heavy rain, streets paved with the new stones had far less standing water than streets with ordinary asphalt.",
+    "C) The new stones come in several colors, so towns can use them to mark bike lanes and crossings on streets.",
+    "D) Streets paved with the new stones flooded as often after heavy rain as nearby streets paved with asphalt."
+   ],
+   "distractor_rationales": {
+    "A": "Not connected to the text or the question.",
+    "C": "Not connected to the text or the question.",
+    "D": "Means the opposite of what the context requires."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Engineer Bo Lindt claims that the new paving stones reduce flooding by letting rainwater soak into the ground.",
+   "distractor_traps": {
+    "A": "irr",
+    "C": "irr",
+    "D": "opp"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0309",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Coll's hypothesis?",
+   "correct_answer": "D",
+   "explanation": "More walking after parks opened supports a link between parks and walking.",
+   "options": [
+    "A) Residents of Darn walk more in summer than in winter, whether or not they live near one of the city's parks.",
+    "B) The newest parks in Darn are larger than its older parks, and most of them include sports fields and ponds.",
+    "C) Residents walked about the same number of minutes each week whether or not a new park opened near their homes.",
+    "D) Residents of neighborhoods where new parks opened walked about 20 minutes more per week afterward."
+   ],
+   "distractor_rationales": {
+    "A": "Not connected to the text or the question.",
+    "B": "Not connected to the text or the question.",
+    "C": "Means the opposite of what the context requires."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Sociologist Ivy Coll hypothesizes that residents of the city of Darn walk more when their neighborhood has more parks.",
+   "distractor_traps": {
+    "A": "irr",
+    "B": "irr",
+    "C": "opp"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0310",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Talo's claim?",
+   "correct_answer": "B",
+   "explanation": "A wall that follows the river and is lowest on high ground fits flood control, not defense.",
+   "options": [
+    "A) The wall was built from stone quarried in the hills nearby and carried to the site by river boat.",
+    "B) The wall runs only along the riverbank and is lowest where the ground is highest.",
+    "C) Dozens of arrowheads have been found lodged in the outer face of the wall, facing away from the town.",
+    "D) The wall is about 2 meters tall along most of its length, though parts of it have since collapsed."
+   ],
+   "distractor_rationales": {
+    "A": "Not connected to the text or the question.",
+    "C": "Means the opposite of what the context requires.",
+    "D": "A true detail from the text, but not what the question asks for."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Archaeologist Ren Talo claims that a stone wall at the site of Bast was built to control floods, not for defense.",
+   "distractor_traps": {
+    "A": "irr",
+    "C": "opp",
+    "D": "det"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0311",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Vo's hypothesis?",
+   "correct_answer": "C",
+   "explanation": "Eating less after drinking water supports the hypothesis.",
+   "options": [
+    "A) When asked afterward, most participants said that they preferred cold water to water at room temperature.",
+    "B) Participants given water before lunch ate about the same number of calories as participants given none.",
+    "C) Participants who drank water before lunch ate about 13 percent fewer calories than those who did not.",
+    "D) Most participants said that they usually drink a glass of water with their meals at home as well."
+   ],
+   "distractor_rationales": {
+    "A": "Not connected to the text or the question.",
+    "B": "Means the opposite of what the context requires.",
+    "D": "Not connected to the text or the question."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Nutritionist Ada Vo hypothesizes that drinking water before meals leads people to eat less.",
+   "distractor_traps": {
+    "A": "irr",
+    "B": "opp",
+    "D": "irr"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0312",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly weaken Rhee's argument?",
+   "correct_answer": "A",
+   "explanation": "Regrowth without wolves suggests that fewer deer, not fear of wolves, could explain it.",
+   "options": [
+    "A) Willows also grew back in a nearby valley with no wolves, after a harsh winter cut the deer population there.",
+    "B) After the wolves returned, deer in Kell Valley spent much less of their time grazing near the riverbanks.",
+    "C) Kell Valley's willows are found mostly along its riverbanks, where the soil stays wet through the summer.",
+    "D) The wolves that returned to Kell Valley mainly hunt elk and hares rather than the valley's deer."
+   ],
+   "distractor_rationales": {
+    "B": "Means the opposite of what the context requires.",
+    "C": "A true detail from the text, but not what the question asks for.",
+    "D": "Not connected to the text or the question."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Ecologist Tam Rhee argues that wolves returning to Kell Valley caused willow trees there to grow back, by scaring deer away from riverbanks.",
+   "distractor_traps": {
+    "B": "opp",
+    "C": "det",
+    "D": "irr"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0313",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Graf's claim?",
+   "correct_answer": "C",
+   "explanation": "Cooler rooms under white roofs support the claim.",
+   "options": [
+    "A) White roofs must be cleaned more often than dark roofs, because dirt makes them less bright over time.",
+    "B) On hot days, rooms under white roofs were just as warm as identical rooms under dark roofs.",
+    "C) On hot days, rooms under white roofs were about 3 degrees Celsius cooler than identical rooms under dark roofs.",
+    "D) White roofs are much more common in towns with hot, dry summers than in towns with cool summers."
+   ],
+   "distractor_rationales": {
+    "A": "Not connected to the text or the question.",
+    "B": "Means the opposite of what the context requires.",
+    "D": "Not connected to the text or the question."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Engineer Nia Graf claims that a white roof keeps a building cooler in summer than a dark roof does.",
+   "distractor_traps": {
+    "A": "irr",
+    "B": "opp",
+    "D": "irr"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0314",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Bern's argument?",
+   "correct_answer": "B",
+   "explanation": "Easy vocal ranges and village performances fit songs meant for amateurs.",
+   "options": [
+    "A) Mars's songs were printed by a small publisher that sold most of its music to schools and churches.",
+    "B) Mars's songs stay within a narrow vocal range and her letters describe them being sung in village choirs.",
+    "C) Many of Mars's songs require a vocal range so wide that only trained opera singers could perform them.",
+    "D) Mars wrote more songs than any other composer in her region during the years she was working."
+   ],
+   "distractor_rationales": {
+    "A": "Not connected to the text or the question.",
+    "C": "Means the opposite of what the context requires.",
+    "D": "Not connected to the text or the question."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Musicologist Cy Bern argues that the composer Odile Mars wrote her songs for amateur singers, not professionals.",
+   "distractor_traps": {
+    "A": "irr",
+    "C": "opp",
+    "D": "irr"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0315",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Pratt's claim?",
+   "correct_answer": "D",
+   "explanation": "Warming concentrated in the paved center, with little in the countryside, points to paving rather than regional change.",
+   "options": [
+    "A) Most of the streets and squares in Hesk's town center were paved during the 1960s.",
+    "B) Over the same decades, rural areas around Hesk warmed by as much as the paved town center did.",
+    "C) Most of Hesk's residents live and work within the town center rather than in the countryside.",
+    "D) Over the same decades, rural areas around Hesk warmed far less than the paved town center did."
+   ],
+   "distractor_rationales": {
+    "A": "A true detail from the text, but not what the question asks for.",
+    "B": "Means the opposite of what the context requires.",
+    "C": "Not connected to the text or the question."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Climatologist Lio Pratt claims that the town of Hesk has become warmer mainly because of the paving of its center, not because of regional warming.",
+   "distractor_traps": {
+    "A": "det",
+    "B": "opp",
+    "C": "irr"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0316",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Keen's claim?",
+   "correct_answer": "C",
+   "explanation": "Less soreness after the routine supports the claim.",
+   "options": [
+    "A) The routine takes about ten minutes to complete.",
+    "B) Runners preferred doing the routine in the morning.",
+    "C) Runners who did the routine were less sore the next day than runners who did not stretch.",
+    "D) Runners who did the routine were just as sore the next day as those who did not."
+   ],
+   "distractor_rationales": {
+    "A": "A true detail from the text, but not what the question asks for.",
+    "B": "Not connected to the text or the question.",
+    "D": "Means the opposite of what the context requires."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Physiologist Ora Keen claims that her new stretching routine reduces muscle soreness after running.",
+   "distractor_traps": {
+    "A": "det",
+    "B": "irr",
+    "D": "opp"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0317",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Hale's hypothesis?",
+   "correct_answer": "D",
+   "explanation": "Females favoring long tails that signal health supports the hypothesis.",
+   "options": [
+    "A) Vira finches live in dry grasslands, where they nest in low bushes and feed on grass seeds.",
+    "B) Female Vira finches paired with short-tailed and long-tailed males about equally often.",
+    "C) Male Vira finches grow their longest tails in their third year, after which the tails shorten.",
+    "D) Females paired more often with long-tailed males, and long-tailed males carried fewer parasites."
+   ],
+   "distractor_rationales": {
+    "A": "Not connected to the text or the question.",
+    "B": "Means the opposite of what the context requires.",
+    "C": "A true detail from the text, but not what the question asks for."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Biologist Dex Hale hypothesizes that the long tails of the Vira finch help females choose healthy mates.",
+   "distractor_traps": {
+    "A": "irr",
+    "B": "opp",
+    "C": "det"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0318",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Lund's claim?",
+   "correct_answer": "D",
+   "explanation": "If leaving was the same with or without the tax, the tax does not explain it, which supports the harvest explanation.",
+   "options": [
+    "A) The new tax was passed in 1839, a year before the harvest failed across the region.",
+    "B) Records show that most of the families who left Wern moved to the nearest city to find work.",
+    "C) Families left in large numbers from villages that paid the new tax but rarely from villages that did not.",
+    "D) Families left at the same rate from villages that paid the new tax as from neighboring villages that were exempt."
+   ],
+   "distractor_rationales": {
+    "A": "A true detail from the text, but not what the question asks for.",
+    "B": "Not connected to the text or the question.",
+    "C": "Means the opposite of what the context requires."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Historian Pia Lund claims that the 1840 harvest failure, not a new tax, caused most families to leave the village of Wern.",
+   "distractor_traps": {
+    "A": "det",
+    "B": "irr",
+    "C": "opp"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0319",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Ray's argument?",
+   "correct_answer": "A",
+   "explanation": "Faster setting with salt, all else equal, supports the argument.",
+   "options": [
+    "A) Under identical conditions, glue with salt set in 12 minutes and the same glue without salt in 20.",
+    "B) Glue with salt added dries to a slightly darker color than the same glue without salt.",
+    "C) Ray's glue holds pieces of wood together more strongly than it holds pieces of metal together.",
+    "D) Glue with salt and the same glue without salt took the same number of minutes to set."
+   ],
+   "distractor_rationales": {
+    "B": "Not connected to the text or the question.",
+    "C": "Not connected to the text or the question.",
+    "D": "Means the opposite of what the context requires."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Chemist Fen Ray argues that adding a small amount of salt makes her glue set faster.",
+   "distractor_traps": {
+    "B": "irr",
+    "C": "irr",
+    "D": "opp"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0320",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Morr's claim?",
+   "correct_answer": "A",
+   "explanation": "An older eastern position shows the river has moved west.",
+   "options": [
+    "A) Maps drawn in 1920 show the river about 200 meters east of where it flows today.",
+    "B) The river floods its banks in most years in early spring, when snow melts in the hills.",
+    "C) Maps drawn in 1920 show the river flowing in almost exactly the same place as it does today.",
+    "D) The river is about 40 meters wide at the town, and about twice that at its mouth."
+   ],
+   "distractor_rationales": {
+    "B": "Not connected to the text or the question.",
+    "C": "Means the opposite of what the context requires.",
+    "D": "Not connected to the text or the question."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Geographer Ida Morr claims that the river has moved west over the past century.",
+   "distractor_traps": {
+    "B": "irr",
+    "C": "opp",
+    "D": "irr"
+   }
   }
  ]
 }

@@ -12,19 +12,19 @@ The 6-month Mastery plan schedules about 2,000 to 2,500 practice questions, 5 mo
 
 This is one student. Different students may overlap, so the targets are a minimum, not a ceiling. Mock forms do not yet exclude items a student has seen in practice; the planner should do that once plans are built.
 
-## 2. Counts and gaps (draft items, updated 2026-11-03 after batch 7 and the public-domain set in `rw-open-public-domain.json`)
+## 2. Counts and gaps (draft items, updated 2026-11-03 after batch 8 and the public-domain set in `rw-open-public-domain.json`)
 
 "Hard" = author difficulty 6 or 7 on the 1 to 7 band scale.
 
 | Skill | Name | Items | Hard | Mastery needs | Gap |
 | --- | --- | ---: | ---: | ---: | ---: |
 | RW-CAS-01 | Words in context | 140 | 30 | 178 | 38 |
-| RW-CAS-02 | Text structure and purpose | 86 | 23 | 142 | 56 |
+| RW-CAS-02 | Text structure and purpose | 106 | 37 | 142 | 36 |
 | RW-CAS-03 | Cross-text connections | 64 | 17 | 68 | 4 |
 | RW-EOI-01 | Transitions | 134 | 35 | 152 | 18 |
-| RW-EOI-02 | Rhetorical synthesis | 77 | 25 | 152 | 75 |
+| RW-EOI-02 | Rhetorical synthesis | 117 | 50 | 152 | 35 |
 | RW-IAI-01 | Central ideas and details | 94 | 25 | 104 | 10 |
-| RW-IAI-02 | Command of evidence: textual | 73 | 21 | 113 | 40 |
+| RW-IAI-02 | Command of evidence: textual | 93 | 35 | 113 | 20 |
 | RW-IAI-03 | Command of evidence: quantitative | 91 | 35 | 105 | 14 |
 | RW-IAI-04 | Inferences | 86 | 28 | 111 | 25 |
 | RW-SEC-01 | Boundaries | 129 | 33 | 157 | 28 |
@@ -49,7 +49,7 @@ This is one student. Different students may overlap, so the targets are a minimu
 | MATH-PSD-06 | Inference from samples, margin of error | 65 | 30 | 64 | 0 |
 | MATH-PSD-07 | Evaluating statistical claims | 65 | 30 | 64 | 0 |
 
-**Totals:** R&W needs about 327 more items; Math none (batch 6 closed the six Math gaps).
+**Totals:** R&W needs about 247 more items; Math none (batch 6 closed the six Math gaps).
 
 ## 3. What this means
 
@@ -79,7 +79,8 @@ This is one student. Different students may overlap, so the targets are a minimu
 | 5 | Quantitative evidence (+40: support a hypothesis, weaken a claim, the exception for an example, highest share; keys checked by code and re-checked from the printed table in `test_rw_topup_data_tables.py`), Transitions (+40, longer texts and less common transitions) | 80 | this PR (with batch 6) |
 | 6 | Math: PSD-06 (+30), PSD-07 (+30), ALG-05 (+25), ALG-04 (+15), GEO-04 (+10), PSD-04 (+10), all at bands 6 and 7 (`scripts/bank/math_topup6.py`) | 120 | this PR (with batch 5) |
 | 7 | Public-domain presidential addresses (Words in context +6, Text structure +7, Central ideas +7) and conventions second pass (Boundaries +30, Form +30) | 80 | this PR (with batches 5 and 6) |
-| 8+ | Rest of the second R&W pass: rhetorical synthesis (75), text structure (56), textual evidence (40), words in context (38), boundaries (28), inferences (25) and smaller gaps | about 330 | |
+| 8 | Rhetorical synthesis (+40), textual evidence findings (+20), text structure and purpose (+20); invented content | 80 | this PR (with batches 5 to 7) |
+| 9+ | Rest of the second pass: words in context (38), text structure (36), synthesis (35), boundaries (28), inferences (25) and smaller gaps | about 250 | |
 
 Batches 1 to 6 bring Sprint and Prep to full coverage with headroom and halve the Mastery gap. Mastery needs batch 7 as well (decision D8 already puts Mastery last).
 

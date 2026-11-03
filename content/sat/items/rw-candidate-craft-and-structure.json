@@ -12498,6 +12498,826 @@
     "B": "scope",
     "C": "opp"
    }
+  },
+  {
+   "question_id": "EX-RW-CAS2-0321",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best describes the overall structure of the text?",
+   "correct_answer": "B",
+   "explanation": "Assumption (wool), evidence (bridge tolls), revision (wool mattered less).",
+   "options": [
+    "A) It describes a town's trade, explains how it ended, and then predicts what came next.",
+    "B) It gives an assumption, then evidence against it, then a revised view.",
+    "C) It presents an assumption, gives evidence that supports it, and then asks a new question.",
+    "D) It compares two towns, explains why one grew richer, and then describes their bridges."
+   ],
+   "distractor_rationales": {
+    "A": "Not supported by anything stated in the text.",
+    "C": "Reverses a relationship stated in the text.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "For decades, historians assumed that the medieval town of Orran made its wealth from wool. Recent study of its tax records tells a different story: most of the town's income came from tolls on a bridge across the river. Wool, it seems, was a smaller part of Orran's economy than once thought.",
+   "distractor_traps": {
+    "A": "unsup",
+    "C": "rev",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS2-0322",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best states the main purpose of the text?",
+   "correct_answer": "D",
+   "explanation": "The text explains how the van library works and reports its effect on children's reading.",
+   "options": [
+    "A) To argue that every town should replace its library building with a van.",
+    "B) To explain how the books in the van are chosen each week.",
+    "C) To compare the number of books in the van with those in a library building.",
+    "D) To describe an unusual library service and its effect on young readers."
+   ],
+   "distractor_rationales": {
+    "A": "Overstates what the text supports.",
+    "B": "Not supported by anything stated in the text.",
+    "C": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The Lantern Library in the town of Ebb has no building. Instead, a van carries 3,000 books to six villages each week, and borrowers return books when the van comes back. Since the service began, the share of village children who read for pleasure has nearly doubled.",
+   "distractor_traps": {
+    "A": "ovr",
+    "B": "unsup",
+    "C": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS2-0323",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best describes the function of the sentence that begins 'This is true' in the text as a whole?",
+   "correct_answer": "B",
+   "explanation": "'This is true of many species' grants the belief, and 'But' then adds the wrens' other reason for singing.",
+   "options": [
+    "A) It gives the main finding of the study of river wrens.",
+    "B) It concedes part of a common belief before the text adds to it.",
+    "C) It rejects the common belief about why birds sing.",
+    "D) It explains why researchers chose to study river wrens."
+   ],
+   "distractor_rationales": {
+    "A": "A true detail from the text, but not what the question asks for.",
+    "C": "Means the opposite of what the context requires.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Many people believe that birds sing mainly to attract mates. This is true of many species. But researchers studying the river wren found that both males and females sing year-round, long after pairs have formed. The wrens' songs, the researchers argue, also help mark and defend territory.",
+   "distractor_traps": {
+    "A": "det",
+    "C": "opp",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS2-0324",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best describes the overall structure of the text?",
+   "correct_answer": "B",
+   "explanation": "Expectation (replacement), survey (sound arches), decision (repair).",
+   "options": [
+    "A) It describes a bridge's design, explains how it was built, and then tells when it opened.",
+    "B) It gives an expectation, a survey that contradicts it, then a decision.",
+    "C) It states an expectation, reports a survey that confirms it, and then describes the new bridge.",
+    "D) It compares two bridges, explains which is older, and then describes their repairs."
+   ],
+   "distractor_rationales": {
+    "A": "Not supported by anything stated in the text.",
+    "C": "Reverses a relationship stated in the text.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Engineers had expected the old stone bridge at Tolle to need replacing within ten years. A detailed survey, however, found its arches sound and its foundations deeper than the plans had shown. The town now plans to repair the bridge rather than replace it.",
+   "distractor_traps": {
+    "A": "unsup",
+    "C": "rev",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS2-0325",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best states the main purpose of the text?",
+   "correct_answer": "A",
+   "explanation": "The text gives Arno's practice and her reason for it.",
+   "options": [
+    "A) To explain why one chef weighs her flour instead of using cups.",
+    "B) To argue that cups should no longer be sold for use in baking.",
+    "C) To describe how flour is made and how it is packed for sale.",
+    "D) To compare the prices of different kinds of flour."
+   ],
+   "distractor_rationales": {
+    "B": "Overstates what the text supports.",
+    "C": "Not supported by anything stated in the text.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Most bakers measure flour by the cup. Pastry chef Lise Arno weighs it instead, because a cup of flour can weigh anywhere from 120 to 150 grams depending on how tightly it is packed. Weighing, she says, makes her recipes turn out the same every time.",
+   "distractor_traps": {
+    "B": "ovr",
+    "C": "unsup",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS2-0326",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best describes the overall structure of the text?",
+   "correct_answer": "A",
+   "explanation": "Known work, contrasting late work, then an older and a newer critical view.",
+   "options": [
+    "A) It contrasts an artist's familiar work with his late work, then gives two views of the late work.",
+    "B) It describes an artist's early training and then lists the cities that he painted most often.",
+    "C) It argues that the artist's crowded city scenes are better than the paintings of his last decade.",
+    "D) It describes the artist's late work and then explains why the artist eventually stopped painting."
+   ],
+   "distractor_rationales": {
+    "B": "Not supported by anything stated in the text.",
+    "C": "Overstates what the text supports.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The painter Teo Lind is best known for his crowded city scenes. Yet in the last decade of his life, he painted almost nothing but empty rooms. Critics once saw these late works as a sign of failing inspiration. More recent critics see them as his most daring experiments with light.",
+   "distractor_traps": {
+    "B": "unsup",
+    "C": "ovr",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS2-0327",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best describes the function of the sentence that begins 'Economists call this' in the text as a whole?",
+   "correct_answer": "A",
+   "explanation": "The sentence gives the pattern a name and says why it happens.",
+   "options": [
+    "A) It names and explains the pattern described in the first sentence.",
+    "B) It gives an example of a city that widened its highways.",
+    "C) It argues that cities should never widen highways.",
+    "D) It describes a solution that some cities have tried."
+   ],
+   "distractor_rationales": {
+    "B": "Not supported by anything stated in the text.",
+    "C": "Overstates what the text supports.",
+    "D": "A true detail from the text, but not what the question asks for."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "A city that adds lanes to a crowded highway often finds that traffic soon returns to its old level. Economists call this 'induced demand': when driving becomes easier, more people choose to drive. Some cities have therefore turned to buses and trains instead of wider roads.",
+   "distractor_traps": {
+    "B": "unsup",
+    "C": "ovr",
+    "D": "det"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS2-0328",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best states the main purpose of the text?",
+   "correct_answer": "D",
+   "explanation": "The text gives the old practice, the change and its results.",
+   "options": [
+    "A) To argue that every town should close its landfill and compost all of its waste.",
+    "B) To explain how compost made from food scraps helps the crops on local farms grow.",
+    "C) To describe the local farms that now buy the compost that the town of Wyre makes.",
+    "D) To describe a change in how a town handles food waste and what it achieved."
+   ],
+   "distractor_rationales": {
+    "A": "Overstates what the text supports.",
+    "B": "Not supported by anything stated in the text.",
+    "C": "A true detail from the text, but not what the question asks for."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The town of Wyre once dumped its food waste in a landfill. In 2018, it began collecting food scraps separately and turning them into compost. The compost is now sold to local farms, and the landfill receives about a third less waste than before.",
+   "distractor_traps": {
+    "A": "ovr",
+    "B": "unsup",
+    "C": "det"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS2-0329",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best describes the overall structure of the text?",
+   "correct_answer": "B",
+   "explanation": "The conclusion is qualified ('may be', 'at least in some places').",
+   "options": [
+    "A) It states a common view, gives observations that confirm it, and then offers a firm conclusion.",
+    "B) It gives a common view, observations that complicate it, then a cautious conclusion.",
+    "C) It describes a place, explains how it got its name, and then lists the animals there.",
+    "D) It compares two species and explains why one is more social."
+   ],
+   "distractor_rationales": {
+    "A": "Reverses a relationship stated in the text.",
+    "C": "Not supported by anything stated in the text.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "It is often said that the octopus is solitary. Observations at a site called Octopolis, where dozens of octopuses live close together, complicate that view. There, octopuses signal to one another by changing color and posture. The species may be more social, at least in some places, than was thought.",
+   "distractor_traps": {
+    "A": "rev",
+    "C": "unsup",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS2-0330",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best describes the function of the sentence that begins 'It took eleven' in the text as a whole?",
+   "correct_answer": "A",
+   "explanation": "The short sentence contrasts the actual time with the expected one; the next sentence explains why.",
+   "options": [
+    "A) It reveals that the expectation in the first sentence was wrong.",
+    "B) It explains why the lake filled more slowly than expected.",
+    "C) It gives the year in which the dam was completed.",
+    "D) It suggests that the engineers' calculations were correct."
+   ],
+   "distractor_rationales": {
+    "B": "A true detail from the text, but not what the question asks for.",
+    "C": "Not supported by anything stated in the text.",
+    "D": "Means the opposite of what the context requires."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "When the Aldo Dam was built, engineers expected the lake behind it to fill in about three years. It took eleven. Rainfall in the following decade was the lowest on record, and far more water evaporated from the shallow new lake than the engineers had calculated.",
+   "distractor_traps": {
+    "B": "det",
+    "C": "unsup",
+    "D": "opp"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS2-0331",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best states the main purpose of the text?",
+   "correct_answer": "C",
+   "explanation": "The text moves from the well-known beaches to the lesser-known marshes and how to visit them.",
+   "options": [
+    "A) To argue that the town's beaches have become too crowded.",
+    "B) To list the bird species that stop in the salt marshes.",
+    "C) To point out a lesser-known natural feature near a town.",
+    "D) To explain how and when the new marsh boardwalk was built."
+   ],
+   "distractor_rationales": {
+    "A": "Not supported by anything stated in the text.",
+    "B": "Too broad or too narrow for the text.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Many visitors to the coastal town of Brin come for its beaches. Fewer know about the salt marshes just north of town, where more than two hundred kinds of birds stop each year during migration. A new boardwalk now lets visitors walk into the marsh without harming it.",
+   "distractor_traps": {
+    "A": "unsup",
+    "B": "scope",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS2-0332",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best describes the overall structure of the text?",
+   "correct_answer": "D",
+   "explanation": "Raccoon, then bear by proteins, then confirmed bear by genetics.",
+   "options": [
+    "A) It argues that early scientists were careless and hasty in the way they studied the giant panda.",
+    "B) It describes the panda's diet and then explains why the giant panda eats so much bamboo.",
+    "C) It compares the panda with raccoons and concludes that the two animals are closely related.",
+    "D) It traces how scientists' classification of an animal changed until the question was settled."
+   ],
+   "distractor_rationales": {
+    "A": "Overstates what the text supports.",
+    "B": "Not supported by anything stated in the text.",
+    "C": "Reverses a relationship stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Early scientists classified the giant panda as a raccoon, because of its teeth and paws. Later studies of its blood proteins suggested it was a bear. Genetic studies in the 1980s settled the question: the giant panda is a bear, though one that split from other bears early.",
+   "distractor_traps": {
+    "A": "ovr",
+    "B": "unsup",
+    "C": "rev"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS2-0333",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best states the main purpose of the text?",
+   "correct_answer": "D",
+   "explanation": "The text gives the usual method, the drone test and how the two compared.",
+   "options": [
+    "A) To argue that drones should replace all of the workers who pollinate vanilla by hand.",
+    "B) To explain why vanilla costs so much more than most other spices that cooks buy.",
+    "C) To describe the few countries where most of the world's vanilla is grown today.",
+    "D) To describe a test of a new way to pollinate vanilla and its results."
+   ],
+   "distractor_rationales": {
+    "A": "Overstates what the text supports.",
+    "B": "Not supported by anything stated in the text.",
+    "C": "A true detail from the text, but not what the question asks for."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Most of the world's vanilla is grown in a few countries and is pollinated by hand, flower by flower. In 2019, researchers in Edra tested a small drone that carries pollen between vanilla flowers. In trials, the drone pollinated flowers about as well as skilled workers, though more slowly.",
+   "distractor_traps": {
+    "A": "ovr",
+    "B": "unsup",
+    "C": "det"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS2-0334",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best describes the function of the sentence that begins 'But the author' in the text as a whole?",
+   "correct_answer": "D",
+   "explanation": "The sentence answers the criticism with the author's stated intent.",
+   "options": [
+    "A) It agrees with the critics that the novel's ending is a flaw.",
+    "B) It describes the questions that the novel's ending leaves open.",
+    "C) It explains why the final chapter is only two pages long.",
+    "D) It gives the author's reason for the feature that critics objected to."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "B": "Not supported by anything stated in the text.",
+    "C": "A true detail from the text, but not what the question asks for."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Critics have called the novel's ending abrupt. The final chapter is only two pages long, and several questions are never answered. But the author has said that she wanted readers to finish the book still wondering, as the characters do.",
+   "distractor_traps": {
+    "A": "opp",
+    "B": "unsup",
+    "C": "det"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS2-0335",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best states the main purpose of the text?",
+   "correct_answer": "B",
+   "explanation": "The text reports the decision and the parents' view.",
+   "options": [
+    "A) To argue that small village schools like the one in Tamm should be closed.",
+    "B) To describe a village's choice to keep its school and why parents like it.",
+    "C) To explain how the shared science teacher travels between the three villages.",
+    "D) To compare the test scores of students at small schools and at large schools."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "C": "A true detail from the text, but not what the question asks for.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The village of Tamm has a single school with just nine students. Rather than close it, the town council voted to keep it open and to share a science teacher with two other villages. Parents say the small school lets teachers know every child well.",
+   "distractor_traps": {
+    "A": "opp",
+    "C": "det",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS2-0336",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best describes the overall structure of the text?",
+   "correct_answer": "D",
+   "explanation": "Earlier view, new evidence, revised conclusion.",
+   "options": [
+    "A) It presents an earlier view, describes new evidence that supports it, and then asks a question.",
+    "B) It describes a planet's orbit and then explains how it was discovered.",
+    "C) It compares two planets and explains which has the thicker atmosphere.",
+    "D) It presents an earlier view, describes new evidence, and then gives the revised conclusion."
+   ],
+   "distractor_rationales": {
+    "A": "Reverses a relationship stated in the text.",
+    "B": "Not supported by anything stated in the text.",
+    "C": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Some astronomers once thought that the planet Kepler-X had a thick atmosphere. New observations show that starlight passing the planet's edge is hardly dimmed at all. The planet, it now appears, has little or no atmosphere.",
+   "distractor_traps": {
+    "A": "rev",
+    "B": "unsup",
+    "C": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS2-0337",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best describes the function of the sentence that begins 'A few shops' in the text as a whole?",
+   "correct_answer": "C",
+   "explanation": "'However' marks an exception to the overall success.",
+   "options": [
+    "A) It gives the main reason that sales rose in most of the shops.",
+    "B) It shows that the shop owners' fears were justified after all.",
+    "C) It qualifies the mostly positive result in the previous sentence.",
+    "D) It explains why the town decided to ban cars from its main street."
+   ],
+   "distractor_rationales": {
+    "A": "A true detail from the text, but not what the question asks for.",
+    "B": "Overstates what the text supports.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The town of Ferro banned cars from its main street in 2015. Shop owners feared they would lose customers. Their fears proved unfounded: sales rose in most shops, and the number of people walking the street doubled. A few shops that relied on drive-up customers, however, did close.",
+   "distractor_traps": {
+    "A": "det",
+    "B": "ovr",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS2-0338",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best states the main purpose of the text?",
+   "correct_answer": "D",
+   "explanation": "Otters keep urchins down, which lets kelp grow: one animal shapes the ecosystem.",
+   "options": [
+    "A) To argue that sea urchins should be removed from the Ardis coast.",
+    "B) To describe how sea otters hunt sea urchins.",
+    "C) To explain why kelp grows quickly in cold water.",
+    "D) To show how the presence of one animal affects a whole coastal ecosystem."
+   ],
+   "distractor_rationales": {
+    "A": "Overstates what the text supports.",
+    "B": "Not supported by anything stated in the text.",
+    "C": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Sea otters eat sea urchins, and sea urchins eat kelp. Where otters disappeared from the Ardis coast, urchins multiplied and the kelp forests shrank. When otters were reintroduced, the kelp returned within a decade.",
+   "distractor_traps": {
+    "A": "ovr",
+    "B": "unsup",
+    "C": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS2-0339",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best describes the overall structure of the text?",
+   "correct_answer": "D",
+   "explanation": "Estonian, then English, then a mix: a change over time.",
+   "options": [
+    "A) It explains why the poet left her native country.",
+    "B) It argues that the poet's English books are better than her Estonian ones.",
+    "C) It compares the poet's work with that of other writers.",
+    "D) It traces how a poet's choice of language changed over her career."
+   ],
+   "distractor_rationales": {
+    "A": "Not supported by anything stated in the text.",
+    "B": "Overstates what the text supports.",
+    "C": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The poet Rina Vale wrote her first book in her native Estonian. After moving abroad, she began writing in English. Her later books mix the two languages, sometimes within a single line.",
+   "distractor_traps": {
+    "A": "unsup",
+    "B": "ovr",
+    "C": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS2-0340",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best describes the function of the sentence that begins 'Planners note' in the text as a whole?",
+   "correct_answer": "B",
+   "explanation": "The riders it carries are a benefit beyond the traffic goal it missed.",
+   "options": [
+    "A) It shows that the line succeeded in its goal of reducing traffic downtown.",
+    "B) It suggests that the line has value even though it missed its expected goal.",
+    "C) It explains why car trips into the center fell by only 2 percent.",
+    "D) It describes how the new subway line was planned and paid for."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "C": "Not supported by anything stated in the text.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The new subway line was expected to reduce traffic downtown. One year after it opened, car trips into the center had fallen by only 2 percent. Planners note, however, that the line carries 60,000 riders a day, many of whom say they would not have made the trip at all without it.",
+   "distractor_traps": {
+    "A": "opp",
+    "C": "unsup",
+    "D": "unsup"
+   }
   }
  ]
 }

@@ -42,6 +42,7 @@ import rw_topup_iai4  # noqa: E402
 import rw_topup_hard  # noqa: E402
 import rw_topup_eoi1  # noqa: E402
 import rw_topup_iai3  # noqa: E402
+import rw_topup_b8  # noqa: E402
 import rw_topup_sec  # noqa: E402
 import rw_topup_speech  # noqa: E402
 import rw_transitions  # noqa: E402
@@ -88,6 +89,8 @@ def build() -> dict[str, list[dict]]:
         # coverage top-up batch 7 (2026-11-03): public-domain presidential addresses; conventions second pass
         rw_topup_speech.build_cas1(), rw_topup_speech.build_cas2(), rw_topup_speech.build_iai1(),
         rw_topup_sec.boundaries(), rw_topup_sec.form(),
+        # coverage top-up batch 8 (2026-11-03): synthesis, textual evidence, text structure
+        rw_topup_b8.synthesis(), rw_topup_b8.findings(), rw_topup_b8.structure(),
     ]
     out: dict[str, list[dict]] = {d: [] for d in FILES}
     for items in parts:
