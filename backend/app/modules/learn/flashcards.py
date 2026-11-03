@@ -11,6 +11,7 @@ from typing import Any
 from uuid import UUID
 
 from sqlalchemy import select
+from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from app.modules.assessment.service import missed_versions
@@ -31,17 +32,23 @@ class FlashcardService:
         profile = self.identity.owned_profile(user, student_id)
         have = set(self.db.scalars(select(CardState.question_version_id).where(
             CardState.student_profile_id == profile.id)))
+        missing = [vid for vid in missed_versions(self.db, profile.id) if vid not in have]
         added = 0
-        for vid in missed_versions(self.db, profile.id):
-            if vid not in have:
-                self.db.add(CardState(student_profile_id=profile.id, question_version_id=vid,
-                                      box=1, reviews=0, lapses=0,
-                                      due_at=datetime.now(UTC),
-                                      schedule_version=leitner.SCHEDULE_VERSION))
-                added += 1
-        self.db.flush()
-        total = len(have) + added
-        return {"added": added, "total": total}
+        if missing:
+            now = datetime.now(UTC)
+            # ON CONFLICT: two syncs at once (a double tap, React's development double effect)
+            # must not both insert the same card.
+            inserted = self.db.execute(
+                insert(CardState)
+                .values([{"student_profile_id": profile.id, "question_version_id": vid,
+                          "box": 1, "reviews": 0, "lapses": 0, "due_at": now,
+                          "schedule_version": leitner.SCHEDULE_VERSION} for vid in missing])
+                .on_conflict_do_nothing(
+                    index_elements=[CardState.student_profile_id, CardState.question_version_id])
+                .returning(CardState.id)
+            ).all()
+            added = len(inserted)
+        return {"added": added, "total": len(have) + len(missing)}
 
     def due(self, user: User, student_id: UUID, limit: int = 10) -> dict[str, Any]:
         profile = self.identity.owned_profile(user, student_id)

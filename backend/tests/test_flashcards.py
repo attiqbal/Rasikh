@@ -77,3 +77,28 @@ def test_another_guardian_cannot_see_or_review_the_cards(
     assert client.post(f"/api/v1/students/{sid}/flashcards/sync", headers=csrf_b).status_code == 404
     assert client.post(f"/api/v1/flashcards/{card['id']}/review", json={"recalled": True},
                        headers=csrf_b).status_code == 404
+
+
+@pytest.mark.usefixtures("session")
+def test_a_card_added_by_a_concurrent_sync_is_not_inserted_twice(
+    client: TestClient, mail: FakeEmailSender, session: Session, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Two syncs at once (double tap, React's dev double effect) must not crash on the deck."""
+    from app.modules.learn import flashcards
+    from app.modules.learn.models import CardState
+
+    sid, csrf = _miss_one(client, session, mail)
+    real = flashcards.missed_versions
+
+    def missed_then_raced(db: Session, profile_id: object) -> list[object]:
+        found = list(real(db, profile_id))  # type: ignore[arg-type]
+        for vid in found:  # the other request adds the card after this one read the deck
+            db.add(CardState(student_profile_id=profile_id, question_version_id=vid, box=1,
+                             reviews=0, lapses=0, due_at=datetime.now(UTC),
+                             schedule_version=leitner.SCHEDULE_VERSION))
+        db.flush()
+        return found
+
+    monkeypatch.setattr(flashcards, "missed_versions", missed_then_raced)
+    r = client.post(f"/api/v1/students/{sid}/flashcards/sync", headers=csrf)
+    assert r.status_code == 200 and r.json() == {"added": 0, "total": 1}
