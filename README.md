@@ -8,7 +8,7 @@ AI-assisted Digital SAT preparation. Not affiliated with or endorsed by the Coll
 - `docs/` product, architecture, assessment, AI, security, operations
 
 ## Run in GitHub Codespaces
-Create a codespace from the **Code** button, wait for setup, then run `scripts/dev.sh`.
+Create a codespace from the **Code** button and wait; setup runs and the app opens on port 3000 by itself.
 Details: [docs/CODESPACES.md](docs/CODESPACES.md).
 
 ## Run locally
