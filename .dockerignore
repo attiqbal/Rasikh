@@ -1,0 +1,7 @@
+# The dev container image (.devcontainer/Dockerfile) is built from the repo root but only needs
+# these lock files. Keeping everything else out makes rebuilds fast and keeps local files
+# (.env, node_modules, .venv) out of the image.
+*
+!backend/pyproject.toml
+!backend/uv.lock
+!web/package-lock.json

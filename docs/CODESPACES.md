@@ -1,34 +1,73 @@
 # Run Examutor in GitHub Codespaces
 
-Everything (Python 3.12 + uv, Node 22, PostgreSQL 16, Redis 7, Chromium for the browser checks)
-is set up by `.devcontainer/`. No secrets are needed: the database uses the same throwaway
-`examutor/examutor` login as CI and `docker-compose.yml`.
+No secrets and no manual steps: create the codespace, wait, and the web app opens by itself.
+The database uses the same throwaway `examutor/examutor` login as CI and `docker-compose.yml`.
 
 ## Launch
 
 1. On GitHub, open the repo, then **Code > Codespaces > Create codespace on main**. The default
-   2-core machine is enough.
-2. Wait. The first build takes about 5 to 8 minutes, and the screen shows the creation log until
-   setup has finished (that is expected; the editor opens when everything is installed). Setup
-   (`.devcontainer/setup.sh`) installs the backend and web dependencies and Chromium, migrates
-   the database and seeds a test account with 80 sample questions.
-3. The app starts by itself in a terminal named **app** (`scripts/dev.sh`), and the web app opens
-   in a new browser tab. If the tab does not open (pop-up blocked), open the **Ports** tab and
-   click the globe icon on **Examutor web app** (port 3000).
+   2-core machine is enough (4-core is faster, see below).
+2. Wait. The editor opens once the packages are installed. A terminal then shows the database
+   being prepared and the app starting, and ends with a health check that prints
+   **OK: Examutor is running at https://...-3000.app.github.dev**.
+3. The web app opens in a new browser tab. If it does not (pop-up blocked), open the **Ports**
+   tab and click the globe icon on **Examutor web app** (port 3000).
 4. Sign in with `e2e@example.com` / `correct horse battery staple 42` (local test data only).
 
-Only port 3000 is shown. The API (8000), Postgres (5432) and Redis (6379) run inside the
-codespace and are not forwarded: the web app reaches the API through its own address. Forwarded
-ports stay private to your GitHub account unless you change that in the Ports tab.
+Only port 3000 is forwarded. The API (8000), Postgres (5432) and Redis (6379) stay inside the
+codespace; the web app reaches the API through its own address (`/api/v1`). Forwarded ports are
+private to your GitHub account unless you change that in the Ports tab.
 
-To restart the app: press Ctrl+C in the **app** terminal, then run `scripts/dev.sh`.
+## How long it takes
+
+Measured from a cold start on 2 CPUs / 8 GB (the default machine), with no caches:
+
+| Step | Time | Where |
+| --- | --- | --- |
+| Download the base image | about 40 s | Codespaces |
+| Build the image: Node, uv, every backend package, psql, Chromium | about 2 to 4 min | `.devcontainer/Dockerfile` |
+| Web packages (`npm ci`) | about 20 s | `.devcontainer/install.sh` |
+| Migrations, test account, full question bank (2,861 questions) | about 16 s | `.devcontainer/setup-db.sh` |
+| Start API and web app, compile the main pages, health check | about 26 s | `scripts/dev.sh` |
+
+So a first codespace takes about 4 to 6 minutes. With a **prebuild** (below) the first three
+rows are done ahead of time and a new codespace is ready in about a minute.
+
+### Turn on prebuilds (one time, repo admin)
+
+1. Repo **Settings > Codespaces > Set up prebuild**.
+2. Branch: `main`. Configuration: `.devcontainer/devcontainer.json`.
+3. Prebuild triggers: **On configuration change** (rebuilds only when the dev container or the
+   lock files change, which keeps Actions minutes low).
+4. Region: the one closest to you. Save.
+
+The first prebuild takes about 5 minutes (watch it under **Actions**). Every codespace created
+after that starts from it.
+
+### Machine size
+
+2-core / 8 GB runs everything, including the browser checks. A 4-core machine compiles pages and
+runs the backend tests (about 4 minutes on 2 cores) roughly twice as fast, and uses your
+Codespaces hours twice as fast. Pick it under **Code > Codespaces > ... > New with options**.
+
+## Everyday commands
+
+| Command | What it does |
+| --- | --- |
+| `scripts/dev.sh` | Start the API and web app if they are not running, wait until they answer, run the health check, show live logs. Ctrl+C closes the log view; the app keeps running. |
+| `scripts/dev.sh restart` | Stop and start again. |
+| `scripts/dev.sh stop` | Stop both. |
+| `scripts/doctor.sh` | Health check. Prints **OK**, or the exact step that failed and what to do. |
+
+Logs: `/tmp/examutor-dev/api.log` and `/tmp/examutor-dev/web.log`.
 
 ## What `scripts/dev.sh` turns on
 
 For this private dev database only, it serves draft questions, turns on the AI tutor (offline
 stub provider, no API key) and opens study plans. It also tells the API to accept requests from
-the codespace's forwarded address. Override any of these by exporting the variable first, for
-example `EXAMUTOR_AI_TUTOR_ACCESS=off scripts/dev.sh`. Never copy these settings to a real
+the codespace's forwarded address (the address pattern is honoured only in development). Override
+any of these by exporting the variable first, for example
+`EXAMUTOR_AI_TUTOR_ACCESS=off scripts/dev.sh restart`. Never copy these settings to a real
 environment.
 
 ## Checks (same as CI)
@@ -38,8 +77,20 @@ cd backend && uv run ruff check . && uv run mypy && uv run lint-imports && uv ru
 cd web && npm run typecheck && npm run build
 ```
 
-Browser checks: with the app running, open a second terminal and run
-`cd web && npm run e2e`. They reuse the running app and the test account setup seeded.
+Browser checks: with the app running, open a second terminal and run `cd web && npm run e2e`.
+They reuse the running app and the test account. Chromium is already in the image.
+
+## How the setup is built
+
+| File | Runs | Does |
+| --- | --- | --- |
+| `.devcontainer/Dockerfile` | image build (cached; prebuilds) | Python 3.12, uv, Node 22, psql, Chromium, and every backend package in `/opt/venv`, so VS Code finds the Python interpreter as soon as it opens. |
+| `.devcontainer/install.sh` | `updateContentCommand` (prebuilds) | `npm ci`; re-checks the backend packages against `uv.lock`. |
+| `.devcontainer/setup-db.sh` | `postCreateCommand` | Waits for Postgres, migrates, seeds the test account, imports every question in `content/sat/items`. |
+| `scripts/dev.sh` | `postAttachCommand` | Starts the app and runs `scripts/doctor.sh`. |
+
+Every step can be re-run by hand and is safe to repeat. Optional downloads (Chromium, psql) only
+warn if they fail, so a network hiccup cannot leave the codespace in recovery mode.
 
 ## Useful bits
 
@@ -47,26 +98,23 @@ Browser checks: with the app running, open a second terminal and run
   **SQLTools** panel (connection "Examutor (dev)" is preconfigured).
 - Start over with a clean database:
   `psql postgresql://examutor:examutor@localhost:5432/examutor -c "drop schema public cascade; create schema public"`,
-  then `bash .devcontainer/setup.sh`.
+  then `bash .devcontainer/setup-db.sh` and `scripts/dev.sh restart`.
 - Secrets (later, for example a real email or AI provider key): add them as
   [Codespaces secrets](https://github.com/settings/codespaces) with the `EXAMUTOR_` prefix.
   Never put them in a file in the repo; `.env.example` lists the names only.
-- Faster start: a repo admin can turn on a Codespaces prebuild for `main` under
-  **Settings > Codespaces**, so new codespaces skip the install step.
 - Local VS Code works too: **Dev Containers: Reopen in Container** uses the same setup.
 
 ## Troubleshooting
 
-- **No `.devcontainer` folder, empty Ports tab:** the codespace was created from an older copy of
-  the repo. Delete it at [github.com/codespaces](https://github.com/codespaces) and create a new
-  one, or run `git pull` and then **F1 > Codespaces: Rebuild Container**.
-- **"Running in recovery mode":** the container failed to build. Press F1, run
-  **Codespaces: View Creation Log**, and look at the last lines. Then **F1 > Codespaces: Full
-  Rebuild Container**. If it fails again, send the log to the team.
-- **Setup stopped half way** (for example a network hiccup during `npm ci`): run
-  `bash .devcontainer/setup.sh` in a terminal, then `scripts/dev.sh`.
-- **VS Code asks to select a Python interpreter:** choose `backend/.venv/bin/python`. It exists
-  once setup has finished.
-- **Page shows "Something went wrong" or sign-in fails:** check the **app** terminal for an error;
-  if the app is not running there, start it with `scripts/dev.sh`.
+Run `scripts/doctor.sh` first; it names the failing step and the fix.
 
+- **"Running in recovery mode" / the editor asks for a Python interpreter and nothing starts:**
+  the image did not build. Press F1, run **Codespaces: View Creation Log**, and send the last 30
+  lines to the team. Then **F1 > Codespaces: Full Rebuild Container**.
+- **No `.devcontainer` folder or an old setup:** the codespace was created from an older copy of
+  the repo. Delete it at [github.com/codespaces](https://github.com/codespaces) and create a new
+  one on `main`.
+- **The browser tab shows an error or keeps loading:** wait for the terminal to print
+  **OK: Examutor is running** and refresh. If it never does, run `scripts/dev.sh restart`.
+- **Setup stopped half way** (for example a network hiccup): run
+  `bash .devcontainer/install.sh && bash .devcontainer/setup-db.sh && scripts/dev.sh restart`.
