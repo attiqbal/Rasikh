@@ -10,17 +10,16 @@
     "memory": "8gb"
   },
   "forwardPorts": [
-    3000,
-    8000
+    3000
   ],
   "portsAttributes": {
     "3000": {
-      "label": "Web app",
+      "label": "Examutor web app",
       "onAutoForward": "openBrowser"
     },
     "8000": {
-      "label": "API",
-      "onAutoForward": "silent"
+      "label": "API (reached through the web app)",
+      "onAutoForward": "ignore"
     },
     "5432": {
       "label": "Postgres",
@@ -31,8 +30,14 @@
       "onAutoForward": "ignore"
     }
   },
+  "otherPortsAttributes": {
+    "onAutoForward": "ignore"
+  },
   "postCreateCommand": "bash .devcontainer/setup.sh",
-  "postAttachCommand": "echo 'Examutor: run  scripts/dev.sh  to start the API and web app (see docs/CODESPACES.md).'",
+  "waitFor": "postCreateCommand",
+  "postAttachCommand": {
+    "app": "scripts/dev.sh"
+  },
   "customizations": {
     "codespaces": {
       "openFiles": [
@@ -72,7 +77,8 @@
             "username": "examutor",
             "password": "examutor"
           }
-        ]
+        ],
+        "python.terminal.activateEnvironment": false
       }
     }
   }
