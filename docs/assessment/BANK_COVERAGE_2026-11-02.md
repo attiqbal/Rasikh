@@ -12,13 +12,13 @@ The 6-month Mastery plan schedules about 2,000 to 2,500 practice questions, 5 mo
 
 This is one student. Different students may overlap, so the targets are a minimum, not a ceiling. Mock forms do not yet exclude items a student has seen in practice; the planner should do that once plans are built.
 
-## 2. Counts and gaps (draft items, updated 2026-11-03 after batch 3 and the public-domain set in `rw-open-public-domain.json`)
+## 2. Counts and gaps (draft items, updated 2026-11-03 after batch 4 and the public-domain set in `rw-open-public-domain.json`)
 
 "Hard" = author difficulty 6 or 7 on the 1 to 7 band scale.
 
 | Skill | Name | Items | Hard | Mastery needs | Gap |
 | --- | --- | ---: | ---: | ---: | ---: |
-| RW-CAS-01 | Words in context | 94 | 0 | 178 | 84 |
+| RW-CAS-01 | Words in context | 134 | 26 | 178 | 44 |
 | RW-CAS-02 | Text structure and purpose | 79 | 19 | 142 | 63 |
 | RW-CAS-03 | Cross-text connections | 64 | 17 | 68 | 4 |
 | RW-EOI-01 | Transitions | 94 | 4 | 152 | 58 |
@@ -27,8 +27,8 @@ This is one student. Different students may overlap, so the targets are a minimu
 | RW-IAI-02 | Command of evidence: textual | 73 | 21 | 113 | 40 |
 | RW-IAI-03 | Command of evidence: quantitative | 51 | 5 | 105 | 54 |
 | RW-IAI-04 | Inferences | 86 | 28 | 111 | 25 |
-| RW-SEC-01 | Boundaries | 79 | 1 | 157 | 78 |
-| RW-SEC-02 | Form, structure and sense | 88 | 4 | 157 | 69 |
+| RW-SEC-01 | Boundaries | 99 | 16 | 157 | 58 |
+| RW-SEC-02 | Form, structure and sense | 108 | 20 | 157 | 49 |
 | MATH-ADV-01 | Equivalent expressions | 130 | 0 | 106 | 0 |
 | MATH-ADV-02 | Nonlinear equations and systems | 351 | 210 | 106 | 0 |
 | MATH-ADV-03 | Nonlinear functions | 213 | 46 | 106 | 0 |
@@ -49,12 +49,12 @@ This is one student. Different students may overlap, so the targets are a minimu
 | MATH-PSD-06 | Inference from samples, margin of error | 35 | 0 | 64 | 29 |
 | MATH-PSD-07 | Evaluating statistical claims | 35 | 0 | 64 | 29 |
 
-**Totals:** R&W needs about 567 more items; Math about 113.
+**Totals:** R&W needs about 487 more items; Math about 113.
 
 ## 3. What this means
 
 1. **Every R&W skill is short for Mastery**, not only the four named in the plans doc. The whole R&W bank (about 680) is under half of what one Mastery student uses (about 1,440). Prep (1,300 to 1,600 questions in total, so about 750 R&W with 3 mocks) is close to what exists now.
-2. **Hard R&W items are scarce.** Words in context has none, Boundaries has 1. Module 2 "harder" practice in Mastery phase E needs them.
+2. **Hard R&W items were scarce.** Before batch 4, Words in context had none and Boundaries had 1; batch 4 adds 57 hard items across the three skills. Module 2 "harder" practice in Mastery phase E needs them.
 3. **Math is deep but uneven.** Totals are fine except PSD-06, PSD-07, ALG-05, ALG-04, GEO-04 and PSD-04. Math items are parametric drills (`tier: drill`), and eight Math skills have no hard items.
 4. **Review is still the gate.** Every new item is a draft until it passes the blind solve and human review (`docs/assessment/REVIEW_WORKFLOW.md`).
 
@@ -70,8 +70,8 @@ This is one student. Different students may overlap, so the targets are a minimu
 | --- | --- | ---: | --- |
 | 1 | Textual evidence (+40: 10 literary quotation, 30 finding incl. 10 "weaken"), Text structure and purpose (+40: 13 literary excerpt, 27 informational) | 80 | merged (#51) |
 | 2 | Rhetorical synthesis (+41), Cross-text connections (+40) | 81 | merged (#51) |
-| 3 | Central ideas (+40: 13 literary excerpt, 27 informational, a third detail questions), Inferences (+40, research-style, bands 5 to 7) | 80 | this PR |
-| 4 | Words in context (+40, half hard), Boundaries and Form (+40, hard) | 80 | |
+| 3 | Central ideas (+40: 13 literary excerpt, 27 informational, a third detail questions), Inferences (+40, research-style, bands 5 to 7) | 80 | merged (#57) |
+| 4 | Words in context (+40, half hard), Boundaries (+20) and Form (+20), 57 of the 80 at difficulty 6 or 7 | 80 | this PR |
 | 5 | Quantitative evidence (+40, generated tables with predicate-checked keys), Transitions (+40) | 80 | |
 | 6 | Math: PSD-06, PSD-07 (+30 each), ALG-05 (+25), ALG-04, GEO-04, PSD-04 top-ups, hard bands for ALG-01 to 04 | about 120 | |
 | 7+ | Second pass on R&W to reach the Mastery targets | about 350 | |
