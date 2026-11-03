@@ -247,7 +247,7 @@ function Module({ id, state, serverNow, online, pending, onState, onQueued }: {
                 {q.flagged ? "Marked for review" : "Mark for review"}
               </button>
             </div>
-            <QuestionBody q={q.question} />
+            <QuestionBody q={q.question} tools={{ key: `exam:${id}` }} />
             {q.question.answer_type === "multiple_choice" ? (
               <Choices
                 options={q.question.options ?? []}

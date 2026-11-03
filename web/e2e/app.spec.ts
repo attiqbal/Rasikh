@@ -21,12 +21,54 @@ test("practise a question, answer it and see the explanation", async ({ page }) 
   await accessible(page, "practice feedback");
 });
 
+test("highlight text, use the line reader and the formula list", async ({ page }) => {
+  const student = await openStudent(page);
+  await page.goto(`${student}/skills`);
+  await page.getByRole("button", { name: /Boundaries.*Practise/ }).click();
+  await page.waitForURL("**/app/practice/**");
+  await expect(page.getByText("Question 1 of 10")).toBeVisible();
+  const highlight = page.getByRole("button", { name: "Highlight selection" });
+  await expect(highlight).toBeDisabled();
+  // Select the first few characters of the question text, as a student would with a long press.
+  await page.evaluate(() => {
+    const span = document.querySelector<HTMLElement>("#tool-stem [data-start]")!;
+    const text = span.firstChild!;
+    const range = document.createRange();
+    range.setStart(text, 0);
+    range.setEnd(text, Math.min(12, text.textContent!.length));
+    const sel = window.getSelection()!;
+    sel.removeAllRanges();
+    sel.addRange(range);
+  });
+  await expect(highlight).toBeEnabled();
+  await highlight.click();
+  await expect(page.locator("#tool-stem mark")).toHaveCount(1);
+  await accessible(page, "highlighted question");
+  await page.reload();
+  await expect(page.locator("#tool-stem mark")).toHaveCount(1); // survives a reload
+  await page.locator("#tool-stem mark").click(); // tapping a highlight removes it
+  await expect(page.locator("#tool-stem mark")).toHaveCount(0);
+  const reader = page.getByRole("button", { name: "Line reader" });
+  await reader.click();
+  await expect(reader).toHaveAttribute("aria-pressed", "true");
+  await reader.click();
+  await expect(reader).toHaveAttribute("aria-pressed", "false");
+  // Math has a formula list; reading and writing does not.
+  await expect(page.getByRole("button", { name: "Formulas" })).toHaveCount(0);
+  await page.goto(`${student}/skills`);
+  await page.getByRole("button", { name: /Linear equations in one variable.*Practise/ }).click();
+  await page.waitForURL("**/app/practice/**");
+  await page.getByRole("button", { name: "Formulas" }).click();
+  await expect(page.getByRole("region", { name: "Formula reference" })).toBeVisible();
+  await accessible(page, "formula reference");
+});
+
 test("finish a lesson and ask the tutor a question", async ({ page }) => {
   const student = await openStudent(page);
   await page.goto(`${student}/lessons`);
   await expect(page.getByRole("heading", { name: "Lessons" })).toBeVisible();
   await accessible(page, "lesson list");
-  await page.getByRole("link", { name: /Linear equations/ }).click();
+  await page.getByRole("link", { name: /Linear equations in one/ }).click();
   await expect(page.getByText(/\d+ of \d+/).first()).toBeVisible();
   await accessible(page, "lesson");
   await page.getByRole("button", { name: "Ask a question about this" }).click();
