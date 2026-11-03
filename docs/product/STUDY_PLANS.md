@@ -207,7 +207,7 @@ Sizes are rough solo-engineer days, including tests.
 
 | # | PR | Depends on | Size |
 | --- | --- | --- | --- |
-| 1 | Plan templates as content: `content/sat/plans/{sprint,prep,mastery}.json`, JSON schema, validator, a test that every slot points at a real skill, video label or quiz | none | 2 |
+| 1 | Plan templates as content: `content/sat/plans/{sprint,prep,mastery}.json`, JSON schema, validator, a test that every slot points at a real skill, video label or quiz (built: see STUDY_PLAN_ENGINE.md) | none | 2 |
 | 2 | `study_planner` core: enrolment, `plan-v1` schedule builder, today endpoint, block completions (idempotent), migration | 1 | 5 |
 | 3 | Starting check and package suggestion (placement) | 2, personalized-learning item B | 3 |
 | 4 | Weekly re-plan job with stored reasons; missed-day and test-date rules | 2 | 3 |

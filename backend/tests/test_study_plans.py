@@ -14,7 +14,7 @@ from app.main import app
 from app.modules.study_planner import templates
 from tests.test_practice import consented_student
 
-PLANS = {"crash-30": (30, 4), "prep-90": (91, 5), "complete-180": (182, 7)}
+PLANS = {"sprint": (30, 4), "prep": (91, 5), "mastery": (182, 7)}
 
 
 def _settings(**kw: object) -> Iterator[None]:
@@ -87,9 +87,9 @@ def test_catalogue_and_preview_are_open_but_enrolling_needs_the_package(
     cat = client.get("/api/v1/study-plans").json()
     assert [p["plan_id"] for p in cat["plans"]] == list(PLANS)
     assert all(p["unreviewed"] for p in cat["plans"])
-    prev = client.get("/api/v1/study-plans/prep-90").json()
+    prev = client.get("/api/v1/study-plans/prep").json()
     assert len(prev["preview_days"]) == templates.PREVIEW_DAYS and len(prev["outline"]) == 13
-    r = client.post(f"/api/v1/students/{sid}/study-plan", json={"plan_id": "prep-90"},
+    r = client.post(f"/api/v1/students/{sid}/study-plan", json={"plan_id": "prep"},
                     headers=csrf)
     assert r.status_code == 402
     assert client.get(f"/api/v1/students/{sid}/study-plan").json() == {"enrolled": False}
@@ -100,7 +100,7 @@ def test_drafts_are_hidden_unless_unreviewed_content_is_allowed(
 ) -> None:
     consented_student(client, mail)
     assert client.get("/api/v1/study-plans").json()["plans"] == []
-    assert client.get("/api/v1/study-plans/prep-90").status_code == 404
+    assert client.get("/api/v1/study-plans/prep").status_code == 404
 
 
 @pytest.mark.usefixtures("plans_on")
@@ -109,11 +109,11 @@ def test_enrol_is_idempotent_and_today_shows_day_one(
 ) -> None:
     sid, csrf = consented_student(client, mail)
     url = f"/api/v1/students/{sid}/study-plan"
-    r = client.post(url, json={"plan_id": "crash-30"}, headers=csrf)
+    r = client.post(url, json={"plan_id": "sprint"}, headers=csrf)
     assert r.status_code == 201, r.text
-    again = client.post(url, json={"plan_id": "crash-30"}, headers=csrf)
+    again = client.post(url, json={"plan_id": "sprint"}, headers=csrf)
     assert again.status_code == 200 and again.json()["start_date"] == r.json()["start_date"]
-    other = client.post(url, json={"plan_id": "prep-90"}, headers=csrf)
+    other = client.post(url, json={"plan_id": "prep"}, headers=csrf)
     assert other.status_code == 409
     state = client.get(url).json()
     assert (state["status"], state["day"], state["schedule_version"]) == (
@@ -128,7 +128,7 @@ def test_marking_a_task_is_idempotent_and_reversible(
 ) -> None:
     sid, csrf = consented_student(client, mail)
     url = f"/api/v1/students/{sid}/study-plan"
-    client.post(url, json={"plan_id": "crash-30"}, headers=csrf)
+    client.post(url, json={"plan_id": "sprint"}, headers=csrf)
     key = client.get(url).json()["today"]["tasks"][0]["key"]
     for _ in range(2):
         r = client.put(f"{url}/tasks/{key}", json={"done": True}, headers=csrf)
@@ -147,13 +147,13 @@ def test_a_future_start_is_not_started_and_dates_are_checked(
     url = f"/api/v1/students/{sid}/study-plan"
     today = date.today()
     late = (today + timedelta(days=90)).isoformat()
-    assert client.post(url, json={"plan_id": "prep-90", "start_date": late},
+    assert client.post(url, json={"plan_id": "prep", "start_date": late},
                        headers=csrf).status_code == 409
     start = (today + timedelta(days=3)).isoformat()
     bad_test = (today + timedelta(days=1)).isoformat()
-    assert client.post(url, json={"plan_id": "prep-90", "start_date": start,
+    assert client.post(url, json={"plan_id": "prep", "start_date": start,
                                   "test_date": bad_test}, headers=csrf).status_code == 409
-    r = client.post(url, json={"plan_id": "prep-90", "start_date": start}, headers=csrf)
+    r = client.post(url, json={"plan_id": "prep", "start_date": start}, headers=csrf)
     assert r.json()["status"] == "not_started" and r.json()["today"] is None
 
 
@@ -163,7 +163,7 @@ def test_week_view_resolves_focus_days_to_the_weakest_skills(
 ) -> None:
     sid, csrf = consented_student(client, mail)
     url = f"/api/v1/students/{sid}/study-plan"
-    client.post(url, json={"plan_id": "crash-30"}, headers=csrf)
+    client.post(url, json={"plan_id": "sprint"}, headers=csrf)
     week = client.get(f"{url}/weeks/5").json()
     focus = [t for d in week["days"] for t in d["tasks"] if t["type"] == "focus"]
     assert focus, "the last week of the crash course has focus days"
@@ -179,11 +179,11 @@ def test_another_family_cannot_see_or_change_the_plan(
 ) -> None:
     sid, csrf = consented_student(client, mail)
     url = f"/api/v1/students/{sid}/study-plan"
-    client.post(url, json={"plan_id": "crash-30"}, headers=csrf)
+    client.post(url, json={"plan_id": "sprint"}, headers=csrf)
     client.cookies.clear()
     _, csrf2 = consented_student(client, mail, email="other@example.com")
     assert client.get(url).status_code == 404
-    assert client.post(url, json={"plan_id": "crash-30"}, headers=csrf2).status_code == 404
+    assert client.post(url, json={"plan_id": "sprint"}, headers=csrf2).status_code == 404
     assert client.put(f"{url}/tasks/d001-1", json={"done": True},
                       headers=csrf2).status_code == 404
     assert client.post(f"{url}/end", headers=csrf2).status_code == 404
@@ -195,13 +195,13 @@ def test_a_plan_needs_guardian_consent_and_can_be_ended(
 ) -> None:
     sid, csrf = consented_student(client, mail, confirm=False)
     url = f"/api/v1/students/{sid}/study-plan"
-    assert client.post(url, json={"plan_id": "crash-30"}, headers=csrf).status_code == 403
+    assert client.post(url, json={"plan_id": "sprint"}, headers=csrf).status_code == 403
 
 
 @pytest.mark.usefixtures("plans_on")
 def test_ending_a_plan_lets_the_student_switch(client: TestClient, mail: FakeEmailSender) -> None:
     sid, csrf = consented_student(client, mail)
     url = f"/api/v1/students/{sid}/study-plan"
-    client.post(url, json={"plan_id": "crash-30"}, headers=csrf)
+    client.post(url, json={"plan_id": "sprint"}, headers=csrf)
     assert client.post(f"{url}/end", headers=csrf).json() == {"enrolled": False}
-    assert client.post(url, json={"plan_id": "prep-90"}, headers=csrf).status_code == 201
+    assert client.post(url, json={"plan_id": "prep"}, headers=csrf).status_code == 201
