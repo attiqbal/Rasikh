@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Digital SAT practice that adapts to you.",
     start_url: "/",
     display: "standalone",
-    background_color: "#1f1d01",
-    theme_color: "#1f1d01",
+    background_color: "#141414",
+    theme_color: "#141414",
   };
 }

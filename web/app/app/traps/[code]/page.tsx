@@ -30,20 +30,20 @@ export default function TrapDetail({ params }: { params: Promise<{ code: string 
         <p className="text-sm font-semibold text-muted-foreground">
           {trap.section === "math" ? "Math" : "Reading and Writing"} · {trap.family_name}
         </p>
-        <h1 className="font-display text-3xl font-light">{trap.name}</h1>
+        <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">{trap.name}</h1>
         <p className="mt-1 text-lg">{trap.one_liner}</p>
       </div>
       {trap.unreviewed && <DraftNote />}
       <Card className="flex flex-col gap-2">
-        <h2 className="font-display text-xl font-normal">What it is</h2>
+        <h2 className="font-display text-2xl leading-[0.95]">What it is</h2>
         <p>{trap.definition}</p>
       </Card>
       <Card className="flex flex-col gap-2">
-        <h2 className="font-display text-xl font-normal">How it fools you</h2>
+        <h2 className="font-display text-2xl leading-[0.95]">How it fools you</h2>
         <p>{trap.how_it_fools_you}</p>
       </Card>
       <Card className="flex flex-col gap-3 border-primary">
-        <h2 className="flex items-center gap-2 font-display text-xl font-normal">
+        <h2 className="flex items-center gap-2 font-display text-2xl leading-[0.95]">
           <ShieldCheck aria-hidden className="text-primary" /> Stay safe
         </h2>
         <ol className="ml-5 list-decimal">
@@ -55,7 +55,7 @@ export default function TrapDetail({ params }: { params: Promise<{ code: string 
       </Card>
       {trap.examples.map((ex, i) => (
         <Card key={i} className="flex flex-col gap-3">
-          <h2 className="font-display text-xl font-normal">Example {trap.examples.length > 1 ? i + 1 : ""}</h2>
+          <h2 className="font-display text-2xl leading-[0.95]">Example {trap.examples.length > 1 ? i + 1 : ""}</h2>
           <p className="whitespace-pre-wrap rounded-md border border-border bg-muted p-3">{ex.text}</p>
           <p className="font-medium">{ex.question}</p>
           <p>
@@ -71,7 +71,7 @@ export default function TrapDetail({ params }: { params: Promise<{ code: string 
               <p className="text-sm">{ex.why}</p>
             </>
           ) : (
-            <button className="min-h-11 self-start rounded-md border border-border px-4 font-semibold" onClick={() => setOpen([...open, i])}>
+            <button className="min-h-11 self-start rounded-full border border-border px-4 font-semibold" onClick={() => setOpen([...open, i])}>
               Why is it a trap?
             </button>
           )}

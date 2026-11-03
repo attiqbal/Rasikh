@@ -34,17 +34,17 @@ export default function Dashboard() {
 
   return (
     <div className="flex flex-col gap-5">
-      <h1 className="font-display text-3xl font-light">Your students</h1>
+      <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">Your students</h1>
       {me.students.map((s) => (
         <Card key={s.id}>
           <div className="flex items-center justify-between gap-3">
             <div>
-              <h2 className="font-display text-xl font-normal">{s.nickname}</h2>
+              <h2 className="font-display text-2xl leading-[0.95]">{s.nickname}</h2>
               <p className="mb-1 text-sm text-muted-foreground">Age {s.age_band}</p>
               {s.consents.guardian_consent && <StudentStreak id={s.id} />}
             </div>
             {s.consents.guardian_consent ? (
-              <a href={`/app/s/${s.id}`} className="inline-flex min-h-11 items-center rounded-md bg-primary px-5 font-semibold text-primary-foreground">
+              <a href={`/app/s/${s.id}`} className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 font-semibold text-primary-foreground">
                 Open
               </a>
             ) : (
@@ -58,7 +58,7 @@ export default function Dashboard() {
       {adding ? (
         <Card>
           <form onSubmit={addStudent} className="flex flex-col gap-4">
-            <h2 className="font-display text-xl font-normal">Add a student</h2>
+            <h2 className="font-display text-2xl leading-[0.95]">Add a student</h2>
             <p className="text-sm text-muted-foreground">
               We email you a link to confirm consent. We ask for an age range only, never a birth
               date.

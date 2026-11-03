@@ -70,7 +70,7 @@ export function DailyCard({ studentId }: { studentId: string }) {
           {p.streak.best > p.streak.current && <p className="text-xs text-muted-foreground">Best: {p.streak.best} days</p>}
         </div>
         <Ring value={p.today.answered} max={p.today.goal} size={96}>
-          <p className="font-display text-xl font-normal tabular-nums">{Math.min(p.today.answered, p.today.goal)}/{p.today.goal}</p>
+          <p className="font-display text-2xl leading-[0.95] tabular-nums">{Math.min(p.today.answered, p.today.goal)}/{p.today.goal}</p>
           <p className="text-[11px] text-muted-foreground">today</p>
         </Ring>
       </div>

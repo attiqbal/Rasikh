@@ -89,7 +89,7 @@ export default function SpotTheTrap({ params }: { params: Promise<{ id: string }
   return (
     <div className="flex flex-col gap-5">
       <div className="flex items-baseline justify-between">
-        <h1 className="font-display text-2xl font-light">Spot the trap</h1>
+        <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">Spot the trap</h1>
         {score.rounds > 0 && (
           <p className="text-sm font-semibold tabular-nums" aria-live="polite">
             {score.spotted}/{score.out_of} traps spotted
@@ -110,7 +110,7 @@ export default function SpotTheTrap({ params }: { params: Promise<{ id: string }
       />
       <ErrorNote message={error} />
       {round.answered && (
-        <p className="flex items-center gap-2 font-display text-xl font-normal" role="status">
+        <p className="flex items-center gap-2 font-display text-2xl leading-[0.95]" role="status">
           {round.correct ? (
             <>
               <CheckCircle2 aria-hidden className="text-success" /> Correct. Now, why are the others wrong?

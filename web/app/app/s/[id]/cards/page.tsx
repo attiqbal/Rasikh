@@ -82,14 +82,14 @@ export default function Cards({ params }: { params: Promise<{ id: string }> }) {
   const card = cards[0];
   return (
     <div className="flex flex-col gap-5">
-      <h1 className="font-display text-3xl font-light">Flashcards</h1>
+      <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">Flashcards</h1>
       <p className="text-sm text-muted-foreground">
         Made from questions you missed. Cards you know come back later; cards you miss come back
         sooner.
       </p>
       {!card ? (
         <Card>
-          <p className="font-display text-xl font-normal">
+          <p className="font-display text-2xl leading-[0.95]">
             {done ? `All done for now: ${done} reviewed.` : "No cards due yet."}
           </p>
           <p className="mt-1 text-muted-foreground">
@@ -109,7 +109,7 @@ export default function Cards({ params }: { params: Promise<{ id: string }> }) {
           {shown && (
             <>
               <Card className={`flex flex-col gap-2 ${drag >= SWIPE_AT ? "border-success" : drag <= -SWIPE_AT ? "border-danger" : ""}`}>
-                <p className="font-display text-xl font-normal">Answer: {card.back.correct_answer}</p>
+                <p className="font-display text-2xl leading-[0.95]">Answer: {card.back.correct_answer}</p>
                 {card.back.explanation && <p className="whitespace-pre-wrap">{card.back.explanation}</p>}
               </Card>
               <p className="text-center text-sm text-muted-foreground">Swipe right if you knew it, left if not yet.</p>

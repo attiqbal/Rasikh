@@ -161,7 +161,7 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
       <ErrorNote message={error} />
       {item.answered && (
         <Card className="animate-rise flex flex-col gap-3">
-          <p className="flex items-center gap-2 font-display text-xl font-normal" role="status">
+          <p className="flex items-center gap-2 font-display text-2xl leading-[0.95]" role="status">
             {item.correct ? (
               <>
                 <CheckCircle2 aria-hidden className="animate-pop text-success" /> Correct
@@ -247,7 +247,7 @@ function Done({ summary }: { summary: Summary; studentSet: PracticeSet }) {
   const pct = summary.total ? Math.round((summary.correct / summary.total) * 100) : 0;
   return (
     <div className="flex flex-col items-center gap-5 text-center">
-      <h1 className="font-display text-3xl font-light">Set done</h1>
+      <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">Set done</h1>
       <Ring value={summary.correct} max={summary.total} size={160}>
         <p className="font-display text-4xl font-light tabular-nums">{pct}%</p>
         <p className="text-sm text-muted-foreground">{summary.correct} of {summary.total}</p>
@@ -256,7 +256,7 @@ function Done({ summary }: { summary: Summary; studentSet: PracticeSet }) {
         <p className="text-muted-foreground">{summary.total - summary.answered} left unanswered.</p>
       )}
       <Card className="w-full text-left">
-        <h2 className="mb-3 font-display text-xl font-normal">By skill</h2>
+        <h2 className="mb-3 font-display text-2xl leading-[0.95]">By skill</h2>
         <ul className="flex flex-col gap-3">
           {Object.entries(summary.by_skill).map(([skill, v]) => (
             <li key={skill} className="flex flex-col gap-1">
@@ -275,7 +275,7 @@ function Done({ summary }: { summary: Summary; studentSet: PracticeSet }) {
             Questions you missed are now flashcards, so they come back until they stick.
           </p>
         )}
-        <a href="/app/practice" className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-5 font-semibold text-primary-foreground">
+        <a href="/app/practice" className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 font-semibold text-primary-foreground">
           Another set
         </a>
         <a href="/app/learn" className="font-semibold text-primary underline">Review flashcards</a>

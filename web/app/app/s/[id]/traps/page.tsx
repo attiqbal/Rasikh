@@ -23,19 +23,19 @@ export default function MyTrapsPage({ params }: { params: Promise<{ id: string }
   const top = data.traps.filter((t) => data.top.includes(t.code));
   return (
     <div className="flex flex-col gap-5">
-      <h1 className="font-display text-3xl font-light">Traps that catch me</h1>
+      <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">Traps that catch me</h1>
       <Card className="flex flex-col gap-3 border-primary">
-        <h2 className="font-display text-xl font-normal">Spot the trap</h2>
+        <h2 className="font-display text-2xl leading-[0.95]">Spot the trap</h2>
         <p className="text-sm text-muted-foreground">
           Answer a question, then name the trap behind each wrong choice. Quick rounds, great on a phone.
         </p>
-        <a href={`/app/s/${id}/spot`} className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-5 font-semibold text-primary-foreground">
+        <a href={`/app/s/${id}/spot`} className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 font-semibold text-primary-foreground">
           Play a round
         </a>
       </Card>
       {top.length > 0 && (
         <Card className="flex flex-col gap-2">
-          <h2 className="font-display text-xl font-normal">Your top traps</h2>
+          <h2 className="font-display text-2xl leading-[0.95]">Your top traps</h2>
           <p className="text-sm text-muted-foreground">These caught you at least {data.min_caught} times. Learn the check for each one.</p>
           <ul className="flex flex-col gap-2">
             {top.map((t) => (
@@ -47,7 +47,7 @@ export default function MyTrapsPage({ params }: { params: Promise<{ id: string }
         </Card>
       )}
       <Card className="flex flex-col gap-3">
-        <h2 className="font-display text-xl font-normal">All traps you have met</h2>
+        <h2 className="font-display text-2xl leading-[0.95]">All traps you have met</h2>
         {caught.length === 0 ? (
           <p className="text-sm text-muted-foreground">
             No trap has caught you yet in practice. Keep practising and this fills in.

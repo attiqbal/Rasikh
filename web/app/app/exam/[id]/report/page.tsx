@@ -21,7 +21,7 @@ export default function ReportPage({ params }: { params: Promise<{ id: string }>
   const rows = rep.review.filter((r) => r.counted && (only === "all" || !r.correct));
   return (
     <div className="flex flex-col gap-5">
-      <h1 className="font-display text-3xl font-light">Your mock results</h1>
+      <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">Your mock results</h1>
       <p className="text-sm text-muted-foreground">{rep.label}</p>
       {rep.estimate ? (
         <Card>
@@ -37,7 +37,7 @@ export default function ReportPage({ params }: { params: Promise<{ id: string }>
       )}
       {Object.entries(rep.counts.sections).map(([sec, v]) => (
         <Card key={sec}>
-          <h2 className="font-display text-xl font-normal">{NAMES[sec] ?? sec}: {v.correct} of {v.scored}</h2>
+          <h2 className="font-display text-2xl leading-[0.95]">{NAMES[sec] ?? sec}: {v.correct} of {v.scored}</h2>
           <ul className="mt-2 flex flex-col gap-1 text-sm">
             {Object.entries(v.modules).map(([n, m]) => (
               <li key={n} className="flex justify-between">
@@ -49,7 +49,7 @@ export default function ReportPage({ params }: { params: Promise<{ id: string }>
         </Card>
       ))}
       <Card>
-        <h2 className="mb-2 font-display text-xl font-normal">By skill</h2>
+        <h2 className="mb-2 font-display text-2xl leading-[0.95]">By skill</h2>
         <ul className="flex flex-col gap-1 text-sm">
           {Object.entries(rep.counts.skills).sort().map(([k, v]) => (
             <li key={k} className="flex justify-between"><span>{k}</span><span className="tabular-nums">{v.correct}/{v.scored}</span></li>
@@ -57,7 +57,7 @@ export default function ReportPage({ params }: { params: Promise<{ id: string }>
         </ul>
       </Card>
       <div className="flex items-center justify-between">
-        <h2 className="font-display text-xl font-normal">Review questions</h2>
+        <h2 className="font-display text-2xl leading-[0.95]">Review questions</h2>
         <button className="min-h-11 font-semibold text-primary underline" onClick={() => setOnly(only === "all" ? "wrong" : "all")}>
           {only === "all" ? "Show only misses" : "Show all"}
         </button>
