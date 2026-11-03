@@ -26,9 +26,9 @@ export function TabBar() {
   return (
     <nav
       aria-label="Main"
-      className="pb-safe fixed inset-x-0 bottom-0 z-20 border-t border-border bg-card px-2 pt-2"
+      className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-20 mx-auto max-w-xl rounded-full bg-[#232323] p-1.5"
     >
-      <ul className="mx-auto flex max-w-3xl items-center justify-around">
+      <ul className="flex items-center justify-between gap-1">
         {tabs.map(({ href, label, icon: Icon }) => {
           const active = href === "/app" ? path === "/app" : path.startsWith(href);
           return (
@@ -36,10 +36,9 @@ export function TabBar() {
               <a
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`relative flex min-h-12 min-w-16 flex-col items-center justify-center gap-1 rounded-sm px-2 text-xs font-medium transition-colors ${active ? "text-primary" : "text-muted-foreground hover:text-heading"}`}
+                className={`relative flex min-h-12 min-w-14 flex-col items-center justify-center gap-0.5 rounded-full px-3 text-[11px] font-medium transition-colors ${active ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-heading"}`}
               >
-                {active && <span aria-hidden className="absolute -top-2 h-0.5 w-8 rounded-full bg-primary" />}
-                <Icon aria-hidden className="size-5" strokeWidth={1.5} />
+                <Icon aria-hidden className="size-5" strokeWidth={2} />
                 {label}
               </a>
             </li>
@@ -48,7 +47,7 @@ export function TabBar() {
         <li>
           <button
             onClick={signOut}
-            className="flex min-h-12 min-w-16 flex-col items-center justify-center rounded-sm px-2 text-xs font-medium text-muted-foreground hover:text-heading"
+            className="flex min-h-12 min-w-14 flex-col items-center justify-center rounded-full px-3 text-[11px] font-medium text-muted-foreground hover:text-heading"
           >
             Sign out
           </button>

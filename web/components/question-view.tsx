@@ -41,7 +41,7 @@ function ToolsBody({ q, storeKey, figure }: { q: Question; storeKey: string; fig
   const hasSelection = useHasSelection(idList);
   const remove = (field: string, at: number) =>
     update(field, (cur) => cur.filter((r) => !(at >= r.start && at < r.end)));
-  const tool = "min-h-11 rounded-md border border-border px-3 text-sm font-semibold disabled:opacity-50";
+  const tool = "min-h-11 rounded-full border border-border px-3 text-sm font-semibold disabled:opacity-50";
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap gap-2" role="toolbar" aria-label="Reading tools">

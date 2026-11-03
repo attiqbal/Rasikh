@@ -1,49 +1,47 @@
 @import "tailwindcss";
 
 /*
- * Design tokens: see docs/product/DESIGN_SYSTEM.md section 4 ("Night shift" direction, 2026-11-03).
- * A dark carbon canvas, one sodium-yellow action colour, a lime-green keyword accent used once
- * per screen at most, ultra-light display type, hairline borders and no shadows.
+ * Design tokens: see docs/product/DESIGN_SYSTEM.md section 4 ("Poster" direction, 2026-11-03).
+ * Flat poster look: pitch-black, warm-cream and ember-orange bands, acid lime as the only action
+ * colour, heavy display type, pills for everything you can press, no shadows.
  * Semantic names follow shadcn/ui so components read `bg-primary`, `text-muted-foreground`, etc.
  */
 :root {
   /* Raw palette. Use the semantic tokens below in components, not these. */
-  --color-sodium-yellow: #ffe900;
-  --color-lime-pulse: #00ff1a;
-  --color-carbon: #1f1d01;
-  --color-graphite: #282828;
-  --color-charcoal: #333333;
-  --color-slate: #7a7a7a; /* reference #707070 lifted so input borders reach 3:1 on graphite */
-  --color-frost: #d7d7d7;
-  --color-cloud: #f2f2f2;
-  --color-ash: #a3a3a3; /* reference #8d8d8d lifted: it is only 4.4:1 on graphite */
+  --color-pitch-black: #141414;
+  --color-charcoal-900: #232323;
+  --color-warm-cream: #fdf9f0;
+  --color-bone-gray: #eeeeee;
+  --color-acid-lime: #c7ff69;
+  --color-ember-orange: #ff6d38;
+  /* The icon quintet. Only ever used as tile fills (see components/icon-tiles.tsx). */
+  --color-iris-violet: #7a78ff;
+  --color-toxic-green: #00a652;
+  --color-cobalt-blue: #478bff;
+  --color-schoolbus-yellow: #ffc412;
+  --color-lilac-mist: #ccccff;
 
   color-scheme: dark;
-  --background: var(--color-carbon);
-  --foreground: var(--color-frost);
-  --heading: var(--color-cloud);
-  --card: var(--color-graphite);
-  --card-foreground: var(--color-frost);
-  --muted: var(--color-charcoal);
-  --muted-foreground: var(--color-ash);
-  /* The one filled action colour. Text on it is carbon: white on yellow is only 1.2:1. */
-  --primary: var(--color-sodium-yellow);
-  --primary-foreground: var(--color-carbon);
-  /* Highlights, tips and the reading highlighter: same yellow, rationed by usage. */
-  --accent: var(--color-sodium-yellow);
-  --accent-foreground: var(--color-carbon);
-  /* Streak flame. Kept as its own token so it can change without touching buttons. */
-  --energy: var(--color-sodium-yellow);
-  --energy-foreground: var(--color-carbon);
-  /* Editorial emphasis: one or two words per screen, never a fill. */
-  --pulse: var(--color-lime-pulse);
-  /* Answer states. Always paired with an icon and a word, never colour alone. */
-  --success: #4ade80;
+  --background: var(--color-pitch-black);
+  --foreground: #e9e5dc;
+  --heading: var(--color-warm-cream);
+  --card: var(--color-charcoal-900);
+  --card-foreground: #e9e5dc;
+  --muted: #2e2e2e;
+  --muted-foreground: #aaa59b;
+  --primary: var(--color-acid-lime);
+  --primary-foreground: var(--color-pitch-black);
+  --accent: var(--color-ember-orange);
+  --accent-foreground: var(--color-pitch-black);
+  --energy: var(--color-ember-orange);
+  --energy-foreground: var(--color-pitch-black);
+  --pulse: var(--color-acid-lime);
+  --success: #5fd98b;
   --danger: #ff8578;
-  --warning: #ffb44d;
-  --border: var(--color-slate);
-  --hairline: #3d3d3d; /* quiet dividers inside cards */
-  --ring: var(--color-sodium-yellow);
+  --warning: var(--color-schoolbus-yellow);
+  --border: #78746c; /* 3.4:1 on cards: UI parts need 3:1 */
+  --hairline: #34322f;
+  --ring: var(--color-acid-lime);
 }
 
 @theme inline {
@@ -68,16 +66,16 @@
   --color-hairline: var(--hairline);
   --color-ring: var(--ring);
 
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-archivo), var(--font-geist), ui-sans-serif, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo-black), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-inter), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* 8 nav items and inputs, 16 buttons and cards, 24 large panels, 4 tags. */
-  --radius-xs: 4px;
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+  /* Pills for every button, tag, input and nav item; 25px for cards and icon tiles. */
+  --radius-xs: 1000px;
+  --radius-sm: 1000px;
+  --radius-md: 22px;
+  --radius-lg: 25px;
+  --radius-xl: 28px;
 }
 
 @layer base {
@@ -97,8 +95,10 @@
     color: var(--heading);
   }
   /* Display type whispers: light weights, tight leading. */
+  /* Chunky poster type: one heavy weight, tight tracking, leading under 1. */
   .font-display {
-    letter-spacing: -0.01em;
+    letter-spacing: -0.03em;
+    line-height: 0.9;
   }
   :focus-visible {
     outline: 2px solid var(--ring);
@@ -109,17 +109,18 @@
     accent-color: var(--primary);
   }
   ::selection {
-    background: var(--color-sodium-yellow);
-    color: var(--color-carbon);
+    background: var(--color-acid-lime);
+    color: var(--color-pitch-black);
   }
 }
 
 /* Small uppercase mono label used above headings and on tags. */
 @utility eyebrow {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-weight: 500;
   font-size: 0.8125rem;
   line-height: 1.1;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
@@ -154,3 +155,32 @@
   to { transform: translateY(0); opacity: 1; }
 }
 .animate-rise { animation: rise 240ms ease-out both; }
+
+/* Full-bleed colour bands (landing page). Each band re-points the semantic
+ * tokens so the components inside read correctly without their own colour logic. */
+.band-dark {
+  --background: var(--color-pitch-black);
+  --foreground: #e9e5dc;
+  --heading: var(--color-warm-cream);
+  --card: var(--color-charcoal-900);
+  --muted-foreground: #aaa59b;
+  --border: #78746c;
+  --hairline: #34322f;
+  --muted: #2e2e2e;
+  background: var(--background);
+  color: var(--foreground);
+}
+.band-cream,
+.band-orange,
+.band-lilac {
+  --foreground: #2a2824;
+  --heading: var(--color-pitch-black);
+  --muted-foreground: #4d4a44;
+  --border: var(--color-pitch-black);
+  --hairline: rgba(20, 20, 20, 0.18);
+  --muted: rgba(20, 20, 20, 0.08);
+  color: var(--foreground);
+}
+.band-cream { --background: var(--color-warm-cream); --card: var(--color-bone-gray); background: var(--background); }
+.band-orange { --background: var(--color-ember-orange); --card: var(--color-warm-cream); --muted-foreground: #2a2824; background: var(--background); }
+.band-lilac { --background: var(--color-lilac-mist); --card: var(--color-warm-cream); background: var(--background); }

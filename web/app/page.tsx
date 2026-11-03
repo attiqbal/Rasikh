@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { IconTiles } from "@/components/icon-tiles";
 import {
   ArrowRight,
   Brain,
@@ -8,7 +9,6 @@ import {
   ChevronDown,
   Flame,
   Laptop,
-  Route,
   Smartphone,
   Sparkles,
   Tablet,
@@ -51,138 +51,132 @@ export default function Home() {
     <div className="relative overflow-x-clip">
       <SiteHeader />
 
-      <main className="mx-auto max-w-6xl px-4 pb-32 sm:px-6 md:pb-20 lg:px-8">
-        {/* Hero: stacked on phones and tablet portrait, side by side from lg. */}
-        <section className="grid items-center gap-10 pt-8 md:pt-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14 lg:pt-20">
-          <div>
-            <span className="eyebrow inline-flex items-center gap-2 rounded-sm border border-primary px-3 py-2 text-primary">
-              <Sparkles aria-hidden className="size-4" strokeWidth={1.5} />
-              Digital SAT prep that adapts to you
-            </span>
-            {/* The page's one lime keyword (design system: at most one per screen). */}
-            <h1 className="mt-6 font-display text-5xl font-light leading-none sm:text-6xl lg:text-[4rem]">
-              Your SAT <span className="whitespace-nowrap text-pulse">glow-up</span> starts here.
-            </h1>
-            <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-foreground">
-              Find your gaps in 20 minutes, get a plan that fits your life, and practise in short sets
-              wherever you are. Then take full mocks that feel like the real thing.
-            </p>
-            <div className="mt-8 hidden flex-wrap gap-3 md:flex">
-              <PrimaryButton href="/sign-up">Get started</PrimaryButton>
-              <SecondaryButton href="#how">See how it works</SecondaryButton>
+      <main className="pb-24 md:pb-0">
+        {/* Band 1, dark hero: poster headline, two pills, the icon quintet. */}
+        <section className="band-dark -mt-20 px-4 pb-20 pt-36 text-center sm:px-6 md:pb-28 md:pt-44">
+          <p className="eyebrow inline-flex items-center gap-2 rounded-full border-2 border-primary px-4 py-2 text-heading">
+            <Sparkles aria-hidden className="size-4 text-primary" strokeWidth={2} />
+            Digital SAT prep that adapts to you
+          </p>
+          {/* The page's one lime keyword. */}
+          <h1 className="mx-auto mt-8 max-w-6xl font-display text-[3.6rem] uppercase leading-[0.85] tracking-[-0.04em] sm:text-[6.5rem] lg:text-[9.5rem]">
+            Your SAT <span className="text-pulse">glow-up</span> starts here
+          </h1>
+          <p className="mx-auto mt-8 max-w-[34rem] text-base leading-relaxed text-foreground md:text-lg">
+            Find your gaps in 20 minutes, get a plan that fits your life, and practise in short sets
+            wherever you are. Then take full mocks that feel like the real thing.
+          </p>
+          <div className="mt-8 hidden flex-wrap justify-center gap-3 md:flex">
+            <PrimaryButton href="/sign-up">Get started</PrimaryButton>
+            <SecondaryButton href="#how">See how it works</SecondaryButton>
+          </div>
+          <IconTiles className="mt-14 md:mt-20" />
+        </section>
+
+        {/* Band 2, cream: what you get. Dark cards, one orange, one lilac. */}
+        <section id="features" className="band-cream px-4 py-20 sm:px-6 md:py-28" aria-labelledby="features-title">
+          <div className="mx-auto max-w-6xl">
+            <SectionTitle id="features-title" eyebrow="Everything in one place">
+              Study smarter, not longer
+            </SectionTitle>
+            <ul className="mt-10 flex flex-wrap justify-center gap-2">
+              {proofPoints.map((p) => (
+                <li key={p} className="flex items-center gap-2 rounded-full border-2 border-border px-4 py-2 text-sm font-medium text-heading">
+                  <Check aria-hidden className="size-4" strokeWidth={2.5} />
+                  {p}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              <BentoCard className="lg:col-span-2" icon={<Target />} title="A diagnostic that actually diagnoses">
+                Twenty minutes tells us which of the SAT skills are holding you back, so you stop
+                re-practising what you already know.
+                <SkillBars />
+              </BentoCard>
+              <BentoCard tone="accent" icon={<Flame />} title="Streaks that forgive">
+                Miss a day? A streak freeze has your back. Progress should feel good, not stressful.
+              </BentoCard>
+              <BentoCard icon={<Brain />} title="Hints when you're stuck">
+                Ask why an answer is right. Hints come from reviewed explanations, and the answer key never
+                comes from AI.
+              </BentoCard>
+              <BentoCard tone="outline" icon={<Timer />} title="Mocks that feel like test day">
+                Two adaptive modules per section, the real timing, a 10-minute break and the same kind of
+                tools. Calm, distraction-free screens.
+              </BentoCard>
+              <BentoCard icon={<ChartLine />} title="Results that tell you what's next">
+                Not just a number: your top three skills to fix, each one tap away from a practice set.
+              </BentoCard>
             </div>
           </div>
-          <QuestionPreview />
         </section>
 
-        {/* Proof strip: swipeable row on phones, wraps on bigger screens. */}
-        <section aria-label="What you get" className="-mx-4 mt-14 sm:mx-0">
-          {/* tabIndex lets keyboard users scroll the row on phones (WCAG 2.1.1). */}
-          <ul
-            tabIndex={0}
-            className="flex snap-x gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:flex-wrap sm:justify-center sm:px-0">
-            {proofPoints.map((p) => (
-              <li
-                key={p}
-                className="flex shrink-0 snap-start items-center gap-2 rounded-sm border border-border px-4 py-2.5 text-sm"
-              >
-                <Check aria-hidden className="size-4 text-primary" strokeWidth={1.5} />
-                {p}
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* Bento: 1 column on phones, 2 on tablet portrait, 3 from lg. */}
-        <section id="features" className="mt-20" aria-labelledby="features-title">
-          <SectionTitle id="features-title" eyebrow="Everything in one place">
-            Study smarter, not longer
-          </SectionTitle>
-          <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            <BentoCard className="lg:col-span-2" icon={<Target />} title="A diagnostic that actually diagnoses">
-              Twenty minutes tells us which of the SAT skills are holding you back, so you stop
-              re-practising what you already know.
-              <SkillBars />
-            </BentoCard>
-            <BentoCard tone="accent" icon={<Flame />} title="Streaks that forgive">
-              Miss a day? A streak freeze has your back. Progress should feel good, not stressful.
-            </BentoCard>
-            <BentoCard icon={<Brain />} title="Hints when you're stuck">
-              Ask why an answer is right. Hints come from reviewed explanations, and the answer key never
-              comes from AI.
-            </BentoCard>
-            <BentoCard icon={<Timer />} title="Mocks that feel like test day">
-              Two adaptive modules per section, the real timing, a 10-minute break and the same kind of
-              tools. Calm, distraction-free screens.
-            </BentoCard>
-            <BentoCard className="md:col-span-2 lg:col-span-1" tone="outline" icon={<ChartLine />} title="Results that tell you what's next">
-              Not just a number: your top three skills to fix, each one tap away from a practice set.
-            </BentoCard>
-            <BentoCard className="md:col-span-2 lg:col-span-3" icon={<Route />} title="Made for every screen">
-              <span className="mt-4 grid gap-3 sm:grid-cols-3">
-                <DeviceChip icon={<Smartphone />} label="Phone" note="5-minute sets on the bus" />
-                <DeviceChip icon={<Tablet />} label="Tablet" note="Practice and full mocks" />
-                <DeviceChip icon={<Laptop />} label="Laptop" note="Test-day mock experience" />
-              </span>
-            </BentoCard>
+        {/* Band 3, dark: how it works, with a live-looking question. */}
+        <section id="how" className="band-dark px-4 py-20 sm:px-6 md:py-28" aria-labelledby="how-title">
+          <div className="mx-auto max-w-6xl">
+            <SectionTitle id="how-title" eyebrow="How it works">
+              Three steps. No fluff.
+            </SectionTitle>
+            <div className="mt-12 grid items-start gap-10 lg:grid-cols-2">
+              <ol className="grid gap-3">
+                {steps.map((s, i) => (
+                  <li key={s.title} className="flex gap-5 rounded-[var(--radius-lg)] bg-card p-6">
+                    <span className="grid size-12 shrink-0 place-items-center rounded-full bg-primary font-display text-xl text-primary-foreground">
+                      {i + 1}
+                    </span>
+                    <span>
+                      <span className="block font-display text-2xl leading-[0.95] text-heading">{s.title}</span>
+                      <span className="mt-2 block text-muted-foreground">{s.body}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              <QuestionPreview />
+            </div>
+            <div className="mt-16 grid gap-3 sm:grid-cols-3">
+              <DeviceChip icon={<Smartphone />} label="Phone" note="5-minute sets on the bus" />
+              <DeviceChip icon={<Tablet />} label="Tablet" note="Practice and full mocks" />
+              <DeviceChip icon={<Laptop />} label="Laptop" note="Test-day mock experience" />
+            </div>
           </div>
         </section>
 
-        <section id="how" className="mt-24" aria-labelledby="how-title">
-          <SectionTitle id="how-title" eyebrow="How it works">
-            Three steps. No fluff.
-          </SectionTitle>
-          <ol className="mt-10 grid gap-4 md:grid-cols-3">
-            {steps.map((s, i) => (
-              <li key={s.title} className="rounded-[var(--radius-lg)] border border-border bg-card p-6 md:p-8">
-                <span className="font-mono text-sm text-primary">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-6 font-display text-2xl font-light leading-tight">{s.title}</h3>
-                <p className="mt-2 text-muted-foreground">{s.body}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section id="faq" className="mx-auto mt-24 max-w-3xl" aria-labelledby="faq-title">
-          <SectionTitle id="faq-title" eyebrow="Questions">
-            Good to know
-          </SectionTitle>
-          <div className="mt-8 divide-y divide-border rounded-[var(--radius-lg)] border border-border bg-card">
-            {faqs.map((f) => (
-              <details key={f.q} className="group px-5 py-1 [&_summary::-webkit-details-marker]:hidden">
-                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 font-medium text-heading">
-                  {f.q}
-                  <ChevronDown aria-hidden className="size-5 shrink-0 text-primary transition-transform group-open:rotate-180" strokeWidth={1.5} />
-                </summary>
-                <p className="pb-5 text-muted-foreground">{f.a}</p>
-              </details>
-            ))}
+        {/* Band 4, orange: FAQ as dark question pills over cream answer cards. */}
+        <section id="faq" className="band-orange px-4 py-20 sm:px-6 md:py-28" aria-labelledby="faq-title">
+          <div className="mx-auto max-w-3xl">
+            <SectionTitle id="faq-title" eyebrow="You ask, we answer">
+              Good to know
+            </SectionTitle>
+            <div className="mt-10 grid gap-3">
+              {faqs.map((f, i) => (
+                <details key={f.q} open={i === 0} className="group [&_summary::-webkit-details-marker]:hidden">
+                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-full bg-[#141414] px-6 font-medium text-[#fdf9f0]">
+                    {f.q}
+                    <ChevronDown aria-hidden className="size-5 shrink-0 transition-transform group-open:rotate-180" strokeWidth={2} />
+                  </summary>
+                  <p className="mt-2 rounded-[28px] bg-card p-6 text-heading">{f.a}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </section>
 
-        <section
-          id="start"
-          className="mt-24 rounded-[var(--radius-xl)] bg-primary px-6 py-14 text-center text-primary-foreground md:px-12"
-        >
-          {/* Accent panel: the page's one large yellow block. */}
-          <h2 className="font-display text-4xl font-light leading-none text-primary-foreground md:text-5xl">
-            Find out where you stand today.
+        {/* Band 5, dark: closing poster. */}
+        <section id="start" className="band-dark px-4 py-20 text-center sm:px-6 md:py-32">
+          <IconTiles size="md" />
+          <h2 className="mx-auto mt-12 max-w-5xl font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em] md:text-8xl">
+            Find out where you stand today
           </h2>
-          <p className="mx-auto mt-4 max-w-xl">Free diagnostic. No card needed. About 20 minutes.</p>
-          <a
-            href="/sign-up"
-            className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-[var(--radius-md)] bg-primary-foreground px-6 font-medium text-primary transition active:scale-[0.98]"
-          >
-            Get started <ArrowRight aria-hidden className="size-5" />
-          </a>
+          <p className="mx-auto mt-6 max-w-xl text-foreground">Free diagnostic. No card needed. About 20 minutes.</p>
+          <div className="mt-8 flex justify-center">
+            <PrimaryButton href="/sign-up">Get started</PrimaryButton>
+          </div>
         </section>
       </main>
 
-      <footer className="border-t border-border px-4 py-10 pb-32 text-sm text-muted-foreground md:pb-10">
+      <footer className="band-dark border-t border-hairline px-4 py-10 pb-32 text-sm text-muted-foreground md:pb-10">
         <div className="mx-auto max-w-6xl sm:px-2 lg:px-4">
-          <p className="font-display text-lg font-light text-heading">
-            examutor<span className="text-primary">.</span>
-          </p>
+          <p className="font-display text-lg text-heading">examutor</p>
           <p className="mt-2 max-w-2xl">
             Examutor is not affiliated with or endorsed by the College Board. SAT is a trademark registered
             by the College Board. Mock results are Examutor simulations, not official scores.
@@ -196,30 +190,22 @@ export default function Home() {
 }
 
 function SiteHeader() {
+  // Floating pill nav: dark shell, orange square mark, lime-outlined action.
   return (
-    <header className="sticky top-0 z-30 border-b border-hairline bg-background/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <a href="/" className="font-display text-2xl font-light text-heading">
-          examutor<span className="text-primary">.</span>
+    <header className="sticky top-3 z-30 px-3">
+      <div className="mx-auto flex h-14 max-w-2xl items-center justify-between gap-2 rounded-full bg-[#232323] pl-2 pr-2 text-[#fdf9f0]">
+        <a href="/" className="flex items-center gap-2 font-display text-lg">
+          <span aria-hidden className="grid size-10 place-items-center rounded-[14px] bg-[var(--color-ember-orange)] text-[#141414]">
+            e
+          </span>
+          examutor
         </a>
-        <nav aria-label="Main" className="flex items-center gap-1 text-sm">
-          <a href="#features" className="hidden rounded-sm px-3 py-2 hover:bg-muted md:inline-block">
-            Features
-          </a>
-          <a href="#how" className="hidden rounded-sm px-3 py-2 hover:bg-muted md:inline-block">
-            How it works
-          </a>
-          <a href="#faq" className="hidden rounded-sm px-3 py-2 hover:bg-muted md:inline-block">
-            FAQ
-          </a>
-          <a href="/sign-in" className="inline-flex min-h-11 items-center rounded-sm px-3 hover:bg-muted">
+        <nav aria-label="Main" className="flex items-center gap-1 text-[13px] font-medium">
+          <a href="#features" className="hidden rounded-full px-3 py-2 hover:bg-[#333] md:inline-block">Features</a>
+          <a href="#how" className="hidden rounded-full px-3 py-2 hover:bg-[#333] md:inline-block">How it works</a>
+          <a href="#faq" className="hidden rounded-full px-3 py-2 hover:bg-[#333] md:inline-block">FAQ</a>
+          <a href="/sign-in" className="inline-flex min-h-10 items-center rounded-full border-2 border-primary px-4">
             Log in
-          </a>
-          <a
-            href="/sign-up"
-            className="ml-2 hidden min-h-11 items-center rounded-sm bg-primary px-4 font-medium text-primary-foreground md:inline-flex"
-          >
-            Get started
           </a>
         </nav>
       </div>
@@ -230,7 +216,7 @@ function SiteHeader() {
 /** Phones only: the main action stays in the thumb zone while scrolling. */
 function MobileCtaBar() {
   return (
-    <div className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card px-4 pt-3 md:hidden">
+    <div className="pb-safe fixed inset-x-0 bottom-0 z-40 px-4 pt-3 md:hidden">
       <PrimaryButton href="/sign-up" full>
         Get started
       </PrimaryButton>
@@ -242,17 +228,17 @@ function QuestionPreview() {
   const choices = ["3", "5", "7", "15"];
   return (
     <div className="relative mx-auto w-full max-w-md lg:max-w-none" aria-label="Preview of a practice question" role="img">
-      <div className="rounded-[var(--radius-xl)] border border-border bg-card p-5 sm:p-8">
+      <div className="rounded-[var(--radius-xl)] bg-card p-5 sm:p-8">
         <div className="flex items-center justify-between text-sm">
           <span className="eyebrow text-muted-foreground">Linear equations</span>
-          <span className="eyebrow inline-flex items-center gap-1.5 rounded-xs border border-energy px-2 py-1 text-energy">
+          <span className="eyebrow inline-flex items-center gap-1.5 rounded-full bg-energy px-3 py-1 text-energy-foreground">
             <Flame aria-hidden className="size-4" strokeWidth={1.5} /> 4 days
           </span>
         </div>
         <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-muted">
           <div className="h-full w-[60%] rounded-full bg-primary" />
         </div>
-        <p className="mt-6 font-display text-2xl font-light leading-tight text-heading">If 3x + 7 = 22, what is the value of x?</p>
+        <p className="mt-6 font-display text-3xl leading-[0.95] text-heading">If 3x + 7 = 22, what is the value of x?</p>
         <ul className="mt-4 grid gap-2">
           {choices.map((c, i) => {
             const correct = c === "5";
@@ -281,11 +267,11 @@ function QuestionPreview() {
           })}
         </ul>
       </div>
-      <div className="eyebrow absolute -bottom-4 left-4 rounded-sm bg-accent px-3 py-2 text-accent-foreground">
+      <div className="eyebrow absolute -bottom-4 left-4 rounded-full bg-accent px-3 py-2 text-accent-foreground">
         +1 skill level
       </div>
-      <div className="eyebrow absolute -top-4 right-4 hidden items-center gap-1.5 rounded-sm border border-border bg-background px-3 py-2 text-heading sm:inline-flex">
-        <Calculator aria-hidden className="size-4 text-primary" strokeWidth={1.5} /> Desmos ready
+      <div className="eyebrow absolute -top-4 right-4 hidden items-center gap-1.5 rounded-full bg-primary px-3 py-2 text-primary-foreground sm:inline-flex">
+        <Calculator aria-hidden className="size-4" strokeWidth={2} /> Desmos ready
       </div>
     </div>
   );
@@ -328,22 +314,22 @@ function BentoCard({
 }) {
   // One yellow accent card per grid at most; "outline" is a yellow hairline for a second highlight.
   const tones = {
-    default: "bg-card border-border",
-    accent: "bg-accent text-accent-foreground border-transparent [&_h3]:text-accent-foreground",
-    outline: "bg-card border-primary",
+    default: "band-dark",
+    accent: "band-orange",
+    outline: "band-lilac",
   };
-  const body = tone === "accent" ? "" : "text-foreground";
+  const body = "text-foreground";
   return (
-    <article className={`rounded-[var(--radius-xl)] border p-6 md:p-7 ${tones[tone]} ${className}`}>
+    <article className={`rounded-[var(--radius-lg)] p-6 md:p-8 ${tones[tone]} ${className}`}>
       <span
         aria-hidden
-        className={`grid size-11 place-items-center rounded-sm border [&>svg]:size-5 [&>svg]:stroke-[1.5] ${
-          tone === "accent" ? "border-accent-foreground/30" : "border-border text-primary"
+        className={`grid size-12 place-items-center rounded-full [&>svg]:size-6 [&>svg]:stroke-[2.25] ${
+          tone === "default" ? "bg-primary text-primary-foreground" : "bg-[#141414] text-[#fdf9f0]"
         }`}
       >
         {icon}
       </span>
-      <h3 className="mt-8 font-display text-2xl font-light leading-tight md:text-[2rem]">{title}</h3>
+      <h3 className="mt-8 font-display text-3xl leading-[0.9] md:text-[2.25rem]">{title}</h3>
       <p className={`mt-2 leading-relaxed ${body}`}>{children}</p>
     </article>
   );
@@ -351,7 +337,7 @@ function BentoCard({
 
 function DeviceChip({ icon, label, note }: { icon: ReactNode; label: string; note: string }) {
   return (
-    <span className="flex items-center gap-3 rounded-[var(--radius-lg)] border border-hairline bg-background p-4 text-foreground">
+    <span className="flex items-center gap-3 rounded-full border-2 border-hairline px-5 py-3 text-foreground">
       <span aria-hidden className="text-primary [&>svg]:size-6 [&>svg]:stroke-[1.5]">
         {icon}
       </span>
@@ -366,8 +352,8 @@ function DeviceChip({ icon, label, note }: { icon: ReactNode; label: string; not
 function SectionTitle({ id, eyebrow, children }: { id: string; eyebrow: string; children: ReactNode }) {
   return (
     <div className="text-center">
-      <p className="eyebrow text-primary">{eyebrow}</p>
-      <h2 id={id} className="mt-4 font-display text-4xl font-light leading-none md:text-[3.5rem]">
+      <p className="eyebrow text-heading">{eyebrow}</p>
+      <h2 id={id} className="mx-auto mt-5 max-w-4xl font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em] md:text-[6.75rem]">
         {children}
       </h2>
     </div>
@@ -378,7 +364,7 @@ function PrimaryButton({ href, children, full = false }: { href: string; childre
   return (
     <a
       href={href}
-      className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-[var(--radius-md)] bg-primary px-6 font-medium text-primary-foreground transition hover:brightness-105 active:scale-[0.98] ${
+      className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 font-medium text-primary-foreground transition hover:brightness-105 active:scale-[0.98] ${
         full ? "w-full" : ""
       }`}
     >
@@ -391,7 +377,7 @@ function SecondaryButton({ href, children }: { href: string; children: ReactNode
   return (
     <a
       href={href}
-      className="inline-flex min-h-12 items-center justify-center rounded-[var(--radius-md)] border border-border px-6 font-medium text-heading transition hover:border-primary hover:text-primary active:scale-[0.98]"
+      className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-primary px-6 font-medium text-heading transition hover:bg-primary hover:text-primary-foreground active:scale-[0.98]"
     >
       {children}
     </a>

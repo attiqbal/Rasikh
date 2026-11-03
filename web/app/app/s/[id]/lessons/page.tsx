@@ -21,7 +21,7 @@ export default function Lessons({ params }: { params: Promise<{ id: string }> })
   if (!list) return <p>Loading…</p>;
   return (
     <div className="flex flex-col gap-5">
-      <h1 className="font-display text-3xl font-light">Lessons</h1>
+      <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">Lessons</h1>
       {list.length === 0 && (
         <p>Lessons are being reviewed and will appear here once approved. Practice and flashcards are ready now.</p>
       )}
@@ -31,7 +31,7 @@ export default function Lessons({ params }: { params: Promise<{ id: string }> })
             <a href={`/app/s/${id}/lessons/${l.lesson_id}`} className="block">
               <Card className="flex flex-col gap-1">
                 <div className="flex items-center justify-between gap-2">
-                  <h2 className="font-display text-xl font-normal">{l.title}</h2>
+                  <h2 className="font-display text-2xl leading-[0.95]">{l.title}</h2>
                   {l.completed && <CheckCircle2 aria-label="Completed" className="shrink-0 text-success" />}
                 </div>
                 <p className="text-sm text-muted-foreground">{l.summary}</p>

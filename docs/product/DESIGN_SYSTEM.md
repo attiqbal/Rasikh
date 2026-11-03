@@ -37,52 +37,49 @@ Focus mode must match the behaviour in `docs/product/test-day-simulation.md` (ti
 - Never imply an official score. Estimates say "Examutor estimate" (invariant 9).
 - Wrong answers are information, not failure: "Not quite. Here's the trick." Never red-screen shame.
 
-**Visual signature (2026-11-03):** a near-black carbon canvas, one sodium-yellow lamp for actions, ultra-light headlines, hairline-bordered rounded cards, mono uppercase labels, and no shadows or gradient blobs. Inspired by a third-party style reference; we use none of its name, logo or 3D imagery.
+**Visual signature (2026-11-03, "Poster"):** a stack of flat poster bands in pitch black, warm cream and ember orange, oversized heavy all-caps headlines, acid lime as the only action colour, pills for everything you can press, and a row of five coloured icon tiles as the brand lockup. No shadows, gradients or photography. Inspired by a third-party style reference; we use none of its name, logo or assets. It replaces the "Night shift" look (PR #60) the same day, after Atif compared both side by side (`/mnt/project-files/design/navigate/`).
 
 ## 4. Design tokens
 Defined once as CSS variables in `web/app/globals.css` and exposed to Tailwind v4 through `@theme`. Names follow the shadcn/ui convention so its components pick them up unchanged.
 
-### 4.1 Colour ("Night shift", adopted 2026-11-03)
-Atif chose a new direction on 2026-11-03: a dark "mission control under a sodium lamp" look. It replaces the violet/lime/coral palette from PR #14. The app is **dark only**: there is no light theme, and the page canvas is never white.
-
-Rationing is the whole idea. The canvas and text are near-neutral, sodium yellow is the only filled action colour, and lime green appears as one keyword at most per screen.
+### 4.1 Colour ("Poster", adopted 2026-11-03)
+The app screens are **dark** (pitch black canvas, charcoal cards). The landing page alternates full-bleed bands: black, cream, black, orange (FAQ), black. A band is a CSS class (`band-dark`, `band-cream`, `band-orange`, `band-lilac`) that re-points the semantic tokens, so components inside read correctly without their own colour logic.
 
 | Token | Value | Use | Contrast |
 | --- | --- | --- | --- |
-| `background` (carbon) | `#1F1D01` | page canvas | |
-| `card` (graphite) | `#282828` | cards, tab bar, panels | |
-| `muted` (charcoal) | `#333333` | tracks, quiet fills | |
-| `foreground` (frost) | `#D7D7D7` | body text | 11.8:1 on canvas, 10.2:1 on card |
-| `heading` (cloud) | `#F2F2F2` | h1 to h3 | 15.2:1 / 13.2:1 |
-| `muted-foreground` (ash) | `#A3A3A3` | helper text | 6.7:1 / 5.8:1 |
-| `primary`, `accent`, `energy` (sodium yellow) | `#FFE900` | filled buttons, active tab, focus ring, links, tips, highlighter, streak | carbon text on yellow 13.7:1 |
-| `pulse` (lime) | `#00FF1A` | one keyword per screen, as text only | 12.4:1 on canvas |
-| `success` | `#4ADE80` | correct, mastered | 8.5:1 on card |
-| `danger` | `#FF8578` | incorrect, errors | 6.2:1 on card |
-| `warning` | `#FFB44D` | 5-minute alert, offline | 8.4:1 on card |
-| `border` (slate) | `#7A7A7A` | card and input outlines | 3.4:1 on card (UI parts need 3:1) |
-| `hairline` | `#3D3D3D` | quiet dividers | decorative |
+| `background` (pitch black) | `#141414` | page canvas | |
+| `card` (charcoal 900) | `#232323` | cards, tab bar, nav pill | |
+| `muted` | `#2E2E2E` | tracks, quiet fills | |
+| `foreground` | `#E9E5DC` | body text | 14.7:1 on canvas, 12.5:1 on card |
+| `heading` (warm cream) | `#FDF9F0` | h1 to h3 | 17.5:1 / 15.0:1 |
+| `muted-foreground` | `#AAA59B` | helper text | 7.5:1 / 6.4:1 |
+| `primary` (acid lime) | `#C7FF69` | filled buttons, outlined secondary buttons, active tab, focus ring | pitch-black text on lime 15.7:1 |
+| `accent`, `energy` (ember orange) | `#FF6D38` | notices, tips, highlighter, streak chip, FAQ band | pitch-black text on orange 6.6:1 |
+| `pulse` (acid lime) | `#C7FF69` | one keyword per screen, as text | 15.7:1 on canvas |
+| `success` | `#5FD98B` | correct, mastered | 8.8:1 on card |
+| `danger` | `#FF8578` | incorrect, errors | 6.6:1 on card |
+| `warning` (school-bus yellow) | `#FFC412` | 5-minute alert, offline | 9.8:1 on card |
+| `border` | `#78746C` | input and control outlines | 3.4:1 on card (UI parts need 3:1) |
+| `hairline` | `#34322F` | quiet dividers | decorative |
+
+Light bands (cream `#FDF9F0`, orange, lilac mist `#CCCCFF`) use pitch-black headings and `#2A2824` body text (14.0:1 on cream, 5.3:1 on orange).
 
 Rules:
-- Text on yellow is carbon `#1F1D01`, never white (white on yellow is 1.2:1).
-- At most one or two yellow fills per phone screen. Secondary actions are outlined (`ghost`), and the old `accent` button is now a yellow outline.
-- Lime is never a fill and never a button. It is for editorial emphasis on marketing pages.
-- Success, danger and warning are functional colours that the reference palette does not have. They are kept because answer states need them, and are always paired with an icon and a word.
-- Colour is never the only signal, as before. Focus mode uses neutrals plus yellow for selection and focus.
-
-Two values differ from the style reference on purpose: ash is `#A3A3A3` instead of `#8D8D8D` (which is only 4.4:1 on graphite and fails AA), and slate is `#7A7A7A` instead of `#707070` (so input borders reach 3:1).
+- Lime is the only action colour, filled or as a 2px outline. Text on lime is pitch black.
+- Orange is for bands, notices and the streak, never for a button.
+- The five tile colours (iris violet `#7A78FF`, toxic green `#00A652`, ember orange, school-bus yellow `#FFC412`, cobalt blue `#478BFF`) appear only in the icon tiles.
+- Colour is never the only signal. Answer states keep an icon and a word.
 
 ### 4.2 Typography
-- **Display:** Archivo at light weights (300 for headings, 400 for small card titles), tight leading (1.0 to 1.1). Headings whisper; never bold.
-- **UI and body:** Geist (400 body, 500 buttons and active nav). Also the only font in focus mode.
-- **Labels:** Geist Mono, uppercase, letter-spaced, via the `eyebrow` utility (tags, streak chip, section eyebrows).
-- All three are Google Fonts loaded via `next/font` (self-hosted at build, no layout shift).
-- Scale: 14 / 16 (body) / 20 / 24 / 32 / 48 to 64 (hero). Body line-height 1.5. Maths and timers keep tabular numerals.
+- **Display:** Archivo Black (one heavy weight), usually uppercase, line-height 0.85 to 0.95, letter-spacing -0.03em to -0.04em so headlines stack like a poster. Page titles 48px on phones; hero 58px phone, 104px tablet, 152px laptop.
+- **UI and body:** Inter 400 body, 500 buttons, nav and the `eyebrow` label (uppercase, +0.12em). Body and UI never go above 18px; the display face owns everything from 32px up.
+- Both are Google Fonts loaded via `next/font` (self-hosted at build, no layout shift). Maths and timers keep tabular numerals.
 
 ### 4.3 Shape, space, elevation
-- 8px spacing rhythm, card padding 24 to 32px.
-- Radius: 4 (tags), 8 (inputs, nav items, small controls), 16 (buttons, cards), 24 (large panels). No sharp corners on anything interactive.
-- Elevation: **no shadows**. Layers separate by hairline borders and the carbon to graphite surface step. Floating panels (calculator) use a border, not a shadow.
+- 8px spacing rhythm, card padding 24 to 32px, landing bands 80 to 120px top and bottom.
+- Radius: pills (1000px) for buttons, tags, inputs, nav and the tab bar; 22px for answer choices and boxed text; 25px for cards and icon tiles; 28px for large panels.
+- Elevation: **none**. Layers separate by the black to charcoal step and by band colour, not borders or shadows.
+- Navigation: a floating pill (top on the landing page, bottom tab bar in the app) with the active tab filled lime.
 - Tap targets stay at least 44×44px; buttons are 48px tall.
 
 ### 4.4 Motion
@@ -93,8 +90,9 @@ Two values differ from the style reference on purpose: ash is `#A3A3A3` instead 
 - Focus mode: no decorative motion at all.
 
 ### 4.5 Iconography and illustration
-- Icons: **Lucide** (ISC licence), 1.75px stroke, 20/24px.
-- Illustration: simple abstract shapes, gradient blobs and "sticker" chips. No mascots for now (cheap mascots read childish; a good one is a separate brand project).
+- Icons: **Lucide** (ISC licence), 2 to 2.75px stroke so glyphs read chunky.
+- **Icon tiles** (`components/icon-tiles.tsx`): five rounded squares in a fixed order and colour, each with a dark glyph: Math (sigma, violet), Reading (book, green), Writing (pen, orange), Timed mocks (timer, yellow), Streaks (flame, blue). They are the brand lockup: in the landing hero, the closing band, and next to the student's name.
+- No photography, gradients, mascots or realistic illustration.
 - No College Board, Bluebook or SAT logo marks anywhere.
 
 ## 5. Tech stack for the front end
@@ -232,10 +230,10 @@ Layout decisions use container queries for cards (a card looks right wherever it
 | Choice | Recommendation | Alternatives |
 | --- | --- | --- |
 | Brand name in UI | "Examutor" with "SAT" as a product tag | A shorter nickname for the student app |
-| Primary colour | Decided 2026-11-03: sodium yellow `#FFE900` on a carbon canvas, lime keyword accent (section 4.1) | |
-| Display font | Decided 2026-11-03: Archivo (light), Geist for UI, Geist Mono for labels | |
-| Default theme | Decided 2026-11-03: dark only | A light "reading mode" for long passages, if students ask |
-| Logo | Interim: lowercase "examutor" wordmark in light Archivo with a yellow full stop; commission a designer once the name is final | Monogram "E" |
+| Primary colour | Decided 2026-11-03: acid lime `#C7FF69` actions on pitch black, with cream and orange bands (section 4.1) | |
+| Display font | Decided 2026-11-03: Archivo Black, Inter for UI and body | |
+| Default theme | Decided 2026-11-03: dark app screens, banded landing page | A light "reading mode" for long passages, if students ask |
+| Logo | Interim: orange "e" tile plus "examutor" in Archivo Black, with the five icon tiles as the lockup; commission a designer once the name is final | Monogram "E" |
 | Mascot | None at launch | Commission one later |
 | Tone | Friendly and direct, light humour | More playful / more serious |
 | Social share card | Yes, opt-in | Skip at launch |

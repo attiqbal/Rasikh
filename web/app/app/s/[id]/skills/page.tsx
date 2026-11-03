@@ -45,15 +45,15 @@ export default function Skills({ params }: { params: Promise<{ id: string }> }) 
   const names = { reading_writing: "Reading and Writing", math: "Math" };
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="font-display text-3xl font-light">Skill map</h1>
+      <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">Skill map</h1>
       <ErrorNote message={error} />
       {focus && (
         <Card className="flex items-center justify-between gap-3 border-primary">
           <div>
             <p className="text-sm font-semibold text-primary">Practise this next</p>
-            <p className="font-display text-xl font-normal">{focus.name}</p>
+            <p className="font-display text-2xl leading-[0.95]">{focus.name}</p>
           </div>
-          <button onClick={() => practise(focus)} disabled={busy !== null} className="min-h-11 rounded-md bg-primary px-5 font-semibold text-primary-foreground disabled:opacity-50">
+          <button onClick={() => practise(focus)} disabled={busy !== null} className="min-h-11 rounded-full bg-primary px-5 font-semibold text-primary-foreground disabled:opacity-50">
             Start
           </button>
         </Card>
