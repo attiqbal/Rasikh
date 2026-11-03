@@ -16,6 +16,7 @@ WORKS = {
     "moby": ("Herman Melville", "Moby-Dick", 1851, "https://www.gutenberg.org/ebooks/2701"),
     "brown": ("G. K. Chesterton", "The Wisdom of Father Brown", 1914, "https://www.gutenberg.org/ebooks/223"),
     "thursday": ("G. K. Chesterton", "The Man Who Was Thursday", 1908, "https://www.gutenberg.org/ebooks/1695"),
+    "ball": ("G. K. Chesterton", "The Ball and the Cross", 1909, "https://www.gutenberg.org/ebooks/5265"),
 }
 
 # Death years, so the public-domain check is recorded on every item (same shape as rw_open_pd.py).

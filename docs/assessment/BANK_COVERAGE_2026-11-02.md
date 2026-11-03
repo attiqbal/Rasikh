@@ -12,23 +12,23 @@ The 6-month Mastery plan schedules about 2,000 to 2,500 practice questions, 5 mo
 
 This is one student. Different students may overlap, so the targets are a minimum, not a ceiling. Mock forms do not yet exclude items a student has seen in practice; the planner should do that once plans are built.
 
-## 2. Counts and gaps (draft items, after batches 1 and 2 below)
+## 2. Counts and gaps (draft items, updated 2026-11-03 after batch 3 and the public-domain set in `rw-open-public-domain.json`)
 
 "Hard" = author difficulty 6 or 7 on the 1 to 7 band scale.
 
 | Skill | Name | Items | Hard | Mastery needs | Gap |
 | --- | --- | ---: | ---: | ---: | ---: |
-| RW-CAS-01 | Words in context | 86 | 0 | 178 | 92 |
-| RW-CAS-02 | Text structure and purpose | 71 | 19 | 142 | 71 |
+| RW-CAS-01 | Words in context | 94 | 0 | 178 | 84 |
+| RW-CAS-02 | Text structure and purpose | 79 | 19 | 142 | 63 |
 | RW-CAS-03 | Cross-text connections | 64 | 17 | 68 | 4 |
-| RW-EOI-01 | Transitions | 95 | 4 | 152 | 57 |
+| RW-EOI-01 | Transitions | 94 | 4 | 152 | 58 |
 | RW-EOI-02 | Rhetorical synthesis | 77 | 25 | 152 | 75 |
-| RW-IAI-01 | Central ideas and details | 39 | 6 | 104 | 65 |
-| RW-IAI-02 | Command of evidence: textual | 65 | 21 | 113 | 48 |
-| RW-IAI-03 | Command of evidence: quantitative | 52 | 5 | 105 | 53 |
-| RW-IAI-04 | Inferences | 47 | 9 | 111 | 64 |
-| RW-SEC-01 | Boundaries | 80 | 1 | 157 | 77 |
-| RW-SEC-02 | Form, structure and sense | 89 | 4 | 157 | 68 |
+| RW-IAI-01 | Central ideas and details | 87 | 21 | 104 | 17 |
+| RW-IAI-02 | Command of evidence: textual | 73 | 21 | 113 | 40 |
+| RW-IAI-03 | Command of evidence: quantitative | 51 | 5 | 105 | 54 |
+| RW-IAI-04 | Inferences | 86 | 28 | 111 | 25 |
+| RW-SEC-01 | Boundaries | 79 | 1 | 157 | 78 |
+| RW-SEC-02 | Form, structure and sense | 88 | 4 | 157 | 69 |
 | MATH-ADV-01 | Equivalent expressions | 130 | 0 | 106 | 0 |
 | MATH-ADV-02 | Nonlinear equations and systems | 351 | 210 | 106 | 0 |
 | MATH-ADV-03 | Nonlinear functions | 213 | 46 | 106 | 0 |
@@ -49,7 +49,7 @@ This is one student. Different students may overlap, so the targets are a minimu
 | MATH-PSD-06 | Inference from samples, margin of error | 35 | 0 | 64 | 29 |
 | MATH-PSD-07 | Evaluating statistical claims | 35 | 0 | 64 | 29 |
 
-**Totals:** R&W needs about 674 more items; Math about 113.
+**Totals:** R&W needs about 567 more items; Math about 113.
 
 ## 3. What this means
 
@@ -68,9 +68,9 @@ This is one student. Different students may overlap, so the targets are a minimu
 
 | Batch | Skills | Items | Status |
 | --- | --- | ---: | --- |
-| 1 | Textual evidence (+40: 10 literary quotation, 30 finding incl. 10 "weaken"), Text structure and purpose (+40: 13 literary excerpt, 27 informational) | 80 | this PR |
-| 2 | Rhetorical synthesis (+41), Cross-text connections (+40) | 81 | this PR |
-| 3 | Central ideas (+40, literary heavy), Inferences (+40) | 80 | |
+| 1 | Textual evidence (+40: 10 literary quotation, 30 finding incl. 10 "weaken"), Text structure and purpose (+40: 13 literary excerpt, 27 informational) | 80 | merged (#51) |
+| 2 | Rhetorical synthesis (+41), Cross-text connections (+40) | 81 | merged (#51) |
+| 3 | Central ideas (+40: 13 literary excerpt, 27 informational, a third detail questions), Inferences (+40, research-style, bands 5 to 7) | 80 | this PR |
 | 4 | Words in context (+40, half hard), Boundaries and Form (+40, hard) | 80 | |
 | 5 | Quantitative evidence (+40, generated tables with predicate-checked keys), Transitions (+40) | 80 | |
 | 6 | Math: PSD-06, PSD-07 (+30 each), ALG-05 (+25), ALG-04, GEO-04, PSD-04 top-ups, hard bands for ALG-01 to 04 | about 120 | |
