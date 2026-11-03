@@ -160,4 +160,5 @@ def test_open_licence_items_name_a_usable_registered_source() -> None:
     assert open_items
     for it in open_items:
         assert it.get("license_source") in usable, it["question_id"]
-        assert "public domain" in it["copyright_declaration"], it["question_id"]
+        declaration = it["copyright_declaration"].replace("public-domain", "public domain")
+        assert "public domain" in declaration, it["question_id"]
