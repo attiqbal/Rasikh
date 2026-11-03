@@ -26,7 +26,7 @@ test("finish a lesson and ask the tutor a question", async ({ page }) => {
   await page.goto(`${student}/lessons`);
   await expect(page.getByRole("heading", { name: "Lessons" })).toBeVisible();
   await accessible(page, "lesson list");
-  await page.getByRole("link", { name: /Linear equations/ }).click();
+  await page.getByRole("link", { name: /Linear equations in one variable/ }).click();
   await expect(page.getByText(/\d+ of \d+/).first()).toBeVisible();
   await accessible(page, "lesson");
   await page.getByRole("button", { name: "Ask a question about this" }).click();
