@@ -19,20 +19,35 @@ WORKS = {
     "ball": ("G. K. Chesterton", "The Ball and the Cross", 1909, "https://www.gutenberg.org/ebooks/5265"),
 }
 
+# US presidential inaugural addresses: US government works (17 U.S.C. 105), all from 1925 or earlier.
+SPEECH_SOURCE_ID = "public-domain-us-addresses"
+SPEECHES = {
+    "garfield": ("James A. Garfield", "Inaugural Address", 1881),
+    "cleveland": ("Grover Cleveland", "First Inaugural Address", 1885),
+    "taft": ("William Howard Taft", "Inaugural Address", 1909),
+    "wilson": ("Woodrow Wilson", "First Inaugural Address", 1913),
+    "coolidge": ("Calvin Coolidge", "Inaugural Address", 1925),
+}
+for _k, (_a, _t, _y) in SPEECHES.items():
+    WORKS[_k] = (_a, _t, _y, "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip")
+
 # Death years, so the public-domain check is recorded on every item (same shape as rw_open_pd.py).
-AUTHOR_DIED = {"Jane Austen": 1817, "Herman Melville": 1891, "G. K. Chesterton": 1936}
+AUTHOR_DIED = {"Jane Austen": 1817, "Herman Melville": 1891, "G. K. Chesterton": 1936, "James A. Garfield": 1881,
+               "Grover Cleveland": 1908, "William Howard Taft": 1930, "Woodrow Wilson": 1924, "Calvin Coolidge": 1933}
 
 
 def mark_public_domain(item: dict, work_key: str) -> dict:
     author, title, year, url = WORKS[work_key]
+    speech = work_key in SPEECHES
     item["provenance"] = "licensed_open"
-    item["license_source"] = SOURCE_ID
+    item["license_source"] = SPEECH_SOURCE_ID if speech else SOURCE_ID
     item["source_text"] = {
         "author": author, "author_died": AUTHOR_DIED[author], "title": title, "first_published": year,
-        "edition": "Project Gutenberg etext", "url": url, "excerpt": "verbatim",
+        "edition": "NLTK inaugural corpus" if speech else "Project Gutenberg etext", "url": url, "excerpt": "verbatim",
     }
+    why = "a US government work given in 1925 or earlier, public domain" if speech else "public domain"
     item["copyright_declaration"] = (
-        f"Quoted text: {author}, {title} ({year}), public domain ({url}). "
+        f"Quoted text: {author}, {title} ({year}), {why} ({url}). "
         "Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item."
     )
     return item

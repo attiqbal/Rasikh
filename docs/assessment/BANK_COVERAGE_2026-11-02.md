@@ -12,23 +12,23 @@ The 6-month Mastery plan schedules about 2,000 to 2,500 practice questions, 5 mo
 
 This is one student. Different students may overlap, so the targets are a minimum, not a ceiling. Mock forms do not yet exclude items a student has seen in practice; the planner should do that once plans are built.
 
-## 2. Counts and gaps (draft items, updated 2026-11-03 after batch 6 and the public-domain set in `rw-open-public-domain.json`)
+## 2. Counts and gaps (draft items, updated 2026-11-03 after batch 7 and the public-domain set in `rw-open-public-domain.json`)
 
 "Hard" = author difficulty 6 or 7 on the 1 to 7 band scale.
 
 | Skill | Name | Items | Hard | Mastery needs | Gap |
 | --- | --- | ---: | ---: | ---: | ---: |
-| RW-CAS-01 | Words in context | 134 | 26 | 178 | 44 |
-| RW-CAS-02 | Text structure and purpose | 79 | 19 | 142 | 63 |
+| RW-CAS-01 | Words in context | 140 | 30 | 178 | 38 |
+| RW-CAS-02 | Text structure and purpose | 86 | 23 | 142 | 56 |
 | RW-CAS-03 | Cross-text connections | 64 | 17 | 68 | 4 |
 | RW-EOI-01 | Transitions | 134 | 35 | 152 | 18 |
 | RW-EOI-02 | Rhetorical synthesis | 77 | 25 | 152 | 75 |
-| RW-IAI-01 | Central ideas and details | 87 | 21 | 104 | 17 |
+| RW-IAI-01 | Central ideas and details | 94 | 25 | 104 | 10 |
 | RW-IAI-02 | Command of evidence: textual | 73 | 21 | 113 | 40 |
 | RW-IAI-03 | Command of evidence: quantitative | 91 | 35 | 105 | 14 |
 | RW-IAI-04 | Inferences | 86 | 28 | 111 | 25 |
-| RW-SEC-01 | Boundaries | 99 | 16 | 157 | 58 |
-| RW-SEC-02 | Form, structure and sense | 108 | 20 | 157 | 49 |
+| RW-SEC-01 | Boundaries | 129 | 33 | 157 | 28 |
+| RW-SEC-02 | Form, structure and sense | 138 | 39 | 157 | 19 |
 | MATH-ADV-01 | Equivalent expressions | 130 | 0 | 106 | 0 |
 | MATH-ADV-02 | Nonlinear equations and systems | 351 | 210 | 106 | 0 |
 | MATH-ADV-03 | Nonlinear functions | 213 | 46 | 106 | 0 |
@@ -49,7 +49,7 @@ This is one student. Different students may overlap, so the targets are a minimu
 | MATH-PSD-06 | Inference from samples, margin of error | 65 | 30 | 64 | 0 |
 | MATH-PSD-07 | Evaluating statistical claims | 65 | 30 | 64 | 0 |
 
-**Totals:** R&W needs about 407 more items; Math none (batch 6 closed the six Math gaps).
+**Totals:** R&W needs about 327 more items; Math none (batch 6 closed the six Math gaps).
 
 ## 3. What this means
 
@@ -62,6 +62,7 @@ This is one student. Different students may overlap, so the targets are a minimu
 
 - **Original writing** is the main source, as before.
 - **Public-domain literature (new, usable).** Short word-for-word excerpts and quotations from novels published 1811 to 1914 by authors who died before 1940 (Austen, Melville, Chesterton). The real test uses literary excerpts of this kind, so these make more authentic literary items. Registered as `public-domain-literature` in `content/sat/blueprint/source_register.json`. Each item records `provenance: licensed_open`, `license_source` and the work in `copyright_declaration`. Excerpts are checked word for word against the Gutenberg text when written. The quotations are public domain; the claims, stems, options and explanations are ours.
+- **US presidential inaugural addresses (new, usable).** Speeches given in office are US government works (17 U.S.C. 105), and only those from 1925 or earlier are used. Registered as `public-domain-us-addresses`; text from the NLTK inaugural corpus, quoted word for word. Passages are chosen for civic themes, not partisan or sensitive ones.
 - **OpenStax _Statistics_ (found 2026-11-03, usable).** The high-school book by Illowsky and Dean is CC BY 4.0 (the book's collection metadata and its source repository both say so), so it can be adapted commercially with attribution. Not used in an item yet; a candidate for statistics contexts.
 - **OpenStax books that are not usable as-is.** The source repositories of _Introductory Statistics 2e_, _College Algebra_ and _Prealgebra_ carry CC BY-NC-SA 4.0 licences, which forbid commercial use, although OpenStax's website lists its books as CC BY. Treated as not usable until the licence is confirmed.
 - **Not usable (non-commercial):** the Cambridge multiple-choice reading dataset (research licence only), RACE and similar research datasets, CK-12 (CC BY-NC).
@@ -77,7 +78,8 @@ This is one student. Different students may overlap, so the targets are a minimu
 | 4 | Words in context (+40, half hard), Boundaries (+20) and Form (+20), 57 of the 80 at difficulty 6 or 7 | 80 | merged (#58) |
 | 5 | Quantitative evidence (+40: support a hypothesis, weaken a claim, the exception for an example, highest share; keys checked by code and re-checked from the printed table in `test_rw_topup_data_tables.py`), Transitions (+40, longer texts and less common transitions) | 80 | this PR (with batch 6) |
 | 6 | Math: PSD-06 (+30), PSD-07 (+30), ALG-05 (+25), ALG-04 (+15), GEO-04 (+10), PSD-04 (+10), all at bands 6 and 7 (`scripts/bank/math_topup6.py`) | 120 | this PR (with batch 5) |
-| 7+ | Second pass on R&W to reach the Mastery targets | about 350 | |
+| 7 | Public-domain presidential addresses (Words in context +6, Text structure +7, Central ideas +7) and conventions second pass (Boundaries +30, Form +30) | 80 | this PR (with batches 5 and 6) |
+| 8+ | Rest of the second R&W pass: rhetorical synthesis (75), text structure (56), textual evidence (40), words in context (38), boundaries (28), inferences (25) and smaller gaps | about 330 | |
 
 Batches 1 to 6 bring Sprint and Prep to full coverage with headroom and halve the Mastery gap. Mastery needs batch 7 as well (decision D8 already puts Mastery last).
 

@@ -11835,6 +11835,669 @@
     "B": "tone",
     "C": "tone"
    }
+  },
+  {
+   "question_id": "EX-RW-CAS1-0301",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-01",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "As used in the text, what does the word \"zeal\" most nearly mean?",
+   "correct_answer": "D",
+   "explanation": "The text pairs 'zeal' with 'effort' and with 'the heat of the partisan', so it means strong eagerness for one's party.",
+   "options": [
+    "A) wisdom",
+    "B) courtesy",
+    "C) suspicion",
+    "D) eagerness"
+   ],
+   "distractor_rationales": {
+    "A": "Wrong word choice for the meaning needed.",
+    "B": "Wrong word choice for the meaning needed.",
+    "C": "Means the opposite of what the context requires."
+   },
+   "provenance": "licensed_open",
+   "copyright_declaration": "Quoted text: Grover Cleveland, First Inaugural Address (1885), a US government work given in 1925 or earlier, public domain (https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip). Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The following text is from Grover Cleveland's first inaugural address as president of the United States, given in 1885.\n\nBut the best results in the operation of a government wherein every citizen has a share largely depend upon a proper limitation of purely partisan zeal and effort and a correct appreciation of the time when the heat of the partisan should be merged in the patriotism of the citizen.",
+   "license_source": "public-domain-us-addresses",
+   "source_text": {
+    "author": "Grover Cleveland",
+    "author_died": 1908,
+    "title": "First Inaugural Address",
+    "first_published": 1885,
+    "edition": "NLTK inaugural corpus",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip",
+    "excerpt": "verbatim"
+   },
+   "distractor_traps": {
+    "A": "word",
+    "B": "word",
+    "C": "opp"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS1-0302",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "As used in the text, what does the word \"jealous\" most nearly mean?",
+   "correct_answer": "A",
+   "explanation": "Congress should guard its own rights and powers ('its prerogative'), so 'jealous' means protective, not envious of others.",
+   "options": [
+    "A) protective",
+    "B) envious",
+    "C) bitter",
+    "D) unaware"
+   ],
+   "distractor_rationales": {
+    "B": "Wrong word choice for the meaning needed.",
+    "C": "Wrong word choice for the meaning needed.",
+    "D": "Means the opposite of what the context requires."
+   },
+   "provenance": "licensed_open",
+   "copyright_declaration": "Quoted text: Calvin Coolidge, Inaugural Address (1925), a US government work given in 1925 or earlier, public domain (https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip). Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The following text is from Calvin Coolidge's inaugural address as president of the United States, given in 1925.\n\nThe essence of a republic is representative government. Our Congress represents the people and the States. In all legislative affairs it is the natural collaborator with the President. In spite of all the criticism which often falls to its lot, I do not hesitate to say that there is no more independent and effective legislative body in the world. It is, and should be, jealous of its prerogative. I welcome its cooperation, and expect to share with it not only the responsibility, but the credit, for our common effort to secure beneficial legislation.",
+   "license_source": "public-domain-us-addresses",
+   "source_text": {
+    "author": "Calvin Coolidge",
+    "author_died": 1933,
+    "title": "Inaugural Address",
+    "first_published": 1925,
+    "edition": "NLTK inaugural corpus",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip",
+    "excerpt": "verbatim"
+   },
+   "distractor_traps": {
+    "B": "word",
+    "C": "word",
+    "D": "opp"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS1-0303",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "As used in the text, what does the word \"remediless\" most nearly mean?",
+   "correct_answer": "A",
+   "explanation": "The fall is 'certain' and cannot be remedied: it would be beyond repair.",
+   "options": [
+    "A) beyond repair",
+    "B) unexpected",
+    "C) gradual",
+    "D) undeserved"
+   ],
+   "distractor_rationales": {
+    "B": "Not connected to the text or the question.",
+    "C": "Not connected to the text or the question.",
+    "D": "Not connected to the text or the question."
+   },
+   "provenance": "licensed_open",
+   "copyright_declaration": "Quoted text: James A. Garfield, Inaugural Address (1881), a US government work given in 1925 or earlier, public domain (https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip). Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The following text is from James A. Garfield's inaugural address as president of the United States, given in 1881.\n\nThe voters of the Union, who make and unmake constitutions, and upon whose will hang the destinies of our governments, can transmit their supreme authority to no successors save the coming generation of voters, who are the sole heirs of sovereign power. If that generation comes to its inheritance blinded by ignorance and corrupted by vice, the fall of the Republic will be certain and remediless.",
+   "license_source": "public-domain-us-addresses",
+   "source_text": {
+    "author": "James A. Garfield",
+    "author_died": 1881,
+    "title": "Inaugural Address",
+    "first_published": 1881,
+    "edition": "NLTK inaugural corpus",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip",
+    "excerpt": "verbatim"
+   },
+   "distractor_traps": {
+    "B": "irr",
+    "C": "irr",
+    "D": "irr"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS1-0304",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-01",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "As used in the text, what does the word \"eminence\" most nearly mean?",
+   "correct_answer": "C",
+   "explanation": "The speaker invites listeners to 'pause on this height', so the eminence is a high place that 'overlooks' the past.",
+   "options": [
+    "A) famous person",
+    "B) great honor",
+    "C) high place",
+    "D) long delay"
+   ],
+   "distractor_rationales": {
+    "A": "Wrong word choice for the meaning needed.",
+    "B": "Wrong word choice for the meaning needed.",
+    "D": "Not connected to the text or the question."
+   },
+   "provenance": "licensed_open",
+   "copyright_declaration": "Quoted text: James A. Garfield, Inaugural Address (1881), a US government work given in 1925 or earlier, public domain (https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip). Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The following text is from James A. Garfield's inaugural address as president of the United States, given in 1881.\n\nWe stand to-day upon an eminence which overlooks a hundred years of national life -- a century crowded with perils, but crowned with the triumphs of liberty and law. Before continuing the onward march let us pause on this height for a moment to strengthen our faith and renew our hope by a glance at the pathway along which our people have traveled.",
+   "license_source": "public-domain-us-addresses",
+   "source_text": {
+    "author": "James A. Garfield",
+    "author_died": 1881,
+    "title": "Inaugural Address",
+    "first_published": 1881,
+    "edition": "NLTK inaugural corpus",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip",
+    "excerpt": "verbatim"
+   },
+   "distractor_traps": {
+    "A": "word",
+    "B": "word",
+    "D": "irr"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS1-0305",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "As used in the text, what does the word \"matured\" most nearly mean?",
+   "correct_answer": "A",
+   "explanation": "The growth of manufacturing should continue to be brought to full development, so 'matured' means developed.",
+   "options": [
+    "A) developed",
+    "B) aged",
+    "C) ended",
+    "D) measured"
+   ],
+   "distractor_rationales": {
+    "B": "Wrong word choice for the meaning needed.",
+    "C": "Means the opposite of what the context requires.",
+    "D": "Not connected to the text or the question."
+   },
+   "provenance": "licensed_open",
+   "copyright_declaration": "Quoted text: James A. Garfield, Inaugural Address (1881), a US government work given in 1925 or earlier, public domain (https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip). Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The following text is from James A. Garfield's inaugural address as president of the United States, given in 1881.\n\nOur manufacturers are rapidly making us industrially independent, and are opening to capital and labor new and profitable fields of employment. Their steady and healthy growth should still be matured. Our facilities for transportation should be promoted by the continued improvement of our harbors and great interior waterways and by the increase of our tonnage on the ocean.",
+   "license_source": "public-domain-us-addresses",
+   "source_text": {
+    "author": "James A. Garfield",
+    "author_died": 1881,
+    "title": "Inaugural Address",
+    "first_published": 1881,
+    "edition": "NLTK inaugural corpus",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip",
+    "excerpt": "verbatim"
+   },
+   "distractor_traps": {
+    "B": "word",
+    "C": "opp",
+    "D": "irr"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS1-0306",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "As used in the text, what does the word \"conception\" most nearly mean?",
+   "correct_answer": "B",
+   "explanation": "Someone who feels no responsibility has no understanding of the office's powers and duties.",
+   "options": [
+    "A) beginning",
+    "B) understanding",
+    "C) design",
+    "D) approval"
+   ],
+   "distractor_rationales": {
+    "A": "Wrong word choice for the meaning needed.",
+    "C": "Wrong word choice for the meaning needed.",
+    "D": "Not connected to the text or the question."
+   },
+   "provenance": "licensed_open",
+   "copyright_declaration": "Quoted text: William Howard Taft, Inaugural Address (1909), a US government work given in 1925 or earlier, public domain (https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip). Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The following text is from William Howard Taft's inaugural address as president of the United States, given in 1909.\n\nMy fellow citizens: Anyone who has taken the oath I have just taken must feel a heavy weight of responsibility. If not, he has no conception of the powers and duties of the office upon which he is about to enter, or he is lacking in a proper sense of the obligation which the oath imposes.",
+   "license_source": "public-domain-us-addresses",
+   "source_text": {
+    "author": "William Howard Taft",
+    "author_died": 1930,
+    "title": "Inaugural Address",
+    "first_published": 1909,
+    "edition": "NLTK inaugural corpus",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip",
+    "excerpt": "verbatim"
+   },
+   "distractor_traps": {
+    "A": "word",
+    "C": "word",
+    "D": "irr"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS2-0301",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best states the main purpose of the text?",
+   "correct_answer": "D",
+   "explanation": "The speaker uses the image of a height to ask listeners to 'pause' and glance at 'the pathway' already traveled before 'continuing the onward march'.",
+   "options": [
+    "A) To argue that the century's dangers outweighed its successes",
+    "B) To describe the route of a march that the speaker plans to lead",
+    "C) To announce the policies the new government will follow",
+    "D) To invite listeners to look back on the nation's history before looking ahead"
+   ],
+   "distractor_rationales": {
+    "A": "Reverses a relationship stated in the text.",
+    "B": "Takes a figurative expression literally or vice versa.",
+    "C": "Not supported by anything stated in the text."
+   },
+   "provenance": "licensed_open",
+   "copyright_declaration": "Quoted text: James A. Garfield, Inaugural Address (1881), a US government work given in 1925 or earlier, public domain (https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip). Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The following text is from James A. Garfield's inaugural address as president of the United States, given in 1881.\n\nWe stand to-day upon an eminence which overlooks a hundred years of national life -- a century crowded with perils, but crowned with the triumphs of liberty and law. Before continuing the onward march let us pause on this height for a moment to strengthen our faith and renew our hope by a glance at the pathway along which our people have traveled.",
+   "license_source": "public-domain-us-addresses",
+   "source_text": {
+    "author": "James A. Garfield",
+    "author_died": 1881,
+    "title": "Inaugural Address",
+    "first_published": 1881,
+    "edition": "NLTK inaugural corpus",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip",
+    "excerpt": "verbatim"
+   },
+   "distractor_traps": {
+    "A": "rev",
+    "B": "fig",
+    "C": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS2-0302",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best describes the overall structure of the text?",
+   "correct_answer": "B",
+   "explanation": "Each sentence begins 'Under this Constitution' and names a gain: enlarged freedom, safety at sea, twenty-five new states.",
+   "options": [
+    "A) It describes a problem with the Constitution and then proposes a remedy",
+    "B) It lists achievements of the nation and credits each one to the Constitution",
+    "C) It compares the Constitution with an earlier plan and finds the earlier plan better",
+    "D) It admits that the founders made mistakes and then defends their reputation"
+   ],
+   "distractor_rationales": {
+    "A": "Not supported by anything stated in the text.",
+    "C": "Reverses a relationship stated in the text.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "licensed_open",
+   "copyright_declaration": "Quoted text: James A. Garfield, Inaugural Address (1881), a US government work given in 1925 or earlier, public domain (https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip). Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The following text is from James A. Garfield's inaugural address as president of the United States, given in 1881.\n\nUnder this Constitution the boundaries of freedom have been enlarged, the foundations of order and peace have been strengthened, and the growth of our people in all the better elements of national life has indicated the wisdom of the founders and given new hope to their descendants. Under this Constitution our people long ago made themselves safe against danger from without and secured for their mariners and flag equality of rights on all the seas. Under this Constitution twenty-five States have been added to the Union, with constitutions and laws, framed and enforced by their own citizens, to secure the manifold blessings of local self-government.",
+   "license_source": "public-domain-us-addresses",
+   "source_text": {
+    "author": "James A. Garfield",
+    "author_died": 1881,
+    "title": "Inaugural Address",
+    "first_published": 1881,
+    "edition": "NLTK inaugural corpus",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip",
+    "excerpt": "verbatim"
+   },
+   "distractor_traps": {
+    "A": "unsup",
+    "C": "rev",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS2-0303",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best describes the function of the last sentence in the text as a whole?",
+   "correct_answer": "C",
+   "explanation": "'As the Government lights our coasts... so it should give to the tillers of the soil the best lights' compares help for shipping with the help farmers deserve.",
+   "options": [
+    "A) It gives evidence that farms supply the largest part of the nation's exports",
+    "B) It criticizes the government for spending too much money on lighthouses",
+    "C) It compares the help given to shipping with the help farmers should get",
+    "D) It describes a program for farmers that the government has already begun"
+   ],
+   "distractor_rationales": {
+    "A": "A true detail from the text, but not what the question asks for.",
+    "B": "Not supported by anything stated in the text.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "licensed_open",
+   "copyright_declaration": "Quoted text: James A. Garfield, Inaugural Address (1881), a US government work given in 1925 or earlier, public domain (https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip). Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The following text is from James A. Garfield's inaugural address as president of the United States, given in 1881.\n\nThe interests of agriculture deserve more attention from the Government than they have yet received. The farms of the United States afford homes and employment for more than one-half our people, and furnish much the largest part of all our exports. As the Government lights our coasts for the protection of mariners and the benefit of commerce, so it should give to the tillers of the soil the best lights of practical science and experience.",
+   "license_source": "public-domain-us-addresses",
+   "source_text": {
+    "author": "James A. Garfield",
+    "author_died": 1881,
+    "title": "Inaugural Address",
+    "first_published": 1881,
+    "edition": "NLTK inaugural corpus",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip",
+    "excerpt": "verbatim"
+   },
+   "distractor_traps": {
+    "A": "det",
+    "B": "unsup",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS2-0304",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best states the main purpose of the text?",
+   "correct_answer": "A",
+   "explanation": "The speaker says the day is one of 'dedication', not 'triumph', and ends by summoning 'all honest men... to my side' to 'counsel and sustain me'.",
+   "options": [
+    "A) To call on citizens to join and support the speaker in the work ahead",
+    "B) To celebrate the speaker's party for winning a hard-fought election",
+    "C) To warn listeners that the speaker expects to fail in his new office",
+    "D) To explain in detail how the new government will spend its funds"
+   ],
+   "distractor_rationales": {
+    "B": "Means the opposite of what the context requires.",
+    "C": "Reverses a relationship stated in the text.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "licensed_open",
+   "copyright_declaration": "Quoted text: Woodrow Wilson, First Inaugural Address (1913), a US government work given in 1925 or earlier, public domain (https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip). Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The following text is from Woodrow Wilson's first inaugural address as president of the United States, given in 1913.\n\nThis is not a day of triumph; it is a day of dedication. Here muster, not the forces of party, but the forces of humanity. Men's hearts wait upon us; men's lives hang in the balance; men's hopes call upon us to say what we will do. Who shall live up to the great trust? Who dares fail to try? I summon all honest men, all patriotic, all forward-looking men, to my side. God helping me, I will not fail them, if they will but counsel and sustain me!",
+   "license_source": "public-domain-us-addresses",
+   "source_text": {
+    "author": "Woodrow Wilson",
+    "author_died": 1924,
+    "title": "First Inaugural Address",
+    "first_published": 1913,
+    "edition": "NLTK inaugural corpus",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip",
+    "excerpt": "verbatim"
+   },
+   "distractor_traps": {
+    "B": "opp",
+    "C": "rev",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS2-0305",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best describes the function of the fourth sentence in the text as a whole?",
+   "correct_answer": "B",
+   "explanation": "'In spite of all the criticism' acknowledges the criticism, and the same sentence then calls Congress the most 'independent and effective' legislative body in the world.",
+   "options": [
+    "A) It argues that criticism has made Congress less effective than before",
+    "B) It admits that Congress is often criticized before the speaker praises it",
+    "C) It explains why Congress and the President share the same duties",
+    "D) It suggests that the speaker agrees with most critics of Congress"
+   ],
+   "distractor_rationales": {
+    "A": "Reverses a relationship stated in the text.",
+    "C": "A true detail from the text, but not what the question asks for.",
+    "D": "Means the opposite of what the context requires."
+   },
+   "provenance": "licensed_open",
+   "copyright_declaration": "Quoted text: Calvin Coolidge, Inaugural Address (1925), a US government work given in 1925 or earlier, public domain (https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip). Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The following text is from Calvin Coolidge's inaugural address as president of the United States, given in 1925.\n\nThe essence of a republic is representative government. Our Congress represents the people and the States. In all legislative affairs it is the natural collaborator with the President. In spite of all the criticism which often falls to its lot, I do not hesitate to say that there is no more independent and effective legislative body in the world. It is, and should be, jealous of its prerogative. I welcome its cooperation, and expect to share with it not only the responsibility, but the credit, for our common effort to secure beneficial legislation.",
+   "license_source": "public-domain-us-addresses",
+   "source_text": {
+    "author": "Calvin Coolidge",
+    "author_died": 1933,
+    "title": "Inaugural Address",
+    "first_published": 1925,
+    "edition": "NLTK inaugural corpus",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip",
+    "excerpt": "verbatim"
+   },
+   "distractor_traps": {
+    "A": "rev",
+    "C": "det",
+    "D": "opp"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS2-0306",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best describes the function of the second sentence in the text as a whole?",
+   "correct_answer": "B",
+   "explanation": "'If not' refers to anyone who does not feel the weight; such a person either misunderstands the office or lacks a sense of the oath's obligation.",
+   "options": [
+    "A) It describes the specific powers and duties of the president",
+    "B) It says what a lack of that feeling would reveal about a person",
+    "C) It suggests that the speaker himself is unsure of his new duties",
+    "D) It argues that the oath of office should be changed or replaced"
+   ],
+   "distractor_rationales": {
+    "A": "A true detail from the text, but not what the question asks for.",
+    "C": "Not supported by anything stated in the text.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "licensed_open",
+   "copyright_declaration": "Quoted text: William Howard Taft, Inaugural Address (1909), a US government work given in 1925 or earlier, public domain (https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip). Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The following text is from William Howard Taft's inaugural address as president of the United States, given in 1909.\n\nMy fellow citizens: Anyone who has taken the oath I have just taken must feel a heavy weight of responsibility. If not, he has no conception of the powers and duties of the office upon which he is about to enter, or he is lacking in a proper sense of the obligation which the oath imposes.",
+   "license_source": "public-domain-us-addresses",
+   "source_text": {
+    "author": "William Howard Taft",
+    "author_died": 1930,
+    "title": "Inaugural Address",
+    "first_published": 1909,
+    "edition": "NLTK inaugural corpus",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip",
+    "excerpt": "verbatim"
+   },
+   "distractor_traps": {
+    "A": "det",
+    "C": "unsup",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-CAS2-0307",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Craft and Structure",
+   "skill_id": "RW-CAS-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best states the main purpose of the text?",
+   "correct_answer": "D",
+   "explanation": "The speaker cites the 'beneficial results' of recent conferences, counts even failures as an advance over war, and says 'I am strongly in favor of continuation of this policy.'",
+   "options": [
+    "A) To argue that international conferences have mostly ended in failure",
+    "B) To describe one conference in detail and the agreement it produced",
+    "C) To warn that the nation should avoid all contact with other nations",
+    "D) To express support for continuing to settle world affairs through conferences"
+   ],
+   "distractor_rationales": {
+    "A": "Reverses a relationship stated in the text.",
+    "B": "Too broad or too narrow for the text.",
+    "C": "Means the opposite of what the context requires."
+   },
+   "provenance": "licensed_open",
+   "copyright_declaration": "Quoted text: Calvin Coolidge, Inaugural Address (1925), a US government work given in 1925 or earlier, public domain (https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip). Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The following text is from Calvin Coolidge's inaugural address as president of the United States, given in 1925.\n\nIf we are to judge by past experience, there is much to be hoped for in international relations from frequent conferences and consultations. We have before us the beneficial results of the Washington conference and the various consultations recently held upon European affairs, some of which were in response to our suggestions and in some of which we were active participants. Even the failures can not but be accounted useful and an immeasurable advance over threatened or actual warfare. I am strongly in favor of continuation of this policy, whenever conditions are such that there is even a promise that practical and favorable results might be secured.",
+   "license_source": "public-domain-us-addresses",
+   "source_text": {
+    "author": "Calvin Coolidge",
+    "author_died": 1933,
+    "title": "Inaugural Address",
+    "first_published": 1925,
+    "edition": "NLTK inaugural corpus",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip",
+    "excerpt": "verbatim"
+   },
+   "distractor_traps": {
+    "A": "rev",
+    "B": "scope",
+    "C": "opp"
+   }
   }
  ]
 }

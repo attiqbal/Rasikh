@@ -15008,6 +15008,363 @@
     "C": "misread",
     "D": "misread"
    }
+  },
+  {
+   "question_id": "EX-RW-IAI1-0301",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-01",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best states the main idea of the text?",
+   "correct_answer": "A",
+   "explanation": "The text praises the founders for setting aside a confederacy 'too weak' for the republic and creating a Union 'founded directly upon the will of the people'.",
+   "options": [
+    "A) The founders replaced a weak union of states with a stronger one based on the will of the people.",
+    "B) The founders kept the original union of states because it served the republic well.",
+    "C) The founders tried self-government briefly before choosing a different system.",
+    "D) The love of liberty mattered more to the founders than common sense did."
+   ],
+   "distractor_rationales": {
+    "B": "Reverses a relationship stated in the text.",
+    "C": "Overstates what the text supports.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "licensed_open",
+   "copyright_declaration": "Quoted text: James A. Garfield, Inaugural Address (1881), a US government work given in 1925 or earlier, public domain (https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip). Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The following text is from James A. Garfield's inaugural address as president of the United States, given in 1881.\n\nWe can not overestimate the fervent love of liberty, the intelligent courage, and the sum of common sense with which our fathers made the great experiment of self-government. When they found, after a short trial, that the confederacy of States, was too weak to meet the necessities of a vigorous and expanding republic, they boldly set it aside, and in its stead established a National Union, founded directly upon the will of the people, endowed with full power of self-preservation and ample authority for the accomplishment of its great object.",
+   "license_source": "public-domain-us-addresses",
+   "source_text": {
+    "author": "James A. Garfield",
+    "author_died": 1881,
+    "title": "Inaugural Address",
+    "first_published": 1881,
+    "edition": "NLTK inaugural corpus",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip",
+    "excerpt": "verbatim"
+   },
+   "distractor_traps": {
+    "B": "rev",
+    "C": "ovr",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI1-0302",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best states the main idea of the text?",
+   "correct_answer": "A",
+   "explanation": "Supreme authority passes only to 'the coming generation of voters'; if they are ignorant or corrupt, 'the fall of the Republic will be certain'.",
+   "options": [
+    "A) The republic's survival depends on whether the next generation of voters is wise and honest.",
+    "B) Voters have less power than the constitutions they create and change.",
+    "C) The current generation of voters has been corrupted by vice and ignorance.",
+    "D) Constitutions should be changed only by the next generation of voters."
+   ],
+   "distractor_rationales": {
+    "B": "Reverses a relationship stated in the text.",
+    "C": "Not supported by anything stated in the text.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "licensed_open",
+   "copyright_declaration": "Quoted text: James A. Garfield, Inaugural Address (1881), a US government work given in 1925 or earlier, public domain (https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip). Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The following text is from James A. Garfield's inaugural address as president of the United States, given in 1881.\n\nThe voters of the Union, who make and unmake constitutions, and upon whose will hang the destinies of our governments, can transmit their supreme authority to no successors save the coming generation of voters, who are the sole heirs of sovereign power. If that generation comes to its inheritance blinded by ignorance and corrupted by vice, the fall of the Republic will be certain and remediless.",
+   "license_source": "public-domain-us-addresses",
+   "source_text": {
+    "author": "James A. Garfield",
+    "author_died": 1881,
+    "title": "Inaugural Address",
+    "first_published": 1881,
+    "edition": "NLTK inaugural corpus",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip",
+    "excerpt": "verbatim"
+   },
+   "distractor_traps": {
+    "B": "rev",
+    "C": "unsup",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI1-0303",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-01",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best states the main idea of the text?",
+   "correct_answer": "D",
+   "explanation": "The 'most important problem' is 'not to secure new advantages but to maintain those which we already possess', and the system 'need[s] constant effort'.",
+   "options": [
+    "A) The nation's chief task is to gain advantages it does not yet have.",
+    "B) The nation's system of government no longer needs much protection.",
+    "C) The nation should give its states more power than the national government.",
+    "D) The nation's chief task is to protect the system of government it already has."
+   ],
+   "distractor_rationales": {
+    "A": "Reverses a relationship stated in the text.",
+    "B": "Means the opposite of what the context requires.",
+    "C": "Not supported by anything stated in the text."
+   },
+   "provenance": "licensed_open",
+   "copyright_declaration": "Quoted text: Calvin Coolidge, Inaugural Address (1925), a US government work given in 1925 or earlier, public domain (https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip). Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The following text is from Calvin Coolidge's inaugural address as president of the United States, given in 1925.\n\nWe are not without our problems, but our most important problem is not to secure new advantages but to maintain those which we already possess. Our system of government made up of three separate and independent departments, our divided sovereignty composed of Nation and State, the matchless wisdom that is enshrined in our Constitution, all these need constant effort and tireless vigilance for their protection and support.",
+   "license_source": "public-domain-us-addresses",
+   "source_text": {
+    "author": "Calvin Coolidge",
+    "author_died": 1933,
+    "title": "Inaugural Address",
+    "first_published": 1925,
+    "edition": "NLTK inaugural corpus",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip",
+    "excerpt": "verbatim"
+   },
+   "distractor_traps": {
+    "A": "rev",
+    "B": "opp",
+    "C": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI1-0304",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best states the main idea of the text?",
+   "correct_answer": "A",
+   "explanation": "The speaker says the nation will 'square every process of our national life again with the standards' set 'at the beginning': 'a work of restoration'.",
+   "options": [
+    "A) The nation has decided to bring its life back in line with its founding ideals.",
+    "B) The nation should set new standards to replace those of its founders.",
+    "C) The nation has never lived up to any of its original standards.",
+    "D) The nation must act quickly before it has time for second thoughts."
+   ],
+   "distractor_rationales": {
+    "B": "Reverses a relationship stated in the text.",
+    "C": "Overstates what the text supports.",
+    "D": "Means the opposite of what the context requires."
+   },
+   "provenance": "licensed_open",
+   "copyright_declaration": "Quoted text: Woodrow Wilson, First Inaugural Address (1913), a US government work given in 1925 or earlier, public domain (https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip). Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The following text is from Woodrow Wilson's first inaugural address as president of the United States, given in 1913.\n\nWe have come now to the sober second thought. The scales of heedlessness have fallen from our eyes. We have made up our minds to square every process of our national life again with the standards we so proudly set up at the beginning and have always carried at our hearts. Our work is a work of restoration.",
+   "license_source": "public-domain-us-addresses",
+   "source_text": {
+    "author": "Woodrow Wilson",
+    "author_died": 1924,
+    "title": "First Inaugural Address",
+    "first_published": 1913,
+    "edition": "NLTK inaugural corpus",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip",
+    "excerpt": "verbatim"
+   },
+   "distractor_traps": {
+    "B": "rev",
+    "C": "ovr",
+    "D": "opp"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI1-0305",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-01",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best states the main idea of the text?",
+   "correct_answer": "A",
+   "explanation": "The ceremony 'adds little' to his 'solemn sense of responsibility', and nothing is needed to strengthen his 'resolution' to promote the people's 'welfare'.",
+   "options": [
+    "A) The speaker feels a deep duty to the people and is resolved to work for their good.",
+    "B) The speaker thinks the ceremony matters more than the duties that follow it.",
+    "C) The speaker doubts that he has the ability to serve the people well.",
+    "D) The speaker expects that some groups of people will be harmed by his acts."
+   ],
+   "distractor_rationales": {
+    "B": "Reverses a relationship stated in the text.",
+    "C": "Overstates what the text supports.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "licensed_open",
+   "copyright_declaration": "Quoted text: Grover Cleveland, First Inaugural Address (1885), a US government work given in 1925 or earlier, public domain (https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip). Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The following text is from Grover Cleveland's first inaugural address as president of the United States, given in 1885.\n\nThis impressive ceremony adds little to the solemn sense of responsibility with which I contemplate the duty I owe to all the people of the land. Nothing can relieve me from anxiety lest by any act of mine their interests may suffer, and nothing is needed to strengthen my resolution to engage every faculty and effort in the promotion of their welfare.",
+   "license_source": "public-domain-us-addresses",
+   "source_text": {
+    "author": "Grover Cleveland",
+    "author_died": 1908,
+    "title": "First Inaugural Address",
+    "first_published": 1885,
+    "edition": "NLTK inaugural corpus",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip",
+    "excerpt": "verbatim"
+   },
+   "distractor_traps": {
+    "B": "rev",
+    "C": "ovr",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI1-0306",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best states the main idea of the text?",
+   "correct_answer": "C",
+   "explanation": "The choice was made 'amid the din of party strife', yet it 'demonstrated anew the strength and safety of a government by the people'.",
+   "options": [
+    "A) The election was decided quietly, without much conflict between parties.",
+    "B) The democratic principle has needed more defense each year than before.",
+    "C) A bitter election still proved that government by the people works.",
+    "D) Party strife has weakened the people's trust in government by the people."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "B": "Reverses a relationship stated in the text.",
+    "D": "Reverses a relationship stated in the text."
+   },
+   "provenance": "licensed_open",
+   "copyright_declaration": "Quoted text: Grover Cleveland, First Inaugural Address (1885), a US government work given in 1925 or earlier, public domain (https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip). Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The following text is from Grover Cleveland's first inaugural address as president of the United States, given in 1885.\n\nAmid the din of party strife the people's choice was made, but its attendant circumstances have demonstrated anew the strength and safety of a government by the people. In each succeeding year it more clearly appears that our democratic principle needs no apology, and that in its fearless and faithful application is to be found the surest guaranty of good government.",
+   "license_source": "public-domain-us-addresses",
+   "source_text": {
+    "author": "Grover Cleveland",
+    "author_died": 1908,
+    "title": "First Inaugural Address",
+    "first_published": 1885,
+    "edition": "NLTK inaugural corpus",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip",
+    "excerpt": "verbatim"
+   },
+   "distractor_traps": {
+    "A": "opp",
+    "B": "rev",
+    "D": "rev"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI1-0307",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best states the main idea of the text?",
+   "correct_answer": "D",
+   "explanation": "The speaker asks listeners to 'renew the pledge of our devotion to the Constitution', which has 'borne the hopes' of the people through prosperity, peace, foreign conflict and domestic strife.",
+   "options": [
+    "A) The Constitution was written to guide the nation only through times of peace.",
+    "B) The founders' prayers matter more than the Constitution they wrote.",
+    "C) The Constitution has not yet been tested by foreign or domestic conflict.",
+    "D) The Constitution has guided the people through good and bad times alike."
+   ],
+   "distractor_rationales": {
+    "A": "Too broad or too narrow for the text.",
+    "B": "Not supported by anything stated in the text.",
+    "C": "Means the opposite of what the context requires."
+   },
+   "provenance": "licensed_open",
+   "copyright_declaration": "Quoted text: Grover Cleveland, First Inaugural Address (1885), a US government work given in 1925 or earlier, public domain (https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip). Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The following text is from Grover Cleveland's first inaugural address as president of the United States, given in 1885.\n\nOn this auspicious occasion we may well renew the pledge of our devotion to the Constitution, which, launched by the founders of the Republic and consecrated by their prayers and patriotic devotion, has for almost a century borne the hopes and the aspirations of a great people through prosperity and peace and through the shock of foreign conflicts and the perils of domestic strife and vicissitudes.",
+   "license_source": "public-domain-us-addresses",
+   "source_text": {
+    "author": "Grover Cleveland",
+    "author_died": 1908,
+    "title": "First Inaugural Address",
+    "first_published": 1885,
+    "edition": "NLTK inaugural corpus",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip",
+    "excerpt": "verbatim"
+   },
+   "distractor_traps": {
+    "A": "scope",
+    "B": "unsup",
+    "C": "opp"
+   }
   }
  ]
 }

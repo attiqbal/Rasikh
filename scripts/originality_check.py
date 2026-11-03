@@ -16,6 +16,7 @@ STANDARD_PROMPTS = [
     r"which choice completes the text with the most logical transition",
     r"which choice completes the text so that it conforms to the conventions of standard english",
     r"which choice most logically completes the text",
+    r'as used in the text, what does the word "?[a-z]+"? most nearly mean',
     r"which choice most effectively uses data from the table to support the claim",
     r"which choice most effectively uses data from the table to (complete the statement|evaluate the student's claim|support the coach's claim)",
     r"which choice most effectively uses data from the (table|graph) to (support|weaken) [^?]*'s (hypothesis|claim)",
