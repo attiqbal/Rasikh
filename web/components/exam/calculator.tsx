@@ -34,7 +34,7 @@ export function Calculator({ onClose }: { onClose: () => void }) {
   return (
     <section
       aria-label="Calculator"
-      className="fixed inset-x-2 bottom-20 top-24 z-30 flex flex-col rounded-lg border border-border bg-card shadow-xl sm:inset-x-auto sm:right-4 sm:w-[420px]"
+      className="fixed inset-x-2 bottom-20 top-24 z-30 flex flex-col rounded-lg border border-border bg-card sm:inset-x-auto sm:right-4 sm:w-[420px]"
     >
       <div className="flex items-center justify-between border-b border-border px-4 py-2">
         <h2 className="font-semibold">Calculator</h2>

@@ -30,7 +30,7 @@ function Day({ id, day, label, onToggle }: { id: string; day: PlanDay; label: st
   return (
     <Card className="flex flex-col gap-3">
       <div className="flex items-baseline justify-between gap-2">
-        <h2 className="font-display text-xl font-bold">{label}</h2>
+        <h2 className="font-display text-xl font-normal">{label}</h2>
         <span className="text-sm text-muted-foreground">Day {day.day} · about {day.minutes} min</span>
       </div>
       {day.tasks.length === 0 && <p className="text-muted-foreground">Rest day. See you tomorrow.</p>}
@@ -111,7 +111,7 @@ export default function StudyPlan({ params }: { params: Promise<{ id: string }> 
   if (!state.enrolled) {
     return (
       <div className="flex flex-col gap-5">
-        <h1 className="font-display text-3xl font-bold">Study plans</h1>
+        <h1 className="font-display text-3xl font-light">Study plans</h1>
         <p className="text-muted-foreground">
           A day-by-day course built from our lessons, practice, flashcards and full mocks. Every
           resource stays free; a plan puts them in the right order and keeps you on track.
@@ -120,7 +120,7 @@ export default function StudyPlan({ params }: { params: Promise<{ id: string }> 
         {plans.length === 0 && <Card>Study plans are being reviewed and will appear here soon.</Card>}
         {plans.map((p) => (
           <Card key={p.plan_id} className="flex flex-col gap-2">
-            <h2 className="font-display text-xl font-bold">
+            <h2 className="font-display text-xl font-normal">
               {p.title}
               {p.unreviewed && <span className="ml-2 text-xs font-normal text-muted-foreground">draft</span>}
             </h2>
@@ -138,7 +138,7 @@ export default function StudyPlan({ params }: { params: Promise<{ id: string }> 
 
   return (
     <div className="flex flex-col gap-5">
-      <h1 className="font-display text-3xl font-bold">{state.title}</h1>
+      <h1 className="font-display text-3xl font-light">{state.title}</h1>
       <ErrorNote message={error ?? state.error ?? null} />
       {!state.error && (
         <>

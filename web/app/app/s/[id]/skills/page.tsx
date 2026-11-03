@@ -7,7 +7,7 @@ import { Card, ErrorNote } from "@/components/ui";
 
 const LEVELS: Record<SkillLevel, { label: string; fill: number; stroke: string }> = {
   not_started: { label: "Not started", fill: 0, stroke: "stroke-muted" },
-  building: { label: "Building", fill: 1, stroke: "stroke-energy" },
+  building: { label: "Building", fill: 1, stroke: "stroke-muted-foreground" },
   solid: { label: "Solid", fill: 2, stroke: "stroke-primary" },
   mastered: { label: "Mastered", fill: 3, stroke: "stroke-success" },
 };
@@ -45,13 +45,13 @@ export default function Skills({ params }: { params: Promise<{ id: string }> }) 
   const names = { reading_writing: "Reading and Writing", math: "Math" };
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="font-display text-3xl font-bold">Skill map</h1>
+      <h1 className="font-display text-3xl font-light">Skill map</h1>
       <ErrorNote message={error} />
       {focus && (
         <Card className="flex items-center justify-between gap-3 border-primary">
           <div>
             <p className="text-sm font-semibold text-primary">Practise this next</p>
-            <p className="font-display text-xl font-bold">{focus.name}</p>
+            <p className="font-display text-xl font-normal">{focus.name}</p>
           </div>
           <button onClick={() => practise(focus)} disabled={busy !== null} className="min-h-11 rounded-md bg-primary px-5 font-semibold text-primary-foreground disabled:opacity-50">
             Start
@@ -64,7 +64,7 @@ export default function Skills({ params }: { params: Promise<{ id: string }> }) 
       </p>
       {sections.map((sec) => (
         <section key={sec} aria-label={names[sec]} className="flex flex-col gap-3">
-          <h2 className="font-display text-2xl font-bold">{names[sec]}</h2>
+          <h2 className="font-display text-2xl font-light">{names[sec]}</h2>
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {map.skills.filter((s) => s.section === sec).map((s) => {
               const lv = LEVELS[s.level];
@@ -76,7 +76,7 @@ export default function Skills({ params }: { params: Promise<{ id: string }> }) 
                     aria-label={`${s.name}: ${lv.label}. Practise this skill.`}
                     className="flex h-full w-full flex-col items-center gap-2 rounded-lg border border-border bg-card p-3 text-center"
                   >
-                    <Ring value={lv.fill} max={3} size={64} thickness={8} stroke={lv.stroke}>
+                    <Ring value={lv.fill} max={3} size={64} thickness={6} stroke={lv.stroke}>
                       <span className="text-xs font-semibold tabular-nums">{s.answered}</span>
                     </Ring>
                     <span className="text-sm font-semibold leading-tight">{s.name}</span>

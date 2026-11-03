@@ -3,13 +3,13 @@
 export function Bar({ value, max, label }: { value: number; max: number; label: string }) {
   const pct = max ? Math.round((value / max) * 100) : 0;
   return (
-    <div role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={max} aria-valuenow={value} className="h-2 w-full overflow-hidden rounded-full bg-muted">
+    <div role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={max} aria-valuenow={value} className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
       <div className="h-full rounded-full bg-primary transition-[width] duration-300" style={{ width: `${pct}%` }} />
     </div>
   );
 }
 
-export function Ring({ value, max, size = 120, stroke = "stroke-primary", thickness = 12, children }: { value: number; max: number; size?: number; stroke?: string; thickness?: number; children?: React.ReactNode }) {
+export function Ring({ value, max, size = 120, stroke = "stroke-primary", thickness = 8, children }: { value: number; max: number; size?: number; stroke?: string; thickness?: number; children?: React.ReactNode }) {
   const r = (size - thickness - 2) / 2;
   const c = 2 * Math.PI * r;
   const frac = max ? Math.min(1, value / max) : 0;

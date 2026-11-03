@@ -54,7 +54,7 @@ export default function LessonPlayer({ params }: { params: Promise<{ id: string;
     return (
       <div className="flex flex-col items-center gap-5 text-center">
         <CheckCircle2 aria-hidden className="size-16 animate-pop text-success" />
-        <h1 className="font-display text-3xl font-bold">Lesson done</h1>
+        <h1 className="font-display text-3xl font-light">Lesson done</h1>
         <p>{lesson.title}</p>
         <a href={`/app/s/${id}/skills`} className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-5 font-semibold text-primary-foreground">
           Practise this skill
@@ -106,7 +106,7 @@ function Reading({ block, onReady }: { block: LessonBlock; onReady: (v: boolean)
   useEffect(() => onReady(true), [onReady]);
   return (
     <Card className="animate-rise flex flex-col gap-3">
-      {block.title && <h1 className="font-display text-2xl font-bold">{block.title}</h1>}
+      {block.title && <h1 className="font-display text-2xl font-light">{block.title}</h1>}
       {block.body?.split("\n\n").map((p, i) => (
         <p key={i} className="text-lg leading-relaxed">{p}</p>
       ))}
@@ -126,7 +126,7 @@ function Worked({ block, onReady }: { block: LessonBlock; onReady: (v: boolean) 
   useEffect(() => onReady(finished), [finished, onReady]);
   return (
     <Card className="flex flex-col gap-3">
-      {block.title && <h1 className="font-display text-2xl font-bold">{block.title}</h1>}
+      {block.title && <h1 className="font-display text-2xl font-light">{block.title}</h1>}
       <p className="whitespace-pre-wrap rounded-md bg-muted p-4 text-lg leading-relaxed">{block.problem}</p>
       {steps.slice(0, shown).map((s, i) => (
         <p key={i} className="animate-rise text-lg leading-relaxed"><span className="font-semibold">Step {i + 1}. </span>{s}</p>
@@ -181,7 +181,7 @@ function Checkpoint({ block, skillId, studentId, onReady }: { block: LessonBlock
 
   return (
     <div className="flex flex-col gap-4">
-      {block.title && <h1 className="font-display text-2xl font-bold">{block.title}</h1>}
+      {block.title && <h1 className="font-display text-2xl font-light">{block.title}</h1>}
       {block.prompt && <p className="text-muted-foreground">{block.prompt}</p>}
       <ErrorNote message={error} />
       {!item && !error && <p>Finding a question…</p>}
@@ -204,7 +204,7 @@ function Checkpoint({ block, skillId, studentId, onReady }: { block: LessonBlock
           )}
           {item.answered && (
             <Card className="animate-rise flex flex-col gap-2">
-              <p className="flex items-center gap-2 font-display text-xl font-bold" role="status">
+              <p className="flex items-center gap-2 font-display text-xl font-normal" role="status">
                 {item.correct ? (
                   <><CheckCircle2 aria-hidden className="animate-pop text-success" /> Correct</>
                 ) : (

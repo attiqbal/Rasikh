@@ -28,7 +28,7 @@ export default function TrapLibrary() {
   const families = Array.from(new Set(shown.filter((t) => t.kind === "trap").map((t) => t.family_name)));
   return (
     <div className="flex flex-col gap-5">
-      <h1 className="font-display text-3xl font-bold">Traps and pitfalls</h1>
+      <h1 className="font-display text-3xl font-light">Traps and pitfalls</h1>
       <p className="text-muted-foreground">
         Every wrong answer on the SAT is built to catch a particular mistake. Learn the traps,
         and you can see them coming.
@@ -54,14 +54,14 @@ export default function TrapLibrary() {
             <a href={`/app/traps/${routine.code}`} className="block">
               <Card className="border-primary">
                 <p className="text-sm font-semibold text-primary">Start here</p>
-                <p className="font-display text-xl font-bold">{routine.name}</p>
+                <p className="font-display text-xl font-normal">{routine.name}</p>
                 <p className="text-sm text-muted-foreground">{routine.one_liner}</p>
               </Card>
             </a>
           )}
           {families.map((family) => (
             <section key={family} className="flex flex-col gap-2">
-              <h2 className="font-display text-xl font-bold">{family}</h2>
+              <h2 className="font-display text-xl font-normal">{family}</h2>
               <ul className="flex flex-col gap-2">
                 {shown
                   .filter((t) => t.kind === "trap" && t.family_name === family)

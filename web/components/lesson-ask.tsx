@@ -80,7 +80,7 @@ export function LessonAsk({
         onChange={(e) => setMsg(e.target.value)}
         onKeyDown={(e) => { if (e.key === "Enter") void send(); }}
         placeholder="What part is confusing?"
-        className="min-h-11 rounded-sm border border-border bg-card px-3"
+        className="min-h-11 rounded-sm border border-border bg-background px-3 text-heading"
       />
       <Button onClick={send} disabled={busy || !msg.trim()}>{busy ? "Thinking…" : "Ask"}</Button>
       <p className="text-xs text-muted-foreground">

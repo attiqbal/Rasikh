@@ -13,7 +13,7 @@ export function DraftNote({ what = "page" }: { what?: string }) {
 export function SafetyCard({ card, intro }: { card: TrapCard; intro?: string }) {
   return (
     <div className="flex flex-col gap-2 rounded-md border-2 border-primary/40 bg-muted p-4">
-      <p className="flex items-center gap-2 font-display text-lg font-bold">
+      <p className="flex items-center gap-2 font-display text-lg font-normal">
         <ShieldCheck aria-hidden className="size-5 text-primary" />
         {intro ?? "Trap"}: {card.name}
       </p>

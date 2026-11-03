@@ -92,7 +92,7 @@ export function TutorPanel({
           maxLength={600}
           onChange={(e) => setMsg(e.target.value)}
           placeholder="What part is confusing?"
-          className="min-h-11 rounded-sm border border-border bg-card px-3"
+          className="min-h-11 rounded-sm border border-border bg-background px-3 text-heading"
         />
       )}
       <Button onClick={() => ask(msg)} disabled={busy || (!answered && level > 3)}>

@@ -61,15 +61,15 @@ export default function StudentHome({ params }: { params: Promise<{ id: string }
 
   return (
     <div className="flex flex-col gap-5">
-      <h1 className="font-display text-3xl font-bold">{student.nickname}</h1>
+      <h1 className="font-display text-3xl font-light">{student.nickname}</h1>
       <ErrorNote message={error} />
       <DailyCard studentId={id} />
       <Card className="flex flex-col gap-4">
-        <h2 className="font-display text-xl font-bold">Practice</h2>
+        <h2 className="font-display text-xl font-normal">Practice</h2>
         <p className="text-sm text-muted-foreground">Short sets with an explanation after each answer.</p>
         <label className="block">
           <span className="mb-1 block text-sm font-medium">Section</span>
-          <select className="min-h-11 w-full rounded-sm border border-border bg-card px-3" value={section} onChange={(e) => setSection(e.target.value)}>
+          <select className="min-h-11 w-full rounded-sm border border-border bg-background px-3 text-heading" value={section} onChange={(e) => setSection(e.target.value)}>
             {SKILL_OPTIONS.map((o) => (
               <option key={o.value} value={o.value}>{o.label}</option>
             ))}
@@ -77,7 +77,7 @@ export default function StudentHome({ params }: { params: Promise<{ id: string }
         </label>
         <label className="block">
           <span className="mb-1 block text-sm font-medium">Questions</span>
-          <select className="min-h-11 w-full rounded-sm border border-border bg-card px-3" value={count} onChange={(e) => setCount(Number(e.target.value))}>
+          <select className="min-h-11 w-full rounded-sm border border-border bg-background px-3 text-heading" value={count} onChange={(e) => setCount(Number(e.target.value))}>
             {[5, 10, 15, 20].map((n) => (
               <option key={n} value={n}>{n}</option>
             ))}
@@ -86,7 +86,7 @@ export default function StudentHome({ params }: { params: Promise<{ id: string }
         <Button onClick={startPractice} disabled={busy}>Start practice</Button>
       </Card>
       <Card className="flex flex-col gap-3">
-        <h2 className="font-display text-xl font-bold">Full mock exam</h2>
+        <h2 className="font-display text-xl font-normal">Full mock exam</h2>
         <p className="text-sm text-muted-foreground">
           About 2 hours 15 minutes with a 10-minute break. Best on a laptop or tablet. The clock
           is kept by our server and keeps running if you close the tab.
@@ -98,7 +98,7 @@ export default function StudentHome({ params }: { params: Promise<{ id: string }
         <p className="text-sm text-muted-foreground">Examutor simulation; not an official SAT score.</p>
       </Card>
       <Card className="flex flex-col gap-3">
-        <h2 className="font-display text-xl font-bold">Study plan</h2>
+        <h2 className="font-display text-xl font-normal">Study plan</h2>
         <p className="text-sm text-muted-foreground">
           Sprint (30 days), Prep (3 months) or Mastery (6 months): a course that tells you exactly what to do each day.
         </p>
@@ -107,7 +107,7 @@ export default function StudentHome({ params }: { params: Promise<{ id: string }
         </a>
       </Card>
       <Card className="flex flex-col gap-3">
-        <h2 className="font-display text-xl font-bold">Lessons</h2>
+        <h2 className="font-display text-xl font-normal">Lessons</h2>
         <p className="text-sm text-muted-foreground">
           Short lessons with worked examples and a real question to try along the way.
         </p>
@@ -116,7 +116,7 @@ export default function StudentHome({ params }: { params: Promise<{ id: string }
         </a>
       </Card>
       <Card className="flex flex-col gap-3">
-        <h2 className="font-display text-xl font-bold">Skill map</h2>
+        <h2 className="font-display text-xl font-normal">Skill map</h2>
         <p className="text-sm text-muted-foreground">
           See which skills are solid and which need work, then practise one in a tap.
         </p>
@@ -125,7 +125,7 @@ export default function StudentHome({ params }: { params: Promise<{ id: string }
         </a>
       </Card>
       <Card className="flex flex-col gap-3">
-        <h2 className="font-display text-xl font-bold">Traps and pitfalls</h2>
+        <h2 className="font-display text-xl font-normal">Traps and pitfalls</h2>
         <p className="text-sm text-muted-foreground">
           See which tricky answers catch {student.nickname} most, learn the check for each, and
           play Spot the trap.
@@ -135,7 +135,7 @@ export default function StudentHome({ params }: { params: Promise<{ id: string }
         </a>
       </Card>
       <Card className="flex flex-col gap-3">
-        <h2 className="font-display text-xl font-bold">Flashcards</h2>
+        <h2 className="font-display text-xl font-normal">Flashcards</h2>
         <p className="text-sm text-muted-foreground">
           Questions {student.nickname} missed, spaced out so they stick.
         </p>
@@ -144,7 +144,7 @@ export default function StudentHome({ params }: { params: Promise<{ id: string }
         </a>
       </Card>
       <Card className="flex flex-col gap-3">
-        <h2 className="font-display text-xl font-bold">AI tutor</h2>
+        <h2 className="font-display text-xl font-normal">AI tutor</h2>
         <p className="text-sm text-muted-foreground">
           A separate choice for the parent or guardian. When on, {student.nickname} can ask for
           hints and explanations on practice questions. It is never available during a mock

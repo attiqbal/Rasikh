@@ -268,7 +268,7 @@ function Module({ id, state, serverNow, online, pending, onState, onQueued }: {
         )}
         {view === "review" && (
           <div className="flex flex-col gap-4">
-            <h1 className="font-display text-2xl font-bold">Review your answers</h1>
+            <h1 className="font-display text-2xl font-light">Review your answers</h1>
             <p>{answered} of {questions.length} answered. You cannot come back to this module after you finish it.</p>
             <Grid questions={questions} current={-1} onPick={go} />
             {!confirm ? (

@@ -26,8 +26,8 @@ export function useProgress(studentId: string) {
 
 export function StreakChip({ n }: { n: number }) {
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-energy px-3 py-1 text-sm font-semibold text-energy-foreground">
-      <Flame aria-hidden className="size-4" />
+    <span className="eyebrow inline-flex w-fit items-center gap-1.5 rounded-xs border border-energy px-2.5 py-1.5 text-energy">
+      <Flame aria-hidden className="size-4" strokeWidth={1.5} />
       {n} day{n === 1 ? "" : "s"}
     </span>
   );
@@ -70,7 +70,7 @@ export function DailyCard({ studentId }: { studentId: string }) {
           {p.streak.best > p.streak.current && <p className="text-xs text-muted-foreground">Best: {p.streak.best} days</p>}
         </div>
         <Ring value={p.today.answered} max={p.today.goal} size={96}>
-          <p className="font-display text-xl font-bold tabular-nums">{Math.min(p.today.answered, p.today.goal)}/{p.today.goal}</p>
+          <p className="font-display text-xl font-normal tabular-nums">{Math.min(p.today.answered, p.today.goal)}/{p.today.goal}</p>
           <p className="text-[11px] text-muted-foreground">today</p>
         </Ring>
       </div>
@@ -79,7 +79,7 @@ export function DailyCard({ studentId }: { studentId: string }) {
           <li key={d.date} className="flex flex-col items-center gap-1 text-xs text-muted-foreground">
             <span
               role="img"
-              className={`grid size-8 place-items-center rounded-full border-2 ${d.active ? "border-primary bg-primary text-primary-foreground" : "border-dashed border-border"}`}
+              className={`grid size-8 place-items-center rounded-full border ${d.active ? "border-primary bg-primary text-primary-foreground" : "border-dashed border-border"}`}
               aria-label={`${d.date}: ${d.active ? "practised" : "no practice"}`}
             >
               {d.active ? "✓" : ""}
@@ -89,7 +89,7 @@ export function DailyCard({ studentId }: { studentId: string }) {
         ))}
       </ul>
       <ErrorNote message={error} />
-      <Button onClick={daily} disabled={busy} variant={done ? "ghost" : "accent"}>
+      <Button onClick={daily} disabled={busy} variant={done ? "ghost" : "primary"}>
         {done ? "Goal reached. Do today's Daily 10 again" : "Start today's Daily 10"}
       </Button>
     </Card>
