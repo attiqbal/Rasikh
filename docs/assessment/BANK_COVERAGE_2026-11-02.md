@@ -1,0 +1,87 @@
+# Question bank coverage against the study plans (2026-11-02)
+
+Status: audit and top-up plan. Counts are draft items (none are human-reviewed). Written for the paid study plans proposal (`docs/product/STUDY_PLANS.md`, PR #50), which says Reading and Writing is thin in places.
+
+## 1. How much one Mastery student uses
+
+The 6-month Mastery plan schedules about 2,000 to 2,500 practice questions, 5 mocks and 8 domain quizzes. A student should not meet the same item twice, except deliberate "twin" retries after a miss. The estimate per skill:
+
+- **Learn phase floor: 50 items per skill.** Each skill gets checkpoint (5), two exercise sets (about 15 each), trap drill (5) and an end-of-skill quiz (about 8), plus a few for test-out checkpoints.
+- **Quiz hold-back: 4 per skill**, kept out of practice so the weekly quiz measures and does not repeat.
+- **Mixed practice and mocks by official share.** Of about 1,125 practice items per section, what is left after the floor is spread by each skill's share of the real test (from `content/sat/blueprint/official_profile.json` for R&W, domain weights for Math). Five mocks add 5 x 54 items per section, by the same shares.
+
+This is one student. Different students may overlap, so the targets are a minimum, not a ceiling. Mock forms do not yet exclude items a student has seen in practice; the planner should do that once plans are built.
+
+## 2. Counts and gaps (draft items, after batches 1 and 2 below)
+
+"Hard" = author difficulty 6 or 7 on the 1 to 7 band scale.
+
+| Skill | Name | Items | Hard | Mastery needs | Gap |
+| --- | --- | ---: | ---: | ---: | ---: |
+| RW-CAS-01 | Words in context | 86 | 0 | 178 | 92 |
+| RW-CAS-02 | Text structure and purpose | 71 | 19 | 142 | 71 |
+| RW-CAS-03 | Cross-text connections | 64 | 17 | 68 | 4 |
+| RW-EOI-01 | Transitions | 95 | 4 | 152 | 57 |
+| RW-EOI-02 | Rhetorical synthesis | 77 | 25 | 152 | 75 |
+| RW-IAI-01 | Central ideas and details | 39 | 6 | 104 | 65 |
+| RW-IAI-02 | Command of evidence: textual | 65 | 21 | 113 | 48 |
+| RW-IAI-03 | Command of evidence: quantitative | 52 | 5 | 105 | 53 |
+| RW-IAI-04 | Inferences | 47 | 9 | 111 | 64 |
+| RW-SEC-01 | Boundaries | 80 | 1 | 157 | 77 |
+| RW-SEC-02 | Form, structure and sense | 89 | 4 | 157 | 68 |
+| MATH-ADV-01 | Equivalent expressions | 130 | 0 | 106 | 0 |
+| MATH-ADV-02 | Nonlinear equations and systems | 351 | 210 | 106 | 0 |
+| MATH-ADV-03 | Nonlinear functions | 213 | 46 | 106 | 0 |
+| MATH-ALG-01 | Linear equations in one variable | 91 | 0 | 85 | 0 |
+| MATH-ALG-02 | Linear equations in two variables | 90 | 0 | 85 | 0 |
+| MATH-ALG-03 | Linear functions | 114 | 0 | 85 | 0 |
+| MATH-ALG-04 | Systems of two linear equations | 71 | 0 | 85 | 14 |
+| MATH-ALG-05 | Linear inequalities | 60 | 20 | 85 | 25 |
+| MATH-GEO-01 | Area and volume | 100 | 20 | 71 | 0 |
+| MATH-GEO-02 | Lines, angles and triangles | 90 | 12 | 71 | 0 |
+| MATH-GEO-03 | Right triangles and trigonometry | 76 | 0 | 71 | 0 |
+| MATH-GEO-04 | Circles | 61 | 20 | 71 | 10 |
+| MATH-PSD-01 | Ratios, rates, proportions and units | 80 | 20 | 64 | 0 |
+| MATH-PSD-02 | Percentages | 87 | 20 | 64 | 0 |
+| MATH-PSD-03 | One-variable data | 85 | 0 | 64 | 0 |
+| MATH-PSD-04 | Two-variable data | 58 | 0 | 64 | 6 |
+| MATH-PSD-05 | Probability | 76 | 25 | 64 | 0 |
+| MATH-PSD-06 | Inference from samples, margin of error | 35 | 0 | 64 | 29 |
+| MATH-PSD-07 | Evaluating statistical claims | 35 | 0 | 64 | 29 |
+
+**Totals:** R&W needs about 674 more items; Math about 113.
+
+## 3. What this means
+
+1. **Every R&W skill is short for Mastery**, not only the four named in the plans doc. The whole R&W bank (about 680) is under half of what one Mastery student uses (about 1,440). Prep (1,300 to 1,600 questions in total, so about 750 R&W with 3 mocks) is close to what exists now.
+2. **Hard R&W items are scarce.** Words in context has none, Boundaries has 1. Module 2 "harder" practice in Mastery phase E needs them.
+3. **Math is deep but uneven.** Totals are fine except PSD-06, PSD-07, ALG-05, ALG-04, GEO-04 and PSD-04. Math items are parametric drills (`tier: drill`), and eight Math skills have no hard items.
+4. **Review is still the gate.** Every new item is a draft until it passes the blind solve and human review (`docs/assessment/REVIEW_WORKFLOW.md`).
+
+## 4. Sources
+
+- **Original writing** is the main source, as before.
+- **Public-domain literature (new, usable).** Short word-for-word excerpts and quotations from novels published 1811 to 1914 by authors who died before 1940 (Austen, Melville, Chesterton). The real test uses literary excerpts of this kind, so these make more authentic literary items. Registered as `public-domain-literature` in `content/sat/blueprint/source_register.json`. Each item records `provenance: licensed_open`, `license_source` and the work in `copyright_declaration`. Excerpts are checked word for word against the Gutenberg text when written. The quotations are public domain; the claims, stems, options and explanations are ours.
+- **Not used:** College Board PDFs (reference only, for skill coverage); the ebook PDFs in the project folder (rights unknown, decision D7); OpenSAT (provenance unconfirmed); other "free SAT" sites (all rights reserved). OpenStax is CC BY but its licence was not reachable from here to confirm, and Math does not need it yet.
+
+## 5. Top-up plan (a series of reviewable PRs, about 80 items each)
+
+| Batch | Skills | Items | Status |
+| --- | --- | ---: | --- |
+| 1 | Textual evidence (+40: 10 literary quotation, 30 finding incl. 10 "weaken"), Text structure and purpose (+40: 13 literary excerpt, 27 informational) | 80 | this PR |
+| 2 | Rhetorical synthesis (+41), Cross-text connections (+40) | 81 | this PR |
+| 3 | Central ideas (+40, literary heavy), Inferences (+40) | 80 | |
+| 4 | Words in context (+40, half hard), Boundaries and Form (+40, hard) | 80 | |
+| 5 | Quantitative evidence (+40, generated tables with predicate-checked keys), Transitions (+40) | 80 | |
+| 6 | Math: PSD-06, PSD-07 (+30 each), ALG-05 (+25), ALG-04, GEO-04, PSD-04 top-ups, hard bands for ALG-01 to 04 | about 120 | |
+| 7+ | Second pass on R&W to reach the Mastery targets | about 350 | |
+
+Batches 1 to 6 bring Sprint and Prep to full coverage with headroom and halve the Mastery gap. Mastery needs batch 7 as well (decision D8 already puts Mastery last).
+
+## 6. Checks each batch passes before its PR
+
+- `backend/tests/test_rw_candidate_bank.py`: structure, unique ids and stems, answer positions balanced, key not systematically longest, key never much longer than every distractor, reproducible generation, open-licence items name a usable registered source.
+- `scripts/originality_check.py` against the six College Board practice tests and the merged PDF: 0 shared 7-word runs (standard task wording ignored).
+- Public-domain excerpts: every quotation and excerpt found word for word in the source text.
+- Independent blind solve by a separate model with no key; disagreements fixed or explained in the PR.
+- Then the usual human review (and the ChatGPT solve and check packets, if you want that pass too).
