@@ -36,9 +36,10 @@ export function TabBar() {
               <a
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-h-12 min-w-16 flex-col items-center justify-center gap-0.5 rounded-md px-2 text-xs font-semibold ${active ? "text-primary" : "text-muted-foreground"}`}
+                className={`relative flex min-h-12 min-w-16 flex-col items-center justify-center gap-1 rounded-sm px-2 text-xs font-medium transition-colors ${active ? "text-primary" : "text-muted-foreground hover:text-heading"}`}
               >
-                <Icon aria-hidden className="size-5" />
+                {active && <span aria-hidden className="absolute -top-2 h-0.5 w-8 rounded-full bg-primary" />}
+                <Icon aria-hidden className="size-5" strokeWidth={1.5} />
                 {label}
               </a>
             </li>
@@ -47,7 +48,7 @@ export function TabBar() {
         <li>
           <button
             onClick={signOut}
-            className="flex min-h-12 min-w-16 flex-col items-center justify-center rounded-md px-2 text-xs font-semibold text-muted-foreground"
+            className="flex min-h-12 min-w-16 flex-col items-center justify-center rounded-sm px-2 text-xs font-medium text-muted-foreground hover:text-heading"
           >
             Sign out
           </button>

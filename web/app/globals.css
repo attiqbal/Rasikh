@@ -1,61 +1,55 @@
 @import "tailwindcss";
 
-/* Design tokens: see docs/product/DESIGN_SYSTEM.md section 4. Names follow shadcn/ui. */
+/*
+ * Design tokens: see docs/product/DESIGN_SYSTEM.md section 4 ("Night shift" direction, 2026-11-03).
+ * A dark carbon canvas, one sodium-yellow action colour, a lime-green keyword accent used once
+ * per screen at most, ultra-light display type, hairline borders and no shadows.
+ * Semantic names follow shadcn/ui so components read `bg-primary`, `text-muted-foreground`, etc.
+ */
 :root {
-  --background: #fafaf7;
-  --foreground: #0b0b10;
-  --card: #ffffff;
-  --card-foreground: #0b0b10;
-  --muted: #f0f0ea;
-  --muted-foreground: #5e5e6b;
-  --primary: #5b3df5;
-  --primary-foreground: #ffffff;
-  --accent: #c8f560;
-  --accent-foreground: #0b0b10;
-  --energy: #ff7a66;
-  --energy-foreground: #0b0b10;
-  --success: #047857;
-  --danger: #b91c1c;
-  --warning: #c2410c;
-  --border: #e7e7e0;
-  --ring: var(--primary);
-}
+  /* Raw palette. Use the semantic tokens below in components, not these. */
+  --color-sodium-yellow: #ffe900;
+  --color-lime-pulse: #00ff1a;
+  --color-carbon: #1f1d01;
+  --color-graphite: #282828;
+  --color-charcoal: #333333;
+  --color-slate: #7a7a7a; /* reference #707070 lifted so input borders reach 3:1 on graphite */
+  --color-frost: #d7d7d7;
+  --color-cloud: #f2f2f2;
+  --color-ash: #a3a3a3; /* reference #8d8d8d lifted: it is only 4.4:1 on graphite */
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --background: #0b0b10;
-    --foreground: #f7f7f2;
-    --card: #16161d;
-    --card-foreground: #f7f7f2;
-    --muted: #1f1f29;
-    --muted-foreground: #a1a1ae;
-    --primary: #a99bff;
-    --primary-foreground: #0b0b10;
-    --success: #34d399;
-    --danger: #fca5a5;
-    --warning: #fdba74;
-    --border: #26262f;
-  }
-}
-
-:root[data-theme="dark"] {
-  --background: #0b0b10;
-  --foreground: #f7f7f2;
-  --card: #16161d;
-  --card-foreground: #f7f7f2;
-  --muted: #1f1f29;
-  --muted-foreground: #a1a1ae;
-  --primary: #a99bff;
-  --primary-foreground: #0b0b10;
-  --success: #34d399;
-  --danger: #fca5a5;
-  --warning: #fdba74;
-  --border: #26262f;
+  color-scheme: dark;
+  --background: var(--color-carbon);
+  --foreground: var(--color-frost);
+  --heading: var(--color-cloud);
+  --card: var(--color-graphite);
+  --card-foreground: var(--color-frost);
+  --muted: var(--color-charcoal);
+  --muted-foreground: var(--color-ash);
+  /* The one filled action colour. Text on it is carbon: white on yellow is only 1.2:1. */
+  --primary: var(--color-sodium-yellow);
+  --primary-foreground: var(--color-carbon);
+  /* Highlights, tips and the reading highlighter: same yellow, rationed by usage. */
+  --accent: var(--color-sodium-yellow);
+  --accent-foreground: var(--color-carbon);
+  /* Streak flame. Kept as its own token so it can change without touching buttons. */
+  --energy: var(--color-sodium-yellow);
+  --energy-foreground: var(--color-carbon);
+  /* Editorial emphasis: one or two words per screen, never a fill. */
+  --pulse: var(--color-lime-pulse);
+  /* Answer states. Always paired with an icon and a word, never colour alone. */
+  --success: #4ade80;
+  --danger: #ff8578;
+  --warning: #ffb44d;
+  --border: var(--color-slate);
+  --hairline: #3d3d3d; /* quiet dividers inside cards */
+  --ring: var(--color-sodium-yellow);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-heading: var(--heading);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-muted: var(--muted);
@@ -66,19 +60,24 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-energy: var(--energy);
   --color-energy-foreground: var(--energy-foreground);
+  --color-pulse: var(--pulse);
   --color-success: var(--success);
   --color-danger: var(--danger);
   --color-warning: var(--warning);
   --color-border: var(--border);
+  --color-hairline: var(--hairline);
   --color-ring: var(--ring);
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-bricolage), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), var(--font-geist), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
+  /* 8 nav items and inputs, 16 buttons and cards, 24 large panels, 4 tags. */
+  --radius-xs: 4px;
   --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
+  --radius-md: 16px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
 }
 
 @layer base {
@@ -92,10 +91,36 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
+  h1,
+  h2,
+  h3 {
+    color: var(--heading);
+  }
+  /* Display type whispers: light weights, tight leading. */
+  .font-display {
+    letter-spacing: -0.01em;
+  }
   :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--primary);
+  }
+  ::selection {
+    background: var(--color-sodium-yellow);
+    color: var(--color-carbon);
+  }
+}
+
+/* Small uppercase mono label used above headings and on tags. */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 /* Celebrations and decorative motion switch off for users who ask for less motion. */

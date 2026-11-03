@@ -34,12 +34,12 @@ export default function Dashboard() {
 
   return (
     <div className="flex flex-col gap-5">
-      <h1 className="font-display text-3xl font-bold">Your students</h1>
+      <h1 className="font-display text-3xl font-light">Your students</h1>
       {me.students.map((s) => (
         <Card key={s.id}>
           <div className="flex items-center justify-between gap-3">
             <div>
-              <h2 className="font-display text-xl font-bold">{s.nickname}</h2>
+              <h2 className="font-display text-xl font-normal">{s.nickname}</h2>
               <p className="mb-1 text-sm text-muted-foreground">Age {s.age_band}</p>
               {s.consents.guardian_consent && <StudentStreak id={s.id} />}
             </div>
@@ -58,7 +58,7 @@ export default function Dashboard() {
       {adding ? (
         <Card>
           <form onSubmit={addStudent} className="flex flex-col gap-4">
-            <h2 className="font-display text-xl font-bold">Add a student</h2>
+            <h2 className="font-display text-xl font-normal">Add a student</h2>
             <p className="text-sm text-muted-foreground">
               We email you a link to confirm consent. We ask for an age range only, never a birth
               date.
@@ -66,7 +66,7 @@ export default function Dashboard() {
             <Field label="Nickname" required maxLength={40} value={nickname} onChange={(e) => setNickname(e.target.value)} />
             <label className="block">
               <span className="mb-1 block text-sm font-medium">Age</span>
-              <select className="min-h-11 w-full rounded-sm border border-border bg-card px-3" value={band} onChange={(e) => setBand(e.target.value)}>
+              <select className="min-h-11 w-full rounded-sm border border-border bg-background px-3 text-heading" value={band} onChange={(e) => setBand(e.target.value)}>
                 <option value="13-15">13 to 15</option>
                 <option value="16-17">16 to 17</option>
                 <option value="18+">18 or older</option>
@@ -74,7 +74,7 @@ export default function Dashboard() {
             </label>
             <label className="block">
               <span className="mb-1 block text-sm font-medium">Practice timing</span>
-              <select className="min-h-11 w-full rounded-sm border border-border bg-card px-3" value={timing} onChange={(e) => setTiming(e.target.value)}>
+              <select className="min-h-11 w-full rounded-sm border border-border bg-background px-3 text-heading" value={timing} onChange={(e) => setTiming(e.target.value)}>
                 <option value="standard">Standard time</option>
                 <option value="time_and_half">Time and a half</option>
                 <option value="double_time">Double time</option>

@@ -1,6 +1,6 @@
 # Design system and UX direction
 
-Status: draft for review (2026-10-30). Brand name, logo and final colours need Atif's sign-off (section 10).
+Status: draft for review (2026-10-30; visual direction changed 2026-11-03, section 4). Brand name, logo and final colours need Atif's sign-off (section 10).
 Scope: the student-facing web app in `web/`. The admin/content tools reuse the same components with a denser layout.
 
 ## 1. Who we are designing for
@@ -19,7 +19,7 @@ The single most important design rule: **learning is energetic, the exam is calm
 | | Study mode (home, practice, plan, results) | Focus mode (mock exam, timed module) |
 | --- | --- | --- |
 | Feel | Energetic, rewarding, personal | Quiet, neutral, test-day faithful |
-| Colour | Brand violet + lime/coral accents | Neutral greys; violet only for focus rings and selected state |
+| Colour | Sodium-yellow actions, one lime keyword at most | Neutrals; yellow only for focus rings and selected state |
 | Type | Display font for headings | UI font only |
 | Motion | Micro-celebrations, springy transitions | Almost none; no confetti, no streaks, no XP |
 | Copy | Friendly second person | Short, literal instructions |
@@ -37,42 +37,53 @@ Focus mode must match the behaviour in `docs/product/test-day-simulation.md` (ti
 - Never imply an official score. Estimates say "Examutor estimate" (invariant 9).
 - Wrong answers are information, not failure: "Not quite. Here's the trick." Never red-screen shame.
 
-**Visual signature:** a bold violet, a lime "highlighter" accent used like marker on a page, warm off-white paper, near-black ink, rounded but not bubbly shapes, and a subtle grain/gradient blob on marketing pages only.
+**Visual signature (2026-11-03):** a near-black carbon canvas, one sodium-yellow lamp for actions, ultra-light headlines, hairline-bordered rounded cards, mono uppercase labels, and no shadows or gradient blobs. Inspired by a third-party style reference; we use none of its name, logo or 3D imagery.
 
 ## 4. Design tokens
 Defined once as CSS variables in `web/app/globals.css` and exposed to Tailwind v4 through `@theme`. Names follow the shadcn/ui convention so its components pick them up unchanged.
 
-### 4.1 Colour
-All text pairings below are checked against WCAG 2.2 AA (4.5:1 body text, 3:1 large text and UI parts).
+### 4.1 Colour ("Night shift", adopted 2026-11-03)
+Atif chose a new direction on 2026-11-03: a dark "mission control under a sodium lamp" look. It replaces the violet/lime/coral palette from PR #14. The app is **dark only**: there is no light theme, and the page canvas is never white.
 
-| Token | Light | Dark | Use | Contrast |
-| --- | --- | --- | --- | --- |
-| `background` | `#FAFAF7` paper | `#0B0B10` ink | page | |
-| `foreground` | `#0B0B10` | `#F7F7F2` | body text | 19:1 / 18:1 |
-| `card` | `#FFFFFF` | `#16161D` | surfaces | |
-| `muted-foreground` | `#5E5E6B` | `#A1A1AE` | secondary text | 6.1:1 / 7.7:1 |
-| `primary` | `#5B3DF5` violet | `#A99BFF` | buttons, links, focus | white on violet 6.1:1; ink on light violet 8.3:1 |
-| `accent` (lime) | `#C8F560` | `#C8F560` | highlights, streak badge, "new" chips. Always with ink text, never as text colour | ink on lime 15.6:1 |
-| `energy` (coral) | `#FF7A66` | `#FF7A66` | streak flame, hot moments. Ink text only | 7.7:1 |
-| `success` | `#047857` | `#34D399` | correct, mastered | 5.5:1 / 10.2:1 |
-| `danger` | `#B91C1C` | `#FCA5A5` | errors, incorrect | 6.5:1 / 10.3:1 |
-| `warning` | `#C2410C` | `#FDBA74` | 5-minute alert, offline | 5.2:1 |
-| `border` | `#E7E7E0` | `#26262F` | dividers | decorative |
-| `ring` | = primary | = primary | focus outline, 2px + 2px offset | ≥3:1 |
+Rationing is the whole idea. The canvas and text are near-neutral, sodium yellow is the only filled action colour, and lime green appears as one keyword at most per screen.
 
-Rules: colour is never the only signal (correct/incorrect also gets an icon and a word); lime and coral are backgrounds, not text; focus mode uses only neutrals plus `primary` for selection and focus.
+| Token | Value | Use | Contrast |
+| --- | --- | --- | --- |
+| `background` (carbon) | `#1F1D01` | page canvas | |
+| `card` (graphite) | `#282828` | cards, tab bar, panels | |
+| `muted` (charcoal) | `#333333` | tracks, quiet fills | |
+| `foreground` (frost) | `#D7D7D7` | body text | 11.8:1 on canvas, 10.2:1 on card |
+| `heading` (cloud) | `#F2F2F2` | h1 to h3 | 15.2:1 / 13.2:1 |
+| `muted-foreground` (ash) | `#A3A3A3` | helper text | 6.7:1 / 5.8:1 |
+| `primary`, `accent`, `energy` (sodium yellow) | `#FFE900` | filled buttons, active tab, focus ring, links, tips, highlighter, streak | carbon text on yellow 13.7:1 |
+| `pulse` (lime) | `#00FF1A` | one keyword per screen, as text only | 12.4:1 on canvas |
+| `success` | `#4ADE80` | correct, mastered | 8.5:1 on card |
+| `danger` | `#FF8578` | incorrect, errors | 6.2:1 on card |
+| `warning` | `#FFB44D` | 5-minute alert, offline | 8.4:1 on card |
+| `border` (slate) | `#7A7A7A` | card and input outlines | 3.4:1 on card (UI parts need 3:1) |
+| `hairline` | `#3D3D3D` | quiet dividers | decorative |
+
+Rules:
+- Text on yellow is carbon `#1F1D01`, never white (white on yellow is 1.2:1).
+- At most one or two yellow fills per phone screen. Secondary actions are outlined (`ghost`), and the old `accent` button is now a yellow outline.
+- Lime is never a fill and never a button. It is for editorial emphasis on marketing pages.
+- Success, danger and warning are functional colours that the reference palette does not have. They are kept because answer states need them, and are always paired with an icon and a word.
+- Colour is never the only signal, as before. Focus mode uses neutrals plus yellow for selection and focus.
+
+Two values differ from the style reference on purpose: ash is `#A3A3A3` instead of `#8D8D8D` (which is only 4.4:1 on graphite and fails AA), and slate is `#7A7A7A` instead of `#707070` (so input borders reach 3:1).
 
 ### 4.2 Typography
-- **Display:** Bricolage Grotesque (variable, Google Fonts, OFL). Characterful, current, readable. Headings in study mode and marketing only.
-- **UI and body:** Inter (variable, OFL). Used everywhere, and the only font in focus mode.
-- **Maths:** KaTeX for rendering (fast, server-renderable); tabular numerals (`font-variant-numeric: tabular-nums`) on timers and scores.
-- Loaded via `next/font` (self-hosted at build, no layout shift).
-- Scale (mobile → desktop): 14 / 16 (body) / 18 / 20 / 24 / 32 / 40 → 56 (hero). Body line-height 1.5, headings 1.1, max reading width 68ch. R&W passages in focus mode at 17-18px, line-height 1.6.
+- **Display:** Archivo at light weights (300 for headings, 400 for small card titles), tight leading (1.0 to 1.1). Headings whisper; never bold.
+- **UI and body:** Geist (400 body, 500 buttons and active nav). Also the only font in focus mode.
+- **Labels:** Geist Mono, uppercase, letter-spaced, via the `eyebrow` utility (tags, streak chip, section eyebrows).
+- All three are Google Fonts loaded via `next/font` (self-hosted at build, no layout shift).
+- Scale: 14 / 16 (body) / 20 / 24 / 32 / 48 to 64 (hero). Body line-height 1.5. Maths and timers keep tabular numerals.
 
 ### 4.3 Shape, space, elevation
-- 4px spacing grid. Radius: 8 (inputs), 12 (buttons), 20 (cards), 28 (hero/bento), full (chips, avatars).
-- Elevation: mostly borders; one soft shadow for floating sheets. Dark mode uses lighter surfaces instead of shadows.
-- Tap targets ≥ 44×44px. Answer choices in focus mode are full-width rows ≥ 56px tall.
+- 8px spacing rhythm, card padding 24 to 32px.
+- Radius: 4 (tags), 8 (inputs, nav items, small controls), 16 (buttons, cards), 24 (large panels). No sharp corners on anything interactive.
+- Elevation: **no shadows**. Layers separate by hairline borders and the carbon to graphite surface step. Floating panels (calculator) use a border, not a shadow.
+- Tap targets stay at least 44×44px; buttons are 48px tall.
 
 ### 4.4 Motion
 - Library: **Motion** (`motion/react`, the successor to Framer Motion) for component transitions; CSS for simple hover/press.
@@ -120,7 +131,7 @@ Goal score (slider with chips 1200/1300/1400/1500), test date (or "not sure yet"
 
 ### 6.3 Home / dashboard
 - Greeting + today's plan card ("15 min: Linear equations, 10 questions").
-- Streak chip (coral) with a weekly dot row; **streak freeze** so a missed day doesn't wipe progress (reduces anxiety and churn).
+- Streak chip (yellow outline) with a weekly dot row; **streak freeze** so a missed day doesn't wipe progress (reduces anxiety and churn).
 - Skill map: domains as cards with mastery rings (Not started, Building, Solid, Mastered); tap to practise.
 - Next mock card with countdown to test date.
 - Mobile: bottom tabs Home / Practice / Mock / Progress / Me. Desktop: left sidebar.
@@ -221,10 +232,10 @@ Layout decisions use container queries for cards (a card looks right wherever it
 | Choice | Recommendation | Alternatives |
 | --- | --- | --- |
 | Brand name in UI | "Examutor" with "SAT" as a product tag | A shorter nickname for the student app |
-| Primary colour | Violet `#5B3DF5` with lime + coral accents | Electric blue + orange; emerald + pink |
-| Display font | Bricolage Grotesque | Space Grotesk (more techy), Clash Display (paid licence) |
-| Default theme | Follow the system setting | Dark by default |
-| Logo | Wordmark in the display font with a lime "highlighter" swipe; commission a designer once the name is final | Monogram "E" |
+| Primary colour | Decided 2026-11-03: sodium yellow `#FFE900` on a carbon canvas, lime keyword accent (section 4.1) | |
+| Display font | Decided 2026-11-03: Archivo (light), Geist for UI, Geist Mono for labels | |
+| Default theme | Decided 2026-11-03: dark only | A light "reading mode" for long passages, if students ask |
+| Logo | Interim: lowercase "examutor" wordmark in light Archivo with a yellow full stop; commission a designer once the name is final | Monogram "E" |
 | Mascot | None at launch | Commission one later |
 | Tone | Friendly and direct, light humour | More playful / more serious |
 | Social share card | Yes, opt-in | Skip at launch |
