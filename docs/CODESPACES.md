@@ -114,6 +114,10 @@ Run `scripts/doctor.sh` first; it names the failing step and the fix.
 - **No `.devcontainer` folder or an old setup:** the codespace was created from an older copy of
   the repo. Delete it at [github.com/codespaces](https://github.com/codespaces) and create a new
   one on `main`.
+- **HTTP 502 although `scripts/doctor.sh` says OK:** the port forwarding is stuck. In the
+  **Ports** tab right-click port 3000 > **Stop Forwarding Port**, then **Forward a Port** > `3000`
+  and click the globe icon. Also delete any older codespace at
+  [github.com/codespaces](https://github.com/codespaces) so you do not open its address by mistake.
 - **The browser tab shows an error or keeps loading:** wait for the terminal to print
   **OK: Examutor is running** and refresh. If it never does, run `scripts/dev.sh restart`.
 - **Setup stopped half way** (for example a network hiccup): run

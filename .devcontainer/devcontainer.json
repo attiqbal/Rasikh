@@ -30,9 +30,11 @@
 
   // Only the web app is forwarded. The API (8000), Postgres (5432) and Redis (6379) stay inside
   // the codespace; the web app reaches the API through its own address (/api/v1).
-  "forwardPorts": [3000],
+  // No "forwardPorts": a port forwarded before the app listens can stay stuck on HTTP 502 in
+  // Codespaces (seen 2026-11-03). Port 3000 is forwarded automatically the moment the web app
+  // starts listening, over plain HTTP.
   "portsAttributes": {
-    "3000": { "label": "Examutor web app", "onAutoForward": "openBrowser" },
+    "3000": { "label": "Examutor web app", "onAutoForward": "openBrowser", "protocol": "http" },
     "8000": { "label": "API (internal)", "onAutoForward": "ignore" },
     "5432": { "label": "Postgres (internal)", "onAutoForward": "ignore" },
     "6379": { "label": "Redis (internal)", "onAutoForward": "ignore" }
