@@ -59,3 +59,9 @@ name = "scoring is pure: no I/O modules"
 type = "forbidden"
 source_modules = ["app.modules.scoring"]
 forbidden_modules = ["app.modules.ai_gateway", "app.modules.billing", "app.modules.identity"]
+
+[[tool.importlinter.contracts]]
+name = "study plans are scheduled by deterministic code, never an AI"
+type = "forbidden"
+source_modules = ["app.modules.study_planner"]
+forbidden_modules = ["app.modules.ai_gateway"]

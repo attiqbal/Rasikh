@@ -98,6 +98,15 @@ export default function StudentHome({ params }: { params: Promise<{ id: string }
         <p className="text-sm text-muted-foreground">Examutor simulation; not an official SAT score.</p>
       </Card>
       <Card className="flex flex-col gap-3">
+        <h2 className="font-display text-xl font-bold">Study plan</h2>
+        <p className="text-sm text-muted-foreground">
+          A 30-day, 3-month or 6-month course that tells you exactly what to do each day.
+        </p>
+        <a href={`/app/s/${id}/plan`} className="inline-flex min-h-11 items-center justify-center rounded-md border border-border bg-card px-5 font-semibold">
+          Open study plan
+        </a>
+      </Card>
+      <Card className="flex flex-col gap-3">
         <h2 className="font-display text-xl font-bold">Lessons</h2>
         <p className="text-sm text-muted-foreground">
           Short lessons with worked examples and a real question to try along the way.

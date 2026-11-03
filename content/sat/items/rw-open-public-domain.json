@@ -1,0 +1,1670 @@
+{
+  "batch": "rw-open-public-domain",
+  "note": "Reading and Writing questions on public-domain literary excerpts. Drafts: keys are author-checked only and need an independent blind solve and human review.",
+  "items": [
+    {
+      "question_id": "EX-RW-PD-IAI1-001",
+      "version": 1,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
+      "section": "reading_writing",
+      "domain": "Information and Ideas",
+      "skill_id": "RW-IAI-01",
+      "difficulty_initial": 3,
+      "answer_type": "multiple_choice",
+      "stimulus": "The following text is from Jane Austen's 1817 novel Persuasion.\n\nSoon, however, she began to reason with herself, and try to be feeling less. Eight years, almost eight years had passed, since all had been given up. How absurd to be resuming the agitation which such an interval had banished into distance and indistinctness! What might not eight years do? Events of every description, changes, alienations, removals--all, all must be comprised in it, and oblivion of the past-- how natural, how certain too! It included nearly a third part of her own life.",
+      "stem": "Which choice best states the main idea of the text?",
+      "options": [
+        "A) Anne regrets the choices she made eight years earlier and wishes she could undo them.",
+        "B) Anne tries to calm her feelings by telling herself that eight years is long enough to have changed everything.",
+        "C) Anne is surprised to learn how many events have taken place during the past eight years.",
+        "D) Anne decides that she has wasted nearly a third of her life worrying about the past."
+      ],
+      "correct_answer": "B",
+      "explanation": "Anne 'began to reason with herself' and argues that eight years must have brought change and forgetting; that effort to feel less is the main idea.",
+      "distractor_rationales": {
+        "A": "The text never says she wishes to undo her choices.",
+        "C": "She imagines what eight years 'might' do; she does not learn of actual events.",
+        "D": "The 'third part of her own life' measures the time; she does not call it wasted."
+      },
+      "distractor_traps": {
+        "A": "unsup",
+        "C": "misread",
+        "D": "ovr"
+      },
+      "provenance": "licensed_open",
+      "license_source": "public-domain-literature",
+      "source_text": {
+        "author": "Jane Austen",
+        "author_died": 1817,
+        "title": "Persuasion",
+        "first_published": 1817,
+        "edition": "Project Gutenberg etext as packaged in the NLTK gutenberg corpus",
+        "corpus_file": "austen-persuasion.txt",
+        "paragraph": 205,
+        "excerpt": "verbatim"
+      },
+      "copyright_declaration": "Passage: public-domain text, quoted word for word (see source_text). Question, choices and explanations: original Examutor writing. Not copied from any College Board item.",
+      "author": "Claude (AI-assisted questions on a public-domain passage)",
+      "estimated_time_seconds": 75,
+      "created_at": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "validation_results": {
+        "key_verified_by": "author-check; needs independent blind solve",
+        "difficulty_basis": "author"
+      }
+    },
+    {
+      "question_id": "EX-RW-PD-IAI1-002",
+      "version": 1,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
+      "section": "reading_writing",
+      "domain": "Information and Ideas",
+      "skill_id": "RW-IAI-01",
+      "difficulty_initial": 1,
+      "answer_type": "multiple_choice",
+      "stimulus": "The following text is from Maria Edgeworth's 1796 story collection The Parent's Assistant.\n\nNear the ruins of the castle of Rossmore, in Ireland, is a small cabin, in which there once lived a widow and her four children. As long as she was able to work, she was very industrious, and was accounted the best spinner in the parish; but she overworked herself at last, and fell ill, so that she could not sit to her wheel as she used to do, and was obliged to give it up to her eldest daughter, Mary.",
+      "stem": "Which choice best states the main idea of the text?",
+      "options": [
+        "A) A widow who had been the best spinner in her parish became too ill to work, so her eldest daughter took over the spinning.",
+        "B) A family living near a ruined castle in Ireland was forced to leave its cabin.",
+        "C) A mother taught all four of her children to spin so that the family could earn more money.",
+        "D) Mary was a more skilful spinner than her mother had ever been."
+      ],
+      "correct_answer": "A",
+      "explanation": "The text tells how the hard-working widow overworked herself, fell ill and gave her wheel to Mary.",
+      "distractor_rationales": {
+        "B": "The family still lives in the cabin; nothing says they leave.",
+        "C": "Only Mary takes over the wheel; teaching all four is never mentioned.",
+        "D": "The mother is called the best spinner; Mary's skill is not compared."
+      },
+      "distractor_traps": {
+        "B": "unsup",
+        "C": "unsup",
+        "D": "unsup"
+      },
+      "provenance": "licensed_open",
+      "license_source": "public-domain-literature",
+      "source_text": {
+        "author": "Maria Edgeworth",
+        "author_died": 1849,
+        "title": "The Parent's Assistant",
+        "first_published": 1796,
+        "edition": "Project Gutenberg etext as packaged in the NLTK gutenberg corpus",
+        "corpus_file": "edgeworth-parents.txt",
+        "paragraph": 2,
+        "excerpt": "verbatim"
+      },
+      "copyright_declaration": "Passage: public-domain text, quoted word for word (see source_text). Question, choices and explanations: original Examutor writing. Not copied from any College Board item.",
+      "author": "Claude (AI-assisted questions on a public-domain passage)",
+      "estimated_time_seconds": 75,
+      "created_at": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "validation_results": {
+        "key_verified_by": "author-check; needs independent blind solve",
+        "difficulty_basis": "author"
+      }
+    },
+    {
+      "question_id": "EX-RW-PD-IAI1-003",
+      "version": 1,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
+      "section": "reading_writing",
+      "domain": "Information and Ideas",
+      "skill_id": "RW-IAI-01",
+      "difficulty_initial": 2,
+      "answer_type": "multiple_choice",
+      "stimulus": "The following text is from Maria Edgeworth's 1796 story collection The Parent's Assistant.\n\nOakly laughed at his own folly, in having been persuaded to go to law about the plum-tree; and he, in process of time, so completely conquered his early prejudice against Scotchmen, that he and Grant became partners in business. Mr. Grant's book-LARNING and knowledge of arithmetic he found highly useful to him; and he, on his side, possessed a great many active, good qualities, which became serviceable to his partner.",
+      "stem": "Which choice best states the main idea of the text?",
+      "options": [
+        "A) Oakly wins his lawsuit about the plum-tree and then forgives Grant.",
+        "B) Grant teaches Oakly arithmetic so that Oakly can run his business alone.",
+        "C) Oakly overcomes his early prejudice, and he and Grant become partners who each benefit from the other's strengths.",
+        "D) Oakly comes to believe that knowledge from books is more useful than active, practical qualities."
+      ],
+      "correct_answer": "C",
+      "explanation": "Oakly 'conquered his early prejudice', the two became partners, and each found the other's qualities useful.",
+      "distractor_rationales": {
+        "A": "Oakly laughs at his folly in going to law; the text does not say he won.",
+        "B": "Grant's arithmetic is useful to Oakly in their joint business, not so Oakly can work alone.",
+        "D": "The text values both kinds of quality, each serving the partner."
+      },
+      "distractor_traps": {
+        "A": "unsup",
+        "B": "rev",
+        "D": "opp"
+      },
+      "provenance": "licensed_open",
+      "license_source": "public-domain-literature",
+      "source_text": {
+        "author": "Maria Edgeworth",
+        "author_died": 1849,
+        "title": "The Parent's Assistant",
+        "first_published": 1796,
+        "edition": "Project Gutenberg etext as packaged in the NLTK gutenberg corpus",
+        "corpus_file": "edgeworth-parents.txt",
+        "paragraph": 1840,
+        "excerpt": "verbatim"
+      },
+      "copyright_declaration": "Passage: public-domain text, quoted word for word (see source_text). Question, choices and explanations: original Examutor writing. Not copied from any College Board item.",
+      "author": "Claude (AI-assisted questions on a public-domain passage)",
+      "estimated_time_seconds": 75,
+      "created_at": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "validation_results": {
+        "key_verified_by": "author-check; needs independent blind solve",
+        "difficulty_basis": "author"
+      }
+    },
+    {
+      "question_id": "EX-RW-PD-IAI1-004",
+      "version": 1,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
+      "section": "reading_writing",
+      "domain": "Information and Ideas",
+      "skill_id": "RW-IAI-01",
+      "difficulty_initial": 2,
+      "answer_type": "multiple_choice",
+      "stimulus": "The following text is from G. K. Chesterton's 1908 novel The Man Who Was Thursday.\n\nNEXT morning five bewildered but hilarious people took the boat for Dover. The poor old Colonel might have had some cause to complain, having been first forced to fight for two factions that didn't exist, and then knocked down with an iron lantern. But he was a magnanimous old gentleman, and being much relieved that neither party had anything to do with dynamite, he saw them off on the pier with great geniality.",
+      "stem": "Which choice best states the main idea of the text?",
+      "options": [
+        "A) The Colonel is angry at the five travellers for involving him in a fight.",
+        "B) Five travellers must hurry to Dover before the Colonel can complain about them.",
+        "C) The Colonel learns that the factions he fought for were planning to use dynamite.",
+        "D) Despite having been badly treated, the Colonel is generous and cheerful as he sees the travellers off."
+      ],
+      "correct_answer": "D",
+      "explanation": "The text admits he 'might have had some cause to complain' but says he was magnanimous and saw them off with 'great geniality'.",
+      "distractor_rationales": {
+        "A": "He could have complained but instead is good-natured.",
+        "B": "Nothing suggests they are fleeing the Colonel.",
+        "C": "He is relieved that neither party had anything to do with dynamite."
+      },
+      "distractor_traps": {
+        "A": "opp",
+        "B": "unsup",
+        "C": "opp"
+      },
+      "provenance": "licensed_open",
+      "license_source": "public-domain-literature",
+      "source_text": {
+        "author": "G. K. Chesterton",
+        "author_died": 1936,
+        "title": "The Man Who Was Thursday",
+        "first_published": 1908,
+        "edition": "Project Gutenberg etext as packaged in the NLTK gutenberg corpus",
+        "corpus_file": "chesterton-thursday.txt",
+        "paragraph": 1038,
+        "excerpt": "verbatim"
+      },
+      "copyright_declaration": "Passage: public-domain text, quoted word for word (see source_text). Question, choices and explanations: original Examutor writing. Not copied from any College Board item.",
+      "author": "Claude (AI-assisted questions on a public-domain passage)",
+      "estimated_time_seconds": 75,
+      "created_at": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "validation_results": {
+        "key_verified_by": "author-check; needs independent blind solve",
+        "difficulty_basis": "author"
+      }
+    },
+    {
+      "question_id": "EX-RW-PD-IAI1-005",
+      "version": 1,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
+      "section": "reading_writing",
+      "domain": "Information and Ideas",
+      "skill_id": "RW-IAI-01",
+      "difficulty_initial": 3,
+      "answer_type": "multiple_choice",
+      "stimulus": "The following text is from Jane Austen's 1817 novel Persuasion.\n\nVery, very happy were both Elizabeth and Anne Elliot as they walked in. Elizabeth arm in arm with Miss Carteret, and looking on the broad back of the dowager Viscountess Dalrymple before her, had nothing to wish for which did not seem within her reach; and Anne--but it would be an insult to the nature of Anne's felicity, to draw any comparison between it and her sister's; the origin of one all selfish vanity, of the other all generous attachment.",
+      "stem": "Which choice best states the main idea of the text?",
+      "options": [
+        "A) Elizabeth is happier than Anne because she is walking with Miss Carteret.",
+        "B) Both sisters are very happy, but the narrator suggests that Anne's happiness comes from a far better source than Elizabeth's.",
+        "C) Anne envies the attention that Elizabeth receives from the dowager Viscountess.",
+        "D) Anne and Elizabeth are happy for exactly the same reasons."
+      ],
+      "correct_answer": "B",
+      "explanation": "Both are 'very, very happy', but Elizabeth's joy comes from 'selfish vanity' and Anne's from 'generous attachment'.",
+      "distractor_rationales": {
+        "A": "The narrator ranks Anne's happiness above her sister's, not below.",
+        "C": "Envy is never mentioned.",
+        "D": "The text contrasts the sources of their happiness."
+      },
+      "distractor_traps": {
+        "A": "rev",
+        "C": "unsup",
+        "D": "opp"
+      },
+      "provenance": "licensed_open",
+      "license_source": "public-domain-literature",
+      "source_text": {
+        "author": "Jane Austen",
+        "author_died": 1817,
+        "title": "Persuasion",
+        "first_published": 1817,
+        "edition": "Project Gutenberg etext as packaged in the NLTK gutenberg corpus",
+        "corpus_file": "austen-persuasion.txt",
+        "paragraph": 729,
+        "excerpt": "verbatim"
+      },
+      "copyright_declaration": "Passage: public-domain text, quoted word for word (see source_text). Question, choices and explanations: original Examutor writing. Not copied from any College Board item.",
+      "author": "Claude (AI-assisted questions on a public-domain passage)",
+      "estimated_time_seconds": 75,
+      "created_at": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "validation_results": {
+        "key_verified_by": "author-check; needs independent blind solve",
+        "difficulty_basis": "author"
+      }
+    },
+    {
+      "question_id": "EX-RW-PD-IAI1-006",
+      "version": 1,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
+      "section": "reading_writing",
+      "domain": "Information and Ideas",
+      "skill_id": "RW-IAI-01",
+      "difficulty_initial": 1,
+      "answer_type": "multiple_choice",
+      "stimulus": "The following text is from Maria Edgeworth's 1796 story collection The Parent's Assistant.\n\nBrian, after the shop was shut up at night, used to amuse himself with reading some little books which the schoolmaster who formerly taught him arithmetic was so good as to lend him. Amongst these he one evening met with a little book full of the history of birds and beasts; he looked immediately to see whether the pigeon was mentioned amongst the birds, and, to his great joy, he found a full description and history of his favourite bird.",
+      "stem": "Which choice best states the main idea of the text?",
+      "options": [
+        "A) Brian is delighted to find a full description of his favourite bird in a borrowed book.",
+        "B) Brian closes the shop early so that he can read about birds and beasts.",
+        "C) Brian's old schoolmaster teaches him the history of pigeons.",
+        "D) Brian prefers reading about birds to studying arithmetic."
+      ],
+      "correct_answer": "A",
+      "explanation": "In a book lent by his old schoolmaster, Brian finds 'to his great joy' a full description of the pigeon.",
+      "distractor_rationales": {
+        "B": "He reads after the shop is shut, not by closing it early.",
+        "C": "The schoolmaster lends the books; the book holds the history.",
+        "D": "The text does not compare his interest in birds with arithmetic."
+      },
+      "distractor_traps": {
+        "B": "misread",
+        "C": "misread",
+        "D": "unsup"
+      },
+      "provenance": "licensed_open",
+      "license_source": "public-domain-literature",
+      "source_text": {
+        "author": "Maria Edgeworth",
+        "author_died": 1849,
+        "title": "The Parent's Assistant",
+        "first_published": 1796,
+        "edition": "Project Gutenberg etext as packaged in the NLTK gutenberg corpus",
+        "corpus_file": "edgeworth-parents.txt",
+        "paragraph": 981,
+        "excerpt": "verbatim"
+      },
+      "copyright_declaration": "Passage: public-domain text, quoted word for word (see source_text). Question, choices and explanations: original Examutor writing. Not copied from any College Board item.",
+      "author": "Claude (AI-assisted questions on a public-domain passage)",
+      "estimated_time_seconds": 75,
+      "created_at": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "validation_results": {
+        "key_verified_by": "author-check; needs independent blind solve",
+        "difficulty_basis": "author"
+      }
+    },
+    {
+      "question_id": "EX-RW-PD-IAI1-007",
+      "version": 1,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
+      "section": "reading_writing",
+      "domain": "Information and Ideas",
+      "skill_id": "RW-IAI-01",
+      "difficulty_initial": 2,
+      "answer_type": "multiple_choice",
+      "stimulus": "The following text is from Jane Austen's 1811 novel Sense and Sensibility.\n\nMarianne had promised to be guided by her mother's opinion, and she submitted to it therefore without opposition, though it proved perfectly different from what she wished and expected, though she felt it to be entirely wrong, formed on mistaken grounds, and that by requiring her longer continuance in London it deprived her of the only possible alleviation of her wretchedness, the personal sympathy of her mother, and doomed her to such society and such scenes as must prevent her ever knowing a moment's rest.",
+      "stem": "Which choice best states the main idea of the text?",
+      "options": [
+        "A) Marianne persuades her mother to let her leave London.",
+        "B) Marianne is pleased that her mother's advice matches her own wishes.",
+        "C) Marianne refuses to follow her mother's advice because she thinks it is mistaken.",
+        "D) Marianne keeps her promise to follow her mother's opinion even though she believes it is wrong and will make her more unhappy."
+      ],
+      "correct_answer": "D",
+      "explanation": "She 'submitted to it therefore without opposition, though' she felt it was entirely wrong and would deny her any relief.",
+      "distractor_rationales": {
+        "A": "She stays longer in London, as her mother's opinion requires.",
+        "B": "The opinion is 'perfectly different from what she wished'.",
+        "C": "She submits 'without opposition'."
+      },
+      "distractor_traps": {
+        "A": "opp",
+        "B": "opp",
+        "C": "opp"
+      },
+      "provenance": "licensed_open",
+      "license_source": "public-domain-literature",
+      "source_text": {
+        "author": "Jane Austen",
+        "author_died": 1817,
+        "title": "Sense and Sensibility",
+        "first_published": 1811,
+        "edition": "Project Gutenberg etext as packaged in the NLTK gutenberg corpus",
+        "corpus_file": "austen-sense.txt",
+        "paragraph": 1087,
+        "excerpt": "verbatim"
+      },
+      "copyright_declaration": "Passage: public-domain text, quoted word for word (see source_text). Question, choices and explanations: original Examutor writing. Not copied from any College Board item.",
+      "author": "Claude (AI-assisted questions on a public-domain passage)",
+      "estimated_time_seconds": 75,
+      "created_at": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "validation_results": {
+        "key_verified_by": "author-check; needs independent blind solve",
+        "difficulty_basis": "author"
+      }
+    },
+    {
+      "question_id": "EX-RW-PD-IAI1-008",
+      "version": 1,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
+      "section": "reading_writing",
+      "domain": "Information and Ideas",
+      "skill_id": "RW-IAI-01",
+      "difficulty_initial": 3,
+      "answer_type": "multiple_choice",
+      "stimulus": "The following text is from Jane Austen's 1815 novel Emma.\n\nThe gipsies did not wait for the operations of justice; they took themselves off in a hurry. The young ladies of Highbury might have walked again in safety before their panic began, and the whole history dwindled soon into a matter of little importance but to Emma and her nephews:--in her imagination it maintained its ground, and Henry and John were still asking every day for the story of Harriet and the gipsies, and still tenaciously setting her right if she varied in the slightest particular from the original recital.",
+      "stem": "Which choice best states the main idea of the text?",
+      "options": [
+        "A) The young ladies of Highbury remain frightened long after the gipsies leave.",
+        "B) Although the incident with the gipsies soon seems unimportant to most people, it stays vivid for Emma and her young nephews.",
+        "C) Emma's nephews are afraid of the gipsies and ask her for protection every day.",
+        "D) The gipsies are punished for their actions before they leave Highbury."
+      ],
+      "correct_answer": "B",
+      "explanation": "The 'whole history dwindled' for most, but in Emma's imagination 'it maintained its ground' and her nephews ask for the story daily.",
+      "distractor_rationales": {
+        "A": "They 'might have walked again in safety before their panic began'.",
+        "C": "The nephews ask for the story, not for protection.",
+        "D": "The gipsies 'did not wait for the operations of justice'."
+      },
+      "distractor_traps": {
+        "A": "opp",
+        "C": "misread",
+        "D": "opp"
+      },
+      "provenance": "licensed_open",
+      "license_source": "public-domain-literature",
+      "source_text": {
+        "author": "Jane Austen",
+        "author_died": 1817,
+        "title": "Emma",
+        "first_published": 1815,
+        "edition": "Project Gutenberg etext as packaged in the NLTK gutenberg corpus",
+        "corpus_file": "austen-emma.txt",
+        "paragraph": 1663,
+        "excerpt": "verbatim"
+      },
+      "copyright_declaration": "Passage: public-domain text, quoted word for word (see source_text). Question, choices and explanations: original Examutor writing. Not copied from any College Board item.",
+      "author": "Claude (AI-assisted questions on a public-domain passage)",
+      "estimated_time_seconds": 75,
+      "created_at": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "validation_results": {
+        "key_verified_by": "author-check; needs independent blind solve",
+        "difficulty_basis": "author"
+      }
+    },
+    {
+      "question_id": "EX-RW-PD-IAI2-001",
+      "version": 1,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
+      "section": "reading_writing",
+      "domain": "Information and Ideas",
+      "skill_id": "RW-IAI-02",
+      "difficulty_initial": 2,
+      "answer_type": "multiple_choice",
+      "stimulus": "The following text is from Jane Austen's 1815 novel Emma.\n\nMrs. Weston was most comfortably pleased on the occasion. Her looks and words had nothing to restrain them. She was happy, she knew she was happy, and knew she ought to be happy. Her congratulations were warm and open; but Emma could not speak so fluently. _She_ was a little occupied in weighing her own feelings, and trying to understand the degree of her agitation, which she rather thought was considerable.\n\nClaim: Emma reacts to the news less openly than Mrs. Weston does.",
+      "stem": "Which quotation from the text most effectively illustrates the claim?",
+      "options": [
+        "A) \"Mrs. Weston was most comfortably pleased on the occasion.\"",
+        "B) \"She was happy, she knew she was happy, and knew she ought to be happy.\"",
+        "C) \"Her congratulations were warm and open; but Emma could not speak so fluently.\"",
+        "D) \"Her looks and words had nothing to restrain them.\""
+      ],
+      "correct_answer": "C",
+      "explanation": "Only this quotation sets Mrs. Weston's open congratulations against Emma's difficulty in speaking.",
+      "distractor_rationales": {
+        "A": "Describes Mrs. Weston only; Emma is not mentioned.",
+        "B": "Describes Mrs. Weston's happiness, with no comparison to Emma.",
+        "D": "Describes Mrs. Weston only."
+      },
+      "distractor_traps": {
+        "A": "part",
+        "B": "part",
+        "D": "part"
+      },
+      "provenance": "licensed_open",
+      "license_source": "public-domain-literature",
+      "source_text": {
+        "author": "Jane Austen",
+        "author_died": 1817,
+        "title": "Emma",
+        "first_published": 1815,
+        "edition": "Project Gutenberg etext as packaged in the NLTK gutenberg corpus",
+        "corpus_file": "austen-emma.txt",
+        "paragraph": 1521,
+        "excerpt": "verbatim"
+      },
+      "copyright_declaration": "Passage: public-domain text, quoted word for word (see source_text). Question, choices and explanations: original Examutor writing. Not copied from any College Board item.",
+      "author": "Claude (AI-assisted questions on a public-domain passage)",
+      "estimated_time_seconds": 75,
+      "created_at": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "validation_results": {
+        "key_verified_by": "author-check; needs independent blind solve",
+        "difficulty_basis": "author"
+      }
+    },
+    {
+      "question_id": "EX-RW-PD-IAI2-002",
+      "version": 1,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
+      "section": "reading_writing",
+      "domain": "Information and Ideas",
+      "skill_id": "RW-IAI-02",
+      "difficulty_initial": 2,
+      "answer_type": "multiple_choice",
+      "stimulus": "The following text is from Maria Edgeworth's 1796 story collection The Parent's Assistant.\n\nIt was in vain that Mary related the fact. She saw that she gained no belief, as her character was not known to this man, or to any of those who were present. She left the fair as soon as she could; and though she struggled against it, she felt very melancholy. Still she exerted herself every day at her little manufacture; and she endeavoured to console herself by reflecting that she had two friends left who would not give up her character, and who continued steadily to protect her and her sisters.\n\nClaim: Although Mary is unhappy, she keeps working and looks for comfort.",
+      "stem": "Which quotation from the text most effectively illustrates the claim?",
+      "options": [
+        "A) \"It was in vain that Mary related the fact.\"",
+        "B) \"Still she exerted herself every day at her little manufacture; and she endeavoured to console herself\"",
+        "C) \"She saw that she gained no belief, as her character was not known to this man\"",
+        "D) \"She left the fair as soon as she could\""
+      ],
+      "correct_answer": "B",
+      "explanation": "'Still she exerted herself every day' shows her continuing to work, and 'endeavoured to console herself' shows her seeking comfort.",
+      "distractor_rationales": {
+        "A": "Shows her failure to be believed, not her persistence.",
+        "C": "Explains why she was not believed.",
+        "D": "Shows her leaving, not persisting."
+      },
+      "distractor_traps": {
+        "A": "det",
+        "C": "det",
+        "D": "opp"
+      },
+      "provenance": "licensed_open",
+      "license_source": "public-domain-literature",
+      "source_text": {
+        "author": "Maria Edgeworth",
+        "author_died": 1849,
+        "title": "The Parent's Assistant",
+        "first_published": 1796,
+        "edition": "Project Gutenberg etext as packaged in the NLTK gutenberg corpus",
+        "corpus_file": "edgeworth-parents.txt",
+        "paragraph": 79,
+        "excerpt": "verbatim"
+      },
+      "copyright_declaration": "Passage: public-domain text, quoted word for word (see source_text). Question, choices and explanations: original Examutor writing. Not copied from any College Board item.",
+      "author": "Claude (AI-assisted questions on a public-domain passage)",
+      "estimated_time_seconds": 75,
+      "created_at": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "validation_results": {
+        "key_verified_by": "author-check; needs independent blind solve",
+        "difficulty_basis": "author"
+      }
+    },
+    {
+      "question_id": "EX-RW-PD-IAI2-003",
+      "version": 1,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
+      "section": "reading_writing",
+      "domain": "Information and Ideas",
+      "skill_id": "RW-IAI-02",
+      "difficulty_initial": 1,
+      "answer_type": "multiple_choice",
+      "stimulus": "The following text is from Maria Edgeworth's 1796 story collection The Parent's Assistant.\n\n\"Some of them! All of them, I think, seem to be wrong, if I can read,\" said her father, rather angrily, and he pointed out to her sundry strange mistakes. Her head, indeed, had been running upon her poor lamb. She corrected all the mistakes with so much patience, and bore to be blamed with so much good humour, that her father at last said, that it was impossible ever to scold Susan, without being in the wrong at the last.\n\nClaim: Susan accepts criticism calmly.",
+      "stem": "Which quotation from the text most effectively illustrates the claim?",
+      "options": [
+        "A) \"Her head, indeed, had been running upon her poor lamb.\"",
+        "B) \"said her father, rather angrily, and he pointed out to her sundry strange mistakes\"",
+        "C) \"Some of them! All of them, I think, seem to be wrong, if I can read,\"",
+        "D) \"She corrected all the mistakes with so much patience, and bore to be blamed with so much good humour\""
+      ],
+      "correct_answer": "D",
+      "explanation": "Correcting mistakes 'with so much patience' and bearing blame 'with so much good humour' is calm acceptance of criticism.",
+      "distractor_rationales": {
+        "A": "Explains why she made mistakes, not how she took criticism.",
+        "B": "Describes the father's anger, not Susan's response.",
+        "C": "This is the criticism itself, not her reaction to it."
+      },
+      "distractor_traps": {
+        "A": "det",
+        "B": "part",
+        "C": "part"
+      },
+      "provenance": "licensed_open",
+      "license_source": "public-domain-literature",
+      "source_text": {
+        "author": "Maria Edgeworth",
+        "author_died": 1849,
+        "title": "The Parent's Assistant",
+        "first_published": 1796,
+        "edition": "Project Gutenberg etext as packaged in the NLTK gutenberg corpus",
+        "corpus_file": "edgeworth-parents.txt",
+        "paragraph": 721,
+        "excerpt": "verbatim"
+      },
+      "copyright_declaration": "Passage: public-domain text, quoted word for word (see source_text). Question, choices and explanations: original Examutor writing. Not copied from any College Board item.",
+      "author": "Claude (AI-assisted questions on a public-domain passage)",
+      "estimated_time_seconds": 75,
+      "created_at": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "validation_results": {
+        "key_verified_by": "author-check; needs independent blind solve",
+        "difficulty_basis": "author"
+      }
+    },
+    {
+      "question_id": "EX-RW-PD-IAI2-004",
+      "version": 1,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
+      "section": "reading_writing",
+      "domain": "Information and Ideas",
+      "skill_id": "RW-IAI-02",
+      "difficulty_initial": 2,
+      "answer_type": "multiple_choice",
+      "stimulus": "The following text is from Maria Edgeworth's 1796 story collection The Parent's Assistant.\n\nFrancisco, as he was coming from his father's vineyard with a large dish of purple and white grapes upon his head, and a basket of melons and figs hanging upon his arm, chanced to see Piedro seated in this melancholy posture. Touched with compassion, Francisco approached him softly; his footsteps were not heard upon the sands, and Piedro did not perceive that anyone was near him till he felt something cold touch his hand; he then started, and, looking up, saw a bunch of grapes, which Francisco was holding over his head.\n\nClaim: Francisco treats Piedro with gentle kindness.",
+      "stem": "Which quotation from the text most effectively illustrates the claim?",
+      "options": [
+        "A) \"Touched with compassion, Francisco approached him softly\"",
+        "B) \"Francisco, as he was coming from his father's vineyard with a large dish of purple and white grapes upon his head\"",
+        "C) \"Piedro did not perceive that anyone was near him\"",
+        "D) \"chanced to see Piedro seated in this melancholy posture\""
+      ],
+      "correct_answer": "A",
+      "explanation": "'Compassion' shows kindness and 'approached him softly' shows gentleness.",
+      "distractor_rationales": {
+        "B": "Describes what Francisco is carrying, not how he treats Piedro.",
+        "C": "Describes Piedro's state, not Francisco's kindness.",
+        "D": "Shows Piedro's sadness, not Francisco's response."
+      },
+      "distractor_traps": {
+        "B": "det",
+        "C": "part",
+        "D": "part"
+      },
+      "provenance": "licensed_open",
+      "license_source": "public-domain-literature",
+      "source_text": {
+        "author": "Maria Edgeworth",
+        "author_died": 1849,
+        "title": "The Parent's Assistant",
+        "first_published": 1796,
+        "edition": "Project Gutenberg etext as packaged in the NLTK gutenberg corpus",
+        "corpus_file": "edgeworth-parents.txt",
+        "paragraph": 3141,
+        "excerpt": "verbatim"
+      },
+      "copyright_declaration": "Passage: public-domain text, quoted word for word (see source_text). Question, choices and explanations: original Examutor writing. Not copied from any College Board item.",
+      "author": "Claude (AI-assisted questions on a public-domain passage)",
+      "estimated_time_seconds": 75,
+      "created_at": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "validation_results": {
+        "key_verified_by": "author-check; needs independent blind solve",
+        "difficulty_basis": "author"
+      }
+    },
+    {
+      "question_id": "EX-RW-PD-IAI2-005",
+      "version": 1,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
+      "section": "reading_writing",
+      "domain": "Information and Ideas",
+      "skill_id": "RW-IAI-02",
+      "difficulty_initial": 3,
+      "answer_type": "multiple_choice",
+      "stimulus": "The following text is from Jane Austen's 1817 novel Persuasion.\n\nIn her own room, she tried to comprehend it. Well might Charles wonder how Captain Wentworth would feel! Perhaps he had quitted the field, had given Louisa up, had ceased to love, had found he did not love her. She could not endure the idea of treachery or levity, or anything akin to ill usage between him and his friend. She could not endure that such a friendship as theirs should be severed unfairly.\n\nClaim: Anne cares deeply that a friendship between two men should not be harmed.",
+      "stem": "Which quotation from the text most effectively illustrates the claim?",
+      "options": [
+        "A) \"In her own room, she tried to comprehend it.\"",
+        "B) \"Well might Charles wonder how Captain Wentworth would feel!\"",
+        "C) \"She could not endure that such a friendship as theirs should be severed unfairly.\"",
+        "D) \"Perhaps he had quitted the field, had given Louisa up, had ceased to love\""
+      ],
+      "correct_answer": "C",
+      "explanation": "'Could not endure' shows how deeply she cares, and the object is the friendship being 'severed unfairly'.",
+      "distractor_rationales": {
+        "A": "Shows her thinking, not her concern for the friendship.",
+        "B": "Reports Charles's curiosity, not Anne's concern.",
+        "D": "Speculates about Wentworth's feelings for Louisa, not the friendship."
+      },
+      "distractor_traps": {
+        "A": "det",
+        "B": "part",
+        "D": "det"
+      },
+      "provenance": "licensed_open",
+      "license_source": "public-domain-literature",
+      "source_text": {
+        "author": "Jane Austen",
+        "author_died": 1817,
+        "title": "Persuasion",
+        "first_published": 1817,
+        "edition": "Project Gutenberg etext as packaged in the NLTK gutenberg corpus",
+        "corpus_file": "austen-persuasion.txt",
+        "paragraph": 640,
+        "excerpt": "verbatim"
+      },
+      "copyright_declaration": "Passage: public-domain text, quoted word for word (see source_text). Question, choices and explanations: original Examutor writing. Not copied from any College Board item.",
+      "author": "Claude (AI-assisted questions on a public-domain passage)",
+      "estimated_time_seconds": 75,
+      "created_at": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "validation_results": {
+        "key_verified_by": "author-check; needs independent blind solve",
+        "difficulty_basis": "author"
+      }
+    },
+    {
+      "question_id": "EX-RW-PD-IAI2-006",
+      "version": 1,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
+      "section": "reading_writing",
+      "domain": "Information and Ideas",
+      "skill_id": "RW-IAI-02",
+      "difficulty_initial": 2,
+      "answer_type": "multiple_choice",
+      "stimulus": "The following text is from G. K. Chesterton's 1909 novel The Ball and the Cross.\n\nEvan MacIan came out the next morning into the little garden to a fresh silver day, his long face looking more austere than ever in that cold light, his eyelids a little heavy. He carried one of the swords. Turnbull was in the little house behind him, demolishing the end of an early breakfast and humming a tune to himself, which could be heard through the open window. A moment or two later he leapt to his feet and came out into the sunlight, still munching toast, his own sword stuck under his arm like a walking-stick.\n\nClaim: Turnbull is in a more relaxed mood than MacIan.",
+      "stem": "Which quotation from the text most effectively illustrates the claim?",
+      "options": [
+        "A) \"He carried one of the swords.\"",
+        "B) \"Evan MacIan came out the next morning into the little garden to a fresh silver day\"",
+        "C) \"his long face looking more austere than ever in that cold light, his eyelids a little heavy\"",
+        "D) \"Turnbull was in the little house behind him, demolishing the end of an early breakfast and humming a tune to himself\""
+      ],
+      "correct_answer": "D",
+      "explanation": "Eating breakfast and 'humming a tune' shows Turnbull at ease; the other choices describe only MacIan or the morning.",
+      "distractor_rationales": {
+        "A": "Describes MacIan's sword, not Turnbull's mood.",
+        "B": "Describes the morning, not either man's mood.",
+        "C": "Shows MacIan's stern mood but says nothing about Turnbull."
+      },
+      "distractor_traps": {
+        "A": "det",
+        "B": "det",
+        "C": "part"
+      },
+      "provenance": "licensed_open",
+      "license_source": "public-domain-literature",
+      "source_text": {
+        "author": "G. K. Chesterton",
+        "author_died": 1936,
+        "title": "The Ball and the Cross",
+        "first_published": 1909,
+        "edition": "Project Gutenberg etext as packaged in the NLTK gutenberg corpus",
+        "corpus_file": "chesterton-ball.txt",
+        "paragraph": 415,
+        "excerpt": "verbatim"
+      },
+      "copyright_declaration": "Passage: public-domain text, quoted word for word (see source_text). Question, choices and explanations: original Examutor writing. Not copied from any College Board item.",
+      "author": "Claude (AI-assisted questions on a public-domain passage)",
+      "estimated_time_seconds": 75,
+      "created_at": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "validation_results": {
+        "key_verified_by": "author-check; needs independent blind solve",
+        "difficulty_basis": "author"
+      }
+    },
+    {
+      "question_id": "EX-RW-PD-IAI2-007",
+      "version": 1,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
+      "section": "reading_writing",
+      "domain": "Information and Ideas",
+      "skill_id": "RW-IAI-02",
+      "difficulty_initial": 2,
+      "answer_type": "multiple_choice",
+      "stimulus": "The following text is from G. K. Chesterton's 1909 novel The Ball and the Cross.\n\nTurnbull ran off ahead with a rapidity now far greater than his rival's, and soon vanished over the disputed sand-hill. Then five minutes passed, and then seven minutes; and MacIan bit his lip and swung his sword, and the other did not reappear. Finally, with a Gaelic oath, Evan started forward to the rescue, and almost at the same moment the small figure of the missing man appeared on the ridge against the sky.\n\nClaim: MacIan grows anxious while he waits for Turnbull.",
+      "stem": "Which quotation from the text most effectively illustrates the claim?",
+      "options": [
+        "A) \"Turnbull ran off ahead with a rapidity now far greater than his rival's\"",
+        "B) \"Then five minutes passed, and then seven minutes; and MacIan bit his lip and swung his sword\"",
+        "C) \"soon vanished over the disputed sand-hill\"",
+        "D) \"the small figure of the missing man appeared on the ridge against the sky\""
+      ],
+      "correct_answer": "B",
+      "explanation": "The passing minutes and MacIan biting his lip and swinging his sword show growing anxiety.",
+      "distractor_rationales": {
+        "A": "Describes Turnbull's speed, not MacIan's feelings.",
+        "C": "Describes Turnbull disappearing, not MacIan's reaction.",
+        "D": "Describes Turnbull reappearing, which ends the wait."
+      },
+      "distractor_traps": {
+        "A": "det",
+        "C": "det",
+        "D": "det"
+      },
+      "provenance": "licensed_open",
+      "license_source": "public-domain-literature",
+      "source_text": {
+        "author": "G. K. Chesterton",
+        "author_died": 1936,
+        "title": "The Ball and the Cross",
+        "first_published": 1909,
+        "edition": "Project Gutenberg etext as packaged in the NLTK gutenberg corpus",
+        "corpus_file": "chesterton-ball.txt",
+        "paragraph": 865,
+        "excerpt": "verbatim"
+      },
+      "copyright_declaration": "Passage: public-domain text, quoted word for word (see source_text). Question, choices and explanations: original Examutor writing. Not copied from any College Board item.",
+      "author": "Claude (AI-assisted questions on a public-domain passage)",
+      "estimated_time_seconds": 75,
+      "created_at": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "validation_results": {
+        "key_verified_by": "author-check; needs independent blind solve",
+        "difficulty_basis": "author"
+      }
+    },
+    {
+      "question_id": "EX-RW-PD-IAI2-008",
+      "version": 1,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
+      "section": "reading_writing",
+      "domain": "Information and Ideas",
+      "skill_id": "RW-IAI-02",
+      "difficulty_initial": 3,
+      "answer_type": "multiple_choice",
+      "stimulus": "The following text is from Jane Austen's 1817 novel Persuasion.\n\nThe sounds were retreating, and Anne distinguished no more. Her own emotions still kept her fixed. She had much to recover from, before she could move. The listener's proverbial fate was not absolutely hers; she had heard no evil of herself, but she had heard a great deal of very painful import. She saw how her own character was considered by Captain Wentworth, and there had been just that degree of feeling and curiosity about her in his manner which must give her extreme agitation.\n\nClaim: What Anne overhears upsets her, even though nobody spoke badly of her.",
+      "stem": "Which quotation from the text most effectively illustrates the claim?",
+      "options": [
+        "A) \"The sounds were retreating, and Anne distinguished no more.\"",
+        "B) \"she had heard no evil of herself, but she had heard a great deal of very painful import\"",
+        "C) \"She saw how her own character was considered by Captain Wentworth\"",
+        "D) \"Her own emotions still kept her fixed.\""
+      ],
+      "correct_answer": "B",
+      "explanation": "This quotation contains both parts of the claim: 'no evil of herself' and 'very painful import'.",
+      "distractor_rationales": {
+        "A": "Describes the conversation fading, not her reaction.",
+        "C": "Shows what she learned but not that it upset her or that nobody spoke badly of her.",
+        "D": "Shows strong emotion but not the 'no evil of herself' part of the claim."
+      },
+      "distractor_traps": {
+        "A": "det",
+        "C": "part",
+        "D": "part"
+      },
+      "provenance": "licensed_open",
+      "license_source": "public-domain-literature",
+      "source_text": {
+        "author": "Jane Austen",
+        "author_died": 1817,
+        "title": "Persuasion",
+        "first_published": 1817,
+        "edition": "Project Gutenberg etext as packaged in the NLTK gutenberg corpus",
+        "corpus_file": "austen-persuasion.txt",
+        "paragraph": 348,
+        "excerpt": "verbatim"
+      },
+      "copyright_declaration": "Passage: public-domain text, quoted word for word (see source_text). Question, choices and explanations: original Examutor writing. Not copied from any College Board item.",
+      "author": "Claude (AI-assisted questions on a public-domain passage)",
+      "estimated_time_seconds": 75,
+      "created_at": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "validation_results": {
+        "key_verified_by": "author-check; needs independent blind solve",
+        "difficulty_basis": "author"
+      }
+    },
+    {
+      "question_id": "EX-RW-PD-CAS1-001",
+      "version": 1,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
+      "section": "reading_writing",
+      "domain": "Craft and Structure",
+      "skill_id": "RW-CAS-01",
+      "difficulty_initial": 3,
+      "answer_type": "multiple_choice",
+      "stimulus": "The following text is from Herman Melville's 1851 novel Moby-Dick.\n\nAt last the anchor was up, the sails were set, and off we glided. It was a short, cold Christmas; and as the short northern day merged into night, we found ourselves almost broad upon the wintry ocean, whose freezing spray cased us in ice, as in polished armor. The long rows of teeth on the bulwarks glistened in the moonlight; and like the white ivory tusks of some huge elephant, vast curving icicles depended from the bows.",
+      "stem": "As used in the text, what does the word \"depended\" most nearly mean?",
+      "options": [
+        "A) relied",
+        "B) hung",
+        "C) trusted",
+        "D) waited"
+      ],
+      "correct_answer": "B",
+      "explanation": "Icicles 'depended from the bows' means they hung down from the front of the ship.",
+      "distractor_rationales": {
+        "A": "The everyday meaning of 'depend'; icicles cannot rely on anything.",
+        "C": "Another everyday meaning that makes no sense for icicles.",
+        "D": "Nothing in the sentence suggests waiting."
+      },
+      "distractor_traps": {
+        "A": "word",
+        "C": "word",
+        "D": "irr"
+      },
+      "provenance": "licensed_open",
+      "license_source": "public-domain-literature",
+      "source_text": {
+        "author": "Herman Melville",
+        "author_died": 1891,
+        "title": "Moby-Dick",
+        "first_published": 1851,
+        "edition": "Project Gutenberg etext as packaged in the NLTK gutenberg corpus",
+        "corpus_file": "melville-moby_dick.txt",
+        "paragraph": 597,
+        "excerpt": "verbatim"
+      },
+      "copyright_declaration": "Passage: public-domain text, quoted word for word (see source_text). Question, choices and explanations: original Examutor writing. Not copied from any College Board item.",
+      "author": "Claude (AI-assisted questions on a public-domain passage)",
+      "estimated_time_seconds": 50,
+      "created_at": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "validation_results": {
+        "key_verified_by": "author-check; needs independent blind solve",
+        "difficulty_basis": "author"
+      }
+    },
+    {
+      "question_id": "EX-RW-PD-CAS1-002",
+      "version": 1,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
+      "section": "reading_writing",
+      "domain": "Craft and Structure",
+      "skill_id": "RW-CAS-01",
+      "difficulty_initial": 2,
+      "answer_type": "multiple_choice",
+      "stimulus": "The following text is from Maria Edgeworth's 1796 story collection The Parent's Assistant.\n\n\"Some of them! All of them, I think, seem to be wrong, if I can read,\" said her father, rather angrily, and he pointed out to her sundry strange mistakes. Her head, indeed, had been running upon her poor lamb. She corrected all the mistakes with so much patience, and bore to be blamed with so much good humour, that her father at last said, that it was impossible ever to scold Susan, without being in the wrong at the last.",
+      "stem": "As used in the text, what does the word \"bore\" most nearly mean?",
+      "options": [
+        "A) carried",
+        "B) tired",
+        "C) tolerated",
+        "D) produced"
+      ],
+      "correct_answer": "C",
+      "explanation": "She 'bore to be blamed with so much good humour': she put up with the blame.",
+      "distractor_rationales": {
+        "A": "'Bore' can mean carried, but blame is not carried here.",
+        "B": "Confuses 'bore' with 'bored'.",
+        "D": "'Bore' can mean produced, as fruit, which does not fit blame."
+      },
+      "distractor_traps": {
+        "A": "word",
+        "B": "word",
+        "D": "word"
+      },
+      "provenance": "licensed_open",
+      "license_source": "public-domain-literature",
+      "source_text": {
+        "author": "Maria Edgeworth",
+        "author_died": 1849,
+        "title": "The Parent's Assistant",
+        "first_published": 1796,
+        "edition": "Project Gutenberg etext as packaged in the NLTK gutenberg corpus",
+        "corpus_file": "edgeworth-parents.txt",
+        "paragraph": 721,
+        "excerpt": "verbatim"
+      },
+      "copyright_declaration": "Passage: public-domain text, quoted word for word (see source_text). Question, choices and explanations: original Examutor writing. Not copied from any College Board item.",
+      "author": "Claude (AI-assisted questions on a public-domain passage)",
+      "estimated_time_seconds": 50,
+      "created_at": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "validation_results": {
+        "key_verified_by": "author-check; needs independent blind solve",
+        "difficulty_basis": "author"
+      }
+    },
+    {
+      "question_id": "EX-RW-PD-CAS1-003",
+      "version": 1,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
+      "section": "reading_writing",
+      "domain": "Craft and Structure",
+      "skill_id": "RW-CAS-01",
+      "difficulty_initial": 2,
+      "answer_type": "multiple_choice",
+      "stimulus": "The following text is from G. K. Chesterton's 1908 novel The Man Who Was Thursday.\n\nNEXT morning five bewildered but hilarious people took the boat for Dover. The poor old Colonel might have had some cause to complain, having been first forced to fight for two factions that didn't exist, and then knocked down with an iron lantern. But he was a magnanimous old gentleman, and being much relieved that neither party had anything to do with dynamite, he saw them off on the pier with great geniality.",
+      "stem": "As used in the text, what does the word \"magnanimous\" most nearly mean?",
+      "options": [
+        "A) generous",
+        "B) enormous",
+        "C) wealthy",
+        "D) forgetful"
+      ],
+      "correct_answer": "A",
+      "explanation": "He forgives his rough treatment and sees them off kindly: he is generous in spirit.",
+      "distractor_rationales": {
+        "B": "Sounds like 'magna' (great size) but the word describes character.",
+        "C": "Nothing in the text concerns money.",
+        "D": "He remembers what happened; he simply does not hold it against them."
+      },
+      "distractor_traps": {
+        "B": "word",
+        "C": "unsup",
+        "D": "unsup"
+      },
+      "provenance": "licensed_open",
+      "license_source": "public-domain-literature",
+      "source_text": {
+        "author": "G. K. Chesterton",
+        "author_died": 1936,
+        "title": "The Man Who Was Thursday",
+        "first_published": 1908,
+        "edition": "Project Gutenberg etext as packaged in the NLTK gutenberg corpus",
+        "corpus_file": "chesterton-thursday.txt",
+        "paragraph": 1038,
+        "excerpt": "verbatim"
+      },
+      "copyright_declaration": "Passage: public-domain text, quoted word for word (see source_text). Question, choices and explanations: original Examutor writing. Not copied from any College Board item.",
+      "author": "Claude (AI-assisted questions on a public-domain passage)",
+      "estimated_time_seconds": 50,
+      "created_at": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "validation_results": {
+        "key_verified_by": "author-check; needs independent blind solve",
+        "difficulty_basis": "author"
+      }
+    },
+    {
+      "question_id": "EX-RW-PD-CAS1-004",
+      "version": 1,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
+      "section": "reading_writing",
+      "domain": "Craft and Structure",
+      "skill_id": "RW-CAS-01",
+      "difficulty_initial": 4,
+      "answer_type": "multiple_choice",
+      "stimulus": "The following text is from Jane Austen's 1811 novel Sense and Sensibility.\n\nMarianne began now to perceive that the desperation which had seized her at sixteen and a half, of ever seeing a man who could satisfy her ideas of perfection, had been rash and unjustifiable. Willoughby was all that her fancy had delineated in that unhappy hour and in every brighter period, as capable of attaching her; and his behaviour declared his wishes to be in that respect as earnest, as his abilities were strong.",
+      "stem": "As used in the text, what does the word \"delineated\" most nearly mean?",
+      "options": [
+        "A) erased",
+        "B) pictured",
+        "C) measured",
+        "D) warned"
+      ],
+      "correct_answer": "B",
+      "explanation": "Willoughby was everything her 'fancy had delineated': everything her imagination had pictured.",
+      "distractor_rationales": {
+        "A": "The opposite of drawing or describing.",
+        "C": "Lines can measure, but fancy imagines rather than measures.",
+        "D": "Nothing suggests a warning."
+      },
+      "distractor_traps": {
+        "A": "opp",
+        "C": "word",
+        "D": "irr"
+      },
+      "provenance": "licensed_open",
+      "license_source": "public-domain-literature",
+      "source_text": {
+        "author": "Jane Austen",
+        "author_died": 1817,
+        "title": "Sense and Sensibility",
+        "first_published": 1811,
+        "edition": "Project Gutenberg etext as packaged in the NLTK gutenberg corpus",
+        "corpus_file": "austen-sense.txt",
+        "paragraph": 182,
+        "excerpt": "verbatim"
+      },
+      "copyright_declaration": "Passage: public-domain text, quoted word for word (see source_text). Question, choices and explanations: original Examutor writing. Not copied from any College Board item.",
+      "author": "Claude (AI-assisted questions on a public-domain passage)",
+      "estimated_time_seconds": 50,
+      "created_at": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "validation_results": {
+        "key_verified_by": "author-check; needs independent blind solve",
+        "difficulty_basis": "author"
+      }
+    },
+    {
+      "question_id": "EX-RW-PD-CAS1-005",
+      "version": 1,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
+      "section": "reading_writing",
+      "domain": "Craft and Structure",
+      "skill_id": "RW-CAS-01",
+      "difficulty_initial": 3,
+      "answer_type": "multiple_choice",
+      "stimulus": "The following text is from Jane Austen's 1811 novel Sense and Sensibility.\n\nMarianne had promised to be guided by her mother's opinion, and she submitted to it therefore without opposition, though it proved perfectly different from what she wished and expected, though she felt it to be entirely wrong, formed on mistaken grounds, and that by requiring her longer continuance in London it deprived her of the only possible alleviation of her wretchedness, the personal sympathy of her mother, and doomed her to such society and such scenes as must prevent her ever knowing a moment's rest.",
+      "stem": "As used in the text, what does the word \"alleviation\" most nearly mean?",
+      "options": [
+        "A) cause",
+        "B) memory",
+        "C) relief",
+        "D) warning"
+      ],
+      "correct_answer": "C",
+      "explanation": "Her mother's sympathy was the 'only possible alleviation of her wretchedness': the only relief from it.",
+      "distractor_rationales": {
+        "A": "Sympathy would ease her misery, not cause it.",
+        "B": "Nothing refers to remembering.",
+        "D": "Nothing refers to warning."
+      },
+      "distractor_traps": {
+        "A": "opp",
+        "B": "irr",
+        "D": "irr"
+      },
+      "provenance": "licensed_open",
+      "license_source": "public-domain-literature",
+      "source_text": {
+        "author": "Jane Austen",
+        "author_died": 1817,
+        "title": "Sense and Sensibility",
+        "first_published": 1811,
+        "edition": "Project Gutenberg etext as packaged in the NLTK gutenberg corpus",
+        "corpus_file": "austen-sense.txt",
+        "paragraph": 1087,
+        "excerpt": "verbatim"
+      },
+      "copyright_declaration": "Passage: public-domain text, quoted word for word (see source_text). Question, choices and explanations: original Examutor writing. Not copied from any College Board item.",
+      "author": "Claude (AI-assisted questions on a public-domain passage)",
+      "estimated_time_seconds": 50,
+      "created_at": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "validation_results": {
+        "key_verified_by": "author-check; needs independent blind solve",
+        "difficulty_basis": "author"
+      }
+    },
+    {
+      "question_id": "EX-RW-PD-CAS1-006",
+      "version": 1,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
+      "section": "reading_writing",
+      "domain": "Craft and Structure",
+      "skill_id": "RW-CAS-01",
+      "difficulty_initial": 2,
+      "answer_type": "multiple_choice",
+      "stimulus": "The following text is from Jane Austen's 1817 novel Persuasion.\n\nSoon, however, she began to reason with herself, and try to be feeling less. Eight years, almost eight years had passed, since all had been given up. How absurd to be resuming the agitation which such an interval had banished into distance and indistinctness! What might not eight years do? Events of every description, changes, alienations, removals--all, all must be comprised in it, and oblivion of the past-- how natural, how certain too! It included nearly a third part of her own life.",
+      "stem": "As used in the text, what does the word \"interval\" most nearly mean?",
+      "options": [
+        "A) pause in a concert",
+        "B) period of time",
+        "C) space between objects",
+        "D) short break"
+      ],
+      "correct_answer": "B",
+      "explanation": "'Such an interval' refers back to the 'eight years' that had passed.",
+      "distractor_rationales": {
+        "A": "A real meaning of 'interval', but not this one.",
+        "C": "The text is about time, not physical space.",
+        "D": "Eight years is not a short break."
+      },
+      "distractor_traps": {
+        "A": "word",
+        "C": "word",
+        "D": "tone"
+      },
+      "provenance": "licensed_open",
+      "license_source": "public-domain-literature",
+      "source_text": {
+        "author": "Jane Austen",
+        "author_died": 1817,
+        "title": "Persuasion",
+        "first_published": 1817,
+        "edition": "Project Gutenberg etext as packaged in the NLTK gutenberg corpus",
+        "corpus_file": "austen-persuasion.txt",
+        "paragraph": 205,
+        "excerpt": "verbatim"
+      },
+      "copyright_declaration": "Passage: public-domain text, quoted word for word (see source_text). Question, choices and explanations: original Examutor writing. Not copied from any College Board item.",
+      "author": "Claude (AI-assisted questions on a public-domain passage)",
+      "estimated_time_seconds": 50,
+      "created_at": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "validation_results": {
+        "key_verified_by": "author-check; needs independent blind solve",
+        "difficulty_basis": "author"
+      }
+    },
+    {
+      "question_id": "EX-RW-PD-CAS1-007",
+      "version": 1,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
+      "section": "reading_writing",
+      "domain": "Craft and Structure",
+      "skill_id": "RW-CAS-01",
+      "difficulty_initial": 3,
+      "answer_type": "multiple_choice",
+      "stimulus": "The following text is from Jane Austen's 1817 novel Persuasion.\n\nVery, very happy were both Elizabeth and Anne Elliot as they walked in. Elizabeth arm in arm with Miss Carteret, and looking on the broad back of the dowager Viscountess Dalrymple before her, had nothing to wish for which did not seem within her reach; and Anne--but it would be an insult to the nature of Anne's felicity, to draw any comparison between it and her sister's; the origin of one all selfish vanity, of the other all generous attachment.",
+      "stem": "As used in the text, what does the word \"felicity\" most nearly mean?",
+      "options": [
+        "A) luck",
+        "B) happiness",
+        "C) kindness",
+        "D) pride"
+      ],
+      "correct_answer": "B",
+      "explanation": "The text compares Anne's and Elizabeth's happiness, which both sisters feel in the first sentence.",
+      "distractor_rationales": {
+        "A": "Close, but the text is about how happy the sisters are, not chance.",
+        "C": "Anne is kind, but the word refers to her happy state.",
+        "D": "Pride or vanity is how the text describes Elizabeth, in contrast to Anne."
+      },
+      "distractor_traps": {
+        "A": "word",
+        "C": "det",
+        "D": "opp"
+      },
+      "provenance": "licensed_open",
+      "license_source": "public-domain-literature",
+      "source_text": {
+        "author": "Jane Austen",
+        "author_died": 1817,
+        "title": "Persuasion",
+        "first_published": 1817,
+        "edition": "Project Gutenberg etext as packaged in the NLTK gutenberg corpus",
+        "corpus_file": "austen-persuasion.txt",
+        "paragraph": 729,
+        "excerpt": "verbatim"
+      },
+      "copyright_declaration": "Passage: public-domain text, quoted word for word (see source_text). Question, choices and explanations: original Examutor writing. Not copied from any College Board item.",
+      "author": "Claude (AI-assisted questions on a public-domain passage)",
+      "estimated_time_seconds": 50,
+      "created_at": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "validation_results": {
+        "key_verified_by": "author-check; needs independent blind solve",
+        "difficulty_basis": "author"
+      }
+    },
+    {
+      "question_id": "EX-RW-PD-CAS1-008",
+      "version": 1,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
+      "section": "reading_writing",
+      "domain": "Craft and Structure",
+      "skill_id": "RW-CAS-01",
+      "difficulty_initial": 3,
+      "answer_type": "multiple_choice",
+      "stimulus": "The following text is from Jane Austen's 1815 novel Emma.\n\nThe gipsies did not wait for the operations of justice; they took themselves off in a hurry. The young ladies of Highbury might have walked again in safety before their panic began, and the whole history dwindled soon into a matter of little importance but to Emma and her nephews:--in her imagination it maintained its ground, and Henry and John were still asking every day for the story of Harriet and the gipsies, and still tenaciously setting her right if she varied in the slightest particular from the original recital.",
+      "stem": "As used in the text, what does the word \"tenaciously\" most nearly mean?",
+      "options": [
+        "A) persistently",
+        "B) rudely",
+        "C) nervously",
+        "D) quietly"
+      ],
+      "correct_answer": "A",
+      "explanation": "The boys keep correcting her 'if she varied in the slightest particular': they are persistent.",
+      "distractor_rationales": {
+        "B": "Nothing says the boys were rude.",
+        "C": "Nothing suggests nervousness.",
+        "D": "The word is about holding on, not volume."
+      },
+      "distractor_traps": {
+        "B": "unsup",
+        "C": "irr",
+        "D": "irr"
+      },
+      "provenance": "licensed_open",
+      "license_source": "public-domain-literature",
+      "source_text": {
+        "author": "Jane Austen",
+        "author_died": 1817,
+        "title": "Emma",
+        "first_published": 1815,
+        "edition": "Project Gutenberg etext as packaged in the NLTK gutenberg corpus",
+        "corpus_file": "austen-emma.txt",
+        "paragraph": 1663,
+        "excerpt": "verbatim"
+      },
+      "copyright_declaration": "Passage: public-domain text, quoted word for word (see source_text). Question, choices and explanations: original Examutor writing. Not copied from any College Board item.",
+      "author": "Claude (AI-assisted questions on a public-domain passage)",
+      "estimated_time_seconds": 50,
+      "created_at": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "validation_results": {
+        "key_verified_by": "author-check; needs independent blind solve",
+        "difficulty_basis": "author"
+      }
+    },
+    {
+      "question_id": "EX-RW-PD-CAS2-001",
+      "version": 1,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
+      "section": "reading_writing",
+      "domain": "Craft and Structure",
+      "skill_id": "RW-CAS-02",
+      "difficulty_initial": 2,
+      "answer_type": "multiple_choice",
+      "stimulus": "The following text is from G. K. Chesterton's 1908 novel The Man Who Was Thursday.\n\nThe beast outstripped the cabs. They lost him round several corners, and when they came to one of the gates of the Earl's Court Exhibition they found themselves finally blocked. In front of them was an enormous crowd; in the midst of it was an enormous elephant, heaving and shuddering as such shapeless creatures do. [But the President had disappeared.]",
+      "stem": "Which choice best describes the function of the sentence in square brackets in the text as a whole?",
+      "options": [
+        "A) It explains why the crowd had gathered.",
+        "B) It reveals that, despite the chase, the pursuers have lost the person they were after.",
+        "C) It describes the elephant's behaviour in more detail.",
+        "D) It suggests that the President was hiding inside the crowd."
+      ],
+      "correct_answer": "B",
+      "explanation": "After the elephant is found, 'But' introduces the twist that the President, whom they were chasing, is gone.",
+      "distractor_rationales": {
+        "A": "The sentence gives no reason for the crowd.",
+        "C": "The elephant is described in the previous sentence.",
+        "D": "The text says only that he had disappeared, not where he went."
+      },
+      "distractor_traps": {
+        "A": "unsup",
+        "C": "misread",
+        "D": "unsup"
+      },
+      "provenance": "licensed_open",
+      "license_source": "public-domain-literature",
+      "source_text": {
+        "author": "G. K. Chesterton",
+        "author_died": 1936,
+        "title": "The Man Who Was Thursday",
+        "first_published": 1908,
+        "edition": "Project Gutenberg etext as packaged in the NLTK gutenberg corpus",
+        "corpus_file": "chesterton-thursday.txt",
+        "paragraph": 1123,
+        "excerpt": "verbatim"
+      },
+      "copyright_declaration": "Passage: public-domain text, quoted word for word (see source_text). Question, choices and explanations: original Examutor writing. Not copied from any College Board item.",
+      "author": "Claude (AI-assisted questions on a public-domain passage)",
+      "estimated_time_seconds": 75,
+      "created_at": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "validation_results": {
+        "key_verified_by": "author-check; needs independent blind solve",
+        "difficulty_basis": "author"
+      }
+    },
+    {
+      "question_id": "EX-RW-PD-CAS2-002",
+      "version": 1,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
+      "section": "reading_writing",
+      "domain": "Craft and Structure",
+      "skill_id": "RW-CAS-02",
+      "difficulty_initial": 2,
+      "answer_type": "multiple_choice",
+      "stimulus": "The following text is from Jane Austen's 1815 novel Emma.\n\n[Mrs. Weston was most comfortably pleased on the occasion.] Her looks and words had nothing to restrain them. She was happy, she knew she was happy, and knew she ought to be happy. Her congratulations were warm and open; but Emma could not speak so fluently. _She_ was a little occupied in weighing her own feelings, and trying to understand the degree of her agitation, which she rather thought was considerable.",
+      "stem": "Which choice best describes the function of the sentence in square brackets in the text as a whole?",
+      "options": [
+        "A) It introduces a reaction that the text later contrasts with Emma's.",
+        "B) It explains why Emma is agitated.",
+        "C) It suggests that Mrs. Weston is pretending to be pleased.",
+        "D) It summarises the news that Emma has received."
+      ],
+      "correct_answer": "A",
+      "explanation": "The first sentence sets up Mrs. Weston's open pleasure, which is then contrasted with Emma's: 'but Emma could not speak so fluently'.",
+      "distractor_rationales": {
+        "B": "No reason for Emma's agitation is given in this sentence.",
+        "C": "'Nothing to restrain them' shows her pleasure is genuine.",
+        "D": "The news itself is never stated."
+      },
+      "distractor_traps": {
+        "B": "unsup",
+        "C": "opp",
+        "D": "irr"
+      },
+      "provenance": "licensed_open",
+      "license_source": "public-domain-literature",
+      "source_text": {
+        "author": "Jane Austen",
+        "author_died": 1817,
+        "title": "Emma",
+        "first_published": 1815,
+        "edition": "Project Gutenberg etext as packaged in the NLTK gutenberg corpus",
+        "corpus_file": "austen-emma.txt",
+        "paragraph": 1521,
+        "excerpt": "verbatim"
+      },
+      "copyright_declaration": "Passage: public-domain text, quoted word for word (see source_text). Question, choices and explanations: original Examutor writing. Not copied from any College Board item.",
+      "author": "Claude (AI-assisted questions on a public-domain passage)",
+      "estimated_time_seconds": 75,
+      "created_at": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "validation_results": {
+        "key_verified_by": "author-check; needs independent blind solve",
+        "difficulty_basis": "author"
+      }
+    },
+    {
+      "question_id": "EX-RW-PD-CAS2-003",
+      "version": 1,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
+      "section": "reading_writing",
+      "domain": "Craft and Structure",
+      "skill_id": "RW-CAS-02",
+      "difficulty_initial": 4,
+      "answer_type": "multiple_choice",
+      "stimulus": "The following text is from Jane Austen's 1815 novel Emma.\n\nMrs. Weston said no more; and Emma could imagine with what surprize and mortification she must be returning to her seat. [This was Mr. Elton! the amiable, obliging, gentle Mr. Elton.--] She looked round for a moment; he had joined Mr. Knightley at a little distance, and was arranging himself for settled conversation, while smiles of high glee passed between him and his wife.",
+      "stem": "Which choice best describes the function of the sentence in square brackets in the text as a whole?",
+      "options": [
+        "A) It expresses Emma's admiration for Mr. Elton's kindness.",
+        "B) It reports what Mrs. Weston says to Emma.",
+        "C) It ironically sets Mr. Elton's reputation against the unkind behaviour Emma has just seen.",
+        "D) It explains why Mr. Elton has joined Mr. Knightley."
+      ],
+      "correct_answer": "C",
+      "explanation": "Emma has just imagined Mrs. Weston's 'mortification'; calling Elton 'amiable, obliging, gentle' is bitter irony, confirmed by the 'smiles of high glee' with his wife.",
+      "distractor_rationales": {
+        "A": "Takes the ironic praise literally.",
+        "B": "Mrs. Weston 'said no more'; this is Emma's thought.",
+        "D": "It gives no reason for where he sits."
+      },
+      "distractor_traps": {
+        "A": "fig",
+        "B": "misread",
+        "D": "irr"
+      },
+      "provenance": "licensed_open",
+      "license_source": "public-domain-literature",
+      "source_text": {
+        "author": "Jane Austen",
+        "author_died": 1817,
+        "title": "Emma",
+        "first_published": 1815,
+        "edition": "Project Gutenberg etext as packaged in the NLTK gutenberg corpus",
+        "corpus_file": "austen-emma.txt",
+        "paragraph": 1624,
+        "excerpt": "verbatim"
+      },
+      "copyright_declaration": "Passage: public-domain text, quoted word for word (see source_text). Question, choices and explanations: original Examutor writing. Not copied from any College Board item.",
+      "author": "Claude (AI-assisted questions on a public-domain passage)",
+      "estimated_time_seconds": 75,
+      "created_at": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "validation_results": {
+        "key_verified_by": "author-check; needs independent blind solve",
+        "difficulty_basis": "author"
+      }
+    },
+    {
+      "question_id": "EX-RW-PD-CAS2-004",
+      "version": 1,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
+      "section": "reading_writing",
+      "domain": "Craft and Structure",
+      "skill_id": "RW-CAS-02",
+      "difficulty_initial": 4,
+      "answer_type": "multiple_choice",
+      "stimulus": "The following text is from G. K. Chesterton's 1909 novel The Ball and the Cross.\n\nEvan MacIan came out the next morning into the little garden to a fresh silver day, his long face looking more austere than ever in that cold light, his eyelids a little heavy. [He carried one of the swords.] Turnbull was in the little house behind him, demolishing the end of an early breakfast and humming a tune to himself, which could be heard through the open window. A moment or two later he leapt to his feet and came out into the sunlight, still munching toast, his own sword stuck under his arm like a walking-stick.",
+      "stem": "Which choice best describes the function of the sentence in square brackets in the text as a whole?",
+      "options": [
+        "A) It shows that MacIan is too tired to notice what he is carrying.",
+        "B) It contrasts MacIan's serious purpose with Turnbull's careless way of holding his own sword.",
+        "C) It explains why Turnbull is humming.",
+        "D) It reveals that MacIan has taken Turnbull's sword."
+      ],
+      "correct_answer": "B",
+      "explanation": "MacIan simply 'carried' a sword, matching his austere face; Turnbull later has his sword 'stuck under his arm like a walking-stick'. The sentence sets up that contrast.",
+      "distractor_rationales": {
+        "A": "His heavy eyelids suggest tiredness, but nothing says he is unaware of the sword.",
+        "C": "The sword has nothing to do with the humming.",
+        "D": "Turnbull has 'his own sword'."
+      },
+      "distractor_traps": {
+        "A": "unsup",
+        "C": "irr",
+        "D": "unsup"
+      },
+      "provenance": "licensed_open",
+      "license_source": "public-domain-literature",
+      "source_text": {
+        "author": "G. K. Chesterton",
+        "author_died": 1936,
+        "title": "The Ball and the Cross",
+        "first_published": 1909,
+        "edition": "Project Gutenberg etext as packaged in the NLTK gutenberg corpus",
+        "corpus_file": "chesterton-ball.txt",
+        "paragraph": 415,
+        "excerpt": "verbatim"
+      },
+      "copyright_declaration": "Passage: public-domain text, quoted word for word (see source_text). Question, choices and explanations: original Examutor writing. Not copied from any College Board item.",
+      "author": "Claude (AI-assisted questions on a public-domain passage)",
+      "estimated_time_seconds": 75,
+      "created_at": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "validation_results": {
+        "key_verified_by": "author-check; needs independent blind solve",
+        "difficulty_basis": "author"
+      }
+    },
+    {
+      "question_id": "EX-RW-PD-CAS2-005",
+      "version": 1,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
+      "section": "reading_writing",
+      "domain": "Craft and Structure",
+      "skill_id": "RW-CAS-02",
+      "difficulty_initial": 2,
+      "answer_type": "multiple_choice",
+      "stimulus": "The following text is from G. K. Chesterton's 1909 novel The Ball and the Cross.\n\nTurnbull ran off ahead with a rapidity now far greater than his rival's, and soon vanished over the disputed sand-hill. [Then five minutes passed, and then seven minutes; and MacIan bit his lip and swung his sword, and the other did not reappear.] Finally, with a Gaelic oath, Evan started forward to the rescue, and almost at the same moment the small figure of the missing man appeared on the ridge against the sky.",
+      "stem": "Which choice best describes the function of the sentence in square brackets in the text as a whole?",
+      "options": [
+        "A) It builds suspense by showing time passing and MacIan's growing impatience.",
+        "B) It explains how Turnbull escaped from MacIan.",
+        "C) It shows that MacIan had given up waiting.",
+        "D) It describes the landscape around the sand-hill."
+      ],
+      "correct_answer": "A",
+      "explanation": "The counted minutes and MacIan's restless actions build tension before he sets off and Turnbull reappears.",
+      "distractor_rationales": {
+        "B": "Turnbull returns; he does not escape.",
+        "C": "He keeps waiting, then goes to the rescue.",
+        "D": "There is no description of the landscape in this sentence."
+      },
+      "distractor_traps": {
+        "B": "unsup",
+        "C": "opp",
+        "D": "irr"
+      },
+      "provenance": "licensed_open",
+      "license_source": "public-domain-literature",
+      "source_text": {
+        "author": "G. K. Chesterton",
+        "author_died": 1936,
+        "title": "The Ball and the Cross",
+        "first_published": 1909,
+        "edition": "Project Gutenberg etext as packaged in the NLTK gutenberg corpus",
+        "corpus_file": "chesterton-ball.txt",
+        "paragraph": 865,
+        "excerpt": "verbatim"
+      },
+      "copyright_declaration": "Passage: public-domain text, quoted word for word (see source_text). Question, choices and explanations: original Examutor writing. Not copied from any College Board item.",
+      "author": "Claude (AI-assisted questions on a public-domain passage)",
+      "estimated_time_seconds": 75,
+      "created_at": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "validation_results": {
+        "key_verified_by": "author-check; needs independent blind solve",
+        "difficulty_basis": "author"
+      }
+    },
+    {
+      "question_id": "EX-RW-PD-CAS2-006",
+      "version": 1,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
+      "section": "reading_writing",
+      "domain": "Craft and Structure",
+      "skill_id": "RW-CAS-02",
+      "difficulty_initial": 2,
+      "answer_type": "multiple_choice",
+      "stimulus": "The following text is from Maria Edgeworth's 1796 story collection The Parent's Assistant.\n\n[It was in vain that Mary related the fact.] She saw that she gained no belief, as her character was not known to this man, or to any of those who were present. She left the fair as soon as she could; and though she struggled against it, she felt very melancholy. Still she exerted herself every day at her little manufacture; and she endeavoured to console herself by reflecting that she had two friends left who would not give up her character, and who continued steadily to protect her and her sisters.",
+      "stem": "Which choice best describes the function of the sentence in square brackets in the text as a whole?",
+      "options": [
+        "A) It suggests that Mary is not telling the truth.",
+        "B) It shows that Mary has convinced the people at the fair.",
+        "C) It establishes Mary's failure to be believed, which explains her sadness in the rest of the text.",
+        "D) It introduces the two friends who protect Mary."
+      ],
+      "correct_answer": "C",
+      "explanation": "Her account is 'in vain': she 'gained no belief', which leads to her feeling 'very melancholy'.",
+      "distractor_rationales": {
+        "A": "The text says her character was unknown, not that she lied.",
+        "B": "'In vain' means she failed to convince them.",
+        "D": "The friends appear at the end of the text."
+      },
+      "distractor_traps": {
+        "A": "unsup",
+        "B": "opp",
+        "D": "misread"
+      },
+      "provenance": "licensed_open",
+      "license_source": "public-domain-literature",
+      "source_text": {
+        "author": "Maria Edgeworth",
+        "author_died": 1849,
+        "title": "The Parent's Assistant",
+        "first_published": 1796,
+        "edition": "Project Gutenberg etext as packaged in the NLTK gutenberg corpus",
+        "corpus_file": "edgeworth-parents.txt",
+        "paragraph": 79,
+        "excerpt": "verbatim"
+      },
+      "copyright_declaration": "Passage: public-domain text, quoted word for word (see source_text). Question, choices and explanations: original Examutor writing. Not copied from any College Board item.",
+      "author": "Claude (AI-assisted questions on a public-domain passage)",
+      "estimated_time_seconds": 75,
+      "created_at": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "validation_results": {
+        "key_verified_by": "author-check; needs independent blind solve",
+        "difficulty_basis": "author"
+      }
+    },
+    {
+      "question_id": "EX-RW-PD-CAS2-007",
+      "version": 1,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
+      "section": "reading_writing",
+      "domain": "Craft and Structure",
+      "skill_id": "RW-CAS-02",
+      "difficulty_initial": 3,
+      "answer_type": "multiple_choice",
+      "stimulus": "The following text is from Jane Austen's 1817 novel Persuasion.\n\nSoon, however, she began to reason with herself, and try to be feeling less. Eight years, almost eight years had passed, since all had been given up. How absurd to be resuming the agitation which such an interval had banished into distance and indistinctness! [What might not eight years do?] Events of every description, changes, alienations, removals--all, all must be comprised in it, and oblivion of the past-- how natural, how certain too! It included nearly a third part of her own life.",
+      "stem": "Which choice best describes the function of the sentence in square brackets in the text as a whole?",
+      "options": [
+        "A) It asks a question that Anne answers in the next sentence by listing the changes time can bring.",
+        "B) It shows that Anne is unsure how long it has been since the events she remembers.",
+        "C) It suggests that Anne believes nothing has changed in eight years.",
+        "D) It introduces a new character into the scene."
+      ],
+      "correct_answer": "A",
+      "explanation": "The question is followed by 'Events of every description, changes, alienations, removals': Anne answers it herself.",
+      "distractor_rationales": {
+        "B": "She knows exactly: 'almost eight years'.",
+        "C": "She is arguing that a great deal must have changed.",
+        "D": "No new character appears."
+      },
+      "distractor_traps": {
+        "B": "misread",
+        "C": "opp",
+        "D": "irr"
+      },
+      "provenance": "licensed_open",
+      "license_source": "public-domain-literature",
+      "source_text": {
+        "author": "Jane Austen",
+        "author_died": 1817,
+        "title": "Persuasion",
+        "first_published": 1817,
+        "edition": "Project Gutenberg etext as packaged in the NLTK gutenberg corpus",
+        "corpus_file": "austen-persuasion.txt",
+        "paragraph": 205,
+        "excerpt": "verbatim"
+      },
+      "copyright_declaration": "Passage: public-domain text, quoted word for word (see source_text). Question, choices and explanations: original Examutor writing. Not copied from any College Board item.",
+      "author": "Claude (AI-assisted questions on a public-domain passage)",
+      "estimated_time_seconds": 75,
+      "created_at": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "validation_results": {
+        "key_verified_by": "author-check; needs independent blind solve",
+        "difficulty_basis": "author"
+      }
+    },
+    {
+      "question_id": "EX-RW-PD-CAS2-008",
+      "version": 1,
+      "status": "draft",
+      "tier": "exam_grade_candidate",
+      "section": "reading_writing",
+      "domain": "Craft and Structure",
+      "skill_id": "RW-CAS-02",
+      "difficulty_initial": 2,
+      "answer_type": "multiple_choice",
+      "stimulus": "The following text is from Maria Edgeworth's 1796 story collection The Parent's Assistant.\n\n[Oakly laughed at his own folly, in having been persuaded to go to law about the plum-tree;] and he, in process of time, so completely conquered his early prejudice against Scotchmen, that he and Grant became partners in business. Mr. Grant's book-LARNING and knowledge of arithmetic he found highly useful to him; and he, on his side, possessed a great many active, good qualities, which became serviceable to his partner.",
+      "stem": "Which choice best describes the function of the sentence in square brackets in the text as a whole?",
+      "options": [
+        "A) It shows that Oakly is still angry about the plum-tree.",
+        "B) It shows Oakly looking back on an old quarrel as foolish, which prepares for the partnership described next.",
+        "C) It explains Grant's knowledge of arithmetic.",
+        "D) It suggests that Oakly won the case about the plum-tree."
+      ],
+      "correct_answer": "B",
+      "explanation": "Laughing at 'his own folly' shows the quarrel is behind him, leading to his conquering his prejudice and partnering with Grant.",
+      "distractor_rationales": {
+        "A": "He laughs at the quarrel; he is not angry.",
+        "C": "Grant's arithmetic is mentioned later and is unrelated to this sentence.",
+        "D": "The outcome of the case is not given."
+      },
+      "distractor_traps": {
+        "A": "opp",
+        "C": "irr",
+        "D": "unsup"
+      },
+      "provenance": "licensed_open",
+      "license_source": "public-domain-literature",
+      "source_text": {
+        "author": "Maria Edgeworth",
+        "author_died": 1849,
+        "title": "The Parent's Assistant",
+        "first_published": 1796,
+        "edition": "Project Gutenberg etext as packaged in the NLTK gutenberg corpus",
+        "corpus_file": "edgeworth-parents.txt",
+        "paragraph": 1840,
+        "excerpt": "verbatim"
+      },
+      "copyright_declaration": "Passage: public-domain text, quoted word for word (see source_text). Question, choices and explanations: original Examutor writing. Not copied from any College Board item.",
+      "author": "Claude (AI-assisted questions on a public-domain passage)",
+      "estimated_time_seconds": 75,
+      "created_at": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "validation_results": {
+        "key_verified_by": "author-check; needs independent blind solve",
+        "difficulty_basis": "author"
+      }
+    }
+  ]
+}

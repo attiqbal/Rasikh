@@ -1,0 +1,56 @@
+{
+  "lesson_id": "LESSON-MATH-ALG-02",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "MATH-ALG-02",
+  "title": "Linear equations in two variables",
+  "summary": "Write and read equations like ax + by = c that describe two quantities that trade off against each other.",
+  "minutes": 8,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Two unknowns, one rule",
+      "body": "An equation like 3x + 5y = 60 has many solutions: every pair (x, y) that makes it true. On the test it usually describes a budget or a total.\n\nExample: pens cost $3 and notebooks cost $5, and you spend exactly $60. If x is pens and y is notebooks, then 3x + 5y = 60. The coefficient is the price; the right side is the total."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: build the equation",
+      "problem": "A theatre sells adult tickets for $12 and child tickets for $7. One evening it took $415. Write an equation for this, with a adult tickets and c child tickets. If 20 adult tickets were sold, how many child tickets were sold?",
+      "steps": [
+        "Each adult ticket adds 12, so adults bring in 12a. Children bring in 7c.",
+        "The total is 415, so 12a + 7c = 415.",
+        "Put a = 20: 240 + 7c = 415, so 7c = 175.",
+        "c = 25. Check: 12(20) + 7(25) = 240 + 175 = 415."
+      ],
+      "answer": "12a + 7c = 415; 25 child tickets"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a real practice question on this skill. Take your time."
+    },
+    {
+      "type": "text",
+      "title": "Intercepts tell a story",
+      "body": "Setting one variable to 0 gives an intercept. In 3x + 5y = 60, if x = 0 then y = 12: you could buy 12 notebooks and no pens. If y = 0 then x = 20.\n\nThe slope of 3x + 5y = 60 is -3/5. Each extra notebook costs the same as 5/3 pens, so buying one more notebook means 5/3 fewer pens."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Coefficient times variable is the contribution of that item; the constant is the total.",
+        "Set x = 0 or y = 0 to find what the intercepts mean.",
+        "For ax + by = c, the slope is -a/b.",
+        "Check that your pair satisfies the original equation."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

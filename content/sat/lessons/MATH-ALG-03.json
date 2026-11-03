@@ -1,0 +1,55 @@
+{
+  "lesson_id": "LESSON-MATH-ALG-03",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "MATH-ALG-03",
+  "title": "Linear functions",
+  "summary": "Read slope as a rate and the y-intercept as a starting value, in equations, tables and graphs.",
+  "minutes": 8,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Starting value and rate",
+      "body": "A linear function has the form f(x) = mx + b. The number b is the value when x is 0: the starting amount. The number m is how much f changes each time x goes up by 1: the rate.\n\nExample: a phone plan costs $15 a month plus $0.10 per text. C(t) = 0.10t + 15. The 15 is the fixed fee; the 0.10 is the cost per text."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: slope from two points",
+      "problem": "A plant is 4 cm tall on day 2 and 10 cm tall on day 5. It grows at a constant rate. Write h(d), its height on day d.",
+      "steps": [
+        "Slope = change in height / change in days = (10 - 4) / (5 - 2) = 6 / 3 = 2 cm per day.",
+        "Use one point to find b: 4 = 2(2) + b, so b = 0.",
+        "So h(d) = 2d. Check day 5: 2(5) = 10. Correct."
+      ],
+      "answer": "h(d) = 2d"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a real practice question on this skill. Take your time."
+    },
+    {
+      "type": "text",
+      "title": "Tables and graphs",
+      "body": "In a table, the function is linear if equal steps in x give equal steps in y. The rate is the y-step divided by the x-step.\n\nOn a graph, the slope is rise over run and the y-intercept is where the line crosses the vertical axis. A steeper line has a larger rate; a line falling to the right has a negative slope."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "In f(x) = mx + b, m is the rate and b is the starting value.",
+        "Slope = (y2 - y1) / (x2 - x1).",
+        "In context, say the units: dollars per text, cm per day.",
+        "Equal x-steps with equal y-steps means linear."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

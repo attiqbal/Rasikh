@@ -1,0 +1,56 @@
+{
+  "lesson_id": "LESSON-MATH-ALG-04",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "MATH-ALG-04",
+  "title": "Systems of two linear equations",
+  "summary": "Find where two lines meet by substitution or elimination, and spot systems with no solution or infinitely many.",
+  "minutes": 9,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "What a solution means",
+      "body": "A system of two equations asks for the pair (x, y) that makes both true at once. On a graph, that is where the two lines cross.\n\nTwo methods: substitution (solve one equation for a variable and put it into the other) and elimination (add or subtract the equations to remove a variable)."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: elimination",
+      "problem": "Solve: x + y = 10 and 3x - y = 14.",
+      "steps": [
+        "Add the equations. The y terms cancel: 4x = 24.",
+        "So x = 6.",
+        "Put x = 6 into x + y = 10: y = 4.",
+        "Check in the second equation: 3(6) - 4 = 14. Correct."
+      ],
+      "answer": "x = 6, y = 4"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a real practice question on this skill. Take your time."
+    },
+    {
+      "type": "text",
+      "title": "No solution or infinitely many",
+      "body": "If the two lines have the same slope but different intercepts, they are parallel and never meet: no solution.\n\nIf one equation is a multiple of the other, they are the same line: infinitely many solutions.\n\nExample: 2x + 3y = 6 and 4x + 6y = k. The second is twice the first when k = 12, so k = 12 gives infinitely many solutions; any other k gives none."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "The solution is the point that works in both equations.",
+        "Use elimination when a variable has matching or opposite coefficients.",
+        "Same slope, different intercept: no solution.",
+        "One equation a multiple of the other: infinitely many solutions."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

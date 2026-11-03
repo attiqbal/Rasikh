@@ -1,0 +1,56 @@
+{
+  "lesson_id": "LESSON-RW-IAI-02",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "RW-IAI-02",
+  "title": "Command of evidence: textual",
+  "summary": "Pick the quotation or finding that most directly supports, weakens or illustrates a claim.",
+  "minutes": 8,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "What these questions test",
+      "body": "You get a claim and four pieces of evidence. Your job is not to decide whether the claim is true. It is to find the one piece of evidence that would most directly support it (or weaken it, if the question says so).\n\nStart by underlining the exact words of the claim. Most claims have two parts, and the right evidence matches both."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: match both parts",
+      "problem": "Claim: a researcher argues that bees prefer flowers that are both blue and scented. Which finding would most directly support the claim?",
+      "steps": [
+        "The claim has two parts: blue and scented.",
+        "A finding that bees visit blue flowers more often matches only one part.",
+        "A finding that bees visit scented flowers more often also matches only one part.",
+        "A finding that bees visited blue, scented flowers more than blue unscented or scented non-blue flowers matches both parts. That is the answer."
+      ],
+      "answer": "The finding that compares blue and scented flowers with flowers that have only one of the two features"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a real practice question on this skill. Take your time."
+    },
+    {
+      "type": "text",
+      "title": "Support, weaken, illustrate",
+      "body": "Read the question word carefully. Support means the evidence makes the claim more likely. Weaken means it makes the claim less likely. Illustrate means it is an example of what the claim describes.\n\nFor a poem or story, the claim is often about a character's feeling or a theme. Pick the line that shows that exact feeling, not a line that is merely about the same subject."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Underline the claim, and split it into its parts.",
+        "The answer must match every part of the claim.",
+        "Evidence that is true but about something else is a trap.",
+        "Check the verb in the question: support, weaken or illustrate."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

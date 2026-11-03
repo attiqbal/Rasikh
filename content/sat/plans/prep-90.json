@@ -1,0 +1,2843 @@
+{
+ "plan_id": "prep-90",
+ "version": 1,
+ "template_method": "plan-template-v1",
+ "status": "draft",
+ "title": "3-month prep course",
+ "days": 91,
+ "target_minutes_per_day": 45,
+ "summary": "Thirteen weeks, six days a week, about 45 minutes a day. Every skill gets a learn day and a sharpen day with all three videos, readings and timed practice. Five full mocks.",
+ "best_for": "Your test is about 3 months away: the standard full preparation.",
+ "mocks": 5,
+ "video_catalogue": "series-v1",
+ "weeks": [
+  {
+   "week": 1,
+   "skills": [
+    "RW-SEC-01",
+    "MATH-ALG-01"
+   ],
+   "days": [
+    {
+     "day": 1,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "ORIENT_intro-01",
+       "title": "How the digital SAT works",
+       "minutes": 4,
+       "key": "d001-1"
+      },
+      {
+       "type": "video",
+       "ref": "ORIENT_intro-02",
+       "title": "Your exam tools in Examutor",
+       "minutes": 4,
+       "key": "d001-2"
+      },
+      {
+       "type": "video",
+       "ref": "ORIENT_intro-05",
+       "title": "Examutor mock vs the real test",
+       "minutes": 3,
+       "key": "d001-3"
+      }
+     ],
+     "minutes": 11
+    },
+    {
+     "day": 2,
+     "kind": "mock",
+     "tasks": [
+      {
+       "type": "mock",
+       "number": 1,
+       "title": "Full mock exam 1 (timed, with break)",
+       "minutes": 145,
+       "key": "d002-1"
+      }
+     ],
+     "minutes": 145
+    },
+    {
+     "day": 3,
+     "kind": "review",
+     "tasks": [
+      {
+       "type": "mock_review",
+       "number": 1,
+       "title": "Review mock 1: sort every miss into its bin and redo it cold",
+       "minutes": 40,
+       "key": "d003-1"
+      },
+      {
+       "type": "video",
+       "ref": "ORIENT_intro-04",
+       "title": "How to learn from mistakes",
+       "minutes": 4,
+       "key": "d003-2"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d003-3"
+      }
+     ],
+     "minutes": 52
+    },
+    {
+     "day": 4,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "RW-SEC-01_concept-01",
+       "title": "Boundaries 1: sentences and clauses",
+       "minutes": 5,
+       "key": "d004-1"
+      },
+      {
+       "type": "video",
+       "ref": "RW-SEC-01_concept-02",
+       "title": "Boundaries 2: commas, semicolons, colons, dashes",
+       "minutes": 5,
+       "key": "d004-2"
+      },
+      {
+       "type": "reading",
+       "skill_id": "RW-SEC-01",
+       "title": "Read: Boundaries notes",
+       "minutes": 10,
+       "key": "d004-3"
+      },
+      {
+       "type": "practice",
+       "skill_id": "RW-SEC-01",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Boundaries (15 questions)",
+       "minutes": 18,
+       "key": "d004-4"
+      }
+     ],
+     "minutes": 38
+    },
+    {
+     "day": 5,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "RW-SEC-01_worked-01",
+       "title": "Boundaries: worked examples",
+       "minutes": 5,
+       "key": "d005-1"
+      },
+      {
+       "type": "video",
+       "ref": "RW-SEC-01_traps-01",
+       "title": "Boundaries: traps",
+       "minutes": 3,
+       "key": "d005-2"
+      },
+      {
+       "type": "spot_trap",
+       "skill_id": "RW-SEC-01",
+       "title": "Spot the trap: Boundaries",
+       "minutes": 6,
+       "key": "d005-3"
+      },
+      {
+       "type": "practice",
+       "skill_id": "RW-SEC-01",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Boundaries (15 questions)",
+       "minutes": 18,
+       "key": "d005-4"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d005-5"
+      }
+     ],
+     "minutes": 40
+    },
+    {
+     "day": 6,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-ALG-01_concept-01",
+       "title": "Linear equations in one variable",
+       "minutes": 5,
+       "key": "d006-1"
+      },
+      {
+       "type": "reading",
+       "skill_id": "MATH-ALG-01",
+       "title": "Read: Linear equations in one variable notes",
+       "minutes": 10,
+       "key": "d006-2"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-ALG-01",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Linear equations in one variable (15 questions)",
+       "minutes": 24,
+       "key": "d006-3"
+      }
+     ],
+     "minutes": 39
+    },
+    {
+     "day": 7,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "skills": [
+    "MATH-ALG-01",
+    "MATH-ALG-02",
+    "RW-SEC-02",
+    "MATH-ALG-03"
+   ],
+   "days": [
+    {
+     "day": 8,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-ALG-01_worked-01",
+       "title": "One-variable equations: worked examples",
+       "minutes": 5,
+       "key": "d008-1"
+      },
+      {
+       "type": "video",
+       "ref": "MATH-ALG-01_traps-01",
+       "title": "One-variable equations: traps",
+       "minutes": 3,
+       "key": "d008-2"
+      },
+      {
+       "type": "spot_trap",
+       "skill_id": "MATH-ALG-01",
+       "title": "Spot the trap: Linear equations in one variable",
+       "minutes": 6,
+       "key": "d008-3"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-ALG-01",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Linear equations in one variable (15 questions)",
+       "minutes": 24,
+       "key": "d008-4"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d008-5"
+      }
+     ],
+     "minutes": 46
+    },
+    {
+     "day": 9,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-ALG-02_concept-01",
+       "title": "Linear equations in two variables",
+       "minutes": 5,
+       "key": "d009-1"
+      },
+      {
+       "type": "reading",
+       "skill_id": "MATH-ALG-02",
+       "title": "Read: Linear equations in two variables notes",
+       "minutes": 10,
+       "key": "d009-2"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-ALG-02",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Linear equations in two variables (15 questions)",
+       "minutes": 24,
+       "key": "d009-3"
+      }
+     ],
+     "minutes": 39
+    },
+    {
+     "day": 10,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-ALG-02_worked-01",
+       "title": "Two-variable equations: worked examples",
+       "minutes": 5,
+       "key": "d010-1"
+      },
+      {
+       "type": "video",
+       "ref": "MATH-ALG-02_traps-01",
+       "title": "Two-variable equations: traps",
+       "minutes": 3,
+       "key": "d010-2"
+      },
+      {
+       "type": "spot_trap",
+       "skill_id": "MATH-ALG-02",
+       "title": "Spot the trap: Linear equations in two variables",
+       "minutes": 6,
+       "key": "d010-3"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-ALG-02",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Linear equations in two variables (15 questions)",
+       "minutes": 24,
+       "key": "d010-4"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d010-5"
+      }
+     ],
+     "minutes": 46
+    },
+    {
+     "day": 11,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "RW-SEC-02_concept-01",
+       "title": "Form and sense 1: agreement",
+       "minutes": 5,
+       "key": "d011-1"
+      },
+      {
+       "type": "video",
+       "ref": "RW-SEC-02_concept-02",
+       "title": "Form and sense 2: verb tense and form",
+       "minutes": 5,
+       "key": "d011-2"
+      },
+      {
+       "type": "video",
+       "ref": "RW-SEC-02_concept-03",
+       "title": "Form and sense 3: modifiers and possessives",
+       "minutes": 5,
+       "key": "d011-3"
+      },
+      {
+       "type": "reading",
+       "skill_id": "RW-SEC-02",
+       "title": "Read: Form, structure and sense notes",
+       "minutes": 10,
+       "key": "d011-4"
+      },
+      {
+       "type": "practice",
+       "skill_id": "RW-SEC-02",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Form, structure and sense (15 questions)",
+       "minutes": 18,
+       "key": "d011-5"
+      }
+     ],
+     "minutes": 43
+    },
+    {
+     "day": 12,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "RW-SEC-02_worked-01",
+       "title": "Form and sense: worked examples",
+       "minutes": 5,
+       "key": "d012-1"
+      },
+      {
+       "type": "video",
+       "ref": "RW-SEC-02_traps-01",
+       "title": "Form and sense: traps",
+       "minutes": 3,
+       "key": "d012-2"
+      },
+      {
+       "type": "spot_trap",
+       "skill_id": "RW-SEC-02",
+       "title": "Spot the trap: Form, structure and sense",
+       "minutes": 6,
+       "key": "d012-3"
+      },
+      {
+       "type": "practice",
+       "skill_id": "RW-SEC-02",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Form, structure and sense (15 questions)",
+       "minutes": 18,
+       "key": "d012-4"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d012-5"
+      }
+     ],
+     "minutes": 40
+    },
+    {
+     "day": 13,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-ALG-03_concept-01",
+       "title": "Linear functions",
+       "minutes": 5,
+       "key": "d013-1"
+      },
+      {
+       "type": "reading",
+       "skill_id": "MATH-ALG-03",
+       "title": "Read: Linear functions notes",
+       "minutes": 10,
+       "key": "d013-2"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-ALG-03",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Linear functions (15 questions)",
+       "minutes": 24,
+       "key": "d013-3"
+      }
+     ],
+     "minutes": 39
+    },
+    {
+     "day": 14,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "skills": [
+    "MATH-ALG-03",
+    "MATH-ALG-04",
+    "RW-EOI-01",
+    "MATH-ALG-05"
+   ],
+   "days": [
+    {
+     "day": 15,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-ALG-03_worked-01",
+       "title": "Linear functions: worked examples",
+       "minutes": 5,
+       "key": "d015-1"
+      },
+      {
+       "type": "video",
+       "ref": "MATH-ALG-03_traps-01",
+       "title": "Linear functions: traps",
+       "minutes": 3,
+       "key": "d015-2"
+      },
+      {
+       "type": "spot_trap",
+       "skill_id": "MATH-ALG-03",
+       "title": "Spot the trap: Linear functions",
+       "minutes": 6,
+       "key": "d015-3"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-ALG-03",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Linear functions (15 questions)",
+       "minutes": 24,
+       "key": "d015-4"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d015-5"
+      }
+     ],
+     "minutes": 46
+    },
+    {
+     "day": 16,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-ALG-04_concept-01",
+       "title": "Systems of equations: where two lines meet",
+       "minutes": 5,
+       "key": "d016-1"
+      },
+      {
+       "type": "reading",
+       "skill_id": "MATH-ALG-04",
+       "title": "Read: Systems of two linear equations notes",
+       "minutes": 10,
+       "key": "d016-2"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-ALG-04",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Systems of two linear equations (15 questions)",
+       "minutes": 24,
+       "key": "d016-3"
+      }
+     ],
+     "minutes": 39
+    },
+    {
+     "day": 17,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-ALG-04_worked-01",
+       "title": "Systems: worked examples",
+       "minutes": 5,
+       "key": "d017-1"
+      },
+      {
+       "type": "video",
+       "ref": "MATH-ALG-04_traps-01",
+       "title": "Systems: traps",
+       "minutes": 3,
+       "key": "d017-2"
+      },
+      {
+       "type": "spot_trap",
+       "skill_id": "MATH-ALG-04",
+       "title": "Spot the trap: Systems of two linear equations",
+       "minutes": 6,
+       "key": "d017-3"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-ALG-04",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Systems of two linear equations (15 questions)",
+       "minutes": 24,
+       "key": "d017-4"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d017-5"
+      }
+     ],
+     "minutes": 46
+    },
+    {
+     "day": 18,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "RW-EOI-01_concept-01",
+       "title": "Transitions",
+       "minutes": 5,
+       "key": "d018-1"
+      },
+      {
+       "type": "reading",
+       "skill_id": "RW-EOI-01",
+       "title": "Read: Transitions notes",
+       "minutes": 10,
+       "key": "d018-2"
+      },
+      {
+       "type": "practice",
+       "skill_id": "RW-EOI-01",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Transitions (15 questions)",
+       "minutes": 18,
+       "key": "d018-3"
+      }
+     ],
+     "minutes": 33
+    },
+    {
+     "day": 19,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "RW-EOI-01_worked-01",
+       "title": "Transitions: worked examples",
+       "minutes": 5,
+       "key": "d019-1"
+      },
+      {
+       "type": "video",
+       "ref": "RW-EOI-01_traps-01",
+       "title": "Transitions: traps",
+       "minutes": 3,
+       "key": "d019-2"
+      },
+      {
+       "type": "spot_trap",
+       "skill_id": "RW-EOI-01",
+       "title": "Spot the trap: Transitions",
+       "minutes": 6,
+       "key": "d019-3"
+      },
+      {
+       "type": "practice",
+       "skill_id": "RW-EOI-01",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Transitions (15 questions)",
+       "minutes": 18,
+       "key": "d019-4"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d019-5"
+      }
+     ],
+     "minutes": 40
+    },
+    {
+     "day": 20,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-ALG-05_concept-01",
+       "title": "Linear inequalities",
+       "minutes": 5,
+       "key": "d020-1"
+      },
+      {
+       "type": "reading",
+       "skill_id": "MATH-ALG-05",
+       "title": "Read: Linear inequalities notes",
+       "minutes": 10,
+       "key": "d020-2"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-ALG-05",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Linear inequalities (15 questions)",
+       "minutes": 24,
+       "key": "d020-3"
+      }
+     ],
+     "minutes": 39
+    },
+    {
+     "day": 21,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "skills": [
+    "MATH-ALG-05",
+    "MATH-ADV-01",
+    "RW-IAI-01",
+    "MATH-ADV-02"
+   ],
+   "days": [
+    {
+     "day": 22,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-ALG-05_worked-01",
+       "title": "Inequalities: worked examples",
+       "minutes": 5,
+       "key": "d022-1"
+      },
+      {
+       "type": "video",
+       "ref": "MATH-ALG-05_traps-01",
+       "title": "Inequalities: traps",
+       "minutes": 3,
+       "key": "d022-2"
+      },
+      {
+       "type": "spot_trap",
+       "skill_id": "MATH-ALG-05",
+       "title": "Spot the trap: Linear inequalities",
+       "minutes": 6,
+       "key": "d022-3"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-ALG-05",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Linear inequalities (15 questions)",
+       "minutes": 24,
+       "key": "d022-4"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d022-5"
+      }
+     ],
+     "minutes": 46
+    },
+    {
+     "day": 23,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-ADV-01_concept-01",
+       "title": "Equivalent expressions",
+       "minutes": 5,
+       "key": "d023-1"
+      },
+      {
+       "type": "reading",
+       "skill_id": "MATH-ADV-01",
+       "title": "Read: Equivalent expressions notes",
+       "minutes": 10,
+       "key": "d023-2"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-ADV-01",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Equivalent expressions (15 questions)",
+       "minutes": 24,
+       "key": "d023-3"
+      }
+     ],
+     "minutes": 39
+    },
+    {
+     "day": 24,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-ADV-01_worked-01",
+       "title": "Equivalent expressions: worked examples",
+       "minutes": 5,
+       "key": "d024-1"
+      },
+      {
+       "type": "video",
+       "ref": "MATH-ADV-01_traps-01",
+       "title": "Equivalent expressions: traps",
+       "minutes": 3,
+       "key": "d024-2"
+      },
+      {
+       "type": "spot_trap",
+       "skill_id": "MATH-ADV-01",
+       "title": "Spot the trap: Equivalent expressions",
+       "minutes": 6,
+       "key": "d024-3"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-ADV-01",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Equivalent expressions (15 questions)",
+       "minutes": 24,
+       "key": "d024-4"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d024-5"
+      }
+     ],
+     "minutes": 46
+    },
+    {
+     "day": 25,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "RW-IAI-01_concept-01",
+       "title": "Central ideas and details",
+       "minutes": 5,
+       "key": "d025-1"
+      },
+      {
+       "type": "reading",
+       "skill_id": "RW-IAI-01",
+       "title": "Read: Central ideas and details notes",
+       "minutes": 10,
+       "key": "d025-2"
+      },
+      {
+       "type": "practice",
+       "skill_id": "RW-IAI-01",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Central ideas and details (15 questions)",
+       "minutes": 18,
+       "key": "d025-3"
+      }
+     ],
+     "minutes": 33
+    },
+    {
+     "day": 26,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "RW-IAI-01_worked-01",
+       "title": "Central ideas: worked examples",
+       "minutes": 5,
+       "key": "d026-1"
+      },
+      {
+       "type": "video",
+       "ref": "RW-IAI-01_traps-01",
+       "title": "Central ideas: traps",
+       "minutes": 3,
+       "key": "d026-2"
+      },
+      {
+       "type": "spot_trap",
+       "skill_id": "RW-IAI-01",
+       "title": "Spot the trap: Central ideas and details",
+       "minutes": 6,
+       "key": "d026-3"
+      },
+      {
+       "type": "practice",
+       "skill_id": "RW-IAI-01",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Central ideas and details (15 questions)",
+       "minutes": 18,
+       "key": "d026-4"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d026-5"
+      }
+     ],
+     "minutes": 40
+    },
+    {
+     "day": 27,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-ADV-02_concept-01",
+       "title": "Nonlinear equations and systems",
+       "minutes": 5,
+       "key": "d027-1"
+      },
+      {
+       "type": "video",
+       "ref": "MATH-ADV-02_concept-02",
+       "title": "The quadratic formula and the discriminant",
+       "minutes": 5,
+       "key": "d027-2"
+      },
+      {
+       "type": "reading",
+       "skill_id": "MATH-ADV-02",
+       "title": "Read: Nonlinear equations in one variable and systems notes",
+       "minutes": 10,
+       "key": "d027-3"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-ADV-02",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Nonlinear equations in one variable and systems (15 questions)",
+       "minutes": 24,
+       "key": "d027-4"
+      }
+     ],
+     "minutes": 44
+    },
+    {
+     "day": 28,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 5,
+   "skills": [
+    "MATH-ADV-02",
+    "RW-CAS-01",
+    "MATH-ADV-03"
+   ],
+   "days": [
+    {
+     "day": 29,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "ORIENT_intro-03",
+       "title": "Pacing and guessing",
+       "minutes": 4,
+       "key": "d029-1"
+      },
+      {
+       "type": "video",
+       "ref": "MATH-ADV-02_worked-01",
+       "title": "Nonlinear equations: worked examples",
+       "minutes": 5,
+       "key": "d029-2"
+      },
+      {
+       "type": "video",
+       "ref": "MATH-ADV-02_traps-01",
+       "title": "Nonlinear equations: traps",
+       "minutes": 3,
+       "key": "d029-3"
+      },
+      {
+       "type": "spot_trap",
+       "skill_id": "MATH-ADV-02",
+       "title": "Spot the trap: Nonlinear equations in one variable and systems",
+       "minutes": 6,
+       "key": "d029-4"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-ADV-02",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Nonlinear equations in one variable and systems (15 questions)",
+       "minutes": 24,
+       "key": "d029-5"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d029-6"
+      }
+     ],
+     "minutes": 50
+    },
+    {
+     "day": 30,
+     "kind": "mock",
+     "tasks": [
+      {
+       "type": "mock",
+       "number": 2,
+       "title": "Full mock exam 2 (timed, with break)",
+       "minutes": 145,
+       "key": "d030-1"
+      }
+     ],
+     "minutes": 145
+    },
+    {
+     "day": 31,
+     "kind": "review",
+     "tasks": [
+      {
+       "type": "mock_review",
+       "number": 2,
+       "title": "Review mock 2: sort every miss into its bin and redo it cold",
+       "minutes": 40,
+       "key": "d031-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d031-2"
+      }
+     ],
+     "minutes": 48
+    },
+    {
+     "day": 32,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "RW-CAS-01_concept-01",
+       "title": "Words in context",
+       "minutes": 5,
+       "key": "d032-1"
+      },
+      {
+       "type": "reading",
+       "skill_id": "RW-CAS-01",
+       "title": "Read: Words in context notes",
+       "minutes": 10,
+       "key": "d032-2"
+      },
+      {
+       "type": "practice",
+       "skill_id": "RW-CAS-01",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Words in context (15 questions)",
+       "minutes": 18,
+       "key": "d032-3"
+      }
+     ],
+     "minutes": 33
+    },
+    {
+     "day": 33,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "RW-CAS-01_worked-01",
+       "title": "Words in context: worked examples",
+       "minutes": 5,
+       "key": "d033-1"
+      },
+      {
+       "type": "video",
+       "ref": "RW-CAS-01_traps-01",
+       "title": "Words in context: traps",
+       "minutes": 3,
+       "key": "d033-2"
+      },
+      {
+       "type": "spot_trap",
+       "skill_id": "RW-CAS-01",
+       "title": "Spot the trap: Words in context",
+       "minutes": 6,
+       "key": "d033-3"
+      },
+      {
+       "type": "practice",
+       "skill_id": "RW-CAS-01",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Words in context (15 questions)",
+       "minutes": 18,
+       "key": "d033-4"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d033-5"
+      }
+     ],
+     "minutes": 40
+    },
+    {
+     "day": 34,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-ADV-03_concept-01",
+       "title": "Nonlinear functions: notation and graphs",
+       "minutes": 5,
+       "key": "d034-1"
+      },
+      {
+       "type": "video",
+       "ref": "MATH-ADV-03_concept-02",
+       "title": "Quadratic functions: vertex and roots",
+       "minutes": 5,
+       "key": "d034-2"
+      },
+      {
+       "type": "video",
+       "ref": "MATH-ADV-03_concept-03",
+       "title": "Exponential vs linear growth",
+       "minutes": 5,
+       "key": "d034-3"
+      },
+      {
+       "type": "reading",
+       "skill_id": "MATH-ADV-03",
+       "title": "Read: Nonlinear functions notes",
+       "minutes": 10,
+       "key": "d034-4"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-ADV-03",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Nonlinear functions (15 questions)",
+       "minutes": 24,
+       "key": "d034-5"
+      }
+     ],
+     "minutes": 49
+    },
+    {
+     "day": 35,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 6,
+   "skills": [
+    "MATH-ADV-03",
+    "MATH-PSD-01",
+    "RW-IAI-02",
+    "MATH-PSD-02"
+   ],
+   "days": [
+    {
+     "day": 36,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-ADV-03_worked-01",
+       "title": "Nonlinear functions: worked examples",
+       "minutes": 5,
+       "key": "d036-1"
+      },
+      {
+       "type": "video",
+       "ref": "MATH-ADV-03_traps-01",
+       "title": "Nonlinear functions: traps",
+       "minutes": 3,
+       "key": "d036-2"
+      },
+      {
+       "type": "spot_trap",
+       "skill_id": "MATH-ADV-03",
+       "title": "Spot the trap: Nonlinear functions",
+       "minutes": 6,
+       "key": "d036-3"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-ADV-03",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Nonlinear functions (15 questions)",
+       "minutes": 24,
+       "key": "d036-4"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d036-5"
+      }
+     ],
+     "minutes": 46
+    },
+    {
+     "day": 37,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-PSD-01_concept-01",
+       "title": "Ratios, rates, proportions and units",
+       "minutes": 5,
+       "key": "d037-1"
+      },
+      {
+       "type": "reading",
+       "skill_id": "MATH-PSD-01",
+       "title": "Read: Ratios, rates, proportions and units notes",
+       "minutes": 10,
+       "key": "d037-2"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-PSD-01",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Ratios, rates, proportions and units (15 questions)",
+       "minutes": 24,
+       "key": "d037-3"
+      }
+     ],
+     "minutes": 39
+    },
+    {
+     "day": 38,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-PSD-01_worked-01",
+       "title": "Ratios and units: worked examples",
+       "minutes": 5,
+       "key": "d038-1"
+      },
+      {
+       "type": "video",
+       "ref": "MATH-PSD-01_traps-01",
+       "title": "Ratios and units: traps",
+       "minutes": 3,
+       "key": "d038-2"
+      },
+      {
+       "type": "spot_trap",
+       "skill_id": "MATH-PSD-01",
+       "title": "Spot the trap: Ratios, rates, proportions and units",
+       "minutes": 6,
+       "key": "d038-3"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-PSD-01",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Ratios, rates, proportions and units (15 questions)",
+       "minutes": 24,
+       "key": "d038-4"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d038-5"
+      }
+     ],
+     "minutes": 46
+    },
+    {
+     "day": 39,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "RW-IAI-02_concept-01",
+       "title": "Textual evidence",
+       "minutes": 5,
+       "key": "d039-1"
+      },
+      {
+       "type": "reading",
+       "skill_id": "RW-IAI-02",
+       "title": "Read: Command of evidence: textual notes",
+       "minutes": 10,
+       "key": "d039-2"
+      },
+      {
+       "type": "practice",
+       "skill_id": "RW-IAI-02",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Command of evidence: textual (15 questions)",
+       "minutes": 18,
+       "key": "d039-3"
+      }
+     ],
+     "minutes": 33
+    },
+    {
+     "day": 40,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "RW-IAI-02_worked-01",
+       "title": "Textual evidence: worked examples",
+       "minutes": 5,
+       "key": "d040-1"
+      },
+      {
+       "type": "video",
+       "ref": "RW-IAI-02_traps-01",
+       "title": "Textual evidence: traps",
+       "minutes": 3,
+       "key": "d040-2"
+      },
+      {
+       "type": "spot_trap",
+       "skill_id": "RW-IAI-02",
+       "title": "Spot the trap: Command of evidence: textual",
+       "minutes": 6,
+       "key": "d040-3"
+      },
+      {
+       "type": "practice",
+       "skill_id": "RW-IAI-02",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Command of evidence: textual (15 questions)",
+       "minutes": 18,
+       "key": "d040-4"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d040-5"
+      }
+     ],
+     "minutes": 40
+    },
+    {
+     "day": 41,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-PSD-02_concept-01",
+       "title": "Percentages",
+       "minutes": 5,
+       "key": "d041-1"
+      },
+      {
+       "type": "reading",
+       "skill_id": "MATH-PSD-02",
+       "title": "Read: Percentages notes",
+       "minutes": 10,
+       "key": "d041-2"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-PSD-02",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Percentages (15 questions)",
+       "minutes": 24,
+       "key": "d041-3"
+      }
+     ],
+     "minutes": 39
+    },
+    {
+     "day": 42,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 7,
+   "skills": [
+    "MATH-PSD-02",
+    "MATH-PSD-03",
+    "RW-IAI-03",
+    "MATH-PSD-04"
+   ],
+   "days": [
+    {
+     "day": 43,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-PSD-02_worked-01",
+       "title": "Percentages: worked examples",
+       "minutes": 5,
+       "key": "d043-1"
+      },
+      {
+       "type": "video",
+       "ref": "MATH-PSD-02_traps-01",
+       "title": "Percentages: traps",
+       "minutes": 3,
+       "key": "d043-2"
+      },
+      {
+       "type": "spot_trap",
+       "skill_id": "MATH-PSD-02",
+       "title": "Spot the trap: Percentages",
+       "minutes": 6,
+       "key": "d043-3"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-PSD-02",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Percentages (15 questions)",
+       "minutes": 24,
+       "key": "d043-4"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d043-5"
+      }
+     ],
+     "minutes": 46
+    },
+    {
+     "day": 44,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-PSD-03_concept-01",
+       "title": "One-variable data: center and spread",
+       "minutes": 4,
+       "key": "d044-1"
+      },
+      {
+       "type": "reading",
+       "skill_id": "MATH-PSD-03",
+       "title": "Read: One-variable data: center and spread notes",
+       "minutes": 10,
+       "key": "d044-2"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-PSD-03",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: One-variable data: center and spread (15 questions)",
+       "minutes": 24,
+       "key": "d044-3"
+      }
+     ],
+     "minutes": 38
+    },
+    {
+     "day": 45,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-PSD-03_worked-01",
+       "title": "Center and spread: worked examples",
+       "minutes": 5,
+       "key": "d045-1"
+      },
+      {
+       "type": "video",
+       "ref": "MATH-PSD-03_traps-01",
+       "title": "Center and spread: traps",
+       "minutes": 3,
+       "key": "d045-2"
+      },
+      {
+       "type": "spot_trap",
+       "skill_id": "MATH-PSD-03",
+       "title": "Spot the trap: One-variable data: center and spread",
+       "minutes": 6,
+       "key": "d045-3"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-PSD-03",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: One-variable data: center and spread (15 questions)",
+       "minutes": 24,
+       "key": "d045-4"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d045-5"
+      }
+     ],
+     "minutes": 46
+    },
+    {
+     "day": 46,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "RW-IAI-03_concept-01",
+       "title": "Evidence from tables and graphs",
+       "minutes": 5,
+       "key": "d046-1"
+      },
+      {
+       "type": "reading",
+       "skill_id": "RW-IAI-03",
+       "title": "Read: Command of evidence: quantitative notes",
+       "minutes": 10,
+       "key": "d046-2"
+      },
+      {
+       "type": "practice",
+       "skill_id": "RW-IAI-03",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Command of evidence: quantitative (15 questions)",
+       "minutes": 18,
+       "key": "d046-3"
+      }
+     ],
+     "minutes": 33
+    },
+    {
+     "day": 47,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "RW-IAI-03_worked-01",
+       "title": "Tables and graphs: worked examples",
+       "minutes": 5,
+       "key": "d047-1"
+      },
+      {
+       "type": "video",
+       "ref": "RW-IAI-03_traps-01",
+       "title": "Tables and graphs: traps",
+       "minutes": 3,
+       "key": "d047-2"
+      },
+      {
+       "type": "spot_trap",
+       "skill_id": "RW-IAI-03",
+       "title": "Spot the trap: Command of evidence: quantitative",
+       "minutes": 6,
+       "key": "d047-3"
+      },
+      {
+       "type": "practice",
+       "skill_id": "RW-IAI-03",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Command of evidence: quantitative (15 questions)",
+       "minutes": 18,
+       "key": "d047-4"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d047-5"
+      }
+     ],
+     "minutes": 40
+    },
+    {
+     "day": 48,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-PSD-04_concept-01",
+       "title": "Scatterplots and models",
+       "minutes": 5,
+       "key": "d048-1"
+      },
+      {
+       "type": "reading",
+       "skill_id": "MATH-PSD-04",
+       "title": "Read: Two-variable data: models and scatterplots notes",
+       "minutes": 10,
+       "key": "d048-2"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-PSD-04",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Two-variable data: models and scatterplots (15 questions)",
+       "minutes": 24,
+       "key": "d048-3"
+      }
+     ],
+     "minutes": 39
+    },
+    {
+     "day": 49,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 8,
+   "skills": [
+    "MATH-PSD-04",
+    "MATH-PSD-05",
+    "RW-IAI-04"
+   ],
+   "days": [
+    {
+     "day": 50,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-PSD-04_worked-01",
+       "title": "Scatterplots: worked examples",
+       "minutes": 4,
+       "key": "d050-1"
+      },
+      {
+       "type": "video",
+       "ref": "MATH-PSD-04_traps-01",
+       "title": "Scatterplots: traps",
+       "minutes": 3,
+       "key": "d050-2"
+      },
+      {
+       "type": "spot_trap",
+       "skill_id": "MATH-PSD-04",
+       "title": "Spot the trap: Two-variable data: models and scatterplots",
+       "minutes": 6,
+       "key": "d050-3"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-PSD-04",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Two-variable data: models and scatterplots (15 questions)",
+       "minutes": 24,
+       "key": "d050-4"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d050-5"
+      }
+     ],
+     "minutes": 45
+    },
+    {
+     "day": 51,
+     "kind": "mock",
+     "tasks": [
+      {
+       "type": "mock",
+       "number": 3,
+       "title": "Full mock exam 3 (timed, with break)",
+       "minutes": 145,
+       "key": "d051-1"
+      }
+     ],
+     "minutes": 145
+    },
+    {
+     "day": 52,
+     "kind": "review",
+     "tasks": [
+      {
+       "type": "mock_review",
+       "number": 3,
+       "title": "Review mock 3: sort every miss into its bin and redo it cold",
+       "minutes": 40,
+       "key": "d052-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d052-2"
+      }
+     ],
+     "minutes": 48
+    },
+    {
+     "day": 53,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-PSD-05_concept-01",
+       "title": "Probability and conditional probability",
+       "minutes": 5,
+       "key": "d053-1"
+      },
+      {
+       "type": "reading",
+       "skill_id": "MATH-PSD-05",
+       "title": "Read: Probability and conditional probability notes",
+       "minutes": 10,
+       "key": "d053-2"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-PSD-05",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Probability and conditional probability (15 questions)",
+       "minutes": 24,
+       "key": "d053-3"
+      }
+     ],
+     "minutes": 39
+    },
+    {
+     "day": 54,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-PSD-05_worked-01",
+       "title": "Probability: worked examples",
+       "minutes": 5,
+       "key": "d054-1"
+      },
+      {
+       "type": "video",
+       "ref": "MATH-PSD-05_traps-01",
+       "title": "Probability: traps",
+       "minutes": 3,
+       "key": "d054-2"
+      },
+      {
+       "type": "spot_trap",
+       "skill_id": "MATH-PSD-05",
+       "title": "Spot the trap: Probability and conditional probability",
+       "minutes": 6,
+       "key": "d054-3"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-PSD-05",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Probability and conditional probability (15 questions)",
+       "minutes": 24,
+       "key": "d054-4"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d054-5"
+      }
+     ],
+     "minutes": 46
+    },
+    {
+     "day": 55,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "RW-IAI-04_concept-01",
+       "title": "Inferences",
+       "minutes": 5,
+       "key": "d055-1"
+      },
+      {
+       "type": "reading",
+       "skill_id": "RW-IAI-04",
+       "title": "Read: Inferences notes",
+       "minutes": 10,
+       "key": "d055-2"
+      },
+      {
+       "type": "practice",
+       "skill_id": "RW-IAI-04",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Inferences (15 questions)",
+       "minutes": 18,
+       "key": "d055-3"
+      }
+     ],
+     "minutes": 33
+    },
+    {
+     "day": 56,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 9,
+   "skills": [
+    "RW-IAI-04",
+    "MATH-PSD-06",
+    "RW-CAS-02",
+    "MATH-PSD-07"
+   ],
+   "days": [
+    {
+     "day": 57,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "RW-IAI-04_worked-01",
+       "title": "Inferences: worked examples",
+       "minutes": 5,
+       "key": "d057-1"
+      },
+      {
+       "type": "video",
+       "ref": "RW-IAI-04_traps-01",
+       "title": "Inferences: traps",
+       "minutes": 3,
+       "key": "d057-2"
+      },
+      {
+       "type": "spot_trap",
+       "skill_id": "RW-IAI-04",
+       "title": "Spot the trap: Inferences",
+       "minutes": 6,
+       "key": "d057-3"
+      },
+      {
+       "type": "practice",
+       "skill_id": "RW-IAI-04",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Inferences (15 questions)",
+       "minutes": 18,
+       "key": "d057-4"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d057-5"
+      }
+     ],
+     "minutes": 40
+    },
+    {
+     "day": 58,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-PSD-06_concept-01",
+       "title": "Samples and margin of error",
+       "minutes": 5,
+       "key": "d058-1"
+      },
+      {
+       "type": "reading",
+       "skill_id": "MATH-PSD-06",
+       "title": "Read: Inference from sample statistics and margin of error notes",
+       "minutes": 10,
+       "key": "d058-2"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-PSD-06",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Inference from sample statistics and margin of error (15 questions)",
+       "minutes": 24,
+       "key": "d058-3"
+      }
+     ],
+     "minutes": 39
+    },
+    {
+     "day": 59,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-PSD-06_worked-01",
+       "title": "Margin of error: worked examples",
+       "minutes": 5,
+       "key": "d059-1"
+      },
+      {
+       "type": "video",
+       "ref": "MATH-PSD-06_traps-01",
+       "title": "Margin of error: traps",
+       "minutes": 3,
+       "key": "d059-2"
+      },
+      {
+       "type": "spot_trap",
+       "skill_id": "MATH-PSD-06",
+       "title": "Spot the trap: Inference from sample statistics and margin of error",
+       "minutes": 6,
+       "key": "d059-3"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-PSD-06",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Inference from sample statistics and margin of error (15 questions)",
+       "minutes": 24,
+       "key": "d059-4"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d059-5"
+      }
+     ],
+     "minutes": 46
+    },
+    {
+     "day": 60,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "RW-CAS-02_concept-01",
+       "title": "Text structure and purpose",
+       "minutes": 5,
+       "key": "d060-1"
+      },
+      {
+       "type": "reading",
+       "skill_id": "RW-CAS-02",
+       "title": "Read: Text structure and purpose notes",
+       "minutes": 10,
+       "key": "d060-2"
+      },
+      {
+       "type": "practice",
+       "skill_id": "RW-CAS-02",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Text structure and purpose (15 questions)",
+       "minutes": 18,
+       "key": "d060-3"
+      }
+     ],
+     "minutes": 33
+    },
+    {
+     "day": 61,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "RW-CAS-02_worked-01",
+       "title": "Structure and purpose: worked examples",
+       "minutes": 5,
+       "key": "d061-1"
+      },
+      {
+       "type": "video",
+       "ref": "RW-CAS-02_traps-01",
+       "title": "Structure and purpose: traps",
+       "minutes": 3,
+       "key": "d061-2"
+      },
+      {
+       "type": "spot_trap",
+       "skill_id": "RW-CAS-02",
+       "title": "Spot the trap: Text structure and purpose",
+       "minutes": 6,
+       "key": "d061-3"
+      },
+      {
+       "type": "practice",
+       "skill_id": "RW-CAS-02",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Text structure and purpose (15 questions)",
+       "minutes": 18,
+       "key": "d061-4"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d061-5"
+      }
+     ],
+     "minutes": 40
+    },
+    {
+     "day": 62,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-PSD-07_concept-01",
+       "title": "Evaluating statistical claims",
+       "minutes": 5,
+       "key": "d062-1"
+      },
+      {
+       "type": "reading",
+       "skill_id": "MATH-PSD-07",
+       "title": "Read: Evaluating statistical claims notes",
+       "minutes": 10,
+       "key": "d062-2"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-PSD-07",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Evaluating statistical claims (15 questions)",
+       "minutes": 24,
+       "key": "d062-3"
+      }
+     ],
+     "minutes": 39
+    },
+    {
+     "day": 63,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 10,
+   "skills": [
+    "MATH-PSD-07",
+    "MATH-GEO-01",
+    "RW-CAS-03",
+    "MATH-GEO-02"
+   ],
+   "days": [
+    {
+     "day": 64,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-PSD-07_worked-01",
+       "title": "Statistical claims: worked examples",
+       "minutes": 5,
+       "key": "d064-1"
+      },
+      {
+       "type": "video",
+       "ref": "MATH-PSD-07_traps-01",
+       "title": "Statistical claims: traps",
+       "minutes": 3,
+       "key": "d064-2"
+      },
+      {
+       "type": "spot_trap",
+       "skill_id": "MATH-PSD-07",
+       "title": "Spot the trap: Evaluating statistical claims",
+       "minutes": 6,
+       "key": "d064-3"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-PSD-07",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Evaluating statistical claims (15 questions)",
+       "minutes": 24,
+       "key": "d064-4"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d064-5"
+      }
+     ],
+     "minutes": 46
+    },
+    {
+     "day": 65,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-GEO-01_concept-01",
+       "title": "Area and volume",
+       "minutes": 5,
+       "key": "d065-1"
+      },
+      {
+       "type": "reading",
+       "skill_id": "MATH-GEO-01",
+       "title": "Read: Area and volume notes",
+       "minutes": 10,
+       "key": "d065-2"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-GEO-01",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Area and volume (15 questions)",
+       "minutes": 24,
+       "key": "d065-3"
+      }
+     ],
+     "minutes": 39
+    },
+    {
+     "day": 66,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-GEO-01_worked-01",
+       "title": "Area and volume: worked examples",
+       "minutes": 5,
+       "key": "d066-1"
+      },
+      {
+       "type": "video",
+       "ref": "MATH-GEO-01_traps-01",
+       "title": "Area and volume: traps",
+       "minutes": 3,
+       "key": "d066-2"
+      },
+      {
+       "type": "spot_trap",
+       "skill_id": "MATH-GEO-01",
+       "title": "Spot the trap: Area and volume",
+       "minutes": 6,
+       "key": "d066-3"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-GEO-01",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Area and volume (15 questions)",
+       "minutes": 24,
+       "key": "d066-4"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d066-5"
+      }
+     ],
+     "minutes": 46
+    },
+    {
+     "day": 67,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "RW-CAS-03_concept-01",
+       "title": "Cross-text connections",
+       "minutes": 5,
+       "key": "d067-1"
+      },
+      {
+       "type": "reading",
+       "skill_id": "RW-CAS-03",
+       "title": "Read: Cross-text connections notes",
+       "minutes": 10,
+       "key": "d067-2"
+      },
+      {
+       "type": "practice",
+       "skill_id": "RW-CAS-03",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Cross-text connections (15 questions)",
+       "minutes": 18,
+       "key": "d067-3"
+      }
+     ],
+     "minutes": 33
+    },
+    {
+     "day": 68,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "RW-CAS-03_worked-01",
+       "title": "Cross-text: worked examples",
+       "minutes": 5,
+       "key": "d068-1"
+      },
+      {
+       "type": "video",
+       "ref": "RW-CAS-03_traps-01",
+       "title": "Cross-text: traps",
+       "minutes": 3,
+       "key": "d068-2"
+      },
+      {
+       "type": "spot_trap",
+       "skill_id": "RW-CAS-03",
+       "title": "Spot the trap: Cross-text connections",
+       "minutes": 6,
+       "key": "d068-3"
+      },
+      {
+       "type": "practice",
+       "skill_id": "RW-CAS-03",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Cross-text connections (15 questions)",
+       "minutes": 18,
+       "key": "d068-4"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d068-5"
+      }
+     ],
+     "minutes": 40
+    },
+    {
+     "day": 69,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-GEO-02_concept-01",
+       "title": "Lines, angles and triangles",
+       "minutes": 5,
+       "key": "d069-1"
+      },
+      {
+       "type": "reading",
+       "skill_id": "MATH-GEO-02",
+       "title": "Read: Lines, angles and triangles notes",
+       "minutes": 10,
+       "key": "d069-2"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-GEO-02",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Lines, angles and triangles (15 questions)",
+       "minutes": 24,
+       "key": "d069-3"
+      }
+     ],
+     "minutes": 39
+    },
+    {
+     "day": 70,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 11,
+   "skills": [
+    "MATH-GEO-02",
+    "MATH-GEO-03",
+    "RW-EOI-02"
+   ],
+   "days": [
+    {
+     "day": 71,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-GEO-02_worked-01",
+       "title": "Angles and triangles: worked examples",
+       "minutes": 5,
+       "key": "d071-1"
+      },
+      {
+       "type": "video",
+       "ref": "MATH-GEO-02_traps-01",
+       "title": "Angles and triangles: traps",
+       "minutes": 3,
+       "key": "d071-2"
+      },
+      {
+       "type": "spot_trap",
+       "skill_id": "MATH-GEO-02",
+       "title": "Spot the trap: Lines, angles and triangles",
+       "minutes": 6,
+       "key": "d071-3"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-GEO-02",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Lines, angles and triangles (15 questions)",
+       "minutes": 24,
+       "key": "d071-4"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d071-5"
+      }
+     ],
+     "minutes": 46
+    },
+    {
+     "day": 72,
+     "kind": "mock",
+     "tasks": [
+      {
+       "type": "mock",
+       "number": 4,
+       "title": "Full mock exam 4 (timed, with break)",
+       "minutes": 145,
+       "key": "d072-1"
+      }
+     ],
+     "minutes": 145
+    },
+    {
+     "day": 73,
+     "kind": "review",
+     "tasks": [
+      {
+       "type": "mock_review",
+       "number": 4,
+       "title": "Review mock 4: sort every miss into its bin and redo it cold",
+       "minutes": 40,
+       "key": "d073-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d073-2"
+      }
+     ],
+     "minutes": 48
+    },
+    {
+     "day": 74,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-GEO-03_concept-01",
+       "title": "Right triangles and trigonometry",
+       "minutes": 5,
+       "key": "d074-1"
+      },
+      {
+       "type": "video",
+       "ref": "MATH-GEO-03_concept-02",
+       "title": "Radians, the unit circle and signs by quadrant",
+       "minutes": 5,
+       "key": "d074-2"
+      },
+      {
+       "type": "reading",
+       "skill_id": "MATH-GEO-03",
+       "title": "Read: Right triangles and trigonometry notes",
+       "minutes": 10,
+       "key": "d074-3"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-GEO-03",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Right triangles and trigonometry (15 questions)",
+       "minutes": 24,
+       "key": "d074-4"
+      }
+     ],
+     "minutes": 44
+    },
+    {
+     "day": 75,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-GEO-03_worked-01",
+       "title": "Right triangles: worked examples",
+       "minutes": 5,
+       "key": "d075-1"
+      },
+      {
+       "type": "video",
+       "ref": "MATH-GEO-03_traps-01",
+       "title": "Right triangles: traps",
+       "minutes": 3,
+       "key": "d075-2"
+      },
+      {
+       "type": "spot_trap",
+       "skill_id": "MATH-GEO-03",
+       "title": "Spot the trap: Right triangles and trigonometry",
+       "minutes": 6,
+       "key": "d075-3"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-GEO-03",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Right triangles and trigonometry (15 questions)",
+       "minutes": 24,
+       "key": "d075-4"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d075-5"
+      }
+     ],
+     "minutes": 46
+    },
+    {
+     "day": 76,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "RW-EOI-02_concept-01",
+       "title": "Rhetorical synthesis (notes questions)",
+       "minutes": 5,
+       "key": "d076-1"
+      },
+      {
+       "type": "reading",
+       "skill_id": "RW-EOI-02",
+       "title": "Read: Rhetorical synthesis notes",
+       "minutes": 10,
+       "key": "d076-2"
+      },
+      {
+       "type": "practice",
+       "skill_id": "RW-EOI-02",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Rhetorical synthesis (15 questions)",
+       "minutes": 18,
+       "key": "d076-3"
+      }
+     ],
+     "minutes": 33
+    },
+    {
+     "day": 77,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 12,
+   "skills": [
+    "RW-EOI-02",
+    "MATH-GEO-04"
+   ],
+   "days": [
+    {
+     "day": 78,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "RW-EOI-02_worked-01",
+       "title": "Notes questions: worked examples",
+       "minutes": 5,
+       "key": "d078-1"
+      },
+      {
+       "type": "video",
+       "ref": "RW-EOI-02_traps-01",
+       "title": "Notes questions: traps",
+       "minutes": 3,
+       "key": "d078-2"
+      },
+      {
+       "type": "spot_trap",
+       "skill_id": "RW-EOI-02",
+       "title": "Spot the trap: Rhetorical synthesis",
+       "minutes": 6,
+       "key": "d078-3"
+      },
+      {
+       "type": "practice",
+       "skill_id": "RW-EOI-02",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Rhetorical synthesis (15 questions)",
+       "minutes": 18,
+       "key": "d078-4"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d078-5"
+      }
+     ],
+     "minutes": 40
+    },
+    {
+     "day": 79,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-GEO-04_concept-01",
+       "title": "Circles",
+       "minutes": 5,
+       "key": "d079-1"
+      },
+      {
+       "type": "reading",
+       "skill_id": "MATH-GEO-04",
+       "title": "Read: Circles notes",
+       "minutes": 10,
+       "key": "d079-2"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-GEO-04",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Circles (15 questions)",
+       "minutes": 24,
+       "key": "d079-3"
+      }
+     ],
+     "minutes": 39
+    },
+    {
+     "day": 80,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "MATH-GEO-04_worked-01",
+       "title": "Circles: worked examples",
+       "minutes": 4,
+       "key": "d080-1"
+      },
+      {
+       "type": "video",
+       "ref": "MATH-GEO-04_traps-01",
+       "title": "Circles: traps",
+       "minutes": 3,
+       "key": "d080-2"
+      },
+      {
+       "type": "spot_trap",
+       "skill_id": "MATH-GEO-04",
+       "title": "Spot the trap: Circles",
+       "minutes": 6,
+       "key": "d080-3"
+      },
+      {
+       "type": "practice",
+       "skill_id": "MATH-GEO-04",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Circles (15 questions)",
+       "minutes": 24,
+       "key": "d080-4"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d080-5"
+      }
+     ],
+     "minutes": 45
+    },
+    {
+     "day": 81,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 34,
+       "key": "d081-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d081-2"
+      }
+     ],
+     "minutes": 42
+    },
+    {
+     "day": 82,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 34,
+       "key": "d082-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d082-2"
+      }
+     ],
+     "minutes": 42
+    },
+    {
+     "day": 83,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 34,
+       "key": "d083-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d083-2"
+      }
+     ],
+     "minutes": 42
+    },
+    {
+     "day": 84,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 13,
+   "skills": [],
+   "days": [
+    {
+     "day": 85,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 34,
+       "key": "d085-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d085-2"
+      }
+     ],
+     "minutes": 42
+    },
+    {
+     "day": 86,
+     "kind": "mock",
+     "tasks": [
+      {
+       "type": "mock",
+       "number": 5,
+       "title": "Full mock exam 5 (timed, with break)",
+       "minutes": 145,
+       "key": "d086-1"
+      }
+     ],
+     "minutes": 145
+    },
+    {
+     "day": 87,
+     "kind": "review",
+     "tasks": [
+      {
+       "type": "mock_review",
+       "number": 5,
+       "title": "Review mock 5: sort every miss into its bin and redo it cold",
+       "minutes": 40,
+       "key": "d087-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d087-2"
+      }
+     ],
+     "minutes": 48
+    },
+    {
+     "day": 88,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 34,
+       "key": "d088-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d088-2"
+      }
+     ],
+     "minutes": 42
+    },
+    {
+     "day": 89,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 34,
+       "key": "d089-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d089-2"
+      }
+     ],
+     "minutes": 42
+    },
+    {
+     "day": 90,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 34,
+       "key": "d090-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d090-2"
+      }
+     ],
+     "minutes": 42
+    },
+    {
+     "day": 91,
+     "kind": "light",
+     "tasks": [
+      {
+       "type": "video",
+       "ref": "ORIENT_intro-03",
+       "title": "Pacing and guessing",
+       "minutes": 4,
+       "key": "d091-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d091-2"
+      }
+     ],
+     "minutes": 12
+    }
+   ]
+  }
+ ]
+}

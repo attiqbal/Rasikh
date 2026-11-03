@@ -36,6 +36,10 @@ class Settings(BaseSettings):
     ai_tutor_access: str = "off"
     ai_tutor_daily_cap: int = 30
 
+    # Structured study plans (30-day, 3-month, 6-month) are sold as packages. Until billing exists:
+    # "off" (nobody can enrol; plans can still be previewed) or "all" (private testing only).
+    study_plan_access: str = "off"
+
     # Rate limiting: "memory" (single process, dev/tests) or "redis".
     rate_limit_backend: str = "memory"
 
