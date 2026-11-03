@@ -32,7 +32,7 @@ This section turns the trap codes already on our wrong options into something st
 
 `m-sign` Sign slip, `m-stop` Stopped one step early, `m-extra` One step too many, `m-factor` Off by a factor, `m-rule` Misused a rule, `m-formula` Wrong formula, `m-setup` Wrong equation from words, `m-asked` Answered a different question, `m-percent` Percent trap, `m-unit` Unit mix-up, `m-read` Misread the graph or table, `m-round` Calculator and rounding trap, `m-slip` Careless slip.
 
-Math items do not carry these codes yet. Tagging follows the approved plan (a script proposes a code per rationale pattern, a person reviews the 142 patterns) and creates new item versions (invariant 4). Until then Math misses show the Math safe-answer routine instead of a specific trap, and Math items are not used in Spot the trap.
+Math multiple-choice items carry these codes since 2026-11-02 (1,289 items). A script proposed a code per rationale pattern, the 142 patterns were reviewed (`content/sat/review/math_trap_mapping.csv`), and the Math generator writes the reviewed code onto every wrong option, so the tagged items are new versions (invariant 4). A Math miss on a multiple-choice item shows the card for the trap the student chose; typed-answer items have no options and keep the Math safe-answer routine. Spot the trap uses Math items too, with Math decoys only, and leaves out items with an `m-slip` option, because a careless slip cannot be spotted by reasoning about the options (693 Math items qualify).
 
 ## 3. Page format
 

@@ -5,7 +5,7 @@
  "items": [
   {
    "question_id": "EX-M-GEO01-0001",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -54,11 +54,16 @@
    "solution_steps": [
     "Area = length * width = 17 * 16 = 272."
    ],
+   "distractor_traps": {
+    "A": "m-extra",
+    "B": "m-factor",
+    "C": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0002",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -107,11 +112,16 @@
    "solution_steps": [
     "Area = (1/2)(base)(height) = (1/2)(36)(16) = 288."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-factor",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0003",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -159,6 +169,11 @@
    "solution_steps": [
     "Area = pi * r^2 = 121pi."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -208,7 +223,7 @@
   },
   {
    "question_id": "EX-M-GEO01-0005",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -256,11 +271,16 @@
    "solution_steps": [
     "Volume = pi * r^2 * h = 325pi."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "C": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0006",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -310,6 +330,11 @@
     "Square area 361 minus circle area 4pi.",
     "So the answer is 361 - 4pi."
    ],
+   "distractor_traps": {
+    "A": "m-setup",
+    "B": "m-factor",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -405,7 +430,7 @@
   },
   {
    "question_id": "EX-M-GEO01-0009",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -453,11 +478,16 @@
    "solution_steps": [
     "Circumference = pi * d = 8pi."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0010",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -506,11 +536,16 @@
    "solution_steps": [
     "Volume = 12 * 9 * 8 = 864."
    ],
+   "distractor_traps": {
+    "B": "m-extra",
+    "C": "m-factor",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0011",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -558,11 +593,16 @@
    "solution_steps": [
     "Volume = pi * r^2 * h = 432pi."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "C": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0012",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -612,11 +652,16 @@
     "Square area 169 minus circle area 4pi.",
     "So the answer is 169 - 4pi."
    ],
+   "distractor_traps": {
+    "A": "m-setup",
+    "B": "m-factor",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0013",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -665,6 +710,11 @@
    "solution_steps": [
     "Area = length * width = 15 * 20 = 300."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-extra",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -714,7 +764,7 @@
   },
   {
    "question_id": "EX-M-GEO01-0015",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -762,6 +812,11 @@
    "solution_steps": [
     "Circumference = pi * d = 26pi."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "C": "m-formula",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -811,7 +866,7 @@
   },
   {
    "question_id": "EX-M-GEO01-0017",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -859,11 +914,16 @@
    "solution_steps": [
     "Volume = pi * r^2 * h = 324pi."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "C": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0018",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -913,6 +973,11 @@
     "Square area 324 minus circle area 9pi.",
     "So the answer is 324 - 9pi."
    ],
+   "distractor_traps": {
+    "B": "m-formula",
+    "C": "m-setup",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -963,7 +1028,7 @@
   },
   {
    "question_id": "EX-M-GEO01-0020",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -1012,11 +1077,16 @@
    "solution_steps": [
     "Area = (1/2)(base)(height) = (1/2)(22)(7) = 77."
    ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-sign",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0021",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -1064,11 +1134,16 @@
    "solution_steps": [
     "Circumference = pi * d = 12pi."
    ],
+   "distractor_traps": {
+    "B": "m-formula",
+    "C": "m-formula",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0022",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -1117,11 +1192,16 @@
    "solution_steps": [
     "Volume = 4 * 3 * 11 = 132."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-factor",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0023",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -1169,11 +1249,16 @@
    "solution_steps": [
     "Volume = pi * r^2 * h = 32pi."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0024",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -1223,6 +1308,11 @@
     "2(l + 5) = 68.",
     "l + 5 = 34 and l = 29."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -1272,7 +1362,7 @@
   },
   {
    "question_id": "EX-M-GEO01-0026",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -1320,11 +1410,16 @@
    "solution_steps": [
     "Area = pi * r^2 = 9pi."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "C": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0027",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -1373,11 +1468,16 @@
    "solution_steps": [
     "Volume = 3 * 12 * 9 = 324."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-factor",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0028",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -1425,11 +1525,16 @@
    "solution_steps": [
     "Volume = pi * r^2 * h = 117pi."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0029",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -1478,11 +1583,16 @@
     "Square area 49 minus circle area 4pi.",
     "So the answer is 49 - 4pi."
    ],
+   "distractor_traps": {
+    "A": "m-setup",
+    "B": "m-factor",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0030",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -1531,11 +1641,16 @@
    "solution_steps": [
     "Area = length * width = 12 * 18 = 216."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-extra",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0031",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -1584,11 +1699,16 @@
    "solution_steps": [
     "Area = (1/2)(base)(height) = (1/2)(22)(9) = 99."
    ],
+   "distractor_traps": {
+    "B": "m-extra",
+    "C": "m-factor",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0032",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -1636,11 +1756,16 @@
    "solution_steps": [
     "Circumference = pi * d = 6pi."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "C": "m-formula",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0033",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -1690,11 +1815,16 @@
    "solution_steps": [
     "Volume = 4 * 3 * 8 = 96."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-sign",
+    "C": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0034",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -1742,11 +1872,16 @@
    "solution_steps": [
     "Volume = pi * r^2 * h = 52pi."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0035",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -1795,11 +1930,16 @@
     "Square area 289 minus circle area 16pi.",
     "So the answer is 289 - 16pi."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-setup",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0036",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -1849,11 +1989,16 @@
     "2(l + 17) = 72.",
     "l + 17 = 36 and l = 19."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-slip",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0037",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -1901,6 +2046,11 @@
    "solution_steps": [
     "Area = pi * r^2 = 64pi."
    ],
+   "distractor_traps": {
+    "B": "m-formula",
+    "C": "m-formula",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -1951,7 +2101,7 @@
   },
   {
    "question_id": "EX-M-GEO01-0039",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -1999,6 +2149,11 @@
    "solution_steps": [
     "Volume = pi * r^2 * h = 350pi."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -2093,7 +2248,7 @@
   },
   {
    "question_id": "EX-M-GEO01-0042",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -2141,6 +2296,11 @@
    "solution_steps": [
     "Area = pi * r^2 = 4pi."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "C": "m-factor",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -2190,7 +2350,7 @@
   },
   {
    "question_id": "EX-M-GEO01-0044",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -2238,11 +2398,16 @@
    "solution_steps": [
     "Volume = pi * r^2 * h = 360pi."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "C": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0045",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -2291,6 +2456,11 @@
     "Square area 324 minus circle area 1pi.",
     "So the answer is 324 - 1pi."
    ],
+   "distractor_traps": {
+    "B": "m-formula",
+    "C": "m-setup",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -2386,7 +2556,7 @@
   },
   {
    "question_id": "EX-M-GEO01-0048",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -2434,11 +2604,16 @@
    "solution_steps": [
     "Circumference = pi * d = 16pi."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "C": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0049",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -2487,11 +2662,16 @@
    "solution_steps": [
     "Volume = 4 * 6 * 6 = 144."
    ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "B": "m-slip",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0050",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -2539,11 +2719,16 @@
    "solution_steps": [
     "Volume = pi * r^2 * h = 512pi."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0051",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -2593,11 +2778,16 @@
     "Square area 64 minus circle area 4pi.",
     "So the answer is 64 - 4pi."
    ],
+   "distractor_traps": {
+    "A": "m-setup",
+    "B": "m-factor",
+    "C": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0052",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -2647,6 +2837,11 @@
     "2(l + 5) = 32.",
     "l + 5 = 16 and l = 11."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-factor",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -2696,7 +2891,7 @@
   },
   {
    "question_id": "EX-M-GEO01-0054",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -2745,11 +2940,16 @@
    "solution_steps": [
     "Volume = 10 * 6 * 8 = 480."
    ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-extra",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0055",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -2797,11 +2997,16 @@
    "solution_steps": [
     "Volume = pi * r^2 * h = 504pi."
    ],
+   "distractor_traps": {
+    "B": "m-formula",
+    "C": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0056",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -2850,6 +3055,11 @@
     "Square area 225 minus circle area 9pi.",
     "So the answer is 225 - 9pi."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-setup",
+    "C": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -2900,7 +3110,7 @@
   },
   {
    "question_id": "EX-M-GEO01-0058",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -2949,11 +3159,16 @@
    "solution_steps": [
     "Area = (1/2)(base)(height) = (1/2)(26)(19) = 247."
    ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-slip",
+    "D": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0059",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -3001,6 +3216,11 @@
    "solution_steps": [
     "Circumference = pi * d = 22pi."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -3050,7 +3270,7 @@
   },
   {
    "question_id": "EX-M-GEO01-0061",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -3098,11 +3318,16 @@
    "solution_steps": [
     "Volume = pi * r^2 * h = 160pi."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0062",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -3151,11 +3376,16 @@
     "Square area 256 minus circle area 1pi.",
     "So the answer is 256 - 1pi."
    ],
+   "distractor_traps": {
+    "B": "m-formula",
+    "C": "m-setup",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0063",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -3205,11 +3435,16 @@
     "2(l + 20) = 98.",
     "l + 20 = 49 and l = 29."
    ],
+   "distractor_traps": {
+    "B": "m-factor",
+    "C": "m-slip",
+    "D": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0064",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -3258,11 +3493,16 @@
    "solution_steps": [
     "Area = (1/2)(base)(height) = (1/2)(36)(19) = 342."
    ],
+   "distractor_traps": {
+    "A": "m-extra",
+    "B": "m-slip",
+    "D": "m-sign"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0065",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -3310,11 +3550,16 @@
    "solution_steps": [
     "Circumference = pi * d = 28pi."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "C": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0066",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -3363,11 +3608,16 @@
    "solution_steps": [
     "Volume = 6 * 12 * 2 = 144."
    ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "B": "m-factor",
+    "C": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0067",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -3415,11 +3665,16 @@
    "solution_steps": [
     "Volume = pi * r^2 * h = 539pi."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "C": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0068",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -3468,11 +3723,16 @@
     "Square area 289 minus circle area 1pi.",
     "So the answer is 289 - 1pi."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-setup",
+    "C": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0069",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -3521,11 +3781,16 @@
    "solution_steps": [
     "Area = length * width = 12 * 20 = 240."
    ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-slip",
+    "D": "m-sign"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0070",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -3574,11 +3839,16 @@
    "solution_steps": [
     "Area = (1/2)(base)(height) = (1/2)(30)(8) = 120."
    ],
+   "distractor_traps": {
+    "B": "m-extra",
+    "C": "m-slip",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0071",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -3627,11 +3897,16 @@
    "solution_steps": [
     "Volume = 3 * 6 * 10 = 180."
    ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-slip",
+    "C": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0072",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -3679,11 +3954,16 @@
    "solution_steps": [
     "Volume = pi * r^2 * h = 147pi."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "C": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0073",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -3733,6 +4013,11 @@
     "Square area 36 minus circle area 4pi.",
     "So the answer is 36 - 4pi."
    ],
+   "distractor_traps": {
+    "A": "m-setup",
+    "B": "m-factor",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -3783,7 +4068,7 @@
   },
   {
    "question_id": "EX-M-GEO01-0075",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -3832,11 +4117,16 @@
    "solution_steps": [
     "Area = (1/2)(base)(height) = (1/2)(12)(6) = 36."
    ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-sign",
+    "D": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0076",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -3884,11 +4174,16 @@
    "solution_steps": [
     "Circumference = pi * d = 20pi."
    ],
+   "distractor_traps": {
+    "B": "m-formula",
+    "C": "m-formula",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0077",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -3937,11 +4232,16 @@
    "solution_steps": [
     "Volume = 6 * 6 * 10 = 360."
    ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "B": "m-slip",
+    "C": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0078",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -3989,11 +4289,16 @@
    "solution_steps": [
     "Volume = pi * r^2 * h = 729pi."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "C": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01-0079",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -4042,6 +4347,11 @@
     "Square area 100 minus circle area 9pi.",
     "So the answer is 100 - 9pi."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-setup",
+    "C": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -4230,7 +4540,7 @@
   },
   {
    "question_id": "EX-M-GEO02-0004",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -4280,11 +4590,16 @@
     "The base angles are equal and sum to 180 - 66 = 114.",
     "Each is 57."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "C": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02-0005",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -4334,11 +4649,16 @@
     "Areas scale with the square of the ratio.",
     "7 * 4^2 = 112."
    ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "B": "m-slip",
+    "D": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02-0006",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -4388,11 +4708,16 @@
     "An exterior angle equals the sum of the two remote interior angles.",
     "50 + 38 = 88."
    ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "C": "m-slip",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02-0007",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -4442,11 +4767,16 @@
     "The angles of a triangle sum to 180.",
     "180 - 79 - 80 = 21."
    ],
+   "distractor_traps": {
+    "A": "m-extra",
+    "B": "m-sign",
+    "C": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02-0008",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -4496,11 +4826,16 @@
     "Same-side interior angles sum to 180 degrees.",
     "180 - 121 = 59."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-factor",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02-0009",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -4550,11 +4885,16 @@
     "The scale factor is 9/3 = 3.",
     "EF = 3 * 9 = 27."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-factor",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02-0010",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -4604,11 +4944,16 @@
     "The base angles are equal and sum to 180 - 102 = 78.",
     "Each is 39."
    ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-sign",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02-0011",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -4658,11 +5003,16 @@
     "Areas scale with the square of the ratio.",
     "8 * 5^2 = 200."
    ],
+   "distractor_traps": {
+    "B": "m-factor",
+    "C": "m-slip",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02-0012",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -4712,6 +5062,11 @@
     "An exterior angle equals the sum of the two remote interior angles.",
     "47 + 44 = 91."
    ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-extra",
+    "C": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -4808,7 +5163,7 @@
   },
   {
    "question_id": "EX-M-GEO02-0015",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -4858,6 +5213,11 @@
     "The scale factor is 50/10 = 5.",
     "EF = 5 * 9 = 45."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "D": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -4908,7 +5268,7 @@
   },
   {
    "question_id": "EX-M-GEO02-0017",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -4958,11 +5318,16 @@
     "Areas scale with the square of the ratio.",
     "6 * 4^2 = 96."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-extra",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02-0018",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -5012,11 +5377,16 @@
     "An exterior angle equals the sum of the two remote interior angles.",
     "67 + 36 = 103."
    ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "B": "m-slip",
+    "C": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02-0019",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -5066,11 +5436,16 @@
     "The angles of a triangle sum to 180.",
     "180 - 55 - 38 = 87."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-factor",
+    "C": "m-sign"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02-0020",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -5121,11 +5496,16 @@
     "Corresponding angles formed by a transversal across parallel lines are equal.",
     "So the answer is 140."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-sign",
+    "C": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02-0021",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -5175,11 +5555,16 @@
     "The scale factor is 48/12 = 4.",
     "EF = 4 * 3 = 12."
    ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "B": "m-extra",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02-0022",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -5229,11 +5614,16 @@
     "The base angles are equal and sum to 180 - 64 = 116.",
     "Each is 58."
    ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-factor",
+    "D": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02-0023",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -5283,11 +5673,16 @@
     "Areas scale with the square of the ratio.",
     "4 * 2^2 = 16."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-extra",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02-0024",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -5337,6 +5732,11 @@
     "An exterior angle equals the sum of the two remote interior angles.",
     "65 + 32 = 97."
    ],
+   "distractor_traps": {
+    "B": "m-extra",
+    "C": "m-slip",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -5571,7 +5971,7 @@
   },
   {
    "question_id": "EX-M-GEO02-0030",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -5621,11 +6021,16 @@
     "The angles of a triangle sum to 180.",
     "180 - 52 - 47 = 81."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-factor",
+    "C": "m-sign"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02-0031",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -5675,11 +6080,16 @@
     "Same-side interior angles sum to 180 degrees.",
     "180 - 88 = 92."
    ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "C": "m-slip",
+    "D": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02-0032",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -5729,11 +6139,16 @@
     "The scale factor is 20/4 = 5.",
     "EF = 5 * 7 = 35."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-slip",
+    "D": "m-sign"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02-0033",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -5783,11 +6198,16 @@
     "The base angles are equal and sum to 180 - 150 = 30.",
     "Each is 15."
    ],
+   "distractor_traps": {
+    "A": "m-extra",
+    "C": "m-slip",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02-0034",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -5837,11 +6257,16 @@
     "Areas scale with the square of the ratio.",
     "6 * 2^2 = 24."
    ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "B": "m-extra",
+    "C": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02-0035",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -5891,6 +6316,11 @@
     "An exterior angle equals the sum of the two remote interior angles.",
     "50 + 53 = 103."
    ],
+   "distractor_traps": {
+    "A": "m-extra",
+    "B": "m-slip",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -6080,7 +6510,7 @@
   },
   {
    "question_id": "EX-M-GEO02-0040",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -6130,6 +6560,11 @@
     "Areas scale with the square of the ratio.",
     "8 * 3^2 = 72."
    ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-factor",
+    "D": "m-sign"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -6226,7 +6661,7 @@
   },
   {
    "question_id": "EX-M-GEO02-0043",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -6276,11 +6711,16 @@
     "Corresponding angles formed by a transversal across parallel lines are equal.",
     "So the answer is 46."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-factor",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02-0044",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -6330,6 +6770,11 @@
     "The scale factor is 20/4 = 5.",
     "EF = 5 * 5 = 25."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -6426,7 +6871,7 @@
   },
   {
    "question_id": "EX-M-GEO02-0047",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -6476,6 +6921,11 @@
     "An exterior angle equals the sum of the two remote interior angles.",
     "38 + 28 = 66."
    ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-extra",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -6526,7 +6976,7 @@
   },
   {
    "question_id": "EX-M-GEO02-0049",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -6576,11 +7026,16 @@
     "Same-side interior angles sum to 180 degrees.",
     "180 - 123 = 57."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-factor",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02-0050",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -6630,11 +7085,16 @@
     "The scale factor is 44/11 = 4.",
     "EF = 4 * 12 = 48."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "C": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02-0051",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -6684,11 +7144,16 @@
     "The base angles are equal and sum to 180 - 94 = 86.",
     "Each is 43."
    ],
+   "distractor_traps": {
+    "B": "m-sign",
+    "C": "m-extra",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02-0052",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -6738,6 +7203,11 @@
     "Areas scale with the square of the ratio.",
     "12 * 4^2 = 192."
    ],
+   "distractor_traps": {
+    "B": "m-sign",
+    "C": "m-factor",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -6834,7 +7304,7 @@
   },
   {
    "question_id": "EX-M-GEO02-0055",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -6884,11 +7354,16 @@
     "Same-side interior angles sum to 180 degrees.",
     "180 - 117 = 63."
    ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-slip",
+    "C": "m-sign"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02-0056",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -6938,6 +7413,11 @@
     "The scale factor is 25/5 = 5.",
     "EF = 5 * 8 = 40."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -6988,7 +7468,7 @@
   },
   {
    "question_id": "EX-M-GEO02-0058",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7038,11 +7518,16 @@
     "An exterior angle equals the sum of the two remote interior angles.",
     "54 + 34 = 88."
    ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "C": "m-factor",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02-0059",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7092,11 +7577,16 @@
     "The angles of a triangle sum to 180.",
     "180 - 80 - 48 = 52."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-extra",
+    "D": "m-sign"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02-0060",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7147,6 +7637,11 @@
     "Corresponding angles formed by a transversal across parallel lines are equal.",
     "So the answer is 53."
    ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "C": "m-slip",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -7197,7 +7692,7 @@
   },
   {
    "question_id": "EX-M-GEO02-0062",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7247,6 +7742,11 @@
     "The base angles are equal and sum to 180 - 148 = 32.",
     "Each is 16."
    ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-factor",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -7297,7 +7797,7 @@
   },
   {
    "question_id": "EX-M-GEO02-0064",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7347,11 +7847,16 @@
     "An exterior angle equals the sum of the two remote interior angles.",
     "39 + 38 = 77."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-slip",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02-0065",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7401,11 +7906,16 @@
     "The angles of a triangle sum to 180.",
     "180 - 53 - 62 = 65."
    ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-factor",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02-0066",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7455,11 +7965,16 @@
     "The scale factor is 12/6 = 2.",
     "EF = 2 * 6 = 12."
    ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-slip",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02-0067",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7509,11 +8024,16 @@
     "Areas scale with the square of the ratio.",
     "9 * 2^2 = 36."
    ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "C": "m-slip",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02-0068",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7563,6 +8083,11 @@
     "An exterior angle equals the sum of the two remote interior angles.",
     "66 + 58 = 124."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-extra",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -7704,7 +8229,7 @@
   },
   {
    "question_id": "EX-M-GEO03-0002",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7753,6 +8278,11 @@
    "solution_steps": [
     "For angle A, the opposite side is BC = 20, the adjacent side is AC = 21, and the hypotenuse is 29. cos A = 21/29."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "C": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -7803,7 +8333,7 @@
   },
   {
    "question_id": "EX-M-GEO03-0004",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7852,11 +8382,16 @@
     "In a 45-45-90 triangle the hypotenuse is the leg times sqrt(2).",
     "It is 4sqrt(2)."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "C": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0005",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -7905,6 +8440,11 @@
     "Multiply by pi/180.",
     "30pi/180 = pi/6."
    ],
+   "distractor_traps": {
+    "B": "m-unit",
+    "C": "m-unit",
+    "D": "m-unit"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -7954,7 +8494,7 @@
   },
   {
    "question_id": "EX-M-GEO03-0007",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -8002,11 +8542,16 @@
    "solution_steps": [
     "For angle A, the opposite side is BC = 8, the adjacent side is AC = 15, and the hypotenuse is 17. tan A = 8/15."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0008",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -8056,11 +8601,16 @@
     "sin(t) = cos(90 - t).",
     "x = 90 - 25 = 65."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-factor",
+    "C": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0009",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -8109,11 +8659,16 @@
     "In a 30-60-90 triangle the hypotenuse is twice the shorter leg.",
     "It is 2 * 2 = 4."
    ],
+   "distractor_traps": {
+    "B": "m-formula",
+    "C": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0010",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -8162,11 +8717,16 @@
    "solution_steps": [
     "sqrt(75^2 - 21^2) = sqrt(5184) = 72."
    ],
+   "distractor_traps": {
+    "A": "m-extra",
+    "B": "m-factor",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0011",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -8214,6 +8774,11 @@
    "solution_steps": [
     "For angle A, the opposite side is BC = 3, the adjacent side is AC = 4, and the hypotenuse is 5. cos A = 4/5."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -8264,7 +8829,7 @@
   },
   {
    "question_id": "EX-M-GEO03-0013",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -8314,11 +8879,16 @@
     "In a 30-60-90 triangle the hypotenuse is twice the shorter leg.",
     "It is 2 * 4 = 8."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0014",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -8367,6 +8937,11 @@
     "Multiply by pi/180.",
     "150pi/180 = 5pi/6."
    ],
+   "distractor_traps": {
+    "A": "m-unit",
+    "C": "m-unit",
+    "D": "m-unit"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -8416,7 +8991,7 @@
   },
   {
    "question_id": "EX-M-GEO03-0016",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -8464,6 +9039,11 @@
    "solution_steps": [
     "For angle A, the opposite side is BC = 9, the adjacent side is AC = 40, and the hypotenuse is 41. tan A = 9/40."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "C": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -8514,7 +9094,7 @@
   },
   {
    "question_id": "EX-M-GEO03-0018",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -8563,11 +9143,16 @@
     "In a 30-60-90 triangle the hypotenuse is twice the shorter leg.",
     "It is 2 * 6 = 12."
    ],
+   "distractor_traps": {
+    "B": "m-formula",
+    "C": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0019",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -8616,6 +9201,11 @@
     "Multiply by pi/180.",
     "180pi/180 = pi."
    ],
+   "distractor_traps": {
+    "A": "m-unit",
+    "B": "m-unit",
+    "C": "m-unit"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -8665,7 +9255,7 @@
   },
   {
    "question_id": "EX-M-GEO03-0021",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -8713,11 +9303,16 @@
    "solution_steps": [
     "For angle A, the opposite side is BC = 7, the adjacent side is AC = 24, and the hypotenuse is 25. sin A = 7/25."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "C": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0022",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -8767,11 +9362,16 @@
     "sin(t) = cos(90 - t).",
     "x = 90 - 24 = 66."
    ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-slip",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0023",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -8820,11 +9420,16 @@
     "In a 45-45-90 triangle the hypotenuse is the leg times sqrt(2).",
     "It is 6sqrt(2)."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0024",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -8873,11 +9478,16 @@
     "Multiply by pi/180.",
     "60pi/180 = pi/3."
    ],
+   "distractor_traps": {
+    "A": "m-unit",
+    "B": "m-unit",
+    "D": "m-unit"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0025",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -8926,11 +9536,16 @@
    "solution_steps": [
     "c = sqrt(80^2 + 84^2) = sqrt(13456) = 116."
    ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-factor",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0026",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -8978,11 +9593,16 @@
    "solution_steps": [
     "For angle A, the opposite side is BC = 5, the adjacent side is AC = 12, and the hypotenuse is 13. tan A = 5/12."
    ],
+   "distractor_traps": {
+    "B": "m-formula",
+    "C": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0027",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -9032,11 +9652,16 @@
     "sin(t) = cos(90 - t).",
     "x = 90 - 59 = 31."
    ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "B": "m-extra",
+    "C": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0028",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -9085,11 +9710,16 @@
    "solution_steps": [
     "c = sqrt(15^2 + 36^2) = sqrt(1521) = 39."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-extra",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0029",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -9137,11 +9767,16 @@
    "solution_steps": [
     "For angle A, the opposite side is BC = 3, the adjacent side is AC = 4, and the hypotenuse is 5. sin A = 3/5."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0030",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -9191,11 +9826,16 @@
     "sin(t) = cos(90 - t).",
     "x = 90 - 67 = 23."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "C": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0031",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -9244,11 +9884,16 @@
     "In a 45-45-90 triangle the hypotenuse is the leg times sqrt(2).",
     "It is 2sqrt(2)."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "C": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0032",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -9297,6 +9942,11 @@
    "solution_steps": [
     "For angle A, the opposite side is BC = 9, the adjacent side is AC = 40, and the hypotenuse is 41. sin A = 9/41."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "C": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -9347,7 +9997,7 @@
   },
   {
    "question_id": "EX-M-GEO03-0034",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -9396,6 +10046,11 @@
     "In a 30-60-90 triangle the hypotenuse is twice the shorter leg.",
     "It is 2 * 10 = 20."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -9445,7 +10100,7 @@
   },
   {
    "question_id": "EX-M-GEO03-0036",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -9495,11 +10150,16 @@
     "sin(t) = cos(90 - t).",
     "x = 90 - 32 = 58."
    ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-slip",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0037",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -9549,11 +10209,16 @@
     "Multiply by pi/180.",
     "135pi/180 = 3pi/4."
    ],
+   "distractor_traps": {
+    "A": "m-unit",
+    "B": "m-unit",
+    "C": "m-unit"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0038",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -9602,11 +10267,16 @@
    "solution_steps": [
     "sqrt(123^2 - 27^2) = sqrt(14400) = 120."
    ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "C": "m-extra",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0039",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -9656,11 +10326,16 @@
     "sin(t) = cos(90 - t).",
     "x = 90 - 56 = 34."
    ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-factor",
+    "D": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0040",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -9710,11 +10385,16 @@
     "In a 30-60-90 triangle the hypotenuse is twice the shorter leg.",
     "It is 2 * 12 = 24."
    ],
+   "distractor_traps": {
+    "B": "m-formula",
+    "C": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0041",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -9762,6 +10442,11 @@
    "solution_steps": [
     "For angle A, the opposite side is BC = 9, the adjacent side is AC = 40, and the hypotenuse is 41. cos A = 40/41."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "C": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -9812,7 +10497,7 @@
   },
   {
    "question_id": "EX-M-GEO03-0043",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -9861,11 +10546,16 @@
     "In a 30-60-90 triangle the hypotenuse is twice the shorter leg.",
     "It is 2 * 8 = 16."
    ],
+   "distractor_traps": {
+    "B": "m-formula",
+    "C": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0044",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -9913,11 +10603,16 @@
    "solution_steps": [
     "For angle A, the opposite side is BC = 8, the adjacent side is AC = 15, and the hypotenuse is 17. cos A = 15/17."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "C": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0045",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -9967,11 +10662,16 @@
     "sin(t) = cos(90 - t).",
     "x = 90 - 57 = 33."
    ],
+   "distractor_traps": {
+    "A": "m-extra",
+    "B": "m-slip",
+    "C": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0046",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -10020,6 +10720,11 @@
     "In a 45-45-90 triangle the hypotenuse is the leg times sqrt(2).",
     "It is 7sqrt(2)."
    ],
+   "distractor_traps": {
+    "B": "m-formula",
+    "C": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -10115,7 +10820,7 @@
   },
   {
    "question_id": "EX-M-GEO03-0049",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -10164,6 +10869,11 @@
     "Multiply by pi/180.",
     "45pi/180 = pi/4."
    ],
+   "distractor_traps": {
+    "A": "m-unit",
+    "B": "m-unit",
+    "C": "m-unit"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -10213,7 +10923,7 @@
   },
   {
    "question_id": "EX-M-GEO03-0051",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -10263,11 +10973,16 @@
     "sin(t) = cos(90 - t).",
     "x = 90 - 68 = 22."
    ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "C": "m-factor",
+    "D": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0052",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -10317,11 +11032,16 @@
     "In a 45-45-90 triangle the hypotenuse is the leg times sqrt(2).",
     "It is 5sqrt(2)."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0053",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -10370,6 +11090,11 @@
    "solution_steps": [
     "sqrt(58^2 - 40^2) = sqrt(1764) = 42."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-extra",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -10420,7 +11145,7 @@
   },
   {
    "question_id": "EX-M-GEO03-0055",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -10470,11 +11195,16 @@
     "Multiply by pi/180.",
     "120pi/180 = 2pi/3."
    ],
+   "distractor_traps": {
+    "A": "m-unit",
+    "B": "m-unit",
+    "C": "m-unit"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0056",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -10523,11 +11253,16 @@
    "solution_steps": [
     "c = sqrt(24^2 + 45^2) = sqrt(2601) = 51."
    ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "C": "m-slip",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0057",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -10575,6 +11310,11 @@
    "solution_steps": [
     "For angle A, the opposite side is BC = 7, the adjacent side is AC = 24, and the hypotenuse is 25. cos A = 24/25."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "C": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -10625,7 +11365,7 @@
   },
   {
    "question_id": "EX-M-GEO03-0059",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -10674,11 +11414,16 @@
     "In a 45-45-90 triangle the hypotenuse is the leg times sqrt(2).",
     "It is 8sqrt(2)."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "C": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0060",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -10727,11 +11472,16 @@
    "solution_steps": [
     "sqrt(87^2 - 60^2) = sqrt(3969) = 63."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "C": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0001",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -10781,11 +11531,16 @@
     "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (3, 0) and r = sqrt(36) = 6.",
     "So the answer is 12."
    ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "B": "m-slip",
+    "C": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0002",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -10836,11 +11591,16 @@
     "(x - 6)^2 + (y + 5)^2 = 36 + 25 - 45 = 16.",
     "The radius is 4."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-slip",
+    "D": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0003",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -10890,11 +11650,16 @@
     "The arc is 60/360 of the circumference 2*pi*3.",
     "pi."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-asked",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0004",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -10944,11 +11709,16 @@
     "The sector is 120/360 of the circle's area pi*4^2.",
     "16pi/3."
    ],
+   "distractor_traps": {
+    "B": "m-asked",
+    "C": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0005",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -10997,11 +11767,16 @@
    "solution_steps": [
     "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (-3, 7) and r = sqrt(9) = 3."
    ],
+   "distractor_traps": {
+    "B": "m-extra",
+    "C": "m-sign",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0006",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -11052,11 +11827,16 @@
     "(x - 4)^2 + (y - 3)^2 = 16 + 9 - 21 = 4.",
     "The radius is 2."
    ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-sign",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0007",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -11105,11 +11885,16 @@
     "The arc is 120/360 of the circumference 2*pi*9.",
     "6pi."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-asked",
+    "C": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0008",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -11159,11 +11944,16 @@
     "The sector is 60/360 of the circle's area pi*8^2.",
     "32pi/3."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "C": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0009",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -11212,11 +12002,16 @@
    "solution_steps": [
     "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (-9, 1) and r = sqrt(49) = 7."
    ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "C": "m-slip",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0010",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -11267,11 +12062,16 @@
     "(x - 5)^2 + (y + 1)^2 = 25 + 1 - 10 = 16.",
     "The radius is 4."
    ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "B": "m-slip",
+    "C": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0011",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -11320,11 +12120,16 @@
     "The arc is 120/360 of the circumference 2*pi*7.",
     "14pi/3."
    ],
+   "distractor_traps": {
+    "B": "m-formula",
+    "C": "m-asked",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0012",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -11373,11 +12178,16 @@
     "The sector is 90/360 of the circle's area pi*11^2.",
     "121pi/4."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "C": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0013",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -11427,11 +12237,16 @@
     "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (9, -1) and r = sqrt(9) = 3.",
     "So the answer is 6."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-extra",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0014",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -11482,11 +12297,16 @@
     "(x + 3)^2 + (y - 4)^2 = 9 + 16 - 9 = 16.",
     "The radius is 4."
    ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "C": "m-slip",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0015",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -11536,11 +12356,16 @@
     "The arc is 45/360 of the circumference 2*pi*8.",
     "2pi."
    ],
+   "distractor_traps": {
+    "B": "m-formula",
+    "C": "m-asked",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0016",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -11589,6 +12414,11 @@
    "solution_steps": [
     "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (2, -9) and r = sqrt(49) = 7."
    ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-slip",
+    "D": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -11640,7 +12470,7 @@
   },
   {
    "question_id": "EX-M-GEO04-0018",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -11690,11 +12520,16 @@
     "The arc is 120/360 of the circumference 2*pi*10.",
     "20pi/3."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-asked",
+    "C": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0019",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -11743,11 +12578,16 @@
     "The sector is 90/360 of the circle's area pi*3^2.",
     "9pi/4."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-formula",
+    "C": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0020",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -11796,11 +12636,16 @@
    "solution_steps": [
     "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (3, -5) and r = sqrt(9) = 3."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0021",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -11851,11 +12696,16 @@
     "(x + 1)^2 + (y - 2)^2 = 1 + 4 + 4 = 9.",
     "The radius is 3."
    ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-slip",
+    "C": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0022",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -11904,11 +12754,16 @@
     "The arc is 90/360 of the circumference 2*pi*12.",
     "6pi."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-asked",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0023",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -11957,11 +12812,16 @@
     "The sector is 120/360 of the circle's area pi*6^2.",
     "12pi."
    ],
+   "distractor_traps": {
+    "B": "m-asked",
+    "C": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0024",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -12011,11 +12871,16 @@
     "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (-2, 2) and r = sqrt(36) = 6.",
     "So the answer is 12."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-slip",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0025",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -12066,11 +12931,16 @@
     "(x + 2)^2 + (y - 2)^2 = 4 + 4 + 28 = 36.",
     "The radius is 6."
    ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "B": "m-slip",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0026",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -12119,11 +12989,16 @@
     "The arc is 45/360 of the circumference 2*pi*6.",
     "3pi/2."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-asked",
+    "C": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0027",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -12172,11 +13047,16 @@
     "The sector is 180/360 of the circle's area pi*3^2.",
     "9pi/2."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "C": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0028",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -12225,6 +13105,11 @@
    "solution_steps": [
     "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (3, -6) and r = sqrt(144) = 12."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-extra",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -12276,7 +13161,7 @@
   },
   {
    "question_id": "EX-M-GEO04-0030",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -12325,11 +13210,16 @@
     "The arc is 120/360 of the circumference 2*pi*3.",
     "2pi."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-asked",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0031",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -12378,11 +13268,16 @@
     "The sector is 120/360 of the circle's area pi*12^2.",
     "48pi."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "C": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0032",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -12431,11 +13326,16 @@
    "solution_steps": [
     "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (5, -5) and r = sqrt(25) = 5."
    ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "C": "m-slip",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0033",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -12486,11 +13386,16 @@
     "(x + 5)^2 + (y + 1)^2 = 25 + 1 + 10 = 36.",
     "The radius is 6."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-sign",
+    "D": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0034",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -12539,11 +13444,16 @@
     "The arc is 45/360 of the circumference 2*pi*9.",
     "9pi/4."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-asked",
+    "C": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0035",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -12592,11 +13502,16 @@
     "The sector is 72/360 of the circle's area pi*3^2.",
     "9pi/5."
    ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-formula",
+    "C": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0036",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -12646,11 +13561,16 @@
     "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (0, 6) and r = sqrt(25) = 5.",
     "So the answer is 10."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-factor",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0037",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -12701,11 +13621,16 @@
     "(x - 1)^2 + (y - 5)^2 = 1 + 25 - 17 = 9.",
     "The radius is 3."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "D": "m-slip"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0038",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -12754,11 +13679,16 @@
     "The arc is 180/360 of the circumference 2*pi*12.",
     "12pi."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "C": "m-formula",
+    "D": "m-extra"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0039",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -12807,6 +13737,11 @@
    "solution_steps": [
     "In (x - h)^2 + (y - k)^2 = r^2 the center is (h, k) = (-6, 5) and r = sqrt(121) = 11."
    ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "C": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -12858,7 +13793,7 @@
   },
   {
    "question_id": "EX-M-GEO01H2-0001",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -12907,11 +13842,16 @@
     "The rise in volume equals the sphere's volume: (4/3)pi(6)^3 = 288pi cubic centimeters.",
     "That volume spreads over the base area pi(6)^2 = 36pi, so the water rises 288/36 = 8 centimeters."
    ],
+   "distractor_traps": {
+    "B": "m-formula",
+    "C": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01H2-0002",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -12960,11 +13900,16 @@
     "The rise in volume equals the sphere's volume: (4/3)pi(3)^3 = 36pi cubic centimeters.",
     "That volume spreads over the base area pi(3)^2 = 9pi, so the water rises 36/9 = 4 centimeters."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01H2-0003",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -13013,11 +13958,16 @@
     "The rise in volume equals the sphere's volume: (4/3)pi(6)^3 = 288pi cubic centimeters.",
     "That volume spreads over the base area pi(6)^2 = 36pi, so the water rises 288/36 = 8 centimeters."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "C": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01H2-0004",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -13066,11 +14016,16 @@
     "The rise in volume equals the sphere's volume: (4/3)pi(6)^3 = 288pi cubic centimeters.",
     "That volume spreads over the base area pi(12)^2 = 144pi, so the water rises 288/144 = 2 centimeters."
    ],
+   "distractor_traps": {
+    "B": "m-formula",
+    "C": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01H2-0005",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -13119,11 +14074,16 @@
     "The rise in volume equals the sphere's volume: (4/3)pi(6)^3 = 288pi cubic centimeters.",
     "That volume spreads over the base area pi(6)^2 = 36pi, so the water rises 288/36 = 8 centimeters."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "C": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01H2-0006",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -13172,11 +14132,16 @@
     "The rise in volume equals the sphere's volume: (4/3)pi(6)^3 = 288pi cubic centimeters.",
     "That volume spreads over the base area pi(12)^2 = 144pi, so the water rises 288/144 = 2 centimeters."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "C": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01H2-0007",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -13225,11 +14190,16 @@
     "The rise in volume equals the sphere's volume: (4/3)pi(6)^3 = 288pi cubic centimeters.",
     "That volume spreads over the base area pi(12)^2 = 144pi, so the water rises 288/144 = 2 centimeters."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "C": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01H2-0008",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -13278,11 +14248,16 @@
     "The rise in volume equals the sphere's volume: (4/3)pi(3)^3 = 36pi cubic centimeters.",
     "That volume spreads over the base area pi(3)^2 = 9pi, so the water rises 36/9 = 4 centimeters."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "C": "m-formula",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01H2-0009",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -13331,11 +14306,16 @@
     "The rise in volume equals the sphere's volume: (4/3)pi(6)^3 = 288pi cubic centimeters.",
     "That volume spreads over the base area pi(6)^2 = 36pi, so the water rises 288/36 = 8 centimeters."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01H2-0010",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -13384,11 +14364,16 @@
     "The rise in volume equals the sphere's volume: (4/3)pi(3)^3 = 36pi cubic centimeters.",
     "That volume spreads over the base area pi(6)^2 = 36pi, so the water rises 36/36 = 1 centimeter."
    ],
+   "distractor_traps": {
+    "B": "m-formula",
+    "C": "m-formula",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01H2-0011",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -13437,11 +14422,16 @@
     "The rise in volume equals the sphere's volume: (4/3)pi(3)^3 = 36pi cubic centimeters.",
     "That volume spreads over the base area pi(6)^2 = 36pi, so the water rises 36/36 = 1 centimeter."
    ],
+   "distractor_traps": {
+    "B": "m-formula",
+    "C": "m-formula",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01H2-0012",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -13490,11 +14480,16 @@
     "The rise in volume equals the sphere's volume: (4/3)pi(6)^3 = 288pi cubic centimeters.",
     "That volume spreads over the base area pi(12)^2 = 144pi, so the water rises 288/144 = 2 centimeters."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "C": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01H2-0013",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -13543,11 +14538,16 @@
     "The rise in volume equals the sphere's volume: (4/3)pi(6)^3 = 288pi cubic centimeters.",
     "That volume spreads over the base area pi(12)^2 = 144pi, so the water rises 288/144 = 2 centimeters."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "C": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01H2-0014",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -13596,11 +14596,16 @@
     "The rise in volume equals the sphere's volume: (4/3)pi(3)^3 = 36pi cubic centimeters.",
     "That volume spreads over the base area pi(6)^2 = 36pi, so the water rises 36/36 = 1 centimeter."
    ],
+   "distractor_traps": {
+    "B": "m-formula",
+    "C": "m-formula",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01H2-0015",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -13649,11 +14654,16 @@
     "The rise in volume equals the sphere's volume: (4/3)pi(3)^3 = 36pi cubic centimeters.",
     "That volume spreads over the base area pi(3)^2 = 9pi, so the water rises 36/9 = 4 centimeters."
    ],
+   "distractor_traps": {
+    "B": "m-formula",
+    "C": "m-formula",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01H2-0016",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -13702,11 +14712,16 @@
     "The rise in volume equals the sphere's volume: (4/3)pi(3)^3 = 36pi cubic centimeters.",
     "That volume spreads over the base area pi(6)^2 = 36pi, so the water rises 36/36 = 1 centimeter."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "C": "m-formula",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01H2-0017",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -13755,11 +14770,16 @@
     "The rise in volume equals the sphere's volume: (4/3)pi(3)^3 = 36pi cubic centimeters.",
     "That volume spreads over the base area pi(3)^2 = 9pi, so the water rises 36/9 = 4 centimeters."
    ],
+   "distractor_traps": {
+    "B": "m-formula",
+    "C": "m-formula",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01H2-0018",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -13808,11 +14828,16 @@
     "The rise in volume equals the sphere's volume: (4/3)pi(3)^3 = 36pi cubic centimeters.",
     "That volume spreads over the base area pi(3)^2 = 9pi, so the water rises 36/9 = 4 centimeters."
    ],
+   "distractor_traps": {
+    "B": "m-formula",
+    "C": "m-formula",
+    "D": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01H2-0019",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -13861,11 +14886,16 @@
     "The rise in volume equals the sphere's volume: (4/3)pi(3)^3 = 36pi cubic centimeters.",
     "That volume spreads over the base area pi(3)^2 = 9pi, so the water rises 36/9 = 4 centimeters."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "C": "m-factor"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO01H2-0020",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -13914,6 +14944,11 @@
     "The rise in volume equals the sphere's volume: (4/3)pi(6)^3 = 288pi cubic centimeters.",
     "That volume spreads over the base area pi(12)^2 = 144pi, so the water rises 288/144 = 2 centimeters."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "C": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -15393,7 +16428,7 @@
   },
   {
    "question_id": "EX-M-GEO02F-0001",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -15449,11 +16484,16 @@
     "So BC/DE = AB/AD = 9/5.",
     "Then BC = 15 * 9/5 = 27."
    ],
+   "distractor_traps": {
+    "B": "m-setup",
+    "C": "m-setup",
+    "D": "m-setup"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02F-0002",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -15509,11 +16549,16 @@
     "So BC/DE = AB/AD = 10/5.",
     "Then BC = 4 * 10/5 = 8."
    ],
+   "distractor_traps": {
+    "A": "m-setup",
+    "B": "m-setup",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02F-0003",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -15569,11 +16614,16 @@
     "So BC/DE = AB/AD = 8/2.",
     "Then BC = 3 * 8/2 = 12."
    ],
+   "distractor_traps": {
+    "B": "m-setup",
+    "C": "m-setup",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02F-0004",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -15629,11 +16679,16 @@
     "So BC/DE = AB/AD = 4/3.",
     "Then BC = 12 * 4/3 = 16."
    ],
+   "distractor_traps": {
+    "A": "m-setup",
+    "C": "m-setup",
+    "D": "m-setup"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02F-0005",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -15689,11 +16744,16 @@
     "So BC/DE = AB/AD = 10/4.",
     "Then BC = 2 * 10/4 = 5."
    ],
+   "distractor_traps": {
+    "A": "m-setup",
+    "B": "m-setup",
+    "D": "m-setup"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02F-0006",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -15749,11 +16809,16 @@
     "So BC/DE = AB/AD = 8/6.",
     "Then BC = 3 * 8/6 = 4."
    ],
+   "distractor_traps": {
+    "A": "m-setup",
+    "C": "m-setup",
+    "D": "m-setup"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02F-0007",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -15809,11 +16874,16 @@
     "So BC/DE = AB/AD = 9/4.",
     "Then BC = 12 * 9/4 = 27."
    ],
+   "distractor_traps": {
+    "B": "m-setup",
+    "C": "m-setup",
+    "D": "m-setup"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO02F-0008",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -15869,6 +16939,11 @@
     "So BC/DE = AB/AD = 5/3.",
     "Then BC = 6 * 5/3 = 10."
    ],
+   "distractor_traps": {
+    "A": "m-setup",
+    "C": "m-setup",
+    "D": "m-setup"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -15975,7 +17050,7 @@
   },
   {
    "question_id": "EX-M-GEO03F-0003",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -16028,6 +17103,11 @@
    "solution_steps": [
     "For angle A, the opposite side is BC = 3, the adjacent side is AC = 4 and the hypotenuse is AB = 5. cos A is adjacent over hypotenuse, which is AC/AB = 4/5 = 4/5."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "C": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -16134,7 +17214,7 @@
   },
   {
    "question_id": "EX-M-GEO03F-0006",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -16187,6 +17267,11 @@
    "solution_steps": [
     "For angle A, the opposite side is BC = 8, the adjacent side is AC = 6 and the hypotenuse is AB = 10. cos A is adjacent over hypotenuse, which is AC/AB = 6/10 = 3/5."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -16293,7 +17378,7 @@
   },
   {
    "question_id": "EX-M-GEO03F-0009",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -16346,6 +17431,11 @@
    "solution_steps": [
     "For angle A, the opposite side is BC = 10, the adjacent side is AC = 24 and the hypotenuse is AB = 26. tan A is opposite over adjacent, which is BC/AC = 10/24 = 5/12."
    ],
+   "distractor_traps": {
+    "B": "m-formula",
+    "C": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -16452,7 +17542,7 @@
   },
   {
    "question_id": "EX-M-GEO03F-0012",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -16505,6 +17595,11 @@
    "solution_steps": [
     "For angle A, the opposite side is BC = 3, the adjacent side is AC = 4 and the hypotenuse is AB = 5. tan A is opposite over adjacent, which is BC/AC = 3/4 = 3/4."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "C": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   },
   {
@@ -16611,7 +17706,7 @@
   },
   {
    "question_id": "EX-M-GEO03F-0015",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
@@ -16664,6 +17759,11 @@
    "solution_steps": [
     "For angle A, the opposite side is BC = 14, the adjacent side is AC = 48 and the hypotenuse is AB = 50. cos A is adjacent over hypotenuse, which is AC/AB = 48/50 = 24/25."
    ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "D": "m-formula"
+   },
    "reviewer": "Atif (delegated, AI-verified)"
   }
  ]
