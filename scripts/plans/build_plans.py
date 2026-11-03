@@ -93,36 +93,36 @@ ORIENT = {i: video(f"ORIENT_intro-0{i}") for i in range(1, 6)}
 def bundle(plan: str, skill: str) -> list[list[dict]]:
     """The study days one skill takes in a plan, as a list of days (each a list of tasks)."""
     c, w, t = videos_of(skill, "concept"), videos_of(skill, "worked"), videos_of(skill, "traps")
-    if plan == "crash-30":   # half a day per skill: watch, then drill
+    if plan == "sprint":   # half a day per skill: watch, then drill
         return [[*c, *w, *t, practice(skill, 12)]]
-    if plan == "prep-90":    # two days per skill: learn it, then sharpen it
+    if plan == "prep":    # two days per skill: learn it, then sharpen it
         return [[*c, reading(skill), practice(skill, 15)],
                 [*w, *t, spot(skill), practice(skill, 15, timed=True), flashcards()]]
-    # complete-180: three days per skill: learn, apply, sharpen
+    # mastery: three days per skill: learn, apply, sharpen
     return [[*c, reading(skill), practice(skill, 10)],
             [*w, practice(skill, 15), flashcards()],
             [*t, spot(skill), practice(skill, 12, timed=True), flashcards()]]
 
 
 SPEC = {
-    "crash-30": dict(
-        title="30-day crash course", days=30, week_rest=(), minutes=75,
+    "sprint": dict(
+        title="Sprint: 30-day crash course", days=30, week_rest=(), minutes=75,
         summary="One month, every day, about 75 minutes a day. Two skills a day with the "
                 "concept, worked and trap videos, four full mocks, and the last days spent on your weakest skills.",
         best_for="Your test is 4 to 6 weeks away and you want a structured sprint.",
         mocks={1: 1, 10: 2, 19: 3, 27: 4}, pair=True,
         start=[[ORIENT[1], ORIENT[2], ORIENT[5]]],
         end_light=[30]),
-    "prep-90": dict(
-        title="3-month prep course", days=91, week_rest=(7,), minutes=45,
+    "prep": dict(
+        title="Prep: 3-month course", days=91, week_rest=(7,), minutes=45,
         summary="Thirteen weeks, six days a week, about 45 minutes a day. Every skill gets a learn day "
                 "and a sharpen day with all three videos, readings and timed practice. Five full mocks.",
         best_for="Your test is about 3 months away: the standard full preparation.",
         mocks={2: 1, 30: 2, 51: 3, 72: 4, 86: 5}, pair=False,
         start=[[ORIENT[1], ORIENT[2], ORIENT[5]]],
         end_light=[91]),
-    "complete-180": dict(
-        title="6-month complete course", days=182, week_rest=(6, 7), minutes=35,
+    "mastery": dict(
+        title="Mastery: 6-month course", days=182, week_rest=(6, 7), minutes=35,
         summary="Twenty-six weeks, five days a week, about 35 minutes a day. A full lecture course: "
                 "every skill over three days (learn, apply, sharpen), readings, spaced flashcards, "
                 "then a second mastery pass on your weakest skills. Seven full mocks.",
@@ -166,7 +166,7 @@ def build(plan_id: str) -> dict:
             tasks, kind = queue.pop(0), "learn"
         else:
             tasks, kind = [focus(3, 8), flashcards()], "focus"
-        if kind == "learn" and d % 7 == 6 and plan_id == "crash-30":
+        if kind == "learn" and d % 7 == 6 and plan_id == "sprint":
             tasks = tasks + [flashcards()]
         days.append({"day": d, "kind": kind, "tasks": tasks})
     # pacing video goes on the day before mock 2

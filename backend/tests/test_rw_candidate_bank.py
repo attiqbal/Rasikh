@@ -151,3 +151,13 @@ def test_generation_is_reproducible() -> None:
     fresh = [it for items in gen_rw.build().values() for it in items]
     key = lambda i: i["question_id"]  # noqa: E731
     assert sorted(fresh, key=key) == sorted(ITEMS, key=key)
+
+
+def test_open_licence_items_name_a_usable_registered_source() -> None:
+    register = json.loads((REPO / "content/sat/blueprint/source_register.json").read_text())
+    usable = {s["id"] for s in register["sources"] if s.get("id") and s["status"] == "usable"}
+    open_items = [it for it in ALL if it["provenance"] == "licensed_open"]
+    assert open_items
+    for it in open_items:
+        assert it.get("license_source") in usable, it["question_id"]
+        assert "public domain" in it["copyright_declaration"], it["question_id"]

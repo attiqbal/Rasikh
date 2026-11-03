@@ -149,8 +149,13 @@ def get_version(db: Session, version_id: UUID) -> QuestionVersion | None:
 def public_view(qv: QuestionVersion) -> dict[str, Any]:
     """What the student sees while answering."""
     shown = {k: qv.content[k] for k in SHOWN_FIELDS if k in qv.content}
-    return {"question_id": qv.question_id, "answer_type": qv.answer_type,
-            "unreviewed": is_unreviewed(qv), **shown}
+    out = {"question_id": qv.question_id, "answer_type": qv.answer_type,
+           "unreviewed": is_unreviewed(qv), **shown}
+    # The section lives on the question row; views built without it (tests, previews) omit it.
+    section = getattr(getattr(qv, "question", None), "section", None)
+    if section and "section" not in out:
+        out["section"] = section
+    return out
 
 
 def answer_key(qv: QuestionVersion) -> str:

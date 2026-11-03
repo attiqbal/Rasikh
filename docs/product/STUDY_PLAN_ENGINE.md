@@ -1,7 +1,7 @@
 # Study plan engine and schedules (paid packages)
 
 Status: draft for Atif's review, 2026-11-02. Plans ship as `status: draft` and are hidden from
-Note: PR #50 proposes the commercial side (packages, pricing, entitlement model) in `docs/product/STUDY_PLANS.md`. This document covers the schedule engine that PR does not build. The package names and the entitlement function need reconciling before either merges.
+Note: `docs/product/STUDY_PLANS.md` is the commercial proposal (packages, pricing, entitlement model). This document covers the schedule engine. Reconciled 2026-11-03: the package names are that proposal's **Sprint**, **Prep** and **Mastery**, and the plan ids (`sprint`, `prep`, `mastery`) are the `tier` of the proposed `study_plan` entitlement. `app.core.entitlements.has_study_plan(settings, student_id, plan_id)` is the single check; billing will replace its inside without changing callers.
 
 students until a human approves each one. Nobody can enrol until `EXAMUTOR_STUDY_PLAN_ACCESS` is
 switched on (it defaults to `off`).
@@ -23,9 +23,9 @@ be opened for free outside the plan.
 
 | Plan | Length | Rhythm | Daily time | Mocks | Tasks |
 |---|---|---|---|---|---|
-| 30-day crash course (`crash-30`) | 30 days | every day | about 75 min | 4 (days 1, 10, 19, 27) | 160 |
-| 3-month prep course (`prep-90`) | 13 weeks | 6 days a week | about 45 min | 5 | 283 |
-| 6-month complete course (`complete-180`) | 26 weeks | 5 days a week | about 35 min | 7 | 385 |
+| Sprint: 30-day crash course (`sprint`) | 30 days | every day | about 75 min | 4 (days 1, 10, 19, 27) | 160 |
+| Prep: 3-month course (`prep`) | 13 weeks | 6 days a week | about 45 min | 5 | 283 |
+| Mastery: 6-month course (`mastery`) | 26 weeks | 5 days a week | about 35 min | 7 | 385 |
 
 Every plan covers all 30 skills and every one of the 102 videos, mixing Reading and Writing with
 Math in proportion (11 : 19) so no week is one-sided.
@@ -80,10 +80,6 @@ The web app has a Study plan page at `/app/s/{id}/plan`.
 4. **Billing:** none yet. Changing billing needs Atif's explicit approval.
 5. **Approval:** each plan template must be reviewed and its status set to `approved`.
 
-## Pricing (placeholder, Atif to decide)
+## Pricing (Atif to decide)
 
-A suggestion only, to be checked against competitors before launch: one-time purchase per plan,
-roughly $29 (30-day), $59 (3-month) and $89 (6-month), with access running for the plan length
-plus a grace month. A one-time price fits a fixed-length course better than a subscription and is
-simpler for parents to approve. Open questions: one-time versus monthly, and whether a guardian
-or the student is the buyer.
+Pricing is proposed in `docs/product/STUDY_PLANS.md` section 7 (one-time passes: Sprint USD 39, Prep USD 89, Mastery USD 149) and is not decided. An earlier draft of this document suggested USD 29 / 59 / 89; that suggestion is withdrawn so there is one proposal to review. The scheduled mock counts here (4 / 5 / 7) are higher than the proposal's package table (2 / 3 / 5); Atif to confirm which to sell.

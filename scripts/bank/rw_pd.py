@@ -1,0 +1,37 @@
+"""Public-domain passages used in Reading and Writing items.
+
+The passage or quotation text is public domain (published before 1930 by authors who died more than 80 years ago,
+so it is free in the US and in life-plus-70 countries). Our claims, stems, options that are not quotations, and
+explanations are original Examutor writing. The source id is recorded in content/sat/blueprint/source_register.json.
+Every excerpt was checked word for word against the Project Gutenberg text when the item was written.
+"""
+from __future__ import annotations
+
+SOURCE_ID = "public-domain-literature"
+
+WORKS = {
+    "persuasion": ("Jane Austen", "Persuasion", 1817, "https://www.gutenberg.org/ebooks/105"),
+    "emma": ("Jane Austen", "Emma", 1815, "https://www.gutenberg.org/ebooks/158"),
+    "sense": ("Jane Austen", "Sense and Sensibility", 1811, "https://www.gutenberg.org/ebooks/161"),
+    "moby": ("Herman Melville", "Moby-Dick", 1851, "https://www.gutenberg.org/ebooks/2701"),
+    "brown": ("G. K. Chesterton", "The Wisdom of Father Brown", 1914, "https://www.gutenberg.org/ebooks/223"),
+    "thursday": ("G. K. Chesterton", "The Man Who Was Thursday", 1908, "https://www.gutenberg.org/ebooks/1695"),
+}
+
+# Death years, so the public-domain check is recorded on every item (same shape as rw_open_pd.py).
+AUTHOR_DIED = {"Jane Austen": 1817, "Herman Melville": 1891, "G. K. Chesterton": 1936}
+
+
+def mark_public_domain(item: dict, work_key: str) -> dict:
+    author, title, year, url = WORKS[work_key]
+    item["provenance"] = "licensed_open"
+    item["license_source"] = SOURCE_ID
+    item["source_text"] = {
+        "author": author, "author_died": AUTHOR_DIED[author], "title": title, "first_published": year,
+        "edition": "Project Gutenberg etext", "url": url, "excerpt": "verbatim",
+    }
+    item["copyright_declaration"] = (
+        f"Quoted text: {author}, {title} ({year}), public domain ({url}). "
+        "Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item."
+    )
+    return item

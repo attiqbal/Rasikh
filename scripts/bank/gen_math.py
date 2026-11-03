@@ -17,7 +17,7 @@ import math_hard as H  # noqa: E402
 import math_figures as FG  # noqa: E402
 import math_hard2 as H2  # noqa: E402
 import math_psd as P  # noqa: E402
-from common import ROOT, Maker, apply_approvals, apply_versions, write_batch  # noqa: E402
+from common import ROOT, Maker, apply_approvals, apply_math_traps, apply_versions, write_batch  # noqa: E402
 
 PLAN = [
     ("MATH-ALG-01", "M-ALG01", A.ALG01, 90), ("MATH-ALG-02", "M-ALG02", A.ALG02, 80), ("MATH-ALG-03", "M-ALG03", A.ALG03, 70),
@@ -64,6 +64,7 @@ def build(strict: bool = True) -> dict[str, list[dict]]:
     for items in out.values():
         for it in items:
             bands.apply_band(it)
+        apply_math_traps(items)
         apply_versions(items)
         apply_approvals(items)
     return out
