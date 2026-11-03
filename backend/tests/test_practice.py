@@ -272,3 +272,14 @@ def test_fields_added_to_items_later_stay_hidden_until_released(session: Session
     for hidden in ("hints", "steps", "evidence_span", "trap_type", "correct_answer", "explanation"):
         assert hidden not in view
     assert view["stem"]
+
+
+@pytest.mark.usefixtures("bank")
+def test_a_question_says_which_section_it_belongs_to(
+    client: TestClient, mail: FakeEmailSender
+) -> None:
+    sid, csrf = consented_student(client, mail)
+    for section in ("math", "reading_writing"):
+        pset = new_set(client, sid, csrf, key=f"section-{section}", section=section, count=2)
+        got = client.get(f"/api/v1/practice-sets/{pset['id']}").json()["items"]
+        assert {i["question"]["section"] for i in got} == {section}

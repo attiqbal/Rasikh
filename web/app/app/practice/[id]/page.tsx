@@ -145,7 +145,7 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
           Draft question, not yet approved by a reviewer. Private testing only.
         </p>
       )}
-      <QuestionBody q={q} />
+      <QuestionBody q={q} tools={{ key: `practice:${id}` }} />
       {isMc ? (
         <Choices
           options={q.options ?? []}

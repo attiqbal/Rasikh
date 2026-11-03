@@ -20,7 +20,7 @@ from sqlalchemy import (
     Uuid,
 )
 from sqlalchemy.dialects.postgresql import JSONB
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db import Base, created_at_col, uuid_pk
 
@@ -69,6 +69,8 @@ class QuestionVersion(Base):
     created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
     published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     retired_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # Read-only link to the question row, so a view can say which section it belongs to.
+    question: Mapped[Question] = relationship(lazy="joined", viewonly=True)
 
 
 class QuestionReview(Base):
