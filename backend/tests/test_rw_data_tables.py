@@ -11,7 +11,7 @@ from pathlib import Path
 ITEMS_FILE = Path(__file__).resolve().parents[2] / "content/sat/items/rw-candidate-information-and-ideas.json"
 GENERATED = [
     it for it in json.loads(ITEMS_FILE.read_text())["items"]
-    if it["skill_id"] == "RW-IAI-03" and int(it["question_id"].rsplit("-", 1)[1]) >= 101
+    if it["skill_id"] == "RW-IAI-03" and 101 <= int(it["question_id"].rsplit("-", 1)[1]) <= 200
 ]
 
 

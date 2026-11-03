@@ -40,6 +40,8 @@ import rw_topup_iai1  # noqa: E402
 import rw_topup_iai2  # noqa: E402
 import rw_topup_iai4  # noqa: E402
 import rw_topup_hard  # noqa: E402
+import rw_topup_eoi1  # noqa: E402
+import rw_topup_iai3  # noqa: E402
 import rw_transitions  # noqa: E402
 from common import ROOT, apply_approvals, apply_versions, write_batch  # noqa: E402
 
@@ -79,6 +81,8 @@ def build() -> dict[str, list[dict]]:
         rw_topup_iai1.literary(), rw_topup_iai1.informational(), rw_topup_iai4.build(),
         # coverage top-up batch 4 (2026-11-03): hard words in context and conventions
         rw_topup_hard.words(), rw_topup_hard.boundaries(), rw_topup_hard.form(),
+        # coverage top-up batch 5 (2026-11-03): harder quantitative evidence and transitions
+        rw_topup_iai3.build(), rw_topup_eoi1.build(),
     ]
     out: dict[str, list[dict]] = {d: [] for d in FILES}
     for items in parts:

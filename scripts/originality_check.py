@@ -18,6 +18,8 @@ STANDARD_PROMPTS = [
     r"which choice most logically completes the text",
     r"which choice most effectively uses data from the table to support the claim",
     r"which choice most effectively uses data from the table to (complete the statement|evaluate the student's claim|support the coach's claim)",
+    r"which choice most effectively uses data from the (table|graph) to (support|weaken) [^?]*'s (hypothesis|claim)",
+    r"which choice most effectively uses data from the (table|graph) to complete the example",
     r"which choice best (states the main idea|states the main purpose|describes the overall structure) of the text",
     r"which choice best describes the function of [^?]* in the text as a whole",
     r"based on the texts, how would the author of text 2 most likely respond to the claim made by the author of text 1",

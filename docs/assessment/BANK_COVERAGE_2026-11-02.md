@@ -12,7 +12,7 @@ The 6-month Mastery plan schedules about 2,000 to 2,500 practice questions, 5 mo
 
 This is one student. Different students may overlap, so the targets are a minimum, not a ceiling. Mock forms do not yet exclude items a student has seen in practice; the planner should do that once plans are built.
 
-## 2. Counts and gaps (draft items, updated 2026-11-03 after batch 4 and the public-domain set in `rw-open-public-domain.json`)
+## 2. Counts and gaps (draft items, updated 2026-11-03 after batch 5 and the public-domain set in `rw-open-public-domain.json`)
 
 "Hard" = author difficulty 6 or 7 on the 1 to 7 band scale.
 
@@ -21,11 +21,11 @@ This is one student. Different students may overlap, so the targets are a minimu
 | RW-CAS-01 | Words in context | 134 | 26 | 178 | 44 |
 | RW-CAS-02 | Text structure and purpose | 79 | 19 | 142 | 63 |
 | RW-CAS-03 | Cross-text connections | 64 | 17 | 68 | 4 |
-| RW-EOI-01 | Transitions | 94 | 4 | 152 | 58 |
+| RW-EOI-01 | Transitions | 134 | 35 | 152 | 18 |
 | RW-EOI-02 | Rhetorical synthesis | 77 | 25 | 152 | 75 |
 | RW-IAI-01 | Central ideas and details | 87 | 21 | 104 | 17 |
 | RW-IAI-02 | Command of evidence: textual | 73 | 21 | 113 | 40 |
-| RW-IAI-03 | Command of evidence: quantitative | 51 | 5 | 105 | 54 |
+| RW-IAI-03 | Command of evidence: quantitative | 91 | 35 | 105 | 14 |
 | RW-IAI-04 | Inferences | 86 | 28 | 111 | 25 |
 | RW-SEC-01 | Boundaries | 99 | 16 | 157 | 58 |
 | RW-SEC-02 | Form, structure and sense | 108 | 20 | 157 | 49 |
@@ -49,7 +49,7 @@ This is one student. Different students may overlap, so the targets are a minimu
 | MATH-PSD-06 | Inference from samples, margin of error | 35 | 0 | 64 | 29 |
 | MATH-PSD-07 | Evaluating statistical claims | 35 | 0 | 64 | 29 |
 
-**Totals:** R&W needs about 487 more items; Math about 113.
+**Totals:** R&W needs about 407 more items; Math about 113.
 
 ## 3. What this means
 
@@ -71,8 +71,8 @@ This is one student. Different students may overlap, so the targets are a minimu
 | 1 | Textual evidence (+40: 10 literary quotation, 30 finding incl. 10 "weaken"), Text structure and purpose (+40: 13 literary excerpt, 27 informational) | 80 | merged (#51) |
 | 2 | Rhetorical synthesis (+41), Cross-text connections (+40) | 81 | merged (#51) |
 | 3 | Central ideas (+40: 13 literary excerpt, 27 informational, a third detail questions), Inferences (+40, research-style, bands 5 to 7) | 80 | merged (#57) |
-| 4 | Words in context (+40, half hard), Boundaries (+20) and Form (+20), 57 of the 80 at difficulty 6 or 7 | 80 | this PR |
-| 5 | Quantitative evidence (+40, generated tables with predicate-checked keys), Transitions (+40) | 80 | |
+| 4 | Words in context (+40, half hard), Boundaries (+20) and Form (+20), 57 of the 80 at difficulty 6 or 7 | 80 | merged (#58) |
+| 5 | Quantitative evidence (+40: support a hypothesis, weaken a claim, the exception for an example, highest share; keys checked by code and re-checked from the printed table in `test_rw_topup_data_tables.py`), Transitions (+40, longer texts and less common transitions) | 80 | this PR |
 | 6 | Math: PSD-06, PSD-07 (+30 each), ALG-05 (+25), ALG-04, GEO-04, PSD-04 top-ups, hard bands for ALG-01 to 04 | about 120 | |
 | 7+ | Second pass on R&W to reach the Mastery targets | about 350 | |
 
