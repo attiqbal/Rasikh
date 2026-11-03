@@ -1,4 +1,14 @@
 {
+  // Examutor in GitHub Codespaces (and VS Code "Reopen in Container"). Guide: docs/CODESPACES.md.
+  //
+  // Start-up, in order (each step is a separate, re-runnable script):
+  //   image build   .devcontainer/Dockerfile: Python 3.12, uv, Node 22, all backend packages in
+  //                 /opt/venv, Chromium for the browser checks. Cached by Docker and by prebuilds.
+  //   updateContent .devcontainer/install.sh: web packages (npm ci). Also cached by prebuilds.
+  //   postCreate    .devcontainer/setup-db.sh: migrate, import the full question bank, seed the
+  //                 test account.
+  //   postAttach    scripts/dev.sh: starts the API and web app, waits until both answer, runs
+  //                 scripts/doctor.sh and prints the web address.
   "name": "Examutor",
   "dockerComposeFile": "docker-compose.yml",
   "service": "app",
@@ -7,42 +17,31 @@
   "remoteUser": "vscode",
   "hostRequirements": {
     "cpus": 2,
-    "memory": "8gb"
+    "memory": "8gb",
+    "storage": "32gb"
   },
-  "forwardPorts": [
-    3000
-  ],
+
+  "updateContentCommand": "bash .devcontainer/install.sh",
+  "postCreateCommand": "bash .devcontainer/setup-db.sh",
+  "postAttachCommand": "bash scripts/dev.sh",
+  // Open the editor as soon as packages are installed; the database step (about a minute) and
+  // the app start run in the background and show in the terminal.
+  "waitFor": "updateContentCommand",
+
+  // Only the web app is forwarded. The API (8000), Postgres (5432) and Redis (6379) stay inside
+  // the codespace; the web app reaches the API through its own address (/api/v1).
+  "forwardPorts": [3000],
   "portsAttributes": {
-    "3000": {
-      "label": "Examutor web app",
-      "onAutoForward": "openBrowser"
-    },
-    "8000": {
-      "label": "API (reached through the web app)",
-      "onAutoForward": "ignore"
-    },
-    "5432": {
-      "label": "Postgres",
-      "onAutoForward": "ignore"
-    },
-    "6379": {
-      "label": "Redis",
-      "onAutoForward": "ignore"
-    }
+    "3000": { "label": "Examutor web app", "onAutoForward": "openBrowser" },
+    "8000": { "label": "API (internal)", "onAutoForward": "ignore" },
+    "5432": { "label": "Postgres (internal)", "onAutoForward": "ignore" },
+    "6379": { "label": "Redis (internal)", "onAutoForward": "ignore" }
   },
-  "otherPortsAttributes": {
-    "onAutoForward": "ignore"
-  },
-  "postCreateCommand": "bash .devcontainer/setup.sh",
-  "waitFor": "postCreateCommand",
-  "postAttachCommand": {
-    "app": "scripts/dev.sh"
-  },
+  "otherPortsAttributes": { "onAutoForward": "ignore" },
+
   "customizations": {
     "codespaces": {
-      "openFiles": [
-        "docs/CODESPACES.md"
-      ]
+      "openFiles": ["docs/CODESPACES.md"]
     },
     "vscode": {
       "extensions": [
@@ -56,16 +55,14 @@
         "mtxr.sqltools-driver-pg"
       ],
       "settings": {
-        "python.defaultInterpreterPath": "${containerWorkspaceFolder}/backend/.venv/bin/python",
+        // Built into the image, so it exists before any setup step runs.
+        "python.defaultInterpreterPath": "/opt/venv/bin/python",
+        "python.terminal.activateEnvironment": false,
         "python.testing.pytestEnabled": true,
         "python.testing.cwd": "${containerWorkspaceFolder}/backend",
-        "python.testing.pytestArgs": [
-          "tests"
-        ],
+        "python.testing.pytestArgs": ["tests"],
         "mypy-type-checker.cwd": "${containerWorkspaceFolder}/backend",
-        "[python]": {
-          "editor.defaultFormatter": "charliermarsh.ruff"
-        },
+        "[python]": { "editor.defaultFormatter": "charliermarsh.ruff" },
         "typescript.tsdk": "web/node_modules/typescript/lib",
         "sqltools.connections": [
           {
@@ -77,8 +74,7 @@
             "username": "examutor",
             "password": "examutor"
           }
-        ],
-        "python.terminal.activateEnvironment": false
+        ]
       }
     }
   }

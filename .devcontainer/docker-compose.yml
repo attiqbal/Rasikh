@@ -3,17 +3,22 @@
 services:
   app:
     build:
-      context: .
-      dockerfile: Dockerfile
+      # Repo root, so the image can install from backend/uv.lock and web/package-lock.json.
+      # The root .dockerignore keeps everything else out of the build.
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
     volumes:
       - ../..:/workspaces:cached
     command: sleep infinity
     # Share Postgres's network so the database and Redis are on localhost, exactly like
-    # .env.example, the tests and the README expect.
+    # .env.example, the tests and the README expect. Nothing here publishes a port; the editor
+    # forwards only the web app (3000), see devcontainer.json.
     network_mode: service:postgres
     depends_on:
       postgres:
         condition: service_healthy
+      redis:
+        condition: service_started
 
   postgres:
     image: postgres:16
@@ -26,8 +31,8 @@ services:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U examutor"]
-      interval: 5s
-      retries: 10
+      interval: 2s
+      retries: 30
 
   redis:
     image: redis:7

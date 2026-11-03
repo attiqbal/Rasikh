@@ -13,6 +13,10 @@ class Settings(BaseSettings):
     # Web app address (used in emailed links) and the origins allowed to call the API.
     public_base_url: str = "http://localhost:3000"
     allowed_origins: list[str] = ["http://localhost:3000"]
+    # Optional pattern for more allowed origins, for dev setups whose address is only known at run
+    # time (GitHub Codespaces: https://<name>-3000.app.github.dev). Empty = off. Only honoured when
+    # env is "development"; never set it in a real environment.
+    allowed_origin_pattern: str = ""
 
     # Sessions
     session_cookie_name: str = "examutor_session"

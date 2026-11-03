@@ -2,6 +2,7 @@
 CSRF and origin checks, rate limiting.
 """
 
+import re
 from collections.abc import Iterator
 from dataclasses import dataclass
 from functools import lru_cache
@@ -57,8 +58,13 @@ def get_identity(
 def check_origin(request: Request, settings: Settings = Depends(get_settings)) -> None:
     """Reject browser requests from other sites (defence in depth beside SameSite cookies)."""
     origin = request.headers.get("origin")
-    if request.method not in SAFE_METHODS and origin and origin not in settings.allowed_origins:
-        raise HTTPException(status.HTTP_403_FORBIDDEN, "Origin not allowed")
+    if request.method in SAFE_METHODS or not origin or origin in settings.allowed_origins:
+        return
+    # The pattern is a dev convenience only; it is ignored outside development.
+    pattern = settings.allowed_origin_pattern
+    if pattern and settings.env == "development" and re.fullmatch(pattern, origin):
+        return
+    raise HTTPException(status.HTTP_403_FORBIDDEN, "Origin not allowed")
 
 
 def client_key(request: Request) -> str:

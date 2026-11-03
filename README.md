@@ -9,13 +9,14 @@ AI-assisted Digital SAT preparation. Not affiliated with or endorsed by the Coll
 
 ## Run in GitHub Codespaces
 Create a codespace from the **Code** button and wait; setup runs and the app opens on port 3000 by itself.
-Details: [docs/CODESPACES.md](docs/CODESPACES.md).
+`scripts/doctor.sh` checks the whole setup and names any failing step.
+Details, timings and prebuilds: [docs/CODESPACES.md](docs/CODESPACES.md).
 
 ## Run locally
 ```
 docker compose up -d
-cd backend && uv sync && uv run uvicorn app.main:app --reload
-cd web && npm install && npm run dev
+bash .devcontainer/install.sh && bash .devcontainer/setup-db.sh
+scripts/dev.sh
 ```
 
 ## Checks (same as CI)
