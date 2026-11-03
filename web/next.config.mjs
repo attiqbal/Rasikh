@@ -13,6 +13,8 @@ const securityHeaders = [
 
 export default {
   poweredByHeader: false,
+  // `next dev` inside a GitHub codespace is reached through its forwarded *.app.github.dev address.
+  allowedDevOrigins: ["*.app.github.dev"],
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

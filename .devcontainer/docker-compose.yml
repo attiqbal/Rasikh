@@ -1,0 +1,38 @@
+# Codespaces / dev container services. Throwaway local credentials only (same as CI and the
+# root docker-compose.yml); never put real secrets here.
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ../..:/workspaces:cached
+    command: sleep infinity
+    # Share Postgres's network so the database and Redis are on localhost, exactly like
+    # .env.example, the tests and the README expect.
+    network_mode: service:postgres
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: examutor
+      POSTGRES_PASSWORD: examutor
+      POSTGRES_DB: examutor
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U examutor"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7
+    restart: unless-stopped
+    network_mode: service:postgres
+
+volumes:
+  pgdata:

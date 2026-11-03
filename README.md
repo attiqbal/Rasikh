@@ -7,6 +7,10 @@ AI-assisted Digital SAT preparation. Not affiliated with or endorsed by the Coll
 - `web/` Next.js (TypeScript)
 - `docs/` product, architecture, assessment, AI, security, operations
 
+## Run in GitHub Codespaces
+Create a codespace from the **Code** button, wait for setup, then run `scripts/dev.sh`.
+Details: [docs/CODESPACES.md](docs/CODESPACES.md).
+
 ## Run locally
 ```
 docker compose up -d
