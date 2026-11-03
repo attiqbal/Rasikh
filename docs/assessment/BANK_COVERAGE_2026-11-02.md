@@ -12,7 +12,7 @@ The 6-month Mastery plan schedules about 2,000 to 2,500 practice questions, 5 mo
 
 This is one student. Different students may overlap, so the targets are a minimum, not a ceiling. Mock forms do not yet exclude items a student has seen in practice; the planner should do that once plans are built.
 
-## 2. Counts and gaps (draft items, updated 2026-11-03 after batch 5 and the public-domain set in `rw-open-public-domain.json`)
+## 2. Counts and gaps (draft items, updated 2026-11-03 after batch 6 and the public-domain set in `rw-open-public-domain.json`)
 
 "Hard" = author difficulty 6 or 7 on the 1 to 7 band scale.
 
@@ -35,21 +35,21 @@ This is one student. Different students may overlap, so the targets are a minimu
 | MATH-ALG-01 | Linear equations in one variable | 91 | 0 | 85 | 0 |
 | MATH-ALG-02 | Linear equations in two variables | 90 | 0 | 85 | 0 |
 | MATH-ALG-03 | Linear functions | 114 | 0 | 85 | 0 |
-| MATH-ALG-04 | Systems of two linear equations | 71 | 0 | 85 | 14 |
-| MATH-ALG-05 | Linear inequalities | 60 | 20 | 85 | 25 |
+| MATH-ALG-04 | Systems of two linear equations | 86 | 15 | 85 | 0 |
+| MATH-ALG-05 | Linear inequalities | 85 | 45 | 85 | 0 |
 | MATH-GEO-01 | Area and volume | 100 | 20 | 71 | 0 |
 | MATH-GEO-02 | Lines, angles and triangles | 90 | 12 | 71 | 0 |
 | MATH-GEO-03 | Right triangles and trigonometry | 76 | 0 | 71 | 0 |
-| MATH-GEO-04 | Circles | 61 | 20 | 71 | 10 |
+| MATH-GEO-04 | Circles | 71 | 30 | 71 | 0 |
 | MATH-PSD-01 | Ratios, rates, proportions and units | 80 | 20 | 64 | 0 |
 | MATH-PSD-02 | Percentages | 87 | 20 | 64 | 0 |
 | MATH-PSD-03 | One-variable data | 85 | 0 | 64 | 0 |
-| MATH-PSD-04 | Two-variable data | 58 | 0 | 64 | 6 |
+| MATH-PSD-04 | Two-variable data | 68 | 10 | 64 | 0 |
 | MATH-PSD-05 | Probability | 76 | 25 | 64 | 0 |
-| MATH-PSD-06 | Inference from samples, margin of error | 35 | 0 | 64 | 29 |
-| MATH-PSD-07 | Evaluating statistical claims | 35 | 0 | 64 | 29 |
+| MATH-PSD-06 | Inference from samples, margin of error | 65 | 30 | 64 | 0 |
+| MATH-PSD-07 | Evaluating statistical claims | 65 | 30 | 64 | 0 |
 
-**Totals:** R&W needs about 407 more items; Math about 113.
+**Totals:** R&W needs about 407 more items; Math none (batch 6 closed the six Math gaps).
 
 ## 3. What this means
 
@@ -62,6 +62,9 @@ This is one student. Different students may overlap, so the targets are a minimu
 
 - **Original writing** is the main source, as before.
 - **Public-domain literature (new, usable).** Short word-for-word excerpts and quotations from novels published 1811 to 1914 by authors who died before 1940 (Austen, Melville, Chesterton). The real test uses literary excerpts of this kind, so these make more authentic literary items. Registered as `public-domain-literature` in `content/sat/blueprint/source_register.json`. Each item records `provenance: licensed_open`, `license_source` and the work in `copyright_declaration`. Excerpts are checked word for word against the Gutenberg text when written. The quotations are public domain; the claims, stems, options and explanations are ours.
+- **OpenStax _Statistics_ (found 2026-11-03, usable).** The high-school book by Illowsky and Dean is CC BY 4.0 (the book's collection metadata and its source repository both say so), so it can be adapted commercially with attribution. Not used in an item yet; a candidate for statistics contexts.
+- **OpenStax books that are not usable as-is.** The source repositories of _Introductory Statistics 2e_, _College Algebra_ and _Prealgebra_ carry CC BY-NC-SA 4.0 licences, which forbid commercial use, although OpenStax's website lists its books as CC BY. Treated as not usable until the licence is confirmed.
+- **Not usable (non-commercial):** the Cambridge multiple-choice reading dataset (research licence only), RACE and similar research datasets, CK-12 (CC BY-NC).
 - **Not used:** College Board PDFs (reference only, for skill coverage); the ebook PDFs in the project folder (rights unknown, decision D7); OpenSAT (provenance unconfirmed); other "free SAT" sites (all rights reserved). OpenStax is CC BY but its licence was not reachable from here to confirm, and Math does not need it yet.
 
 ## 5. Top-up plan (a series of reviewable PRs, about 80 items each)
@@ -72,8 +75,8 @@ This is one student. Different students may overlap, so the targets are a minimu
 | 2 | Rhetorical synthesis (+41), Cross-text connections (+40) | 81 | merged (#51) |
 | 3 | Central ideas (+40: 13 literary excerpt, 27 informational, a third detail questions), Inferences (+40, research-style, bands 5 to 7) | 80 | merged (#57) |
 | 4 | Words in context (+40, half hard), Boundaries (+20) and Form (+20), 57 of the 80 at difficulty 6 or 7 | 80 | merged (#58) |
-| 5 | Quantitative evidence (+40: support a hypothesis, weaken a claim, the exception for an example, highest share; keys checked by code and re-checked from the printed table in `test_rw_topup_data_tables.py`), Transitions (+40, longer texts and less common transitions) | 80 | this PR |
-| 6 | Math: PSD-06, PSD-07 (+30 each), ALG-05 (+25), ALG-04, GEO-04, PSD-04 top-ups, hard bands for ALG-01 to 04 | about 120 | |
+| 5 | Quantitative evidence (+40: support a hypothesis, weaken a claim, the exception for an example, highest share; keys checked by code and re-checked from the printed table in `test_rw_topup_data_tables.py`), Transitions (+40, longer texts and less common transitions) | 80 | this PR (with batch 6) |
+| 6 | Math: PSD-06 (+30), PSD-07 (+30), ALG-05 (+25), ALG-04 (+15), GEO-04 (+10), PSD-04 (+10), all at bands 6 and 7 (`scripts/bank/math_topup6.py`) | 120 | this PR (with batch 5) |
 | 7+ | Second pass on R&W to reach the Mastery targets | about 350 | |
 
 Batches 1 to 6 bring Sprint and Prep to full coverage with headroom and halve the Mastery gap. Mastery needs batch 7 as well (decision D8 already puts Mastery last).
