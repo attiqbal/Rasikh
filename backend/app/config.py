@@ -45,6 +45,13 @@ class Settings(BaseSettings):
     # "off" (nobody can enrol; plans can still be previewed) or "all" (private testing only).
     study_plan_access: str = "off"
 
+    # Lecture videos. Files are served from video_base_url as <label>.mp4 and <label>.vtt (for
+    # example a CDN folder, or "/videos" for files in web/public/videos on a dev box). Empty =
+    # every video shows as "coming". video_dir, if set, is a local folder checked for each file,
+    # so only the videos actually present are offered.
+    video_base_url: str = ""
+    video_dir: str = ""
+
     # Rate limiting: "memory" (single process, dev/tests) or "redis".
     rate_limit_backend: str = "memory"
 
