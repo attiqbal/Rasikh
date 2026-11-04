@@ -57,16 +57,14 @@ Codespaces hours twice as fast. Pick it under **Code > Codespaces > ... > New wi
 | `scripts/dev.sh` | Start the API and web app if they are not running, wait until they answer, run the health check, show live logs. Ctrl+C closes the log view; the app keeps running. |
 | `scripts/dev.sh restart` | Stop and start again. |
 | `scripts/dev.sh stop` | Stop both. |
-| `scripts/dev.sh mail` | Show the last emails the app "sent", with their links. No email provider is connected yet, so sign-up, guardian-consent and password-reset emails are written to `/tmp/examutor-dev/mail.log` instead of being sent. Open the link from there (it also appears in the live log view). |
 | `scripts/doctor.sh` | Health check. Prints **OK**, or the exact step that failed and what to do. |
 
-Logs: `/tmp/examutor-dev/api.log` and `/tmp/examutor-dev/web.log`. Dev emails: `/tmp/examutor-dev/mail.log`.
+Logs: `/tmp/examutor-dev/api.log` and `/tmp/examutor-dev/web.log`.
 
 ## What `scripts/dev.sh` turns on
 
 For this private dev database only, it serves draft questions, turns on the AI tutor (offline
-stub provider, no API key), opens study plans and writes emails to a local outbox file instead
-of sending them. It also tells the API to accept requests from
+stub provider, no API key) and opens study plans. It also tells the API to accept requests from
 the codespace's forwarded address (the address pattern is honoured only in development). Override
 any of these by exporting the variable first, for example
 `EXAMUTOR_AI_TUTOR_ACCESS=off scripts/dev.sh restart`. Never copy these settings to a real

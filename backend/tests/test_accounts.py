@@ -1,7 +1,6 @@
 """Accounts: password policy, email adapters, rate limits and the full HTTP flows."""
 
 import re
-from pathlib import Path
 
 import httpx
 import pytest
@@ -15,7 +14,6 @@ from app.core.email import (
     EmailDeliveryError,
     EmailMessage,
     FakeEmailSender,
-    OutboxEmailSender,
     PostmarkEmailSender,
     build_email_sender,
 )
@@ -59,18 +57,6 @@ def test_console_sender_never_logs_the_body(caplog: pytest.LogCaptureFixture) ->
     caplog.set_level("INFO", logger="examutor.email")
     ConsoleEmailSender().send(EmailMessage("a@b.com", "Hi", "secret-link-token"))
     assert "secret-link-token" not in caplog.text and "a@b.com" in caplog.text
-
-
-def test_outbox_sender_is_dev_only_and_keeps_links_out_of_the_log(
-        tmp_path: Path, caplog: pytest.LogCaptureFixture) -> None:
-    caplog.set_level("INFO", logger="examutor.email")
-    box = tmp_path / "mail.log"
-    sender = build_email_sender(Settings(email_provider="outbox", dev_outbox_file=str(box)))
-    assert isinstance(sender, OutboxEmailSender)
-    sender.send(EmailMessage("a@b.com", "Confirm", "https://x/verify-email?token=abc123"))
-    assert "token=abc123" in box.read_text() and "token=abc123" not in caplog.text
-    with pytest.raises(RuntimeError):
-        build_email_sender(Settings(env="production", email_provider="outbox"))
 
 
 def test_postmark_sender_and_provider_selection() -> None:

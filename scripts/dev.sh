@@ -7,7 +7,6 @@
 #   scripts/dev.sh stop      stop both
 #   scripts/dev.sh restart   stop, then start
 #   scripts/dev.sh logs      show the live logs
-#   scripts/dev.sh mail      show the last emails (sign-up, consent and reset links)
 #
 # Locally, run `docker compose up -d` first for Postgres and Redis.
 #
@@ -21,7 +20,6 @@ run_dir="${EXAMUTOR_DEV_RUN_DIR:-/tmp/examutor-dev}"
 mkdir -p "$run_dir"
 api_log="$run_dir/api.log"
 web_log="$run_dir/web.log"
-mail_file="$run_dir/mail.log"
 
 web_url="$(bash scripts/web-url.sh)"
 
@@ -34,10 +32,6 @@ export EXAMUTOR_ALLOWED_ORIGIN_PATTERN="${EXAMUTOR_ALLOWED_ORIGIN_PATTERN:-https
 export EXAMUTOR_SERVE_UNREVIEWED_ITEMS="${EXAMUTOR_SERVE_UNREVIEWED_ITEMS:-true}"
 export EXAMUTOR_AI_TUTOR_ACCESS="${EXAMUTOR_AI_TUTOR_ACCESS:-all}"
 export EXAMUTOR_STUDY_PLAN_ACCESS="${EXAMUTOR_STUDY_PLAN_ACCESS:-all}"
-# No email provider is connected yet, so emails (with their sign-up and consent links) are
-# written to a local outbox file instead of being sent. See them with `scripts/dev.sh mail`.
-export EXAMUTOR_EMAIL_PROVIDER="${EXAMUTOR_EMAIL_PROVIDER:-outbox}"
-export EXAMUTOR_DEV_OUTBOX_FILE="${EXAMUTOR_DEV_OUTBOX_FILE:-$mail_file}"
 export NEXT_TELEMETRY_DISABLED=1
 
 answers() { curl -fsS -o /dev/null --max-time "${2:-5}" "$1" 2>/dev/null; }
@@ -124,24 +118,18 @@ start() {
   In a codespace:    Ports tab > "Examutor web app" (3000) > globe icon, if no tab opened.
   Stop / restart:    scripts/dev.sh stop   |   scripts/dev.sh restart
   Health check:      scripts/doctor.sh
-  Emails and links:  scripts/dev.sh mail   (nothing is really sent; links also show below)
 
 Live logs follow (Ctrl+C closes this view; the app keeps running).
 EOM
   logs
 }
 
-logs() { touch "$mail_file"; exec tail -n 20 -F "$api_log" "$web_log" "$mail_file"; }
-mail() {
-  if [ -s "$mail_file" ]; then tail -n 60 "$mail_file"
-  else echo "No emails yet. Sign up in the app, then run this again."; fi
-}
+logs() { exec tail -n 20 -F "$api_log" "$web_log"; }
 
 case "${1:-start}" in
   start) start ;;
   stop) stop ;;
   restart) stop; start ;;
   logs) logs ;;
-  mail) mail ;;
-  *) echo "Usage: scripts/dev.sh [start|stop|restart|logs|mail]"; exit 2 ;;
+  *) echo "Usage: scripts/dev.sh [start|stop|restart|logs]"; exit 2 ;;
 esac

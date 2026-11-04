@@ -1,16 +1,11 @@
 """Email sending behind a small interface so the provider can change by configuration.
 
 `ConsoleEmailSender` (development) logs only the recipient and subject, never the body, because
-bodies carry one-time links (invariant 8). `OutboxEmailSender` (development only) appends whole
-messages to a local file so a private test box can follow sign-up links without a real email
-provider; the file is not a log and never leaves the machine. `PostmarkEmailSender` calls
-Postmark's HTTP API.
+bodies carry one-time links (invariant 8). `PostmarkEmailSender` calls Postmark's HTTP API.
 """
 
 import logging
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
-from pathlib import Path
 from typing import Protocol
 
 import httpx
@@ -40,22 +35,6 @@ class EmailDeliveryError(RuntimeError):
 class ConsoleEmailSender:
     def send(self, message: EmailMessage) -> None:
         log.info("email to=%s subject=%s (body not logged)", message.to, message.subject)
-
-
-@dataclass(frozen=True)
-class OutboxEmailSender:
-    """Development only: append each message, links included, to a local outbox file."""
-
-    path: Path
-
-    def send(self, message: EmailMessage) -> None:
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        stamp = datetime.now(UTC).strftime("%Y-%m-%d %H:%M:%S UTC")
-        with self.path.open("a", encoding="utf-8") as fh:
-            fh.write(f"\n===== Email (not sent, dev outbox) {stamp} =====\n"
-                     f"To: {message.to}\nSubject: {message.subject}\n\n{message.text}\n"
-                     "===== end of email =====\n")
-        log.info("email to=%s subject=%s written to the dev outbox", message.to, message.subject)
 
 
 @dataclass
@@ -105,8 +84,4 @@ def build_email_sender(settings: Settings | None = None) -> EmailSender:
         return PostmarkEmailSender(s.postmark_server_token, s.email_from)
     if s.email_provider == "console":
         return ConsoleEmailSender()
-    if s.email_provider == "outbox":
-        if s.env != "development":
-            raise RuntimeError("the outbox email provider is for development only")
-        return OutboxEmailSender(Path(s.dev_outbox_file))
     raise RuntimeError(f"unknown email provider {s.email_provider!r}")
