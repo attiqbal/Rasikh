@@ -3,6 +3,7 @@
 import { use, useEffect, useState } from "react";
 import { ApiError, get, type Report } from "@/lib/api";
 import { Card, ErrorNote } from "@/components/ui";
+import { RichText } from "@/components/rich-text";
 
 const NAMES: Record<string, string> = { reading_writing: "Reading and Writing", math: "Math" };
 
@@ -66,13 +67,21 @@ export default function ReportPage({ params }: { params: Promise<{ id: string }>
       {rows.map((r) => (
         <Card key={`${r.section}-${r.module_no}-${r.position}`} className="flex flex-col gap-2">
           <p className="text-sm text-muted-foreground">{NAMES[r.section]}, Module {r.module_no}, question {r.position}</p>
-          {r.question.stimulus && <p className="whitespace-pre-wrap rounded-sm bg-muted p-3 text-sm">{r.question.stimulus}</p>}
-          <p className="whitespace-pre-wrap">{r.question.stem}</p>
-          {r.question.options && <ul className="text-sm">{r.question.options.map((o) => <li key={o}>{o}</li>)}</ul>}
+          {r.question.stimulus && (
+            <RichText text={r.question.stimulus} math={r.question.section === "math"} className="rounded-sm bg-muted p-3 text-sm" />
+          )}
+          <RichText text={r.question.stem} math={r.question.section === "math"} />
+          {r.question.options && (
+            <ul className="text-sm">
+              {r.question.options.map((o) => <li key={o}><RichText text={o} math={r.question.section === "math"} inline /></li>)}
+            </ul>
+          )}
           <p className="font-semibold">
             {r.correct ? "Correct" : "Incorrect"}. Your answer: {r.your_answer ?? "no answer"}. Correct answer: {r.feedback.correct_answer}.
           </p>
-          {r.feedback.explanation && <p className="whitespace-pre-wrap text-sm">{r.feedback.explanation}</p>}
+          {r.feedback.explanation && (
+            <RichText text={r.feedback.explanation} math={r.question.section === "math"} className="text-sm" />
+          )}
         </Card>
       ))}
       <a href="/app" className="font-semibold text-primary underline">Back home</a>

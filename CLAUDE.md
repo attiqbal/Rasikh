@@ -18,7 +18,7 @@ Deploy to production, change DNS, rotate credentials, migrate production data, c
 
 ## Commands
 Backend (from `backend/`): `uv run ruff check . && uv run mypy && uv run lint-imports && uv run pytest`
-Web (from `web/`): `npm run typecheck && npm run build`
+Web (from `web/`): `npm run typecheck && npm test && npm run build`
 
 ## Style
 Small reviewable PRs. Each module owns its tables; other modules go through its service interface.
