@@ -45,6 +45,7 @@ import rw_topup_iai3  # noqa: E402
 import rw_topup_b8  # noqa: E402
 import rw_topup_b9  # noqa: E402
 import rw_topup_b10  # noqa: E402
+import rw_topup_b11  # noqa: E402
 import rw_topup_sec  # noqa: E402
 import rw_topup_speech  # noqa: E402
 import rw_transitions  # noqa: E402
@@ -98,6 +99,9 @@ def build() -> dict[str, list[dict]]:
         rw_topup_b9.boundaries(), rw_topup_b9.inferences(),
         # coverage top-up batch 10 (2026-11-04): structure, synthesis, textual evidence, form
         rw_topup_b10.structure(), rw_topup_b10.synthesis(), rw_topup_b10.findings(), rw_topup_b10.form(),
+        # coverage top-up batch 11 (2026-11-04): the last R&W gaps
+        rw_topup_b11.words(), rw_topup_b11.transitions(), rw_topup_b11.quantitative(), rw_topup_b11.boundaries(),
+        rw_topup_b11.central(), rw_topup_b11.inferences(), rw_topup_b11.cross(),
     ]
     out: dict[str, list[dict]] = {d: [] for d in FILES}
     for items in parts:

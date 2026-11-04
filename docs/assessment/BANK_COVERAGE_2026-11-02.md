@@ -12,22 +12,22 @@ The 6-month Mastery plan schedules about 2,000 to 2,500 practice questions, 5 mo
 
 This is one student. Different students may overlap, so the targets are a minimum, not a ceiling. Mock forms do not yet exclude items a student has seen in practice; the planner should do that once plans are built.
 
-## 2. Counts and gaps (draft items, updated 2026-11-04 after batch 10 and the public-domain set in `rw-open-public-domain.json`)
+## 2. Counts and gaps (draft items, updated 2026-11-04 after batch 11 and the public-domain set in `rw-open-public-domain.json`)
 
 "Hard" = author difficulty 6 or 7 on the 1 to 7 band scale.
 
 | Skill | Name | Items | Hard | Mastery needs | Gap |
 | --- | --- | ---: | ---: | ---: | ---: |
-| RW-CAS-01 | Words in context | 160 | 44 | 178 | 18 |
+| RW-CAS-01 | Words in context | 178 | 56 | 178 | 0 |
 | RW-CAS-02 | Text structure and purpose | 142 | 61 | 142 | 0 |
-| RW-CAS-03 | Cross-text connections | 64 | 17 | 68 | 4 |
-| RW-EOI-01 | Transitions | 134 | 35 | 152 | 18 |
+| RW-CAS-03 | Cross-text connections | 68 | 20 | 68 | 0 |
+| RW-EOI-01 | Transitions | 152 | 46 | 152 | 0 |
 | RW-EOI-02 | Rhetorical synthesis | 152 | 74 | 152 | 0 |
-| RW-IAI-01 | Central ideas and details | 94 | 25 | 104 | 10 |
+| RW-IAI-01 | Central ideas and details | 104 | 32 | 104 | 0 |
 | RW-IAI-02 | Command of evidence: textual | 113 | 49 | 113 | 0 |
-| RW-IAI-03 | Command of evidence: quantitative | 91 | 35 | 105 | 14 |
-| RW-IAI-04 | Inferences | 101 | 36 | 111 | 10 |
-| RW-SEC-01 | Boundaries | 144 | 43 | 157 | 13 |
+| RW-IAI-03 | Command of evidence: quantitative | 105 | 45 | 105 | 0 |
+| RW-IAI-04 | Inferences | 111 | 42 | 111 | 0 |
+| RW-SEC-01 | Boundaries | 157 | 51 | 157 | 0 |
 | RW-SEC-02 | Form, structure and sense | 157 | 50 | 157 | 0 |
 | MATH-ADV-01 | Equivalent expressions | 130 | 0 | 106 | 0 |
 | MATH-ADV-02 | Nonlinear equations and systems | 351 | 210 | 106 | 0 |
@@ -49,7 +49,7 @@ This is one student. Different students may overlap, so the targets are a minimu
 | MATH-PSD-06 | Inference from samples, margin of error | 65 | 30 | 64 | 0 |
 | MATH-PSD-07 | Evaluating statistical claims | 65 | 30 | 64 | 0 |
 
-**Totals:** R&W needs about 87 more items; Math none (batch 6 closed the six Math gaps).
+**Totals:** R&W and Math both meet the Mastery counts (batch 6 closed the six Math gaps).
 
 ## 3. What this means
 
@@ -81,8 +81,8 @@ This is one student. Different students may overlap, so the targets are a minimu
 | 7 | Public-domain presidential addresses (Words in context +6, Text structure +7, Central ideas +7) and conventions second pass (Boundaries +30, Form +30) | 80 | this PR (with batches 5 and 6) |
 | 8 | Rhetorical synthesis (+40), textual evidence findings (+20), text structure and purpose (+20); invented content | 80 | this PR (with batches 5 to 7) |
 | 9 | Words in context (+20), text structure and purpose (+15), rhetorical synthesis (+15), boundaries (+15), inferences (+15); invented content, blind solve 80/80 | 80 | this PR (with batch 10) |
-| 10 | Text structure and purpose (+21), rhetorical synthesis (+20), textual evidence findings (+20), form, structure and sense (+19); closes those four gaps; blind solve 80/80 | 80 | this PR (with batch 9) |
-| 11+ | Remaining gaps: words in context (18), transitions (18), quantitative evidence (14), boundaries (13), central ideas (10), inferences (10), cross-text (4) | about 87 | |
+| 10 | Text structure and purpose (+21), rhetorical synthesis (+20), textual evidence findings (+20), form, structure and sense (+19); closes those four gaps; blind solve 80/80 | 80 | this PR (with batches 9 and 11) |
+| 11 | The last gaps: words in context (+18), transitions (+18), quantitative evidence (+14, code-checked templates), boundaries (+13), central ideas (+10), inferences (+10), cross-text (+4); blind solve 86/87; the miss and the flagged items were rewritten | 87 | this PR (with batches 9 and 10) |
 
 Batches 1 to 6 bring Sprint and Prep to full coverage with headroom and halve the Mastery gap. Mastery needs batch 7 as well (decision D8 already puts Mastery last).
 

@@ -13491,6 +13491,539 @@
     "C": "tense",
     "D": "tense"
    }
+  },
+  {
+   "question_id": "EX-RW-SEC1-0421",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Standard English Conventions",
+   "skill_id": "RW-SEC-01",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "correct_answer": "B",
+   "explanation": "Two independent clauses need a semicolon; a comma alone is a splice.",
+   "options": [
+    "A) 1932,",
+    "B) 1932;",
+    "C) 1932",
+    "D) 1932, and,"
+   ],
+   "distractor_rationales": {
+    "A": "Incorrect punctuation for the boundary between these parts.",
+    "C": "Incorrect punctuation for the boundary between these parts.",
+    "D": "Incorrect punctuation for the boundary between these parts."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The bridge was finished in _______ it opened to traffic the following spring.",
+   "distractor_traps": {
+    "A": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
+  },
+  {
+   "question_id": "EX-RW-SEC1-0422",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Standard English Conventions",
+   "skill_id": "RW-SEC-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "correct_answer": "D",
+   "explanation": "A colon after a complete clause introduces the list.",
+   "options": [
+    "A) herbs;",
+    "B) herbs,",
+    "C) herbs, such as:",
+    "D) herbs:"
+   ],
+   "distractor_rationales": {
+    "A": "Incorrect punctuation for the boundary between these parts.",
+    "B": "Incorrect punctuation for the boundary between these parts.",
+    "C": "Incorrect punctuation for the boundary between these parts."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The garden grows three kinds of _______ basil, mint and thyme.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "C": "punct"
+   }
+  },
+  {
+   "question_id": "EX-RW-SEC1-0423",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Standard English Conventions",
+   "skill_id": "RW-SEC-01",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "correct_answer": "D",
+   "explanation": "'Who won the science prize' identifies the student, so no mark separates it from the verb.",
+   "options": [
+    "A) prize,",
+    "B) prize;",
+    "C) prize:",
+    "D) prize"
+   ],
+   "distractor_rationales": {
+    "A": "Incorrect punctuation for the boundary between these parts.",
+    "B": "Incorrect punctuation for the boundary between these parts.",
+    "C": "Incorrect punctuation for the boundary between these parts."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The student who won the science _______ plans to study chemistry.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "C": "punct"
+   }
+  },
+  {
+   "question_id": "EX-RW-SEC1-0424",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Standard English Conventions",
+   "skill_id": "RW-SEC-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "correct_answer": "C",
+   "explanation": "The appositive opened with a comma, so it closes with one.",
+   "options": [
+    "A) range",
+    "B) range;",
+    "C) range,",
+    "D) range:"
+   ],
+   "distractor_rationales": {
+    "A": "Incorrect punctuation for the boundary between these parts.",
+    "B": "Incorrect punctuation for the boundary between these parts.",
+    "D": "Incorrect punctuation for the boundary between these parts."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Mount Kessa, the tallest peak in the _______ is covered in snow for eight months a year.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "D": "punct"
+   }
+  },
+  {
+   "question_id": "EX-RW-SEC1-0425",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Standard English Conventions",
+   "skill_id": "RW-SEC-01",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "correct_answer": "C",
+   "explanation": "'A schedule that...' is a phrase, so a comma attaches it; a semicolon or period would leave a fragment, and 'and' needs a clause after it.",
+   "options": [
+    "A) years;",
+    "B) years.",
+    "C) years,",
+    "D) years, and"
+   ],
+   "distractor_rationales": {
+    "A": "Incorrect punctuation for the boundary between these parts.",
+    "B": "Incorrect punctuation for the boundary between these parts.",
+    "D": "Incorrect punctuation for the boundary between these parts."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The band toured for two _______ a schedule that took its members to forty cities.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "D": "punct"
+   }
+  },
+  {
+   "question_id": "EX-RW-SEC1-0426",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Standard English Conventions",
+   "skill_id": "RW-SEC-01",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "correct_answer": "B",
+   "explanation": "A comma before 'so' joins two independent clauses; no comma follows 'so'.",
+   "options": [
+    "A) deep so,",
+    "B) deep, so",
+    "C) deep; so,",
+    "D) deep, so,"
+   ],
+   "distractor_rationales": {
+    "A": "Incorrect punctuation for the boundary between these parts.",
+    "C": "Incorrect punctuation for the boundary between these parts.",
+    "D": "Incorrect punctuation for the boundary between these parts."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The river is wide and _______ crossing it requires a boat.",
+   "distractor_traps": {
+    "A": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
+  },
+  {
+   "question_id": "EX-RW-SEC1-0427",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Standard English Conventions",
+   "skill_id": "RW-SEC-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "correct_answer": "D",
+   "explanation": "List items that contain commas are separated by semicolons.",
+   "options": [
+    "A) Sweden,",
+    "B) Sweden:",
+    "C) Sweden",
+    "D) Sweden;"
+   ],
+   "distractor_rationales": {
+    "A": "Incorrect punctuation for the boundary between these parts.",
+    "B": "Incorrect punctuation for the boundary between these parts.",
+    "C": "Incorrect punctuation for the boundary between these parts."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The festival draws visitors from Oslo, Norway; Lund, _______ and Aarhus, Denmark.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "C": "punct"
+   }
+  },
+  {
+   "question_id": "EX-RW-SEC1-0428",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Standard English Conventions",
+   "skill_id": "RW-SEC-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "correct_answer": "D",
+   "explanation": "A colon after a complete clause introduces the advice; 'and' or a comma alone cannot join the imperative clause.",
+   "options": [
+    "A) simple, and",
+    "B) simple,",
+    "C) simple, it was",
+    "D) simple:"
+   ],
+   "distractor_rationales": {
+    "A": "Incorrect punctuation for the boundary between these parts.",
+    "B": "Incorrect punctuation for the boundary between these parts.",
+    "C": "Incorrect punctuation for the boundary between these parts."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The chef's advice to new cooks was _______ taste everything before you serve it.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "C": "punct"
+   }
+  },
+  {
+   "question_id": "EX-RW-SEC1-0429",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Standard English Conventions",
+   "skill_id": "RW-SEC-01",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "correct_answer": "B",
+   "explanation": "A comma follows an introductory dependent clause.",
+   "options": [
+    "A) arrived;",
+    "B) arrived,",
+    "C) arrived:",
+    "D) arrived."
+   ],
+   "distractor_rationales": {
+    "A": "Incorrect punctuation for the boundary between these parts.",
+    "C": "Incorrect punctuation for the boundary between these parts.",
+    "D": "Incorrect punctuation for the boundary between these parts."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Before the storm _______ the farmers moved their cattle to higher ground.",
+   "distractor_traps": {
+    "A": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
+  },
+  {
+   "question_id": "EX-RW-SEC1-0430",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Standard English Conventions",
+   "skill_id": "RW-SEC-01",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "correct_answer": "C",
+   "explanation": "The appositive opened with a comma, so it must close with a comma.",
+   "options": [
+    "A) mayor",
+    "B) mayor;",
+    "C) mayor,",
+    "D) mayor—"
+   ],
+   "distractor_rationales": {
+    "A": "Incorrect punctuation for the boundary between these parts.",
+    "B": "Incorrect punctuation for the boundary between these parts.",
+    "D": "Incorrect punctuation for the boundary between these parts."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The museum's newest painting, a portrait of the city's first _______ was donated by her great-granddaughter.",
+   "distractor_traps": {
+    "A": "punct",
+    "B": "punct",
+    "D": "punct"
+   }
+  },
+  {
+   "question_id": "EX-RW-SEC1-0431",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Standard English Conventions",
+   "skill_id": "RW-SEC-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "correct_answer": "A",
+   "explanation": "Two independent clauses need a semicolon.",
+   "options": [
+    "A) places;",
+    "B) places,",
+    "C) places",
+    "D) places, and,"
+   ],
+   "distractor_rationales": {
+    "B": "Incorrect punctuation for the boundary between these parts.",
+    "C": "Incorrect punctuation for the boundary between these parts.",
+    "D": "Incorrect punctuation for the boundary between these parts."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The trail is steep in _______ hikers should allow at least four hours to reach the top.",
+   "distractor_traps": {
+    "B": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
+  },
+  {
+   "question_id": "EX-RW-SEC1-0432",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Standard English Conventions",
+   "skill_id": "RW-SEC-01",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "correct_answer": "A",
+   "explanation": "Nothing separates the verb phrase from 'for ten years'.",
+   "options": [
+    "A) morning",
+    "B) morning,",
+    "C) morning;",
+    "D) morning:"
+   ],
+   "distractor_rationales": {
+    "B": "Incorrect punctuation for the boundary between these parts.",
+    "C": "Incorrect punctuation for the boundary between these parts.",
+    "D": "Incorrect punctuation for the boundary between these parts."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The scientists measured the lake's temperature every _______ for ten years.",
+   "distractor_traps": {
+    "B": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
+  },
+  {
+   "question_id": "EX-RW-SEC1-0433",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Standard English Conventions",
+   "skill_id": "RW-SEC-01",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+   "correct_answer": "A",
+   "explanation": "'Because' begins a dependent clause that completes the sentence; no punctuation is needed before it.",
+   "options": [
+    "A) lost because",
+    "B) lost, because,",
+    "C) lost; because",
+    "D) lost. Because"
+   ],
+   "distractor_rationales": {
+    "B": "Incorrect punctuation for the boundary between these parts.",
+    "C": "Incorrect punctuation for the boundary between these parts.",
+    "D": "Incorrect punctuation for the boundary between these parts."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Many early films have been _______ the reels were made of a material that crumbles with age.",
+   "distractor_traps": {
+    "B": "punct",
+    "C": "punct",
+    "D": "punct"
+   }
   }
  ]
 }

@@ -87,11 +87,11 @@ EVERY = [
      2015, 2023, 30, 240, 1),
     ("A city council member", "the council member", "number of bus riders per weekday", "route", ["Route 4", "Route 9", "Route 12", "Route 17", "Route 21"],
      2019, 2024, 800, 4000, 10),
-    ("A journalist", "the journalist", "average price of a loaf of bread, in cents", "store", ["Grove Market", "Penny Grocer", "Fresh Fields", "Corner Shop", "Main Street Foods"],
+    ("A journalist", "the journalist", "average price of a loaf of bread (in cents)", "store", ["Grove Market", "Penny Grocer", "Fresh Fields", "Corner Shop", "Main Street Foods"],
      2020, 2024, 180, 420, 1),
     ("A park ranger", "the ranger", "number of trail visitors in July", "trail", ["Ridge Trail", "Creek Trail", "Pine Loop", "Summit Path", "Lake Walk"],
      2018, 2023, 400, 2600, 10),
-    ("A student researcher", "the researcher", "average spring water level, in centimeters", "well", ["Well 1", "Well 2", "Well 3", "Well 4", "Well 5"],
+    ("A student researcher", "the researcher", "average spring water level (in centimeters)", "well", ["Well 1", "Well 2", "Well 3", "Well 4", "Well 5"],
      2012, 2022, 90, 400, 1),
 ]
 
@@ -189,7 +189,7 @@ EXCEPT = [
      "old shoes", "new shoes", "lap time, in seconds", "runner", ["Runner 1", "Runner 2", "Runner 3", "Runner 4", "Runner 5", "Runner 6"], 52, 80, 1),
     ("Materials scientist Aiko Tanaka", "measured how many hours five paints lasted in a weathering test with and without a sealant",
      "no sealant", "sealant", "hours before cracking", "paint", ["Paint P", "Paint Q", "Paint R", "Paint S", "Paint T", "Paint U"], 200, 900, 10),
-    ("Economist Nadia Haddad", "compared average monthly sales at five stores before and after a loyalty program began",
+    ("Economist Nadia Haddad", "compared average monthly sales, in thousands of dollars, at five stores before and after a loyalty program began",
      "before the program", "after the program", "average monthly sales, in thousands of dollars", "store",
      ["Store 1", "Store 2", "Store 3", "Store 4", "Store 5", "Store 6"], 20, 90, 1),
     ("Biologist Hugo Ferrante", "raised tadpoles of five frog species in warm and cool water and recorded days until they grew legs",
