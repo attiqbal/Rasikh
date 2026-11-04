@@ -3,7 +3,8 @@
 import { useMemo, useState } from "react";
 import type { Question } from "@/lib/api";
 import { MathReference } from "./math-reference";
-import { Marked, LineReader, highlightSelection, useHasSelection, useHighlights } from "./reading-tools";
+import { RichText } from "./rich-text";
+import { LineReader, highlightSelection, useHasSelection, useHighlights } from "./reading-tools";
 
 // Renders a question and its answer entry. Shared by practice and the exam (the exam passes
 // `quiet` for focus mode: no colour feedback, neutral choices).
@@ -17,16 +18,18 @@ export function QuestionBody({ q, tools }: { q: Question; tools?: { key: string 
       className="mx-auto h-auto w-full max-w-md rounded-md border border-border bg-white"
     />
   );
+  const math = q.section === "math";
   if (tools) return <ToolsBody q={q} storeKey={tools.key} figure={figure || null} />;
   return (
     <div className="flex flex-col gap-4">
       {q.stimulus && (
-        <div className="whitespace-pre-wrap rounded-md border border-border bg-muted p-4 text-[17px] leading-relaxed">
-          {q.stimulus}
-        </div>
+        <RichText
+          text={q.stimulus} math={math}
+          className="rounded-md border border-border bg-muted p-4 text-[17px] leading-relaxed"
+        />
       )}
       {figure}
-      <p className="whitespace-pre-wrap text-lg leading-relaxed">{q.stem}</p>
+      <RichText text={q.stem} math={math} className="text-lg leading-relaxed" />
     </div>
   );
 }
@@ -41,6 +44,7 @@ function ToolsBody({ q, storeKey, figure }: { q: Question; storeKey: string; fig
   const hasSelection = useHasSelection(idList);
   const remove = (field: string, at: number) =>
     update(field, (cur) => cur.filter((r) => !(at >= r.start && at < r.end)));
+  const math = q.section === "math";
   const tool = "min-h-11 rounded-full border border-border px-3 text-sm font-semibold disabled:opacity-50";
   return (
     <div className="flex flex-col gap-4">
@@ -63,15 +67,17 @@ function ToolsBody({ q, storeKey, figure }: { q: Question; storeKey: string; fig
       <LineReader on={reader}>
         <div className="flex flex-col gap-4">
           {q.stimulus && (
-            <Marked
-              id={ids.stimulus} field="stimulus" text={q.stimulus} ranges={marks.stimulus ?? []} onRemove={remove}
-              className="whitespace-pre-wrap rounded-md border border-border bg-muted p-4 text-[17px] leading-relaxed"
+            <RichText
+              id={ids.stimulus} field="stimulus" text={q.stimulus} math={math}
+              ranges={marks.stimulus ?? []} onRemove={(at) => remove("stimulus", at)}
+              className="rounded-md border border-border bg-muted p-4 text-[17px] leading-relaxed"
             />
           )}
           {figure}
-          <Marked
-            id={ids.stem} field="stem" text={q.stem} ranges={marks.stem ?? []} onRemove={remove}
-            className="whitespace-pre-wrap text-lg leading-relaxed"
+          <RichText
+            id={ids.stem} field="stem" text={q.stem} math={math}
+            ranges={marks.stem ?? []} onRemove={(at) => remove("stem", at)}
+            className="text-lg leading-relaxed"
           />
         </div>
       </LineReader>
@@ -87,8 +93,10 @@ export function Choices({
   correct,
   onPick,
   onEliminate,
+  math,
 }: {
   options: string[];
+  math?: boolean;
   value: string | null;
   eliminated?: string[];
   disabled?: boolean;
@@ -118,7 +126,7 @@ export function Choices({
               <span className="grid size-8 shrink-0 place-items-center rounded-full border border-border font-semibold">
                 {letter}
               </span>
-              <span className="flex-1">{text.replace(/^[A-D]\)\s*/, "")}</span>
+              <RichText text={text.replace(/^[A-D]\)\s*/, "")} math={math} inline className="flex-1" />
               {marker && <span className="text-sm font-semibold">{marker}</span>}
             </button>
             {onEliminate && (

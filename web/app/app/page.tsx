@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { ApiError, newKey, post } from "@/lib/api";
+import { ApiError, newKey, post, put, type Student } from "@/lib/api";
 import { useMe } from "@/lib/session";
 import { StreakChip, useProgress } from "@/components/streak";
 import { Button, Card, ErrorNote, Field } from "@/components/ui";
+import { PageTitle } from "@/components/app-nav";
 
 function StudentStreak({ id }: { id: string }) {
   const p = useProgress(id);
@@ -34,7 +35,9 @@ export default function Dashboard() {
 
   return (
     <div className="flex flex-col gap-5">
-      <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">Your students</h1>
+      <PageTitle eyebrow="Account" title="Students and settings">
+        Open a student to see their day, or change what they can use.
+      </PageTitle>
       {me.students.map((s) => (
         <Card key={s.id}>
           <div className="flex items-center justify-between gap-3">
@@ -53,6 +56,7 @@ export default function Dashboard() {
               </span>
             )}
           </div>
+          {s.consents.guardian_consent && <TutorSetting student={s} onChange={reload} />}
         </Card>
       ))}
       {adding ? (
@@ -92,6 +96,34 @@ export default function Dashboard() {
           Add another student
         </Button>
       )}
+    </div>
+  );
+}
+
+/** The AI tutor is a separate guardian choice (moved here from the student's home page). */
+function TutorSetting({ student, onChange }: { student: Student; onChange: () => Promise<void> }) {
+  const [error, setError] = useState<string | null>(null);
+  async function toggle(granted: boolean) {
+    setError(null);
+    try {
+      await put(`/students/${student.id}/consents/ai_tutor`, { granted });
+      await onChange();
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : "Could not change that setting.");
+    }
+  }
+  return (
+    <div className="mt-5 flex flex-col gap-2 border-t border-hairline pt-4">
+      <h3 className="font-semibold text-heading">AI tutor</h3>
+      <p className="text-sm text-muted-foreground">
+        A separate choice for the parent or guardian. When on, {student.nickname} can ask for hints and explanations
+        on practice questions and in lessons. It is never available during a mock exam, and it is part of a paid add-on.
+      </p>
+      <label className="flex min-h-11 items-center gap-3">
+        <input type="checkbox" className="size-5" checked={student.consents.ai_tutor} onChange={(e) => toggle(e.target.checked)} />
+        <span>Allow the AI tutor for {student.nickname}</span>
+      </label>
+      <ErrorNote message={error} />
     </div>
   );
 }

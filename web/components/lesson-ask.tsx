@@ -6,20 +6,23 @@ import { Button } from "./ui";
 
 type Reply = { reply: string; source: string; outcome: string };
 
-// "Ask a question" inside a lesson. The server decides if the tutor is available (guardian AI
-// consent, paid add-on, never during a mock) and answers only from the lesson notes so far.
+// "Ask tutor" inside a lesson. Answers come only from the lesson notes so far: from the AI when it
+// is set up and allowed for this student, otherwise the built-in tutor quotes the matching notes.
+// The server decides; it is off only without guardian consent or during a mock.
 export function LessonAsk({
   studentId,
   lessonId,
   block,
   available,
   reason,
+  ai,
 }: {
   studentId: string;
   lessonId: string;
   block: number;
   available: boolean;
   reason: string | null;
+  ai: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [turns, setTurns] = useState<{ q: string; a: string; stored: boolean }[]>([]);
@@ -38,7 +41,7 @@ export function LessonAsk({
         { block, message: q },
         newKey("lesson-ask"),
       );
-      setTurns((t) => [...t, { q, a: r.reply, stored: r.source !== "ai" }]);
+      setTurns((t) => [...t, { q, a: r.reply, stored: r.source === "stored" }]);
       setMsg("");
     } catch (e) {
       setNote(e instanceof ApiError ? e.message : "The tutor could not answer. Try again.");
@@ -50,15 +53,14 @@ export function LessonAsk({
   if (!available) {
     return (
       <p className="text-sm text-muted-foreground">
-        Questions to the AI tutor are off here. {reason ?? ""} A parent or guardian can turn it on
-        from the student page.
+        {reason ?? "The tutor is not available right now."}
       </p>
     );
   }
   if (!open) {
     return (
       <Button variant="ghost" onClick={() => setOpen(true)}>
-        Ask a question about this
+        Ask tutor
       </Button>
     );
   }
@@ -69,7 +71,7 @@ export function LessonAsk({
         <div key={i} className="flex flex-col gap-1">
           <p className="text-sm text-muted-foreground">You: {t.q}</p>
           <p className="whitespace-pre-wrap">{t.a}</p>
-          {t.stored && <p className="text-xs text-muted-foreground">Written answer, not from the AI.</p>}
+          {t.stored && <p className="text-xs text-muted-foreground">The AI could not answer, so this comes from the lesson text.</p>}
         </div>
       ))}
       {note && <p role="alert" className="text-sm text-danger">{note}</p>}
@@ -84,8 +86,9 @@ export function LessonAsk({
       />
       <Button onClick={send} disabled={busy || !msg.trim()}>{busy ? "Thinking…" : "Ask"}</Button>
       <p className="text-xs text-muted-foreground">
-        The tutor is an AI and can be wrong. It answers from the lesson so far, and the lesson text
-        above is what counts.
+        {ai
+          ? "The tutor is an AI and can be wrong. It answers from the lesson so far, and the lesson text above is what counts."
+          : "The tutor answers by finding the parts of this lesson that match your question."}
       </p>
     </section>
   );

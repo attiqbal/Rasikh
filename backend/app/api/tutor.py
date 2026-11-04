@@ -19,11 +19,10 @@ from app.api.deps import (
     get_limiter,
     limit,
 )
-from app.api.tutor_access import block_reason
+from app.api.tutor_access import ai_provider_for, block_reason
 from app.config import Settings, get_settings
 from app.core import idempotency
 from app.core.ratelimit import RateLimiter
-from app.modules.ai_gateway.provider import build_provider
 from app.modules.ai_gateway.tutor import GroundedContext, LessonContext, TutorGateway, fixed_hint
 from app.modules.assessment import practice as pr
 from app.modules.assessment.api import get_practice
@@ -59,7 +58,11 @@ def _context(qv: Any, answer: str | None) -> GroundedContext:
         stem=str(content.get("stem", "")), stimulus=content.get("stimulus"),
         options=[str(o) for o in content.get("options") or []], correct_answer=key,
         explanation=str(content.get("explanation") or ""), student_answer=answer,
-        matches_key=matches, hints=qb.stored_list(qv, "hints", 3))
+        matches_key=matches, hints=qb.stored_list(qv, "hints", 3),
+        rationales={str(k).strip().upper(): str(v) for k, v in
+                    (content.get("distractor_rationales") or {}).items()
+                    if isinstance(v, str) and v.strip()},
+        steps=qb.stored_list(qv, "solution_steps", 12))
 
 
 @router.post("/practice-sets/{set_id}/items/{position}/tutor")
@@ -87,8 +90,8 @@ def ask_tutor(
     limit(request, limiter, "tutor", str(who.user.id), 20, 60)
 
     def action() -> tuple[int, dict[str, Any]]:
-        gateway = TutorGateway(db, build_provider(settings.ai_provider), settings.ai_provider,
-                               settings.ai_tutor_daily_cap)
+        provider = ai_provider_for(identity, settings, student_id)
+        gateway = TutorGateway(db, provider, settings.ai_provider, settings.ai_tutor_daily_cap)
         reply = gateway.ask(student_id, qv.id, _context(qv, answer), body.mode, body.level,
                             body.message)
         practice.record_help(who.user, set_id, position,
@@ -121,7 +124,7 @@ def ask_about_lesson(
     idempotency_key: Annotated[str, Header(min_length=8, max_length=128)],
 ) -> dict[str, Any]:
     """Ask a question from inside a lesson. Answered from the lesson notes the student has
-    reached; same consent, add-on, mock lock and daily cap as the practice tutor."""
+    reached; same consent, mock lock, AI rules and daily cap as the practice tutor."""
     try:
         profile = identity.owned_profile(who.user, student_id)
     except NotFound as exc:
@@ -135,13 +138,11 @@ def ask_about_lesson(
     limit(request, limiter, "tutor", str(who.user.id), 20, 60)
     before, current = lessons.notes_upto(lesson, body.block)
     ctx = LessonContext(
-        ref=lesson.lesson_id, title=lesson.title, notes=before, current=current,
-        fallback="The tutor could not answer just now. Reread this section, or try the "
-                 "checkpoint question and use the written explanation after it.")
+        ref=lesson.lesson_id, title=lesson.title, notes=before, current=current)
 
     def action() -> tuple[int, dict[str, Any]]:
-        gateway = TutorGateway(db, build_provider(settings.ai_provider), settings.ai_provider,
-                               settings.ai_tutor_daily_cap)
+        provider = ai_provider_for(identity, settings, profile.id)
+        gateway = TutorGateway(db, provider, settings.ai_provider, settings.ai_tutor_daily_cap)
         reply = gateway.ask_lesson(profile.id, ctx, body.message)
         return 200, {"reply": reply.text, "source": reply.source, "outcome": reply.outcome,
                      "prompt_version": reply.prompt_version}

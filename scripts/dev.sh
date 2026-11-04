@@ -32,6 +32,10 @@ export EXAMUTOR_ALLOWED_ORIGIN_PATTERN="${EXAMUTOR_ALLOWED_ORIGIN_PATTERN:-https
 export EXAMUTOR_SERVE_UNREVIEWED_ITEMS="${EXAMUTOR_SERVE_UNREVIEWED_ITEMS:-true}"
 export EXAMUTOR_AI_TUTOR_ACCESS="${EXAMUTOR_AI_TUTOR_ACCESS:-all}"
 export EXAMUTOR_STUDY_PLAN_ACCESS="${EXAMUTOR_STUDY_PLAN_ACCESS:-all}"
+# Lecture videos copied in with scripts/videos/import.sh are served by the web app from
+# web/public/videos; any video not there shows as "coming".
+export EXAMUTOR_VIDEO_BASE_URL="${EXAMUTOR_VIDEO_BASE_URL:-/videos}"
+export EXAMUTOR_VIDEO_DIR="${EXAMUTOR_VIDEO_DIR:-$root/web/public/videos}"
 export NEXT_TELEMETRY_DISABLED=1
 
 answers() { curl -fsS -o /dev/null --max-time "${2:-5}" "$1" 2>/dev/null; }

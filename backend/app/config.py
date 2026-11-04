@@ -33,10 +33,15 @@ class Settings(BaseSettings):
     # such items are labelled "unreviewed" in the API and must never be used for public launch.
     serve_unreviewed_items: bool = False
 
-    # AI tutor. "stub" is a deterministic offline provider. Access is decided by the server: "off"
-    # (nobody), "all" (private testing only), or later "paid" once billing exists. A student also
-    # needs the guardian's separate AI-tutor consent.
-    ai_provider: str = "stub"
+    # Tutor. Every student with guardian consent gets the built-in tutor, which answers from the
+    # written explanations, steps, choice rationales and lesson notes (no AI, no network).
+    # The AI tutor is on top of that and is decided by the server:
+    #   ai_provider: "builtin" (no AI), "anthropic" (needs ai_api_key), "stub" (tests only).
+    #   ai_tutor_access: "off" (nobody), "all" (private testing only), later "paid" with billing.
+    # A student also needs the guardian's separate AI-tutor consent before anything goes to an AI.
+    ai_provider: str = "builtin"
+    ai_api_key: str = ""  # secret: set only through the environment, never committed
+    ai_model: str = ""  # empty = the provider's default model
     ai_tutor_access: str = "off"
     ai_tutor_daily_cap: int = 30
 
@@ -44,6 +49,13 @@ class Settings(BaseSettings):
     # Until billing exists:
     # "off" (nobody can enrol; plans can still be previewed) or "all" (private testing only).
     study_plan_access: str = "off"
+
+    # Lecture videos. Files are served from video_base_url as <label>.mp4 and <label>.vtt (for
+    # example a CDN folder, or "/videos" for files in web/public/videos on a dev box). Empty =
+    # every video shows as "coming". video_dir, if set, is a local folder checked for each file,
+    # so only the videos actually present are offered.
+    video_base_url: str = ""
+    video_dir: str = ""
 
     # Rate limiting: "memory" (single process, dev/tests) or "redis".
     rate_limit_backend: str = "memory"

@@ -26,6 +26,10 @@ class Selection:
     section: str | None = None
     domain: str | None = None
     skill_id: str | None = None
+    # Preferred difficulty band (1-7). Questions in the band come first; if the band runs short
+    # the set is topped up from the rest of the selection, so a set is never empty for it.
+    difficulty_min: int | None = None
+    difficulty_max: int | None = None
 
 
 def is_unreviewed(qv: QuestionVersion) -> bool:
@@ -34,9 +38,16 @@ def is_unreviewed(qv: QuestionVersion) -> bool:
 
 def _eligible_rows(db: Session, settings: Settings, sel: Selection) -> list[tuple[UUID, str]]:
     """(version id, question id) of the latest servable version of each matching question."""
+    return [(vid, qid) for vid, qid, _d, _s in _eligible(db, settings, sel)]
+
+
+def _eligible(db: Session, settings: Settings,
+              sel: Selection) -> list[tuple[UUID, str, int, str]]:
+    """(version id, question id, difficulty, skill id) of each matching servable question."""
     stmt = (
         select(QuestionVersion.id, QuestionVersion.question_id, QuestionVersion.version,
-               QuestionVersion.status, QuestionVersion.difficulty_basis)
+               QuestionVersion.status, QuestionVersion.difficulty_basis,
+               QuestionVersion.difficulty, Question.skill_id)
         .join(Question, Question.id == QuestionVersion.question_id)
         .order_by(QuestionVersion.question_id, QuestionVersion.version.desc())
     )
@@ -47,15 +58,23 @@ def _eligible_rows(db: Session, settings: Settings, sel: Selection) -> list[tupl
     if sel.skill_id:
         stmt = stmt.where(Question.skill_id == sel.skill_id)
     seen: set[str] = set()
-    out: list[tuple[UUID, str]] = []
-    for vid, qid, _version, status, basis in db.execute(stmt):
+    out: list[tuple[UUID, str, int, str]] = []
+    for vid, qid, _version, status, basis, difficulty, skill in db.execute(stmt):
         if qid in seen:
             continue
         seen.add(qid)  # only the newest version of a question is ever served
         if status in SERVABLE or (settings.serve_unreviewed_items and status == "draft"
                                   and basis == "reviewed"):
-            out.append((vid, qid))
+            out.append((vid, qid, difficulty, skill))
     return out
+
+
+def count_by_skill(db: Session, settings: Settings) -> dict[str, int]:
+    """How many questions a student could be served for each skill."""
+    counts: dict[str, int] = {}
+    for _vid, _qid, _d, skill in _eligible(db, settings, Selection()):
+        counts[skill] = counts.get(skill, 0) + 1
+    return counts
 
 
 def pick_for_form(db: Session, settings: Settings, section: str, bands: dict[str, int],
@@ -120,15 +139,23 @@ def _signature(qv: QuestionVersion) -> str:
 
 def pick_for_practice(db: Session, settings: Settings, sel: Selection, count: int,
                       already_seen: set[UUID], rng: random.Random) -> list[QuestionVersion]:
-    """Random questions, unseen ones first, never two near-clones (same stem apart from numbers)."""
-    rows = _eligible_rows(db, settings, sel)
-    unseen = [r for r in rows if r[0] not in already_seen]
-    seen = [r for r in rows if r[0] in already_seen]
-    rng.shuffle(unseen)
-    rng.shuffle(seen)
+    """Random questions, never two near-clones (same stem apart from numbers).
+
+    Order of preference: in the difficulty band and unseen, in the band and seen, then outside
+    the band (unseen first). With no band, unseen first.
+    """
+    lo, hi = sel.difficulty_min or 1, sel.difficulty_max or 7
+    groups: list[list[UUID]] = [[], [], [], []]
+    for vid, _qid, difficulty, _skill in _eligible(db, settings, sel):
+        outside = not lo <= difficulty <= hi
+        groups[2 * outside + (vid in already_seen)].append(vid)
+    ordered: list[UUID] = []
+    for group in groups:
+        rng.shuffle(group)
+        ordered += group
     chosen: list[QuestionVersion] = []
     signatures: set[str] = set()
-    for vid, _qid in unseen + seen:
+    for vid in ordered:
         if len(chosen) == count:
             break
         qv = db.get(QuestionVersion, vid)

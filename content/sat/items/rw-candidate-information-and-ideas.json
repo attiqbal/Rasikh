@@ -13328,6 +13328,2863 @@
     "C": "opp",
     "D": "unsup"
    }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0201",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to support Aldana's hypothesis?",
+   "correct_answer": "C",
+   "explanation": "The hypothesis is about the size of the increase. Lentils rose by 9 and rye by 3, so the rise was larger for lentils. That rye stayed higher overall, or that chickpeas rose most, does not compare the two rises.",
+   "options": [
+    "A) The yield for rye rose by more than the yield for lentils did, going from 63 to 66.",
+    "B) The yield for rye was higher than the yield for lentils, both with and without the additive.",
+    "C) The yield for lentils rose from 42 to 51, while for rye it rose from 63 to 66.",
+    "D) The yield for chickpeas rose by more than the yield for either lentils or rye, from 150 to 172."
+   ],
+   "distractor_rationales": {
+    "A": "Reverses a relationship stated in the text.",
+    "B": "True according to the data, but does not address the claim.",
+    "D": "True according to the data, but does not address the claim."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Agronomist Tomas Aldana tested a compost additive on three crops. Aldana hypothesized that the additive would increase the yield more for lentils than for rye.\n\n| Crop | Yield without additive (kg) | Yield with additive (kg) |\n| Lentils | 42 | 51 |\n| Rye | 63 | 66 |\n| Chickpeas | 150 | 172 |",
+   "clone_group": "RW-IAI-03:topup5:rise",
+   "distractor_traps": {
+    "A": "rev",
+    "B": "data",
+    "D": "data"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0202",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to support Haldane's hypothesis?",
+   "correct_answer": "C",
+   "explanation": "The hypothesis is about the size of the increase. Kettle Copse rose by 6 and Ashby Wood by 2, so the rise was larger for Kettle Copse. That Ashby Wood stayed higher overall, or that Linden Wood rose most, does not compare the two rises.",
+   "options": [
+    "A) The number of breeding pairs for Ashby Wood rose by more than the number of breeding pairs for Kettle Copse did, going from 53 to 55.",
+    "B) The number of breeding pairs for Ashby Wood was higher than the number of breeding pairs for Kettle Copse, both with and without the nest boxes.",
+    "C) The number of breeding pairs for Kettle Copse rose from 32 to 38, while for Ashby Wood it rose from 53 to 55.",
+    "D) The number of breeding pairs for Linden Wood rose by more than the number of breeding pairs for either Kettle Copse or Ashby Wood, from 54 to 66."
+   ],
+   "distractor_rationales": {
+    "A": "Reverses a relationship stated in the text.",
+    "B": "True according to the data, but does not address the claim.",
+    "D": "True according to the data, but does not address the claim."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Ecologist Petra Haldane added nest boxes to three woodlands and counted breeding pairs of songbirds. Haldane hypothesized that the nest boxes would increase the number of breeding pairs more for Kettle Copse than for Ashby Wood.\n\n| Woodland | Pairs before boxes | Pairs after boxes |\n| Kettle Copse | 32 | 38 |\n| Ashby Wood | 53 | 55 |\n| Linden Wood | 54 | 66 |",
+   "clone_group": "RW-IAI-03:topup5:rise",
+   "distractor_traps": {
+    "A": "rev",
+    "B": "data",
+    "D": "data"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0203",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to support Brandt's hypothesis?",
+   "correct_answer": "C",
+   "explanation": "The hypothesis is about the size of the increase. Market branch rose by 110 and Hilltop branch by 20, so the rise was larger for Market branch. That Hilltop branch stayed higher overall, or that Riverside branch rose most, does not compare the two rises.",
+   "options": [
+    "A) The number of weekly visitors for Hilltop branch rose by more than the number of weekly visitors for Market branch did, going from 700 to 720.",
+    "B) The number of weekly visitors for Hilltop branch was higher than the number of weekly visitors for Market branch, both with and without the longer hours.",
+    "C) The number of weekly visitors for Market branch rose from 460 to 570, while for Hilltop branch it rose from 700 to 720.",
+    "D) The number of weekly visitors for Riverside branch rose by more than the number of weekly visitors for either Market branch or Hilltop branch, from 610 to 770."
+   ],
+   "distractor_rationales": {
+    "A": "Reverses a relationship stated in the text.",
+    "B": "True according to the data, but does not address the claim.",
+    "D": "True according to the data, but does not address the claim."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Librarian Sofia Brandt extended evening hours at three branch libraries and counted weekly visitors. Brandt hypothesized that the longer hours would increase the number of weekly visitors more for Market branch than for Hilltop branch.\n\n| Branch | Visitors before change | Visitors after change |\n| Market branch | 460 | 570 |\n| Hilltop branch | 700 | 720 |\n| Riverside branch | 610 | 770 |",
+   "clone_group": "RW-IAI-03:topup5:rise",
+   "distractor_traps": {
+    "A": "rev",
+    "B": "data",
+    "D": "data"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0204",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to support Aldana's hypothesis?",
+   "correct_answer": "A",
+   "explanation": "The hypothesis is about the size of the increase. Barley rose by 20 and lentils by 15, so the rise was larger for barley. That lentils stayed higher overall, or that chickpeas rose most, does not compare the two rises.",
+   "options": [
+    "A) The yield for barley rose from 45 to 65, while for lentils it rose from 114 to 129.",
+    "B) The yield for lentils rose by more than the yield for barley did, going from 114 to 129.",
+    "C) The yield for lentils was higher than the yield for barley, both with and without the additive.",
+    "D) The yield for chickpeas rose by more than the yield for either barley or lentils, from 63 to 102."
+   ],
+   "distractor_rationales": {
+    "B": "Reverses a relationship stated in the text.",
+    "C": "True according to the data, but does not address the claim.",
+    "D": "True according to the data, but does not address the claim."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Agronomist Tomas Aldana tested a compost additive on three crops. Aldana hypothesized that the additive would increase the yield more for barley than for lentils.\n\n| Crop | Yield without additive (kg) | Yield with additive (kg) |\n| Barley | 45 | 65 |\n| Lentils | 114 | 129 |\n| Chickpeas | 63 | 102 |",
+   "clone_group": "RW-IAI-03:topup5:rise",
+   "distractor_traps": {
+    "B": "rev",
+    "C": "data",
+    "D": "data"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0205",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to support Haldane's hypothesis?",
+   "correct_answer": "C",
+   "explanation": "The hypothesis is about the size of the increase. Fern Hollow rose by 5 and Kettle Copse by 2, so the rise was larger for Fern Hollow. That Kettle Copse stayed higher overall, or that Ashby Wood rose most, does not compare the two rises.",
+   "options": [
+    "A) The number of breeding pairs for Kettle Copse rose by more than the number of breeding pairs for Fern Hollow did, going from 58 to 60.",
+    "B) The number of breeding pairs for Kettle Copse was higher than the number of breeding pairs for Fern Hollow, both with and without the nest boxes.",
+    "C) The number of breeding pairs for Fern Hollow rose from 29 to 34, while for Kettle Copse it rose from 58 to 60.",
+    "D) The number of breeding pairs for Ashby Wood rose by more than the number of breeding pairs for either Fern Hollow or Kettle Copse, from 35 to 43."
+   ],
+   "distractor_rationales": {
+    "A": "Reverses a relationship stated in the text.",
+    "B": "True according to the data, but does not address the claim.",
+    "D": "True according to the data, but does not address the claim."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Ecologist Petra Haldane added nest boxes to three woodlands and counted breeding pairs of songbirds. Haldane hypothesized that the nest boxes would increase the number of breeding pairs more for Fern Hollow than for Kettle Copse.\n\n| Woodland | Pairs before boxes | Pairs after boxes |\n| Fern Hollow | 29 | 34 |\n| Kettle Copse | 58 | 60 |\n| Ashby Wood | 35 | 43 |",
+   "clone_group": "RW-IAI-03:topup5:rise",
+   "distractor_traps": {
+    "A": "rev",
+    "B": "data",
+    "D": "data"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0206",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to support Brandt's hypothesis?",
+   "correct_answer": "B",
+   "explanation": "The hypothesis is about the size of the increase. North branch rose by 150 and Market branch by 120, so the rise was larger for North branch. That Market branch stayed higher overall, or that Riverside branch rose most, does not compare the two rises.",
+   "options": [
+    "A) The number of weekly visitors for Market branch rose by more than the number of weekly visitors for North branch did, going from 680 to 800.",
+    "B) The number of weekly visitors for North branch rose from 580 to 730, while for Market branch it rose from 680 to 800.",
+    "C) The number of weekly visitors for Market branch was higher than the number of weekly visitors for North branch, both with and without the longer hours.",
+    "D) The number of weekly visitors for Riverside branch rose by more than the number of weekly visitors for either North branch or Market branch, from 790 to 980."
+   ],
+   "distractor_rationales": {
+    "A": "Reverses a relationship stated in the text.",
+    "C": "True according to the data, but does not address the claim.",
+    "D": "True according to the data, but does not address the claim."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Librarian Sofia Brandt extended evening hours at three branch libraries and counted weekly visitors. Brandt hypothesized that the longer hours would increase the number of weekly visitors more for North branch than for Market branch.\n\n| Branch | Visitors before change | Visitors after change |\n| North branch | 580 | 730 |\n| Market branch | 680 | 800 |\n| Riverside branch | 790 | 980 |",
+   "clone_group": "RW-IAI-03:topup5:rise",
+   "distractor_traps": {
+    "A": "rev",
+    "C": "data",
+    "D": "data"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0207",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to support Aldana's hypothesis?",
+   "correct_answer": "A",
+   "explanation": "The hypothesis is about the size of the increase. Chickpeas rose by 9 and lentils by 2, so the rise was larger for chickpeas. That lentils stayed higher overall, or that oats rose most, does not compare the two rises.",
+   "options": [
+    "A) The yield for chickpeas rose from 82 to 91, while for lentils it rose from 115 to 117.",
+    "B) The yield for lentils rose by more than the yield for chickpeas did, going from 115 to 117.",
+    "C) The yield for lentils was higher than the yield for chickpeas, both with and without the additive.",
+    "D) The yield for oats rose by more than the yield for either chickpeas or lentils, from 81 to 101."
+   ],
+   "distractor_rationales": {
+    "B": "Reverses a relationship stated in the text.",
+    "C": "True according to the data, but does not address the claim.",
+    "D": "True according to the data, but does not address the claim."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Agronomist Tomas Aldana tested a compost additive on three crops. Aldana hypothesized that the additive would increase the yield more for chickpeas than for lentils.\n\n| Crop | Yield without additive (kg) | Yield with additive (kg) |\n| Chickpeas | 82 | 91 |\n| Lentils | 115 | 117 |\n| Oats | 81 | 101 |",
+   "clone_group": "RW-IAI-03:topup5:rise",
+   "distractor_traps": {
+    "B": "rev",
+    "C": "data",
+    "D": "data"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0208",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to support Haldane's hypothesis?",
+   "correct_answer": "B",
+   "explanation": "The hypothesis is about the size of the increase. Ashby Wood rose by 8 and Linden Wood by 2, so the rise was larger for Ashby Wood. That Linden Wood stayed higher overall, or that Fern Hollow rose most, does not compare the two rises.",
+   "options": [
+    "A) The number of breeding pairs for Linden Wood rose by more than the number of breeding pairs for Ashby Wood did, going from 37 to 39.",
+    "B) The number of breeding pairs for Ashby Wood rose from 22 to 30, while for Linden Wood it rose from 37 to 39.",
+    "C) The number of breeding pairs for Linden Wood was higher than the number of breeding pairs for Ashby Wood, both with and without the nest boxes.",
+    "D) The number of breeding pairs for Fern Hollow rose by more than the number of breeding pairs for either Ashby Wood or Linden Wood, from 31 to 44."
+   ],
+   "distractor_rationales": {
+    "A": "Reverses a relationship stated in the text.",
+    "C": "True according to the data, but does not address the claim.",
+    "D": "True according to the data, but does not address the claim."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Ecologist Petra Haldane added nest boxes to three woodlands and counted breeding pairs of songbirds. Haldane hypothesized that the nest boxes would increase the number of breeding pairs more for Ashby Wood than for Linden Wood.\n\n| Woodland | Pairs before boxes | Pairs after boxes |\n| Ashby Wood | 22 | 30 |\n| Linden Wood | 37 | 39 |\n| Fern Hollow | 31 | 44 |",
+   "clone_group": "RW-IAI-03:topup5:rise",
+   "distractor_traps": {
+    "A": "rev",
+    "C": "data",
+    "D": "data"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0209",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to support Brandt's hypothesis?",
+   "correct_answer": "B",
+   "explanation": "The hypothesis is about the size of the increase. North branch rose by 70 and Market branch by 40, so the rise was larger for North branch. That Market branch stayed higher overall, or that Hilltop branch rose most, does not compare the two rises.",
+   "options": [
+    "A) The number of weekly visitors for Market branch rose by more than the number of weekly visitors for North branch did, going from 860 to 900.",
+    "B) The number of weekly visitors for North branch rose from 800 to 870, while for Market branch it rose from 860 to 900.",
+    "C) The number of weekly visitors for Market branch was higher than the number of weekly visitors for North branch, both with and without the longer hours.",
+    "D) The number of weekly visitors for Hilltop branch rose by more than the number of weekly visitors for either North branch or Market branch, from 630 to 750."
+   ],
+   "distractor_rationales": {
+    "A": "Reverses a relationship stated in the text.",
+    "C": "True according to the data, but does not address the claim.",
+    "D": "True according to the data, but does not address the claim."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Librarian Sofia Brandt extended evening hours at three branch libraries and counted weekly visitors. Brandt hypothesized that the longer hours would increase the number of weekly visitors more for North branch than for Market branch.\n\n| Branch | Visitors before change | Visitors after change |\n| North branch | 800 | 870 |\n| Market branch | 860 | 900 |\n| Hilltop branch | 630 | 750 |",
+   "clone_group": "RW-IAI-03:topup5:rise",
+   "distractor_traps": {
+    "A": "rev",
+    "C": "data",
+    "D": "data"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0210",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to support Aldana's hypothesis?",
+   "correct_answer": "D",
+   "explanation": "The hypothesis is about the size of the increase. Lentils rose by 27 and rye by 2, so the rise was larger for lentils. That rye stayed higher overall, or that barley rose most, does not compare the two rises.",
+   "options": [
+    "A) The yield for rye rose by more than the yield for lentils did, going from 158 to 160.",
+    "B) The yield for rye was higher than the yield for lentils, both with and without the additive.",
+    "C) The yield for barley rose by more than the yield for either lentils or rye, from 71 to 108.",
+    "D) The yield for lentils rose from 97 to 124, while for rye it rose from 158 to 160."
+   ],
+   "distractor_rationales": {
+    "A": "Reverses a relationship stated in the text.",
+    "B": "True according to the data, but does not address the claim.",
+    "C": "True according to the data, but does not address the claim."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Agronomist Tomas Aldana tested a compost additive on three crops. Aldana hypothesized that the additive would increase the yield more for lentils than for rye.\n\n| Crop | Yield without additive (kg) | Yield with additive (kg) |\n| Lentils | 97 | 124 |\n| Rye | 158 | 160 |\n| Barley | 71 | 108 |",
+   "clone_group": "RW-IAI-03:topup5:rise",
+   "distractor_traps": {
+    "A": "rev",
+    "B": "data",
+    "C": "data"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0211",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to weaken the student's claim?",
+   "correct_answer": "D",
+   "explanation": "The claim says the figure rose everywhere. Coral Bay fell from 222 to 198, which contradicts it. The other true statements show rises, which fit the claim; the remaining option swaps the Coral Bay figures.",
+   "options": [
+    "A) At Sand Cove, the number of nesting sea turtles was 122 in 2015 and 145 in 2023.",
+    "B) At Coral Bay, the number of nesting sea turtles was 198 in 2015 and 222 in 2023.",
+    "C) Palm Point had the largest increase of any beach, from 154 to 210.",
+    "D) At Coral Bay, the number of nesting sea turtles was 222 in 2015 and 198 in 2023."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "B": "Misreads the table: the figures do not support this statement.",
+    "C": "True according to the data, but does not address the claim."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "A student claimed that at every beach shown in the table, the number of nesting sea turtles was higher in 2023 than in 2015.\n\n| Beach | 2015 | 2023 |\n| Coral Bay | 222 | 198 |\n| Long Strand | 31 | 38 |\n| Palm Point | 154 | 210 |\n| Sand Cove | 122 | 145 |",
+   "clone_group": "RW-IAI-03:topup5:every",
+   "distractor_traps": {
+    "A": "opp",
+    "B": "misread",
+    "C": "data"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0212",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to weaken the council member's claim?",
+   "correct_answer": "B",
+   "explanation": "The claim says the figure rose everywhere. Route 9 fell from 2630 to 1960, which contradicts it. The other true statements show rises, which fit the claim; the remaining option swaps the Route 9 figures.",
+   "options": [
+    "A) At Route 21, the number of bus riders per weekday was 2080 in 2019 and 2390 in 2024.",
+    "B) At Route 9, the number of bus riders per weekday was 2630 in 2019 and 1960 in 2024.",
+    "C) At Route 9, the number of bus riders per weekday was 1960 in 2019 and 2630 in 2024.",
+    "D) Route 4 had the largest increase of any route, from 1760 to 2790."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "C": "Misreads the table: the figures do not support this statement.",
+    "D": "True according to the data, but does not address the claim."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "A city council member claimed that at every route shown in the table, the number of bus riders per weekday was higher in 2024 than in 2019.\n\n| Route | 2019 | 2024 |\n| Route 9 | 2630 | 1960 |\n| Route 17 | 2470 | 3480 |\n| Route 4 | 1760 | 2790 |\n| Route 21 | 2080 | 2390 |",
+   "clone_group": "RW-IAI-03:topup5:every",
+   "distractor_traps": {
+    "A": "opp",
+    "C": "misread",
+    "D": "data"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0213",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to weaken the journalist's claim?",
+   "correct_answer": "D",
+   "explanation": "The claim says the figure rose everywhere. Fresh Fields fell from 195 to 125, which contradicts it. The other true statements show rises, which fit the claim; the remaining option swaps the Fresh Fields figures.",
+   "options": [
+    "A) At Penny Grocer, the average price of a loaf of bread, in cents was 240 in 2020 and 301 in 2024.",
+    "B) At Fresh Fields, the average price of a loaf of bread, in cents was 125 in 2020 and 195 in 2024.",
+    "C) Grove Market had the largest increase of any store, from 419 to 487.",
+    "D) At Fresh Fields, the average price of a loaf of bread, in cents was 195 in 2020 and 125 in 2024."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "B": "Misreads the table: the figures do not support this statement.",
+    "C": "True according to the data, but does not address the claim."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "A journalist claimed that at every store shown in the table, the average price of a loaf of bread, in cents was higher in 2024 than in 2020.\n\n| Store | 2020 | 2024 |\n| Corner Shop | 221 | 239 |\n| Penny Grocer | 240 | 301 |\n| Fresh Fields | 195 | 125 |\n| Grove Market | 419 | 487 |",
+   "clone_group": "RW-IAI-03:topup5:every",
+   "distractor_traps": {
+    "A": "opp",
+    "B": "misread",
+    "C": "data"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0214",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to weaken the ranger's claim?",
+   "correct_answer": "D",
+   "explanation": "The claim says the figure rose everywhere. Lake Walk fell from 560 to 360, which contradicts it. The other true statements show rises, which fit the claim; the remaining option swaps the Lake Walk figures.",
+   "options": [
+    "A) At Summit Path, the number of trail visitors in July was 2470 in 2018 and 2860 in 2023.",
+    "B) At Lake Walk, the number of trail visitors in July was 360 in 2018 and 560 in 2023.",
+    "C) Pine Loop had the largest increase of any trail, from 750 to 1450.",
+    "D) At Lake Walk, the number of trail visitors in July was 560 in 2018 and 360 in 2023."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "B": "Misreads the table: the figures do not support this statement.",
+    "C": "True according to the data, but does not address the claim."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "A park ranger claimed that at every trail shown in the table, the number of trail visitors in July was higher in 2023 than in 2018.\n\n| Trail | 2018 | 2023 |\n| Pine Loop | 750 | 1450 |\n| Summit Path | 2470 | 2860 |\n| Lake Walk | 560 | 360 |\n| Ridge Trail | 720 | 840 |",
+   "clone_group": "RW-IAI-03:topup5:every",
+   "distractor_traps": {
+    "A": "opp",
+    "B": "misread",
+    "C": "data"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0215",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to weaken the researcher's claim?",
+   "correct_answer": "B",
+   "explanation": "The claim says the figure rose everywhere. Well 2 fell from 156 to 147, which contradicts it. The other true statements show rises, which fit the claim; the remaining option swaps the Well 2 figures.",
+   "options": [
+    "A) At Well 4, the average spring water level, in centimeters was 277 in 2012 and 291 in 2022.",
+    "B) At Well 2, the average spring water level, in centimeters was 156 in 2012 and 147 in 2022.",
+    "C) At Well 2, the average spring water level, in centimeters was 147 in 2012 and 156 in 2022.",
+    "D) Well 1 had the largest increase of any well, from 199 to 276."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "C": "Misreads the table: the figures do not support this statement.",
+    "D": "True according to the data, but does not address the claim."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "A student researcher claimed that at every well shown in the table, the average spring water level, in centimeters was higher in 2022 than in 2012.\n\n| Well | 2012 | 2022 |\n| Well 1 | 199 | 276 |\n| Well 5 | 166 | 215 |\n| Well 4 | 277 | 291 |\n| Well 2 | 156 | 147 |",
+   "clone_group": "RW-IAI-03:topup5:every",
+   "distractor_traps": {
+    "A": "opp",
+    "C": "misread",
+    "D": "data"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0216",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to weaken the student's claim?",
+   "correct_answer": "B",
+   "explanation": "The claim says the figure rose everywhere. Turtle Reef fell from 197 to 138, which contradicts it. The other true statements show rises, which fit the claim; the remaining option swaps the Turtle Reef figures.",
+   "options": [
+    "A) At Coral Bay, the number of nesting sea turtles was 176 in 2015 and 189 in 2023.",
+    "B) At Turtle Reef, the number of nesting sea turtles was 197 in 2015 and 138 in 2023.",
+    "C) At Turtle Reef, the number of nesting sea turtles was 138 in 2015 and 197 in 2023.",
+    "D) Palm Point had the largest increase of any beach, from 112 to 167."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "C": "Misreads the table: the figures do not support this statement.",
+    "D": "True according to the data, but does not address the claim."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "A student claimed that at every beach shown in the table, the number of nesting sea turtles was higher in 2023 than in 2015.\n\n| Beach | 2015 | 2023 |\n| Turtle Reef | 197 | 138 |\n| Coral Bay | 176 | 189 |\n| Sand Cove | 165 | 196 |\n| Palm Point | 112 | 167 |",
+   "clone_group": "RW-IAI-03:topup5:every",
+   "distractor_traps": {
+    "A": "opp",
+    "C": "misread",
+    "D": "data"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0217",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to weaken the council member's claim?",
+   "correct_answer": "C",
+   "explanation": "The claim says the figure rose everywhere. Route 12 fell from 2360 to 1350, which contradicts it. The other true statements show rises, which fit the claim; the remaining option swaps the Route 12 figures.",
+   "options": [
+    "A) At Route 9, the number of bus riders per weekday was 2960 in 2019 and 3280 in 2024.",
+    "B) At Route 12, the number of bus riders per weekday was 1350 in 2019 and 2360 in 2024.",
+    "C) At Route 12, the number of bus riders per weekday was 2360 in 2019 and 1350 in 2024.",
+    "D) Route 17 had the largest increase of any route, from 2520 to 3570."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "B": "Misreads the table: the figures do not support this statement.",
+    "D": "True according to the data, but does not address the claim."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "A city council member claimed that at every route shown in the table, the number of bus riders per weekday was higher in 2024 than in 2019.\n\n| Route | 2019 | 2024 |\n| Route 21 | 2280 | 2900 |\n| Route 17 | 2520 | 3570 |\n| Route 9 | 2960 | 3280 |\n| Route 12 | 2360 | 1350 |",
+   "clone_group": "RW-IAI-03:topup5:every",
+   "distractor_traps": {
+    "A": "opp",
+    "B": "misread",
+    "D": "data"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0218",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to weaken the journalist's claim?",
+   "correct_answer": "B",
+   "explanation": "The claim says the figure rose everywhere. Fresh Fields fell from 363 to 354, which contradicts it. The other true statements show rises, which fit the claim; the remaining option swaps the Fresh Fields figures.",
+   "options": [
+    "A) At Corner Shop, the average price of a loaf of bread, in cents was 236 in 2020 and 252 in 2024.",
+    "B) At Fresh Fields, the average price of a loaf of bread, in cents was 363 in 2020 and 354 in 2024.",
+    "C) At Fresh Fields, the average price of a loaf of bread, in cents was 354 in 2020 and 363 in 2024.",
+    "D) Main Street Foods had the largest increase of any store, from 257 to 294."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "C": "Misreads the table: the figures do not support this statement.",
+    "D": "True according to the data, but does not address the claim."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "A journalist claimed that at every store shown in the table, the average price of a loaf of bread, in cents was higher in 2024 than in 2020.\n\n| Store | 2020 | 2024 |\n| Fresh Fields | 363 | 354 |\n| Corner Shop | 236 | 252 |\n| Penny Grocer | 292 | 305 |\n| Main Street Foods | 257 | 294 |",
+   "clone_group": "RW-IAI-03:topup5:every",
+   "distractor_traps": {
+    "A": "opp",
+    "C": "misread",
+    "D": "data"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0219",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to weaken the ranger's claim?",
+   "correct_answer": "D",
+   "explanation": "The claim says the figure rose everywhere. Summit Path fell from 1510 to 1260, which contradicts it. The other true statements show rises, which fit the claim; the remaining option swaps the Summit Path figures.",
+   "options": [
+    "A) At Ridge Trail, the number of trail visitors in July was 1160 in 2018 and 1590 in 2023.",
+    "B) At Summit Path, the number of trail visitors in July was 1260 in 2018 and 1510 in 2023.",
+    "C) Pine Loop had the largest increase of any trail, from 960 to 1690.",
+    "D) At Summit Path, the number of trail visitors in July was 1510 in 2018 and 1260 in 2023."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "B": "Misreads the table: the figures do not support this statement.",
+    "C": "True according to the data, but does not address the claim."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "A park ranger claimed that at every trail shown in the table, the number of trail visitors in July was higher in 2023 than in 2018.\n\n| Trail | 2018 | 2023 |\n| Ridge Trail | 1160 | 1590 |\n| Summit Path | 1510 | 1260 |\n| Creek Trail | 1870 | 1940 |\n| Pine Loop | 960 | 1690 |",
+   "clone_group": "RW-IAI-03:topup5:every",
+   "distractor_traps": {
+    "A": "opp",
+    "B": "misread",
+    "C": "data"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0220",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to weaken the researcher's claim?",
+   "correct_answer": "D",
+   "explanation": "The claim says the figure rose everywhere. Well 4 fell from 321 to 288, which contradicts it. The other true statements show rises, which fit the claim; the remaining option swaps the Well 4 figures.",
+   "options": [
+    "A) At Well 1, the average spring water level, in centimeters was 129 in 2012 and 188 in 2022.",
+    "B) At Well 4, the average spring water level, in centimeters was 288 in 2012 and 321 in 2022.",
+    "C) Well 3 had the largest increase of any well, from 195 to 265.",
+    "D) At Well 4, the average spring water level, in centimeters was 321 in 2012 and 288 in 2022."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "B": "Misreads the table: the figures do not support this statement.",
+    "C": "True according to the data, but does not address the claim."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "A student researcher claimed that at every well shown in the table, the average spring water level, in centimeters was higher in 2022 than in 2012.\n\n| Well | 2012 | 2022 |\n| Well 1 | 129 | 188 |\n| Well 5 | 98 | 109 |\n| Well 4 | 321 | 288 |\n| Well 3 | 195 | 265 |",
+   "clone_group": "RW-IAI-03:topup5:every",
+   "distractor_traps": {
+    "A": "opp",
+    "B": "misread",
+    "C": "data"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0221",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to complete the statement?",
+   "correct_answer": "A",
+   "explanation": "Divide each count by its total: Swan Lake has 226 out of 360, about 63 percent, the highest share. Otter Pool has the most migrants (275) but a smaller share, about 50 percent, and Willow Fen has a large total but a smaller share still.",
+   "options": [
+    "A) Swan Lake had the highest proportion of birds that were migrants.",
+    "B) Otter Pool had the highest proportion of birds that were migrants.",
+    "C) Swan Lake had the greatest number of migrants.",
+    "D) Willow Fen had the highest proportion of birds that were migrants."
+   ],
+   "distractor_rationales": {
+    "B": "Misreads the table: the figures do not support this statement.",
+    "C": "Misreads the table: the figures do not support this statement.",
+    "D": "Misreads the table: the figures do not support this statement."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "A wildlife survey counted birds at four wetlands and noted how many were migrants passing through.\n\n| Wetland | Total birds | Migrants |\n| Swan Lake | 360 | 226 |\n| Otter Pool | 550 | 275 |\n| Heron Flats | 180 | 54 |\n| Willow Fen | 320 | 147 |\n\nAccording to the table, _______",
+   "clone_group": "RW-IAI-03:topup5:share",
+   "distractor_traps": {
+    "B": "misread",
+    "C": "misread",
+    "D": "misread"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0222",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to complete the statement?",
+   "correct_answer": "A",
+   "explanation": "Divide each count by its total: Eastview High has 294 out of 460, about 64 percent, the highest share. Valley High has the most students who took an advanced course (460) but a smaller share, about 36 percent, and Central High has a large total but a smaller share still.",
+   "options": [
+    "A) Eastview High had the highest proportion of students who took an advanced course.",
+    "B) Valley High had the highest proportion of students who took an advanced course.",
+    "C) Eastview High had the greatest number of students who took an advanced course.",
+    "D) Central High had the highest proportion of students who took an advanced course."
+   ],
+   "distractor_rationales": {
+    "B": "Misreads the table: the figures do not support this statement.",
+    "C": "Misreads the table: the figures do not support this statement.",
+    "D": "Misreads the table: the figures do not support this statement."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "A school district recorded how many students at four high schools took at least one advanced course.\n\n| School | Total students | Students in an advanced course |\n| Valley High | 1280 | 460 |\n| Parkside High | 570 | 108 |\n| Eastview High | 460 | 294 |\n| Central High | 960 | 144 |\n\nAccording to the table, _______",
+   "clone_group": "RW-IAI-03:topup5:share",
+   "distractor_traps": {
+    "B": "misread",
+    "C": "misread",
+    "D": "misread"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0223",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to complete the statement?",
+   "correct_answer": "A",
+   "explanation": "Divide each count by its total: Plot A has 55 out of 80, about 69 percent, the highest share. Plot D has the most damaged trees (92) but a smaller share, about 40 percent, and Plot E has a large total but a smaller share still.",
+   "options": [
+    "A) Plot A had the highest proportion of trees that were damaged.",
+    "B) Plot D had the highest proportion of trees that were damaged.",
+    "C) Plot A had the greatest number of damaged trees.",
+    "D) Plot E had the highest proportion of trees that were damaged."
+   ],
+   "distractor_rationales": {
+    "B": "Misreads the table: the figures do not support this statement.",
+    "C": "Misreads the table: the figures do not support this statement.",
+    "D": "Misreads the table: the figures do not support this statement."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "A forester measured trees in four plots and counted how many showed signs of beetle damage.\n\n| Plot | Total trees | Damaged trees |\n| Plot B | 170 | 71 |\n| Plot E | 330 | 52 |\n| Plot A | 80 | 55 |\n| Plot D | 230 | 92 |\n\nAccording to the table, _______",
+   "clone_group": "RW-IAI-03:topup5:share",
+   "distractor_traps": {
+    "B": "misread",
+    "C": "misread",
+    "D": "misread"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0224",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to complete the statement?",
+   "correct_answer": "C",
+   "explanation": "Divide each count by its total: College shop has 214 out of 330, about 65 percent, the highest share. Harbor shop has the most online orders (226) but a smaller share, about 58 percent, and Mill shop has a large total but a smaller share still.",
+   "options": [
+    "A) Harbor shop had the highest proportion of orders that were placed online.",
+    "B) College shop had the greatest number of online orders.",
+    "C) College shop had the highest proportion of orders that were placed online.",
+    "D) Mill shop had the highest proportion of orders that were placed online."
+   ],
+   "distractor_rationales": {
+    "A": "Misreads the table: the figures do not support this statement.",
+    "B": "Misreads the table: the figures do not support this statement.",
+    "D": "Misreads the table: the figures do not support this statement."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "A bakery chain recorded how many of each shop's weekly orders were placed online.\n\n| Shop | Total orders | Online orders |\n| Mill shop | 660 | 198 |\n| College shop | 330 | 214 |\n| Harbor shop | 390 | 226 |\n| Station shop | 340 | 57 |\n\nAccording to the table, _______",
+   "clone_group": "RW-IAI-03:topup5:share",
+   "distractor_traps": {
+    "A": "misread",
+    "B": "misread",
+    "D": "misread"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0225",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to complete the statement?",
+   "correct_answer": "A",
+   "explanation": "Divide each count by its total: Gallery 1 has 101 out of 230, about 44 percent, the highest share. Gallery 4 has the most audio guide users (201) but a smaller share, about 32 percent, and Gallery 5 has a large total but a smaller share still.",
+   "options": [
+    "A) Gallery 1 had the highest proportion of visitors who used the audio guide.",
+    "B) Gallery 4 had the highest proportion of visitors who used the audio guide.",
+    "C) Gallery 1 had the greatest number of audio guide users.",
+    "D) Gallery 5 had the highest proportion of visitors who used the audio guide."
+   ],
+   "distractor_rationales": {
+    "B": "Misreads the table: the figures do not support this statement.",
+    "C": "Misreads the table: the figures do not support this statement.",
+    "D": "Misreads the table: the figures do not support this statement."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "A museum counted visitors in four galleries and noted how many used the audio guide.\n\n| Gallery | Total visitors | Audio guide users |\n| Gallery 3 | 250 | 65 |\n| Gallery 5 | 560 | 106 |\n| Gallery 4 | 630 | 201 |\n| Gallery 1 | 230 | 101 |\n\nAccording to the table, _______",
+   "clone_group": "RW-IAI-03:topup5:share",
+   "distractor_traps": {
+    "B": "misread",
+    "C": "misread",
+    "D": "misread"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0226",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to complete the statement?",
+   "correct_answer": "D",
+   "explanation": "Divide each count by its total: Willow Fen has 188 out of 290, about 65 percent, the highest share. Reed Marsh has the most migrants (244) but a smaller share, about 52 percent, and Swan Lake has a large total but a smaller share still.",
+   "options": [
+    "A) Reed Marsh had the highest proportion of birds that were migrants.",
+    "B) Willow Fen had the greatest number of migrants.",
+    "C) Swan Lake had the highest proportion of birds that were migrants.",
+    "D) Willow Fen had the highest proportion of birds that were migrants."
+   ],
+   "distractor_rationales": {
+    "A": "Misreads the table: the figures do not support this statement.",
+    "B": "Misreads the table: the figures do not support this statement.",
+    "C": "Misreads the table: the figures do not support this statement."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "A wildlife survey counted birds at four wetlands and noted how many were migrants passing through.\n\n| Wetland | Total birds | Migrants |\n| Willow Fen | 290 | 188 |\n| Reed Marsh | 470 | 244 |\n| Otter Pool | 150 | 43 |\n| Swan Lake | 210 | 44 |\n\nAccording to the table, _______",
+   "clone_group": "RW-IAI-03:topup5:share",
+   "distractor_traps": {
+    "A": "misread",
+    "B": "misread",
+    "C": "misread"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0227",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to complete the statement?",
+   "correct_answer": "D",
+   "explanation": "Divide each count by its total: Central High has 560 out of 890, about 63 percent, the highest share. Eastview High has the most students who took an advanced course (655) but a smaller share, about 56 percent, and Parkside High has a large total but a smaller share still.",
+   "options": [
+    "A) Eastview High had the highest proportion of students who took an advanced course.",
+    "B) Central High had the greatest number of students who took an advanced course.",
+    "C) Parkside High had the highest proportion of students who took an advanced course.",
+    "D) Central High had the highest proportion of students who took an advanced course."
+   ],
+   "distractor_rationales": {
+    "A": "Misreads the table: the figures do not support this statement.",
+    "B": "Misreads the table: the figures do not support this statement.",
+    "C": "Misreads the table: the figures do not support this statement."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "A school district recorded how many students at four high schools took at least one advanced course.\n\n| School | Total students | Students in an advanced course |\n| Eastview High | 1170 | 655 |\n| Parkside High | 1030 | 515 |\n| Valley High | 530 | 206 |\n| Central High | 890 | 560 |\n\nAccording to the table, _______",
+   "clone_group": "RW-IAI-03:topup5:share",
+   "distractor_traps": {
+    "A": "misread",
+    "B": "misread",
+    "C": "misread"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0228",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to complete the statement?",
+   "correct_answer": "D",
+   "explanation": "Divide each count by its total: Plot D has 81 out of 170, about 48 percent, the highest share. Plot E has the most damaged trees (114) but a smaller share, about 30 percent, and Plot B has a large total but a smaller share still.",
+   "options": [
+    "A) Plot E had the highest proportion of trees that were damaged.",
+    "B) Plot D had the greatest number of damaged trees.",
+    "C) Plot B had the highest proportion of trees that were damaged.",
+    "D) Plot D had the highest proportion of trees that were damaged."
+   ],
+   "distractor_rationales": {
+    "A": "Misreads the table: the figures do not support this statement.",
+    "B": "Misreads the table: the figures do not support this statement.",
+    "C": "Misreads the table: the figures do not support this statement."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "A forester measured trees in four plots and counted how many showed signs of beetle damage.\n\n| Plot | Total trees | Damaged trees |\n| Plot B | 210 | 79 |\n| Plot A | 160 | 57 |\n| Plot D | 170 | 81 |\n| Plot E | 380 | 114 |\n\nAccording to the table, _______",
+   "clone_group": "RW-IAI-03:topup5:share",
+   "distractor_traps": {
+    "A": "misread",
+    "B": "misread",
+    "C": "misread"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0229",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to complete the statement?",
+   "correct_answer": "A",
+   "explanation": "Divide each count by its total: College shop has 114 out of 200, about 57 percent, the highest share. Harbor shop has the most online orders (180) but a smaller share, about 43 percent, and Station shop has a large total but a smaller share still.",
+   "options": [
+    "A) College shop had the highest proportion of orders that were placed online.",
+    "B) Harbor shop had the highest proportion of orders that were placed online.",
+    "C) College shop had the greatest number of online orders.",
+    "D) Station shop had the highest proportion of orders that were placed online."
+   ],
+   "distractor_rationales": {
+    "B": "Misreads the table: the figures do not support this statement.",
+    "C": "Misreads the table: the figures do not support this statement.",
+    "D": "Misreads the table: the figures do not support this statement."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "A bakery chain recorded how many of each shop's weekly orders were placed online.\n\n| Shop | Total orders | Online orders |\n| Station shop | 480 | 115 |\n| Square shop | 340 | 57 |\n| College shop | 200 | 114 |\n| Harbor shop | 420 | 180 |\n\nAccording to the table, _______",
+   "clone_group": "RW-IAI-03:topup5:share",
+   "distractor_traps": {
+    "B": "misread",
+    "C": "misread",
+    "D": "misread"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0230",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to complete the statement?",
+   "correct_answer": "D",
+   "explanation": "Divide each count by its total: Gallery 5 has 255 out of 370, about 69 percent, the highest share. Gallery 1 has the most audio guide users (316) but a smaller share, about 48 percent, and Gallery 2 has a large total but a smaller share still.",
+   "options": [
+    "A) Gallery 1 had the highest proportion of visitors who used the audio guide.",
+    "B) Gallery 5 had the greatest number of audio guide users.",
+    "C) Gallery 2 had the highest proportion of visitors who used the audio guide.",
+    "D) Gallery 5 had the highest proportion of visitors who used the audio guide."
+   ],
+   "distractor_rationales": {
+    "A": "Misreads the table: the figures do not support this statement.",
+    "B": "Misreads the table: the figures do not support this statement.",
+    "C": "Misreads the table: the figures do not support this statement."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "A museum counted visitors in four galleries and noted how many used the audio guide.\n\n| Gallery | Total visitors | Audio guide users |\n| Gallery 2 | 460 | 147 |\n| Gallery 5 | 370 | 255 |\n| Gallery 4 | 350 | 56 |\n| Gallery 1 | 660 | 316 |\n\nAccording to the table, _______",
+   "clone_group": "RW-IAI-03:topup5:share",
+   "distractor_traps": {
+    "A": "misread",
+    "B": "misread",
+    "C": "misread"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0231",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to complete the example?",
+   "correct_answer": "C",
+   "explanation": "The example must show a variety that breaks the pattern. Fresno is the only one that did not do better under the second condition (21 against 18). The Cayenne figures are accurate but follow the pattern; the other two options swap the figures.",
+   "options": [
+    "A) Cayenne averaged 12 peppers per plant in clay soil and 15 in sandy soil.",
+    "B) Fresno averaged 18 peppers per plant in clay soil and 21 in sandy soil.",
+    "C) Fresno averaged 21 peppers per plant in clay soil and 18 in sandy soil.",
+    "D) Poblano averaged 23 peppers per plant in clay soil and 19 in sandy soil."
+   ],
+   "distractor_rationales": {
+    "A": "True according to the data, but does not address the claim.",
+    "B": "Misreads the table: the figures do not support this statement.",
+    "D": "Misreads the table: the figures do not support this statement."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Plant scientist Leila Moradi grew five pepper varieties in two kinds of soil and recorded the average number of peppers per plant. The results show that sandy soil produced more peppers per plant than clay soil for most of the varieties, but not for all of them. For example, _______\n\n| Variety | Clay soil | Sandy soil |\n| Ancho | 28 | 30 |\n| Fresno | 21 | 18 |\n| Jalapeño | 31 | 35 |\n| Poblano | 19 | 23 |\n| Cayenne | 12 | 15 |",
+   "clone_group": "RW-IAI-03:topup5:exception",
+   "distractor_traps": {
+    "A": "data",
+    "B": "misread",
+    "D": "misread"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0232",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to complete the example?",
+   "correct_answer": "C",
+   "explanation": "The example must show a runner that breaks the pattern. Runner 4 is the only one that did not do better under the second condition (56 against 59). The Runner 1 figures are accurate but follow the pattern; the other two options swap the figures.",
+   "options": [
+    "A) Runner 1 ran a lap in 61 seconds in the old shoes and in 58 seconds in the new shoes.",
+    "B) Runner 4 ran a lap in 59 seconds in the old shoes and in 56 seconds in the new shoes.",
+    "C) Runner 4 ran a lap in 56 seconds in the old shoes and in 59 seconds in the new shoes.",
+    "D) Runner 3 ran a lap in 62 seconds in the old shoes and in 64 seconds in the new shoes."
+   ],
+   "distractor_rationales": {
+    "A": "True according to the data, but does not address the claim.",
+    "B": "Misreads the table: the figures do not support this statement.",
+    "D": "Misreads the table: the figures do not support this statement."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Sports researcher Dmitri Volkov timed five runners on a 400-meter track in old and new shoes. The results show that the new shoes produced faster (lower) lap times than the old shoes for most of the runners, but not for all of them. For example, _______\n\n| Runner | Old shoes | New shoes |\n| Runner 2 | 68 | 66 |\n| Runner 1 | 61 | 58 |\n| Runner 3 | 64 | 62 |\n| Runner 5 | 52 | 48 |\n| Runner 4 | 56 | 59 |",
+   "clone_group": "RW-IAI-03:topup5:exception",
+   "distractor_traps": {
+    "A": "data",
+    "B": "misread",
+    "D": "misread"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0233",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to complete the example?",
+   "correct_answer": "B",
+   "explanation": "The example must show a paint that breaks the pattern. Paint R is the only one that did not do better under the second condition (340 against 290). The Paint U figures are accurate but follow the pattern; the other two options swap the figures.",
+   "options": [
+    "A) Paint U lasted 410 hours without the sealant and 480 hours with the sealant.",
+    "B) Paint R lasted 340 hours without the sealant and 290 hours with the sealant.",
+    "C) Paint R lasted 290 hours without the sealant and 340 hours with the sealant.",
+    "D) Paint T lasted 640 hours without the sealant and 530 hours with the sealant."
+   ],
+   "distractor_rationales": {
+    "A": "True according to the data, but does not address the claim.",
+    "C": "Misreads the table: the figures do not support this statement.",
+    "D": "Misreads the table: the figures do not support this statement."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Materials scientist Aiko Tanaka measured how many hours five paints lasted in a weathering test with and without a sealant. The results show that the sealant made most of the paints last longer, but not all of them. For example, _______\n\n| Paint | No sealant | Sealant |\n| Paint S | 570 | 670 |\n| Paint U | 410 | 480 |\n| Paint Q | 400 | 440 |\n| Paint T | 530 | 640 |\n| Paint R | 340 | 290 |",
+   "clone_group": "RW-IAI-03:topup5:exception",
+   "distractor_traps": {
+    "A": "data",
+    "C": "misread",
+    "D": "misread"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0234",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to complete the example?",
+   "correct_answer": "C",
+   "explanation": "The example must show a store that breaks the pattern. Store 6 is the only one that did not do better under the second condition (51 against 48). The Store 1 figures are accurate but follow the pattern; the other two options swap the figures.",
+   "options": [
+    "A) Store 1 averaged 21 thousand dollars a month before the program and 32 thousand after it.",
+    "B) Store 6 averaged 48 thousand dollars a month before the program and 51 thousand after it.",
+    "C) Store 6 averaged 51 thousand dollars a month before the program and 48 thousand after it.",
+    "D) Store 5 averaged 29 thousand dollars a month before the program and 20 thousand after it."
+   ],
+   "distractor_rationales": {
+    "A": "True according to the data, but does not address the claim.",
+    "B": "Misreads the table: the figures do not support this statement.",
+    "D": "Misreads the table: the figures do not support this statement."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Economist Nadia Haddad compared average monthly sales at five stores before and after a loyalty program began. The results show that average monthly sales rose after the program began at most of the stores, but not at all of them. For example, _______\n\n| Store | Before the program | After the program |\n| Store 1 | 21 | 32 |\n| Store 2 | 57 | 63 |\n| Store 4 | 45 | 52 |\n| Store 6 | 51 | 48 |\n| Store 5 | 20 | 29 |",
+   "clone_group": "RW-IAI-03:topup5:exception",
+   "distractor_traps": {
+    "A": "data",
+    "B": "misread",
+    "D": "misread"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0235",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to complete the example?",
+   "correct_answer": "A",
+   "explanation": "The example must show a species that breaks the pattern. Species A is the only one that did not do better under the second condition (24 against 30). The Species B figures are accurate but follow the pattern; the other two options swap the figures.",
+   "options": [
+    "A) Species A took 24 days to grow legs in cool water and 30 days in warm water.",
+    "B) Species B took 23 days to grow legs in cool water and 14 days in warm water.",
+    "C) Species A took 30 days to grow legs in cool water and 24 days in warm water.",
+    "D) Species D took 46 days to grow legs in cool water and 54 days in warm water."
+   ],
+   "distractor_rationales": {
+    "B": "True according to the data, but does not address the claim.",
+    "C": "Misreads the table: the figures do not support this statement.",
+    "D": "Misreads the table: the figures do not support this statement."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Biologist Hugo Ferrante raised tadpoles of five frog species in warm and cool water and recorded days until they grew legs. The results show that the tadpoles grew legs sooner in warm water than in cool water for most of the species, but not for all of them. For example, _______\n\n| Species | Cool water | Warm water |\n| Species A | 24 | 30 |\n| Species D | 54 | 46 |\n| Species E | 56 | 49 |\n| Species F | 27 | 20 |\n| Species B | 23 | 14 |",
+   "clone_group": "RW-IAI-03:topup5:exception",
+   "distractor_traps": {
+    "B": "data",
+    "C": "misread",
+    "D": "misread"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0236",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to complete the example?",
+   "correct_answer": "A",
+   "explanation": "The example must show a variety that breaks the pattern. Cayenne is the only one that did not do better under the second condition (24 against 20). The Fresno figures are accurate but follow the pattern; the other two options swap the figures.",
+   "options": [
+    "A) Cayenne averaged 24 peppers per plant in clay soil and 20 in sandy soil.",
+    "B) Fresno averaged 33 peppers per plant in clay soil and 38 in sandy soil.",
+    "C) Cayenne averaged 20 peppers per plant in clay soil and 24 in sandy soil.",
+    "D) Poblano averaged 23 peppers per plant in clay soil and 21 in sandy soil."
+   ],
+   "distractor_rationales": {
+    "B": "True according to the data, but does not address the claim.",
+    "C": "Misreads the table: the figures do not support this statement.",
+    "D": "Misreads the table: the figures do not support this statement."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Plant scientist Leila Moradi grew five pepper varieties in two kinds of soil and recorded the average number of peppers per plant. The results show that sandy soil produced more peppers per plant than clay soil for most of the varieties, but not for all of them. For example, _______\n\n| Variety | Clay soil | Sandy soil |\n| Cayenne | 24 | 20 |\n| Poblano | 21 | 23 |\n| Fresno | 33 | 38 |\n| Serrano | 10 | 13 |\n| Ancho | 22 | 25 |",
+   "clone_group": "RW-IAI-03:topup5:exception",
+   "distractor_traps": {
+    "B": "data",
+    "C": "misread",
+    "D": "misread"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0237",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to complete the example?",
+   "correct_answer": "C",
+   "explanation": "The example must show a runner that breaks the pattern. Runner 2 is the only one that did not do better under the second condition (53 against 57). The Runner 4 figures are accurate but follow the pattern; the other two options swap the figures.",
+   "options": [
+    "A) Runner 4 ran a lap in 65 seconds in the old shoes and in 62 seconds in the new shoes.",
+    "B) Runner 2 ran a lap in 57 seconds in the old shoes and in 53 seconds in the new shoes.",
+    "C) Runner 2 ran a lap in 53 seconds in the old shoes and in 57 seconds in the new shoes.",
+    "D) Runner 5 ran a lap in 56 seconds in the old shoes and in 60 seconds in the new shoes."
+   ],
+   "distractor_rationales": {
+    "A": "True according to the data, but does not address the claim.",
+    "B": "Misreads the table: the figures do not support this statement.",
+    "D": "Misreads the table: the figures do not support this statement."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Sports researcher Dmitri Volkov timed five runners on a 400-meter track in old and new shoes. The results show that the new shoes produced faster (lower) lap times than the old shoes for most of the runners, but not for all of them. For example, _______\n\n| Runner | Old shoes | New shoes |\n| Runner 5 | 60 | 56 |\n| Runner 4 | 65 | 62 |\n| Runner 1 | 66 | 63 |\n| Runner 6 | 68 | 64 |\n| Runner 2 | 53 | 57 |",
+   "clone_group": "RW-IAI-03:topup5:exception",
+   "distractor_traps": {
+    "A": "data",
+    "B": "misread",
+    "D": "misread"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0238",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to complete the example?",
+   "correct_answer": "B",
+   "explanation": "The example must show a paint that breaks the pattern. Paint R is the only one that did not do better under the second condition (790 against 720). The Paint P figures are accurate but follow the pattern; the other two options swap the figures.",
+   "options": [
+    "A) Paint P lasted 290 hours without the sealant and 340 hours with the sealant.",
+    "B) Paint R lasted 790 hours without the sealant and 720 hours with the sealant.",
+    "C) Paint R lasted 720 hours without the sealant and 790 hours with the sealant.",
+    "D) Paint S lasted 740 hours without the sealant and 640 hours with the sealant."
+   ],
+   "distractor_rationales": {
+    "A": "True according to the data, but does not address the claim.",
+    "C": "Misreads the table: the figures do not support this statement.",
+    "D": "Misreads the table: the figures do not support this statement."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Materials scientist Aiko Tanaka measured how many hours five paints lasted in a weathering test with and without a sealant. The results show that the sealant made most of the paints last longer, but not all of them. For example, _______\n\n| Paint | No sealant | Sealant |\n| Paint P | 290 | 340 |\n| Paint T | 810 | 920 |\n| Paint Q | 730 | 840 |\n| Paint R | 790 | 720 |\n| Paint S | 640 | 740 |",
+   "clone_group": "RW-IAI-03:topup5:exception",
+   "distractor_traps": {
+    "A": "data",
+    "C": "misread",
+    "D": "misread"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0239",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to complete the example?",
+   "correct_answer": "D",
+   "explanation": "The example must show a store that breaks the pattern. Store 2 is the only one that did not do better under the second condition (27 against 16). The Store 6 figures are accurate but follow the pattern; the other two options swap the figures.",
+   "options": [
+    "A) Store 6 averaged 78 thousand dollars a month before the program and 86 thousand after it.",
+    "B) Store 2 averaged 16 thousand dollars a month before the program and 27 thousand after it.",
+    "C) Store 3 averaged 42 thousand dollars a month before the program and 35 thousand after it.",
+    "D) Store 2 averaged 27 thousand dollars a month before the program and 16 thousand after it."
+   ],
+   "distractor_rationales": {
+    "A": "True according to the data, but does not address the claim.",
+    "B": "Misreads the table: the figures do not support this statement.",
+    "C": "Misreads the table: the figures do not support this statement."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Economist Nadia Haddad compared average monthly sales at five stores before and after a loyalty program began. The results show that average monthly sales rose after the program began at most of the stores, but not at all of them. For example, _______\n\n| Store | Before the program | After the program |\n| Store 6 | 78 | 86 |\n| Store 3 | 35 | 42 |\n| Store 2 | 27 | 16 |\n| Store 5 | 32 | 38 |\n| Store 4 | 59 | 61 |",
+   "clone_group": "RW-IAI-03:topup5:exception",
+   "distractor_traps": {
+    "A": "data",
+    "B": "misread",
+    "C": "misread"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI3-0240",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice most effectively uses data from the table to complete the example?",
+   "correct_answer": "B",
+   "explanation": "The example must show a species that breaks the pattern. Species E is the only one that did not do better under the second condition (53 against 60). The Species D figures are accurate but follow the pattern; the other two options swap the figures.",
+   "options": [
+    "A) Species D took 41 days to grow legs in cool water and 38 days in warm water.",
+    "B) Species E took 53 days to grow legs in cool water and 60 days in warm water.",
+    "C) Species E took 60 days to grow legs in cool water and 53 days in warm water.",
+    "D) Species A took 22 days to grow legs in cool water and 25 days in warm water."
+   ],
+   "distractor_rationales": {
+    "A": "True according to the data, but does not address the claim.",
+    "C": "Misreads the table: the figures do not support this statement.",
+    "D": "Misreads the table: the figures do not support this statement."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Biologist Hugo Ferrante raised tadpoles of five frog species in warm and cool water and recorded days until they grew legs. The results show that the tadpoles grew legs sooner in warm water than in cool water for most of the species, but not for all of them. For example, _______\n\n| Species | Cool water | Warm water |\n| Species A | 25 | 22 |\n| Species D | 41 | 38 |\n| Species F | 36 | 31 |\n| Species E | 53 | 60 |\n| Species B | 64 | 58 |",
+   "clone_group": "RW-IAI-03:topup5:exception",
+   "distractor_traps": {
+    "A": "data",
+    "C": "misread",
+    "D": "misread"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI1-0301",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-01",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best states the main idea of the text?",
+   "correct_answer": "A",
+   "explanation": "The text praises the founders for setting aside a confederacy 'too weak' for the republic and creating a Union 'founded directly upon the will of the people'.",
+   "options": [
+    "A) The founders replaced a weak union of states with a stronger one based on the will of the people.",
+    "B) The founders kept the original union of states because it served the republic well.",
+    "C) The founders tried self-government briefly before choosing a different system.",
+    "D) The love of liberty mattered more to the founders than common sense did."
+   ],
+   "distractor_rationales": {
+    "B": "Reverses a relationship stated in the text.",
+    "C": "Overstates what the text supports.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "licensed_open",
+   "copyright_declaration": "Quoted text: James A. Garfield, Inaugural Address (1881), a US government work given in 1925 or earlier, public domain (https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip). Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The following text is from James A. Garfield's inaugural address as president of the United States, given in 1881.\n\nWe can not overestimate the fervent love of liberty, the intelligent courage, and the sum of common sense with which our fathers made the great experiment of self-government. When they found, after a short trial, that the confederacy of States, was too weak to meet the necessities of a vigorous and expanding republic, they boldly set it aside, and in its stead established a National Union, founded directly upon the will of the people, endowed with full power of self-preservation and ample authority for the accomplishment of its great object.",
+   "license_source": "public-domain-us-addresses",
+   "source_text": {
+    "author": "James A. Garfield",
+    "author_died": 1881,
+    "title": "Inaugural Address",
+    "first_published": 1881,
+    "edition": "NLTK inaugural corpus",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip",
+    "excerpt": "verbatim"
+   },
+   "distractor_traps": {
+    "B": "rev",
+    "C": "ovr",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI1-0302",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best states the main idea of the text?",
+   "correct_answer": "A",
+   "explanation": "Supreme authority passes only to 'the coming generation of voters'; if they are ignorant or corrupt, 'the fall of the Republic will be certain'.",
+   "options": [
+    "A) The republic's survival depends on whether the next generation of voters is wise and honest.",
+    "B) Voters have less power than the constitutions they create and change.",
+    "C) The current generation of voters has been corrupted by vice and ignorance.",
+    "D) Constitutions should be changed only by the next generation of voters."
+   ],
+   "distractor_rationales": {
+    "B": "Reverses a relationship stated in the text.",
+    "C": "Not supported by anything stated in the text.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "licensed_open",
+   "copyright_declaration": "Quoted text: James A. Garfield, Inaugural Address (1881), a US government work given in 1925 or earlier, public domain (https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip). Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The following text is from James A. Garfield's inaugural address as president of the United States, given in 1881.\n\nThe voters of the Union, who make and unmake constitutions, and upon whose will hang the destinies of our governments, can transmit their supreme authority to no successors save the coming generation of voters, who are the sole heirs of sovereign power. If that generation comes to its inheritance blinded by ignorance and corrupted by vice, the fall of the Republic will be certain and remediless.",
+   "license_source": "public-domain-us-addresses",
+   "source_text": {
+    "author": "James A. Garfield",
+    "author_died": 1881,
+    "title": "Inaugural Address",
+    "first_published": 1881,
+    "edition": "NLTK inaugural corpus",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip",
+    "excerpt": "verbatim"
+   },
+   "distractor_traps": {
+    "B": "rev",
+    "C": "unsup",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI1-0303",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-01",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best states the main idea of the text?",
+   "correct_answer": "D",
+   "explanation": "The 'most important problem' is 'not to secure new advantages but to maintain those which we already possess', and the system 'need[s] constant effort'.",
+   "options": [
+    "A) The nation's chief task is to gain advantages it does not yet have.",
+    "B) The nation's system of government no longer needs much protection.",
+    "C) The nation should give its states more power than the national government.",
+    "D) The nation's chief task is to protect the system of government it already has."
+   ],
+   "distractor_rationales": {
+    "A": "Reverses a relationship stated in the text.",
+    "B": "Means the opposite of what the context requires.",
+    "C": "Not supported by anything stated in the text."
+   },
+   "provenance": "licensed_open",
+   "copyright_declaration": "Quoted text: Calvin Coolidge, Inaugural Address (1925), a US government work given in 1925 or earlier, public domain (https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip). Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The following text is from Calvin Coolidge's inaugural address as president of the United States, given in 1925.\n\nWe are not without our problems, but our most important problem is not to secure new advantages but to maintain those which we already possess. Our system of government made up of three separate and independent departments, our divided sovereignty composed of Nation and State, the matchless wisdom that is enshrined in our Constitution, all these need constant effort and tireless vigilance for their protection and support.",
+   "license_source": "public-domain-us-addresses",
+   "source_text": {
+    "author": "Calvin Coolidge",
+    "author_died": 1933,
+    "title": "Inaugural Address",
+    "first_published": 1925,
+    "edition": "NLTK inaugural corpus",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip",
+    "excerpt": "verbatim"
+   },
+   "distractor_traps": {
+    "A": "rev",
+    "B": "opp",
+    "C": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI1-0304",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best states the main idea of the text?",
+   "correct_answer": "A",
+   "explanation": "The speaker says the nation will 'square every process of our national life again with the standards' set 'at the beginning': 'a work of restoration'.",
+   "options": [
+    "A) The nation has decided to bring its life back in line with its founding ideals.",
+    "B) The nation should set new standards to replace those of its founders.",
+    "C) The nation has never lived up to any of its original standards.",
+    "D) The nation must act quickly before it has time for second thoughts."
+   ],
+   "distractor_rationales": {
+    "B": "Reverses a relationship stated in the text.",
+    "C": "Overstates what the text supports.",
+    "D": "Means the opposite of what the context requires."
+   },
+   "provenance": "licensed_open",
+   "copyright_declaration": "Quoted text: Woodrow Wilson, First Inaugural Address (1913), a US government work given in 1925 or earlier, public domain (https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip). Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The following text is from Woodrow Wilson's first inaugural address as president of the United States, given in 1913.\n\nWe have come now to the sober second thought. The scales of heedlessness have fallen from our eyes. We have made up our minds to square every process of our national life again with the standards we so proudly set up at the beginning and have always carried at our hearts. Our work is a work of restoration.",
+   "license_source": "public-domain-us-addresses",
+   "source_text": {
+    "author": "Woodrow Wilson",
+    "author_died": 1924,
+    "title": "First Inaugural Address",
+    "first_published": 1913,
+    "edition": "NLTK inaugural corpus",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip",
+    "excerpt": "verbatim"
+   },
+   "distractor_traps": {
+    "B": "rev",
+    "C": "ovr",
+    "D": "opp"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI1-0305",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-01",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best states the main idea of the text?",
+   "correct_answer": "A",
+   "explanation": "The ceremony 'adds little' to his 'solemn sense of responsibility', and nothing is needed to strengthen his 'resolution' to promote the people's 'welfare'.",
+   "options": [
+    "A) The speaker feels a deep duty to the people and is resolved to work for their good.",
+    "B) The speaker thinks the ceremony matters more than the duties that follow it.",
+    "C) The speaker doubts that he has the ability to serve the people well.",
+    "D) The speaker expects that some groups of people will be harmed by his acts."
+   ],
+   "distractor_rationales": {
+    "B": "Reverses a relationship stated in the text.",
+    "C": "Overstates what the text supports.",
+    "D": "Not supported by anything stated in the text."
+   },
+   "provenance": "licensed_open",
+   "copyright_declaration": "Quoted text: Grover Cleveland, First Inaugural Address (1885), a US government work given in 1925 or earlier, public domain (https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip). Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The following text is from Grover Cleveland's first inaugural address as president of the United States, given in 1885.\n\nThis impressive ceremony adds little to the solemn sense of responsibility with which I contemplate the duty I owe to all the people of the land. Nothing can relieve me from anxiety lest by any act of mine their interests may suffer, and nothing is needed to strengthen my resolution to engage every faculty and effort in the promotion of their welfare.",
+   "license_source": "public-domain-us-addresses",
+   "source_text": {
+    "author": "Grover Cleveland",
+    "author_died": 1908,
+    "title": "First Inaugural Address",
+    "first_published": 1885,
+    "edition": "NLTK inaugural corpus",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip",
+    "excerpt": "verbatim"
+   },
+   "distractor_traps": {
+    "B": "rev",
+    "C": "ovr",
+    "D": "unsup"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI1-0306",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best states the main idea of the text?",
+   "correct_answer": "C",
+   "explanation": "The choice was made 'amid the din of party strife', yet it 'demonstrated anew the strength and safety of a government by the people'.",
+   "options": [
+    "A) The election was decided quietly, without much conflict between parties.",
+    "B) The democratic principle has needed more defense each year than before.",
+    "C) A bitter election still proved that government by the people works.",
+    "D) Party strife has weakened the people's trust in government by the people."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "B": "Reverses a relationship stated in the text.",
+    "D": "Reverses a relationship stated in the text."
+   },
+   "provenance": "licensed_open",
+   "copyright_declaration": "Quoted text: Grover Cleveland, First Inaugural Address (1885), a US government work given in 1925 or earlier, public domain (https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip). Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The following text is from Grover Cleveland's first inaugural address as president of the United States, given in 1885.\n\nAmid the din of party strife the people's choice was made, but its attendant circumstances have demonstrated anew the strength and safety of a government by the people. In each succeeding year it more clearly appears that our democratic principle needs no apology, and that in its fearless and faithful application is to be found the surest guaranty of good government.",
+   "license_source": "public-domain-us-addresses",
+   "source_text": {
+    "author": "Grover Cleveland",
+    "author_died": 1908,
+    "title": "First Inaugural Address",
+    "first_published": 1885,
+    "edition": "NLTK inaugural corpus",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip",
+    "excerpt": "verbatim"
+   },
+   "distractor_traps": {
+    "A": "opp",
+    "B": "rev",
+    "D": "rev"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI1-0307",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which choice best states the main idea of the text?",
+   "correct_answer": "D",
+   "explanation": "The speaker asks listeners to 'renew the pledge of our devotion to the Constitution', which has 'borne the hopes' of the people through prosperity, peace, foreign conflict and domestic strife.",
+   "options": [
+    "A) The Constitution was written to guide the nation only through times of peace.",
+    "B) The founders' prayers matter more than the Constitution they wrote.",
+    "C) The Constitution has not yet been tested by foreign or domestic conflict.",
+    "D) The Constitution has guided the people through good and bad times alike."
+   ],
+   "distractor_rationales": {
+    "A": "Too broad or too narrow for the text.",
+    "B": "Not supported by anything stated in the text.",
+    "C": "Means the opposite of what the context requires."
+   },
+   "provenance": "licensed_open",
+   "copyright_declaration": "Quoted text: Grover Cleveland, First Inaugural Address (1885), a US government work given in 1925 or earlier, public domain (https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip). Claim, stem, other options and explanation are original Examutor writing. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "The following text is from Grover Cleveland's first inaugural address as president of the United States, given in 1885.\n\nOn this auspicious occasion we may well renew the pledge of our devotion to the Constitution, which, launched by the founders of the Republic and consecrated by their prayers and patriotic devotion, has for almost a century borne the hopes and the aspirations of a great people through prosperity and peace and through the shock of foreign conflicts and the perils of domestic strife and vicissitudes.",
+   "license_source": "public-domain-us-addresses",
+   "source_text": {
+    "author": "Grover Cleveland",
+    "author_died": 1908,
+    "title": "First Inaugural Address",
+    "first_published": 1885,
+    "edition": "NLTK inaugural corpus",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip",
+    "excerpt": "verbatim"
+   },
+   "distractor_traps": {
+    "A": "scope",
+    "B": "unsup",
+    "C": "opp"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0301",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Dunn's hypothesis?",
+   "correct_answer": "D",
+   "explanation": "Birds learning to avoid the spots after a bad experience shows the spots act as a warning.",
+   "options": [
+    "A) Tarlo newts with larger orange spots tend to be older than newts with smaller spots.",
+    "B) Birds attacked clay models with orange spots and plain clay models at about the same rate.",
+    "C) Tarlo newts spend most of the day hidden under logs and stones.",
+    "D) Birds that had eaten a Tarlo newt later avoided spotted clay models but attacked plain ones."
+   ],
+   "distractor_rationales": {
+    "A": "Not connected to the text or the question.",
+    "B": "Means the opposite of what the context requires.",
+    "C": "A true detail from the text, but not what the question asks for."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Ecologist Rhea Dunn hypothesizes that the bright orange spots on the Tarlo newt warn birds that the newt is poisonous.",
+   "distractor_traps": {
+    "A": "irr",
+    "B": "opp",
+    "C": "det"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0302",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly weaken Wade's argument?",
+   "correct_answer": "D",
+   "explanation": "A decline that began before the highway existed cannot be explained mainly by the highway.",
+   "options": [
+    "A) Several shops in Ferris closed within two years after the highway opened.",
+    "B) The highway was built mainly to carry goods from mines in the hills.",
+    "C) Ferris was founded about fifty years before the highway was built.",
+    "D) Ferris's population had already fallen by a third before the highway was planned."
+   ],
+   "distractor_rationales": {
+    "A": "Means the opposite of what the context requires.",
+    "B": "Not connected to the text or the question.",
+    "C": "Not connected to the text or the question."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Historian Juno Wade argues that the town of Ferris declined in the 1890s mainly because a new highway bypassed it.",
+   "distractor_traps": {
+    "A": "opp",
+    "B": "irr",
+    "C": "irr"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0303",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Arno's claim?",
+   "correct_answer": "B",
+   "explanation": "A higher finishing rate with a visible bar supports the claim.",
+   "options": [
+    "A) In a follow-up survey, most users said they preferred blue progress bars to green ones of the same size.",
+    "B) Users who saw a progress bar finished an online survey 30 percent more often than users who saw no bar.",
+    "C) Users who saw a progress bar rated the survey as slightly more difficult than users who did not see one.",
+    "D) Users who saw a progress bar and users who saw no bar finished the online survey at almost exactly the same rate."
+   ],
+   "distractor_rationales": {
+    "A": "Not connected to the text or the question.",
+    "C": "Not connected to the text or the question.",
+    "D": "Means the opposite of what the context requires."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Psychologist Lev Arno claims that people are more likely to finish a task when they can see a progress bar.",
+   "distractor_traps": {
+    "A": "irr",
+    "C": "irr",
+    "D": "opp"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0304",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Fenn's hypothesis?",
+   "correct_answer": "C",
+   "explanation": "Blocking wind alone, with rain unchanged, made the plants taller, which isolates wind as the cause.",
+   "options": [
+    "A) Cliff daisies on the north face of Mount Brin grow, on average, about twice as tall as those on the south face.",
+    "B) Weather records show that the north face of Mount Brin receives somewhat more rain each year than the south face.",
+    "C) With rainfall unchanged, south-face daisies grew as tall as northern ones once windbreaks were built.",
+    "D) Cliff daisies on both faces of the mountain grew taller when they were watered more often, whatever the wind."
+   ],
+   "distractor_rationales": {
+    "A": "A true detail from the text, but not what the question asks for.",
+    "B": "Not supported by anything stated in the text.",
+    "D": "Means the opposite of what the context requires."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Botanist Oriel Fenn hypothesizes that the cliff daisy grows taller on the north face of Mount Brin because the north face receives less wind, not because it receives more rain.",
+   "distractor_traps": {
+    "A": "det",
+    "B": "unsup",
+    "D": "opp"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0305",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Velde's argument?",
+   "correct_answer": "B",
+   "explanation": "A rise only near the market links the increase to the market.",
+   "options": [
+    "A) Most of the vendors who sell at the market live on farms outside the town and drive in early each morning.",
+    "B) Sales rose 15 percent at shops within a block of the market but did not change at shops farther away.",
+    "C) Sales at shops near the market and at shops across town changed by about the same amount after it opened.",
+    "D) The market is open only on Saturdays, from early morning until shortly after lunchtime, in the main square."
+   ],
+   "distractor_rationales": {
+    "A": "Not connected to the text or the question.",
+    "C": "Means the opposite of what the context requires.",
+    "D": "A true detail from the text, but not what the question asks for."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Economist Tara Velde argues that the town's new farmers' market increased sales at nearby shops.",
+   "distractor_traps": {
+    "A": "irr",
+    "C": "opp",
+    "D": "det"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0306",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Moro's claim?",
+   "correct_answer": "B",
+   "explanation": "Other birds reacting to the call by hiding shows it works as a warning.",
+   "options": [
+    "A) Grey jays make their shrill calls far more often in spring, when they nest, than they do in autumn.",
+    "B) When recordings of the calls were played, small birds nearby stopped feeding and hid in bushes.",
+    "C) Grey jays often make the same shrill calls when there are no hawks or other predators anywhere nearby.",
+    "D) Hawks in the area hunt grey jays less often than they hunt smaller birds such as finches and sparrows."
+   ],
+   "distractor_rationales": {
+    "A": "Not connected to the text or the question.",
+    "C": "Means the opposite of what the context requires.",
+    "D": "Not connected to the text or the question."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Zoologist Kai Moro claims that the shrill calls of grey jays warn other birds of nearby hawks.",
+   "distractor_traps": {
+    "A": "irr",
+    "C": "opp",
+    "D": "irr"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0307",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Esk's argument?",
+   "correct_answer": "D",
+   "explanation": "With parents held equal, children without older siblings used less dialect, pointing to siblings as the source.",
+   "options": [
+    "A) Parents in Orlo use the local dialect at home more often than they use it at work or in shops in town.",
+    "B) Children in Orlo who have older siblings and children with no siblings used the dialect equally often.",
+    "C) The Orlo dialect has hundreds of words for farming and weather that are not found in the national language.",
+    "D) With parents using the dialect equally, only children used fewer dialect words than children with older siblings."
+   ],
+   "distractor_rationales": {
+    "A": "Not connected to the text or the question.",
+    "B": "Means the opposite of what the context requires.",
+    "C": "Not connected to the text or the question."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Linguist Mara Esk argues that children in the village of Orlo learn the local dialect mainly from older siblings rather than from parents.",
+   "distractor_traps": {
+    "A": "irr",
+    "B": "opp",
+    "C": "irr"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0308",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Lindt's claim?",
+   "correct_answer": "B",
+   "explanation": "Less standing water after rain supports the flood-reduction claim.",
+   "options": [
+    "A) The new paving stones cost about a third more to buy and lay than the ordinary asphalt that most streets use.",
+    "B) After heavy rain, streets paved with the new stones had far less standing water than streets with ordinary asphalt.",
+    "C) The new stones come in several colors, so towns can use them to mark bike lanes and crossings on streets.",
+    "D) Streets paved with the new stones flooded as often after heavy rain as nearby streets paved with asphalt."
+   ],
+   "distractor_rationales": {
+    "A": "Not connected to the text or the question.",
+    "C": "Not connected to the text or the question.",
+    "D": "Means the opposite of what the context requires."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Engineer Bo Lindt claims that the new paving stones reduce flooding by letting rainwater soak into the ground.",
+   "distractor_traps": {
+    "A": "irr",
+    "C": "irr",
+    "D": "opp"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0309",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Coll's hypothesis?",
+   "correct_answer": "D",
+   "explanation": "More walking after parks opened supports a link between parks and walking.",
+   "options": [
+    "A) Residents of Darn walk more in summer than in winter, whether or not they live near one of the city's parks.",
+    "B) The newest parks in Darn are larger than its older parks, and most of them include sports fields and ponds.",
+    "C) Residents walked about the same number of minutes each week whether or not a new park opened near their homes.",
+    "D) Residents of neighborhoods where new parks opened walked about 20 minutes more per week afterward."
+   ],
+   "distractor_rationales": {
+    "A": "Not connected to the text or the question.",
+    "B": "Not connected to the text or the question.",
+    "C": "Means the opposite of what the context requires."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Sociologist Ivy Coll hypothesizes that residents of the city of Darn walk more when their neighborhood has more parks.",
+   "distractor_traps": {
+    "A": "irr",
+    "B": "irr",
+    "C": "opp"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0310",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Talo's claim?",
+   "correct_answer": "B",
+   "explanation": "A wall that follows the river and is lowest on high ground fits flood control, not defense.",
+   "options": [
+    "A) The wall was built from stone quarried in the hills nearby and carried to the site by river boat.",
+    "B) The wall runs only along the riverbank and is lowest where the ground is highest.",
+    "C) Dozens of arrowheads have been found lodged in the outer face of the wall, facing away from the town.",
+    "D) The wall is about 2 meters tall along most of its length, though parts of it have since collapsed."
+   ],
+   "distractor_rationales": {
+    "A": "Not connected to the text or the question.",
+    "C": "Means the opposite of what the context requires.",
+    "D": "A true detail from the text, but not what the question asks for."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Archaeologist Ren Talo claims that a stone wall at the site of Bast was built to control floods, not for defense.",
+   "distractor_traps": {
+    "A": "irr",
+    "C": "opp",
+    "D": "det"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0311",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Vo's hypothesis?",
+   "correct_answer": "C",
+   "explanation": "Eating less after drinking water supports the hypothesis.",
+   "options": [
+    "A) When asked afterward, most participants said that they preferred cold water to water at room temperature.",
+    "B) Participants given water before lunch ate about the same number of calories as participants given none.",
+    "C) Participants who drank water before lunch ate about 13 percent fewer calories than those who did not.",
+    "D) Most participants said that they usually drink a glass of water with their meals at home as well."
+   ],
+   "distractor_rationales": {
+    "A": "Not connected to the text or the question.",
+    "B": "Means the opposite of what the context requires.",
+    "D": "Not connected to the text or the question."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Nutritionist Ada Vo hypothesizes that drinking water before meals leads people to eat less.",
+   "distractor_traps": {
+    "A": "irr",
+    "B": "opp",
+    "D": "irr"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0312",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly weaken Rhee's argument?",
+   "correct_answer": "A",
+   "explanation": "Regrowth without wolves suggests that fewer deer, not fear of wolves, could explain it.",
+   "options": [
+    "A) Willows also grew back in a nearby valley with no wolves, after a harsh winter cut the deer population there.",
+    "B) After the wolves returned, deer in Kell Valley spent much less of their time grazing near the riverbanks.",
+    "C) Kell Valley's willows are found mostly along its riverbanks, where the soil stays wet through the summer.",
+    "D) The wolves that returned to Kell Valley mainly hunt elk and hares rather than the valley's deer."
+   ],
+   "distractor_rationales": {
+    "B": "Means the opposite of what the context requires.",
+    "C": "A true detail from the text, but not what the question asks for.",
+    "D": "Not connected to the text or the question."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Ecologist Tam Rhee argues that wolves returning to Kell Valley caused willow trees there to grow back, by scaring deer away from riverbanks.",
+   "distractor_traps": {
+    "B": "opp",
+    "C": "det",
+    "D": "irr"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0313",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Graf's claim?",
+   "correct_answer": "C",
+   "explanation": "Cooler rooms under white roofs support the claim.",
+   "options": [
+    "A) White roofs must be cleaned more often than dark roofs, because dirt makes them less bright over time.",
+    "B) On hot days, rooms under white roofs were just as warm as identical rooms under dark roofs.",
+    "C) On hot days, rooms under white roofs were about 3 degrees Celsius cooler than identical rooms under dark roofs.",
+    "D) White roofs are much more common in towns with hot, dry summers than in towns with cool summers."
+   ],
+   "distractor_rationales": {
+    "A": "Not connected to the text or the question.",
+    "B": "Means the opposite of what the context requires.",
+    "D": "Not connected to the text or the question."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Engineer Nia Graf claims that a white roof keeps a building cooler in summer than a dark roof does.",
+   "distractor_traps": {
+    "A": "irr",
+    "B": "opp",
+    "D": "irr"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0314",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Bern's argument?",
+   "correct_answer": "B",
+   "explanation": "Easy vocal ranges and village performances fit songs meant for amateurs.",
+   "options": [
+    "A) Mars's songs were printed by a small publisher that sold most of its music to schools and churches.",
+    "B) Mars's songs stay within a narrow vocal range and her letters describe them being sung in village choirs.",
+    "C) Many of Mars's songs require a vocal range so wide that only trained opera singers could perform them.",
+    "D) Mars wrote more songs than any other composer in her region during the years she was working."
+   ],
+   "distractor_rationales": {
+    "A": "Not connected to the text or the question.",
+    "C": "Means the opposite of what the context requires.",
+    "D": "Not connected to the text or the question."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Musicologist Cy Bern argues that the composer Odile Mars wrote her songs for amateur singers, not professionals.",
+   "distractor_traps": {
+    "A": "irr",
+    "C": "opp",
+    "D": "irr"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0315",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Pratt's claim?",
+   "correct_answer": "D",
+   "explanation": "Warming concentrated in the paved center, with little in the countryside, points to paving rather than regional change.",
+   "options": [
+    "A) Most of the streets and squares in Hesk's town center were paved during the 1960s.",
+    "B) Over the same decades, rural areas around Hesk warmed by as much as the paved town center did.",
+    "C) Most of Hesk's residents live and work within the town center rather than in the countryside.",
+    "D) Over the same decades, rural areas around Hesk warmed far less than the paved town center did."
+   ],
+   "distractor_rationales": {
+    "A": "A true detail from the text, but not what the question asks for.",
+    "B": "Means the opposite of what the context requires.",
+    "C": "Not connected to the text or the question."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Climatologist Lio Pratt claims that the town of Hesk has become warmer mainly because of the paving of its center, not because of regional warming.",
+   "distractor_traps": {
+    "A": "det",
+    "B": "opp",
+    "C": "irr"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0316",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Keen's claim?",
+   "correct_answer": "C",
+   "explanation": "Less soreness after the routine supports the claim.",
+   "options": [
+    "A) The routine takes about ten minutes to complete.",
+    "B) Runners preferred doing the routine in the morning.",
+    "C) Runners who did the routine were less sore the next day than runners who did not stretch.",
+    "D) Runners who did the routine were just as sore the next day as those who did not."
+   ],
+   "distractor_rationales": {
+    "A": "A true detail from the text, but not what the question asks for.",
+    "B": "Not connected to the text or the question.",
+    "D": "Means the opposite of what the context requires."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Physiologist Ora Keen claims that her new stretching routine reduces muscle soreness after running.",
+   "distractor_traps": {
+    "A": "det",
+    "B": "irr",
+    "D": "opp"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0317",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Hale's hypothesis?",
+   "correct_answer": "D",
+   "explanation": "Females favoring long tails that signal health supports the hypothesis.",
+   "options": [
+    "A) Vira finches live in dry grasslands, where they nest in low bushes and feed on grass seeds.",
+    "B) Female Vira finches paired with short-tailed and long-tailed males about equally often.",
+    "C) Male Vira finches grow their longest tails in their third year, after which the tails shorten.",
+    "D) Females paired more often with long-tailed males, and long-tailed males carried fewer parasites."
+   ],
+   "distractor_rationales": {
+    "A": "Not connected to the text or the question.",
+    "B": "Means the opposite of what the context requires.",
+    "C": "A true detail from the text, but not what the question asks for."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Biologist Dex Hale hypothesizes that the long tails of the Vira finch help females choose healthy mates.",
+   "distractor_traps": {
+    "A": "irr",
+    "B": "opp",
+    "C": "det"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0318",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Lund's claim?",
+   "correct_answer": "D",
+   "explanation": "If leaving was the same with or without the tax, the tax does not explain it, which supports the harvest explanation.",
+   "options": [
+    "A) The new tax was passed in 1839, a year before the harvest failed across the region.",
+    "B) Records show that most of the families who left Wern moved to the nearest city to find work.",
+    "C) Families left in large numbers from villages that paid the new tax but rarely from villages that did not.",
+    "D) Families left at the same rate from villages that paid the new tax as from neighboring villages that were exempt."
+   ],
+   "distractor_rationales": {
+    "A": "A true detail from the text, but not what the question asks for.",
+    "B": "Not connected to the text or the question.",
+    "C": "Means the opposite of what the context requires."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Historian Pia Lund claims that the 1840 harvest failure, not a new tax, caused most families to leave the village of Wern.",
+   "distractor_traps": {
+    "A": "det",
+    "B": "irr",
+    "C": "opp"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0319",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Ray's argument?",
+   "correct_answer": "A",
+   "explanation": "Faster setting with salt, all else equal, supports the argument.",
+   "options": [
+    "A) Under identical conditions, glue with salt set in 12 minutes and the same glue without salt in 20.",
+    "B) Glue with salt added dries to a slightly darker color than the same glue without salt.",
+    "C) Ray's glue holds pieces of wood together more strongly than it holds pieces of metal together.",
+    "D) Glue with salt and the same glue without salt took the same number of minutes to set."
+   ],
+   "distractor_rationales": {
+    "B": "Not connected to the text or the question.",
+    "C": "Not connected to the text or the question.",
+    "D": "Means the opposite of what the context requires."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Chemist Fen Ray argues that adding a small amount of salt makes her glue set faster.",
+   "distractor_traps": {
+    "B": "irr",
+    "C": "irr",
+    "D": "opp"
+   }
+  },
+  {
+   "question_id": "EX-RW-IAI2-0320",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Information and Ideas",
+   "skill_id": "RW-IAI-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which finding, if true, would most directly support Morr's claim?",
+   "correct_answer": "A",
+   "explanation": "An older eastern position shows the river has moved west.",
+   "options": [
+    "A) Maps drawn in 1920 show the river about 200 meters east of where it flows today.",
+    "B) The river floods its banks in most years in early spring, when snow melts in the hills.",
+    "C) Maps drawn in 1920 show the river flowing in almost exactly the same place as it does today.",
+    "D) The river is about 40 meters wide at the town, and about twice that at its mouth."
+   ],
+   "distractor_rationales": {
+    "B": "Not connected to the text or the question.",
+    "C": "Means the opposite of what the context requires.",
+    "D": "Not connected to the text or the question."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "Geographer Ida Morr claims that the river has moved west over the past century.",
+   "distractor_traps": {
+    "B": "irr",
+    "C": "opp",
+    "D": "irr"
+   }
   }
  ]
 }

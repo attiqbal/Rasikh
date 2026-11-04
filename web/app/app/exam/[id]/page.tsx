@@ -1,9 +1,10 @@
 "use client";
 
 import { use, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Bookmark, CalculatorIcon, Eye, EyeOff, WifiOff } from "lucide-react";
+import { Bookmark, CalculatorIcon, Eye, EyeOff, LogOut, WifiOff } from "lucide-react";
 import { ApiError, get, post, type ExamQuestion, type ExamState } from "@/lib/api";
 import { enqueue, flush, readQueue } from "@/lib/outbox";
+import { AskExaminer } from "@/components/exam/ask-examiner";
 import { Calculator } from "@/components/exam/calculator";
 import { Choices, QuestionBody, SprInput } from "@/components/question-view";
 import { Button, ErrorNote } from "@/components/ui";
@@ -80,11 +81,12 @@ export default function ExamRun({ params }: { params: Promise<{ id: string }> })
 
   if (error && !state) return <ErrorNote message={error} />;
   if (!state) return <p className="p-6">Loading…</p>;
+  if (state.status === "abandoned") return <Ended state={state} />;
   if (state.status === "break") {
     return <Break state={state} serverNow={serverNow} onChange={setState} id={id} />;
   }
   if (state.status === "interrupted") {
-    return <p className="p-6">This exam was restarted. <a className="underline" href="/app">Back home</a></p>;
+    return <p className="p-6">This exam was restarted. <a className="underline" href="/app/exam">Back to mocks</a></p>;
   }
   if (!state.module) return <p className="p-6">Loading…</p>;
   return (
@@ -131,6 +133,8 @@ function Break({ state, serverNow, onChange, id }: { state: ExamState; serverNow
           On the real SAT nobody can end the scheduled break early. This is practice mode.
         </p>
       )}
+      <LeaveButton id={id} onState={onChange} />
+      <AskExaminer examId={id} mock={mock} />
     </main>
   );
 }
@@ -208,12 +212,14 @@ function Module({ id, state, serverNow, online, pending, onState, onQueued }: {
 
   return (
     <div className="flex min-h-dvh flex-col bg-background text-foreground">
-      <header className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-border bg-card px-3 py-2">
-        <div>
+      {/* Wraps to two rows on a narrow phone so the title never sits under the buttons. */}
+      <header className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-b border-border bg-card px-3 py-2">
+        <div className="min-w-0 flex-1 basis-48">
           <p className="text-sm font-semibold">{NAMES[mod.section]}, Module {mod.module_no}</p>
           <p className="text-xs text-muted-foreground">{state.label}</p>
         </div>
-        <div className="flex items-center gap-1">
+        <div className="ml-auto flex shrink-0 items-center gap-1">
+          <AskExaminer examId={id} mock={state.mode === "mock"} compact />
           {!online && <span className="flex items-center gap-1 text-sm text-warning"><WifiOff aria-hidden className="size-4" />Offline{pending ? `: ${pending} saved here` : ""}</span>}
           <button onClick={() => setHideTimer(!hideTimer)} aria-label={hideTimer ? "Show timer" : "Hide timer"} className="grid min-h-11 min-w-11 place-items-center">
             {hideTimer && !alert5 ? <Eye aria-hidden /> : <EyeOff aria-hidden />}
@@ -223,6 +229,7 @@ function Module({ id, state, serverNow, online, pending, onState, onQueued }: {
               {clock(left)}
             </span>
           )}
+          <LeaveButton id={id} onState={onState} compact />
           {mod.section === "math" && (
             <button onClick={() => setCalc(!calc)} aria-label="Calculator" aria-pressed={calc} className="grid min-h-11 min-w-11 place-items-center">
               <CalculatorIcon aria-hidden />
@@ -251,6 +258,7 @@ function Module({ id, state, serverNow, online, pending, onState, onQueued }: {
             {q.question.answer_type === "multiple_choice" ? (
               <Choices
                 options={q.question.options ?? []}
+                math={q.question.section === "math"}
                 value={q.answer}
                 eliminated={q.eliminated}
                 onPick={(l) => change({ answer: l })}
@@ -306,6 +314,104 @@ function Module({ id, state, serverNow, online, pending, onState, onQueued }: {
         Connection trouble? Start this mock again
       </button>
     </div>
+  );
+}
+
+/** Leave the test: either for now (the server clock keeps running) or for good. */
+function LeaveButton({ id, onState, compact = false }: { id: string; onState: (s: ExamState) => void; compact?: boolean }) {
+  const [open, setOpen] = useState(false);
+  const [step, setStep] = useState<"choose" | "end">("choose");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const d = dialog.current;
+    if (!d) return;
+    if (open && !d.open) d.showModal();
+    if (!open && d.open) d.close();
+  }, [open]);
+  const close = () => {
+    setOpen(false);
+    setStep("choose");
+    setError(null);
+  };
+  async function leaveForNow() {
+    setBusy(true);
+    await flush(id); // answers still waiting in this browser go to the server first
+    window.location.href = "/app/exam";
+  }
+  async function endTest() {
+    setBusy(true);
+    setError(null);
+    await flush(id);
+    try {
+      onState(await post<ExamState>(`/exams/${id}/abandon`));
+      close();
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message : "Could not end the test. Check your connection.");
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <>
+      <button
+        onClick={() => setOpen(true)}
+        className={compact ? "flex min-h-11 items-center gap-1 rounded-md px-2 text-sm font-semibold" : "mx-auto min-h-11 text-sm underline"}
+        aria-haspopup="dialog"
+        aria-label="Leave the test"
+      >
+        {compact && <LogOut aria-hidden className="size-4" />}
+        {compact ? <span className="hidden min-[420px]:inline">Leave</span> : "Leave the test"}
+      </button>
+      <dialog
+        ref={dialog}
+        onClose={close}
+        aria-labelledby="leave-title"
+        className="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-md border border-border bg-card p-5 text-left text-foreground backdrop:bg-black/60"
+      >
+        {step === "choose" ? (
+          <div className="flex flex-col gap-3">
+            <h2 id="leave-title" className="text-xl font-bold">Leave the test?</h2>
+            <p>
+              <strong>Leave for now:</strong> your answers are saved and you can come back from your home screen.
+              The timer keeps running while you are away, just like on test day, so come back before it runs out.
+            </p>
+            <p>
+              <strong>End the test:</strong> stop for good. This attempt will not be scored and will not count
+              toward your progress. You can start a new mock any time.
+            </p>
+            <ErrorNote message={error} />
+            <Button onClick={leaveForNow} disabled={busy}>Leave for now</Button>
+            <Button variant="danger" onClick={() => setStep("end")} disabled={busy}>End the test</Button>
+            <Button variant="ghost" onClick={close} disabled={busy}>Keep going</Button>
+          </div>
+        ) : (
+          <div className="flex flex-col gap-3">
+            <h2 id="leave-title" className="text-xl font-bold">End the test for good?</h2>
+            <p>You will not be able to come back to it, and it will not get a score.</p>
+            <ErrorNote message={error} />
+            <Button variant="danger" onClick={endTest} disabled={busy}>Yes, end the test</Button>
+            <Button variant="ghost" onClick={() => setStep("choose")} disabled={busy}>Go back</Button>
+          </div>
+        )}
+      </dialog>
+    </>
+  );
+}
+
+function Ended({ state }: { state: ExamState }) {
+  return (
+    <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-4 px-4 text-center">
+      <h1 className="text-2xl font-bold">Test ended</h1>
+      <p>
+        You answered {state.answered ?? 0} question{state.answered === 1 ? "" : "s"} before you left. This attempt
+        was not scored and does not count toward your progress.
+      </p>
+      <a href="/app/exam" className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 font-semibold text-primary-foreground">
+        Back to mocks
+      </a>
+    </main>
   );
 }
 

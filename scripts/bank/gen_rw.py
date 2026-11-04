@@ -40,6 +40,11 @@ import rw_topup_iai1  # noqa: E402
 import rw_topup_iai2  # noqa: E402
 import rw_topup_iai4  # noqa: E402
 import rw_topup_hard  # noqa: E402
+import rw_topup_eoi1  # noqa: E402
+import rw_topup_iai3  # noqa: E402
+import rw_topup_b8  # noqa: E402
+import rw_topup_sec  # noqa: E402
+import rw_topup_speech  # noqa: E402
 import rw_transitions  # noqa: E402
 from common import ROOT, apply_approvals, apply_versions, write_batch  # noqa: E402
 
@@ -79,6 +84,13 @@ def build() -> dict[str, list[dict]]:
         rw_topup_iai1.literary(), rw_topup_iai1.informational(), rw_topup_iai4.build(),
         # coverage top-up batch 4 (2026-11-03): hard words in context and conventions
         rw_topup_hard.words(), rw_topup_hard.boundaries(), rw_topup_hard.form(),
+        # coverage top-up batch 5 (2026-11-03): harder quantitative evidence and transitions
+        rw_topup_iai3.build(), rw_topup_eoi1.build(),
+        # coverage top-up batch 7 (2026-11-03): public-domain presidential addresses; conventions second pass
+        rw_topup_speech.build_cas1(), rw_topup_speech.build_cas2(), rw_topup_speech.build_iai1(),
+        rw_topup_sec.boundaries(), rw_topup_sec.form(),
+        # coverage top-up batch 8 (2026-11-03): synthesis, textual evidence, text structure
+        rw_topup_b8.synthesis(), rw_topup_b8.findings(), rw_topup_b8.structure(),
     ]
     out: dict[str, list[dict]] = {d: [] for d in FILES}
     for items in parts:

@@ -17,6 +17,7 @@ import math_hard as H  # noqa: E402
 import math_figures as FG  # noqa: E402
 import math_hard2 as H2  # noqa: E402
 import math_psd as P  # noqa: E402
+import math_topup6 as T6  # noqa: E402
 from common import ROOT, Maker, apply_approvals, apply_math_traps, apply_versions, write_batch  # noqa: E402
 
 PLAN = [
@@ -41,6 +42,10 @@ PLAN = [
     ("MATH-PSD-02", "M-PSD02F", FG.FIGURES["MATH-PSD-02"], 6), ("MATH-PSD-03", "M-PSD03F", FG.FIGURES["MATH-PSD-03"], 10),
     ("MATH-PSD-04", "M-PSD04F", FG.FIGURES["MATH-PSD-04"], 8), ("MATH-GEO-02", "M-GEO02F", FG.FIGURES["MATH-GEO-02"], 8),
     ("MATH-GEO-03", "M-GEO03F", FG.FIGURES["MATH-GEO-03"], 15), ("MATH-ADV-03", "M-ADV03F", FG.FIGURES["MATH-ADV-03"], 12),
+    # Coverage top-up batch 6 (2026-11-03): skills short for the Mastery plan, bands 5 to 7. Appended last again.
+    ("MATH-PSD-06", "M-PSD06H3", T6.TOPUP6["MATH-PSD-06"], 30), ("MATH-PSD-07", "M-PSD07H3", T6.TOPUP6["MATH-PSD-07"], 30),
+    ("MATH-ALG-05", "M-ALG05H3", T6.TOPUP6["MATH-ALG-05"], 25), ("MATH-ALG-04", "M-ALG04H3", T6.TOPUP6["MATH-ALG-04"], 15),
+    ("MATH-GEO-04", "M-GEO04H3", T6.TOPUP6["MATH-GEO-04"], 10), ("MATH-PSD-04", "M-PSD04H3", T6.TOPUP6["MATH-PSD-04"], 10),
 ]
 # Share of integer-answer typed items emitted as multiple choice. The official tests are about 28% typed;
 # the first bank was 60% typed, so about half of those items become multiple choice with generic numeric distractors.

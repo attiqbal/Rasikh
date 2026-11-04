@@ -61,7 +61,7 @@ def test_draft_lessons_stay_hidden_unless_this_is_a_private_test(
     client: TestClient, mail: FakeEmailSender
 ) -> None:
     sid, _csrf = consented_student(client, mail)
-    assert client.get(f"/api/v1/students/{sid}/lessons").json() == {"lessons": []}
+    assert client.get(f"/api/v1/students/{sid}/lessons").json()["lessons"] == []
     first = lessons.load_all()[0].lesson_id
     assert client.get(f"/api/v1/students/{sid}/lessons/{first}").status_code == 404
 

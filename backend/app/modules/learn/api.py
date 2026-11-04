@@ -1,4 +1,4 @@
-"""HTTP API of learn: the flashcard deck."""
+"""HTTP API of learn: flashcards, progress, the skill map and lessons (with their videos)."""
 
 from datetime import UTC, datetime, timedelta
 from typing import Annotated, Any
@@ -11,13 +11,15 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.deps import Principal, check_origin, current_principal, get_db, get_identity
-from app.api.tutor_access import block_reason
+from app.api.tutor_access import ai_provider_for, block_reason
 from app.config import Settings, get_settings
 from app.modules.assessment.service import answers_per_day
+from app.modules.curriculum import videos
 from app.modules.identity.service import IdentityService, NotFound
 from app.modules.learn import lessons, progress, skills
 from app.modules.learn.flashcards import FlashcardService
 from app.modules.learn.models import LessonProgress
+from app.modules.question_bank.service import count_by_skill
 
 router = APIRouter(prefix="/api/v1", tags=["learn"], dependencies=[Depends(check_origin)])
 Me = Annotated[Principal, Depends(current_principal)]
@@ -89,12 +91,20 @@ def get_skill_map(
     student_id: UUID, who: Me,
     identity: Annotated[IdentityService, Depends(get_identity)],
     db: Annotated[Session, Depends(get_db)],
+    settings: Annotated[Settings, Depends(get_settings)],
 ) -> dict[str, Any]:
     try:
         profile = identity.owned_profile(who.user, student_id)
     except NotFound as exc:
         raise HTTPException(404, "Not found") from exc
-    return skills.skill_map(db, profile.id)
+    out = skills.skill_map(db, profile.id)
+    lesson_of = {x.skill_id: x.lesson_id for x in lessons.visible(settings)}
+    counts = count_by_skill(db, settings)
+    for row in out["skills"]:
+        row["lesson_id"] = lesson_of.get(row["skill_id"])
+        row["questions"] = counts.get(row["skill_id"], 0)
+        row["videos"] = len(videos.for_skill(row["skill_id"]))
+    return out
 
 
 class LessonStep(BaseModel):
@@ -122,12 +132,22 @@ def list_lessons(
         raise HTTPException(404, "Not found") from exc
     done = {p.lesson_id: p for p in db.scalars(select(LessonProgress).where(
         LessonProgress.student_profile_id == profile.id))}
+    counts = count_by_skill(db, settings)
+    names = {s.skill_id: s for s in skills.catalogue()}
     out = []
     for lesson in lessons.visible(settings):
         row = done.get(lesson.lesson_id)
+        info = names.get(lesson.skill_id)
+        vids = videos.for_skill(lesson.skill_id)
         out.append({**lessons.public(lesson), "furthest_block": row.furthest_block if row else 0,
-                    "completed": bool(row and row.completed_at)})
-    return {"lessons": out}
+                    "completed": bool(row and row.completed_at),
+                    "section": info.section if info else None,
+                    "domain": info.domain if info else None,
+                    "questions": counts.get(lesson.skill_id, 0),
+                    "videos": len(vids),
+                    "videos_ready": sum(videos.is_ready(settings, v.label) for v in vids)})
+    return {"lessons": out,
+            "orientation": [videos.public(v, settings) for v in videos.orientation()]}
 
 
 @router.get("/students/{student_id}/lessons/{lesson_id}")
@@ -147,9 +167,13 @@ def get_lesson(
         LessonProgress.lesson_id == lesson.lesson_id))
     blocked = block_reason(db, identity, settings, profile.id)
     return {**lessons.public(lesson, detail=True),
+            "videos": [videos.public(v, settings) for v in videos.for_skill(lesson.skill_id)],
+            "questions": count_by_skill(db, settings).get(lesson.skill_id, 0),
             "furthest_block": row.furthest_block if row else 0,
             "completed": bool(row and row.completed_at),
-            "ask": {"available": blocked is None, "reason": blocked[1] if blocked else None}}
+            "ask": {"available": blocked is None, "reason": blocked[1] if blocked else None,
+                    "ai": blocked is None
+                    and ai_provider_for(identity, settings, profile.id) is not None}}
 
 
 @router.put("/students/{student_id}/lessons/{lesson_id}/progress")

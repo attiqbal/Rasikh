@@ -43,7 +43,7 @@ Focus mode must match the behaviour in `docs/product/test-day-simulation.md` (ti
 Defined once as CSS variables in `web/app/globals.css` and exposed to Tailwind v4 through `@theme`. Names follow the shadcn/ui convention so its components pick them up unchanged.
 
 ### 4.1 Colour ("Poster", adopted 2026-11-03)
-The app screens are **dark** (pitch black canvas, charcoal cards). The landing page alternates full-bleed bands: black, cream, black, orange (FAQ), black. A band is a CSS class (`band-dark`, `band-cream`, `band-orange`, `band-lilac`) that re-points the semantic tokens, so components inside read correctly without their own colour logic.
+The app screens are **dark** (pitch black canvas, charcoal cards). The landing page alternates full-bleed bands: black (hero), cream (what you get), black (look inside, how it works), lilac (study plans), orange (FAQ), black. A band is a CSS class (`band-dark`, `band-cream`, `band-orange`, `band-lilac`) that re-points the semantic tokens, so components inside read correctly without their own colour logic.
 
 | Token | Value | Use | Contrast |
 | --- | --- | --- | --- |
@@ -79,7 +79,7 @@ Rules:
 - 8px spacing rhythm, card padding 24 to 32px, landing bands 80 to 120px top and bottom.
 - Radius: pills (1000px) for buttons, tags, inputs, nav and the tab bar; 22px for answer choices and boxed text; 25px for cards and icon tiles; 28px for large panels.
 - Elevation: **none**. Layers separate by the black to charcoal step and by band colour, not borders or shadows.
-- Navigation: a floating pill (top on the landing page, bottom tab bar in the app) with the active tab filled lime.
+- Navigation: a floating pill (top on the signed-out site and in the app header, bottom tab bar on phones in the app) with the active tab filled lime. See [SITEMAP.md](SITEMAP.md).
 - Tap targets stay at least 44×44px; buttons are 48px tall.
 
 ### 4.4 Motion
@@ -171,7 +171,7 @@ Layout decisions use container queries for cards (a card looks right wherever it
 
 ### Phone (the most-used device: short sessions, one hand, on the go)
 - **Thumb zone first.** Primary actions (Check, Next, Continue) sit in a sticky bottom action bar inside easy thumb reach; nothing important in the top corners.
-- **Bottom tab bar** (Home, Practice, Mock, Progress, Me) with labels, 56px tall, plus `env(safe-area-inset-bottom)` for iPhone home indicators and notches.
+- **Bottom tab bar** (Today, Learn, Practice, Mock, Plan) with labels, 56px tall, plus `env(safe-area-inset-bottom)` for iPhone home indicators and notches. From tablet width up the same tabs move into the top header. Full sitemap: [SITEMAP.md](SITEMAP.md).
 - **Sheets, not modals:** explanations, tutor chat, filters and the question menu open as bottom sheets with a drag handle, swipe down to close.
 - **One thing per screen:** one question, one onboarding step, one result card in focus at a time.
 - **Short sessions:** "5-minute set" and "Daily 10" are the default practice entry points; sessions resume exactly where left off if the app is closed.

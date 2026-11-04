@@ -50,7 +50,8 @@ class PracticeService:
     rng: random.Random
 
     def create_set(self, user: User, student_id: UUID, selection: qb.Selection,
-                   count: int, daily: date | None = None) -> PracticeSet:
+                   count: int, daily: date | None = None,
+                   exercise_id: str | None = None) -> PracticeSet:
         profile = self.identity.owned_profile(user, student_id)
         if not self.identity.has_consent(profile.id, "guardian_consent"):
             raise ConsentRequired
@@ -67,6 +68,9 @@ class PracticeService:
         pset = PracticeSet(student_profile_id=profile.id, selection={
             "section": selection.section, "domain": selection.domain,
             "skill_id": selection.skill_id, "count": count,
+            **({"difficulty": [selection.difficulty_min, selection.difficulty_max]}
+               if selection.difficulty_min or selection.difficulty_max else {}),
+            **({"exercise_id": exercise_id} if exercise_id else {}),
             **({"daily": daily.isoformat()} if daily else {})})
         self.db.add(pset)
         self.db.flush()
