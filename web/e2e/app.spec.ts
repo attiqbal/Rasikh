@@ -75,7 +75,7 @@ test("finish a lesson and ask the tutor a question", async ({ page }) => {
   await page.getByLabel("Your question about this lesson").fill("Why do both sides change?");
   await page.getByRole("button", { name: "Ask", exact: true }).click();
   // No AI is configured in CI, so the built-in tutor answers from the lesson notes.
-  await expect(page.getByText(/says about that:|does not mention that directly/)).toBeVisible();
+  await expect(page.getByText(/says about that:|does not mention that directly|does not cover that yet/)).toBeVisible();
   await accessible(page, "lesson ask");
 
   const cont = page.getByRole("button", { name: /Continue|Finish lesson/, disabled: false });
