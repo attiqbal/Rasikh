@@ -71,10 +71,11 @@ test("finish a lesson and ask the tutor a question", async ({ page }) => {
   await page.getByRole("link", { name: /Linear equations in one/ }).click();
   await expect(page.getByText(/\d+ of \d+/).first()).toBeVisible();
   await accessible(page, "lesson");
-  await page.getByRole("button", { name: "Ask a question about this" }).click();
+  await page.getByRole("button", { name: "Ask tutor" }).click();
   await page.getByLabel("Your question about this lesson").fill("Why do both sides change?");
   await page.getByRole("button", { name: "Ask", exact: true }).click();
-  await expect(page.getByText("From this part of the lesson")).toBeVisible();
+  // No AI is configured in CI, so the built-in tutor answers from the lesson notes.
+  await expect(page.getByText(/says about that:|does not mention that directly/)).toBeVisible();
   await accessible(page, "lesson ask");
 
   const cont = page.getByRole("button", { name: /Continue|Finish lesson/, disabled: false });
