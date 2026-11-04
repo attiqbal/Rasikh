@@ -48,5 +48,6 @@ cat > /etc/cron.d/examutor-backup <<CRON
 CRON
 chmod 644 /etc/cron.d/examutor-backup
 mkdir -p /var/backups/examutor && chmod 700 /var/backups/examutor
+mkdir -p /srv/examutor/videos && chmod 755 /srv/examutor/videos   # lecture videos (deploy/videos.sh)
 
 say "Done. Next: sudo deploy/setup-env.sh"

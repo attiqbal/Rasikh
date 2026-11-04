@@ -30,6 +30,17 @@
 		}
 	}
 
+	# Lecture videos (deploy/videos.sh puts them in /srv/examutor/videos on the server), behind
+	# the same lock. file_server answers range requests, so seeking works without downloading
+	# the whole file. "private" keeps shared caches from storing them.
+	handle_path /videos/* {
+		root * /srv/videos
+		@captions path *.vtt
+		header @captions Content-Type "text/vtt; charset=utf-8"
+		header Cache-Control "private, max-age=604800"
+		file_server
+	}
+
 	handle {
 		reverse_proxy web:3000 {
 			header_up -Authorization

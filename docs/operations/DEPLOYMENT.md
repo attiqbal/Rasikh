@@ -14,6 +14,7 @@ browser ──HTTPS──> Caddy (ports 80/443)
                      │  1. password prompt for everything (deploy/access/users.caddy)
                      │  2. HTTPS certificate from Let's Encrypt, renewed automatically
                      ├── /api/v1/*  ──> api   (FastAPI; runs migrations on start)
+                     ├── /videos/*  ──> files in /srv/examutor/videos (lecture videos)
                      └── everything ──> web   (Next.js)
                                          api ──> postgres (data)   api ──> redis (rate limits)
 ```
@@ -26,6 +27,7 @@ browser ──HTTPS──> Caddy (ports 80/443)
 | Settings and secrets | `deploy/.env` on the server only (template: `deploy/env.example`; git-ignored) |
 | People allowed in | `deploy/access/users.caddy` on the server only (bcrypt hashes; git-ignored) |
 | Backups | `/var/backups/examutor` on the server, nightly at 03:15 + before every deploy |
+| Lecture videos | `/srv/examutor/videos` on the server (`<label>.mp4` + `.vtt`; never in git) |
 
 Only ports 22, 80 and 443 are open. Postgres, Redis, the API and the web app have no published
 ports; they talk on a private Docker network.
@@ -128,6 +130,46 @@ in the guardian's name with the student's nickname, as `account.sh` does.
 
 Database migrations run automatically when the API container starts. Draft questions are refreshed
 by the import step; approved/published questions are never changed by it (invariant 4).
+
+## Lecture videos
+
+The 101 rendered videos (about 570 MB) are served from the server itself, behind the same
+password lock as the app. Caddy serves `/videos/<label>.mp4` with range requests (seeking works
+without downloading the whole file) and `Cache-Control: private`. The API marks a video "ready"
+only when its file is in the folder, so missing ones show as "coming".
+
+**1. From your Mac** (Terminal). This copies only `.mp4` and `.vtt` files from the Examutor folder,
+keeping any subfolders. It resumes if interrupted, so just run it again:
+
+```bash
+rsync -av --partial --progress --prune-empty-dirs \
+  --include='*/' --include='*.mp4' --include='*.vtt' --exclude='*' \
+  ~/AgenticAI/Examutor/ ubuntu@<server-ip>:videos-upload/
+```
+
+(Use the same user and key you SSH in with. If the videos are in a subfolder, you can point at it
+directly, e.g. `~/AgenticAI/Examutor/video/`.)
+
+**2. On the server:**
+
+```bash
+sudo /opt/examutor/deploy/videos.sh /home/ubuntu/videos-upload   # renames + copies, checks disk
+sudo /opt/examutor/deploy/videos.sh status                       # e.g. "101 of 102", disk free
+rm -rf /home/ubuntu/videos-upload
+```
+
+It accepts the render names (`examutor_<label>_720p.mp4`, `examutor_<label>.vtt`) in any
+subfolder, takes only labels in `content/sat/plans/video_catalogue.json`, and lists any it could
+not find. No restart is needed. To replace a video, upload and run it again; the newer file wins.
+
+A server set up before this section existed needs one `sudo deploy/deploy.sh` first, so Caddy and
+the API see the folder.
+
+**Space and bandwidth.** Oracle's default boot volume is about 47 GB, so 570 MB is small
+(`videos.sh` refuses if less than the upload + 2 GB would be left). Oracle includes 10 TB a month
+of outbound traffic. One full watch of every video is about 570 MB, so even 100 people watching
+everything is about 57 GB, far below that. If the series gets much bigger, or the site goes
+public, move the files to a video host or CDN and point `EXAMUTOR_VIDEO_BASE_URL` at it.
 
 ## Moving to the real domain (Cloudflare)
 
