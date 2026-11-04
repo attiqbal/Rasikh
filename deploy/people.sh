@@ -36,6 +36,7 @@ set_password() {  # set_password <username>
 case "${1:-}" in
   add)
     user="${2:-}"; [ -n "$user" ] || read -rp "Username (e.g. atif): " user
+    user="${user,,}"  # usernames are lowercase; accept "Atif" as "atif"
     valid "$user"; exists "$user" && die "$user already has access. Use: people.sh password $user"
     set_password "$user"; reload ;;
   password)
