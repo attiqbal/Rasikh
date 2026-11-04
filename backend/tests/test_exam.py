@@ -339,3 +339,87 @@ def test_a_student_with_a_mock_in_progress_can_still_be_deleted(
     left = session.scalar(text("select count(*) from assessment_exam_attempts where id = :a"),
                           {"a": aid})
     assert left == 0
+
+
+# ---- leaving a test ------------------------------------------------------------------
+
+
+@pytest.mark.usefixtures("exam_env")
+def test_leaving_for_now_keeps_the_exam_and_the_clock_keeps_running(
+    client: TestClient, mail: FakeEmailSender, clock: Clock
+) -> None:
+    sid, aid, csrf, state = begin(client, mail)
+    assert put(client, aid, csrf, "reading_writing", 1, 1, "A").status_code == 200
+    # The student closes the tab. The home screen finds the exam and offers Resume.
+    clock.advance(minutes=10)
+    cur = client.get(f"/api/v1/students/{sid}/exams/current").json()["exam"]
+    assert cur["id"] == aid and cur["status"] == "in_progress"
+    assert cur["module"]["deadline_at"] == state["module"]["deadline_at"]  # no time was added
+    assert "questions" not in cur["module"]
+    back = client.get(f"/api/v1/exams/{aid}").json()
+    assert back["module"]["questions"][0]["answer"] == "A"
+    # Away past the deadline: the server has moved the exam on without them.
+    clock.advance(minutes=23)
+    cur = client.get(f"/api/v1/students/{sid}/exams/current").json()["exam"]
+    assert cur["module"]["module_no"] == 2
+
+
+@pytest.mark.usefixtures("exam_env")
+def test_ending_a_test_keeps_answers_but_never_scores_or_counts_it(
+    client: TestClient, mail: FakeEmailSender, session: Session
+) -> None:
+    sid, aid, csrf, _state = begin(client, mail)
+    assert put(client, aid, csrf, "reading_writing", 1, 1, "A").status_code == 200
+    assert put(client, aid, csrf, "reading_writing", 1, 2, "B").status_code == 200
+    ended = client.post(f"/api/v1/exams/{aid}/abandon", headers=csrf)
+    assert ended.status_code == 200
+    body = ended.json()
+    assert body["status"] == "abandoned" and body["answered"] == 2 and "module" not in body
+    again = client.post(f"/api/v1/exams/{aid}/abandon", headers=csrf)
+    assert again.status_code == 200 and again.json()["status"] == "abandoned"  # idempotent
+    row = session.execute(text(
+        "select a.status, a.counts_in_reports, m.close_reason, "
+        "(select count(*) from scoring_score_reports r where r.exam_attempt_id = a.id) "
+        "from assessment_exam_attempts a join assessment_module_attempts m "
+        "on m.exam_attempt_id = a.id where a.id = :a"), {"a": aid}).one()
+    assert tuple(row) == ("abandoned", False, "abandoned", 0)
+    marked = session.scalar(text(
+        "select count(*) from assessment_responses r join assessment_module_attempts m "
+        "on m.id = r.module_attempt_id where m.exam_attempt_id = :a "
+        "and r.is_correct is not null"), {"a": aid})
+    assert marked == 0  # an abandoned module is never marked
+    assert client.get(f"/api/v1/exams/{aid}/report").status_code == 409
+    assert put(client, aid, csrf, "reading_writing", 1, 3, "C").status_code == 409
+    assert client.get(f"/api/v1/students/{sid}/exams/current").json()["exam"] is None
+    fresh = client.post(f"/api/v1/students/{sid}/exams", json={"mode": "mock"},
+                        headers={"Idempotency-Key": "after-abandon", **csrf})
+    assert fresh.status_code == 201 and fresh.json()["id"] != aid
+
+
+@pytest.mark.usefixtures("exam_env")
+def test_a_test_can_be_ended_during_the_break(
+    client: TestClient, mail: FakeEmailSender, session: Session
+) -> None:
+    _sid, aid, csrf, state = begin(client, mail)
+    state = finish(client, aid, csrf, state).json()
+    state = finish(client, aid, csrf, state).json()
+    assert state["status"] == "break"
+    ended = client.post(f"/api/v1/exams/{aid}/abandon", headers=csrf).json()
+    assert ended["status"] == "abandoned" and "break_deadline_at" not in ended
+    assert client.post(f"/api/v1/exams/{aid}/math/begin", headers=csrf).json()[
+        "status"] == "abandoned"  # Math cannot be opened afterwards
+
+
+@pytest.mark.usefixtures("exam_env")
+def test_a_finished_exam_cannot_be_abandoned_and_others_cannot_end_it(
+    client: TestClient, mail: FakeEmailSender, clock: Clock
+) -> None:
+    sid, aid, csrf, _state = begin(client, mail)
+    clock.advance(hours=4)  # every deadline passes: the exam is scored by the clock
+    assert client.post(f"/api/v1/exams/{aid}/abandon", headers=csrf).status_code == 409
+    _sid2, aid2, _csrf2, _ = begin(client, mail, email="c@example.com")
+    client.cookies.clear()
+    signup(client, mail, "b@example.com")
+    csrf_b = sign_in(client, "b@example.com")
+    assert client.post(f"/api/v1/exams/{aid2}/abandon", headers=csrf_b).status_code == 404
+    assert client.get(f"/api/v1/students/{sid}/exams/current").status_code == 404

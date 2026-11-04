@@ -208,8 +208,8 @@ class ExamService:
     def _close(self, attempt: ExamAttempt, module: ModuleAttempt, reason: str,
                at: datetime) -> None:
         module.closed_at, module.close_reason = at, reason
-        if reason == "interrupted":
-            return
+        if reason in ("interrupted", "abandoned"):
+            return  # never marked, routed or scored
         raw, scored = self._mark(module)
         if module.module_no == 1:
             cut = self.db.scalar(select(FormRouting.cut_raw).where(
@@ -280,9 +280,33 @@ class ExamService:
         if attempt.status == "break" and attempt.break_deadline_at:
             out["break_deadline_at"] = attempt.break_deadline_at.isoformat()
             out["can_end_break_early"] = attempt.mode == "practice"
+        if attempt.status == "abandoned":
+            out["answered"] = self._answered(attempt)
         module = self._open(attempt) if attempt.status == "in_progress" else None
         if module is not None:
             out["module"] = self._module_view(module)
+        return out
+
+    def _answered(self, attempt: ExamAttempt) -> int:
+        return len(list(self.db.scalars(
+            select(Response.id).join(ModuleAttempt, ModuleAttempt.id == Response.module_attempt_id)
+            .where(ModuleAttempt.exam_attempt_id == attempt.id, Response.answer.is_not(None)))))
+
+    def current(self, user: User, student_id: UUID) -> dict[str, Any] | None:
+        """The student's live exam, if any, so the home screen can offer Resume or End."""
+        profile = self.identity.owned_profile(user, student_id)
+        live = self.db.scalar(select(ExamAttempt).where(
+            ExamAttempt.student_profile_id == profile.id, ExamAttempt.status.in_(LIVE)))
+        if live is None:
+            return None
+        self.settle(live)
+        if live.status not in LIVE:
+            return None
+        out = self._view(live)
+        module = self._open(live) if live.status == "in_progress" else None
+        if module is not None:  # the home screen needs the clock, not the questions
+            out["module"] = {"section": module.section, "module_no": module.module_no,
+                             "deadline_at": module.deadline_at.isoformat()}
         return out
 
     def _module_view(self, module: ModuleAttempt) -> dict[str, Any]:
@@ -393,6 +417,25 @@ class ExamService:
         old.status, old.counts_in_reports = "interrupted", False
         self.db.flush()
         return self.start(user, old.student_profile_id, old.mode, restarted_from=old.id)
+
+    def abandon(self, user: User, attempt_id: UUID) -> dict[str, Any]:
+        """The student leaves for good: answers so far are kept, nothing is scored or counted.
+
+        Repeating the request returns the same ended attempt (idempotent). An exam the clock has
+        already finished stays finished: it cannot be turned into an abandoned one afterwards.
+        """
+        attempt = self.owned_attempt(user, attempt_id)
+        self.settle(attempt)
+        if attempt.status == "abandoned":
+            return self._view(attempt)
+        if attempt.status not in LIVE:
+            raise Conflict("not_running")
+        module = self._open(attempt)
+        if module is not None:
+            self._close(attempt, module, "abandoned", self.now())
+        attempt.status, attempt.counts_in_reports = "abandoned", False
+        self.db.flush()
+        return self._view(attempt)
 
     def report(self, user: User, attempt_id: UUID) -> dict[str, Any]:
         attempt = self.owned_attempt(user, attempt_id)

@@ -127,7 +127,17 @@ export type ExamState = {
   label: string;
   break_deadline_at?: string;
   can_end_break_early?: boolean;
+  answered?: number;
   module?: ExamModule;
+};
+/** The home screen's view of a live exam: the clock, not the questions. */
+export type CurrentExam = {
+  id: string;
+  mode: "mock" | "practice";
+  status: string;
+  server_now: string;
+  break_deadline_at?: string;
+  module?: { section: "reading_writing" | "math"; module_no: number; deadline_at: string };
 };
 export type Report = {
   id: string;
