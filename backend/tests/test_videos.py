@@ -1,0 +1,116 @@
+"""Lecture videos: catalogue integrity, lesson links, "coming" vs ready, and video practice sets."""
+
+import json
+from collections.abc import Iterator
+from pathlib import Path
+from uuid import UUID
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.config import Settings, get_settings
+from app.core.email import FakeEmailSender
+from app.main import app
+from app.modules.assessment.models import PracticeItem, PracticeSet
+from app.modules.curriculum import videos
+from app.modules.learn import lessons, skills
+from app.modules.question_bank.models import Question, QuestionVersion
+from tests.test_practice import bank, consented_student, new_set  # noqa: F401
+
+
+def test_every_video_is_in_the_exercise_file_and_every_skill_has_videos() -> None:
+    known = {s.skill_id for s in skills.catalogue()}
+    found = videos.catalogue()
+    assert len(found) == 102
+    raw = json.loads(videos.EXERCISES.read_text())["exercises"]
+    assert {r["video"] for r in raw} == {v.label for v in found}
+    for v in found:
+        if v.skill_id is None:
+            assert v.kind == "intro" and v.exercise is None
+        else:
+            assert v.skill_id in known and v.exercise is not None
+            assert v.exercise.skill_id == v.skill_id and 1 <= v.exercise.questions <= 20
+            assert 1 <= v.exercise.difficulty_min <= v.exercise.difficulty_max <= 7
+    assert len(videos.orientation()) == 5
+    for lesson in lessons.load_all():
+        kinds = [v.kind for v in videos.for_skill(lesson.skill_id)]
+        assert kinds[0] == "concept" and "worked" in kinds and "traps" in kinds
+
+
+def test_videos_are_coming_until_a_host_is_configured(tmp_path: Path) -> None:
+    v = videos.for_skill("MATH-ALG-01")[0]
+    coming = videos.public(v, Settings())
+    assert coming["status"] == "coming" and coming["src"] is None and coming["captions"] is None
+    ready = videos.public(v, Settings(video_base_url="https://cdn.example/v/"))
+    assert ready["status"] == "ready"
+    assert ready["src"] == f"https://cdn.example/v/{v.label}.mp4"
+    assert ready["captions"] == f"https://cdn.example/v/{v.label}.vtt"
+    # with a local folder, only files that are really there count as ready
+    local = Settings(video_base_url="/videos", video_dir=str(tmp_path))
+    assert videos.public(v, local)["status"] == "coming"
+    (tmp_path / f"{v.label}.mp4").write_bytes(b"x")
+    assert videos.public(v, local)["status"] == "ready"
+
+
+@pytest.fixture
+def private_test() -> Iterator[None]:
+    settings = Settings(serve_unreviewed_items=True)
+    app.dependency_overrides[get_settings] = lambda: settings
+    yield
+    app.dependency_overrides.pop(get_settings, None)
+
+
+@pytest.mark.usefixtures("bank", "private_test")
+def test_lessons_and_skill_map_link_videos_and_question_counts(
+    client: TestClient, mail: FakeEmailSender
+) -> None:
+    sid, _csrf = consented_student(client, mail)
+    listed = client.get(f"/api/v1/students/{sid}/lessons").json()
+    assert len(listed["orientation"]) == 5
+    alg = next(x for x in listed["lessons"] if x["skill_id"] == "MATH-ALG-01")
+    assert alg["section"] == "math" and alg["videos"] == 3 and alg["videos_ready"] == 0
+    assert alg["questions"] == 40  # the test bank holds 40 questions for this skill
+    detail = client.get(f"/api/v1/students/{sid}/lessons/{alg['lesson_id']}").json()
+    assert [v["kind"] for v in detail["videos"]] == ["concept", "worked", "traps"]
+    assert all(v["status"] == "coming" and v["exercise"] for v in detail["videos"])
+    row = next(s for s in client.get(f"/api/v1/students/{sid}/skills").json()["skills"]
+               if s["skill_id"] == "MATH-ALG-01")
+    assert row["lesson_id"] == alg["lesson_id"] and row["questions"] == 40 and row["videos"] == 3
+
+
+@pytest.mark.usefixtures("bank")
+def test_a_video_practice_set_is_decided_by_the_server(
+    client: TestClient, mail: FakeEmailSender, session: Session
+) -> None:
+    sid, csrf = consented_student(client, mail)
+    ex = videos.for_skill("MATH-ALG-01")[0].exercise
+    assert ex is not None
+    # the client's skill and count are ignored: the exercise file decides
+    pset = new_set(client, sid, csrf, exercise_id=ex.exercise_id, skill_id="RW-SEC-01", count=20)
+    items = pset["items"]
+    assert isinstance(items, list) and len(items) == ex.questions
+    row = session.get(PracticeSet, UUID(str(pset["id"])))
+    assert row is not None and row.selection["exercise_id"] == ex.exercise_id
+    picked = set(session.scalars(
+        select(Question.skill_id)
+        .join(QuestionVersion, QuestionVersion.question_id == Question.id)
+        .join(PracticeItem, PracticeItem.question_version_id == QuestionVersion.id)
+        .where(PracticeItem.practice_set_id == row.id)))
+    assert picked == {"MATH-ALG-01"}
+    # questions inside the difficulty band come first when the band has enough
+    diffs = list(session.scalars(
+        select(QuestionVersion.difficulty)
+        .join(PracticeItem, PracticeItem.question_version_id == QuestionVersion.id)
+        .where(PracticeItem.practice_set_id == row.id)))
+    in_band = sum(ex.difficulty_min <= d <= ex.difficulty_max for d in diffs)
+    bank_diffs = session.scalars(
+        select(QuestionVersion.difficulty)
+        .join(Question, Question.id == QuestionVersion.question_id)
+        .where(Question.skill_id == "MATH-ALG-01"))
+    available = sum(ex.difficulty_min <= d <= ex.difficulty_max for d in bank_diffs)
+    assert in_band == min(len(diffs), available)
+    r = client.post(f"/api/v1/students/{sid}/practice-sets", json={"exercise_id": "EXSET-NOPE"},
+                    headers={"Idempotency-Key": "video-set-unknown", **csrf})
+    assert r.status_code == 404

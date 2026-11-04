@@ -14,6 +14,7 @@ from app.api.deps import Principal, check_origin, current_principal, get_db, get
 from app.config import Settings, get_settings
 from app.core import idempotency
 from app.modules.assessment import practice as pr
+from app.modules.curriculum import videos
 from app.modules.identity.service import IdentityService, NotFound
 from app.modules.question_bank.service import Selection
 
@@ -38,6 +39,10 @@ class NewSet(BaseModel):
     domain: str | None = Field(default=None, max_length=48)
     skill_id: str | None = Field(default=None, max_length=16)
     count: int = Field(default=10, ge=1, le=pr.MAX_SET_SIZE)
+    # The practice set that goes with a lecture video. When given, the server decides the skill,
+    # number of questions and difficulty band from the committed exercise file; the other fields
+    # are ignored.
+    exercise_id: str | None = Field(default=None, max_length=64)
 
 
 class AnswerIn(BaseModel):
@@ -53,8 +58,19 @@ def create_set(
     idempotency_key: Annotated[str, Header(min_length=8, max_length=128)],
 ) -> dict[str, Any]:
     def action() -> tuple[int, dict[str, Any]]:
-        pset = practice.create_set(who.user, student_id,
-                                   Selection(body.section, body.domain, body.skill_id), body.count)
+        if body.exercise_id:
+            ex = videos.exercise(body.exercise_id)
+            if ex is None:
+                raise NotFound
+            pset = practice.create_set(
+                who.user, student_id,
+                Selection(skill_id=ex.skill_id, difficulty_min=ex.difficulty_min,
+                          difficulty_max=ex.difficulty_max),
+                ex.questions, exercise_id=ex.exercise_id)
+        else:
+            pset = practice.create_set(who.user, student_id,
+                                       Selection(body.section, body.domain, body.skill_id),
+                                       body.count)
         return 201, practice.view(pset)
 
     try:

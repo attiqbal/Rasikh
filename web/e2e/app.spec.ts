@@ -66,7 +66,7 @@ test("highlight text, use the line reader and the formula list", async ({ page }
 test("finish a lesson and ask the tutor a question", async ({ page }) => {
   const student = await openStudent(page);
   await page.goto(`${student}/lessons`);
-  await expect(page.getByRole("heading", { name: "Lessons" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Learn" })).toBeVisible();
   await accessible(page, "lesson list");
   await page.getByRole("link", { name: /Linear equations in one/ }).click();
   await expect(page.getByText(/\d+ of \d+/).first()).toBeVisible();
@@ -94,4 +94,15 @@ test("flashcards page", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Flashcards" })).toBeVisible();
   await expect(page.getByText(/\d+ due|No cards due yet/).first()).toBeVisible();
   await accessible(page, "flashcards");
+});
+
+test("a lesson's videos show as coming and start their practice set", async ({ page }) => {
+  const student = await openStudent(page);
+  await page.goto(`${student}/lessons/LESSON-MATH-ALG-01#videos`);
+  await expect(page.getByRole("tab", { name: "Videos (3)" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByText("Video coming").first()).toBeVisible();
+  await accessible(page, "lesson videos");
+  await page.getByRole("button", { name: /Check you understood the idea: 5 questions/ }).click();
+  await page.waitForURL("**/app/practice/**");
+  await expect(page.getByText("Question 1 of 5")).toBeVisible();
 });

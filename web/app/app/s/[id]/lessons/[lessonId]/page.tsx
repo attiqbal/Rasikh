@@ -7,6 +7,7 @@ import { Choices, QuestionBody, SprInput } from "@/components/question-view";
 import { Bar } from "@/components/progress";
 import { LessonAsk } from "@/components/lesson-ask";
 import { Button, Card, ErrorNote } from "@/components/ui";
+import { VideoCard } from "@/components/video";
 
 // A worked example or checkpoint must be finished before Continue; its own component then
 // reports when it is. Starting not-ready avoids a frame where Continue is wrongly enabled.
@@ -20,6 +21,13 @@ export default function LessonPlayer({ params }: { params: Promise<{ id: string;
   const [index, setIndex] = useState(0);
   const [ready, setReady] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  // "read" steps through the lesson; "watch" shows the skill's videos and their practice sets.
+  const [view, setView] = useState<"read" | "watch">("read");
+  const [starting, setStarting] = useState(false);
+
+  useEffect(() => {
+    if (window.location.hash.startsWith("#video")) setView("watch");
+  }, []);
 
   useEffect(() => {
     get<Lesson>(`/students/${id}/lessons/${lessonId}`)
@@ -48,17 +56,65 @@ export default function LessonPlayer({ params }: { params: Promise<{ id: string;
     }
   }, [lesson, last, index, id, lessonId]);
 
+  async function practiseSkill() {
+    if (!lesson) return;
+    setStarting(true);
+    setError(null);
+    try {
+      const set = await post<PracticeSet>(`/students/${id}/practice-sets`, { skill_id: lesson.skill_id, count: 10 }, newKey("lesson-skill"));
+      window.location.href = `/app/practice/${set.id}`;
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message : "Could not start practice.");
+      setStarting(false);
+    }
+  }
+
   if (error && !lesson) return <ErrorNote message={error} />;
   if (!lesson) return <p>Loading…</p>;
+  const tabs = (
+    <div role="tablist" aria-label="Lesson views" className="grid grid-cols-2 gap-1 rounded-full border border-border p-1">
+      {(["read", "watch"] as const).map((v) => (
+        <button
+          key={v}
+          role="tab"
+          aria-selected={view === v}
+          onClick={() => setView(v)}
+          className={`min-h-11 rounded-full px-3 text-sm font-semibold ${view === v ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}
+        >
+          {v === "read" ? "Lesson" : `Videos (${lesson.videos.length})`}
+        </button>
+      ))}
+    </div>
+  );
+  if (view === "watch") {
+    return (
+      <div className="flex flex-col gap-5">
+        <p className="text-sm font-medium text-muted-foreground">{lesson.title}</p>
+        {tabs}
+        <ErrorNote message={error} />
+        {lesson.videos.length === 0 && <p>No videos for this skill yet.</p>}
+        {lesson.videos.map((v) => <VideoCard key={v.label} video={v} studentId={id} />)}
+        <Card className="flex flex-col gap-3">
+          <h2 className="font-display text-2xl leading-[0.95]">More practice</h2>
+          <p className="text-sm text-muted-foreground">
+            {lesson.questions} questions on this skill in the bank. Each set mixes ones you have not seen yet.
+          </p>
+          <Button onClick={practiseSkill} disabled={starting}>{starting ? "Starting…" : "Practise 10 questions"}</Button>
+        </Card>
+      </div>
+    );
+  }
   if (lesson.completed && last) {
     return (
       <div className="flex flex-col items-center gap-5 text-center">
         <CheckCircle2 aria-hidden className="size-16 animate-pop text-success" />
         <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">Lesson done</h1>
         <p>{lesson.title}</p>
-        <a href={`/app/s/${id}/skills`} className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 font-semibold text-primary-foreground">
-          Practise this skill
-        </a>
+        <ErrorNote message={error} />
+        <Button onClick={practiseSkill} disabled={starting}>{starting ? "Starting…" : "Practise this skill (10 questions)"}</Button>
+        {lesson.videos.length > 0 && (
+          <Button variant="ghost" onClick={() => setView("watch")}>Videos and practice sets</Button>
+        )}
         <a href={`/app/s/${id}/lessons`} className="font-semibold text-primary underline">More lessons</a>
       </div>
     );
@@ -66,6 +122,7 @@ export default function LessonPlayer({ params }: { params: Promise<{ id: string;
   const block = lesson.blocks[index];
   return (
     <div className="flex flex-col gap-5">
+      {tabs}
       <div className="flex flex-col gap-2">
         <p className="text-sm font-medium text-muted-foreground" aria-live="polite">
           {lesson.title} · {index + 1} of {lesson.blocks.length}

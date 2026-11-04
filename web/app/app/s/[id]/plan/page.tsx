@@ -21,8 +21,14 @@ function taskLink(id: string, t: PlanTask): string | null {
     case "mock":
     case "mock_review":
       return `/app/s/${id}`;
+    case "video": {
+      // A video lives on its skill's lesson; the getting-started videos are on the Learn page.
+      const skill = t.ref?.split("_")[0];
+      if (!t.ref || !skill || skill === "ORIENT") return `/app/s/${id}/lessons`;
+      return `/app/s/${id}/lessons/LESSON-${skill}#video-${t.ref}`;
+    }
     default:
-      return null; // videos: the player arrives once the videos are hosted
+      return null;
   }
 }
 
@@ -59,7 +65,6 @@ function Day({ id, day, label, onToggle }: { id: string; day: PlanDay; label: st
                       <a href={href} className="text-primary underline">Open</a>
                     </>
                   )}
-                  {t.type === "video" && " · video coming soon"}
                 </span>
               </div>
             </li>
