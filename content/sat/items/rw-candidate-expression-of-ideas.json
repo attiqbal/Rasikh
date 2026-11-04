@@ -11213,6 +11213,621 @@
     "C": "goal",
     "D": "goal"
    }
+  },
+  {
+   "question_id": "EX-RW-EOI2-0401",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Expression of Ideas",
+   "skill_id": "RW-EOI-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "The student wants to emphasize a similarity between the two lighthouses. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "correct_answer": "B",
+   "explanation": "Only the key names something the two share, their height.",
+   "options": [
+    "A) The Kell Point lighthouse, painted white, was built in 1874, while the red Marro Head lighthouse was built in 1902.",
+    "B) Though built nearly thirty years apart, the Kell Point and Marro Head lighthouses are both 31 meters tall.",
+    "C) Kell Point's lighthouse is painted white, but the lighthouse at Marro Head, which was built later, is painted red.",
+    "D) The Marro Head lighthouse was built in 1902, almost three decades after the lighthouse at Kell Point was built."
+   ],
+   "distractor_rationales": {
+    "A": "Accurate but does not accomplish the stated goal.",
+    "C": "Accurate but does not accomplish the stated goal.",
+    "D": "Accurate but does not accomplish the stated goal."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- The Kell Point lighthouse was built in 1874.\n- The Marro Head lighthouse was built in 1902.\n- Both lighthouses are 31 meters tall.\n- Kell Point is painted white; Marro Head is painted red.",
+   "distractor_traps": {
+    "A": "goal",
+    "C": "goal",
+    "D": "goal"
+   }
+  },
+  {
+   "question_id": "EX-RW-EOI2-0402",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Expression of Ideas",
+   "skill_id": "RW-EOI-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The student wants to present the study's conclusion. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "correct_answer": "C",
+   "explanation": "Only the key states what Ren concluded; the others give her method or a result.",
+   "options": [
+    "A) Biologist Tova Ren studied the crows of Ashby by placing food on 40 different rooftops across the city for six months.",
+    "B) In Ren's study, crows kept visiting rooftops where food had been placed more often, even after the food was taken away.",
+    "C) Ren concluded from her Ashby study that crows remember good feeding sites for at least several weeks.",
+    "D) Tova Ren, a biologist, wanted to learn about the crows that live in the city of Ashby, so she studied them for six months."
+   ],
+   "distractor_rationales": {
+    "A": "Accurate but does not accomplish the stated goal.",
+    "B": "Accurate but does not accomplish the stated goal.",
+    "D": "Accurate but does not accomplish the stated goal."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- Biologist Tova Ren studied crows in the city of Ashby.\n- She placed food on 40 rooftops for six months.\n- Crows visited rooftops where food had been placed more often, even after the food was removed.\n- Ren concluded that crows remember good feeding sites for at least several weeks.",
+   "distractor_traps": {
+    "A": "goal",
+    "B": "goal",
+    "D": "goal"
+   }
+  },
+  {
+   "question_id": "EX-RW-EOI2-0403",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Expression of Ideas",
+   "skill_id": "RW-EOI-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "The student wants to explain the purpose of the canal. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "correct_answer": "C",
+   "explanation": "Only the key gives the reason the canal was built.",
+   "options": [
+    "A) Completed in 1823, the Varrow Canal is 64 kilometers long and today is used mainly by people in pleasure boats.",
+    "B) The Varrow Canal, which is now used mostly by pleasure boats, was completed in 1823 after years of construction.",
+    "C) The 64-kilometer Varrow Canal was built so that coal from inland mines could reach the port of Hessby by boat.",
+    "D) Today, many pleasure boats travel the Varrow Canal, which stretches for a total of 64 kilometers to Hessby."
+   ],
+   "distractor_rationales": {
+    "A": "Accurate but does not accomplish the stated goal.",
+    "B": "Accurate but does not accomplish the stated goal.",
+    "D": "Accurate but does not accomplish the stated goal."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- The Varrow Canal was completed in 1823.\n- It is 64 kilometers long.\n- It was built so that coal from inland mines could reach the port of Hessby by boat.\n- Today it is used mainly by pleasure boats.",
+   "distractor_traps": {
+    "A": "goal",
+    "B": "goal",
+    "D": "goal"
+   }
+  },
+  {
+   "question_id": "EX-RW-EOI2-0404",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Expression of Ideas",
+   "skill_id": "RW-EOI-02",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "The student wants to contrast the two explanations for the decline. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "correct_answer": "A",
+   "explanation": "Only the key sets the two explanations against each other.",
+   "options": [
+    "A) Some scientists blame Lake Orsa's frog decline on a fungal disease; others blame warmer water that shortens hatching time.",
+    "B) The number of frogs in Lake Orsa fell by half between 2005 and 2020, and no one has yet tested frogs from the lake itself.",
+    "C) A fungal disease found in lakes near Lake Orsa may explain why the number of frogs in that lake fell by half after 2005.",
+    "D) Warmer water shortens the time frog eggs have to hatch, which some scientists think explains the decline in Lake Orsa."
+   ],
+   "distractor_rationales": {
+    "B": "Accurate but does not accomplish the stated goal.",
+    "C": "Accurate but does not accomplish the stated goal.",
+    "D": "Accurate but does not accomplish the stated goal."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- The number of frogs in Lake Orsa fell by half between 2005 and 2020.\n- Some scientists blame a fungal disease found in nearby lakes.\n- Others blame warmer water, which shortens the time eggs have to hatch.\n- Neither group has yet tested frogs from Lake Orsa itself.",
+   "distractor_traps": {
+    "B": "goal",
+    "C": "goal",
+    "D": "goal"
+   }
+  },
+  {
+   "question_id": "EX-RW-EOI2-0405",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Expression of Ideas",
+   "skill_id": "RW-EOI-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The student wants to introduce the artist to an audience unfamiliar with her. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "correct_answer": "C",
+   "explanation": "An unfamiliar audience needs who she is and what she makes; only the key says she is a sculptor and describes her work.",
+   "options": [
+    "A) Large figures made out of recycled bicycle parts have been shown in cities including Oslo, Lagos and Lima since 1951.",
+    "B) Born in 1951, Maren Solt has had her work shown in three cities on three continents: Oslo, Lagos and Lima.",
+    "C) Maren Solt is a sculptor, born in 1951, who makes large figures out of recycled bicycle parts.",
+    "D) Solt's large figures, which are made out of recycled bicycle parts, have been shown in Oslo, Lagos and Lima."
+   ],
+   "distractor_rationales": {
+    "A": "Accurate but does not accomplish the stated goal.",
+    "B": "Accurate but does not accomplish the stated goal.",
+    "D": "Accurate but does not accomplish the stated goal."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- Maren Solt was born in 1951.\n- She is a sculptor.\n- She makes large figures out of recycled bicycle parts.\n- Her work has been shown in Oslo, Lagos and Lima.",
+   "distractor_traps": {
+    "A": "goal",
+    "B": "goal",
+    "D": "goal"
+   }
+  },
+  {
+   "question_id": "EX-RW-EOI2-0406",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Expression of Ideas",
+   "skill_id": "RW-EOI-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The student wants to emphasize how quickly the bridge was built. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "correct_answer": "B",
+   "explanation": "Only the key gives the short building time and compares it with the usual year.",
+   "options": [
+    "A) The Tarn Footbridge, which crosses the Ledd River, opened to walkers and cyclists on April 14, 2022, after construction.",
+    "B) The Tarn Footbridge over the Ledd River took just six weeks to build, though most bridges its size take about a year.",
+    "C) Most bridges the size of the Tarn Footbridge take about a year to build, according to engineers who study such projects.",
+    "D) Construction of the Tarn Footbridge across the Ledd River began on March 3, 2022, in the early spring of that year."
+   ],
+   "distractor_rationales": {
+    "A": "Accurate but does not accomplish the stated goal.",
+    "C": "Accurate but does not accomplish the stated goal.",
+    "D": "Accurate but does not accomplish the stated goal."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- The Tarn Footbridge crosses the Ledd River.\n- Construction began on March 3, 2022.\n- The bridge opened on April 14, 2022.\n- Most bridges of its size take about a year to build.",
+   "distractor_traps": {
+    "A": "goal",
+    "C": "goal",
+    "D": "goal"
+   }
+  },
+  {
+   "question_id": "EX-RW-EOI2-0407",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Expression of Ideas",
+   "skill_id": "RW-EOI-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "The student wants to describe the method used in the experiment. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "correct_answer": "D",
+   "explanation": "Only the key describes what the volunteers were shown and asked to do.",
+   "options": [
+    "A) Volunteers in Halloran's study correctly identified about 70 percent of the faces they had been shown the day before.",
+    "B) Psychologist Ines Halloran conducted a study in order to learn more about how people are able to remember faces.",
+    "C) About 70 percent of the faces were correctly identified in a study by psychologist Ines Halloran, who studies memory.",
+    "D) Halloran showed volunteers 50 faces for two seconds each, then a day later asked them to pick those faces out of 100."
+   ],
+   "distractor_rationales": {
+    "A": "Accurate but does not accomplish the stated goal.",
+    "B": "Accurate but does not accomplish the stated goal.",
+    "C": "Accurate but does not accomplish the stated goal."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- Psychologist Ines Halloran studied how people remember faces.\n- She showed 200 volunteers 50 photographs of faces for two seconds each.\n- A day later, she asked them to pick those faces out of a set of 100.\n- Volunteers correctly identified about 70 percent of the faces.",
+   "distractor_traps": {
+    "A": "goal",
+    "B": "goal",
+    "C": "goal"
+   }
+  },
+  {
+   "question_id": "EX-RW-EOI2-0408",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Expression of Ideas",
+   "skill_id": "RW-EOI-02",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "The student wants to emphasize that the result was unexpected. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "correct_answer": "A",
+   "explanation": "Unexpected means the result differs from the expectation; only the key states both.",
+   "options": [
+    "A) Brenn's engineers expected their white roofs to cool buildings by about 1 degree, but temperatures dropped by an average of 4 degrees.",
+    "B) In the summer of 2023, engineers in the city of Brenn painted 30 rooftops white in order to help keep the buildings cool.",
+    "C) Indoor temperatures in the 30 buildings with white roofs in Brenn dropped by an average of 4 degrees Celsius in 2023.",
+    "D) Engineers in Brenn expected that painting the 30 rooftops white would lower indoor temperatures by about 1 degree Celsius."
+   ],
+   "distractor_rationales": {
+    "B": "Accurate but does not accomplish the stated goal.",
+    "C": "Accurate but does not accomplish the stated goal.",
+    "D": "Accurate but does not accomplish the stated goal."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- Engineers in the city of Brenn painted 30 rooftops white to keep buildings cool.\n- They expected indoor temperatures to drop by about 1 degree Celsius.\n- Indoor temperatures dropped by an average of 4 degrees Celsius.\n- The roofs were painted in the summer of 2023.",
+   "distractor_traps": {
+    "B": "goal",
+    "C": "goal",
+    "D": "goal"
+   }
+  },
+  {
+   "question_id": "EX-RW-EOI2-0409",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Expression of Ideas",
+   "skill_id": "RW-EOI-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The student wants to explain why the festival moved to a new date. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "correct_answer": "A",
+   "explanation": "Only the key links the weaker April winds to the move to October.",
+   "options": [
+    "A) Tall buildings along the shore weakened Kessa's April winds, so the kite festival moved to windier October.",
+    "B) The Kessa Kite Festival, which has been held in October since 2016, took place every April from 1990 to 2015.",
+    "C) From 1990 to 2015, the Kessa Kite Festival was held every April, before a row of tall buildings went up along the shore.",
+    "D) Since 2016, people flying kites at the Kessa Kite Festival have gathered in October rather than during the month of April."
+   ],
+   "distractor_rationales": {
+    "B": "Accurate but does not accomplish the stated goal.",
+    "C": "Accurate but does not accomplish the stated goal.",
+    "D": "Accurate but does not accomplish the stated goal."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- The Kessa Kite Festival was held every April from 1990 to 2015.\n- April winds in Kessa became weaker after a row of tall buildings was built along the shore.\n- Since 2016, the festival has been held in October, when winds are stronger.",
+   "distractor_traps": {
+    "B": "goal",
+    "C": "goal",
+    "D": "goal"
+   }
+  },
+  {
+   "question_id": "EX-RW-EOI2-0410",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Expression of Ideas",
+   "skill_id": "RW-EOI-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "The student wants to emphasize the age of the tree. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "correct_answer": "B",
+   "explanation": "Only the key gives the tree's age.",
+   "options": [
+    "A) The Orrin oak in the village of Pell has a trunk that measures 9 meters around at its base.",
+    "B) Scientists estimate that the Orrin oak in the village of Pell is about 1,100 years old.",
+    "C) Every year, villagers in Pell hold a picnic beneath the branches of a tree known as the Orrin oak.",
+    "D) With a trunk 9 meters around, the Orrin oak is the site of a picnic held by Pell's villagers every year."
+   ],
+   "distractor_rationales": {
+    "A": "Accurate but does not accomplish the stated goal.",
+    "C": "Accurate but does not accomplish the stated goal.",
+    "D": "Accurate but does not accomplish the stated goal."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- The Orrin oak stands in the village of Pell.\n- Scientists estimate that it is about 1,100 years old.\n- Its trunk is 9 meters around.\n- Villagers hold a yearly picnic beneath it.",
+   "distractor_traps": {
+    "A": "goal",
+    "C": "goal",
+    "D": "goal"
+   }
+  },
+  {
+   "question_id": "EX-RW-EOI2-0411",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Expression of Ideas",
+   "skill_id": "RW-EOI-02",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "The student wants to make a generalization about the kind of study conducted by Bern and Sato. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "correct_answer": "C",
+   "explanation": "A generalization about the kind of study describes matched comparisons in general; only the key does that.",
+   "options": [
+    "A) Bern and Sato found that the 120 towns that lost a factory then lost residents for about the next fifteen years.",
+    "B) Economists Lia Bern and Kenji Sato studied 120 towns that lost a factory, comparing each with a similar town that kept one.",
+    "C) Matched comparisons, like Bern and Sato's study of towns, compare places affected by an event with similar places that were not.",
+    "D) Towns that lose a factory lose residents for about fifteen years, according to a study by Lia Bern and Kenji Sato."
+   ],
+   "distractor_rationales": {
+    "A": "Accurate but does not accomplish the stated goal.",
+    "B": "Accurate but does not accomplish the stated goal.",
+    "D": "Accurate but does not accomplish the stated goal."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- Economists Lia Bern and Kenji Sato studied 120 towns that lost a factory.\n- They compared each town with a similar town that kept its factory.\n- Studies that compare places affected by an event with similar unaffected places are called matched comparisons.\n- Bern and Sato found that the towns that lost a factory lost residents for about fifteen years.",
+   "distractor_traps": {
+    "A": "goal",
+    "B": "goal",
+    "D": "goal"
+   }
+  },
+  {
+   "question_id": "EX-RW-EOI2-0412",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Expression of Ideas",
+   "skill_id": "RW-EOI-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The student wants to present the book's main argument to readers who have not read it. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "correct_answer": "A",
+   "explanation": "Only the key states what Marsh argues.",
+   "options": [
+    "A) In *The Salt Road*, Odile Marsh argues that salt, not gold, was the main source of wealth for West Africa's trading cities.",
+    "B) Odile Marsh's 2020 book *The Salt Road*, which won the Hartley Prize in 2021, is a study of the history of West Africa.",
+    "C) *The Salt Road* traces the routes along which salt was traded across West Africa between the years 1200 and 1600.",
+    "D) Historian Odile Marsh published *The Salt Road* in 2020, and the following year her book won the Hartley Prize."
+   ],
+   "distractor_rationales": {
+    "B": "Accurate but does not accomplish the stated goal.",
+    "C": "Accurate but does not accomplish the stated goal.",
+    "D": "Accurate but does not accomplish the stated goal."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- In 2020, historian Odile Marsh published *The Salt Road*.\n- The book traces salt trading routes across West Africa from 1200 to 1600.\n- Marsh argues that salt, not gold, was the main source of wealth for the region's trading cities.\n- The book won the Hartley Prize in 2021.",
+   "distractor_traps": {
+    "B": "goal",
+    "C": "goal",
+    "D": "goal"
+   }
+  },
+  {
+   "question_id": "EX-RW-EOI2-0413",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Expression of Ideas",
+   "skill_id": "RW-EOI-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "The student wants to compare the two parks' sizes. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "correct_answer": "D",
+   "explanation": "Only the key compares the two sizes.",
+   "options": [
+    "A) Fenn Park opened in 1910, which was seventy-five years before Rowe Park opened in 1985.",
+    "B) Rowe Park, which opened in the year 1985, is the newer of the two parks in the city.",
+    "C) Fenn Park opened in 1910 and covers 45 hectares, making it one of the city's oldest parks.",
+    "D) At 45 hectares, Fenn Park is nearly four times the size of 12-hectare Rowe Park."
+   ],
+   "distractor_rationales": {
+    "A": "Accurate but does not accomplish the stated goal.",
+    "B": "Accurate but does not accomplish the stated goal.",
+    "C": "Accurate but does not accomplish the stated goal."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- Fenn Park opened in 1910.\n- It covers 45 hectares.\n- Rowe Park opened in 1985.\n- It covers 12 hectares.",
+   "distractor_traps": {
+    "A": "goal",
+    "B": "goal",
+    "C": "goal"
+   }
+  },
+  {
+   "question_id": "EX-RW-EOI2-0414",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Expression of Ideas",
+   "skill_id": "RW-EOI-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The student wants to identify a challenge the program faced. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "correct_answer": "B",
+   "explanation": "Only the key names a difficulty: many patients lacked fast internet.",
+   "options": [
+    "A) Since 2021, the Larra Clinic's video appointments have saved patients from traveling as far as 80 kilometers to see a doctor.",
+    "B) The Larra Clinic's video appointments were hard to use for the third of patients in the area who lacked fast internet at home.",
+    "C) The Larra Clinic, which began offering video appointments to patients in 2021, now lends tablets that come with data plans.",
+    "D) Video appointments, first offered by the Larra Clinic in 2021, mean that patients no longer need to travel long distances."
+   ],
+   "distractor_rationales": {
+    "A": "Accurate but does not accomplish the stated goal.",
+    "C": "Accurate but does not accomplish the stated goal.",
+    "D": "Accurate but does not accomplish the stated goal."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- The Larra Clinic began offering video appointments in 2021.\n- Patients no longer had to travel up to 80 kilometers.\n- About a third of patients in the area lacked fast internet at home.\n- The clinic now lends tablets with data plans.",
+   "distractor_traps": {
+    "A": "goal",
+    "C": "goal",
+    "D": "goal"
+   }
+  },
+  {
+   "question_id": "EX-RW-EOI2-0415",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "reading_writing",
+   "domain": "Expression of Ideas",
+   "skill_id": "RW-EOI-02",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "The student wants to emphasize a difference in how the two species find food. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "correct_answer": "D",
+   "explanation": "Only the key contrasts the two hunting methods.",
+   "options": [
+    "A) Both the tarn bat and the hollow bat eat insects, and both of them live in the caves of the Ossen Hills.",
+    "B) Insects are the main food of the hollow bat, which lives in the caves of the Ossen Hills with the tarn bat.",
+    "C) The tarn bat, which lives in the caves of the Ossen Hills, finds insects by listening to their echoes as they fly.",
+    "D) The tarn bat finds flying insects by their echoes, while the hollow bat listens for insects walking on leaves."
+   ],
+   "distractor_rationales": {
+    "A": "Accurate but does not accomplish the stated goal.",
+    "B": "Accurate but does not accomplish the stated goal.",
+    "C": "Accurate but does not accomplish the stated goal."
+   },
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 90,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "validation_results": {
+    "key_verified_by": "author-check; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- The tarn bat and the hollow bat both live in the caves of the Ossen Hills.\n- Both species eat insects.\n- The tarn bat finds insects by their echoes as they fly.\n- The hollow bat finds insects by listening for the sounds they make while walking on leaves.",
+   "distractor_traps": {
+    "A": "goal",
+    "B": "goal",
+    "C": "goal"
+   }
   }
  ]
 }
