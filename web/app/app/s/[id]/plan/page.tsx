@@ -3,6 +3,7 @@
 import { use, useCallback, useEffect, useState } from "react";
 import { ApiError, get, post, put, type PlanDay, type PlanState, type PlanSummary, type PlanTask } from "@/lib/api";
 import { Button, Card, ErrorNote } from "@/components/ui";
+import { PageTitle } from "@/components/app-nav";
 
 const tz = () => Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
 
@@ -10,6 +11,7 @@ const tz = () => Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
 function taskLink(id: string, t: PlanTask): string | null {
   switch (t.type) {
     case "practice":
+      return `/app/s/${id}/practice`;
     case "focus":
       return `/app/s/${id}/skills`;
     case "reading":
@@ -20,7 +22,7 @@ function taskLink(id: string, t: PlanTask): string | null {
       return `/app/s/${id}/spot`;
     case "mock":
     case "mock_review":
-      return `/app/s/${id}`;
+      return `/app/s/${id}/mock`;
     case "video": {
       // A video lives on its skill's lesson; the getting-started videos are on the Learn page.
       const skill = t.ref?.split("_")[0];
@@ -116,11 +118,10 @@ export default function StudyPlan({ params }: { params: Promise<{ id: string }> 
   if (!state.enrolled) {
     return (
       <div className="flex flex-col gap-5">
-        <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">Study plans</h1>
-        <p className="text-muted-foreground">
-          A day-by-day course built from our lessons, practice, flashcards and full mocks. Every
-          resource stays free; a plan puts them in the right order and keeps you on track.
-        </p>
+        <PageTitle eyebrow="Plan" title="Study plans">
+          A day-by-day course built from our lessons, practice, flashcards and full mocks. Every resource stays free; a
+          plan puts them in the right order and keeps you on track.
+        </PageTitle>
         <ErrorNote message={error} />
         {plans.length === 0 && <Card>Study plans are being reviewed and will appear here soon.</Card>}
         {plans.map((p) => (
@@ -143,7 +144,7 @@ export default function StudyPlan({ params }: { params: Promise<{ id: string }> 
 
   return (
     <div className="flex flex-col gap-5">
-      <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">{state.title}</h1>
+      <PageTitle eyebrow="Plan" title={state.title} />
       <ErrorNote message={error ?? state.error ?? null} />
       {!state.error && (
         <>

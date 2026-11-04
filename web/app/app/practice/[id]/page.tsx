@@ -9,6 +9,8 @@ import { Bar, Ring } from "@/components/progress";
 import { TutorPanel } from "@/components/tutor-panel";
 import { SafetyCard } from "@/components/traps";
 import { Button, Card, ErrorNote } from "@/components/ui";
+import { skillName } from "@/lib/catalogue";
+import { useCurrentStudent } from "@/lib/current-student";
 
 type Summary = {
   total: number;
@@ -247,6 +249,12 @@ function ConfidencePicker({ value, onPick }: { value: Confidence | null; onPick:
 
 function Done({ summary }: { summary: Summary; studentSet: PracticeSet }) {
   const pct = summary.total ? Math.round((summary.correct / summary.total) * 100) : 0;
+  const student = useCurrentStudent();
+  const area = student ? `/app/s/${student.id}` : null;
+  // The skill in this set that went worst, if any were missed: its lesson is the next step.
+  const weakest = Object.entries(summary.by_skill)
+    .filter(([, v]) => v.correct < v.total)
+    .sort(([, a], [, b]) => a.correct / a.total - b.correct / b.total)[0]?.[0];
   return (
     <div className="flex flex-col items-center gap-5 text-center">
       <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">Set done</h1>
@@ -263,10 +271,10 @@ function Done({ summary }: { summary: Summary; studentSet: PracticeSet }) {
           {Object.entries(summary.by_skill).map(([skill, v]) => (
             <li key={skill} className="flex flex-col gap-1">
               <div className="flex justify-between text-sm">
-                <span>{skill}</span>
+                <span>{skillName(skill)}</span>
                 <span className="tabular-nums">{v.correct}/{v.total}</span>
               </div>
-              <Bar value={v.correct} max={v.total} label={`${skill} correct`} />
+              <Bar value={v.correct} max={v.total} label={`${skillName(skill)} correct`} />
             </li>
           ))}
         </ul>
@@ -277,10 +285,21 @@ function Done({ summary }: { summary: Summary; studentSet: PracticeSet }) {
             Questions you missed are now flashcards, so they come back until they stick.
           </p>
         )}
-        <a href="/app/practice" className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 font-semibold text-primary-foreground">
+        {area && weakest && (
+          <a href={`${area}/lessons/LESSON-${weakest}`} className="inline-flex min-h-11 items-center justify-center rounded-full border-2 border-primary px-5 font-semibold">
+            Read the lesson: {skillName(weakest)}
+          </a>
+        )}
+        <a href={area ? `${area}/practice` : "/app/practice"} className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 font-semibold text-primary-foreground">
           Another set
         </a>
-        <a href="/app/learn" className="font-semibold text-primary underline">Review flashcards</a>
+        {area && (
+          <div className="flex flex-wrap justify-center gap-x-5 gap-y-1">
+            <a href={`${area}/cards`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">Review flashcards</a>
+            <a href={`${area}/skills`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">Skill map</a>
+            <a href={area} className="inline-flex min-h-11 items-center font-semibold text-primary underline">Today</a>
+          </div>
+        )}
       </div>
     </div>
   );

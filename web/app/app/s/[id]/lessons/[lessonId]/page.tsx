@@ -8,6 +8,8 @@ import { Bar } from "@/components/progress";
 import { LessonAsk } from "@/components/lesson-ask";
 import { Button, Card, ErrorNote } from "@/components/ui";
 import { VideoCard } from "@/components/video";
+import { Crumbs } from "@/components/app-nav";
+import { skillInfo, skillOrder } from "@/lib/catalogue";
 
 // A worked example or checkpoint must be finished before Continue; its own component then
 // reports when it is. Starting not-ready avoids a frame where Continue is wrongly enabled.
@@ -89,7 +91,7 @@ export default function LessonPlayer({ params }: { params: Promise<{ id: string;
   if (view === "watch") {
     return (
       <div className="flex flex-col gap-5">
-        <p className="text-sm font-medium text-muted-foreground">{lesson.title}</p>
+        <Crumbs trail={[{ label: "Learn", href: `/app/s/${id}/lessons` }, { label: lesson.title }]} />
         {tabs}
         <ErrorNote message={error} />
         {lesson.videos.length === 0 && <p>No videos for this skill yet.</p>}
@@ -101,6 +103,7 @@ export default function LessonPlayer({ params }: { params: Promise<{ id: string;
           </p>
           <Button onClick={practiseSkill} disabled={starting}>{starting ? "Starting…" : "Practise 10 questions"}</Button>
         </Card>
+        <Related id={id} skillId={lesson.skill_id} />
       </div>
     );
   }
@@ -115,13 +118,15 @@ export default function LessonPlayer({ params }: { params: Promise<{ id: string;
         {lesson.videos.length > 0 && (
           <Button variant="ghost" onClick={() => setView("watch")}>Videos and practice sets</Button>
         )}
-        <a href={`/app/s/${id}/lessons`} className="font-semibold text-primary underline">More lessons</a>
+        <div className="w-full text-left"><Related id={id} skillId={lesson.skill_id} /></div>
+        <a href={`/app/s/${id}/lessons`} className="font-semibold text-primary underline">All lessons</a>
       </div>
     );
   }
   const block = lesson.blocks[index];
   return (
     <div className="flex flex-col gap-5">
+      <Crumbs trail={[{ label: "Learn", href: `/app/s/${id}/lessons` }, { label: lesson.title }]} />
       {tabs}
       <div className="flex flex-col gap-2">
         <p className="text-sm font-medium text-muted-foreground" aria-live="polite">
@@ -144,7 +149,7 @@ export default function LessonPlayer({ params }: { params: Promise<{ id: string;
         available={lesson.ask.available}
         reason={lesson.ask.reason}
       />
-      <div className="sticky bottom-[4.75rem] z-10 -mx-4 bg-background/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6">
+      <div className="sticky bottom-[4.75rem] z-10 md:bottom-0 -mx-4 bg-background/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6">
         <Button className="w-full" onClick={advance} disabled={!ready}>
           {last ? "Finish lesson" : "Continue"}
         </Button>
@@ -275,5 +280,38 @@ function Checkpoint({ block, skillId, studentId, onReady }: { block: LessonBlock
         </>
       )}
     </div>
+  );
+}
+
+/** Where to go after a lesson: the next lesson in the course, the traps on this skill, and the rest. */
+function Related({ id, skillId }: { id: string; skillId: string }) {
+  const info = skillInfo(skillId);
+  const nextId = skillOrder[skillOrder.indexOf(skillId) + 1];
+  const next = nextId ? skillInfo(nextId) : undefined;
+  return (
+    <Card className="flex flex-col gap-3">
+      <h2 className="font-display text-2xl leading-[0.95]">Keep going</h2>
+      <ul className="flex flex-col gap-2">
+        {next && next.section === info?.section && (
+          <RelatedLink href={`/app/s/${id}/lessons/LESSON-${next.id}`} label="Next lesson" detail={next.lesson?.title ?? next.name} />
+        )}
+        {info?.traps.map((t) => (
+          <RelatedLink key={t.code} href={`/app/traps/${t.code}`} label="Trap to watch for" detail={t.name} />
+        ))}
+        <RelatedLink href={`/app/s/${id}/skills`} label="Skill map" detail="See how this skill is going" />
+        <RelatedLink href={`/app/s/${id}/cards`} label="Flashcards" detail="Review the questions you missed" />
+      </ul>
+    </Card>
+  );
+}
+
+function RelatedLink({ href, label, detail }: { href: string; label: string; detail: string }) {
+  return (
+    <li>
+      <a href={href} className="flex min-h-12 flex-col justify-center rounded-md border border-border px-4 py-2 hover:border-primary">
+        <span className="text-xs font-semibold uppercase tracking-wide text-primary">{label}</span>
+        <span className="font-medium text-heading">{detail}</span>
+      </a>
+    </li>
   );
 }

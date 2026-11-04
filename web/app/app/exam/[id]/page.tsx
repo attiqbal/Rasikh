@@ -85,7 +85,7 @@ export default function ExamRun({ params }: { params: Promise<{ id: string }> })
     return <Break state={state} serverNow={serverNow} onChange={setState} id={id} />;
   }
   if (state.status === "interrupted") {
-    return <p className="p-6">This exam was restarted. <a className="underline" href="/app">Back home</a></p>;
+    return <p className="p-6">This exam was restarted. <a className="underline" href="/app/exam">Back to mocks</a></p>;
   }
   if (!state.module) return <p className="p-6">Loading…</p>;
   return (
@@ -334,7 +334,7 @@ function LeaveButton({ id, onState, compact = false }: { id: string; onState: (s
   async function leaveForNow() {
     setBusy(true);
     await flush(id); // answers still waiting in this browser go to the server first
-    window.location.href = "/app";
+    window.location.href = "/app/exam";
   }
   async function endTest() {
     setBusy(true);
@@ -404,8 +404,8 @@ function Ended({ state }: { state: ExamState }) {
         You answered {state.answered ?? 0} question{state.answered === 1 ? "" : "s"} before you left. This attempt
         was not scored and does not count toward your progress.
       </p>
-      <a href="/app" className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 font-semibold text-primary-foreground">
-        Back home
+      <a href="/app/exam" className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 font-semibold text-primary-foreground">
+        Back to mocks
       </a>
     </main>
   );

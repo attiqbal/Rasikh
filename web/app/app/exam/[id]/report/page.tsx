@@ -3,7 +3,11 @@
 import { use, useEffect, useState } from "react";
 import { ApiError, get, type Report } from "@/lib/api";
 import { Card, ErrorNote } from "@/components/ui";
+import { Crumbs } from "@/components/app-nav";
 import { RichText } from "@/components/rich-text";
+import { Bar } from "@/components/progress";
+import { skillName } from "@/lib/catalogue";
+import { useCurrentStudent } from "@/lib/current-student";
 
 const NAMES: Record<string, string> = { reading_writing: "Reading and Writing", math: "Math" };
 
@@ -12,6 +16,7 @@ export default function ReportPage({ params }: { params: Promise<{ id: string }>
   const [rep, setRep] = useState<Report | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [only, setOnly] = useState<"all" | "wrong">("wrong");
+  const student = useCurrentStudent();
   useEffect(() => {
     get<Report>(`/exams/${id}/report`)
       .then(setRep)
@@ -20,8 +25,13 @@ export default function ReportPage({ params }: { params: Promise<{ id: string }>
   if (error) return <ErrorNote message={error} />;
   if (!rep) return <p>Loading…</p>;
   const rows = rep.review.filter((r) => r.counted && (only === "all" || !r.correct));
+  const area = student ? `/app/s/${student.id}` : null;
+  // Weakest skills first: the ones to study next.
+  const skills = Object.entries(rep.counts.skills).sort(([, a], [, b]) => a.correct / Math.max(a.scored, 1) - b.correct / Math.max(b.scored, 1));
+  const toWork = skills.filter(([, v]) => v.correct < v.scored).slice(0, 3);
   return (
     <div className="flex flex-col gap-5">
+      <Crumbs trail={[{ label: "Mock", href: area ? `${area}/mock` : "/app/exam" }, { label: "Results" }]} />
       <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">Your mock results</h1>
       <p className="text-sm text-muted-foreground">{rep.label}</p>
       {rep.estimate ? (
@@ -49,11 +59,30 @@ export default function ReportPage({ params }: { params: Promise<{ id: string }>
           </ul>
         </Card>
       ))}
+      {area && toWork.length > 0 && (
+        <Card className="flex flex-col gap-3 border-2 border-primary">
+          <h2 className="font-display text-2xl leading-[0.95]">What to work on next</h2>
+          <p className="text-sm text-muted-foreground">The skills where this mock lost the most marks. Read the lesson, then practise.</p>
+          <ul className="flex flex-col gap-2">
+            {toWork.map(([k, v]) => (
+              <li key={k}>
+                <a href={`${area}/lessons/LESSON-${k}`} className="flex min-h-12 items-center justify-between gap-3 rounded-md border border-border px-4 py-2 hover:border-primary">
+                  <span className="font-medium text-heading">{skillName(k)}</span>
+                  <span className="shrink-0 text-sm text-muted-foreground">{v.correct}/{v.scored} · Lesson →</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
       <Card>
-        <h2 className="mb-2 font-display text-2xl leading-[0.95]">By skill</h2>
-        <ul className="flex flex-col gap-1 text-sm">
-          {Object.entries(rep.counts.skills).sort().map(([k, v]) => (
-            <li key={k} className="flex justify-between"><span>{k}</span><span className="tabular-nums">{v.correct}/{v.scored}</span></li>
+        <h2 className="mb-3 font-display text-2xl leading-[0.95]">By skill</h2>
+        <ul className="flex flex-col gap-3 text-sm">
+          {skills.map(([k, v]) => (
+            <li key={k} className="flex flex-col gap-1">
+              <div className="flex justify-between gap-3"><span>{skillName(k)}</span><span className="tabular-nums">{v.correct}/{v.scored}</span></div>
+              <Bar value={v.correct} max={Math.max(v.scored, 1)} label={`${skillName(k)} correct`} />
+            </li>
           ))}
         </ul>
       </Card>
@@ -84,7 +113,11 @@ export default function ReportPage({ params }: { params: Promise<{ id: string }>
           )}
         </Card>
       ))}
-      <a href="/app" className="font-semibold text-primary underline">Back home</a>
+      <div className="flex flex-wrap gap-x-5 gap-y-1">
+        <a href={area ? `${area}/skills` : "/app/practice"} className="inline-flex min-h-11 items-center font-semibold text-primary underline">Skill map</a>
+        <a href={area ? `${area}/mock` : "/app/exam"} className="inline-flex min-h-11 items-center font-semibold text-primary underline">Mock exams</a>
+        <a href={area ?? "/app"} className="inline-flex min-h-11 items-center font-semibold text-primary underline">Today</a>
+      </div>
     </div>
   );
 }

@@ -4,6 +4,7 @@ import { use, useEffect, useState } from "react";
 import { ApiError, get, newKey, post, type PracticeSet, type SkillLevel, type SkillMap, type SkillRow } from "@/lib/api";
 import { Ring } from "@/components/progress";
 import { Card, ErrorNote } from "@/components/ui";
+import { PageTitle } from "@/components/app-nav";
 
 const LEVELS: Record<SkillLevel, { label: string; fill: number; stroke: string }> = {
   not_started: { label: "Not started", fill: 0, stroke: "stroke-muted" },
@@ -45,7 +46,7 @@ export default function Skills({ params }: { params: Promise<{ id: string }> }) 
   const names = { reading_writing: "Reading and Writing", math: "Math" };
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">Skill map</h1>
+      <PageTitle eyebrow="Practice" title="Skill map" />
       <ErrorNote message={error} />
       {focus && (
         <Card className="flex items-center justify-between gap-3 border-primary">
@@ -93,7 +94,6 @@ export default function Skills({ params }: { params: Promise<{ id: string }> }) 
           </ul>
         </section>
       ))}
-      <a href={`/app/s/${id}`} className="font-semibold text-primary underline">Back</a>
     </div>
   );
 }

@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { IconTiles } from "@/components/icon-tiles";
 import { LandingPreview } from "@/components/landing-preview";
+import { MobileCtaBar, PrimaryButton, SecondaryButton, SectionTitle, SiteFooter, SiteHeader } from "@/components/marketing";
 import {
-  ArrowRight,
   BookOpen,
   Brain,
   CalendarCheck,
@@ -113,7 +113,7 @@ const faqs = [
 export default function Home() {
   return (
     <div className="relative overflow-x-clip">
-      <SiteHeader />
+      <SiteHeader current="/" />
 
       <main className="pb-24 md:pb-0">
         {/* Band 1, dark hero: testing and tuition, the icon quintet. */}
@@ -165,6 +165,9 @@ export default function Home() {
                 </BentoCard>
               ))}
             </div>
+            <div className="mt-10 flex flex-wrap justify-center gap-3">
+              <SecondaryButton href="/courses/sat">See the Digital SAT course</SecondaryButton>
+            </div>
           </div>
         </section>
 
@@ -208,6 +211,9 @@ export default function Home() {
               <DeviceChip icon={<Tablet />} label="Tablet" note="Practice, videos and full mocks" />
               <DeviceChip icon={<Laptop />} label="Laptop" note="Test-day mock experience" />
             </div>
+            <div className="mt-10 flex justify-center">
+              <SecondaryButton href="/how-it-works">More on how it works</SecondaryButton>
+            </div>
           </div>
         </section>
 
@@ -229,6 +235,11 @@ export default function Home() {
                   <p className="mt-6 rounded-full border-2 border-[#3a3a3a] px-4 py-2 text-center text-sm">Price announced at launch</p>
                 </article>
               ))}
+            </div>
+            <div className="mt-10 flex justify-center">
+              <a href="/plans" className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#141414] px-6 font-medium text-[#fdf9f0]">
+                Compare plans and what is free
+              </a>
             </div>
           </div>
         </section>
@@ -266,54 +277,9 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="band-dark border-t border-hairline px-4 py-10 pb-32 text-sm text-muted-foreground md:pb-10">
-        <div className="mx-auto max-w-6xl sm:px-2 lg:px-4">
-          <p className="font-display text-lg text-heading">examutor</p>
-          <p className="mt-1">Online testing and tuition.</p>
-          <p className="mt-2 max-w-2xl">
-            Examutor is not affiliated with or endorsed by the College Board. SAT is a trademark registered
-            by the College Board. Mock results are Examutor simulations, not official scores.
-          </p>
-        </div>
-      </footer>
+      <SiteFooter />
 
       <MobileCtaBar />
-    </div>
-  );
-}
-
-function SiteHeader() {
-  // Floating pill nav: dark shell, orange square mark, lime-outlined action.
-  return (
-    <header className="sticky top-3 z-30 px-3">
-      <div className="mx-auto flex h-14 max-w-2xl items-center justify-between gap-2 rounded-full bg-[#232323] pl-2 pr-2 text-[#fdf9f0]">
-        <a href="/" className="flex items-center gap-2 font-display text-lg">
-          <span aria-hidden className="grid size-10 place-items-center rounded-[14px] bg-[var(--color-ember-orange)] text-[#141414]">
-            e
-          </span>
-          examutor
-        </a>
-        <nav aria-label="Main" className="flex items-center gap-1 text-[13px] font-medium">
-          <a href="#offer" className="hidden rounded-full px-3 py-2 hover:bg-[#333] md:inline-block">What you get</a>
-          <a href="#look-inside" className="hidden rounded-full px-3 py-2 hover:bg-[#333] md:inline-block">Look inside</a>
-          <a href="#plans" className="hidden rounded-full px-3 py-2 hover:bg-[#333] md:inline-block">Plans</a>
-          <a href="#faq" className="hidden rounded-full px-3 py-2 hover:bg-[#333] md:inline-block">FAQ</a>
-          <a href="/sign-in" className="inline-flex min-h-10 items-center rounded-full border-2 border-primary px-4">
-            Log in
-          </a>
-        </nav>
-      </div>
-    </header>
-  );
-}
-
-/** Phones only: the main action stays in the thumb zone while scrolling. */
-function MobileCtaBar() {
-  return (
-    <div className="pb-safe fixed inset-x-0 bottom-0 z-40 px-4 pt-3 md:hidden">
-      <PrimaryButton href="/sign-up" full>
-        Start free
-      </PrimaryButton>
     </div>
   );
 }
@@ -365,40 +331,5 @@ function DeviceChip({ icon, label, note }: { icon: ReactNode; label: string; not
         <span className="text-sm text-muted-foreground">{note}</span>
       </span>
     </span>
-  );
-}
-
-function SectionTitle({ id, eyebrow, children }: { id: string; eyebrow: string; children: ReactNode }) {
-  return (
-    <div className="text-center">
-      <p className="eyebrow text-heading">{eyebrow}</p>
-      <h2 id={id} className="mx-auto mt-5 max-w-4xl font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em] md:text-[6.75rem]">
-        {children}
-      </h2>
-    </div>
-  );
-}
-
-function PrimaryButton({ href, children, full = false }: { href: string; children: ReactNode; full?: boolean }) {
-  return (
-    <a
-      href={href}
-      className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 font-medium text-primary-foreground transition hover:brightness-105 active:scale-[0.98] ${
-        full ? "w-full" : ""
-      }`}
-    >
-      {children} <ArrowRight aria-hidden className="size-5" />
-    </a>
-  );
-}
-
-function SecondaryButton({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <a
-      href={href}
-      className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-primary px-6 font-medium text-heading transition hover:bg-primary hover:text-primary-foreground active:scale-[0.98]"
-    >
-      {children}
-    </a>
   );
 }

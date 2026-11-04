@@ -5,6 +5,9 @@ import { ShieldCheck } from "lucide-react";
 import { ApiError, get, type TrapPage } from "@/lib/api";
 import { Card, ErrorNote } from "@/components/ui";
 import { DraftNote } from "@/components/traps";
+import { Crumbs } from "@/components/app-nav";
+import { skillName } from "@/lib/catalogue";
+import { useCurrentStudent } from "@/lib/current-student";
 
 // One trap: what it is, how it fools you, the checklist that keeps you safe, and examples.
 export default function TrapDetail({ params }: { params: Promise<{ code: string }> }) {
@@ -12,6 +15,7 @@ export default function TrapDetail({ params }: { params: Promise<{ code: string 
   const [trap, setTrap] = useState<TrapPage | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [open, setOpen] = useState<number[]>([]);
+  const student = useCurrentStudent();
 
   useEffect(() => {
     get<TrapPage>(`/traps/${encodeURIComponent(code)}`)
@@ -25,7 +29,7 @@ export default function TrapDetail({ params }: { params: Promise<{ code: string 
   if (!trap) return <p>Loading…</p>;
   return (
     <div className="flex flex-col gap-5">
-      <a href="/app/traps" className="text-sm font-semibold text-primary underline">All traps</a>
+      <Crumbs trail={[{ label: "Trap guide", href: "/app/traps" }, { label: trap.name }]} />
       <div>
         <p className="text-sm font-semibold text-muted-foreground">
           {trap.section === "math" ? "Math" : "Reading and Writing"} · {trap.family_name}
@@ -77,6 +81,25 @@ export default function TrapDetail({ params }: { params: Promise<{ code: string 
           )}
         </Card>
       ))}
+      {trap.skills.length > 0 && (
+        <Card className="flex flex-col gap-3">
+          <h2 className="font-display text-2xl leading-[0.95]">Where it shows up</h2>
+          <p className="text-sm text-muted-foreground">This trap is common in these skills. Each lesson has practice sets to try it for real.</p>
+          <ul className="flex flex-col gap-2">
+            {trap.skills.map((k) => (
+              <li key={k}>
+                {student ? (
+                  <a href={`/app/s/${student.id}/lessons/LESSON-${k}`} className="flex min-h-11 items-center justify-between rounded-md border border-border px-4 font-semibold hover:border-primary">
+                    {skillName(k)} <span aria-hidden className="text-primary">Lesson →</span>
+                  </a>
+                ) : (
+                  <span className="font-semibold">{skillName(k)}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
       <p className="text-xs text-muted-foreground">Original Examutor examples. Not official SAT material.</p>
     </div>
   );

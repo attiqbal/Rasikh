@@ -4,6 +4,7 @@ import { use, useEffect, useState } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { ApiError, get, type LessonList, type LessonListItem } from "@/lib/api";
 import { Card, ErrorNote } from "@/components/ui";
+import { PageTitle } from "@/components/app-nav";
 import { VideoCard } from "@/components/video";
 
 const SECTIONS = [
@@ -29,7 +30,10 @@ export default function Lessons({ params }: { params: Promise<{ id: string }> })
   const list = data.lessons;
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">Learn</h1>
+      <PageTitle title="Learn">
+        One lesson for every skill, each with its videos and practice sets.
+        {list.length > 0 && ` ${list.filter((l) => l.completed).length} of ${list.length} done.`}
+      </PageTitle>
       {data.orientation.length > 0 && (
         <details className="group flex flex-col gap-3">
           <summary className="cursor-pointer font-display text-2xl font-light">
@@ -55,8 +59,6 @@ export default function Lessons({ params }: { params: Promise<{ id: string }> })
           </section>
         );
       })}
-      <a href={`/app/s/${id}/traps`} className="font-semibold text-primary underline">Traps and pitfalls</a>
-      <a href={`/app/s/${id}`} className="font-semibold text-primary underline">Back</a>
     </div>
   );
 }

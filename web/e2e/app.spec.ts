@@ -3,11 +3,57 @@ import { accessible, answerQuestion, openStudent } from "./helpers";
 
 test("student page and skill map", async ({ page }) => {
   await openStudent(page);
-  await expect(page.getByRole("heading", { name: "Skill map" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Everything" })).toBeVisible();
   await accessible(page, "student page");
   await page.getByRole("link", { name: "Open skill map" }).click();
   await expect(page.getByText("Practise this next")).toBeVisible();
   await accessible(page, "skill map");
+});
+
+test("the tab bar and sub-menus reach every part of a student's area", async ({ page }) => {
+  const student = await openStudent(page);
+  const tabs = page.getByRole("navigation", { name: "Tabs" });
+  await expect(tabs.getByRole("link", { name: "Today" })).toHaveAttribute("aria-current", "page");
+
+  await tabs.getByRole("link", { name: "Practice" }).click();
+  await page.waitForURL(`**${student}/practice`);
+  await expect(page.getByRole("heading", { name: "Quick set" })).toBeVisible();
+  await accessible(page, "practice hub");
+  const sub = page.getByRole("navigation", { name: "Practice" });
+  await sub.getByRole("link", { name: "Flashcards" }).click();
+  await expect(page.getByRole("heading", { name: "Flashcards" })).toBeVisible();
+
+  await tabs.getByRole("link", { name: "Learn" }).click();
+  await page.waitForURL(`**${student}/lessons`);
+  await page.getByRole("navigation", { name: "Learn" }).getByRole("link", { name: "Trap guide" }).click();
+  await expect(page.getByRole("heading", { name: "Trap guide" })).toBeVisible();
+  // The trap guide has no student in its address, but the tabs still lead back to theirs.
+  await expect(tabs.getByRole("link", { name: "Mock" })).toHaveAttribute("href", `${student}/mock`);
+
+  await tabs.getByRole("link", { name: "Mock" }).click();
+  await expect(page.getByRole("button", { name: "Start a mock exam" })).toBeVisible();
+  await accessible(page, "mock hub");
+
+  await tabs.getByRole("link", { name: "Plan" }).click();
+  await page.waitForURL(`**${student}/plan`);
+  await accessible(page, "plan");
+});
+
+test("signed-out pages have the site menu and footer", async ({ page }) => {
+  for (const [path, heading] of [
+    ["/courses/sat", /Digital/],
+    ["/how-it-works", /Test\. Learn/],
+    ["/plans", /A course that fits/],
+    ["/about", /Built to/],
+  ] as const) {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
+    await expect(page.getByRole("contentinfo")).toBeVisible();
+    await accessible(page, path);
+  }
+  await page.locator("summary[aria-label=Menu]").click();
+  await page.getByRole("link", { name: "Plans", exact: true }).first().click();
+  await page.waitForURL("**/plans");
 });
 
 test("practise a question, answer it and see the explanation", async ({ page }) => {

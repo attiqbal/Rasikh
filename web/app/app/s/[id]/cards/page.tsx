@@ -4,6 +4,7 @@ import { use, useCallback, useEffect, useRef, useState } from "react";
 import { ApiError, get, post, type Feedback, type Question } from "@/lib/api";
 import { QuestionBody } from "@/components/question-view";
 import { Button, Card, ErrorNote } from "@/components/ui";
+import { PageTitle } from "@/components/app-nav";
 
 type CardT = { id: string; box: number; front: Question; back: Feedback };
 
@@ -82,11 +83,9 @@ export default function Cards({ params }: { params: Promise<{ id: string }> }) {
   const card = cards[0];
   return (
     <div className="flex flex-col gap-5">
-      <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">Flashcards</h1>
-      <p className="text-sm text-muted-foreground">
-        Made from questions you missed. Cards you know come back later; cards you miss come back
-        sooner.
-      </p>
+      <PageTitle eyebrow="Practice" title="Flashcards">
+        Made from questions you missed. Cards you know come back later; cards you miss come back sooner.
+      </PageTitle>
       {!card ? (
         <Card>
           <p className="font-display text-2xl leading-[0.95]">
@@ -95,6 +94,9 @@ export default function Cards({ params }: { params: Promise<{ id: string }> }) {
           <p className="mt-1 text-muted-foreground">
             Missed questions in practice and mocks show up here as cards.
           </p>
+          <a href={`/app/s/${id}/practice`} className="mt-4 inline-flex min-h-11 items-center justify-center rounded-full border-2 border-primary px-5 font-semibold">
+            Do a practice set
+          </a>
         </Card>
       ) : (
         <>
@@ -126,7 +128,6 @@ export default function Cards({ params }: { params: Promise<{ id: string }> }) {
           )}
         </>
       )}
-      <a href={`/app/s/${id}`} className="font-semibold text-primary underline">Back</a>
     </div>
   );
 }

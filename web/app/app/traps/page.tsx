@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ApiError, get, type TrapSummary } from "@/lib/api";
+import { PageTitle } from "@/components/app-nav";
 import { Card, ErrorNote } from "@/components/ui";
 
 const SECTIONS = [
@@ -28,11 +29,10 @@ export default function TrapLibrary() {
   const families = Array.from(new Set(shown.filter((t) => t.kind === "trap").map((t) => t.family_name)));
   return (
     <div className="flex flex-col gap-5">
-      <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">Traps and pitfalls</h1>
-      <p className="text-muted-foreground">
-        Every wrong answer on the SAT is built to catch a particular mistake. Learn the traps,
-        and you can see them coming.
-      </p>
+      <PageTitle eyebrow="Learn" title="Trap guide">
+        Every wrong answer on the SAT is built to catch a particular mistake. Learn the traps, and you can see them
+        coming.
+      </PageTitle>
       {list.length === 0 ? (
         <Card>The trap library is being reviewed and will appear here soon.</Card>
       ) : (

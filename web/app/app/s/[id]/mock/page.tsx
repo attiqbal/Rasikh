@@ -1,0 +1,95 @@
+"use client";
+
+import { use, useState } from "react";
+import { Calculator, Clock, Coffee, DoorOpen, Laptop, ListChecks } from "lucide-react";
+import { ApiError, newKey, post, type ExamState } from "@/lib/api";
+import { catalogue } from "@/lib/catalogue";
+import { PageTitle } from "@/components/app-nav";
+import { LiveExam } from "@/components/live-exam";
+import { Button, Card, ErrorNote } from "@/components/ui";
+
+// The Mock hub: resume a running mock, or start a new one in mock or practice mode, with what
+// to expect on the day.
+export default function MockHub({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = use(params);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const sections = catalogue.sections;
+  const total = sections.reduce((n, s) => n + s.minutes, 0) + 10;
+
+  async function start(mode: "mock" | "practice") {
+    setBusy(true);
+    setError(null);
+    try {
+      const exam = await post<ExamState>(`/students/${id}/exams`, { mode }, newKey("exam"));
+      window.location.href = `/app/exam/${exam.id}`;
+    } catch (err) {
+      if (err instanceof ApiError && err.code === "exam_running") {
+        window.location.href = `/app/exam/${(err.detail as { id: string }).id}`;
+        return;
+      }
+      setError(err instanceof ApiError ? err.message : "Something went wrong.");
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="flex flex-col gap-5">
+      <PageTitle eyebrow="Mock" title="Mock exams">
+        A full test that runs like test day, then a breakdown of every question.
+      </PageTitle>
+      <LiveExam studentId={id} />
+      <ErrorNote message={error} />
+      <Card className="flex flex-col gap-4">
+        <h2 className="font-display text-2xl leading-[0.95]">Full mock exam</h2>
+        <ol className="flex flex-col gap-2 text-sm">
+          {sections.map((s, i) => (
+            <li key={s.id} className="flex flex-col gap-2">
+              {i > 0 && (
+                <span className="flex items-center justify-between gap-3 rounded-md border border-dashed border-border px-4 py-3">
+                  <span className="flex items-center gap-2"><Coffee aria-hidden className="size-4" /> Break</span>
+                  <span className="text-muted-foreground">10 min</span>
+                </span>
+              )}
+              <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-md bg-muted px-4 py-3">
+                <span className="font-semibold text-heading">{i + 1}. {s.name}</span>
+                <span className="text-muted-foreground">{s.modules} modules · {s.questions} questions · {s.minutes} min</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+        <p className="text-sm text-muted-foreground">
+          About {Math.floor(total / 60)} hours {total % 60} minutes in all. The second module of each section gets
+          easier or harder depending on how the first one went.
+        </p>
+        <Button onClick={() => start("mock")} disabled={busy}>Start a mock exam</Button>
+        <Button variant="ghost" onClick={() => start("practice")} disabled={busy}>
+          Start in practice mode (breaks can be skipped)
+        </Button>
+        <p className="text-sm text-muted-foreground">Examutor simulation; not an official SAT score.</p>
+      </Card>
+      <Card className="flex flex-col gap-3">
+        <h2 className="font-display text-2xl leading-[0.95]">Before you start</h2>
+        <ul className="flex flex-col gap-3 text-sm">
+          <Tip icon={<Laptop />}>Use a laptop or tablet if you can, somewhere quiet, as on test day.</Tip>
+          <Tip icon={<Clock />}>Our server keeps the clock. It keeps running if you close the tab, so set aside the whole time.</Tip>
+          <Tip icon={<Calculator />}>Math has a calculator and a formula list on screen. Reading and Writing has a highlighter and line reader.</Tip>
+          <Tip icon={<DoorOpen />}>Need to stop? Leave for now and resume from here, or end the test. An ended test is not scored.</Tip>
+          <Tip icon={<ListChecks />}>Afterwards you get counts by section, module and skill, with every question explained.</Tip>
+        </ul>
+        <a href={`/app/s/${id}/lessons`} className="text-sm font-semibold text-primary underline">
+          Watch the getting-started videos on pacing and the mock first
+        </a>
+      </Card>
+    </div>
+  );
+}
+
+function Tip({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <li className="flex gap-3">
+      <span aria-hidden className="mt-0.5 text-primary [&>svg]:size-5">{icon}</span>
+      <span>{children}</span>
+    </li>
+  );
+}
