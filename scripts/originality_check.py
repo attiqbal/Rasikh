@@ -26,6 +26,7 @@ STANDARD_PROMPTS = [
     r"based on the texts, how would the author of text 2 most likely respond to the claim made by the author of text 1",
     r"based on the texts, which choice best describes (the relationship between text 1 and text 2|how the information in text 2 relates to the claim in text 1|how text 2 relates to text 1)",
     r"which choice most effectively uses relevant information from the notes to accomplish this goal",
+    r"the student wants to make a generalization about the kind of (study|research|project)",
     r"while researching a topic, a student has taken the following notes",
     r"which finding, if true, would most directly (support|weaken)",
     r"which quotation from [^?]* most effectively illustrates the claim",

@@ -1,5 +1,5 @@
 # ruff: noqa: E501
-"""Batch 5 data-table items (RW-IAI-03, ids 0201 and up): re-check every option against the printed table.
+"""Batch 5 and batch 11 data-table items (RW-IAI-03, ids 0201 to 0399): re-check every option against the printed table.
 
 Like test_rw_data_tables.py, this parses the table and each option back out of the item text, so it does not trust the
 generator. For each item exactly the keyed option must be both true and on point: it supports the hypothesis, weakens
@@ -12,7 +12,7 @@ from pathlib import Path
 ITEMS_FILE = Path(__file__).resolve().parents[2] / "content/sat/items/rw-candidate-information-and-ideas.json"
 BATCH5 = [
     it for it in json.loads(ITEMS_FILE.read_text())["items"]
-    if it["skill_id"] == "RW-IAI-03" and 201 <= int(it["question_id"].rsplit("-", 1)[1]) <= 299
+    if it["skill_id"] == "RW-IAI-03" and 201 <= int(it["question_id"].rsplit("-", 1)[1]) <= 399
 ]
 LOWER_IS_BETTER = {("Old shoes", "New shoes"), ("Cool water", "Warm water")}
 
@@ -72,7 +72,7 @@ def on_point(it: dict, text: str) -> bool:
 
 
 def test_forty_batch5_items_exist() -> None:
-    assert len(BATCH5) == 40
+    assert len(BATCH5) == 54
 
 
 def test_exactly_the_keyed_option_is_on_point_by_the_printed_table() -> None:
