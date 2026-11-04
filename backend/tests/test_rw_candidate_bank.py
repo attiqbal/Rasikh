@@ -53,6 +53,11 @@ def test_ids_and_questions_are_unique_across_the_whole_bank() -> None:
 
 def test_blank_present_where_a_completion_is_asked() -> None:
     for it in ITEMS:
+        # A word-in-context item on a quoted public-domain passage asks what one of its words
+        # means instead, so the quotation stays word for word.
+        if it["stem"].startswith("As used in the text, what does the word"):
+            assert it["provenance"] == "licensed_open", it["question_id"]
+            continue
         if it["skill_id"] in {"RW-EOI-01", "RW-SEC-01", "RW-SEC-02", "RW-CAS-01"}:
             assert "_______" in it["stimulus"], it["question_id"]
 

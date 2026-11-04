@@ -24912,6 +24912,3508 @@
     "Going from x = 8 to x = 13 adds 6(5) = 30, so the prediction is 55 + 30 = 85."
    ],
    "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "EX-M-PSD06H3-0001",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-06",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A survey of a random sample of 1400 customers of a grocery chain produced an estimate with a margin of error of about 6 percentage points. The researchers want a new estimate whose margin of error is about half as large. About how many people should the new random sample include?",
+   "correct_answer": "B",
+   "explanation": "The margin of error shrinks with the square root of the sample size. To halve it, multiply the sample size by 2^2 = 4: 1400 * 4 = 5600.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 2800",
+    "B) 5600",
+    "C) 11200",
+    "D) 700"
+   ],
+   "distractor_rationales": {
+    "A": "Half the correct value: divided one time too many.",
+    "C": "Double the correct value: skipped a division by 2.",
+    "D": "wrong direction"
+   },
+   "validation_results": {
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-06:t6_quarter_moe",
+   "hints": [
+    "How does the margin of error change as the sample grows?",
+    "The margin of error shrinks with the square root of the sample size, not the sample size itself.",
+    "To divide the margin by some factor, multiply the sample size by that factor squared."
+   ],
+   "solution_steps": [
+    "The margin of error shrinks with the square root of the sample size.",
+    "To halve it, multiply the sample size by 2^2 = 4: 1400 * 4 = 5600."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "C": "m-factor",
+    "D": "m-percent"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD06H3-0002",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-06",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A town has 13000 households. In a random sample of the town's households, 20% reported owning a bicycle, with a margin of error of 2 percentage points. Based on this result, what is the greatest plausible number of households in the town that own a bicycle?",
+   "correct_answer": "C",
+   "explanation": "The plausible percents run from 18% to 22%. The greatest is 22% of 13000: 13000 * 22/100 = 2860.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 2859",
+    "B) 2862",
+    "C) 2860",
+    "D) 1430"
+   ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "B": "Off by two: an arithmetic slip.",
+    "D": "Half the correct value: divided one time too many."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-06:t6_greatest_plausible",
+   "hints": [
+    "What range of percents is plausible once the margin of error is included?",
+    "The greatest plausible percent is the estimate plus the margin of error.",
+    "Take that percent of the whole population."
+   ],
+   "solution_steps": [
+    "The plausible percents run from 18% to 22%.",
+    "The greatest is 22% of 13000: 13000 * 22/100 = 2860."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "D": "m-factor"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD06H3-0003",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-06",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "An inspector selected 200 of the 2400 library books in a warehouse at random and found that 9 of them had a torn page. Based on this sample, about how many of the library books that were not inspected would be expected to be like this?",
+   "correct_answer": "C",
+   "explanation": "The sample rate is 9/200. 2200 items were not inspected, so expect 2200 * 9/200 = 99.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 101",
+    "B) 97",
+    "C) 99",
+    "D) 198"
+   ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "B": "Off by two: an arithmetic slip.",
+    "D": "Double the correct value: skipped a division by 2."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-06:t6_remaining_estimate",
+   "hints": [
+    "What fraction of the sample had the feature?",
+    "Apply that fraction to the items that were not inspected, not to all of them.",
+    "Subtract the sample from the total first, then multiply by the sample rate."
+   ],
+   "solution_steps": [
+    "The sample rate is 9/200. 2200 items were not inspected.",
+    "Expect 2200 * 9/200 = 99."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "D": "m-factor"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD06H3-0004",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-06",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Separate random samples of adults in two towns were asked whether they use the town library. In Cedarville, 56% said yes, with a margin of error of 5 percentage points. In Eastport, 51% said yes, with a margin of error of 3 percentage points. Which conclusion is best supported?",
+   "correct_answer": "B",
+   "explanation": "The plausible range for Cedarville is 51% to 61%, and for Eastport it is 48% to 54%. The ranges overlap, so either town could have the higher true percent.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) The percent of all adults in Cedarville who use the library is plausibly higher than in Eastport.",
+    "B) The data do not show clearly which town has the higher percent of adults who use the library.",
+    "C) Exactly 5 percentage points more adults use the library in Cedarville than in Eastport.",
+    "D) Every adult in Cedarville is more likely to use the library than every adult in Eastport."
+   ],
+   "distractor_rationales": {
+    "A": "overreaches what the design supports",
+    "C": "overreaches what the design supports",
+    "D": "overreaches what the design supports"
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-06:t6_overlap",
+   "hints": [
+    "What is the plausible range for each town?",
+    "Each range is the estimate minus and plus its margin of error.",
+    "If the ranges overlap, either town could be higher; if they do not, one is plausibly higher."
+   ],
+   "solution_steps": [
+    "The plausible range for Cedarville is 51% to 61%, and for Eastport it is 48% to 54%.",
+    "The ranges overlap, so either town could have the higher true percent.",
+    "So the answer is The data do not show clearly which town has the higher percent of adults who use the library.."
+   ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD06H3-0005",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-06",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A survey of a random sample of 750 customers of a grocery chain produced an estimate with a margin of error of about 6 percentage points. The researchers want a new estimate whose margin of error is about half as large. About how many people should the new random sample include?",
+   "correct_answer": "C",
+   "explanation": "The margin of error shrinks with the square root of the sample size. To halve it, multiply the sample size by 2^2 = 4: 750 * 4 = 3000.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 1500",
+    "B) 6000",
+    "C) 3000",
+    "D) 375"
+   ],
+   "distractor_rationales": {
+    "A": "Half the correct value: divided one time too many.",
+    "B": "Double the correct value: skipped a division by 2.",
+    "D": "wrong direction"
+   },
+   "validation_results": {
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-06:t6_quarter_moe",
+   "hints": [
+    "How does the margin of error change as the sample grows?",
+    "The margin of error shrinks with the square root of the sample size, not the sample size itself.",
+    "To divide the margin by some factor, multiply the sample size by that factor squared."
+   ],
+   "solution_steps": [
+    "The margin of error shrinks with the square root of the sample size.",
+    "To halve it, multiply the sample size by 2^2 = 4: 750 * 4 = 3000."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-factor",
+    "D": "m-percent"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD06H3-0006",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-06",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A town has 28000 households. In a random sample of the town's households, 54% reported owning a bicycle, with a margin of error of 3 percentage points. Based on this result, what is the greatest plausible number of households in the town that own a bicycle?",
+   "correct_answer": "D",
+   "explanation": "The plausible percents run from 51% to 57%. The greatest is 57% of 28000: 28000 * 57/100 = 15960.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 15962",
+    "B) 15961",
+    "C) 254721600",
+    "D) 15960"
+   ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Squared the answer instead of stopping."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-06:t6_greatest_plausible",
+   "hints": [
+    "What range of percents is plausible once the margin of error is included?",
+    "The greatest plausible percent is the estimate plus the margin of error.",
+    "Take that percent of the whole population."
+   ],
+   "solution_steps": [
+    "The plausible percents run from 51% to 57%.",
+    "The greatest is 57% of 28000: 28000 * 57/100 = 15960."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "C": "m-extra"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD06H3-0007",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-06",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "An inspector selected 50 of the 1650 phone cases in a warehouse at random and found that 2 of them had a scratch. Based on this sample, about how many of the phone cases that were not inspected would be expected to be like this?",
+   "correct_answer": "B",
+   "explanation": "The sample rate is 2/50. 1600 items were not inspected, so expect 1600 * 2/50 = 64.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 65",
+    "B) 64",
+    "C) 63",
+    "D) -64"
+   ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "C": "Off by one: a small arithmetic slip.",
+    "D": "Right size, wrong sign."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-06:t6_remaining_estimate",
+   "hints": [
+    "What fraction of the sample had the feature?",
+    "Apply that fraction to the items that were not inspected, not to all of them.",
+    "Subtract the sample from the total first, then multiply by the sample rate."
+   ],
+   "solution_steps": [
+    "The sample rate is 2/50. 1600 items were not inspected.",
+    "Expect 1600 * 2/50 = 64."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-slip",
+    "D": "m-sign"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD06H3-0008",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-06",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Separate random samples of adults in two towns were asked whether they use the town library. In Eastport, 69% said yes, with a margin of error of 2 percentage points. In Ashford, 46% said yes, with a margin of error of 4 percentage points. Which conclusion is best supported?",
+   "correct_answer": "A",
+   "explanation": "The plausible range for Eastport is 67% to 71%, and for Ashford it is 42% to 50%. The ranges do not overlap, so the percent in Eastport is plausibly higher.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) The percent of all adults in Eastport who use the library is plausibly higher than in Ashford.",
+    "B) The data do not show clearly which town has the higher percent of adults who use the library.",
+    "C) Exactly 23 percentage points more adults use the library in Eastport than in Ashford.",
+    "D) Every adult in Eastport is more likely to use the library than every adult in Ashford."
+   ],
+   "distractor_rationales": {
+    "B": "overreaches what the design supports",
+    "C": "overreaches what the design supports",
+    "D": "overreaches what the design supports"
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-06:t6_overlap",
+   "hints": [
+    "What is the plausible range for each town?",
+    "Each range is the estimate minus and plus its margin of error.",
+    "If the ranges overlap, either town could be higher; if they do not, one is plausibly higher."
+   ],
+   "solution_steps": [
+    "The plausible range for Eastport is 67% to 71%, and for Ashford it is 42% to 50%.",
+    "The ranges do not overlap, so the percent in Eastport is plausibly higher.",
+    "So the answer is The percent of all adults in Eastport who use the library is plausibly higher than in Ashford.."
+   ],
+   "distractor_traps": {
+    "B": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD06H3-0009",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-06",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A survey of a random sample of 1250 students in a school district produced an estimate with a margin of error of about 6 percentage points. The researchers want a new estimate whose margin of error is about half as large. About how many people should the new random sample include?",
+   "correct_answer": "C",
+   "explanation": "The margin of error shrinks with the square root of the sample size. To halve it, multiply the sample size by 2^2 = 4: 1250 * 4 = 5000.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 2500",
+    "B) 10000",
+    "C) 5000",
+    "D) 625"
+   ],
+   "distractor_rationales": {
+    "A": "Half the correct value: divided one time too many.",
+    "B": "Double the correct value: skipped a division by 2.",
+    "D": "wrong direction"
+   },
+   "validation_results": {
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-06:t6_quarter_moe",
+   "hints": [
+    "How does the margin of error change as the sample grows?",
+    "The margin of error shrinks with the square root of the sample size, not the sample size itself.",
+    "To divide the margin by some factor, multiply the sample size by that factor squared."
+   ],
+   "solution_steps": [
+    "The margin of error shrinks with the square root of the sample size.",
+    "To halve it, multiply the sample size by 2^2 = 4: 1250 * 4 = 5000."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-factor",
+    "D": "m-percent"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD06H3-0010",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-06",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A town has 16000 households. In a random sample of the town's households, 70% reported owning a bicycle, with a margin of error of 5 percentage points. Based on this result, what is the greatest plausible number of households in the town that own a bicycle?",
+   "correct_answer": "C",
+   "explanation": "The plausible percents run from 65% to 75%. The greatest is 75% of 16000: 16000 * 75/100 = 12000.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 6000",
+    "B) 12002",
+    "C) 12000",
+    "D) 144000000"
+   ],
+   "distractor_rationales": {
+    "A": "Half the correct value: divided one time too many.",
+    "B": "Off by two: an arithmetic slip.",
+    "D": "Squared the answer instead of stopping."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-06:t6_greatest_plausible",
+   "hints": [
+    "What range of percents is plausible once the margin of error is included?",
+    "The greatest plausible percent is the estimate plus the margin of error.",
+    "Take that percent of the whole population."
+   ],
+   "solution_steps": [
+    "The plausible percents run from 65% to 75%.",
+    "The greatest is 75% of 16000: 16000 * 75/100 = 12000."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-slip",
+    "D": "m-extra"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD06H3-0011",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-06",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "An inspector selected 80 of the 4320 light bulbs in a warehouse at random and found that 9 of them failed a brightness test. Based on this sample, about how many of the light bulbs that were not inspected would be expected to be like this?",
+   "correct_answer": "477",
+   "explanation": "The sample rate is 9/80. 4240 items were not inspected, so expect 4240 * 9/80 = 477.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "477",
+    "477.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-06:t6_remaining_estimate",
+   "hints": [
+    "What fraction of the sample had the feature?",
+    "Apply that fraction to the items that were not inspected, not to all of them.",
+    "Subtract the sample from the total first, then multiply by the sample rate."
+   ],
+   "solution_steps": [
+    "The sample rate is 9/80. 4240 items were not inspected.",
+    "Expect 4240 * 9/80 = 477."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD06H3-0012",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-06",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A survey of a random sample of 1100 voters in a county produced an estimate with a margin of error of about 6 percentage points. The researchers want a new estimate whose margin of error is about half as large. About how many people should the new random sample include?",
+   "correct_answer": "A",
+   "explanation": "The margin of error shrinks with the square root of the sample size. To halve it, multiply the sample size by 2^2 = 4: 1100 * 4 = 4400.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 4400",
+    "B) 2200",
+    "C) 8800",
+    "D) 550"
+   ],
+   "distractor_rationales": {
+    "B": "Half the correct value: divided one time too many.",
+    "C": "Double the correct value: skipped a division by 2.",
+    "D": "wrong direction"
+   },
+   "validation_results": {
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-06:t6_quarter_moe",
+   "hints": [
+    "How does the margin of error change as the sample grows?",
+    "The margin of error shrinks with the square root of the sample size, not the sample size itself.",
+    "To divide the margin by some factor, multiply the sample size by that factor squared."
+   ],
+   "solution_steps": [
+    "The margin of error shrinks with the square root of the sample size.",
+    "To halve it, multiply the sample size by 2^2 = 4: 1100 * 4 = 4400."
+   ],
+   "distractor_traps": {
+    "B": "m-factor",
+    "C": "m-factor",
+    "D": "m-percent"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD06H3-0013",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-06",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "A town has 14000 households. In a random sample of the town's households, 47% reported owning a bicycle, with a margin of error of 5 percentage points. Based on this result, what is the greatest plausible number of households in the town that own a bicycle?",
+   "correct_answer": "7280",
+   "explanation": "The plausible percents run from 42% to 52%. The greatest is 52% of 14000: 14000 * 52/100 = 7280.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "7280"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-06:t6_greatest_plausible",
+   "hints": [
+    "What range of percents is plausible once the margin of error is included?",
+    "The greatest plausible percent is the estimate plus the margin of error.",
+    "Take that percent of the whole population."
+   ],
+   "solution_steps": [
+    "The plausible percents run from 42% to 52%.",
+    "The greatest is 52% of 14000: 14000 * 52/100 = 7280."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD06H3-0014",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-06",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "An inspector selected 120 of the 2640 light bulbs in a warehouse at random and found that 3 of them failed a brightness test. Based on this sample, about how many of the light bulbs that were not inspected would be expected to be like this?",
+   "correct_answer": "C",
+   "explanation": "The sample rate is 3/120. 2520 items were not inspected, so expect 2520 * 3/120 = 63.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 61",
+    "B) 62",
+    "C) 63",
+    "D) 3969"
+   ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "B": "Off by one: a small arithmetic slip.",
+    "D": "Squared the answer instead of stopping."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-06:t6_remaining_estimate",
+   "hints": [
+    "What fraction of the sample had the feature?",
+    "Apply that fraction to the items that were not inspected, not to all of them.",
+    "Subtract the sample from the total first, then multiply by the sample rate."
+   ],
+   "solution_steps": [
+    "The sample rate is 3/120. 2520 items were not inspected.",
+    "Expect 2520 * 3/120 = 63."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "D": "m-extra"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD06H3-0015",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-06",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A survey of a random sample of 950 voters in a county produced an estimate with a margin of error of about 6 percentage points. The researchers want a new estimate whose margin of error is about half as large. About how many people should the new random sample include?",
+   "correct_answer": "D",
+   "explanation": "The margin of error shrinks with the square root of the sample size. To halve it, multiply the sample size by 2^2 = 4: 950 * 4 = 3800.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 1900",
+    "B) 7600",
+    "C) 475",
+    "D) 3800"
+   ],
+   "distractor_rationales": {
+    "A": "Half the correct value: divided one time too many.",
+    "B": "Double the correct value: skipped a division by 2.",
+    "C": "wrong direction"
+   },
+   "validation_results": {
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-06:t6_quarter_moe",
+   "hints": [
+    "How does the margin of error change as the sample grows?",
+    "The margin of error shrinks with the square root of the sample size, not the sample size itself.",
+    "To divide the margin by some factor, multiply the sample size by that factor squared."
+   ],
+   "solution_steps": [
+    "The margin of error shrinks with the square root of the sample size.",
+    "To halve it, multiply the sample size by 2^2 = 4: 950 * 4 = 3800."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-factor",
+    "C": "m-percent"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD06H3-0016",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-06",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A town has 25500 households. In a random sample of the town's households, 54% reported owning a bicycle, with a margin of error of 5 percentage points. Based on this result, what is the greatest plausible number of households in the town that own a bicycle?",
+   "correct_answer": "B",
+   "explanation": "The plausible percents run from 49% to 59%. The greatest is 59% of 25500: 25500 * 59/100 = 15045.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 226352025",
+    "B) 15045",
+    "C) -15045",
+    "D) 15046"
+   ],
+   "distractor_rationales": {
+    "A": "Squared the answer instead of stopping.",
+    "C": "Right size, wrong sign.",
+    "D": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-06:t6_greatest_plausible",
+   "hints": [
+    "What range of percents is plausible once the margin of error is included?",
+    "The greatest plausible percent is the estimate plus the margin of error.",
+    "Take that percent of the whole population."
+   ],
+   "solution_steps": [
+    "The plausible percents run from 49% to 59%.",
+    "The greatest is 59% of 25500: 25500 * 59/100 = 15045."
+   ],
+   "distractor_traps": {
+    "A": "m-extra",
+    "C": "m-sign",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD06H3-0017",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-06",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "An inspector selected 150 of the 8100 crates of apples in a warehouse at random and found that 11 of them contained a bruised apple. Based on this sample, about how many of the crates of apples that were not inspected would be expected to be like this?",
+   "correct_answer": "B",
+   "explanation": "The sample rate is 11/150. 7950 items were not inspected, so expect 7950 * 11/150 = 583.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 585",
+    "B) 583",
+    "C) -583",
+    "D) 1166"
+   ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "C": "Right size, wrong sign.",
+    "D": "Double the correct value: skipped a division by 2."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-06:t6_remaining_estimate",
+   "hints": [
+    "What fraction of the sample had the feature?",
+    "Apply that fraction to the items that were not inspected, not to all of them.",
+    "Subtract the sample from the total first, then multiply by the sample rate."
+   ],
+   "solution_steps": [
+    "The sample rate is 11/150. 7950 items were not inspected.",
+    "Expect 7950 * 11/150 = 583."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-sign",
+    "D": "m-factor"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD06H3-0018",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-06",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A survey of a random sample of 1400 residents of a city produced an estimate with a margin of error of about 6 percentage points. The researchers want a new estimate whose margin of error is about half as large. About how many people should the new random sample include?",
+   "correct_answer": "C",
+   "explanation": "The margin of error shrinks with the square root of the sample size. To halve it, multiply the sample size by 2^2 = 4: 1400 * 4 = 5600.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 2800",
+    "B) 11200",
+    "C) 5600",
+    "D) 700"
+   ],
+   "distractor_rationales": {
+    "A": "Half the correct value: divided one time too many.",
+    "B": "Double the correct value: skipped a division by 2.",
+    "D": "wrong direction"
+   },
+   "validation_results": {
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-06:t6_quarter_moe",
+   "hints": [
+    "How does the margin of error change as the sample grows?",
+    "The margin of error shrinks with the square root of the sample size, not the sample size itself.",
+    "To divide the margin by some factor, multiply the sample size by that factor squared."
+   ],
+   "solution_steps": [
+    "The margin of error shrinks with the square root of the sample size.",
+    "To halve it, multiply the sample size by 2^2 = 4: 1400 * 4 = 5600."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-factor",
+    "D": "m-percent"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD06H3-0019",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-06",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "A town has 24500 households. In a random sample of the town's households, 36% reported owning a bicycle, with a margin of error of 5 percentage points. Based on this result, what is the greatest plausible number of households in the town that own a bicycle?",
+   "correct_answer": "10045",
+   "explanation": "The plausible percents run from 31% to 41%. The greatest is 41% of 24500: 24500 * 41/100 = 10045.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "10045"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-06:t6_greatest_plausible",
+   "hints": [
+    "What range of percents is plausible once the margin of error is included?",
+    "The greatest plausible percent is the estimate plus the margin of error.",
+    "Take that percent of the whole population."
+   ],
+   "solution_steps": [
+    "The plausible percents run from 31% to 41%.",
+    "The greatest is 41% of 24500: 24500 * 41/100 = 10045."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD06H3-0020",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-06",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "An inspector selected 50 of the 2950 library books in a warehouse at random and found that 3 of them had a torn page. Based on this sample, about how many of the library books that were not inspected would be expected to be like this?",
+   "correct_answer": "C",
+   "explanation": "The sample rate is 3/50. 2900 items were not inspected, so expect 2900 * 3/50 = 174.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 175",
+    "B) 87",
+    "C) 174",
+    "D) -174"
+   ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "B": "Half the correct value: divided one time too many.",
+    "D": "Right size, wrong sign."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-06:t6_remaining_estimate",
+   "hints": [
+    "What fraction of the sample had the feature?",
+    "Apply that fraction to the items that were not inspected, not to all of them.",
+    "Subtract the sample from the total first, then multiply by the sample rate."
+   ],
+   "solution_steps": [
+    "The sample rate is 3/50. 2900 items were not inspected.",
+    "Expect 2900 * 3/50 = 174."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-factor",
+    "D": "m-sign"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD06H3-0021",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-06",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Separate random samples of adults in two towns were asked whether they use the town library. In Fairview, 34% said yes, with a margin of error of 4 percentage points. In Cedarville, 33% said yes, with a margin of error of 2 percentage points. Which conclusion is best supported?",
+   "correct_answer": "C",
+   "explanation": "The plausible range for Fairview is 30% to 38%, and for Cedarville it is 31% to 35%. The ranges overlap, so either town could have the higher true percent.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) The percent of all adults in Fairview who use the library is plausibly higher than in Cedarville.",
+    "B) Exactly 1 percentage points more adults use the library in Fairview than in Cedarville.",
+    "C) The data do not show clearly which town has the higher percent of adults who use the library.",
+    "D) Every adult in Fairview is more likely to use the library than every adult in Cedarville."
+   ],
+   "distractor_rationales": {
+    "A": "overreaches what the design supports",
+    "B": "overreaches what the design supports",
+    "D": "overreaches what the design supports"
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-06:t6_overlap",
+   "hints": [
+    "What is the plausible range for each town?",
+    "Each range is the estimate minus and plus its margin of error.",
+    "If the ranges overlap, either town could be higher; if they do not, one is plausibly higher."
+   ],
+   "solution_steps": [
+    "The plausible range for Fairview is 30% to 38%, and for Cedarville it is 31% to 35%.",
+    "The ranges overlap, so either town could have the higher true percent.",
+    "So the answer is The data do not show clearly which town has the higher percent of adults who use the library.."
+   ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "D": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD06H3-0022",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-06",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A survey of a random sample of 200 customers of a grocery chain produced an estimate with a margin of error of about 6 percentage points. The researchers want a new estimate whose margin of error is about half as large. About how many people should the new random sample include?",
+   "correct_answer": "C",
+   "explanation": "The margin of error shrinks with the square root of the sample size. To halve it, multiply the sample size by 2^2 = 4: 200 * 4 = 800.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 400",
+    "B) 1600",
+    "C) 800",
+    "D) 100"
+   ],
+   "distractor_rationales": {
+    "A": "Half the correct value: divided one time too many.",
+    "B": "Double the correct value: skipped a division by 2.",
+    "D": "wrong direction"
+   },
+   "validation_results": {
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-06:t6_quarter_moe",
+   "hints": [
+    "How does the margin of error change as the sample grows?",
+    "The margin of error shrinks with the square root of the sample size, not the sample size itself.",
+    "To divide the margin by some factor, multiply the sample size by that factor squared."
+   ],
+   "solution_steps": [
+    "The margin of error shrinks with the square root of the sample size.",
+    "To halve it, multiply the sample size by 2^2 = 4: 200 * 4 = 800."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-factor",
+    "D": "m-percent"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD06H3-0023",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-06",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "A town has 7000 households. In a random sample of the town's households, 51% reported owning a bicycle, with a margin of error of 3 percentage points. Based on this result, what is the greatest plausible number of households in the town that own a bicycle?",
+   "correct_answer": "3780",
+   "explanation": "The plausible percents run from 48% to 54%. The greatest is 54% of 7000: 7000 * 54/100 = 3780.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "3780"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-06:t6_greatest_plausible",
+   "hints": [
+    "What range of percents is plausible once the margin of error is included?",
+    "The greatest plausible percent is the estimate plus the margin of error.",
+    "Take that percent of the whole population."
+   ],
+   "solution_steps": [
+    "The plausible percents run from 48% to 54%.",
+    "The greatest is 54% of 7000: 7000 * 54/100 = 3780."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD06H3-0024",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-06",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "An inspector selected 40 of the 1560 light bulbs in a warehouse at random and found that 3 of them failed a brightness test. Based on this sample, about how many of the light bulbs that were not inspected would be expected to be like this?",
+   "correct_answer": "D",
+   "explanation": "The sample rate is 3/40. 1520 items were not inspected, so expect 1520 * 3/40 = 114.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 228",
+    "B) -114",
+    "C) 115",
+    "D) 114"
+   ],
+   "distractor_rationales": {
+    "A": "Double the correct value: skipped a division by 2.",
+    "B": "Right size, wrong sign.",
+    "C": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-06:t6_remaining_estimate",
+   "hints": [
+    "What fraction of the sample had the feature?",
+    "Apply that fraction to the items that were not inspected, not to all of them.",
+    "Subtract the sample from the total first, then multiply by the sample rate."
+   ],
+   "solution_steps": [
+    "The sample rate is 3/40. 1520 items were not inspected.",
+    "Expect 1520 * 3/40 = 114."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-sign",
+    "C": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD06H3-0025",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-06",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A survey of a random sample of 850 customers of a grocery chain produced an estimate with a margin of error of about 6 percentage points. The researchers want a new estimate whose margin of error is about half as large. About how many people should the new random sample include?",
+   "correct_answer": "D",
+   "explanation": "The margin of error shrinks with the square root of the sample size. To halve it, multiply the sample size by 2^2 = 4: 850 * 4 = 3400.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 1700",
+    "B) 6800",
+    "C) 425",
+    "D) 3400"
+   ],
+   "distractor_rationales": {
+    "A": "Half the correct value: divided one time too many.",
+    "B": "Double the correct value: skipped a division by 2.",
+    "C": "wrong direction"
+   },
+   "validation_results": {
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-06:t6_quarter_moe",
+   "hints": [
+    "How does the margin of error change as the sample grows?",
+    "The margin of error shrinks with the square root of the sample size, not the sample size itself.",
+    "To divide the margin by some factor, multiply the sample size by that factor squared."
+   ],
+   "solution_steps": [
+    "The margin of error shrinks with the square root of the sample size.",
+    "To halve it, multiply the sample size by 2^2 = 4: 850 * 4 = 3400."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-factor",
+    "C": "m-percent"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD06H3-0026",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-06",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A town has 3500 households. In a random sample of the town's households, 64% reported owning a bicycle, with a margin of error of 3 percentage points. Based on this result, what is the greatest plausible number of households in the town that own a bicycle?",
+   "correct_answer": "B",
+   "explanation": "The plausible percents run from 61% to 67%. The greatest is 67% of 3500: 3500 * 67/100 = 2345.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 5499025",
+    "B) 2345",
+    "C) -2345",
+    "D) 2343"
+   ],
+   "distractor_rationales": {
+    "A": "Squared the answer instead of stopping.",
+    "C": "Right size, wrong sign.",
+    "D": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-06:t6_greatest_plausible",
+   "hints": [
+    "What range of percents is plausible once the margin of error is included?",
+    "The greatest plausible percent is the estimate plus the margin of error.",
+    "Take that percent of the whole population."
+   ],
+   "solution_steps": [
+    "The plausible percents run from 61% to 67%.",
+    "The greatest is 67% of 3500: 3500 * 67/100 = 2345."
+   ],
+   "distractor_traps": {
+    "A": "m-extra",
+    "C": "m-sign",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD06H3-0027",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-06",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "An inspector selected 200 of the 4600 light bulbs in a warehouse at random and found that 10 of them failed a brightness test. Based on this sample, about how many of the light bulbs that were not inspected would be expected to be like this?",
+   "correct_answer": "220",
+   "explanation": "The sample rate is 10/200. 4400 items were not inspected, so expect 4400 * 10/200 = 220.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "220",
+    "220.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-06:t6_remaining_estimate",
+   "hints": [
+    "What fraction of the sample had the feature?",
+    "Apply that fraction to the items that were not inspected, not to all of them.",
+    "Subtract the sample from the total first, then multiply by the sample rate."
+   ],
+   "solution_steps": [
+    "The sample rate is 10/200. 4400 items were not inspected.",
+    "Expect 4400 * 10/200 = 220."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD06H3-0028",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-06",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A survey of a random sample of 1200 students in a school district produced an estimate with a margin of error of about 6 percentage points. The researchers want a new estimate whose margin of error is about half as large. About how many people should the new random sample include?",
+   "correct_answer": "C",
+   "explanation": "The margin of error shrinks with the square root of the sample size. To halve it, multiply the sample size by 2^2 = 4: 1200 * 4 = 4800.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 2400",
+    "B) 9600",
+    "C) 4800",
+    "D) 600"
+   ],
+   "distractor_rationales": {
+    "A": "Half the correct value: divided one time too many.",
+    "B": "Double the correct value: skipped a division by 2.",
+    "D": "wrong direction"
+   },
+   "validation_results": {
+    "key_verified_by": "formula",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-06:t6_quarter_moe",
+   "hints": [
+    "How does the margin of error change as the sample grows?",
+    "The margin of error shrinks with the square root of the sample size, not the sample size itself.",
+    "To divide the margin by some factor, multiply the sample size by that factor squared."
+   ],
+   "solution_steps": [
+    "The margin of error shrinks with the square root of the sample size.",
+    "To halve it, multiply the sample size by 2^2 = 4: 1200 * 4 = 4800."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-factor",
+    "D": "m-percent"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD06H3-0029",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-06",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "A town has 27500 households. In a random sample of the town's households, 63% reported owning a bicycle, with a margin of error of 3 percentage points. Based on this result, what is the greatest plausible number of households in the town that own a bicycle?",
+   "correct_answer": "18150",
+   "explanation": "The plausible percents run from 60% to 66%. The greatest is 66% of 27500: 27500 * 66/100 = 18150.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "18150"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-06:t6_greatest_plausible",
+   "hints": [
+    "What range of percents is plausible once the margin of error is included?",
+    "The greatest plausible percent is the estimate plus the margin of error.",
+    "Take that percent of the whole population."
+   ],
+   "solution_steps": [
+    "The plausible percents run from 60% to 66%.",
+    "The greatest is 66% of 27500: 27500 * 66/100 = 18150."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD06H3-0030",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-06",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "An inspector selected 50 of the 1500 phone cases in a warehouse at random and found that 5 of them had a scratch. Based on this sample, about how many of the phone cases that were not inspected would be expected to be like this?",
+   "correct_answer": "145",
+   "explanation": "The sample rate is 5/50. 1450 items were not inspected, so expect 1450 * 5/50 = 145.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "145",
+    "145.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-06:t6_remaining_estimate",
+   "hints": [
+    "What fraction of the sample had the feature?",
+    "Apply that fraction to the items that were not inspected, not to all of them.",
+    "Subtract the sample from the total first, then multiply by the sample rate."
+   ],
+   "solution_steps": [
+    "The sample rate is 5/50. 1450 items were not inspected.",
+    "Expect 1450 * 5/50 = 145."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD07H3-0001",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-07",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A school selected 200 of its students at random. Each was randomly assigned to study with music or in silence, and the silent group scored higher on a quiz.\n\nWhich conclusion is best supported by the design of the study?",
+   "correct_answer": "A",
+   "explanation": "Ask two questions. Was the sample chosen at random from a population? Then results generalize only to that population. Were participants randomly assigned to treatments? Then a cause can be inferred, but only for people like those studied.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) Studying in silence likely causes higher quiz scores for students at this school",
+    "B) Studying in silence likely causes higher quiz scores for all students in the country",
+    "C) The study shows only an association, not a cause",
+    "D) Music likely improves quiz scores for students at this school"
+   ],
+   "distractor_rationales": {
+    "B": "overreaches what the design supports",
+    "C": "overreaches what the design supports",
+    "D": "overreaches what the design supports"
+   },
+   "validation_results": {
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-07:t7_scope",
+   "hints": [
+    "How were the people or plots chosen, and were they assigned to a treatment at random?",
+    "A random sample lets results extend to the population it was drawn from, and no further.",
+    "Random assignment supports a claim about cause, but only for subjects like those in the study."
+   ],
+   "solution_steps": [
+    "Ask two questions.",
+    "Was the sample chosen at random from a population?",
+    "Then results generalize only to that population.",
+    "Were participants randomly assigned to treatments?",
+    "Then a cause can be inferred, but only for people like those studied.",
+    "So the answer is Studying in silence likely causes higher quiz scores for students at this school."
+   ],
+   "distractor_traps": {
+    "B": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD07H3-0002",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-07",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A researcher wants to estimate the percent of a town's residents who support a new bus route and has time to collect data from 250 people. Which method is most likely to give an unbiased estimate?",
+   "correct_answer": "C",
+   "explanation": "An unbiased estimate needs a sample in which every member of the population has a chance of being chosen. The other methods use a group that chose itself or a group that is likely to differ from the population.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) Ask people waiting at the town's busiest bus stop",
+    "B) Ask the members of the town's cycling club",
+    "C) Select residents at random from a list of all addresses in the town",
+    "D) Invite residents to call a phone line and give their opinion"
+   ],
+   "distractor_rationales": {
+    "A": "overreaches what the design supports",
+    "B": "overreaches what the design supports",
+    "D": "overreaches what the design supports"
+   },
+   "validation_results": {
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-07:t7_method",
+   "hints": [
+    "Which method gives every member of the population a chance to be chosen?",
+    "Groups that choose themselves, or that share a trait, can differ from the population.",
+    "Pick the method that samples at random from the whole population."
+   ],
+   "solution_steps": [
+    "An unbiased estimate needs a sample in which every member of the population has a chance of being chosen.",
+    "The other methods use a group that chose itself or a group that is likely to differ from the population.",
+    "So the answer is Select residents at random from a list of all addresses in the town."
+   ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "D": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD07H3-0003",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-07",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A website asked visitors to rate a new film, and 60 visitors chose to respond. The average rating was 8.1 out of 10.\n\nWhich conclusion is best supported by the design of the study?",
+   "correct_answer": "C",
+   "explanation": "Ask two questions. Was the sample chosen at random from a population? Then results generalize only to that population. Were participants randomly assigned to treatments? Then a cause can be inferred, but only for people like those studied.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) The average reflects the opinion of all viewers, because the sample is large",
+    "B) The film is likely rated 8.1 by most critics",
+    "C) The average may not reflect the opinion of all viewers, because respondents chose to take part",
+    "D) The average would be the same for any group of 60 viewers"
+   ],
+   "distractor_rationales": {
+    "A": "overreaches what the design supports",
+    "B": "overreaches what the design supports",
+    "D": "overreaches what the design supports"
+   },
+   "validation_results": {
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-07:t7_scope",
+   "hints": [
+    "How were the people or plots chosen, and were they assigned to a treatment at random?",
+    "A random sample lets results extend to the population it was drawn from, and no further.",
+    "Random assignment supports a claim about cause, but only for subjects like those in the study."
+   ],
+   "solution_steps": [
+    "Ask two questions.",
+    "Was the sample chosen at random from a population?",
+    "Then results generalize only to that population.",
+    "Were participants randomly assigned to treatments?",
+    "Then a cause can be inferred, but only for people like those studied.",
+    "So the answer is The average may not reflect the opinion of all viewers, because respondents chose to take part."
+   ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "D": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD07H3-0004",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-07",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A researcher wants to estimate the percent of a company's employees who would use an on-site gym and has time to collect data from 150 people. Which method is most likely to give an unbiased estimate?",
+   "correct_answer": "B",
+   "explanation": "An unbiased estimate needs a sample in which every member of the population has a chance of being chosen. The other methods use a group that chose itself or a group that is likely to differ from the population.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) Ask the employees who already exercise at lunchtime",
+    "B) Select employees at random from the company's full staff list",
+    "C) Ask the employees on one floor of the main office",
+    "D) Send an email and use the replies that come back"
+   ],
+   "distractor_rationales": {
+    "A": "overreaches what the design supports",
+    "C": "overreaches what the design supports",
+    "D": "overreaches what the design supports"
+   },
+   "validation_results": {
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-07:t7_method",
+   "hints": [
+    "Which method gives every member of the population a chance to be chosen?",
+    "Groups that choose themselves, or that share a trait, can differ from the population.",
+    "Pick the method that samples at random from the whole population."
+   ],
+   "solution_steps": [
+    "An unbiased estimate needs a sample in which every member of the population has a chance of being chosen.",
+    "The other methods use a group that chose itself or a group that is likely to differ from the population.",
+    "So the answer is Select employees at random from the company's full staff list."
+   ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD07H3-0005",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-07",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A farmer split a field into 580 plots and randomly chose half of them to receive a new fertilizer. The fertilized plots produced more corn.\n\nWhich conclusion is best supported by the design of the study?",
+   "correct_answer": "A",
+   "explanation": "Ask two questions. Was the sample chosen at random from a population? Then results generalize only to that population. Were participants randomly assigned to treatments? Then a cause can be inferred, but only for people like those studied.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) The fertilizer likely caused the higher yield in plots like these",
+    "B) The fertilizer likely raises corn yields on every farm in the world",
+    "C) The higher yield shows only an association with the fertilizer",
+    "D) The unfertilized plots likely had poorer soil to begin with"
+   ],
+   "distractor_rationales": {
+    "B": "overreaches what the design supports",
+    "C": "overreaches what the design supports",
+    "D": "overreaches what the design supports"
+   },
+   "validation_results": {
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-07:t7_scope",
+   "hints": [
+    "How were the people or plots chosen, and were they assigned to a treatment at random?",
+    "A random sample lets results extend to the population it was drawn from, and no further.",
+    "Random assignment supports a claim about cause, but only for subjects like those in the study."
+   ],
+   "solution_steps": [
+    "Ask two questions.",
+    "Was the sample chosen at random from a population?",
+    "Then results generalize only to that population.",
+    "Were participants randomly assigned to treatments?",
+    "Then a cause can be inferred, but only for people like those studied.",
+    "So the answer is The fertilizer likely caused the higher yield in plots like these."
+   ],
+   "distractor_traps": {
+    "B": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD07H3-0006",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-07",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A researcher wants to estimate the average number of hours that students at a large university work at paid jobs and has time to collect data from 190 people. Which method is most likely to give an unbiased estimate?",
+   "correct_answer": "C",
+   "explanation": "An unbiased estimate needs a sample in which every member of the population has a chance of being chosen. The other methods use a group that chose itself or a group that is likely to differ from the population.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) Ask the students who visit the university's career office",
+    "B) Post an online survey and use every response received",
+    "C) Select students at random from a list of all students at the university",
+    "D) Ask the students in one large economics lecture"
+   ],
+   "distractor_rationales": {
+    "A": "overreaches what the design supports",
+    "B": "overreaches what the design supports",
+    "D": "overreaches what the design supports"
+   },
+   "validation_results": {
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-07:t7_method",
+   "hints": [
+    "Which method gives every member of the population a chance to be chosen?",
+    "Groups that choose themselves, or that share a trait, can differ from the population.",
+    "Pick the method that samples at random from the whole population."
+   ],
+   "solution_steps": [
+    "An unbiased estimate needs a sample in which every member of the population has a chance of being chosen.",
+    "The other methods use a group that chose itself or a group that is likely to differ from the population.",
+    "So the answer is Select students at random from a list of all students at the university."
+   ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "D": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD07H3-0007",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-07",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "70 volunteers who answered an advertisement were randomly assigned to drink either green tea or water each morning for a month. The tea group reported fewer afternoon headaches.\n\nWhich conclusion is best supported by the design of the study?",
+   "correct_answer": "D",
+   "explanation": "Ask two questions. Was the sample chosen at random from a population? Then results generalize only to that population. Were participants randomly assigned to treatments? Then a cause can be inferred, but only for people like those studied.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) Green tea likely reduces afternoon headaches for all adults",
+    "B) The study cannot support any conclusion about cause",
+    "C) Water likely causes afternoon headaches for people like the volunteers",
+    "D) Green tea likely reduces afternoon headaches for people like the volunteers"
+   ],
+   "distractor_rationales": {
+    "A": "overreaches what the design supports",
+    "B": "overreaches what the design supports",
+    "C": "overreaches what the design supports"
+   },
+   "validation_results": {
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-07:t7_scope",
+   "hints": [
+    "How were the people or plots chosen, and were they assigned to a treatment at random?",
+    "A random sample lets results extend to the population it was drawn from, and no further.",
+    "Random assignment supports a claim about cause, but only for subjects like those in the study."
+   ],
+   "solution_steps": [
+    "Ask two questions.",
+    "Was the sample chosen at random from a population?",
+    "Then results generalize only to that population.",
+    "Were participants randomly assigned to treatments?",
+    "Then a cause can be inferred, but only for people like those studied.",
+    "So the answer is Green tea likely reduces afternoon headaches for people like the volunteers."
+   ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "C": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD07H3-0008",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-07",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A researcher wants to estimate the average time that a library's visitors spend in the building and has time to collect data from 60 people. Which method is most likely to give an unbiased estimate?",
+   "correct_answer": "D",
+   "explanation": "An unbiased estimate needs a sample in which every member of the population has a chance of being chosen. The other methods use a group that chose itself or a group that is likely to differ from the population.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) Time every visitor who arrives in the first hour on Monday",
+    "B) Ask the library staff to estimate how long visitors stay",
+    "C) Ask the visitors who attend the evening book club",
+    "D) Select visitors at random at different times on different days"
+   ],
+   "distractor_rationales": {
+    "A": "overreaches what the design supports",
+    "B": "overreaches what the design supports",
+    "C": "overreaches what the design supports"
+   },
+   "validation_results": {
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-07:t7_method",
+   "hints": [
+    "Which method gives every member of the population a chance to be chosen?",
+    "Groups that choose themselves, or that share a trait, can differ from the population.",
+    "Pick the method that samples at random from the whole population."
+   ],
+   "solution_steps": [
+    "An unbiased estimate needs a sample in which every member of the population has a chance of being chosen.",
+    "The other methods use a group that chose itself or a group that is likely to differ from the population.",
+    "So the answer is Select visitors at random at different times on different days."
+   ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "C": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD07H3-0009",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-07",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A city mailed a survey to 410 randomly selected households, and about one in five households returned it. Most of the returned surveys favoured a new park.\n\nWhich conclusion is best supported by the design of the study?",
+   "correct_answer": "B",
+   "explanation": "Ask two questions. Was the sample chosen at random from a population? Then results generalize only to that population. Were participants randomly assigned to treatments? Then a cause can be inferred, but only for people like those studied.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) The results represent the whole city, because the households were selected at random",
+    "B) The results may be biased, because the households that responded may differ from those that did not",
+    "C) Most households in the city favour the park",
+    "D) The low response rate shows that most households oppose the park"
+   ],
+   "distractor_rationales": {
+    "A": "overreaches what the design supports",
+    "C": "overreaches what the design supports",
+    "D": "overreaches what the design supports"
+   },
+   "validation_results": {
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-07:t7_scope",
+   "hints": [
+    "How were the people or plots chosen, and were they assigned to a treatment at random?",
+    "A random sample lets results extend to the population it was drawn from, and no further.",
+    "Random assignment supports a claim about cause, but only for subjects like those in the study."
+   ],
+   "solution_steps": [
+    "Ask two questions.",
+    "Was the sample chosen at random from a population?",
+    "Then results generalize only to that population.",
+    "Were participants randomly assigned to treatments?",
+    "Then a cause can be inferred, but only for people like those studied.",
+    "So the answer is The results may be biased, because the households that responded may differ from those that did not."
+   ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD07H3-0010",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-07",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A researcher wants to estimate the average number of hours that students at a large university work at paid jobs and has time to collect data from 270 people. Which method is most likely to give an unbiased estimate?",
+   "correct_answer": "B",
+   "explanation": "An unbiased estimate needs a sample in which every member of the population has a chance of being chosen. The other methods use a group that chose itself or a group that is likely to differ from the population.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) Ask the students who visit the university's career office",
+    "B) Select students at random from a list of all students at the university",
+    "C) Post an online survey and use every response received",
+    "D) Ask the students in one large economics lecture"
+   ],
+   "distractor_rationales": {
+    "A": "overreaches what the design supports",
+    "C": "overreaches what the design supports",
+    "D": "overreaches what the design supports"
+   },
+   "validation_results": {
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-07:t7_method",
+   "hints": [
+    "Which method gives every member of the population a chance to be chosen?",
+    "Groups that choose themselves, or that share a trait, can differ from the population.",
+    "Pick the method that samples at random from the whole population."
+   ],
+   "solution_steps": [
+    "An unbiased estimate needs a sample in which every member of the population has a chance of being chosen.",
+    "The other methods use a group that chose itself or a group that is likely to differ from the population.",
+    "So the answer is Select students at random from a list of all students at the university."
+   ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD07H3-0011",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-07",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A store manager surveyed the first 140 customers who entered on a Saturday morning about their favourite products.\n\nWhich conclusion is best supported by the design of the study?",
+   "correct_answer": "C",
+   "explanation": "Ask two questions. Was the sample chosen at random from a population? Then results generalize only to that population. Were participants randomly assigned to treatments? Then a cause can be inferred, but only for people like those studied.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) The results represent all of the store's customers, because every customer could have come on Saturday",
+    "B) The results show which products all shoppers in the region prefer",
+    "C) The results may not represent all of the store's customers, because the sample was not random",
+    "D) The results show that Saturday shoppers buy the most"
+   ],
+   "distractor_rationales": {
+    "A": "overreaches what the design supports",
+    "B": "overreaches what the design supports",
+    "D": "overreaches what the design supports"
+   },
+   "validation_results": {
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-07:t7_scope",
+   "hints": [
+    "How were the people or plots chosen, and were they assigned to a treatment at random?",
+    "A random sample lets results extend to the population it was drawn from, and no further.",
+    "Random assignment supports a claim about cause, but only for subjects like those in the study."
+   ],
+   "solution_steps": [
+    "Ask two questions.",
+    "Was the sample chosen at random from a population?",
+    "Then results generalize only to that population.",
+    "Were participants randomly assigned to treatments?",
+    "Then a cause can be inferred, but only for people like those studied.",
+    "So the answer is The results may not represent all of the store's customers, because the sample was not random."
+   ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "D": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD07H3-0012",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-07",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A researcher wants to estimate the percent of a company's employees who would use an on-site gym and has time to collect data from 70 people. Which method is most likely to give an unbiased estimate?",
+   "correct_answer": "B",
+   "explanation": "An unbiased estimate needs a sample in which every member of the population has a chance of being chosen. The other methods use a group that chose itself or a group that is likely to differ from the population.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) Ask the employees who already exercise at lunchtime",
+    "B) Select employees at random from the company's full staff list",
+    "C) Ask the employees on one floor of the main office",
+    "D) Send an email and use the replies that come back"
+   ],
+   "distractor_rationales": {
+    "A": "overreaches what the design supports",
+    "C": "overreaches what the design supports",
+    "D": "overreaches what the design supports"
+   },
+   "validation_results": {
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-07:t7_method",
+   "hints": [
+    "Which method gives every member of the population a chance to be chosen?",
+    "Groups that choose themselves, or that share a trait, can differ from the population.",
+    "Pick the method that samples at random from the whole population."
+   ],
+   "solution_steps": [
+    "An unbiased estimate needs a sample in which every member of the population has a chance of being chosen.",
+    "The other methods use a group that chose itself or a group that is likely to differ from the population.",
+    "So the answer is Select employees at random from the company's full staff list."
+   ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD07H3-0013",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-07",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A school selected 230 of its students at random. Each was randomly assigned to study with music or in silence, and the silent group scored higher on a quiz.\n\nWhich conclusion is best supported by the design of the study?",
+   "correct_answer": "D",
+   "explanation": "Ask two questions. Was the sample chosen at random from a population? Then results generalize only to that population. Were participants randomly assigned to treatments? Then a cause can be inferred, but only for people like those studied.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) Studying in silence likely causes higher quiz scores for all students in the country",
+    "B) The study shows only an association, not a cause",
+    "C) Music likely improves quiz scores for students at this school",
+    "D) Studying in silence likely causes higher quiz scores for students at this school"
+   ],
+   "distractor_rationales": {
+    "A": "overreaches what the design supports",
+    "B": "overreaches what the design supports",
+    "C": "overreaches what the design supports"
+   },
+   "validation_results": {
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-07:t7_scope",
+   "hints": [
+    "How were the people or plots chosen, and were they assigned to a treatment at random?",
+    "A random sample lets results extend to the population it was drawn from, and no further.",
+    "Random assignment supports a claim about cause, but only for subjects like those in the study."
+   ],
+   "solution_steps": [
+    "Ask two questions.",
+    "Was the sample chosen at random from a population?",
+    "Then results generalize only to that population.",
+    "Were participants randomly assigned to treatments?",
+    "Then a cause can be inferred, but only for people like those studied.",
+    "So the answer is Studying in silence likely causes higher quiz scores for students at this school."
+   ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "C": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD07H3-0014",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-07",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A researcher wants to estimate the average number of hours that students at a large university work at paid jobs and has time to collect data from 300 people. Which method is most likely to give an unbiased estimate?",
+   "correct_answer": "B",
+   "explanation": "An unbiased estimate needs a sample in which every member of the population has a chance of being chosen. The other methods use a group that chose itself or a group that is likely to differ from the population.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) Ask the students who visit the university's career office",
+    "B) Select students at random from a list of all students at the university",
+    "C) Post an online survey and use every response received",
+    "D) Ask the students in one large economics lecture"
+   ],
+   "distractor_rationales": {
+    "A": "overreaches what the design supports",
+    "C": "overreaches what the design supports",
+    "D": "overreaches what the design supports"
+   },
+   "validation_results": {
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-07:t7_method",
+   "hints": [
+    "Which method gives every member of the population a chance to be chosen?",
+    "Groups that choose themselves, or that share a trait, can differ from the population.",
+    "Pick the method that samples at random from the whole population."
+   ],
+   "solution_steps": [
+    "An unbiased estimate needs a sample in which every member of the population has a chance of being chosen.",
+    "The other methods use a group that chose itself or a group that is likely to differ from the population.",
+    "So the answer is Select students at random from a list of all students at the university."
+   ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD07H3-0015",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-07",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A study followed 410 adults for ten years and found that those who gardened regularly had lower blood pressure. No one was assigned to garden.\n\nWhich conclusion is best supported by the design of the study?",
+   "correct_answer": "C",
+   "explanation": "Ask two questions. Was the sample chosen at random from a population? Then results generalize only to that population. Were participants randomly assigned to treatments? Then a cause can be inferred, but only for people like those studied.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) Gardening causes lower blood pressure",
+    "B) Lower blood pressure causes people to take up gardening",
+    "C) There is an association between gardening and lower blood pressure in the adults studied",
+    "D) Gardening and blood pressure are unrelated"
+   ],
+   "distractor_rationales": {
+    "A": "overreaches what the design supports",
+    "B": "overreaches what the design supports",
+    "D": "overreaches what the design supports"
+   },
+   "validation_results": {
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-07:t7_scope",
+   "hints": [
+    "How were the people or plots chosen, and were they assigned to a treatment at random?",
+    "A random sample lets results extend to the population it was drawn from, and no further.",
+    "Random assignment supports a claim about cause, but only for subjects like those in the study."
+   ],
+   "solution_steps": [
+    "Ask two questions.",
+    "Was the sample chosen at random from a population?",
+    "Then results generalize only to that population.",
+    "Were participants randomly assigned to treatments?",
+    "Then a cause can be inferred, but only for people like those studied.",
+    "So the answer is There is an association between gardening and lower blood pressure in the adults studied."
+   ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "D": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD07H3-0016",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-07",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A researcher wants to estimate the percent of a company's employees who would use an on-site gym and has time to collect data from 30 people. Which method is most likely to give an unbiased estimate?",
+   "correct_answer": "A",
+   "explanation": "An unbiased estimate needs a sample in which every member of the population has a chance of being chosen. The other methods use a group that chose itself or a group that is likely to differ from the population.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) Select employees at random from the company's full staff list",
+    "B) Ask the employees who already exercise at lunchtime",
+    "C) Ask the employees on one floor of the main office",
+    "D) Send an email and use the replies that come back"
+   ],
+   "distractor_rationales": {
+    "B": "overreaches what the design supports",
+    "C": "overreaches what the design supports",
+    "D": "overreaches what the design supports"
+   },
+   "validation_results": {
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-07:t7_method",
+   "hints": [
+    "Which method gives every member of the population a chance to be chosen?",
+    "Groups that choose themselves, or that share a trait, can differ from the population.",
+    "Pick the method that samples at random from the whole population."
+   ],
+   "solution_steps": [
+    "An unbiased estimate needs a sample in which every member of the population has a chance of being chosen.",
+    "The other methods use a group that chose itself or a group that is likely to differ from the population.",
+    "So the answer is Select employees at random from the company's full staff list."
+   ],
+   "distractor_traps": {
+    "B": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD07H3-0017",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-07",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A farmer split a field into 530 plots and randomly chose half of them to receive a new fertilizer. The fertilized plots produced more corn.\n\nWhich conclusion is best supported by the design of the study?",
+   "correct_answer": "C",
+   "explanation": "Ask two questions. Was the sample chosen at random from a population? Then results generalize only to that population. Were participants randomly assigned to treatments? Then a cause can be inferred, but only for people like those studied.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) The fertilizer likely raises corn yields on every farm in the world",
+    "B) The higher yield shows only an association with the fertilizer",
+    "C) The fertilizer likely caused the higher yield in plots like these",
+    "D) The unfertilized plots likely had poorer soil to begin with"
+   ],
+   "distractor_rationales": {
+    "A": "overreaches what the design supports",
+    "B": "overreaches what the design supports",
+    "D": "overreaches what the design supports"
+   },
+   "validation_results": {
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-07:t7_scope",
+   "hints": [
+    "How were the people or plots chosen, and were they assigned to a treatment at random?",
+    "A random sample lets results extend to the population it was drawn from, and no further.",
+    "Random assignment supports a claim about cause, but only for subjects like those in the study."
+   ],
+   "solution_steps": [
+    "Ask two questions.",
+    "Was the sample chosen at random from a population?",
+    "Then results generalize only to that population.",
+    "Were participants randomly assigned to treatments?",
+    "Then a cause can be inferred, but only for people like those studied.",
+    "So the answer is The fertilizer likely caused the higher yield in plots like these."
+   ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "D": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD07H3-0018",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-07",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A researcher wants to estimate the percent of a company's employees who would use an on-site gym and has time to collect data from 180 people. Which method is most likely to give an unbiased estimate?",
+   "correct_answer": "A",
+   "explanation": "An unbiased estimate needs a sample in which every member of the population has a chance of being chosen. The other methods use a group that chose itself or a group that is likely to differ from the population.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) Select employees at random from the company's full staff list",
+    "B) Ask the employees who already exercise at lunchtime",
+    "C) Ask the employees on one floor of the main office",
+    "D) Send an email and use the replies that come back"
+   ],
+   "distractor_rationales": {
+    "B": "overreaches what the design supports",
+    "C": "overreaches what the design supports",
+    "D": "overreaches what the design supports"
+   },
+   "validation_results": {
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-07:t7_method",
+   "hints": [
+    "Which method gives every member of the population a chance to be chosen?",
+    "Groups that choose themselves, or that share a trait, can differ from the population.",
+    "Pick the method that samples at random from the whole population."
+   ],
+   "solution_steps": [
+    "An unbiased estimate needs a sample in which every member of the population has a chance of being chosen.",
+    "The other methods use a group that chose itself or a group that is likely to differ from the population.",
+    "So the answer is Select employees at random from the company's full staff list."
+   ],
+   "distractor_traps": {
+    "B": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD07H3-0019",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-07",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A researcher selected 60 members at random from the membership list of a city's running clubs and asked how many hours they sleep each night.\n\nWhich conclusion is best supported by the design of the study?",
+   "correct_answer": "A",
+   "explanation": "Ask two questions. Was the sample chosen at random from a population? Then results generalize only to that population. Were participants randomly assigned to treatments? Then a cause can be inferred, but only for people like those studied.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) The results can be generalized to members of the city's running clubs",
+    "B) The results can be generalized to all adults in the city",
+    "C) The results show that running causes people to sleep longer",
+    "D) The results apply only to the 60 members who were asked"
+   ],
+   "distractor_rationales": {
+    "B": "overreaches what the design supports",
+    "C": "overreaches what the design supports",
+    "D": "overreaches what the design supports"
+   },
+   "validation_results": {
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-07:t7_scope",
+   "hints": [
+    "How were the people or plots chosen, and were they assigned to a treatment at random?",
+    "A random sample lets results extend to the population it was drawn from, and no further.",
+    "Random assignment supports a claim about cause, but only for subjects like those in the study."
+   ],
+   "solution_steps": [
+    "Ask two questions.",
+    "Was the sample chosen at random from a population?",
+    "Then results generalize only to that population.",
+    "Were participants randomly assigned to treatments?",
+    "Then a cause can be inferred, but only for people like those studied.",
+    "So the answer is The results can be generalized to members of the city's running clubs."
+   ],
+   "distractor_traps": {
+    "B": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD07H3-0020",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-07",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A researcher wants to estimate the average time that a library's visitors spend in the building and has time to collect data from 170 people. Which method is most likely to give an unbiased estimate?",
+   "correct_answer": "B",
+   "explanation": "An unbiased estimate needs a sample in which every member of the population has a chance of being chosen. The other methods use a group that chose itself or a group that is likely to differ from the population.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) Time every visitor who arrives in the first hour on Monday",
+    "B) Select visitors at random at different times on different days",
+    "C) Ask the library staff to estimate how long visitors stay",
+    "D) Ask the visitors who attend the evening book club"
+   ],
+   "distractor_rationales": {
+    "A": "overreaches what the design supports",
+    "C": "overreaches what the design supports",
+    "D": "overreaches what the design supports"
+   },
+   "validation_results": {
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-07:t7_method",
+   "hints": [
+    "Which method gives every member of the population a chance to be chosen?",
+    "Groups that choose themselves, or that share a trait, can differ from the population.",
+    "Pick the method that samples at random from the whole population."
+   ],
+   "solution_steps": [
+    "An unbiased estimate needs a sample in which every member of the population has a chance of being chosen.",
+    "The other methods use a group that chose itself or a group that is likely to differ from the population.",
+    "So the answer is Select visitors at random at different times on different days."
+   ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD07H3-0021",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-07",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A researcher selected 590 members at random from the membership list of a city's running clubs and asked how many hours they sleep each night.\n\nWhich conclusion is best supported by the design of the study?",
+   "correct_answer": "A",
+   "explanation": "Ask two questions. Was the sample chosen at random from a population? Then results generalize only to that population. Were participants randomly assigned to treatments? Then a cause can be inferred, but only for people like those studied.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) The results can be generalized to members of the city's running clubs",
+    "B) The results can be generalized to all adults in the city",
+    "C) The results show that running causes people to sleep longer",
+    "D) The results apply only to the 590 members who were asked"
+   ],
+   "distractor_rationales": {
+    "B": "overreaches what the design supports",
+    "C": "overreaches what the design supports",
+    "D": "overreaches what the design supports"
+   },
+   "validation_results": {
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-07:t7_scope",
+   "hints": [
+    "How were the people or plots chosen, and were they assigned to a treatment at random?",
+    "A random sample lets results extend to the population it was drawn from, and no further.",
+    "Random assignment supports a claim about cause, but only for subjects like those in the study."
+   ],
+   "solution_steps": [
+    "Ask two questions.",
+    "Was the sample chosen at random from a population?",
+    "Then results generalize only to that population.",
+    "Were participants randomly assigned to treatments?",
+    "Then a cause can be inferred, but only for people like those studied.",
+    "So the answer is The results can be generalized to members of the city's running clubs."
+   ],
+   "distractor_traps": {
+    "B": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD07H3-0022",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-07",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A researcher wants to estimate the percent of a town's residents who support a new bus route and has time to collect data from 30 people. Which method is most likely to give an unbiased estimate?",
+   "correct_answer": "A",
+   "explanation": "An unbiased estimate needs a sample in which every member of the population has a chance of being chosen. The other methods use a group that chose itself or a group that is likely to differ from the population.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) Select residents at random from a list of all addresses in the town",
+    "B) Ask people waiting at the town's busiest bus stop",
+    "C) Ask the members of the town's cycling club",
+    "D) Invite residents to call a phone line and give their opinion"
+   ],
+   "distractor_rationales": {
+    "B": "overreaches what the design supports",
+    "C": "overreaches what the design supports",
+    "D": "overreaches what the design supports"
+   },
+   "validation_results": {
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-07:t7_method",
+   "hints": [
+    "Which method gives every member of the population a chance to be chosen?",
+    "Groups that choose themselves, or that share a trait, can differ from the population.",
+    "Pick the method that samples at random from the whole population."
+   ],
+   "solution_steps": [
+    "An unbiased estimate needs a sample in which every member of the population has a chance of being chosen.",
+    "The other methods use a group that chose itself or a group that is likely to differ from the population.",
+    "So the answer is Select residents at random from a list of all addresses in the town."
+   ],
+   "distractor_traps": {
+    "B": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD07H3-0023",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-07",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A farmer split a field into 390 plots and randomly chose half of them to receive a new fertilizer. The fertilized plots produced more corn.\n\nWhich conclusion is best supported by the design of the study?",
+   "correct_answer": "D",
+   "explanation": "Ask two questions. Was the sample chosen at random from a population? Then results generalize only to that population. Were participants randomly assigned to treatments? Then a cause can be inferred, but only for people like those studied.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) The fertilizer likely raises corn yields on every farm in the world",
+    "B) The higher yield shows only an association with the fertilizer",
+    "C) The unfertilized plots likely had poorer soil to begin with",
+    "D) The fertilizer likely caused the higher yield in plots like these"
+   ],
+   "distractor_rationales": {
+    "A": "overreaches what the design supports",
+    "B": "overreaches what the design supports",
+    "C": "overreaches what the design supports"
+   },
+   "validation_results": {
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-07:t7_scope",
+   "hints": [
+    "How were the people or plots chosen, and were they assigned to a treatment at random?",
+    "A random sample lets results extend to the population it was drawn from, and no further.",
+    "Random assignment supports a claim about cause, but only for subjects like those in the study."
+   ],
+   "solution_steps": [
+    "Ask two questions.",
+    "Was the sample chosen at random from a population?",
+    "Then results generalize only to that population.",
+    "Were participants randomly assigned to treatments?",
+    "Then a cause can be inferred, but only for people like those studied.",
+    "So the answer is The fertilizer likely caused the higher yield in plots like these."
+   ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "C": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD07H3-0024",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-07",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A researcher wants to estimate the average time that a library's visitors spend in the building and has time to collect data from 100 people. Which method is most likely to give an unbiased estimate?",
+   "correct_answer": "A",
+   "explanation": "An unbiased estimate needs a sample in which every member of the population has a chance of being chosen. The other methods use a group that chose itself or a group that is likely to differ from the population.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) Select visitors at random at different times on different days",
+    "B) Time every visitor who arrives in the first hour on Monday",
+    "C) Ask the library staff to estimate how long visitors stay",
+    "D) Ask the visitors who attend the evening book club"
+   ],
+   "distractor_rationales": {
+    "B": "overreaches what the design supports",
+    "C": "overreaches what the design supports",
+    "D": "overreaches what the design supports"
+   },
+   "validation_results": {
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-07:t7_method",
+   "hints": [
+    "Which method gives every member of the population a chance to be chosen?",
+    "Groups that choose themselves, or that share a trait, can differ from the population.",
+    "Pick the method that samples at random from the whole population."
+   ],
+   "solution_steps": [
+    "An unbiased estimate needs a sample in which every member of the population has a chance of being chosen.",
+    "The other methods use a group that chose itself or a group that is likely to differ from the population.",
+    "So the answer is Select visitors at random at different times on different days."
+   ],
+   "distractor_traps": {
+    "B": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD07H3-0025",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-07",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A study followed 550 adults for ten years and found that those who gardened regularly had lower blood pressure. No one was assigned to garden.\n\nWhich conclusion is best supported by the design of the study?",
+   "correct_answer": "A",
+   "explanation": "Ask two questions. Was the sample chosen at random from a population? Then results generalize only to that population. Were participants randomly assigned to treatments? Then a cause can be inferred, but only for people like those studied.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) There is an association between gardening and lower blood pressure in the adults studied",
+    "B) Gardening causes lower blood pressure",
+    "C) Lower blood pressure causes people to take up gardening",
+    "D) Gardening and blood pressure are unrelated"
+   ],
+   "distractor_rationales": {
+    "B": "overreaches what the design supports",
+    "C": "overreaches what the design supports",
+    "D": "overreaches what the design supports"
+   },
+   "validation_results": {
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-07:t7_scope",
+   "hints": [
+    "How were the people or plots chosen, and were they assigned to a treatment at random?",
+    "A random sample lets results extend to the population it was drawn from, and no further.",
+    "Random assignment supports a claim about cause, but only for subjects like those in the study."
+   ],
+   "solution_steps": [
+    "Ask two questions.",
+    "Was the sample chosen at random from a population?",
+    "Then results generalize only to that population.",
+    "Were participants randomly assigned to treatments?",
+    "Then a cause can be inferred, but only for people like those studied.",
+    "So the answer is There is an association between gardening and lower blood pressure in the adults studied."
+   ],
+   "distractor_traps": {
+    "B": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD07H3-0026",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-07",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A researcher wants to estimate the average time that a library's visitors spend in the building and has time to collect data from 260 people. Which method is most likely to give an unbiased estimate?",
+   "correct_answer": "C",
+   "explanation": "An unbiased estimate needs a sample in which every member of the population has a chance of being chosen. The other methods use a group that chose itself or a group that is likely to differ from the population.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) Time every visitor who arrives in the first hour on Monday",
+    "B) Ask the library staff to estimate how long visitors stay",
+    "C) Select visitors at random at different times on different days",
+    "D) Ask the visitors who attend the evening book club"
+   ],
+   "distractor_rationales": {
+    "A": "overreaches what the design supports",
+    "B": "overreaches what the design supports",
+    "D": "overreaches what the design supports"
+   },
+   "validation_results": {
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-07:t7_method",
+   "hints": [
+    "Which method gives every member of the population a chance to be chosen?",
+    "Groups that choose themselves, or that share a trait, can differ from the population.",
+    "Pick the method that samples at random from the whole population."
+   ],
+   "solution_steps": [
+    "An unbiased estimate needs a sample in which every member of the population has a chance of being chosen.",
+    "The other methods use a group that chose itself or a group that is likely to differ from the population.",
+    "So the answer is Select visitors at random at different times on different days."
+   ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "D": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD07H3-0027",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-07",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A farmer split a field into 300 plots and randomly chose half of them to receive a new fertilizer. The fertilized plots produced more corn.\n\nWhich conclusion is best supported by the design of the study?",
+   "correct_answer": "B",
+   "explanation": "Ask two questions. Was the sample chosen at random from a population? Then results generalize only to that population. Were participants randomly assigned to treatments? Then a cause can be inferred, but only for people like those studied.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) The fertilizer likely raises corn yields on every farm in the world",
+    "B) The fertilizer likely caused the higher yield in plots like these",
+    "C) The higher yield shows only an association with the fertilizer",
+    "D) The unfertilized plots likely had poorer soil to begin with"
+   ],
+   "distractor_rationales": {
+    "A": "overreaches what the design supports",
+    "C": "overreaches what the design supports",
+    "D": "overreaches what the design supports"
+   },
+   "validation_results": {
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-07:t7_scope",
+   "hints": [
+    "How were the people or plots chosen, and were they assigned to a treatment at random?",
+    "A random sample lets results extend to the population it was drawn from, and no further.",
+    "Random assignment supports a claim about cause, but only for subjects like those in the study."
+   ],
+   "solution_steps": [
+    "Ask two questions.",
+    "Was the sample chosen at random from a population?",
+    "Then results generalize only to that population.",
+    "Were participants randomly assigned to treatments?",
+    "Then a cause can be inferred, but only for people like those studied.",
+    "So the answer is The fertilizer likely caused the higher yield in plots like these."
+   ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD07H3-0028",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-07",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A researcher wants to estimate the percent of a company's employees who would use an on-site gym and has time to collect data from 140 people. Which method is most likely to give an unbiased estimate?",
+   "correct_answer": "D",
+   "explanation": "An unbiased estimate needs a sample in which every member of the population has a chance of being chosen. The other methods use a group that chose itself or a group that is likely to differ from the population.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) Ask the employees who already exercise at lunchtime",
+    "B) Ask the employees on one floor of the main office",
+    "C) Send an email and use the replies that come back",
+    "D) Select employees at random from the company's full staff list"
+   ],
+   "distractor_rationales": {
+    "A": "overreaches what the design supports",
+    "B": "overreaches what the design supports",
+    "C": "overreaches what the design supports"
+   },
+   "validation_results": {
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-07:t7_method",
+   "hints": [
+    "Which method gives every member of the population a chance to be chosen?",
+    "Groups that choose themselves, or that share a trait, can differ from the population.",
+    "Pick the method that samples at random from the whole population."
+   ],
+   "solution_steps": [
+    "An unbiased estimate needs a sample in which every member of the population has a chance of being chosen.",
+    "The other methods use a group that chose itself or a group that is likely to differ from the population.",
+    "So the answer is Select employees at random from the company's full staff list."
+   ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "C": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD07H3-0029",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-07",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "410 volunteers who answered an advertisement were randomly assigned to drink either green tea or water each morning for a month. The tea group reported fewer afternoon headaches.\n\nWhich conclusion is best supported by the design of the study?",
+   "correct_answer": "D",
+   "explanation": "Ask two questions. Was the sample chosen at random from a population? Then results generalize only to that population. Were participants randomly assigned to treatments? Then a cause can be inferred, but only for people like those studied.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) Green tea likely reduces afternoon headaches for all adults",
+    "B) The study cannot support any conclusion about cause",
+    "C) Water likely causes afternoon headaches for people like the volunteers",
+    "D) Green tea likely reduces afternoon headaches for people like the volunteers"
+   ],
+   "distractor_rationales": {
+    "A": "overreaches what the design supports",
+    "B": "overreaches what the design supports",
+    "C": "overreaches what the design supports"
+   },
+   "validation_results": {
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-07:t7_scope",
+   "hints": [
+    "How were the people or plots chosen, and were they assigned to a treatment at random?",
+    "A random sample lets results extend to the population it was drawn from, and no further.",
+    "Random assignment supports a claim about cause, but only for subjects like those in the study."
+   ],
+   "solution_steps": [
+    "Ask two questions.",
+    "Was the sample chosen at random from a population?",
+    "Then results generalize only to that population.",
+    "Were participants randomly assigned to treatments?",
+    "Then a cause can be inferred, but only for people like those studied.",
+    "So the answer is Green tea likely reduces afternoon headaches for people like the volunteers."
+   ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-asked",
+    "C": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD07H3-0030",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-07",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A researcher wants to estimate the average time that a library's visitors spend in the building and has time to collect data from 40 people. Which method is most likely to give an unbiased estimate?",
+   "correct_answer": "B",
+   "explanation": "An unbiased estimate needs a sample in which every member of the population has a chance of being chosen. The other methods use a group that chose itself or a group that is likely to differ from the population.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) Time every visitor who arrives in the first hour on Monday",
+    "B) Select visitors at random at different times on different days",
+    "C) Ask the library staff to estimate how long visitors stay",
+    "D) Ask the visitors who attend the evening book club"
+   ],
+   "distractor_rationales": {
+    "A": "overreaches what the design supports",
+    "C": "overreaches what the design supports",
+    "D": "overreaches what the design supports"
+   },
+   "validation_results": {
+    "key_verified_by": "logic-template",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-07:t7_method",
+   "hints": [
+    "Which method gives every member of the population a chance to be chosen?",
+    "Groups that choose themselves, or that share a trait, can differ from the population.",
+    "Pick the method that samples at random from the whole population."
+   ],
+   "solution_steps": [
+    "An unbiased estimate needs a sample in which every member of the population has a chance of being chosen.",
+    "The other methods use a group that chose itself or a group that is likely to differ from the population.",
+    "So the answer is Select visitors at random at different times on different days."
+   ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "C": "m-asked",
+    "D": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD04H3-0001",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A scatterplot shows push-ups completed y against weeks of training x for a group of people. The line of best fit is y = 79 + 20x. One data point is (15, 370). What is the residual for this point (actual value minus predicted value)?",
+   "correct_answer": "C",
+   "explanation": "The predicted value at x = 15 is 79 + 20(15) = 379. The residual is 370 - 379 = -9.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) -10",
+    "B) -18",
+    "C) -9",
+    "D) -7"
+   ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "B": "Double the correct value: skipped a division by 2.",
+    "D": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:p4_residual",
+   "hints": [
+    "What does the line of best fit predict at this x-value?",
+    "Substitute x into the equation of the line to get the predicted value.",
+    "Residual means actual value minus predicted value, so watch the sign."
+   ],
+   "solution_steps": [
+    "The predicted value at x = 15 is 79 + 20(15) = 379.",
+    "The residual is 370 - 379 = -9."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-factor",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD04H3-0002",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The values of a quantity y at four values of x are shown: x = 0: 270 | x = 1: 540 | x = 2: 1080 | x = 3: 2160. The values follow an exponential model. What is the value of y when x = 5?",
+   "correct_answer": "D",
+   "explanation": "Each value is 2 times the previous one. Continue: x = 4 gives 4320, and x = 5 gives 8640.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 8642",
+    "B) 8638",
+    "C) 4320",
+    "D) 8640"
+   ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "B": "Off by two: an arithmetic slip.",
+    "C": "Half the correct value: divided one time too many."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:p4_exponential_table",
+   "hints": [
+    "What do you multiply by to get from one value to the next?",
+    "Check that the same factor works for every step.",
+    "Keep multiplying by that factor until you reach the x-value asked for."
+   ],
+   "solution_steps": [
+    "Each value is 2 times the previous one.",
+    "Continue: x = 4 gives 4320, and x = 5 gives 8640."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "C": "m-factor"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD04H3-0003",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The values of a quantity y at four values of x are shown: x = 0: 200 | x = 1: 400 | x = 2: 800 | x = 3: 1600. The values follow an exponential model. What is the value of y when x = 5?",
+   "correct_answer": "6400",
+   "explanation": "Each value is 2 times the previous one. Continue: x = 4 gives 3200, and x = 5 gives 6400.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "6400"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:p4_exponential_table",
+   "hints": [
+    "What do you multiply by to get from one value to the next?",
+    "Check that the same factor works for every step.",
+    "Keep multiplying by that factor until you reach the x-value asked for."
+   ],
+   "solution_steps": [
+    "Each value is 2 times the previous one.",
+    "Continue: x = 4 gives 3200, and x = 5 gives 6400."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD04H3-0004",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "A scatterplot shows push-ups completed y against weeks of training x for a group of people. The line of best fit is y = 27 + 23/2x. One data point is (20, 266). What is the residual for this point (actual value minus predicted value)?",
+   "correct_answer": "9",
+   "explanation": "The predicted value at x = 20 is 27 + 23/2(20) = 257. The residual is 266 - 257 = 9.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "9",
+    "9.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:p4_residual",
+   "hints": [
+    "What does the line of best fit predict at this x-value?",
+    "Substitute x into the equation of the line to get the predicted value.",
+    "Residual means actual value minus predicted value, so watch the sign."
+   ],
+   "solution_steps": [
+    "The predicted value at x = 20 is 27 + 23/2(20) = 257.",
+    "The residual is 266 - 257 = 9."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD04H3-0005",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A scatterplot shows push-ups completed y against weeks of training x for a group of people. The line of best fit is y = 20 + 5x. One data point is (5, 48). What is the residual for this point (actual value minus predicted value)?",
+   "correct_answer": "C",
+   "explanation": "The predicted value at x = 5 is 20 + 5(5) = 45. The residual is 48 - 45 = 3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 2",
+    "B) 6",
+    "C) 3",
+    "D) -3"
+   ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "B": "Double the correct value: skipped a division by 2.",
+    "D": "Right size, wrong sign."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:p4_residual",
+   "hints": [
+    "What does the line of best fit predict at this x-value?",
+    "Substitute x into the equation of the line to get the predicted value.",
+    "Residual means actual value minus predicted value, so watch the sign."
+   ],
+   "solution_steps": [
+    "The predicted value at x = 5 is 20 + 5(5) = 45.",
+    "The residual is 48 - 45 = 3."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-factor",
+    "D": "m-sign"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD04H3-0006",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "A scatterplot shows test score y against hours of study x for a group of people. The line of best fit is y = 16 + 12x. One data point is (14, 193). What is the residual for this point (actual value minus predicted value)?",
+   "correct_answer": "9",
+   "explanation": "The predicted value at x = 14 is 16 + 12(14) = 184. The residual is 193 - 184 = 9.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "9",
+    "9.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:p4_residual",
+   "hints": [
+    "What does the line of best fit predict at this x-value?",
+    "Substitute x into the equation of the line to get the predicted value.",
+    "Residual means actual value minus predicted value, so watch the sign."
+   ],
+   "solution_steps": [
+    "The predicted value at x = 14 is 16 + 12(14) = 184.",
+    "The residual is 193 - 184 = 9."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD04H3-0007",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "A scatterplot shows push-ups completed y against weeks of training x for a group of people. The line of best fit is y = 57 + 15x. One data point is (19, 340). What is the residual for this point (actual value minus predicted value)?",
+   "correct_answer": "-2",
+   "explanation": "The predicted value at x = 19 is 57 + 15(19) = 342. The residual is 340 - 342 = -2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-2",
+    "-2.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:p4_residual",
+   "hints": [
+    "What does the line of best fit predict at this x-value?",
+    "Substitute x into the equation of the line to get the predicted value.",
+    "Residual means actual value minus predicted value, so watch the sign."
+   ],
+   "solution_steps": [
+    "The predicted value at x = 19 is 57 + 15(19) = 342.",
+    "The residual is 340 - 342 = -2."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD04H3-0008",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A scatterplot shows plant height, in centimeters y against days after planting x for a group of people. The line of best fit is y = 44 + 27x. One data point is (12, 364). What is the residual for this point (actual value minus predicted value)?",
+   "correct_answer": "B",
+   "explanation": "The predicted value at x = 12 is 44 + 27(12) = 368. The residual is 364 - 368 = -4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) -6",
+    "B) -4",
+    "C) -8",
+    "D) -5"
+   ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "C": "Double the correct value: skipped a division by 2.",
+    "D": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:p4_residual",
+   "hints": [
+    "What does the line of best fit predict at this x-value?",
+    "Substitute x into the equation of the line to get the predicted value.",
+    "Residual means actual value minus predicted value, so watch the sign."
+   ],
+   "solution_steps": [
+    "The predicted value at x = 12 is 44 + 27(12) = 368.",
+    "The residual is 364 - 368 = -4."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-factor",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD04H3-0009",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "A scatterplot shows push-ups completed y against weeks of training x for a group of people. The line of best fit is y = 75 + 17/2x. One data point is (18, 231). What is the residual for this point (actual value minus predicted value)?",
+   "correct_answer": "3",
+   "explanation": "The predicted value at x = 18 is 75 + 17/2(18) = 228. The residual is 231 - 228 = 3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "3",
+    "3.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:p4_residual",
+   "hints": [
+    "What does the line of best fit predict at this x-value?",
+    "Substitute x into the equation of the line to get the predicted value.",
+    "Residual means actual value minus predicted value, so watch the sign."
+   ],
+   "solution_steps": [
+    "The predicted value at x = 18 is 75 + 17/2(18) = 228.",
+    "The residual is 231 - 228 = 3."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD04H3-0010",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "A scatterplot shows plant height, in centimeters y against days after planting x for a group of people. The line of best fit is y = 77 + 4x. One data point is (15, 140). What is the residual for this point (actual value minus predicted value)?",
+   "correct_answer": "3",
+   "explanation": "The predicted value at x = 15 is 77 + 4(15) = 137. The residual is 140 - 137 = 3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "3",
+    "3.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:p4_residual",
+   "hints": [
+    "What does the line of best fit predict at this x-value?",
+    "Substitute x into the equation of the line to get the predicted value.",
+    "Residual means actual value minus predicted value, so watch the sign."
+   ],
+   "solution_steps": [
+    "The predicted value at x = 15 is 77 + 4(15) = 137.",
+    "The residual is 140 - 137 = 3."
+   ]
   }
  ]
 }

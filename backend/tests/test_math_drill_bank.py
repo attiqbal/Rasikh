@@ -16,10 +16,10 @@ REPO = Path(__file__).resolve().parents[2]
 ITEMS_DIR = REPO / "content" / "sat" / "items"
 SCHEMA = json.loads((REPO / "content/sat/blueprint/question.schema.json").read_text())
 EXPECTED = {
-    "Algebra": 424,
+    "Algebra": 464,
     "Advanced Math": 692,
-    "Problem-Solving and Data Analysis": 454,
-    "Geometry and Trigonometry": 325,
+    "Problem-Solving and Data Analysis": 524,
+    "Geometry and Trigonometry": 335,
 }
 
 

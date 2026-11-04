@@ -1,11 +1,11 @@
 pattern,options,proposed_code,why,example,reviewed_code,reviewer_note
-Off by one: a small arithmetic slip.,504,m-slip,arithmetic or algebra slip,EX-M-ADV02-0007: Off by one: a small arithmetic slip.,m-slip,
-Off by two: an arithmetic slip.,498,m-slip,arithmetic or algebra slip,EX-M-ADV02-0005: Off by two: an arithmetic slip.,m-slip,
-Squared the answer instead of stopping.,254,m-extra,did one step too many,EX-M-ADV02-0007: Squared the answer instead of stopping.,m-extra,
-Double the correct value: skipped a division by #.,249,m-factor,answer off by a factor of 2,EX-M-ADV02-0005: Double the correct value: skipped a division by 2.,m-factor,
-"Right size, wrong sign.",234,m-sign,sign error,"EX-M-ADV02-0005: Right size, wrong sign.",m-sign,
-Half the correct value: divided one time too many.,145,m-factor,answer off by a factor of 2,EX-M-ADV02-0013: Half the correct value: divided one time too many.,m-factor,
-overreaches what the design supports,105,m-read,"misread the graph, table, model or study",EX-M-PSD07-0001: overreaches what the design supports,m-asked,"No code fits ""overreaching from a study design"" exactly; closest is answering a bigger question than the design supports. Consider a future stats-reasoning trap page."
+Off by one: a small arithmetic slip.,534,m-slip,arithmetic or algebra slip,EX-M-ADV02-0007: Off by one: a small arithmetic slip.,m-slip,
+Off by two: an arithmetic slip.,534,m-slip,arithmetic or algebra slip,EX-M-ADV02-0005: Off by two: an arithmetic slip.,m-slip,
+Double the correct value: skipped a division by #.,277,m-factor,answer off by a factor of 2,EX-M-ADV02-0005: Double the correct value: skipped a division by 2.,m-factor,
+Squared the answer instead of stopping.,269,m-extra,did one step too many,EX-M-ADV02-0007: Squared the answer instead of stopping.,m-extra,
+"Right size, wrong sign.",252,m-sign,sign error,"EX-M-ADV02-0005: Right size, wrong sign.",m-sign,
+overreaches what the design supports,204,m-read,"misread the graph, table, model or study",EX-M-PSD07-0001: overreaches what the design supports,m-asked,"No code fits ""overreaching from a study design"" exactly; closest is answering a bigger question than the design supports. Consider a future stats-reasoning trap page."
+Half the correct value: divided one time too many.,162,m-factor,answer off by a factor of 2,EX-M-ADV02-0013: Half the correct value: divided one time too many.,m-factor,
 wrong discriminant reasoning,72,m-rule,misused an algebra rule,EX-M-ADV02-0004: wrong discriminant reasoning,m-rule,
 flipped one sign,50,m-sign,sign error,EX-M-ADV01-0002: flipped one sign,m-sign,
 "gives #, which is not less than #",36,m-asked,answered a different quantity than asked,"EX-M-ALG05-0003: gives 27, which is not less than 27",m-rule,Accepted the boundary value for a strict inequality: misused the inequality rule.
@@ -16,6 +16,7 @@ multiplied the exponents,27,m-rule,misused an algebra rule,EX-M-ADV01-0005: mult
 added the exponent of the denominator,26,m-rule,misused an algebra rule,EX-M-ADV01-0005: added the exponent of the denominator,m-rule,
 added the constants instead of multiplying them,25,m-setup,set up the wrong equation from the words,EX-M-ADV01-0001: added the constants instead of multiplying them,m-rule,"Expanding a bracket: algebra rule, not a word-problem setup."
 added the outer and inner terms' coefficients incorrectly,25,m-rule,misused an algebra rule,EX-M-ADV01-0001: added the outer and inner terms' coefficients incorrectly,m-rule,
+wrong direction,25,m-sign,sign error,EX-M-ADV03-0003: wrong direction,m-percent,Growth factor above 1 read as a decrease: percent/multiplier trap.
 dropped the middle term,23,m-rule,misused an algebra rule,EX-M-ADV01-0001: dropped the middle term,m-rule,
 flipped both signs,23,m-sign,sign error,EX-M-ADV01-0002: flipped both signs,m-sign,
 added the exponents,21,m-rule,misused an algebra rule,EX-M-ADV01-0003: added the exponents,m-rule,
@@ -66,7 +67,6 @@ treated the factor as a dollar amount,16,m-setup,set up the wrong equation from 
 unit conversion error,16,m-unit,units or conversion,EX-M-PSD01-0002: unit conversion error,m-unit,
 used the coefficient of c,16,m-setup,set up the wrong equation from the words,EX-M-ALG01-0005: used the coefficient of c,m-asked,Chose the coefficient itself instead of solving for c.
 used the slope of line s,16,m-read,"misread the graph, table, model or study",EX-M-ALG03-0003: used the slope of line s,m-rule,"Perpendicular-slope rule (used the same slope): rule, not figure reading."
-wrong direction,16,m-sign,sign error,EX-M-ADV03-0003: wrong direction,m-percent,Growth factor above 1 read as a decrease: percent/multiplier trap.
 assumed equal means force equal spread,15,m-rule,misused a statistics rule,EX-M-PSD03H2-0001: assumed equal means force equal spread,m-rule,
 compared the sets without finding the means,15,m-rule,misused a statistics rule,EX-M-PSD03H2-0001: compared the sets without finding the means,m-stop,Did not take the step of finding the means first.
 gave the dollar change as a percent,15,m-percent,percent change,EX-M-PSD02-0002: gave the dollar change as a percent,m-percent,

@@ -17765,6 +17765,448 @@
     "D": "m-formula"
    },
    "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "EX-M-GEO04H3-0001",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the xy-plane, the graph of x^2 + y^2 - 12x + 14y + 76 = 0 is a circle. What is the radius of the circle?",
+   "correct_answer": "D",
+   "explanation": "Complete the square: (x - 6)^2 + (y + 7)^2 = 36 + 49 - (76) = 9. The radius is sqrt(9) = 3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 9",
+    "B) 4",
+    "C) 5",
+    "D) 3"
+   ],
+   "distractor_rationales": {
+    "A": "Squared the answer instead of stopping.",
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-04:g4_complete_square",
+   "hints": [
+    "How do you turn the general form into centre-radius form?",
+    "Complete the square for the x terms and for the y terms separately.",
+    "Move the constants to the right side; that side is the radius squared."
+   ],
+   "solution_steps": [
+    "Complete the square: (x - 6)^2 + (y + 7)^2 = 36 + 49 - (76) = 9.",
+    "The radius is sqrt(9) = 3."
+   ],
+   "distractor_traps": {
+    "A": "m-extra",
+    "B": "m-slip",
+    "C": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO04H3-0002",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In the xy-plane, the graph of x^2 + y^2 - 12x + 10y + 52 = 0 is a circle. What is the radius of the circle?",
+   "correct_answer": "3",
+   "explanation": "Complete the square: (x - 6)^2 + (y + 5)^2 = 36 + 25 - (52) = 9. The radius is sqrt(9) = 3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "3",
+    "3.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-04:g4_complete_square",
+   "hints": [
+    "How do you turn the general form into centre-radius form?",
+    "Complete the square for the x terms and for the y terms separately.",
+    "Move the constants to the right side; that side is the radius squared."
+   ],
+   "solution_steps": [
+    "Complete the square: (x - 6)^2 + (y + 5)^2 = 36 + 25 - (52) = 9.",
+    "The radius is sqrt(9) = 3."
+   ]
+  },
+  {
+   "question_id": "EX-M-GEO04H3-0003",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the xy-plane, the graph of x^2 + y^2 + 4x + 4y - 113 = 0 is a circle. What is the radius of the circle?",
+   "correct_answer": "A",
+   "explanation": "Complete the square: (x + 2)^2 + (y + 2)^2 = 4 + 4 - (-113) = 121. The radius is sqrt(121) = 11.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 11",
+    "B) 10",
+    "C) 22",
+    "D) 9"
+   ],
+   "distractor_rationales": {
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Double the correct value: skipped a division by 2.",
+    "D": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-04:g4_complete_square",
+   "hints": [
+    "How do you turn the general form into centre-radius form?",
+    "Complete the square for the x terms and for the y terms separately.",
+    "Move the constants to the right side; that side is the radius squared."
+   ],
+   "solution_steps": [
+    "Complete the square: (x + 2)^2 + (y + 2)^2 = 4 + 4 - (-113) = 121.",
+    "The radius is sqrt(121) = 11."
+   ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-factor",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO04H3-0004",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In the xy-plane, the graph of x^2 + y^2 - 12x + 2y - 63 = 0 is a circle. What is the radius of the circle?",
+   "correct_answer": "10",
+   "explanation": "Complete the square: (x - 6)^2 + (y + 1)^2 = 36 + 1 - (-63) = 100. The radius is sqrt(100) = 10.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "10",
+    "10.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-04:g4_complete_square",
+   "hints": [
+    "How do you turn the general form into centre-radius form?",
+    "Complete the square for the x terms and for the y terms separately.",
+    "Move the constants to the right side; that side is the radius squared."
+   ],
+   "solution_steps": [
+    "Complete the square: (x - 6)^2 + (y + 1)^2 = 36 + 1 - (-63) = 100.",
+    "The radius is sqrt(100) = 10."
+   ]
+  },
+  {
+   "question_id": "EX-M-GEO04H3-0005",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In the xy-plane, the graph of x^2 + y^2 + 2x - 6y - 54 = 0 is a circle. What is the radius of the circle?",
+   "correct_answer": "8",
+   "explanation": "Complete the square: (x + 1)^2 + (y - 3)^2 = 1 + 9 - (-54) = 64. The radius is sqrt(64) = 8.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "8",
+    "8.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-04:g4_complete_square",
+   "hints": [
+    "How do you turn the general form into centre-radius form?",
+    "Complete the square for the x terms and for the y terms separately.",
+    "Move the constants to the right side; that side is the radius squared."
+   ],
+   "solution_steps": [
+    "Complete the square: (x + 1)^2 + (y - 3)^2 = 1 + 9 - (-54) = 64.",
+    "The radius is sqrt(64) = 8."
+   ]
+  },
+  {
+   "question_id": "EX-M-GEO04H3-0006",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Points A, B and C lie on a circle with radius 8. Inscribed angle ABC measures 45 degrees. The length of minor arc AC is k*pi. What is the value of k?",
+   "correct_answer": "A",
+   "explanation": "The central angle is twice the inscribed angle: 90 degrees. The arc is (90/360)(2*pi*8) = 4*pi, so k = 4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 4",
+    "B) 6",
+    "C) -4",
+    "D) 16"
+   ],
+   "distractor_rationales": {
+    "B": "Off by two: an arithmetic slip.",
+    "C": "Right size, wrong sign.",
+    "D": "Squared the answer instead of stopping."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-04:g4_inscribed_arc",
+   "hints": [
+    "How does an inscribed angle compare with the central angle on the same arc?",
+    "The central angle is twice the inscribed angle.",
+    "The arc is the central angle's fraction of the whole circumference."
+   ],
+   "solution_steps": [
+    "The central angle is twice the inscribed angle: 90 degrees.",
+    "The arc is (90/360)(2*pi*8) = 4*pi, so k = 4."
+   ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-sign",
+    "D": "m-extra"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO04H3-0007",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the xy-plane, the graph of x^2 + y^2 + 10x - 12y - 3 = 0 is a circle. What is the radius of the circle?",
+   "correct_answer": "C",
+   "explanation": "Complete the square: (x + 5)^2 + (y - 6)^2 = 25 + 36 - (-3) = 64. The radius is sqrt(64) = 8.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 16",
+    "B) 9",
+    "C) 8",
+    "D) -8"
+   ],
+   "distractor_rationales": {
+    "A": "Double the correct value: skipped a division by 2.",
+    "B": "Off by one: a small arithmetic slip.",
+    "D": "Right size, wrong sign."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-04:g4_complete_square",
+   "hints": [
+    "How do you turn the general form into centre-radius form?",
+    "Complete the square for the x terms and for the y terms separately.",
+    "Move the constants to the right side; that side is the radius squared."
+   ],
+   "solution_steps": [
+    "Complete the square: (x + 5)^2 + (y - 6)^2 = 25 + 36 - (-3) = 64.",
+    "The radius is sqrt(64) = 8."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-slip",
+    "D": "m-sign"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO04H3-0008",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In the xy-plane, the graph of x^2 + y^2 + 8x + 16y + 44 = 0 is a circle. What is the radius of the circle?",
+   "correct_answer": "6",
+   "explanation": "Complete the square: (x + 4)^2 + (y + 8)^2 = 16 + 64 - (44) = 36. The radius is sqrt(36) = 6.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "6",
+    "6.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-04:g4_complete_square",
+   "hints": [
+    "How do you turn the general form into centre-radius form?",
+    "Complete the square for the x terms and for the y terms separately.",
+    "Move the constants to the right side; that side is the radius squared."
+   ],
+   "solution_steps": [
+    "Complete the square: (x + 4)^2 + (y + 8)^2 = 16 + 64 - (44) = 36.",
+    "The radius is sqrt(36) = 6."
+   ]
+  },
+  {
+   "question_id": "EX-M-GEO04H3-0009",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In the xy-plane, the graph of x^2 + y^2 + 4x - 16y - 76 = 0 is a circle. What is the radius of the circle?",
+   "correct_answer": "12",
+   "explanation": "Complete the square: (x + 2)^2 + (y - 8)^2 = 4 + 64 - (-76) = 144. The radius is sqrt(144) = 12.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "12",
+    "12.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-04:g4_complete_square",
+   "hints": [
+    "How do you turn the general form into centre-radius form?",
+    "Complete the square for the x terms and for the y terms separately.",
+    "Move the constants to the right side; that side is the radius squared."
+   ],
+   "solution_steps": [
+    "Complete the square: (x + 2)^2 + (y - 8)^2 = 4 + 64 - (-76) = 144.",
+    "The radius is sqrt(144) = 12."
+   ]
+  },
+  {
+   "question_id": "EX-M-GEO04H3-0010",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In the xy-plane, the graph of x^2 + y^2 - 12x - 8y + 43 = 0 is a circle. What is the radius of the circle?",
+   "correct_answer": "3",
+   "explanation": "Complete the square: (x - 6)^2 + (y - 4)^2 = 36 + 16 - (43) = 9. The radius is sqrt(9) = 3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "3",
+    "3.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-04:g4_complete_square",
+   "hints": [
+    "How do you turn the general form into centre-radius form?",
+    "Complete the square for the x terms and for the y terms separately.",
+    "Move the constants to the right side; that side is the radius squared."
+   ],
+   "solution_steps": [
+    "Complete the square: (x - 6)^2 + (y - 4)^2 = 36 + 16 - (43) = 9.",
+    "The radius is sqrt(9) = 3."
+   ]
   }
  ]
 }

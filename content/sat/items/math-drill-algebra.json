@@ -23525,6 +23525,1869 @@
     "At x = 5, y = -3(5) - 1 = -16."
    ],
    "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "EX-M-ALG05H3-0001",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "A bike rental company charges a membership fee of $18 plus $25 for each hour of rental. A customer can spend at most $515. What is the greatest number of hours of rental the customer can buy?",
+   "correct_answer": "19",
+   "explanation": "Solve 18 + 25n <= 515: n <= (515 - 18)/25 = 497/25. The greatest whole number is 19.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "19",
+    "19.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "brute force",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:t5_budget",
+   "hints": [
+    "Write an inequality: the fee plus the cost of the items is at most the budget.",
+    "Subtract the fee, then divide by the price of one item.",
+    "The answer must be a whole number, so round down."
+   ],
+   "solution_steps": [
+    "Solve 18 + 25n <= 515: n <= (515 - 18)/25 = 497/25.",
+    "The greatest whole number is 19."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG05H3-0002",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "How many integers x satisfy -14 <= 7x - 1 < 45?",
+   "correct_answer": "C",
+   "explanation": "Add 1 on all three sides, then divide by 7: -13/7 <= x < 46/7. The integers from -1 to 6 work, which is 8 integers.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 10",
+    "B) 4",
+    "C) 8",
+    "D) 64"
+   ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "B": "Half the correct value: divided one time too many.",
+    "D": "Squared the answer instead of stopping."
+   },
+   "validation_results": {
+    "key_verified_by": "brute force",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:t5_count_integers",
+   "hints": [
+    "Can you isolate x in the middle of the compound inequality?",
+    "Subtract the constant from all three parts, then divide all three by the coefficient.",
+    "Count the whole numbers that fit, watching which end is included."
+   ],
+   "solution_steps": [
+    "Add 1 on all three sides, then divide by 7: -13/7 <= x < 46/7.",
+    "The integers from -1 to 6 work, which is 8 integers."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-factor",
+    "D": "m-extra"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG05H3-0003",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "The point (2, b) lies in the solution region of the system y < 2x + 4 and y > -4x + 2. What is the greatest possible integer value of b?",
+   "correct_answer": "C",
+   "explanation": "At x = 2, the first inequality gives b < 8 and the second gives b > -6. The greatest integer below 8 is 7, and it is greater than -6.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 8",
+    "B) 9",
+    "C) 7",
+    "D) -7"
+   ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "B": "Off by two: an arithmetic slip.",
+    "D": "Right size, wrong sign."
+   },
+   "validation_results": {
+    "key_verified_by": "brute force",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:t5_point_region",
+   "hints": [
+    "Substitute the given x-value into both inequalities.",
+    "That gives an upper limit and a lower limit for b.",
+    "The greatest integer must be strictly below the upper limit."
+   ],
+   "solution_steps": [
+    "At x = 2, the first inequality gives b < 8 and the second gives b > -6.",
+    "The greatest integer below 8 is 7, and it is greater than -6."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "D": "m-sign"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG05H3-0004",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "A caterer charges a delivery charge of $33 plus $12 for each boxed lunch. A customer can spend at most $172. What is the greatest number of boxed lunches the customer can buy?",
+   "correct_answer": "11",
+   "explanation": "Solve 33 + 12n <= 172: n <= (172 - 33)/12 = 139/12. The greatest whole number is 11.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "11",
+    "11.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "brute force",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:t5_budget",
+   "hints": [
+    "Write an inequality: the fee plus the cost of the items is at most the budget.",
+    "Subtract the fee, then divide by the price of one item.",
+    "The answer must be a whole number, so round down."
+   ],
+   "solution_steps": [
+    "Solve 33 + 12n <= 172: n <= (172 - 33)/12 = 139/12.",
+    "The greatest whole number is 11."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG05H3-0005",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "How many integers x satisfy -2 <= 7x + 2 < 50?",
+   "correct_answer": "D",
+   "explanation": "Subtract 2 on all three sides, then divide by 7: -4/7 <= x < 48/7. The integers from 0 to 6 work, which is 7 integers.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 6",
+    "B) 49",
+    "C) 14",
+    "D) 7"
+   ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "B": "Squared the answer instead of stopping.",
+    "C": "Double the correct value: skipped a division by 2."
+   },
+   "validation_results": {
+    "key_verified_by": "brute force",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:t5_count_integers",
+   "hints": [
+    "Can you isolate x in the middle of the compound inequality?",
+    "Subtract the constant from all three parts, then divide all three by the coefficient.",
+    "Count the whole numbers that fit, watching which end is included."
+   ],
+   "solution_steps": [
+    "Subtract 2 on all three sides, then divide by 7: -4/7 <= x < 48/7.",
+    "The integers from 0 to 6 work, which is 7 integers."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-extra",
+    "C": "m-factor"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG05H3-0006",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A bike rental company charges a membership fee of $31 plus $23 for each hour of rental. A customer can spend at most $315. What is the greatest number of hours of rental the customer can buy?",
+   "correct_answer": "B",
+   "explanation": "Solve 31 + 23n <= 315: n <= (315 - 31)/23 = 284/23. The greatest whole number is 12.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 10",
+    "B) 12",
+    "C) 14",
+    "D) 13"
+   ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "C": "Off by two: an arithmetic slip.",
+    "D": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "brute force",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:t5_budget",
+   "hints": [
+    "Write an inequality: the fee plus the cost of the items is at most the budget.",
+    "Subtract the fee, then divide by the price of one item.",
+    "The answer must be a whole number, so round down."
+   ],
+   "solution_steps": [
+    "Solve 31 + 23n <= 315: n <= (315 - 31)/23 = 284/23.",
+    "The greatest whole number is 12."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-slip",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG05H3-0007",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "How many integers x satisfy 6 <= 3x - 9 < 43?",
+   "correct_answer": "A",
+   "explanation": "Add 9 on all three sides, then divide by 3: 5 <= x < 52/3. The integers from 5 to 17 work, which is 13 integers.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 13",
+    "B) 12",
+    "C) 26",
+    "D) 14"
+   ],
+   "distractor_rationales": {
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Double the correct value: skipped a division by 2.",
+    "D": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "brute force",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:t5_count_integers",
+   "hints": [
+    "Can you isolate x in the middle of the compound inequality?",
+    "Subtract the constant from all three parts, then divide all three by the coefficient.",
+    "Count the whole numbers that fit, watching which end is included."
+   ],
+   "solution_steps": [
+    "Add 9 on all three sides, then divide by 3: 5 <= x < 52/3.",
+    "The integers from 5 to 17 work, which is 13 integers."
+   ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-factor",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG05H3-0008",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A bike rental company charges a membership fee of $20 plus $11 for each hour of rental. A customer can spend at most $368. What is the greatest number of hours of rental the customer can buy?",
+   "correct_answer": "D",
+   "explanation": "Solve 20 + 11n <= 368: n <= (368 - 20)/11 = 348/11. The greatest whole number is 31.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 33",
+    "B) 29",
+    "C) -31",
+    "D) 31"
+   ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "B": "Off by two: an arithmetic slip.",
+    "C": "Right size, wrong sign."
+   },
+   "validation_results": {
+    "key_verified_by": "brute force",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:t5_budget",
+   "hints": [
+    "Write an inequality: the fee plus the cost of the items is at most the budget.",
+    "Subtract the fee, then divide by the price of one item.",
+    "The answer must be a whole number, so round down."
+   ],
+   "solution_steps": [
+    "Solve 20 + 11n <= 368: n <= (368 - 20)/11 = 348/11.",
+    "The greatest whole number is 31."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "C": "m-sign"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG05H3-0009",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "How many integers x satisfy -3 <= 3x + 9 < 18?",
+   "correct_answer": "7",
+   "explanation": "Subtract 9 on all three sides, then divide by 3: -4 <= x < 3. The integers from -4 to 2 work, which is 7 integers.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "7",
+    "7.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "brute force",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:t5_count_integers",
+   "hints": [
+    "Can you isolate x in the middle of the compound inequality?",
+    "Subtract the constant from all three parts, then divide all three by the coefficient.",
+    "Count the whole numbers that fit, watching which end is included."
+   ],
+   "solution_steps": [
+    "Subtract 9 on all three sides, then divide by 3: -4 <= x < 3.",
+    "The integers from -4 to 2 work, which is 7 integers."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG05H3-0010",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A bike rental company charges a membership fee of $26 plus $10 for each hour of rental. A customer can spend at most $244. What is the greatest number of hours of rental the customer can buy?",
+   "correct_answer": "C",
+   "explanation": "Solve 26 + 10n <= 244: n <= (244 - 26)/10 = 109/5. The greatest whole number is 21.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 19",
+    "B) 23",
+    "C) 21",
+    "D) -21"
+   ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "B": "Off by two: an arithmetic slip.",
+    "D": "Right size, wrong sign."
+   },
+   "validation_results": {
+    "key_verified_by": "brute force",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:t5_budget",
+   "hints": [
+    "Write an inequality: the fee plus the cost of the items is at most the budget.",
+    "Subtract the fee, then divide by the price of one item.",
+    "The answer must be a whole number, so round down."
+   ],
+   "solution_steps": [
+    "Solve 26 + 10n <= 244: n <= (244 - 26)/10 = 109/5.",
+    "The greatest whole number is 21."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "D": "m-sign"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG05H3-0011",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "How many integers x satisfy -9 <= 3x + 11 < 19?",
+   "correct_answer": "9",
+   "explanation": "Subtract 11 on all three sides, then divide by 3: -20/3 <= x < 8/3. The integers from -6 to 2 work, which is 9 integers.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "9",
+    "9.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "brute force",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:t5_count_integers",
+   "hints": [
+    "Can you isolate x in the middle of the compound inequality?",
+    "Subtract the constant from all three parts, then divide all three by the coefficient.",
+    "Count the whole numbers that fit, watching which end is included."
+   ],
+   "solution_steps": [
+    "Subtract 11 on all three sides, then divide by 3: -20/3 <= x < 8/3.",
+    "The integers from -6 to 2 work, which is 9 integers."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG05H3-0012",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The point (-6, b) lies in the solution region of the system y < 3x - 8 and y > 4x - 9. What is the greatest possible integer value of b?",
+   "correct_answer": "-27",
+   "explanation": "At x = -6, the first inequality gives b < -26 and the second gives b > -33. The greatest integer below -26 is -27, and it is greater than -33.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-27",
+    "-27.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "brute force",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:t5_point_region",
+   "hints": [
+    "Substitute the given x-value into both inequalities.",
+    "That gives an upper limit and a lower limit for b.",
+    "The greatest integer must be strictly below the upper limit."
+   ],
+   "solution_steps": [
+    "At x = -6, the first inequality gives b < -26 and the second gives b > -33.",
+    "The greatest integer below -26 is -27, and it is greater than -33."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG05H3-0013",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A caterer charges a delivery charge of $76 plus $6 for each boxed lunch. A customer can spend at most $224. What is the greatest number of boxed lunches the customer can buy?",
+   "correct_answer": "C",
+   "explanation": "Solve 76 + 6n <= 224: n <= (224 - 76)/6 = 74/3. The greatest whole number is 24.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 22",
+    "B) 12",
+    "C) 24",
+    "D) 23"
+   ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "B": "Half the correct value: divided one time too many.",
+    "D": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "brute force",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:t5_budget",
+   "hints": [
+    "Write an inequality: the fee plus the cost of the items is at most the budget.",
+    "Subtract the fee, then divide by the price of one item.",
+    "The answer must be a whole number, so round down."
+   ],
+   "solution_steps": [
+    "Solve 76 + 6n <= 224: n <= (224 - 76)/6 = 74/3.",
+    "The greatest whole number is 24."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-factor",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG05H3-0014",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "How many integers x satisfy -12 <= 2x - 11 < 30?",
+   "correct_answer": "A",
+   "explanation": "Add 11 on all three sides, then divide by 2: -1/2 <= x < 41/2. The integers from 0 to 20 work, which is 21 integers.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 21",
+    "B) 19",
+    "C) -21",
+    "D) 20"
+   ],
+   "distractor_rationales": {
+    "B": "Off by two: an arithmetic slip.",
+    "C": "Right size, wrong sign.",
+    "D": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "brute force",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:t5_count_integers",
+   "hints": [
+    "Can you isolate x in the middle of the compound inequality?",
+    "Subtract the constant from all three parts, then divide all three by the coefficient.",
+    "Count the whole numbers that fit, watching which end is included."
+   ],
+   "solution_steps": [
+    "Add 11 on all three sides, then divide by 2: -1/2 <= x < 41/2.",
+    "The integers from 0 to 20 work, which is 21 integers."
+   ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-sign",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG05H3-0015",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "The point (5, b) lies in the solution region of the system y < x - 1 and y > -x - 1. What is the greatest possible integer value of b?",
+   "correct_answer": "A",
+   "explanation": "At x = 5, the first inequality gives b < 4 and the second gives b > -6. The greatest integer below 4 is 3, and it is greater than -6.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 3",
+    "B) 4",
+    "C) -3",
+    "D) 9"
+   ],
+   "distractor_rationales": {
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Right size, wrong sign.",
+    "D": "Squared the answer instead of stopping."
+   },
+   "validation_results": {
+    "key_verified_by": "brute force",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:t5_point_region",
+   "hints": [
+    "Substitute the given x-value into both inequalities.",
+    "That gives an upper limit and a lower limit for b.",
+    "The greatest integer must be strictly below the upper limit."
+   ],
+   "solution_steps": [
+    "At x = 5, the first inequality gives b < 4 and the second gives b > -6.",
+    "The greatest integer below 4 is 3, and it is greater than -6."
+   ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-sign",
+    "D": "m-extra"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG05H3-0016",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A printing shop charges a setup fee of $22 plus $6 for each poster. A customer can spend at most $485. What is the greatest number of posters the customer can buy?",
+   "correct_answer": "B",
+   "explanation": "Solve 22 + 6n <= 485: n <= (485 - 22)/6 = 463/6. The greatest whole number is 77.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 154",
+    "B) 77",
+    "C) 5929",
+    "D) 75"
+   ],
+   "distractor_rationales": {
+    "A": "Double the correct value: skipped a division by 2.",
+    "C": "Squared the answer instead of stopping.",
+    "D": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "brute force",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:t5_budget",
+   "hints": [
+    "Write an inequality: the fee plus the cost of the items is at most the budget.",
+    "Subtract the fee, then divide by the price of one item.",
+    "The answer must be a whole number, so round down."
+   ],
+   "solution_steps": [
+    "Solve 22 + 6n <= 485: n <= (485 - 22)/6 = 463/6.",
+    "The greatest whole number is 77."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "C": "m-extra",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG05H3-0017",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "How many integers x satisfy -3 <= 5x - 4 < 23?",
+   "correct_answer": "D",
+   "explanation": "Add 4 on all three sides, then divide by 5: 1/5 <= x < 27/5. The integers from 1 to 5 work, which is 5 integers.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 10",
+    "B) -5",
+    "C) 7",
+    "D) 5"
+   ],
+   "distractor_rationales": {
+    "A": "Double the correct value: skipped a division by 2.",
+    "B": "Right size, wrong sign.",
+    "C": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "brute force",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:t5_count_integers",
+   "hints": [
+    "Can you isolate x in the middle of the compound inequality?",
+    "Subtract the constant from all three parts, then divide all three by the coefficient.",
+    "Count the whole numbers that fit, watching which end is included."
+   ],
+   "solution_steps": [
+    "Add 4 on all three sides, then divide by 5: 1/5 <= x < 27/5.",
+    "The integers from 1 to 5 work, which is 5 integers."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-sign",
+    "C": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG05H3-0018",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "The point (-5, b) lies in the solution region of the system y < -4x - 9 and y > x + 3. What is the greatest possible integer value of b?",
+   "correct_answer": "B",
+   "explanation": "At x = -5, the first inequality gives b < 11 and the second gives b > -2. The greatest integer below 11 is 10, and it is greater than -2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 20",
+    "B) 10",
+    "C) 12",
+    "D) 5"
+   ],
+   "distractor_rationales": {
+    "A": "Double the correct value: skipped a division by 2.",
+    "C": "Off by two: an arithmetic slip.",
+    "D": "Half the correct value: divided one time too many."
+   },
+   "validation_results": {
+    "key_verified_by": "brute force",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:t5_point_region",
+   "hints": [
+    "Substitute the given x-value into both inequalities.",
+    "That gives an upper limit and a lower limit for b.",
+    "The greatest integer must be strictly below the upper limit."
+   ],
+   "solution_steps": [
+    "At x = -5, the first inequality gives b < 11 and the second gives b > -2.",
+    "The greatest integer below 11 is 10, and it is greater than -2."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "C": "m-slip",
+    "D": "m-factor"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG05H3-0019",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A bike rental company charges a membership fee of $62 plus $11 for each hour of rental. A customer can spend at most $438. What is the greatest number of hours of rental the customer can buy?",
+   "correct_answer": "C",
+   "explanation": "Solve 62 + 11n <= 438: n <= (438 - 62)/11 = 376/11. The greatest whole number is 34.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 33",
+    "B) 68",
+    "C) 34",
+    "D) 36"
+   ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "B": "Double the correct value: skipped a division by 2.",
+    "D": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "brute force",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:t5_budget",
+   "hints": [
+    "Write an inequality: the fee plus the cost of the items is at most the budget.",
+    "Subtract the fee, then divide by the price of one item.",
+    "The answer must be a whole number, so round down."
+   ],
+   "solution_steps": [
+    "Solve 62 + 11n <= 438: n <= (438 - 62)/11 = 376/11.",
+    "The greatest whole number is 34."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-factor",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG05H3-0020",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "How many integers x satisfy -5 <= 3x - 8 < 54?",
+   "correct_answer": "A",
+   "explanation": "Add 8 on all three sides, then divide by 3: 1 <= x < 62/3. The integers from 1 to 20 work, which is 20 integers.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 20",
+    "B) 22",
+    "C) 10",
+    "D) 40"
+   ],
+   "distractor_rationales": {
+    "B": "Off by two: an arithmetic slip.",
+    "C": "Half the correct value: divided one time too many.",
+    "D": "Double the correct value: skipped a division by 2."
+   },
+   "validation_results": {
+    "key_verified_by": "brute force",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:t5_count_integers",
+   "hints": [
+    "Can you isolate x in the middle of the compound inequality?",
+    "Subtract the constant from all three parts, then divide all three by the coefficient.",
+    "Count the whole numbers that fit, watching which end is included."
+   ],
+   "solution_steps": [
+    "Add 8 on all three sides, then divide by 3: 1 <= x < 62/3.",
+    "The integers from 1 to 20 work, which is 20 integers."
+   ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-factor",
+    "D": "m-factor"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG05H3-0021",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "A printing shop charges a setup fee of $31 plus $19 for each poster. A customer can spend at most $499. What is the greatest number of posters the customer can buy?",
+   "correct_answer": "24",
+   "explanation": "Solve 31 + 19n <= 499: n <= (499 - 31)/19 = 468/19. The greatest whole number is 24.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "24",
+    "24.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "brute force",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:t5_budget",
+   "hints": [
+    "Write an inequality: the fee plus the cost of the items is at most the budget.",
+    "Subtract the fee, then divide by the price of one item.",
+    "The answer must be a whole number, so round down."
+   ],
+   "solution_steps": [
+    "Solve 31 + 19n <= 499: n <= (499 - 31)/19 = 468/19.",
+    "The greatest whole number is 24."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG05H3-0022",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "How many integers x satisfy -1 <= 7x - 14 < 36?",
+   "correct_answer": "6",
+   "explanation": "Add 14 on all three sides, then divide by 7: 13/7 <= x < 50/7. The integers from 2 to 7 work, which is 6 integers.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "6",
+    "6.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "brute force",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:t5_count_integers",
+   "hints": [
+    "Can you isolate x in the middle of the compound inequality?",
+    "Subtract the constant from all three parts, then divide all three by the coefficient.",
+    "Count the whole numbers that fit, watching which end is included."
+   ],
+   "solution_steps": [
+    "Add 14 on all three sides, then divide by 7: 13/7 <= x < 50/7.",
+    "The integers from 2 to 7 work, which is 6 integers."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG05H3-0023",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A bike rental company charges a membership fee of $76 plus $25 for each hour of rental. A customer can spend at most $307. What is the greatest number of hours of rental the customer can buy?",
+   "correct_answer": "A",
+   "explanation": "Solve 76 + 25n <= 307: n <= (307 - 76)/25 = 231/25. The greatest whole number is 9.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 9",
+    "B) 81",
+    "C) 8",
+    "D) 11"
+   ],
+   "distractor_rationales": {
+    "B": "Squared the answer instead of stopping.",
+    "C": "Off by one: a small arithmetic slip.",
+    "D": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "brute force",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:t5_budget",
+   "hints": [
+    "Write an inequality: the fee plus the cost of the items is at most the budget.",
+    "Subtract the fee, then divide by the price of one item.",
+    "The answer must be a whole number, so round down."
+   ],
+   "solution_steps": [
+    "Solve 76 + 25n <= 307: n <= (307 - 76)/25 = 231/25.",
+    "The greatest whole number is 9."
+   ],
+   "distractor_traps": {
+    "B": "m-extra",
+    "C": "m-slip",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG05H3-0024",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "A bike rental company charges a membership fee of $82 plus $27 for each hour of rental. A customer can spend at most $428. What is the greatest number of hours of rental the customer can buy?",
+   "correct_answer": "12",
+   "explanation": "Solve 82 + 27n <= 428: n <= (428 - 82)/27 = 346/27. The greatest whole number is 12.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "12",
+    "12.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "brute force",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:t5_budget",
+   "hints": [
+    "Write an inequality: the fee plus the cost of the items is at most the budget.",
+    "Subtract the fee, then divide by the price of one item.",
+    "The answer must be a whole number, so round down."
+   ],
+   "solution_steps": [
+    "Solve 82 + 27n <= 428: n <= (428 - 82)/27 = 346/27.",
+    "The greatest whole number is 12."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG05H3-0025",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "How many integers x satisfy -15 <= 3x - 4 < 52?",
+   "correct_answer": "A",
+   "explanation": "Add 4 on all three sides, then divide by 3: -11/3 <= x < 56/3. The integers from -3 to 18 work, which is 22 integers.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 22",
+    "B) 44",
+    "C) 24",
+    "D) 484"
+   ],
+   "distractor_rationales": {
+    "B": "Double the correct value: skipped a division by 2.",
+    "C": "Off by two: an arithmetic slip.",
+    "D": "Squared the answer instead of stopping."
+   },
+   "validation_results": {
+    "key_verified_by": "brute force",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-05:t5_count_integers",
+   "hints": [
+    "Can you isolate x in the middle of the compound inequality?",
+    "Subtract the constant from all three parts, then divide all three by the coefficient.",
+    "Count the whole numbers that fit, watching which end is included."
+   ],
+   "solution_steps": [
+    "Add 4 on all three sides, then divide by 3: -11/3 <= x < 56/3.",
+    "The integers from -3 to 18 work, which is 22 integers."
+   ],
+   "distractor_traps": {
+    "B": "m-factor",
+    "C": "m-slip",
+    "D": "m-extra"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG04H3-0001",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In the system of equations 2x + 4y = 8 and 4x + ky = 15, k is a constant. If the system has no solution, what is the value of k?",
+   "correct_answer": "8",
+   "explanation": "No solution means parallel lines: the coefficients must be in the same ratio but the constants not. 4/2 = 2, so k = 2 * 4 = 8. Then 8 * 2 = 16, which is not 15, so the lines are parallel and distinct.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "8",
+    "8.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:t4_no_solution",
+   "hints": [
+    "What do the graphs of a system with no solution look like?",
+    "Parallel lines have proportional x and y coefficients but constants that do not match.",
+    "Use the ratio of the x coefficients to find the missing y coefficient."
+   ],
+   "solution_steps": [
+    "No solution means parallel lines: the coefficients must be in the same ratio but the constants not. 4/2 = 2, so k = 2 * 4 = 8.",
+    "Then 8 * 2 = 16, which is not 15, so the lines are parallel and distinct."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG04H3-0002",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "At a school play, student tickets cost $6 each and adult tickets cost $14 each. A total of 316 were sold for $3080. How many student tickets were sold?",
+   "correct_answer": "A",
+   "explanation": "Let s and a be the numbers sold: s + a = 316 and 6s + 14a = 3080. Substitute a = 316 - s: 6s + 14(316 - s) = 3080, so 8s = 1344 and s = 168.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 168",
+    "B) 167",
+    "C) 336",
+    "D) 166"
+   ],
+   "distractor_rationales": {
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Double the correct value: skipped a division by 2.",
+    "D": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:t4_tickets",
+   "hints": [
+    "Name the two unknown quantities and write one equation for the count and one for the money.",
+    "Solve the count equation for one variable and substitute it into the money equation.",
+    "Solve for the quantity the question asks about."
+   ],
+   "solution_steps": [
+    "Let s and a be the numbers sold: s + a = 316 and 6s + 14a = 3080.",
+    "Substitute a = 316 - s: 6s + 14(316 - s) = 3080, so 8s = 1344 and s = 168."
+   ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-factor",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG04H3-0003",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In the system of equations 7x + 8y = 15 and 14x + 16y = d, d is a constant. If the system has infinitely many solutions, what is the value of d?",
+   "correct_answer": "30",
+   "explanation": "The second equation's x and y coefficients are 2 times the first's. For the equations to describe the same line, d must also be 2 times 15: d = 30.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "30",
+    "30.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:t4_infinite",
+   "hints": [
+    "When do two linear equations describe the same line?",
+    "Every coefficient and the constant must be multiplied by the same number.",
+    "Find the multiplier from the x or y coefficients and apply it to the constant."
+   ],
+   "solution_steps": [
+    "The second equation's x and y coefficients are 2 times the first's.",
+    "For the equations to describe the same line, d must also be 2 times 15: d = 30."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG04H3-0004",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In the system of equations 2x + 8y = 12 and 4x + ky = 15, k is a constant. If the system has no solution, what is the value of k?",
+   "correct_answer": "16",
+   "explanation": "No solution means parallel lines: the coefficients must be in the same ratio but the constants not. 4/2 = 2, so k = 2 * 8 = 16. Then 12 * 2 = 24, which is not 15, so the lines are parallel and distinct.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "16",
+    "16.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:t4_no_solution",
+   "hints": [
+    "What do the graphs of a system with no solution look like?",
+    "Parallel lines have proportional x and y coefficients but constants that do not match.",
+    "Use the ratio of the x coefficients to find the missing y coefficient."
+   ],
+   "solution_steps": [
+    "No solution means parallel lines: the coefficients must be in the same ratio but the constants not. 4/2 = 2, so k = 2 * 8 = 16.",
+    "Then 12 * 2 = 24, which is not 15, so the lines are parallel and distinct.",
+    "So the answer is 16."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG04H3-0005",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "At a plant sale, small plants cost $5 each and large plants cost $20 each. A total of 107 were sold for $1525. How many small plants were sold?",
+   "correct_answer": "B",
+   "explanation": "Let s and a be the numbers sold: s + a = 107 and 5s + 20a = 1525. Substitute a = 107 - s: 5s + 20(107 - s) = 1525, so 15s = 615 and s = 41.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 42",
+    "B) 41",
+    "C) 43",
+    "D) -41"
+   ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "C": "Off by two: an arithmetic slip.",
+    "D": "Right size, wrong sign."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:t4_tickets",
+   "hints": [
+    "Name the two unknown quantities and write one equation for the count and one for the money.",
+    "Solve the count equation for one variable and substitute it into the money equation.",
+    "Solve for the quantity the question asks about."
+   ],
+   "solution_steps": [
+    "Let s and a be the numbers sold: s + a = 107 and 5s + 20a = 1525.",
+    "Substitute a = 107 - s: 5s + 20(107 - s) = 1525, so 15s = 615 and s = 41."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-slip",
+    "D": "m-sign"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG04H3-0006",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the system of equations 6x + 7y = 6 and 24x + 28y = d, d is a constant. If the system has infinitely many solutions, what is the value of d?",
+   "correct_answer": "D",
+   "explanation": "The second equation's x and y coefficients are 4 times the first's. For the equations to describe the same line, d must also be 4 times 6: d = 24.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 48",
+    "B) 25",
+    "C) 22",
+    "D) 24"
+   ],
+   "distractor_rationales": {
+    "A": "Double the correct value: skipped a division by 2.",
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:t4_infinite",
+   "hints": [
+    "When do two linear equations describe the same line?",
+    "Every coefficient and the constant must be multiplied by the same number.",
+    "Find the multiplier from the x or y coefficients and apply it to the constant."
+   ],
+   "solution_steps": [
+    "The second equation's x and y coefficients are 4 times the first's.",
+    "For the equations to describe the same line, d must also be 4 times 6: d = 24."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-slip",
+    "C": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG04H3-0007",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the system of equations 7x + 7y = 18 and 28x + ky = 16, k is a constant. If the system has no solution, what is the value of k?",
+   "correct_answer": "B",
+   "explanation": "No solution means parallel lines: the coefficients must be in the same ratio but the constants not. 28/7 = 4, so k = 4 * 7 = 28. Then 18 * 4 = 72, which is not 16, so the lines are parallel and distinct.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 27",
+    "B) 28",
+    "C) -28",
+    "D) 56"
+   ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "C": "Right size, wrong sign.",
+    "D": "Double the correct value: skipped a division by 2."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:t4_no_solution",
+   "hints": [
+    "What do the graphs of a system with no solution look like?",
+    "Parallel lines have proportional x and y coefficients but constants that do not match.",
+    "Use the ratio of the x coefficients to find the missing y coefficient."
+   ],
+   "solution_steps": [
+    "No solution means parallel lines: the coefficients must be in the same ratio but the constants not. 28/7 = 4, so k = 4 * 7 = 28.",
+    "Then 18 * 4 = 72, which is not 16, so the lines are parallel and distinct.",
+    "So the answer is 28."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-sign",
+    "D": "m-factor"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG04H3-0008",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "At a book fair, paperback books cost $4 each and hardcover books cost $17 each. A total of 119 were sold for $944. How many paperback books were sold?",
+   "correct_answer": "83",
+   "explanation": "Let s and a be the numbers sold: s + a = 119 and 4s + 17a = 944. Substitute a = 119 - s: 4s + 17(119 - s) = 944, so 13s = 1079 and s = 83.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "83",
+    "83.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:t4_tickets",
+   "hints": [
+    "Name the two unknown quantities and write one equation for the count and one for the money.",
+    "Solve the count equation for one variable and substitute it into the money equation.",
+    "Solve for the quantity the question asks about."
+   ],
+   "solution_steps": [
+    "Let s and a be the numbers sold: s + a = 119 and 4s + 17a = 944.",
+    "Substitute a = 119 - s: 4s + 17(119 - s) = 944, so 13s = 1079 and s = 83."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG04H3-0009",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the system of equations 7x + 6y = 16 and 35x + 30y = d, d is a constant. If the system has infinitely many solutions, what is the value of d?",
+   "correct_answer": "C",
+   "explanation": "The second equation's x and y coefficients are 5 times the first's. For the equations to describe the same line, d must also be 5 times 16: d = 80.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 6400",
+    "B) 79",
+    "C) 80",
+    "D) 82"
+   ],
+   "distractor_rationales": {
+    "A": "Squared the answer instead of stopping.",
+    "B": "Off by one: a small arithmetic slip.",
+    "D": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:t4_infinite",
+   "hints": [
+    "When do two linear equations describe the same line?",
+    "Every coefficient and the constant must be multiplied by the same number.",
+    "Find the multiplier from the x or y coefficients and apply it to the constant."
+   ],
+   "solution_steps": [
+    "The second equation's x and y coefficients are 5 times the first's.",
+    "For the equations to describe the same line, d must also be 5 times 16: d = 80."
+   ],
+   "distractor_traps": {
+    "A": "m-extra",
+    "B": "m-slip",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG04H3-0010",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In the system of equations 6x + 9y = 16 and 18x + ky = 7, k is a constant. If the system has no solution, what is the value of k?",
+   "correct_answer": "27",
+   "explanation": "No solution means parallel lines: the coefficients must be in the same ratio but the constants not. 18/6 = 3, so k = 3 * 9 = 27. Then 16 * 3 = 48, which is not 7, so the lines are parallel and distinct.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "27",
+    "27.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:t4_no_solution",
+   "hints": [
+    "What do the graphs of a system with no solution look like?",
+    "Parallel lines have proportional x and y coefficients but constants that do not match.",
+    "Use the ratio of the x coefficients to find the missing y coefficient."
+   ],
+   "solution_steps": [
+    "No solution means parallel lines: the coefficients must be in the same ratio but the constants not. 18/6 = 3, so k = 3 * 9 = 27.",
+    "Then 16 * 3 = 48, which is not 7, so the lines are parallel and distinct.",
+    "So the answer is 27."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG04H3-0011",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "At a school play, student tickets cost $5 each and adult tickets cost $21 each. A total of 216 were sold for $2056. How many student tickets were sold?",
+   "correct_answer": "B",
+   "explanation": "Let s and a be the numbers sold: s + a = 216 and 5s + 21a = 2056. Substitute a = 216 - s: 5s + 21(216 - s) = 2056, so 16s = 2480 and s = 155.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 156",
+    "B) 155",
+    "C) -155",
+    "D) 24025"
+   ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "C": "Right size, wrong sign.",
+    "D": "Squared the answer instead of stopping."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:t4_tickets",
+   "hints": [
+    "Name the two unknown quantities and write one equation for the count and one for the money.",
+    "Solve the count equation for one variable and substitute it into the money equation.",
+    "Solve for the quantity the question asks about."
+   ],
+   "solution_steps": [
+    "Let s and a be the numbers sold: s + a = 216 and 5s + 21a = 2056.",
+    "Substitute a = 216 - s: 5s + 21(216 - s) = 2056, so 16s = 2480 and s = 155."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-sign",
+    "D": "m-extra"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG04H3-0012",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In the system of equations 2x + 2y = 8 and 8x + ky = 3, k is a constant. If the system has no solution, what is the value of k?",
+   "correct_answer": "8",
+   "explanation": "No solution means parallel lines: the coefficients must be in the same ratio but the constants not. 8/2 = 4, so k = 4 * 2 = 8. Then 8 * 4 = 32, which is not 3, so the lines are parallel and distinct.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "8",
+    "8.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:t4_no_solution",
+   "hints": [
+    "What do the graphs of a system with no solution look like?",
+    "Parallel lines have proportional x and y coefficients but constants that do not match.",
+    "Use the ratio of the x coefficients to find the missing y coefficient."
+   ],
+   "solution_steps": [
+    "No solution means parallel lines: the coefficients must be in the same ratio but the constants not. 8/2 = 4, so k = 4 * 2 = 8.",
+    "Then 8 * 4 = 32, which is not 3, so the lines are parallel and distinct."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG04H3-0013",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "At a book fair, paperback books cost $8 each and hardcover books cost $21 each. A total of 199 were sold for $3412. How many paperback books were sold?",
+   "correct_answer": "59",
+   "explanation": "Let s and a be the numbers sold: s + a = 199 and 8s + 21a = 3412. Substitute a = 199 - s: 8s + 21(199 - s) = 3412, so 13s = 767 and s = 59.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "59",
+    "59.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:t4_tickets",
+   "hints": [
+    "Name the two unknown quantities and write one equation for the count and one for the money.",
+    "Solve the count equation for one variable and substitute it into the money equation.",
+    "Solve for the quantity the question asks about."
+   ],
+   "solution_steps": [
+    "Let s and a be the numbers sold: s + a = 199 and 8s + 21a = 3412.",
+    "Substitute a = 199 - s: 8s + 21(199 - s) = 3412, so 13s = 767 and s = 59."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG04H3-0014",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In the system of equations 2x + 7y = 5 and 10x + 35y = d, d is a constant. If the system has infinitely many solutions, what is the value of d?",
+   "correct_answer": "25",
+   "explanation": "The second equation's x and y coefficients are 5 times the first's. For the equations to describe the same line, d must also be 5 times 5: d = 25.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "25",
+    "25.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:t4_infinite",
+   "hints": [
+    "When do two linear equations describe the same line?",
+    "Every coefficient and the constant must be multiplied by the same number.",
+    "Find the multiplier from the x or y coefficients and apply it to the constant."
+   ],
+   "solution_steps": [
+    "The second equation's x and y coefficients are 5 times the first's.",
+    "For the equations to describe the same line, d must also be 5 times 5: d = 25."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG04H3-0015",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In the system of equations 5x + 5y = 14 and 20x + ky = 13, k is a constant. If the system has no solution, what is the value of k?",
+   "correct_answer": "20",
+   "explanation": "No solution means parallel lines: the coefficients must be in the same ratio but the constants not. 20/5 = 4, so k = 4 * 5 = 20. Then 14 * 4 = 56, which is not 13, so the lines are parallel and distinct.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "20",
+    "20.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:t4_no_solution",
+   "hints": [
+    "What do the graphs of a system with no solution look like?",
+    "Parallel lines have proportional x and y coefficients but constants that do not match.",
+    "Use the ratio of the x coefficients to find the missing y coefficient."
+   ],
+   "solution_steps": [
+    "No solution means parallel lines: the coefficients must be in the same ratio but the constants not. 20/5 = 4, so k = 4 * 5 = 20.",
+    "Then 14 * 4 = 56, which is not 13, so the lines are parallel and distinct.",
+    "So the answer is 20."
+   ]
   }
  ]
 }
