@@ -1,7 +1,7 @@
 "use client";
 
-import { use, useState } from "react";
-import { ApiError, newKey, post, put, type ExamState, type PracticeSet } from "@/lib/api";
+import { use, useEffect, useState } from "react";
+import { ApiError, get, newKey, post, put, type CurrentExam, type ExamState, type PracticeSet } from "@/lib/api";
 import { useMe } from "@/lib/session";
 import { DailyCard } from "@/components/streak";
 import { IconTiles } from "@/components/icon-tiles";
@@ -21,6 +21,12 @@ export default function StudentHome({ params }: { params: Promise<{ id: string }
   const [count, setCount] = useState(10);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [live, setLive] = useState<CurrentExam | null>(null);
+  useEffect(() => {
+    get<{ exam: CurrentExam | null }>(`/students/${id}/exams/current`)
+      .then((r) => setLive(r.exam))
+      .catch(() => setLive(null));
+  }, [id]);
   if (!student) return <p>Student not found.</p>;
 
   async function run(fn: () => Promise<void>) {
@@ -50,6 +56,16 @@ export default function StudentHome({ params }: { params: Promise<{ id: string }
       const exam = await post<ExamState>(`/students/${id}/exams`, { mode }, newKey("exam"));
       window.location.href = `/app/exam/${exam.id}`;
     });
+  const endLive = () =>
+    run(async () => {
+      if (!live || !window.confirm("End this test for good? It will not be scored or count toward your progress.")) {
+        setBusy(false);
+        return;
+      }
+      await post<ExamState>(`/exams/${live.id}/abandon`);
+      setLive(null);
+      setBusy(false);
+    });
   async function toggleTutor(granted: boolean) {
     setError(null);
     try {
@@ -67,6 +83,7 @@ export default function StudentHome({ params }: { params: Promise<{ id: string }
         <IconTiles size="sm" className="!justify-start" />
       </div>
       <ErrorNote message={error} />
+      {live && <LiveExam exam={live} busy={busy} onEnd={endLive} />}
       <DailyCard studentId={id} />
       <Card className="flex flex-col gap-4">
         <h2 className="font-display text-2xl leading-[0.95]">Practice</h2>
@@ -160,5 +177,30 @@ export default function StudentHome({ params }: { params: Promise<{ id: string }
         </label>
       </Card>
     </div>
+  );
+}
+
+const SECTION = { reading_writing: "Reading and Writing", math: "Math" } as const;
+
+function LiveExam({ exam, busy, onEnd }: { exam: CurrentExam; busy: boolean; onEnd: () => void }) {
+  const ends = exam.module?.deadline_at ?? exam.break_deadline_at;
+  const offset = new Date(exam.server_now).getTime() - Date.now();
+  const mins = ends ? Math.max(0, Math.ceil((new Date(ends).getTime() - (Date.now() + offset)) / 60000)) : null;
+  const where = exam.module ? `${SECTION[exam.module.section]}, Module ${exam.module.module_no}` : "On the break";
+  return (
+    <Card className="flex flex-col gap-3 border-2 border-primary">
+      <h2 className="font-display text-2xl leading-[0.95]">
+        {exam.mode === "mock" ? "Mock exam in progress" : "Practice exam in progress"}
+      </h2>
+      <p className="text-sm">
+        {where}
+        {mins !== null ? `: about ${mins} minute${mins === 1 ? "" : "s"} left on the clock.` : "."} The timer kept
+        running while you were away.
+      </p>
+      <a href={`/app/exam/${exam.id}`} className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 font-semibold text-primary-foreground">
+        Resume
+      </a>
+      <Button variant="ghost" onClick={onEnd} disabled={busy}>End this test</Button>
+    </Card>
   );
 }

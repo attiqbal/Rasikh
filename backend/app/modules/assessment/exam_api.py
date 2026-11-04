@@ -82,6 +82,14 @@ def start_exam(
     return payload
 
 
+@router.get("/students/{student_id}/exams/current")
+def current_exam(student_id: UUID, who: Me, exam: Exam) -> dict[str, Any]:
+    try:
+        return {"exam": exam.current(who.user, student_id)}
+    except NotFound as exc:
+        raise _not_found(exc) from exc
+
+
 @router.get("/exams/{attempt_id}")
 def get_exam_state(attempt_id: UUID, who: Me, exam: Exam) -> dict[str, Any]:
     try:
@@ -132,6 +140,17 @@ def restart_exam(attempt_id: UUID, who: Me, exam: Exam) -> dict[str, Any]:
         raise HTTPException(409, {"error": str(exc)}) from exc
     except ex.NoForm as exc:
         raise HTTPException(404, "No other exam form is available.") from exc
+
+
+@router.post("/exams/{attempt_id}/abandon")
+def abandon_exam(attempt_id: UUID, who: Me, exam: Exam) -> dict[str, Any]:
+    """End the exam for good. Idempotent: a repeat returns the same ended attempt."""
+    try:
+        return exam.abandon(who.user, attempt_id)
+    except NotFound as exc:
+        raise _not_found(exc) from exc
+    except ex.Conflict as exc:
+        raise HTTPException(409, {"error": str(exc)}) from exc
 
 
 @router.get("/exams/{attempt_id}/report")

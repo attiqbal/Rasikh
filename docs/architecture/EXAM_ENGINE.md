@@ -12,6 +12,15 @@ Code: `backend/app/modules/assessment/{forms,exam,exam_api}.py`, `scoring/routin
 - **Routing**: `routing-v1-fraction`, cut stored per form and section (60% of scored Module 1 items, not yet approved by Atif); raw score, cut and chosen variant are stored on the module attempt.
 - **Break**: mock cannot end early; practice can.
 - **Restart**: closes the old attempt as `interrupted` (excluded from reports), opens a new one on a form the student has not used; a retry returns the same new attempt.
+- **Leaving**: a student can leave in two ways (Leave button in the exam header and on the break screen).
+  *Leave for now* only closes the page: answers are already saved and the server clock keeps running, so
+  the exam carries on (and can time out) while they are away. `GET /students/{id}/exams/current` returns
+  the live exam (settled, clock only, no questions) so the home screen shows Resume / End this test.
+  *End the test* is `POST /exams/{id}/abandon`: the open module closes as `abandoned`, the attempt becomes
+  `abandoned` with `counts_in_reports = false`, nothing is marked, routed or scored and no report or keys
+  are shown. Saved answers stay in the database for the learning loop. A repeat returns the same ended
+  attempt; an exam the clock already finished cannot be abandoned (`409 not_running`). The student can
+  start a new mock straight away, on a form they have not used.
 - **Scoring**: counts per section, module, domain and skill with `raw-counts-v1`. `estimate` stays null until an approved item-parameter set exists; every report is labelled "Examutor simulation; not an official SAT score".
 - **Forms**: assembled from the bank by `forms.assemble_form` (30/40/30 easy/medium/hard in Module 1, easier and harder variants for Module 2, domains balanced, no near-clones). Unreviewed drafts are used only when `EXAMUTOR_SERVE_UNREVIEWED_ITEMS` is on; such forms are marked `fully_reviewed = false`.
 
