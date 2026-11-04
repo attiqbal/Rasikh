@@ -212,12 +212,13 @@ function Module({ id, state, serverNow, online, pending, onState, onQueued }: {
 
   return (
     <div className="flex min-h-dvh flex-col bg-background text-foreground">
-      <header className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-border bg-card px-3 py-2">
-        <div className="min-w-0">
+      {/* Wraps to two rows on a narrow phone so the title never sits under the buttons. */}
+      <header className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-b border-border bg-card px-3 py-2">
+        <div className="min-w-0 flex-1 basis-48">
           <p className="text-sm font-semibold">{NAMES[mod.section]}, Module {mod.module_no}</p>
           <p className="text-xs text-muted-foreground">{state.label}</p>
         </div>
-        <div className="flex items-center gap-1">
+        <div className="ml-auto flex shrink-0 items-center gap-1">
           <AskExaminer examId={id} mock={state.mode === "mock"} compact />
           {!online && <span className="flex items-center gap-1 text-sm text-warning"><WifiOff aria-hidden className="size-4" />Offline{pending ? `: ${pending} saved here` : ""}</span>}
           <button onClick={() => setHideTimer(!hideTimer)} aria-label={hideTimer ? "Show timer" : "Hide timer"} className="grid min-h-11 min-w-11 place-items-center">
@@ -361,7 +362,7 @@ function LeaveButton({ id, onState, compact = false }: { id: string; onState: (s
         aria-label="Leave the test"
       >
         {compact && <LogOut aria-hidden className="size-4" />}
-        {compact ? "Leave" : "Leave the test"}
+        {compact ? <span className="hidden min-[420px]:inline">Leave</span> : "Leave the test"}
       </button>
       <dialog
         ref={dialog}
