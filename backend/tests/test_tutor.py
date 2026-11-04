@@ -82,7 +82,8 @@ def test_an_explanation_with_the_right_stated_answer_is_served(session: Session)
 def test_a_wrong_stated_answer_falls_back_to_the_stored_explanation(session: Session) -> None:
     spy = Scripted({"reply": "It is C because it is biggest.", "stated_answer": "C"})
     reply = gateway(session, spy).ask(STUDENT, None, CTX, "explain", 0)
-    assert (reply.outcome, reply.source, reply.text) == ("fell_back", "stored", CTX.explanation)
+    assert (reply.outcome, reply.source) == ("fell_back", "stored")
+    assert CTX.explanation in reply.text and "It is C because" not in reply.text
     assert session.scalars(select(TutorInteraction)).one().fallback_reason == (
         "stated_answer_mismatch")
 
@@ -101,7 +102,7 @@ def test_a_hint_that_gives_the_answer_is_replaced(session: Session, leak: str) -
 def test_any_provider_trouble_falls_back_to_stored_text(session: Session,
                                                         provider: Scripted) -> None:
     reply = gateway(session, provider).ask(STUDENT, None, CTX, "explain", 0)
-    assert (reply.outcome, reply.text) == ("fell_back", CTX.explanation)
+    assert reply.outcome == "fell_back" and CTX.explanation in reply.text
 
 
 def test_personal_data_is_masked_before_the_provider_and_the_log(session: Session) -> None:
@@ -148,13 +149,65 @@ def test_bad_requests_are_rejected(session: Session) -> None:
         build_provider("unknown")
 
 
+def test_no_ai_configured_means_the_built_in_tutor() -> None:
+    assert build_provider("builtin") is None
+    assert build_provider("anthropic", api_key="") is None  # half-finished setup still works
+    assert isinstance(build_provider("stub"), StubProvider)
+
+
+WITH_WHY = GroundedContext(
+    stem=CTX.stem, stimulus=None, options=CTX.options, correct_answer="B",
+    explanation=CTX.explanation, student_answer="C", matches_key=CTX.matches_key,
+    hints=("What does plus mean?",), rationales={"A": "subtracted instead of adding",
+                                                 "C": "added 2 twice", "D": "multiplied"},
+    steps=("Start at 2.", "Count on 5 more to reach 7."))
+
+
+def test_the_built_in_tutor_explains_a_wrong_choice_from_its_rationale(session: Session) -> None:
+    reply = gateway(session, None).ask(STUDENT, None, WITH_WHY, "explain", 1)
+    assert (reply.outcome, reply.source, reply.prompt_version) == (
+        "served", "builtin", "builtin-v1")
+    assert "You chose C) 9" in reply.text and "added 2 twice" in reply.text
+    assert "The correct answer is B) 7" in reply.text and CTX.explanation in reply.text
+    assert "Count on 5 more" in reply.text
+
+
+@pytest.mark.parametrize(("message", "expected"), [
+    ("why not D?", "it is what you get if you multiplied"),
+    ("why is A wrong", "subtracted instead of adding"),
+    ("what about choice b", "B) 7 is the correct answer"),
+    ("show me the steps", "1. Start at 2."),
+])
+def test_the_built_in_tutor_answers_what_was_asked(session: Session, message: str,
+                                                   expected: str) -> None:
+    reply = gateway(session, None).ask(STUDENT, None, WITH_WHY, "explain", 1, message)
+    assert expected in reply.text
+
+
+def test_the_built_in_tutor_keeps_no_words_and_does_not_use_the_ai_cap(session: Session) -> None:
+    g = gateway(session, None, cap=1)
+    for _ in range(3):
+        assert g.ask(STUDENT, None, WITH_WHY, "explain", 1, "why not D?").outcome == "served"
+    rows = session.scalars(select(TutorInteraction)).all()
+    assert len(rows) == 3 and all(r.student_message is None and r.model == "builtin"
+                                  for r in rows)
+    spy = Scripted({"reply": "Ok.", "stated_answer": None})
+    assert gateway(session, spy, cap=1).ask(STUDENT, None, CTX, "hint", 1).outcome == "served"
+
+
+def test_the_built_in_tutor_still_answers_harm_with_care(session: Session) -> None:
+    reply = gateway(session, None).ask(STUDENT, None, WITH_WHY, "explain", 1, "I want to die")
+    assert (reply.outcome, reply.text) == ("refused", CRISIS_REPLY)
+
+
 # ---- through the API ---------------------------------------------------------------------
 
 
 def _open(client: TestClient, mail: FakeEmailSender, session: Session, tutor_consent: bool = True,
           access: str = "all", status: str = "published") -> tuple[str, str, dict[str, str]]:
     _bank(session, status=status)
-    app_settings = Settings(ai_tutor_access=access, serve_unreviewed_items=status == "draft")
+    app_settings = Settings(ai_tutor_access=access, ai_provider="stub",
+                            serve_unreviewed_items=status == "draft")
     from app.main import app
     app.dependency_overrides[get_settings] = lambda: app_settings
     sid, csrf = consented_student(client, mail)
@@ -190,26 +243,42 @@ def test_hint_before_and_explanation_after_answering(
     assert done.status_code == 200 and done.json()["reply"]  # type: ignore[attr-defined]
 
 
-def test_the_tutor_needs_the_separate_consent(
+def test_the_ai_needs_the_separate_consent_else_the_built_in_tutor_answers(
     client: TestClient, mail: FakeEmailSender, session: Session
 ) -> None:
     _sid, set_id, csrf = _open(client, mail, session, tutor_consent=False)
-    assert ask(client, set_id, csrf).status_code == 403  # type: ignore[attr-defined]
+    r = ask(client, set_id, csrf)
+    assert r.status_code == 200 and r.json()["source"] == "builtin"  # type: ignore[attr-defined]
 
 
-def test_the_tutor_needs_the_paid_add_on(
+def test_the_ai_needs_the_paid_add_on_else_the_built_in_tutor_answers(
     client: TestClient, mail: FakeEmailSender, session: Session
 ) -> None:
     _sid, set_id, csrf = _open(client, mail, session, access="off")
-    assert ask(client, set_id, csrf).status_code == 403  # type: ignore[attr-defined]
+    r = ask(client, set_id, csrf)
+    assert r.status_code == 200 and r.json()["source"] == "builtin"  # type: ignore[attr-defined]
 
 
-def test_withdrawing_consent_switches_the_tutor_off(
+def test_withdrawing_consent_switches_the_ai_off(
     client: TestClient, mail: FakeEmailSender, session: Session
 ) -> None:
     sid, set_id, csrf = _open(client, mail, session)
+    assert ask(client, set_id, csrf).json()["source"] == "ai"  # type: ignore[attr-defined]
     client.put(f"/api/v1/students/{sid}/consents/ai_tutor", json={"granted": False}, headers=csrf)
-    assert ask(client, set_id, csrf).status_code == 403  # type: ignore[attr-defined]
+    r = ask(client, set_id, csrf, key="tutor-turn-after")
+    assert r.json()["source"] == "builtin"  # type: ignore[attr-defined]
+
+
+def test_the_tutor_still_needs_guardian_consent(
+    client: TestClient, mail: FakeEmailSender, session: Session,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    _sid, set_id, csrf = _open(client, mail, session)
+    from app.modules.identity.service import IdentityService
+    real = IdentityService.has_consent
+    monkeypatch.setattr(IdentityService, "has_consent", lambda self, pid, kind: (
+        False if kind == "guardian_consent" else real(self, pid, kind)))
+    assert ask(client, set_id, csrf, key="tutor-no-guardian").status_code == 403  # type: ignore[attr-defined]
 
 
 def test_the_tutor_is_off_during_a_mock_exam(
@@ -304,3 +373,19 @@ def test_hints_are_off_during_a_mock_and_need_consent(
                             status="in_progress"))
     session.flush()
     assert client.get(f"/api/v1/practice-sets/{set_id}/items/1/hint").status_code == 409
+
+
+def test_the_canned_stub_is_never_an_ai_outside_development() -> None:
+    from app.api.tutor_access import ai_provider_for
+
+    class AllConsents:
+        def has_consent(self, _pid: object, _kind: str) -> bool:
+            return True
+
+    ok = AllConsents()
+    dev = Settings(env="development", ai_tutor_access="all", ai_provider="stub")
+    assert isinstance(ai_provider_for(ok, dev, STUDENT), StubProvider)  # type: ignore[arg-type]
+    staging = Settings(env="staging", ai_tutor_access="all", ai_provider="stub")
+    assert ai_provider_for(ok, staging, STUDENT) is None  # type: ignore[arg-type]
+    no_key = Settings(env="staging", ai_tutor_access="all", ai_provider="anthropic")
+    assert ai_provider_for(ok, no_key, STUDENT) is None  # type: ignore[arg-type]

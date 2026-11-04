@@ -2,7 +2,7 @@
 
 Examutor runs on one private server, locked so that only approved people can open it. Everything
 needed is in `deploy/`; this page is the runbook. Nothing here is a public launch: the server
-serves draft questions and the offline AI tutor stand-in, which is only allowed because nobody
+serves draft questions and the tutor to everyone, which is only allowed because nobody
 outside the approved list can reach it.
 
 Current target: an Oracle Cloud VM (1 core, 8 GB RAM, Ubuntu 26.x), domain on Cloudflare.
@@ -153,7 +153,9 @@ See `docs/operations/BACKUP_RESTORE.md`.
 | `EXAMUTOR_ENV` | `staging` | Secure cookies; the dev-only origin pattern is ignored |
 | `EXAMUTOR_EMAIL_PROVIDER` | `console` | No provider chosen yet; logs recipient + subject only |
 | `EXAMUTOR_SERVE_UNREVIEWED_ITEMS` | `true` | Private test only. Must be `false` before any public launch |
-| `EXAMUTOR_AI_TUTOR_ACCESS` / `EXAMUTOR_AI_PROVIDER` | `all` / `stub` | Offline stand-in tutor, private test only |
+| `EXAMUTOR_AI_TUTOR_ACCESS` | `all` | AI tutor for everyone whose guardian allowed it; private test only |
+| `EXAMUTOR_AI_PROVIDER` | `builtin` | Built-in tutor, no AI and no key. `anthropic` adds Claude on top (see `docs/ai/AI_GATEWAY.md`). An old `stub` value now also means the built-in tutor |
+| `EXAMUTOR_AI_API_KEY` / `EXAMUTOR_AI_MODEL` | empty | The AI key (secret, only in `deploy/.env`) and an optional model name |
 | `EXAMUTOR_STUDY_PLAN_ACCESS` | `all` | No billing yet; private test only |
 | `NEXT_PUBLIC_DESMOS_API_KEY` | empty | Add when the key arrives, then `deploy.sh --no-pull` |
 | `POSTGRES_PASSWORD` | random | Made by `setup-env.sh`. To change it later, change it in Postgres first (`ALTER ROLE examutor PASSWORD ...`), then here |

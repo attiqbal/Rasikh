@@ -193,7 +193,7 @@ export type LessonSummary = {
 };
 export type Lesson = LessonSummary & {
   blocks: LessonBlock[];
-  ask: { available: boolean; reason: string | null };
+  ask: { available: boolean; reason: string | null; ai?: boolean };
 };
 
 // ---- traps and pitfalls ----------------------------------------------------------------------

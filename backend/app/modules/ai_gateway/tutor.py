@@ -4,18 +4,22 @@ and falls back to stored human-written text on any doubt.
 This module must not import scoring, assessment or billing (enforced by import-linter). The
 caller passes in what it needs as plain data and a `matches_key` function, so the gateway can
 check a stated answer without knowing how answers are marked (invariant 1).
+
+With no provider (no AI configured, or the student has no AI add-on or AI consent) the gateway
+answers with the built-in tutor, which only picks stored, human-written text (`builtin.py`).
 """
 
 import json
 import re
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from uuid import UUID
 
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
+from app.modules.ai_gateway import builtin
 from app.modules.ai_gateway.models import TutorInteraction
 from app.modules.ai_gateway.prompts import (
     LESSON_PROMPT_VERSION,
@@ -58,6 +62,8 @@ class GroundedContext:
     student_answer: str | None
     matches_key: Callable[[str], bool]
     hints: tuple[str, ...] = ()  # human-written ladder from the item, levels 1 to 3
+    rationales: dict[str, str] = field(default_factory=dict)  # why each wrong choice is wrong
+    steps: tuple[str, ...] = ()  # human-written solution steps
 
 
 @dataclass(frozen=True)
@@ -69,13 +75,12 @@ class LessonContext:
     title: str
     notes: str  # everything before the current section
     current: str  # the section the student is on
-    fallback: str  # stored, human-written text shown when the AI cannot or may not answer
 
 
 @dataclass(frozen=True)
 class TutorReply:
     text: str
-    source: str  # "ai" or "stored"
+    source: str  # "ai", "builtin" (no AI configured or allowed) or "stored" (an AI fallback)
     outcome: str  # served, fell_back, refused, capped
     prompt_version: str = PROMPT_VERSION
 
@@ -103,8 +108,22 @@ def _material(ctx: GroundedContext, mode: str, message: str) -> str:
     return "\n".join(parts)
 
 
+def _builtin_explain(ctx: GroundedContext, message: str) -> str:
+    return builtin.explain_reply(
+        options=ctx.options, correct_answer=ctx.correct_answer, explanation=ctx.explanation,
+        student_answer=ctx.student_answer, rationales=ctx.rationales, steps=ctx.steps,
+        hints=ctx.hints, message=message)
+
+
+def _builtin_lesson(ctx: LessonContext, message: str) -> str:
+    return builtin.lesson_reply(title=ctx.title, notes=ctx.notes, current=ctx.current,
+                                message=message)
+
+
 class TutorGateway:
-    def __init__(self, db: Session, provider: AIProvider, model_label: str = "unknown",
+    """`provider` None means no AI: every turn is answered by the built-in tutor."""
+
+    def __init__(self, db: Session, provider: AIProvider | None, model_label: str = "unknown",
                  daily_cap: int = 30, now: Callable[[], datetime] | None = None) -> None:
         self.db, self.provider, self.model_label = db, provider, model_label
         self.daily_cap = daily_cap
@@ -116,6 +135,7 @@ class TutorGateway:
             select(func.count()).select_from(TutorInteraction).where(
                 TutorInteraction.student_profile_id == student_id,
                 TutorInteraction.created_at >= since,
+                TutorInteraction.model != builtin.MODEL_LABEL,  # the cap is for AI turns only
                 TutorInteraction.outcome.in_(("served", "fell_back"))),
         ) or 0)
 
@@ -134,8 +154,10 @@ class TutorGateway:
 
         if _CRISIS.search(masked):
             return done("refused", CRISIS_REPLY, "stored", 0, 0, "safety_message")
+        if self.provider is None:
+            return self._builtin(student_id, None, "lesson", 0, _builtin_lesson(ctx, masked), ref)
         if self.turns_today(student_id) >= self.daily_cap:
-            return done("capped", ctx.fallback, "stored", 0, 0, "daily_cap")
+            return done("capped", _builtin_lesson(ctx, masked), "stored", 0, 0, "daily_cap")
         material = (f"<material>\nLESSON: {ctx.title}\nNOTES SO FAR: {ctx.notes}\n"
                     f"CURRENT: {ctx.current}\n</material>\n"
                     f"<student_message>{masked}</student_message>")
@@ -148,11 +170,12 @@ class TutorGateway:
             if stated is not None and not (
                     isinstance(stated, str) and stated.strip()
                     and stated.strip().lower() in f"{ctx.notes} {ctx.current}".lower()):
-                return done("fell_back", ctx.fallback, "stored", result.tokens_in,
+                return done("fell_back", _builtin_lesson(ctx, masked), "stored", result.tokens_in,
                             result.tokens_out, "stated_value_not_in_lesson")
             return done("served", reply.strip(), "ai", result.tokens_in, result.tokens_out, None)
         except (ProviderError, ValueError, KeyError, TypeError) as exc:
-            return done("fell_back", ctx.fallback, "stored", 0, 0, type(exc).__name__)
+            return done("fell_back", _builtin_lesson(ctx, masked), "stored", 0, 0,
+                        type(exc).__name__)
 
     def ask(self, student_id: UUID, version_id: UUID | None, ctx: GroundedContext, mode: str,
             level: int, message: str = "") -> TutorReply:
@@ -162,9 +185,12 @@ class TutorGateway:
         if masked and _CRISIS.search(masked):
             return self._finish(student_id, version_id, mode, level, masked, "refused",
                                 CRISIS_REPLY, "stored", 0, 0, "safety_message")
+        if self.provider is None:
+            return self._builtin(student_id, version_id, mode, level,
+                                 self._stored(ctx, mode, level, masked))
         if self.turns_today(student_id) >= self.daily_cap:
             return self._finish(student_id, version_id, mode, level, masked, "capped",
-                                self._stored(ctx, mode, level), "stored", 0, 0, "daily_cap")
+                                self._stored(ctx, mode, level, masked), "stored", 0, 0, "daily_cap")
         request = ProviderRequest(SYSTEM, _material(ctx, mode, masked), mode, level)
         try:
             result = self.provider.complete(request)
@@ -174,25 +200,31 @@ class TutorGateway:
                 raise ValueError("empty reply")
             if stated is not None and not (isinstance(stated, str) and ctx.matches_key(stated)):
                 return self._finish(student_id, version_id, mode, level, masked, "fell_back",
-                                    self._stored(ctx, mode, level), "stored", result.tokens_in,
-                                    result.tokens_out, "stated_answer_mismatch")
+                                    self._stored(ctx, mode, level, masked), "stored",
+                                    result.tokens_in, result.tokens_out, "stated_answer_mismatch")
             if mode == "hint" and self._leaks_key(reply, ctx):
                 return self._finish(student_id, version_id, mode, level, masked, "fell_back",
-                                    self._stored(ctx, mode, level), "stored", result.tokens_in,
-                                    result.tokens_out, "hint_revealed_answer")
+                                    self._stored(ctx, mode, level, masked), "stored",
+                                    result.tokens_in, result.tokens_out, "hint_revealed_answer")
             return self._finish(student_id, version_id, mode, level, masked, "served",
                                 reply.strip(), "ai", result.tokens_in, result.tokens_out, None)
         except (ProviderError, ValueError, KeyError, TypeError) as exc:
             return self._finish(student_id, version_id, mode, level, masked, "fell_back",
-                                self._stored(ctx, mode, level), "stored", 0, 0,
+                                self._stored(ctx, mode, level, masked), "stored", 0, 0,
                                 type(exc).__name__)
 
     # ---- helpers ----
     @staticmethod
-    def _stored(ctx: GroundedContext, mode: str, level: int) -> str:
+    def _stored(ctx: GroundedContext, mode: str, level: int, message: str = "") -> str:
         if mode == "explain":
-            return ctx.explanation
+            return _builtin_explain(ctx, message)
         return fixed_hint(ctx, level)
+
+    def _builtin(self, student_id: UUID, version_id: UUID | None, mode: str, level: int,
+                 text: str, context_ref: str | None = None) -> TutorReply:
+        """A built-in answer. Nothing went to an AI, so the student's words are not kept."""
+        return self._finish(student_id, version_id, mode, level, "", "served", text, "builtin",
+                            0, 0, None, builtin.BUILTIN_VERSION, context_ref, builtin.MODEL_LABEL)
 
     @staticmethod
     def _leaks_key(reply: str, ctx: GroundedContext) -> bool:
@@ -209,11 +241,11 @@ class TutorGateway:
     def _finish(self, student_id: UUID, version_id: UUID | None, mode: str, level: int,
                 message: str, outcome: str, text: str, source: str, tin: int, tout: int,
                 reason: str | None, prompt_version: str = PROMPT_VERSION,
-                context_ref: str | None = None) -> TutorReply:
+                context_ref: str | None = None, model: str | None = None) -> TutorReply:
         now = self._now()
         self.db.add(TutorInteraction(
             student_profile_id=student_id, question_version_id=version_id, mode=mode, level=level,
-            context_ref=context_ref, prompt_version=prompt_version, model=self.model_label,
+            context_ref=context_ref, prompt_version=prompt_version, model=model or self.model_label,
             outcome=outcome,
             fallback_reason=reason, tokens_in=tin, tokens_out=tout,
             student_message=message or None, reply=text, expires_at=now + RETENTION))
