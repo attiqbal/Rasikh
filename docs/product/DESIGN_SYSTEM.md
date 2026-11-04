@@ -43,7 +43,7 @@ Focus mode must match the behaviour in `docs/product/test-day-simulation.md` (ti
 Defined once as CSS variables in `web/app/globals.css` and exposed to Tailwind v4 through `@theme`. Names follow the shadcn/ui convention so its components pick them up unchanged.
 
 ### 4.1 Colour ("Poster", adopted 2026-11-03)
-The app screens are **dark** (pitch black canvas, charcoal cards). The landing page alternates full-bleed bands: black, cream, black, orange (FAQ), black. A band is a CSS class (`band-dark`, `band-cream`, `band-orange`, `band-lilac`) that re-points the semantic tokens, so components inside read correctly without their own colour logic.
+The app screens are **dark** (pitch black canvas, charcoal cards). The landing page alternates full-bleed bands: black (hero), cream (what you get), black (look inside, how it works), lilac (study plans), orange (FAQ), black. A band is a CSS class (`band-dark`, `band-cream`, `band-orange`, `band-lilac`) that re-points the semantic tokens, so components inside read correctly without their own colour logic.
 
 | Token | Value | Use | Contrast |
 | --- | --- | --- | --- |

@@ -8,8 +8,8 @@ const archivoBlack = Archivo_Black({ weight: "400", subsets: ["latin"], variable
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Examutor SAT",
-  description: "Understand the student. Diagnose the gap. Build the path to a stronger score.",
+  title: "Examutor: online testing and tuition",
+  description: "Practice tests, mock exams, lessons, videos and a personal tutor in one place. Starting with the Digital SAT.",
   appleWebApp: { capable: true, title: "Examutor", statusBarStyle: "black-translucent" },
 };
 
