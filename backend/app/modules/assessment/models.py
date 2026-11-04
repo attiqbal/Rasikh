@@ -238,3 +238,34 @@ class PracticeItem(Base):
     confidence: Mapped[str | None] = mapped_column(String(5))  # sure / think / guess, optional
     hint_level_used: Mapped[int] = mapped_column(SmallInteger, default=0, server_default="0")
     tutor_used: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+
+
+class ExamHelpRequest(Base):
+    """A student's "Ask examiner" message during an exam: like raising a hand on test day.
+
+    Procedural only (timing, tools, breaks, connection, feeling unwell). It is stored for a person
+    on the support team, never sent to an AI, and never changes the clock: any extra minutes are
+    a separate, recorded decision by staff. `seconds_left` is the server's own count at the time.
+    """
+
+    __tablename__ = "assessment_exam_help_requests"
+    __table_args__ = (
+        CheckConstraint(
+            "topic in ('timing','calculator','tools','break','connection','device','unwell',"
+            "'other')",
+            name="topic",
+        ),
+        CheckConstraint("status in ('open','closed')", name="status"),
+    )
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    exam_attempt_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("assessment_exam_attempts.id", ondelete="CASCADE"), index=True
+    )
+    section: Mapped[str | None] = mapped_column(String(16))  # null during the break
+    module_no: Mapped[int | None] = mapped_column(SmallInteger)
+    seconds_left: Mapped[int | None] = mapped_column(Integer)
+    topic: Mapped[str] = mapped_column(String(12))
+    message: Mapped[str] = mapped_column(String(500))
+    status: Mapped[str] = mapped_column(String(6), default="open", server_default="open")
+    created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
