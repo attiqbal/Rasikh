@@ -184,6 +184,13 @@ public, move the files to a video host or CDN and point `EXAMUTOR_VIDEO_BASE_URL
 
 `www.examutor.com` is not served yet; add it when the site goes public.
 
+Status: done on 2026-11-04. The private server answers at https://examutor.com (A record, grey
+cloud, Let's Encrypt certificate from Caddy).
+
+Keep a copy of `deploy/.env` somewhere safe (a password manager). If it is lost and recreated,
+`setup-env.sh` makes a new database password that the existing database will not accept, so it now
+refuses to run while the `examutor_pgdata` volume exists.
+
 ## Backups and restore
 
 See `docs/operations/BACKUP_RESTORE.md`.

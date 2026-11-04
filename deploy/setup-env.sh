@@ -9,6 +9,13 @@ need_root
 if [ -f .env ]; then
   echo "deploy/.env already exists; leaving it as it is. Edit it with: sudo nano deploy/.env"
 else
+  # A new .env gets a new random database password, which an existing database will not accept:
+  # the API then fails with "password authentication failed". Stop instead of breaking the site.
+  if docker volume inspect examutor_pgdata >/dev/null 2>&1; then
+    die "deploy/.env is missing but the database volume (examutor_pgdata) still exists.
+   Restore deploy/.env from your backup, or, ONLY if the data can be thrown away, remove the
+   volume first: sudo docker compose -f deploy/compose.yml down -v"
+  fi
   domain="${1:-}"
   if [ -z "$domain" ]; then
     ip="$(curl -fsS --max-time 10 https://api.ipify.org || true)"
