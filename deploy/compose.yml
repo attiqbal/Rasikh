@@ -19,6 +19,7 @@ services:
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - ./access:/etc/caddy/access:ro
+      - ${EXAMUTOR_VIDEO_HOST_DIR:-/srv/examutor/videos}:/srv/videos:ro
       - caddy_data:/data
       - caddy_config:/config
     depends_on:
@@ -49,6 +50,12 @@ services:
       EXAMUTOR_RATE_LIMIT_BACKEND: redis
       EXAMUTOR_PUBLIC_BASE_URL: https://${EXAMUTOR_DOMAIN}
       EXAMUTOR_ALLOWED_ORIGINS: '["https://${EXAMUTOR_DOMAIN}"]'
+      # Lecture videos: Caddy serves the folder at /videos; the API checks which files exist, so
+      # a video shows as ready only once its file is on the server (deploy/videos.sh).
+      EXAMUTOR_VIDEO_BASE_URL: /videos
+      EXAMUTOR_VIDEO_DIR: /srv/videos
+    volumes:
+      - ${EXAMUTOR_VIDEO_HOST_DIR:-/srv/examutor/videos}:/srv/videos:ro
     depends_on:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }

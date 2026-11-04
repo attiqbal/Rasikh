@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 # Copy rendered lecture videos into web/public/videos so a dev box can play them.
 #
-#   scripts/videos/import.sh <folder with the rendered videos>
+#   scripts/videos/import.sh <folder with the rendered videos> [destination folder]
+#
+# The destination defaults to web/public/videos (dev box). The private server passes its own
+# folder (deploy/videos.sh).
 #
 # Accepts the render layout (examutor_<label>_720p.mp4 and examutor_<label>.vtt, in any
 # subfolder) and writes <label>.mp4 and <label>.vtt, the names the app asks for. Only labels in
@@ -11,7 +14,7 @@
 set -euo pipefail
 src="${1:?Usage: scripts/videos/import.sh <folder with the rendered videos>}"
 root="$(cd "$(dirname "$0")/../.." && pwd)"
-dest="$root/web/public/videos"
+dest="${2:-$root/web/public/videos}"
 mkdir -p "$dest"
 labels="$(python3 -c 'import json,sys; [print(v["label"]) for v in json.load(open(sys.argv[1]))["videos"]]' \
   "$root/content/sat/plans/video_catalogue.json")"
