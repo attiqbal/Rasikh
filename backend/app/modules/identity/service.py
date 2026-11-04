@@ -16,11 +16,13 @@ from sqlalchemy.orm import Session
 from app.config import Settings
 from app.core.email import EmailMessage, EmailSender
 from app.modules.admin_audit import service as audit
+from app.modules.curriculum import exams
 from app.modules.identity import security
 from app.modules.identity.models import (
     AuthSession,
     ConsentRecord,
     EmailToken,
+    Enrolment,
     StudentProfile,
     User,
 )
@@ -44,6 +46,7 @@ TOKEN_TTL = {
     "guardian_consent": timedelta(days=7),
 }
 NICKNAME_RE = re.compile(r"^[\w .'-]{1,40}$")
+ACCOUNT_TYPES = ("parent", "learner")
 
 
 class AuthError(Exception):
@@ -91,13 +94,27 @@ class IdentityService:
 
     # ---- registration and email verification -------------------------------------------
     def register_guardian(self, email: str, password: str, accepted_terms: bool,
-                          is_adult: bool) -> None:
-        """Always looks the same to the caller whether or not the email already has an account."""
+                          is_adult: bool, account_type: str = "parent",
+                          nickname: str | None = None, exam_code: str = exams.DEFAULT_EXAM
+                          ) -> None:
+        """Always looks the same to the caller whether or not the email already has an account.
+
+        A parent account starts empty and adds children. A learner account (an adult studying
+        for themselves) gets its own student profile straight away; its consent is recorded
+        when the email is confirmed. Under-18s are added by a parent (minimum age and guardian
+        consent rules in docs/legal/guardian-consent.md).
+        """
         email = normalise_email(email)
+        if account_type not in ACCOUNT_TYPES:
+            raise InvalidInput("Choose whether you are signing up to study or as a parent.")
         if not (accepted_terms and is_adult):
             raise InvalidInput(
                 "Confirm you are 18 or older and accept the Terms and Privacy Policy."
             )
+        own_name = ""
+        if account_type == "learner":
+            own_name = self._check_nickname(nickname or "")
+            self._check_exam(exam_code)
         security.check_password_policy(password, email)
         existing = self._user_by_email(email)
         if existing is not None:
@@ -107,11 +124,14 @@ class IdentityService:
                        f"{self.settings.public_base_url}/sign-in. "
                        "If not, you can ignore this message.")
             return
-        user = User(email=email, password_hash=security.hash_password(password), role="guardian")
+        user = User(email=email, password_hash=security.hash_password(password), role="guardian",
+                    account_type=account_type)
         self.db.add(user)
         self.db.flush()
         for kind in ("terms", "privacy"):
             self._record_consent(user.id, None, kind, True, "in_app")
+        if account_type == "learner":
+            self._add_profile(user, own_name, "18+", None, "standard", exam_code, is_self=True)
         self._issue_email_link(user, "verify_email", email, "/verify-email",
                                "Confirm your Examutor email",
                                "Confirm your email to finish creating your account.")
@@ -124,6 +144,11 @@ class IdentityService:
         user.email_verified_at = user.email_verified_at or now()
         if user.status == "pending":
             user.status = "active"
+        own = self.own_profile(user)
+        if own is not None and not self.has_consent(own.id, "guardian_consent"):
+            # An adult consents for themselves; the confirmed email ties it to the account.
+            self._record_consent(user.id, own.id, "guardian_consent", True, "in_app",
+                                 {"self": True})
         self.db.flush()
 
     # ---- sessions ----------------------------------------------------------------------
@@ -211,23 +236,33 @@ class IdentityService:
 
     # ---- student profiles and consent ---------------------------------------------------
     def create_student(self, guardian: User, nickname: str, age_band: str,
-                       turns_18_month: date | None = None, timing_profile: str = "standard"
+                       turns_18_month: date | None = None, timing_profile: str = "standard",
+                       exam_code: str = exams.DEFAULT_EXAM, for_self: bool = False
                        ) -> StudentProfile:
+        """Add a child (consent by email link) or, with `for_self`, the account holder's own
+        adult study profile (consent recorded in the app: they are signed in and verified)."""
         if guardian.role != "guardian":
             raise NotFound
-        if not NICKNAME_RE.match(nickname.strip()):
-            raise InvalidInput("Use a nickname of 1 to 40 characters. No full names needed.")
+        nickname = self._check_nickname(nickname)
         if age_band not in ("13-15", "16-17", "18+"):
             raise InvalidInput("Students must be 13 or older.")
         if timing_profile not in ("standard", "time_and_half", "double_time"):
             raise InvalidInput("Unknown timing profile.")
-        profile = StudentProfile(
-            guardian_user_id=guardian.id, nickname=nickname.strip(), age_band=age_band,
-            turns_18_on=turns_18_month.replace(day=1) if turns_18_month else None,
-            timing_profile=timing_profile,
-        )
-        self.db.add(profile)
-        self.db.flush()
+        self._check_exam(exam_code)
+        if for_self:
+            if age_band != "18+":
+                raise InvalidInput("Your own study profile is for adults (18 or older).")
+            if self.own_profile(guardian) is not None:
+                raise InvalidInput("You already have your own study profile.")
+            profile = self._add_profile(guardian, nickname, age_band, None, timing_profile,
+                                        exam_code, is_self=True)
+            self._record_consent(guardian.id, profile.id, "guardian_consent", True, "in_app",
+                                 {"self": True})
+            audit.record(self.db, guardian.id, "student_created", "student_profile",
+                         str(profile.id), {"self": True})
+            return profile
+        profile = self._add_profile(guardian, nickname, age_band, turns_18_month,
+                                    timing_profile, exam_code, is_self=False)
         self._issue_email_link(guardian, "guardian_consent", guardian.email,
                                f"/consent/{profile.id}", "Confirm consent for your student",
                                f"Review what Examutor collects and confirm consent for "
@@ -256,6 +291,25 @@ class IdentityService:
         self._record_consent(guardian.id, profile.id, kind, granted, "in_app")
         audit.record(self.db, guardian.id, "consent_changed", "student_profile", str(profile.id),
                      {"kind": kind, "granted": granted})
+
+    def own_profile(self, user: User) -> StudentProfile | None:
+        """The account holder's own study profile, if they study too."""
+        return self.db.scalar(select(StudentProfile).where(
+            StudentProfile.login_user_id == user.id, StudentProfile.deleted_at.is_(None)))
+
+    def enrolments(self, profile_id: UUID) -> list[str]:
+        return list(self.db.scalars(
+            select(Enrolment.exam_code).where(Enrolment.student_profile_id == profile_id)
+            .order_by(Enrolment.created_at, Enrolment.exam_code)))
+
+    def enrol(self, user: User, profile_id: UUID, exam_code: str) -> list[str]:
+        """Open another course for a student. Repeating it changes nothing (invariant 6)."""
+        profile = self.owned_profile(user, profile_id)
+        self._check_exam(exam_code)
+        if exam_code not in self.enrolments(profile.id):
+            self.db.add(Enrolment(student_profile_id=profile.id, exam_code=exam_code))
+            self.db.flush()
+        return self.enrolments(profile.id)
 
     def has_consent(self, profile_id: UUID, kind: str) -> bool:
         """Current state is the most recent record for this profile and kind."""
@@ -297,6 +351,7 @@ class IdentityService:
             "profile": {"id": str(profile.id), "nickname": profile.nickname,
                         "age_band": profile.age_band, "timing_profile": profile.timing_profile,
                         "target_score": profile.target_score,
+                        "exams": self.enrolments(profile.id),
                         "created_at": profile.created_at.isoformat()},
             "consents": [
                 {"kind": c.kind, "granted": c.granted, "method": c.method,
@@ -313,14 +368,42 @@ class IdentityService:
         self.db.flush()
 
     # ---- helpers -----------------------------------------------------------------------
+    @staticmethod
+    def _check_nickname(nickname: str) -> str:
+        if not NICKNAME_RE.match(nickname.strip()):
+            raise InvalidInput("Use a nickname of 1 to 40 characters. No full names needed.")
+        return nickname.strip()
+
+    @staticmethod
+    def _check_exam(exam_code: str) -> None:
+        try:
+            exams.live(exam_code)
+        except exams.UnknownExam as exc:
+            raise InvalidInput("That course is not open yet.") from exc
+
+    def _add_profile(self, owner: User, nickname: str, age_band: str,
+                     turns_18_month: date | None, timing_profile: str, exam_code: str,
+                     is_self: bool) -> StudentProfile:
+        profile = StudentProfile(
+            guardian_user_id=owner.id, login_user_id=owner.id if is_self else None,
+            nickname=nickname, age_band=age_band,
+            turns_18_on=turns_18_month.replace(day=1) if turns_18_month else None,
+            timing_profile=timing_profile,
+        )
+        self.db.add(profile)
+        self.db.flush()
+        self.db.add(Enrolment(student_profile_id=profile.id, exam_code=exam_code))
+        self.db.flush()
+        return profile
+
     def _user_by_email(self, email: str) -> User | None:
         return self.db.scalar(select(User).where(func.lower(User.email) == email.lower()))
 
     def _record_consent(self, guardian_id: UUID, profile_id: UUID | None, kind: str,
-                        granted: bool, method: str) -> None:
+                        granted: bool, method: str, detail: dict[str, Any] | None = None) -> None:
         self.db.add(ConsentRecord(guardian_user_id=guardian_id, student_profile_id=profile_id,
                                   kind=kind, document_version=DOC_VERSIONS[kind],
-                                  granted=granted, method=method))
+                                  granted=granted, method=method, detail=detail))
         self.db.flush()
 
     def _issue_email_link(self, user: User, purpose: str, to: str, path: str, subject: str,

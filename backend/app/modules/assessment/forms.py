@@ -9,18 +9,18 @@ published; until then its results are never turned into score estimates.
 
 import json
 import random
-from pathlib import Path
 from typing import Any
 
 from sqlalchemy.orm import Session
 
 from app.config import Settings
 from app.modules.assessment.models import ExamForm, FormItem, FormModule, FormRouting
+from app.modules.curriculum import exams
 from app.modules.question_bank import service as qb
 from app.modules.question_bank.models import QuestionVersion
 from app.modules.scoring import routing
 
-STRUCTURE = Path(__file__).resolve().parents[4] / "content/sat/blueprint/test_structure.json"
+STRUCTURE = exams.content_dir("sat") / "blueprint/test_structure.json"
 # Share of easy / medium / hard questions in each kind of module.
 MIX = {"standard": (0.30, 0.40, 0.30), "easier": (0.55, 0.45, 0.0), "harder": (0.0, 0.45, 0.55)}
 

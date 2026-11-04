@@ -34,12 +34,17 @@ class User(Base):
     __table_args__ = (
         CheckConstraint("role in ('guardian','student','reviewer','admin')", name="role"),
         CheckConstraint("status in ('pending','active','suspended','closed')", name="status"),
+        CheckConstraint("account_type in ('parent','learner')", name="account_type"),
     )
 
     id: Mapped[uuid.UUID] = uuid_pk()
     email: Mapped[str] = mapped_column(String(320))  # the service stores it lower-cased
     password_hash: Mapped[str | None] = mapped_column(String(256))
     role: Mapped[str] = mapped_column(String(16))
+    # What the account holder signed up as. Only picks the home screen: a parent lands on the
+    # family dashboard, a learner on their own study area. Both can own student profiles.
+    account_type: Mapped[str] = mapped_column(String(8), default="parent",
+                                              server_default="parent")
     status: Mapped[str] = mapped_column(String(16), default="pending", server_default="pending")
     email_verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
@@ -79,6 +84,19 @@ class StudentProfile(Base):
     test_date: Mapped[date | None] = mapped_column(Date)
     created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class Enrolment(Base):
+    """A student studying one exam (content/exams.json). Learner data is keyed by the profile;
+    this row says which courses the profile has open, so new exams need no new accounts."""
+
+    __tablename__ = "identity_enrolments"
+
+    student_profile_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("identity_student_profiles.id", ondelete="CASCADE"), primary_key=True
+    )
+    exam_code: Mapped[str] = mapped_column(String(16), primary_key=True)
+    created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
 
 
 class AuthSession(Base):
