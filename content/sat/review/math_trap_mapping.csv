@@ -1,25 +1,26 @@
 pattern,options,proposed_code,why,example,reviewed_code,reviewer_note
-Off by one: a small arithmetic slip.,534,m-slip,arithmetic or algebra slip,EX-M-ADV02-0007: Off by one: a small arithmetic slip.,m-slip,
-Off by two: an arithmetic slip.,534,m-slip,arithmetic or algebra slip,EX-M-ADV02-0005: Off by two: an arithmetic slip.,m-slip,
-Double the correct value: skipped a division by #.,277,m-factor,answer off by a factor of 2,EX-M-ADV02-0005: Double the correct value: skipped a division by 2.,m-factor,
-Squared the answer instead of stopping.,269,m-extra,did one step too many,EX-M-ADV02-0007: Squared the answer instead of stopping.,m-extra,
-"Right size, wrong sign.",252,m-sign,sign error,"EX-M-ADV02-0005: Right size, wrong sign.",m-sign,
+Off by two: an arithmetic slip.,588,m-slip,arithmetic or algebra slip,EX-M-ADV02-0005: Off by two: an arithmetic slip.,m-slip,
+Off by one: a small arithmetic slip.,585,m-slip,arithmetic or algebra slip,EX-M-ADV02-0007: Off by one: a small arithmetic slip.,m-slip,
+Double the correct value: skipped a division by #.,303,m-factor,answer off by a factor of 2,EX-M-ADV02-0005: Double the correct value: skipped a division by 2.,m-factor,
+Squared the answer instead of stopping.,292,m-extra,did one step too many,EX-M-ADV02-0007: Squared the answer instead of stopping.,m-extra,
+"Right size, wrong sign.",272,m-sign,sign error,"EX-M-ADV02-0005: Right size, wrong sign.",m-sign,
 overreaches what the design supports,204,m-read,"misread the graph, table, model or study",EX-M-PSD07-0001: overreaches what the design supports,m-asked,"No code fits ""overreaching from a study design"" exactly; closest is answering a bigger question than the design supports. Consider a future stats-reasoning trap page."
-Half the correct value: divided one time too many.,162,m-factor,answer off by a factor of 2,EX-M-ADV02-0013: Half the correct value: divided one time too many.,m-factor,
+Half the correct value: divided one time too many.,177,m-factor,answer off by a factor of 2,EX-M-ADV02-0013: Half the correct value: divided one time too many.,m-factor,
 wrong discriminant reasoning,72,m-rule,misused an algebra rule,EX-M-ADV02-0004: wrong discriminant reasoning,m-rule,
 flipped one sign,50,m-sign,sign error,EX-M-ADV01-0002: flipped one sign,m-sign,
 "gives #, which is not less than #",36,m-asked,answered a different quantity than asked,"EX-M-ALG05-0003: gives 27, which is not less than 27",m-rule,Accepted the boundary value for a strict inequality: misused the inequality rule.
 used the wrong side ratio,36,m-formula,wrong or misremembered formula,EX-M-GEO03-0004: used the wrong side ratio,m-formula,
+multiplied the exponents,34,m-rule,misused an algebra rule,EX-M-ADV01-0005: multiplied the exponents,m-rule,
+added the exponent of the denominator,33,m-rule,misused an algebra rule,EX-M-ADV01-0005: added the exponent of the denominator,m-rule,
 forgot to square the radius,31,m-formula,wrong or misremembered formula,EX-M-GEO01-0003: forgot to square the radius,m-formula,
+added the exponents,28,m-rule,misused an algebra rule,EX-M-ADV01-0003: added the exponents,m-rule,
 forgot to subtract the denominator's exponent,27,m-rule,misused an algebra rule,EX-M-ADV01-0005: forgot to subtract the denominator's exponent,m-rule,
-multiplied the exponents,27,m-rule,misused an algebra rule,EX-M-ADV01-0005: multiplied the exponents,m-rule,
-added the exponent of the denominator,26,m-rule,misused an algebra rule,EX-M-ADV01-0005: added the exponent of the denominator,m-rule,
+inverted the ratio,27,m-setup,set up the wrong equation from the words,EX-M-GEO03-0002: inverted the ratio,m-formula,Trig definition inverted (hypotenuse over leg).
 added the constants instead of multiplying them,25,m-setup,set up the wrong equation from the words,EX-M-ADV01-0001: added the constants instead of multiplying them,m-rule,"Expanding a bracket: algebra rule, not a word-problem setup."
 added the outer and inner terms' coefficients incorrectly,25,m-rule,misused an algebra rule,EX-M-ADV01-0001: added the outer and inner terms' coefficients incorrectly,m-rule,
 wrong direction,25,m-sign,sign error,EX-M-ADV03-0003: wrong direction,m-percent,Growth factor above 1 read as a decrease: percent/multiplier trap.
 dropped the middle term,23,m-rule,misused an algebra rule,EX-M-ADV01-0001: dropped the middle term,m-rule,
 flipped both signs,23,m-sign,sign error,EX-M-ADV01-0002: flipped both signs,m-sign,
-added the exponents,21,m-rule,misused an algebra rule,EX-M-ADV01-0003: added the exponents,m-rule,
 conversion factor inverted or wrong,21,m-unit,units or conversion,EX-M-GEO03-0005: conversion factor inverted or wrong,m-unit,
 sign error on the x terms,21,m-sign,sign error,EX-M-ADV01-0003: sign error on the x terms,m-sign,
 subtracted the second polynomial,21,m-setup,set up the wrong equation from the words,EX-M-ADV01-0003: subtracted the second polynomial,m-sign,Subtracted instead of adding the second polynomial: a sign/operation flip.
@@ -43,6 +44,7 @@ algebra slip when isolating the variable,18,m-slip,arithmetic or algebra slip,EX
 multiplied the coefficient by the remaining factor,18,m-setup,set up the wrong equation from the words,EX-M-ADV01-0006: multiplied the coefficient by the remaining factor,m-rule,Simplifying a radical (sqrt(54)): radical rule.
 swapped the factors,18,m-rule,misused an algebra rule,EX-M-ADV01-0006: swapped the factors,m-rule,"Simplifying a radical: swapped the outside and inside factors (radical rule). Reviewed by Atif (delegated, AI-verified), 2026-10-31."
 took the square instead of the square root,18,m-rule,misused an algebra rule,EX-M-ADV01-0006: took the square instead of the square root,m-rule,
+used a different trigonometric ratio of the same angle,18,m-formula,wrong or misremembered formula,EX-M-GEO03F-0003: used a different trigonometric ratio of the same angle,m-formula,
 assumed each colour is equally likely,17,m-setup,set up the wrong equation from the words,EX-M-PSD05-0001: assumed each colour is equally likely,m-setup,
 compared favourable to unfavourable,17,m-setup,set up the wrong equation from the words,EX-M-PSD05-0001: compared favourable to unfavourable,m-formula,Odds (favourable to unfavourable) instead of probability (favourable over total).
 forgot to divide by the change in x,17,m-stop,stopped one step early,EX-M-ALG03-0001: forgot to divide by the change in x,m-stop,
@@ -87,7 +89,6 @@ used all students as the denominator,12,m-asked,answered a different quantity th
 used the lateral area formula,12,m-formula,wrong or misremembered formula,EX-M-GEO01-0005: used the lateral area formula,m-formula,
 added the squares instead of subtracting,11,m-rule,misused an algebra rule,EX-M-ADV02H2-0001: added the squares instead of subtracting,m-formula,Pythagorean relationship (sum vs difference of squares): wrong formula.
 assumed the two solutions are equal,11,m-rule,misused an algebra rule,EX-M-ADV02H2-0001: assumed the two solutions are equal,m-rule,
-inverted the ratio,11,m-setup,set up the wrong equation from the words,EX-M-GEO03-0002: inverted the ratio,m-formula,Trig definition inverted (hypotenuse over leg).
 multiplied the sum and the difference,11,m-rule,misused an algebra rule,EX-M-ADV02H2-0001: multiplied the sum and the difference,m-rule,
 swapped legs,11,m-formula,wrong or misremembered formula,EX-M-GEO03-0002: swapped legs,m-formula,
 used # instead of #,11,m-setup,set up the wrong equation from the words,EX-M-GEO04-0003: used 180 instead of 360,m-formula,Used 180 instead of 360 for a full turn: wrong constant in the arc/sector formula.
@@ -97,7 +98,6 @@ forgot the factor of # in the circumference,10,m-formula,wrong or misremembered 
 ignored the discount,10,m-percent,percent change,EX-M-PSD02-0014: ignored the discount,m-percent,
 ignored the increase,10,m-percent,percent change,EX-M-PSD02-0014: ignored the increase,m-percent,
 swapped the slope and the y-intercept,10,m-read,"misread the graph, table, model or study",EX-M-ALG02F-0001: swapped the slope and the y-intercept,m-read,
-used a different trigonometric ratio of the same angle,10,m-formula,wrong or misremembered formula,EX-M-GEO03F-0003: used a different trigonometric ratio of the same angle,m-formula,
 used the right intercept but the wrong sign for the slope,10,m-sign,sign error,EX-M-ALG02F-0001: used the right intercept but the wrong sign for the slope,m-sign,
 used the right slope but the wrong sign for the intercept,10,m-sign,sign error,EX-M-ALG02F-0001: used the right slope but the wrong sign for the intercept,m-sign,
 used the sphere's diameter as its radius,10,m-formula,wrong or misremembered formula,EX-M-GEO01H2-0002: used the sphere's diameter as its radius,m-factor,"Radius vs diameter mix-up, as the m-factor page describes."
