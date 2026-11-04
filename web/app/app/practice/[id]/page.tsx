@@ -4,6 +4,7 @@ import { use, useCallback, useEffect, useMemo, useState } from "react";
 import { CheckCircle2, XCircle } from "lucide-react";
 import { ApiError, get, post, put, type PracticeItem, type PracticeSet, type TrapCard } from "@/lib/api";
 import { Choices, QuestionBody, SprInput } from "@/components/question-view";
+import { RichText } from "@/components/rich-text";
 import { Bar, Ring } from "@/components/progress";
 import { TutorPanel } from "@/components/tutor-panel";
 import { SafetyCard } from "@/components/traps";
@@ -149,6 +150,7 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
       {isMc ? (
         <Choices
           options={q.options ?? []}
+          math={q.section === "math"}
           value={item.answered ? (item.your_answer ?? null) : draft || null}
           disabled={item.answered}
           correct={item.answered ? item.feedback?.correct_answer : undefined}
@@ -185,7 +187,7 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
             />
           )}
           {explanation.slice(0, revealed).map((line, i) => (
-            <p key={i} className="animate-rise whitespace-pre-wrap">{line}</p>
+            <RichText key={i} text={line} math={q.section === "math"} className="animate-rise" />
           ))}
           {revealed < explanation.length && (
             <div className="flex gap-2">

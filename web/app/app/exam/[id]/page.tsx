@@ -251,6 +251,7 @@ function Module({ id, state, serverNow, online, pending, onState, onQueued }: {
             {q.question.answer_type === "multiple_choice" ? (
               <Choices
                 options={q.question.options ?? []}
+                math={q.question.section === "math"}
                 value={q.answer}
                 eliminated={q.eliminated}
                 onPick={(l) => change({ answer: l })}

@@ -191,6 +191,7 @@ function Checkpoint({ block, skillId, studentId, onReady }: { block: LessonBlock
           {item.question.answer_type === "multiple_choice" ? (
             <Choices
               options={item.question.options ?? []}
+              math={item.question.section === "math"}
               value={item.answered ? (item.your_answer ?? null) : draft || null}
               disabled={item.answered}
               correct={item.answered ? item.feedback?.correct_answer : undefined}

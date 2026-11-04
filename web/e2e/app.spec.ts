@@ -21,6 +21,30 @@ test("practise a question, answer it and see the explanation", async ({ page }) 
   await accessible(page, "practice feedback");
 });
 
+test("a data table shows as a table, not as raw text", async ({ page }) => {
+  const student = await openStudent(page);
+  await page.goto(`${student}/skills`);
+  await page.getByRole("button", { name: /Command of evidence: quantitative.*Practise/ }).click();
+  await page.waitForURL("**/app/practice/**");
+  const table = page.locator("#tool-stimulus table");
+  await expect(table).toBeVisible();
+  await expect(table.getByRole("columnheader").first()).toBeVisible();
+  expect(await table.getByRole("row").count()).toBeGreaterThan(2);
+  await expect(page.locator("#tool-stimulus")).not.toContainText("|");
+  // Highlighting still works inside a table cell.
+  await page.evaluate(() => {
+    const span = document.querySelector<HTMLElement>("#tool-stimulus td [data-start]")!;
+    const range = document.createRange();
+    range.selectNodeContents(span);
+    const sel = window.getSelection()!;
+    sel.removeAllRanges();
+    sel.addRange(range);
+  });
+  await page.getByRole("button", { name: "Highlight selection" }).click();
+  await expect(page.locator("#tool-stimulus td mark")).toHaveCount(1);
+  await accessible(page, "question with a table");
+});
+
 test("highlight text, use the line reader and the formula list", async ({ page }) => {
   const student = await openStudent(page);
   await page.goto(`${student}/skills`);
