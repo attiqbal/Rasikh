@@ -23,8 +23,11 @@ class Settings(BaseSettings):
     session_ttl_days: int = 30
     session_idle_days: int = 7
 
-    # Email: "console" prints to the log (development), "postmark" sends for real.
+    # Email: "console" logs recipient and subject only (development), "outbox" writes whole
+    # messages with their links to dev_outbox_file (development only, for a private test box
+    # with no email provider), "postmark" sends for real.
     email_provider: str = "console"
+    dev_outbox_file: str = "/tmp/examutor-dev/mail.log"  # noqa: S108  # dev box only
     email_from: str = "Examutor <no-reply@mail.examutor.com>"
     postmark_server_token: str = ""  # secret: set only through the environment, never committed
 
