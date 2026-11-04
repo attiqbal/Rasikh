@@ -4,6 +4,7 @@ import { use, useEffect, useState } from "react";
 import { ApiError, get, newKey, post, type PracticeSet, type SkillLevel, type SkillMap, type SkillRow } from "@/lib/api";
 import { Ring } from "@/components/progress";
 import { Card, ErrorNote } from "@/components/ui";
+import { PageTitle } from "@/components/app-nav";
 
 const LEVELS: Record<SkillLevel, { label: string; fill: number; stroke: string }> = {
   not_started: { label: "Not started", fill: 0, stroke: "stroke-muted" },
@@ -12,7 +13,7 @@ const LEVELS: Record<SkillLevel, { label: string; fill: number; stroke: string }
   mastered: { label: "Mastered", fill: 3, stroke: "stroke-success" },
 };
 
-// Every skill with a mastery ring. Tap one to practise it. The levels are a study aid for
+// Every skill with a mastery ring. Tap one to practise it, or open its lesson and videos. The levels are a study aid for
 // choosing what to work on, not a score.
 export default function Skills({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -45,7 +46,7 @@ export default function Skills({ params }: { params: Promise<{ id: string }> }) 
   const names = { reading_writing: "Reading and Writing", math: "Math" };
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">Skill map</h1>
+      <PageTitle eyebrow="Practice" title="Skill map" />
       <ErrorNote message={error} />
       {focus && (
         <Card className="flex items-center justify-between gap-3 border-primary">
@@ -69,26 +70,30 @@ export default function Skills({ params }: { params: Promise<{ id: string }> }) 
             {map.skills.filter((s) => s.section === sec).map((s) => {
               const lv = LEVELS[s.level];
               return (
-                <li key={s.skill_id}>
+                <li key={s.skill_id} className="flex flex-col gap-1">
                   <button
                     onClick={() => practise(s)}
                     disabled={busy !== null}
                     aria-label={`${s.name}: ${lv.label}. Practise this skill.`}
-                    className="flex h-full w-full flex-col items-center gap-2 rounded-lg border border-border bg-card p-3 text-center"
+                    className="flex w-full flex-1 flex-col items-center gap-2 rounded-lg border border-border bg-card p-3 text-center"
                   >
                     <Ring value={lv.fill} max={3} size={64} thickness={6} stroke={lv.stroke}>
                       <span className="text-xs font-semibold tabular-nums">{s.answered}</span>
                     </Ring>
                     <span className="text-sm font-semibold leading-tight">{s.name}</span>
-                    <span className="text-xs text-muted-foreground">{lv.label}</span>
+                    <span className="text-xs text-muted-foreground">{lv.label} · {s.questions} questions</span>
                   </button>
+                  {s.lesson_id && (
+                    <a href={`/app/s/${id}/lessons/${s.lesson_id}`} className="block min-h-6 text-center text-xs font-semibold text-primary underline">
+                      Lesson{s.videos ? ` + ${s.videos} videos` : ""}
+                    </a>
+                  )}
                 </li>
               );
             })}
           </ul>
         </section>
       ))}
-      <a href={`/app/s/${id}`} className="font-semibold text-primary underline">Back</a>
     </div>
   );
 }

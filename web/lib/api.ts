@@ -127,7 +127,17 @@ export type ExamState = {
   label: string;
   break_deadline_at?: string;
   can_end_break_early?: boolean;
+  answered?: number;
   module?: ExamModule;
+};
+/** The home screen's view of a live exam: the clock, not the questions. */
+export type CurrentExam = {
+  id: string;
+  mode: "mock" | "practice";
+  status: string;
+  server_now: string;
+  break_deadline_at?: string;
+  module?: { section: "reading_writing" | "math"; module_no: number; deadline_at: string };
 };
 export type Report = {
   id: string;
@@ -167,6 +177,9 @@ export type SkillRow = {
   level: SkillLevel;
   answered: number;
   recent_accuracy: number | null;
+  lesson_id: string | null;
+  questions: number;
+  videos: number;
 };
 export type SkillMap = { skills: SkillRow[]; focus: string | null };
 
@@ -190,10 +203,31 @@ export type LessonSummary = {
   version: number;
   furthest_block: number;
   completed: boolean;
+  questions: number;
 };
+export type LessonListItem = LessonSummary & {
+  section: "reading_writing" | "math" | null;
+  domain: string | null;
+  videos: number;
+  videos_ready: number;
+};
+// A lecture video. "coming" until the video files are hosted; then src and captions are set.
+export type Video = {
+  label: string;
+  skill_id: string | null;
+  kind: "intro" | "concept" | "worked" | "traps";
+  title: string;
+  seconds: number;
+  status: "ready" | "coming";
+  src: string | null;
+  captions: string | null;
+  exercise: { exercise_id: string; purpose: string; questions: number } | null;
+};
+export type LessonList = { lessons: LessonListItem[]; orientation: Video[] };
 export type Lesson = LessonSummary & {
   blocks: LessonBlock[];
   ask: { available: boolean; reason: string | null };
+  videos: Video[];
 };
 
 // ---- traps and pitfalls ----------------------------------------------------------------------

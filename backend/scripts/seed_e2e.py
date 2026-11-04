@@ -37,6 +37,10 @@ def main() -> None:
             i for i in load_dir(DEFAULT_DIR) if i["skill_id"] in ("MATH-ALG-01", "RW-SEC-01")]
         chosen = [i for i in items if i["section"] == "math"][:40]
         chosen += [i for i in items if i["section"] == "reading_writing"][:40]
+        # A few data-table questions, so the browser checks can see a table laid out as a table.
+        tables = [i for i in load_dir(DEFAULT_DIR)
+                  if i["skill_id"] == "RW-IAI-03" and "|" in i.get("stimulus", "")]
+        chosen += tables[:5]
         for item in chosen:
             item["status"] = "draft"
             item.setdefault("validation_results", {})["difficulty_basis"] = "reviewed"

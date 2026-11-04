@@ -2,24 +2,30 @@
 
 import { useEffect, type ReactNode } from "react";
 import { useMe } from "@/lib/session";
+import { useCurrentStudent } from "@/lib/current-student";
 import { Card } from "@/components/ui";
 
-// Tab-bar landing pages: with one student go straight to their page, otherwise pick one.
-export function ChooseStudent({ title, children }: { title: string; children?: ReactNode }) {
+// Tab landing pages without a student in the address: go straight to the current student's
+// page (or `to` under it, such as "/lessons"), otherwise pick one.
+export function ChooseStudent({ title, to = "", children }: { title: string; to?: string; children?: ReactNode }) {
   const { me } = useMe();
+  const current = useCurrentStudent();
   const ready = me.students.filter((s) => s.consents.guardian_consent);
   useEffect(() => {
-    if (ready.length === 1) window.location.replace(`/app/s/${ready[0].id}`);
-  }, [ready]);
+    if (current) window.location.replace(`/app/s/${current.id}${to}`);
+  }, [current, to]);
   return (
     <div className="flex flex-col gap-4">
       <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">{title}</h1>
       {ready.length === 0 && (
-        <p>Add a student and confirm consent from the email we send you to get started.</p>
+        <p>
+          Add a student and confirm consent from the email we send you to get started.{" "}
+          <a href="/app" className="font-semibold text-primary underline">Students and settings</a>
+        </p>
       )}
       {ready.map((s) => (
         <Card key={s.id}>
-          <a href={`/app/s/${s.id}`} className="font-display text-2xl leading-[0.95] underline">{s.nickname}</a>
+          <a href={`/app/s/${s.id}${to}`} className="font-display text-2xl leading-[0.95] underline">{s.nickname}</a>
         </Card>
       ))}
       {children}

@@ -7,6 +7,9 @@ import { Choices, QuestionBody, SprInput } from "@/components/question-view";
 import { Bar } from "@/components/progress";
 import { LessonAsk } from "@/components/lesson-ask";
 import { Button, Card, ErrorNote } from "@/components/ui";
+import { VideoCard } from "@/components/video";
+import { Crumbs } from "@/components/app-nav";
+import { skillInfo, skillOrder } from "@/lib/catalogue";
 
 // A worked example or checkpoint must be finished before Continue; its own component then
 // reports when it is. Starting not-ready avoids a frame where Continue is wrongly enabled.
@@ -20,6 +23,13 @@ export default function LessonPlayer({ params }: { params: Promise<{ id: string;
   const [index, setIndex] = useState(0);
   const [ready, setReady] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  // "read" steps through the lesson; "watch" shows the skill's videos and their practice sets.
+  const [view, setView] = useState<"read" | "watch">("read");
+  const [starting, setStarting] = useState(false);
+
+  useEffect(() => {
+    if (window.location.hash.startsWith("#video")) setView("watch");
+  }, []);
 
   useEffect(() => {
     get<Lesson>(`/students/${id}/lessons/${lessonId}`)
@@ -48,24 +58,76 @@ export default function LessonPlayer({ params }: { params: Promise<{ id: string;
     }
   }, [lesson, last, index, id, lessonId]);
 
+  async function practiseSkill() {
+    if (!lesson) return;
+    setStarting(true);
+    setError(null);
+    try {
+      const set = await post<PracticeSet>(`/students/${id}/practice-sets`, { skill_id: lesson.skill_id, count: 10 }, newKey("lesson-skill"));
+      window.location.href = `/app/practice/${set.id}`;
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message : "Could not start practice.");
+      setStarting(false);
+    }
+  }
+
   if (error && !lesson) return <ErrorNote message={error} />;
   if (!lesson) return <p>Loading…</p>;
+  const tabs = (
+    <div role="tablist" aria-label="Lesson views" className="grid grid-cols-2 gap-1 rounded-full border border-border p-1">
+      {(["read", "watch"] as const).map((v) => (
+        <button
+          key={v}
+          role="tab"
+          aria-selected={view === v}
+          onClick={() => setView(v)}
+          className={`min-h-11 rounded-full px-3 text-sm font-semibold ${view === v ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}
+        >
+          {v === "read" ? "Lesson" : `Videos (${lesson.videos.length})`}
+        </button>
+      ))}
+    </div>
+  );
+  if (view === "watch") {
+    return (
+      <div className="flex flex-col gap-5">
+        <Crumbs trail={[{ label: "Learn", href: `/app/s/${id}/lessons` }, { label: lesson.title }]} />
+        {tabs}
+        <ErrorNote message={error} />
+        {lesson.videos.length === 0 && <p>No videos for this skill yet.</p>}
+        {lesson.videos.map((v) => <VideoCard key={v.label} video={v} studentId={id} />)}
+        <Card className="flex flex-col gap-3">
+          <h2 className="font-display text-2xl leading-[0.95]">More practice</h2>
+          <p className="text-sm text-muted-foreground">
+            {lesson.questions} questions on this skill in the bank. Each set mixes ones you have not seen yet.
+          </p>
+          <Button onClick={practiseSkill} disabled={starting}>{starting ? "Starting…" : "Practise 10 questions"}</Button>
+        </Card>
+        <Related id={id} skillId={lesson.skill_id} />
+      </div>
+    );
+  }
   if (lesson.completed && last) {
     return (
       <div className="flex flex-col items-center gap-5 text-center">
         <CheckCircle2 aria-hidden className="size-16 animate-pop text-success" />
         <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">Lesson done</h1>
         <p>{lesson.title}</p>
-        <a href={`/app/s/${id}/skills`} className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 font-semibold text-primary-foreground">
-          Practise this skill
-        </a>
-        <a href={`/app/s/${id}/lessons`} className="font-semibold text-primary underline">More lessons</a>
+        <ErrorNote message={error} />
+        <Button onClick={practiseSkill} disabled={starting}>{starting ? "Starting…" : "Practise this skill (10 questions)"}</Button>
+        {lesson.videos.length > 0 && (
+          <Button variant="ghost" onClick={() => setView("watch")}>Videos and practice sets</Button>
+        )}
+        <div className="w-full text-left"><Related id={id} skillId={lesson.skill_id} /></div>
+        <a href={`/app/s/${id}/lessons`} className="font-semibold text-primary underline">All lessons</a>
       </div>
     );
   }
   const block = lesson.blocks[index];
   return (
     <div className="flex flex-col gap-5">
+      <Crumbs trail={[{ label: "Learn", href: `/app/s/${id}/lessons` }, { label: lesson.title }]} />
+      {tabs}
       <div className="flex flex-col gap-2">
         <p className="text-sm font-medium text-muted-foreground" aria-live="polite">
           {lesson.title} · {index + 1} of {lesson.blocks.length}
@@ -87,7 +149,7 @@ export default function LessonPlayer({ params }: { params: Promise<{ id: string;
         available={lesson.ask.available}
         reason={lesson.ask.reason}
       />
-      <div className="sticky bottom-[4.75rem] z-10 -mx-4 bg-background/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6">
+      <div className="sticky bottom-[4.75rem] z-10 md:bottom-0 -mx-4 bg-background/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6">
         <Button className="w-full" onClick={advance} disabled={!ready}>
           {last ? "Finish lesson" : "Continue"}
         </Button>
@@ -191,6 +253,7 @@ function Checkpoint({ block, skillId, studentId, onReady }: { block: LessonBlock
           {item.question.answer_type === "multiple_choice" ? (
             <Choices
               options={item.question.options ?? []}
+              math={item.question.section === "math"}
               value={item.answered ? (item.your_answer ?? null) : draft || null}
               disabled={item.answered}
               correct={item.answered ? item.feedback?.correct_answer : undefined}
@@ -217,5 +280,38 @@ function Checkpoint({ block, skillId, studentId, onReady }: { block: LessonBlock
         </>
       )}
     </div>
+  );
+}
+
+/** Where to go after a lesson: the next lesson in the course, the traps on this skill, and the rest. */
+function Related({ id, skillId }: { id: string; skillId: string }) {
+  const info = skillInfo(skillId);
+  const nextId = skillOrder[skillOrder.indexOf(skillId) + 1];
+  const next = nextId ? skillInfo(nextId) : undefined;
+  return (
+    <Card className="flex flex-col gap-3">
+      <h2 className="font-display text-2xl leading-[0.95]">Keep going</h2>
+      <ul className="flex flex-col gap-2">
+        {next && next.section === info?.section && (
+          <RelatedLink href={`/app/s/${id}/lessons/LESSON-${next.id}`} label="Next lesson" detail={next.lesson?.title ?? next.name} />
+        )}
+        {info?.traps.map((t) => (
+          <RelatedLink key={t.code} href={`/app/traps/${t.code}`} label="Trap to watch for" detail={t.name} />
+        ))}
+        <RelatedLink href={`/app/s/${id}/skills`} label="Skill map" detail="See how this skill is going" />
+        <RelatedLink href={`/app/s/${id}/cards`} label="Flashcards" detail="Review the questions you missed" />
+      </ul>
+    </Card>
+  );
+}
+
+function RelatedLink({ href, label, detail }: { href: string; label: string; detail: string }) {
+  return (
+    <li>
+      <a href={href} className="flex min-h-12 flex-col justify-center rounded-md border border-border px-4 py-2 hover:border-primary">
+        <span className="text-xs font-semibold uppercase tracking-wide text-primary">{label}</span>
+        <span className="font-medium text-heading">{detail}</span>
+      </a>
+    </li>
   );
 }

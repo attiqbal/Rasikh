@@ -3,6 +3,7 @@
 import { use, useEffect, useState } from "react";
 import { ApiError, get, type MyTraps } from "@/lib/api";
 import { Bar } from "@/components/progress";
+import { PageTitle } from "@/components/app-nav";
 import { Card, ErrorNote } from "@/components/ui";
 
 // "Traps that catch me": counts from the student's own practice answers. A study aid, not a score.
@@ -23,7 +24,7 @@ export default function MyTrapsPage({ params }: { params: Promise<{ id: string }
   const top = data.traps.filter((t) => data.top.includes(t.code));
   return (
     <div className="flex flex-col gap-5">
-      <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">Traps that catch me</h1>
+      <PageTitle eyebrow="Practice" title="My traps">The kinds of wrong answer that catch you most, from your practice and mocks.</PageTitle>
       <Card className="flex flex-col gap-3 border-primary">
         <h2 className="font-display text-2xl leading-[0.95]">Spot the trap</h2>
         <p className="text-sm text-muted-foreground">
@@ -72,7 +73,7 @@ export default function MyTrapsPage({ params }: { params: Promise<{ id: string }
           Counts come from your practice answers in Reading and Writing and in Math multiple-choice questions.
         </p>
       </Card>
-      <a href="/app/traps" className="font-semibold text-primary underline">Browse the trap library</a>
+      <a href="/app/traps" className="font-semibold text-primary underline">Browse the whole trap guide</a>
     </div>
   );
 }

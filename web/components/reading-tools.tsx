@@ -61,8 +61,9 @@ function selectionIn(root: HTMLElement | null): Range | null {
   const a = spanOf(range.startContainer);
   const b = spanOf(range.endContainer);
   if (!a || !b || !root.contains(a) || !root.contains(b)) return null;
-  const start = Number(a.dataset.start) + range.startOffset;
-  const end = Number(b.dataset.start) + range.endOffset;
+  // Notation such as x² is one unit (it has data-end): a selection touching it takes all of it.
+  const start = Number(a.dataset.start) + (a.dataset.end ? 0 : range.startOffset);
+  const end = b.dataset.end ? Number(b.dataset.end) : Number(b.dataset.start) + range.endOffset;
   return end > start ? { start, end } : null;
 }
 
@@ -90,34 +91,6 @@ export function useHighlights(storeKey: string) {
   }, [storeKey]);
   const any = (marks.stimulus?.length ?? 0) + (marks.stem?.length ?? 0) > 0;
   return { marks, update, clear, any };
-}
-
-/** Text that shows highlights; tapping a highlight removes it. */
-export function Marked({
-  field, text, ranges, onRemove, className, id,
-}: {
-  field: string; text: string; ranges: Range[]; onRemove: (field: string, at: number) => void; className?: string; id: string;
-}) {
-  const parts = useMemo(() => pieces(text, ranges), [text, ranges]);
-  return (
-    <div id={id} data-field={field} className={className}>
-      {parts.map((p) =>
-        p.mark ? (
-          <mark
-            key={p.start}
-            data-start={p.start}
-            title="Tap to remove this highlight"
-            onClick={() => onRemove(field, p.start)}
-            className="cursor-pointer rounded-sm bg-accent px-0.5 text-accent-foreground"
-          >
-            {p.text}
-          </mark>
-        ) : (
-          <span key={p.start} data-start={p.start}>{p.text}</span>
-        ),
-      )}
-    </div>
-  );
 }
 
 /** Finds which field the current selection is in and highlights it. */
