@@ -84,6 +84,7 @@ This is one student. Different students may overlap, so the targets are a minimu
 | 10 | Text structure and purpose (+21), rhetorical synthesis (+20), textual evidence findings (+20), form, structure and sense (+19); closes those four gaps; blind solve 80/80 | 80 | merged (#75) |
 | 11 | The last gaps: words in context (+18), transitions (+18), quantitative evidence (+14, code-checked templates), boundaries (+13), central ideas (+10), inferences (+10), cross-text (+4); blind solve 86/87; the miss and the flagged items were rewritten | 87 | merged (#75) |
 | 12 | Math hard items (bands 6 and 7): ADV-01, ALG-01, ALG-02, ALG-03, GEO-03, PSD-03, +20 each; blind solve 120/120 | 120 | this PR |
+| 13 | Exam-grade Math candidates (`math-exam-candidates.json`, written one by one, not templates): 66 for a full form plus 30 hard; blind solve 96/96 | 96 | this PR |
 
 Batches 1 to 6 bring Sprint and Prep to full coverage with headroom and halve the Mastery gap. Mastery needs batch 7 as well (decision D8 already puts Mastery last).
 
@@ -94,3 +95,17 @@ Batches 1 to 6 bring Sprint and Prep to full coverage with headroom and halve th
 - Public-domain excerpts: every quotation and excerpt found word for word in the source text.
 - Independent blind solve by a separate model with no key; disagreements fixed or explained in the PR.
 - Then the usual human review (and the ChatGPT solve and check packets, if you want that pass too).
+
+
+## 5. Mock capacity (added 2026-11-04)
+
+One full mock form uses, per section, Module 1 plus both Module 2 variants: Reading and Writing 23 easy, 35 medium, 23 hard; Math 19 easy, 29 medium, 18 hard. Counting questions only (no reuse across forms):
+
+| Pool | Forms it supports | Limit |
+| --- | ---: | --- |
+| R&W, drafts allowed | about 12 | easy items |
+| R&W, reviewed only | 2 | only about 50 approved hard items |
+| Math drill bank | about 22 | but every item is a template variant, so forms repeat patterns |
+| Math exam-grade candidates | 1 | 96 hand-written items (37 easy, 40 medium, 19 hard) |
+
+So the next gains come from reviewing the hard R&W drafts and writing more hand-made Math. An AI reviewer rated most hand-written "hard" Math items as medium; difficulty bands should be recalibrated from real student responses once the learning loop has data.
