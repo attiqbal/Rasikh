@@ -63,8 +63,9 @@ Logs: `/tmp/examutor-dev/api.log` and `/tmp/examutor-dev/web.log`.
 
 ## What `scripts/dev.sh` turns on
 
-For this private dev database only, it serves draft questions, turns on the AI tutor (offline
-stub provider, no API key) and opens study plans. It also tells the API to accept requests from
+For this private dev database only, it serves draft questions, turns on the tutor (the built-in
+tutor, no AI and no API key; set `EXAMUTOR_AI_PROVIDER=anthropic` and `EXAMUTOR_AI_API_KEY` to try
+the AI) and opens study plans. It also tells the API to accept requests from
 the codespace's forwarded address (the address pattern is honoured only in development). Override
 any of these by exporting the variable first, for example
 `EXAMUTOR_AI_TUTOR_ACCESS=off scripts/dev.sh restart`. Never copy these settings to a real

@@ -148,6 +148,7 @@ export default function LessonPlayer({ params }: { params: Promise<{ id: string;
         block={index}
         available={lesson.ask.available}
         reason={lesson.ask.reason}
+        ai={lesson.ask.ai ?? false}
       />
       <div className="sticky bottom-[4.75rem] z-10 md:bottom-0 -mx-4 bg-background/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6">
         <Button className="w-full" onClick={advance} disabled={!ready}>

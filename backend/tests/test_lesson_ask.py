@@ -22,8 +22,7 @@ from tests.test_tutor import Scripted, gateway
 STUDENT = uuid4()
 CTX = LessonContext(
     ref="LESSON-X", title="Linear equations", notes="Do the same to both sides.",
-    current="Worked example: 4 + 3m = 22. Subtract 4, divide by 3. Answer: 6 miles.",
-    fallback="Reread this section.")
+    current="Worked example: 4 + 3m = 22. Subtract 4, divide by 3. Answer: 6 miles.")
 
 
 def test_a_lesson_question_is_served_from_the_notes_and_recorded(session: Session) -> None:
@@ -47,7 +46,7 @@ def test_the_model_only_sees_the_lesson_notes_and_the_fenced_message(session: Se
 def test_a_stated_value_not_in_the_lesson_falls_back(session: Session) -> None:
     bad = gateway(session, Scripted({"reply": "It is 99.", "stated_answer": "99"}))
     out = bad.ask_lesson(STUDENT, CTX, "What is the answer?")
-    assert (out.outcome, out.text) == ("fell_back", CTX.fallback)
+    assert (out.outcome, out.source) == ("fell_back", "stored") and "99" not in out.text
     ok = gateway(session, Scripted({"reply": "It is 6 miles.", "stated_answer": "6 miles"}))
     assert ok.ask_lesson(STUDENT, CTX, "What is the answer?").outcome == "served"
 
@@ -56,7 +55,7 @@ def test_a_stated_value_not_in_the_lesson_falls_back(session: Session) -> None:
                                       Scripted({"reply": ""})])
 def test_provider_trouble_shows_the_stored_text(session: Session, provider: Scripted) -> None:
     out = gateway(session, provider).ask_lesson(STUDENT, CTX, "Help")
-    assert (out.outcome, out.text) == ("fell_back", CTX.fallback)
+    assert (out.outcome, out.source) == ("fell_back", "stored") and out.text
 
 
 def test_harm_cap_and_empty_messages(session: Session) -> None:
@@ -80,7 +79,7 @@ def test_a_checkpoint_contributes_no_notes() -> None:
 
 def _open(client: TestClient, mail: FakeEmailSender, tutor_consent: bool = True,
           access: str = "all") -> tuple[str, str, dict[str, str]]:
-    settings = Settings(ai_tutor_access=access, serve_unreviewed_items=True)
+    settings = Settings(ai_tutor_access=access, ai_provider="stub", serve_unreviewed_items=True)
     app.dependency_overrides[get_settings] = lambda: settings
     sid, csrf = consented_student(client, mail)
     if tutor_consent:
@@ -102,7 +101,7 @@ def test_asking_in_a_lesson_works_and_is_recorded(
 ) -> None:
     sid, lid, csrf = _open(client, mail)
     detail = client.get(f"/api/v1/students/{sid}/lessons/{lid}").json()
-    assert detail["ask"] == {"available": True, "reason": None}
+    assert detail["ask"] == {"available": True, "reason": None, "ai": True}
     r = post_ask(client, sid, lid, csrf)
     assert r.status_code == 200 and r.json()["outcome"] == "served"  # type: ignore[attr-defined]
     assert r.json()["prompt_version"] == "lesson-ask-v1"  # type: ignore[attr-defined]
@@ -112,17 +111,33 @@ def test_asking_in_a_lesson_works_and_is_recorded(
     assert len(session.scalars(select(TutorInteraction)).all()) == 1
 
 
-def test_lesson_ask_needs_consent_and_the_add_on(
+def test_without_ai_consent_or_add_on_the_built_in_tutor_answers(
     client: TestClient, mail: FakeEmailSender
 ) -> None:
     sid, lid, csrf = _open(client, mail, tutor_consent=False)
-    assert post_ask(client, sid, lid, csrf).status_code == 403  # type: ignore[attr-defined]
+    r = post_ask(client, sid, lid, csrf)
+    assert r.status_code == 200 and r.json()["source"] == "builtin"  # type: ignore[attr-defined]
     detail = client.get(f"/api/v1/students/{sid}/lessons/{lid}").json()
-    assert detail["ask"]["available"] is False and detail["ask"]["reason"]
-    off = Settings(ai_tutor_access="off", serve_unreviewed_items=True)
+    assert detail["ask"] == {"available": True, "reason": None, "ai": False}
+    off = Settings(ai_tutor_access="off", ai_provider="stub", serve_unreviewed_items=True)
     app.dependency_overrides[get_settings] = lambda: off
     client.put(f"/api/v1/students/{sid}/consents/ai_tutor", json={"granted": True}, headers=csrf)
-    assert post_ask(client, sid, lid, csrf, key="lesson-ask-two").status_code == 403  # type: ignore[attr-defined]
+    r = post_ask(client, sid, lid, csrf, key="lesson-ask-two")
+    assert r.json()["source"] == "builtin"  # type: ignore[attr-defined]
+    default = Settings(ai_tutor_access="all", serve_unreviewed_items=True)  # no provider set
+    app.dependency_overrides[get_settings] = lambda: default
+    r = post_ask(client, sid, lid, csrf, key="lesson-ask-three")
+    assert r.json()["source"] == "builtin"  # type: ignore[attr-defined]
+
+
+def test_the_built_in_lesson_tutor_quotes_the_matching_notes(session: Session) -> None:
+    out = gateway(session, None).ask_lesson(STUDENT, CTX, "Why do we divide by 3?")
+    assert (out.outcome, out.source) == ("served", "builtin")
+    assert "Subtract 4, divide by 3" in out.text and "Linear equations" in out.text
+    row = session.scalars(select(TutorInteraction)).one()
+    assert row.student_message is None and row.context_ref == "LESSON-X"
+    unrelated = gateway(session, None).ask_lesson(STUDENT, CTX, "What about photosynthesis?")
+    assert "does not mention that directly" in unrelated.text
 
 
 def test_lesson_ask_is_off_during_a_mock(

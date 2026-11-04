@@ -226,7 +226,7 @@ export type Video = {
 export type LessonList = { lessons: LessonListItem[]; orientation: Video[] };
 export type Lesson = LessonSummary & {
   blocks: LessonBlock[];
-  ask: { available: boolean; reason: string | null };
+  ask: { available: boolean; reason: string | null; ai?: boolean };
   videos: Video[];
 };
 
