@@ -13,6 +13,9 @@ const securityHeaders = [
 
 export default {
   poweredByHeader: false,
+  // The server image (deploy/web.Dockerfile) sets EXAMUTOR_STANDALONE=1 to get a small
+  // self-contained server. Local dev, CI and the browser checks keep the normal `next start` build.
+  ...(process.env.EXAMUTOR_STANDALONE === "1" ? { output: "standalone" } : {}),
   // `next dev` inside a GitHub codespace is reached through its forwarded *.app.github.dev address.
   allowedDevOrigins: ["*.app.github.dev"],
   async headers() {

@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Build and (re)start Examutor from the code in this checkout. Run as root:
+#   sudo deploy/deploy.sh            pull the latest main, build, restart, import questions
+#   sudo deploy/deploy.sh --no-pull  deploy what is checked out now
+# Database migrations run automatically when the API starts. A backup is taken first.
+source "$(dirname "$0")/lib.sh"
+need_root; need_env
+grep -q . access/users.caddy 2>/dev/null || die "Nobody is allowed in yet. Run: sudo deploy/people.sh add"
+
+if [ "${1:-}" != "--no-pull" ]; then
+  say "Fetching the latest code"
+  git -C "$REPO_DIR" pull --ff-only
+fi
+echo "Deploying $(git -C "$REPO_DIR" log -1 --format='%h %s')"
+
+if dc ps --status running postgres 2>/dev/null | grep -q postgres; then
+  say "Backup before deploying"
+  bash "$DEPLOY_DIR/backup.sh"
+fi
+
+say "Building (a few minutes on a 1-core server)"
+dc build --pull
+
+say "Starting"
+dc up -d --remove-orphans --wait --wait-timeout 300 || {
+  dc ps; dc logs --tail 60 api web caddy; die "Something did not start; logs above."; }
+
+say "Importing the question bank (idempotent)"
+dc exec -T api python -m app.modules.question_bank.importer
+
+docker image prune -f >/dev/null
+say "Live at https://$(env_value EXAMUTOR_DOMAIN)"
+dc ps

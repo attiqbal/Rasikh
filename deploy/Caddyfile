@@ -1,0 +1,43 @@
+# Examutor, locked private server.
+#
+# Everything (pages, API, even robots.txt) sits behind one browser password prompt. Each approved
+# person has their own line in deploy/access/users.caddy (made with deploy/people.sh), so access can be removed
+# per person. Nobody without a line there sees anything, and search engines see only a 401.
+#
+# Caddy gets and renews the HTTPS certificate for EXAMUTOR_DOMAIN by itself.
+{
+	email {$ACME_EMAIL}
+}
+
+{$EXAMUTOR_DOMAIN} {
+	encode zstd gzip
+
+	header {
+		X-Robots-Tag "noindex, nofollow, noarchive, nosnippet"
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+
+	basic_auth {
+		import /etc/caddy/access/users.caddy
+	}
+
+	# The browser calls /api/v1/... on this same address; send those straight to the API.
+	# The password-prompt header is dropped so it never reaches the app or its logs.
+	handle /api/v1/* {
+		reverse_proxy api:8000 {
+			header_up -Authorization
+		}
+	}
+
+	handle {
+		reverse_proxy web:3000 {
+			header_up -Authorization
+		}
+	}
+
+	log {
+		output stdout
+		format console
+	}
+}

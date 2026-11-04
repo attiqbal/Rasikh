@@ -1,0 +1,12 @@
+# Only what the API image needs. (The repo-root .dockerignore belongs to the dev container.)
+*
+!backend/pyproject.toml
+!backend/uv.lock
+!backend/alembic.ini
+!backend/app/
+!backend/migrations/
+!backend/scripts/
+!content/sat/
+**/__pycache__
+**/.mypy_cache
+**/.pytest_cache
