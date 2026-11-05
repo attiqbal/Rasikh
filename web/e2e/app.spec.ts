@@ -217,3 +217,24 @@ test("ask the examiner during a mock", async ({ page }) => {
   await expect(sheet).toBeHidden();
   await expect(page.getByRole("timer")).toBeVisible();
 });
+
+test("sign-up offers two paths and the courses page lists the exams", async ({ page }) => {
+  await page.goto("/sign-up");
+  await expect(page.getByRole("button", { name: /I want to study/ })).toBeVisible();
+  await accessible(page, "sign-up choice");
+  await page.getByRole("button", { name: /parent or guardian/ }).click();
+  await expect(page.getByRole("heading", { name: /parent account/i })).toBeVisible();
+  await page.goto("/sign-up?as=learner");
+  await expect(page.getByLabel("What should we call you?")).toBeVisible();
+  await page.goto("/courses");
+  await expect(page.getByRole("link", { name: /Digital SAT/ }).first()).toBeVisible();
+  await accessible(page, "courses");
+});
+
+test("the family dashboard shows each child's week, skills and plan", async ({ page }) => {
+  await page.goto("/app");
+  await expect(page.getByRole("heading", { name: "Your family" })).toBeVisible();
+  await expect(page.getByText("This week").first()).toBeVisible();
+  await expect(page.getByText("Study plan").first()).toBeVisible();
+  await accessible(page, "family dashboard");
+});
