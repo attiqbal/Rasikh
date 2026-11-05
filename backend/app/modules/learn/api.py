@@ -18,7 +18,7 @@ from app.modules.curriculum import videos
 from app.modules.identity.service import IdentityService, NotFound
 from app.modules.learn import lessons, progress, skills
 from app.modules.learn.flashcards import FlashcardService
-from app.modules.learn.models import LessonProgress
+from app.modules.learn.models import LessonProgress, VideoProgress
 from app.modules.question_bank.service import count_by_skill
 
 router = APIRouter(prefix="/api/v1", tags=["learn"], dependencies=[Depends(check_origin)])
@@ -119,6 +119,20 @@ def _lesson_or_404(lesson_id: str, settings: Settings) -> lessons.Lesson:
     return found
 
 
+def _watched(db: Session, profile_id: UUID) -> dict[str, VideoProgress]:
+    return {p.video_label: p for p in db.scalars(select(VideoProgress).where(
+        VideoProgress.student_profile_id == profile_id))}
+
+
+def _video(v: videos.Video, settings: Settings,
+           watched: dict[str, VideoProgress]) -> dict[str, Any]:
+    """A video as the catalogue shows it, plus this student's watch progress."""
+    row = watched.get(v.label)
+    return {**videos.public(v, settings),
+            "watched": bool(row and row.completed_at),
+            "seconds_watched": row.seconds_watched if row else 0}
+
+
 @router.get("/students/{student_id}/lessons")
 def list_lessons(
     student_id: UUID, who: Me,
@@ -133,6 +147,7 @@ def list_lessons(
     done = {p.lesson_id: p for p in db.scalars(select(LessonProgress).where(
         LessonProgress.student_profile_id == profile.id))}
     counts = count_by_skill(db, settings)
+    watched = _watched(db, profile.id)
     names = {s.skill_id: s for s in skills.catalogue()}
     out = []
     for lesson in lessons.visible(settings):
@@ -145,10 +160,12 @@ def list_lessons(
                     "domain": info.domain if info else None,
                     "questions": counts.get(lesson.skill_id, 0),
                     "videos": len(vids),
-                    "videos_ready": sum(videos.is_ready(settings, v.label) for v in vids)})
+                    "videos_ready": sum(videos.is_ready(settings, v.label) for v in vids),
+                    "videos_watched": sum(bool(watched.get(v.label) and
+                                               watched[v.label].completed_at) for v in vids)})
     return {"lessons": out,
-            "orientation": [videos.public(v, settings) for v in videos.orientation()],
-            "library": {g: [videos.public(v, settings) for v in vs]
+            "orientation": [_video(v, settings, watched) for v in videos.orientation()],
+            "library": {g: [_video(v, settings, watched) for v in vs]
                         for g, vs in videos.library().items()}}
 
 
@@ -169,7 +186,8 @@ def get_lesson(
         LessonProgress.lesson_id == lesson.lesson_id))
     blocked = block_reason(db, identity, settings, profile.id)
     return {**lessons.public(lesson, detail=True),
-            "videos": [videos.public(v, settings) for v in videos.for_skill(lesson.skill_id)],
+            "videos": [_video(v, settings, _watched(db, profile.id))
+                       for v in videos.for_skill(lesson.skill_id)],
             "questions": count_by_skill(db, settings).get(lesson.skill_id, 0),
             "furthest_block": row.furthest_block if row else 0,
             "completed": bool(row and row.completed_at),
@@ -208,3 +226,37 @@ def save_lesson_progress(
         row.completed_at = datetime.now(UTC)
     db.flush()
     return {"furthest_block": row.furthest_block, "completed": row.completed_at is not None}
+
+
+class VideoWatch(BaseModel):
+    seconds: int = Field(ge=0, le=6 * 60 * 60)
+    completed: bool = False
+
+
+@router.put("/students/{student_id}/videos/{label}/progress")
+def save_video_progress(
+    student_id: UUID, label: str, body: VideoWatch, who: Me,
+    identity: Annotated[IdentityService, Depends(get_identity)],
+    db: Annotated[Session, Depends(get_db)],
+) -> dict[str, Any]:
+    """How far a student has watched. Like lesson progress it only moves forward, so a retry or
+    an old tab can never undo it (invariant 6)."""
+    try:
+        profile = identity.owned_profile(who.user, student_id)
+    except NotFound as exc:
+        raise HTTPException(404, "Not found") from exc
+    if not identity.has_consent(profile.id, "guardian_consent"):
+        raise HTTPException(403, "A guardian must confirm consent first.")
+    video = next((v for v in videos.catalogue() if v.label == label), None)
+    if video is None:
+        raise HTTPException(404, "Not found")
+    row = db.scalar(select(VideoProgress).where(
+        VideoProgress.student_profile_id == profile.id, VideoProgress.video_label == label))
+    if row is None:
+        row = VideoProgress(student_profile_id=profile.id, video_label=label, seconds_watched=0)
+        db.add(row)
+    row.seconds_watched = max(row.seconds_watched, min(body.seconds, video.seconds))
+    if body.completed and row.completed_at is None:
+        row.completed_at = datetime.now(UTC)
+    db.flush()
+    return {"seconds_watched": row.seconds_watched, "completed": row.completed_at is not None}
