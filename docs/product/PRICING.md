@@ -93,6 +93,7 @@ Atif decided on 2026-11-05 that the Desmos calculator is a paid extra.
 **What it costs.** Atif's Desmos quote (2026-11-05): **GBP 100 per 1,000 students**, bought as a block in advance. It is not yet confirmed whether that is per month or per year. At full use it is only GBP 0.10 (about USD 0.13) per student. When the app has few students, though, the whole block falls on them: 20 calculator students pay for a block meant for 1,000. After fees and VAT, each USD 3 month of the add-on nets about USD 2 (about GBP 1.55).
 - **If the block is yearly:** about 65 paid calculator months a year cover it, which is roughly 6 students using it all year. Sell it from launch.
 - **If the block is monthly:** about 65 paying calculator students every month are needed. Before that, the add-on loses money. Then the calculator should launch only inside the paid plans and the Plus bundle, and be sold on its own only once about 65 families have it.
+- **Recommended (Atif's idea, 2026-11-05): launch without Desmos** and buy the first block only when about 50 students are on paid plans. Until then every mock and practice set uses a basic on-screen calculator (a handheld calculator is also allowed on the real test). Then switch the graphing calculator on as the USD 3 add-on and in the Plus bundle. This avoids paying for a block that is mostly unused, and the add-on's take-up can be measured from the first day it is on.
 - Either way, only paying members load Desmos at first, so the first block of 1,000 lasts. Once the app regularly passes 1,000 calculator students, the cost per student is so low that the graphing calculator could be included in every plan, or even in free mocks.
 
 **Why the price is low.** Students already get Desmos free at desmos.com, and it is built into Bluebook on test day. What we sell is having it inside our timed mocks and practice, like the real test. A high price would push students to use desmos.com in another tab.
@@ -162,6 +163,6 @@ Run tests one after another (for example, one month at each price) rather than s
 | P6 | Regional prices | Tier A only at launch, tiers B (60%) and C (40%) after first sales |
 | P7 | Scholarships | Free codes through schools and charities, up to 1 in 10 paid plans |
 | P8 | Extra mock pack | Sell it at USD 12 for 3, only if D4 (1 free mock a month) is chosen |
-| P9 | Graphing calculator (Desmos) | USD 3 a month or 5 / 10 / 15 per plan, plus a Plus bundle with the AI tutor at USD 10 a month or 15 / 35 / 59. Quote is GBP 100 per 1,000 students: confirm whether per month or per year, and confirm in writing that we may charge for access. Basic calculator for free members in mocks |
+| P9 | Graphing calculator (Desmos) | Launch without it; switch it on at about 50 paid-plan students. Then USD 3 a month or 5 / 10 / 15 per plan, plus a Plus bundle with the AI tutor at USD 10 a month or 15 / 35 / 59. Quote is GBP 100 per 1,000 students: confirm whether per month or per year, and confirm in writing that we may charge for access. Basic calculator for free members in mocks |
 
 Still open from STUDY_PLANS.md: payment provider (D1), refund terms (D6), and the lawyer review before any public sale.
