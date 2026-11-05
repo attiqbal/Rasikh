@@ -92,7 +92,7 @@ class PlannerService:
         plan = self._plan(plan_id)
         if not self.identity.has_consent(profile_id, "guardian_consent"):
             raise ConsentRequired
-        if not entitlements.has_study_plan(self.settings, student_id, plan_id):
+        if not entitlements.has_study_plan(self.settings, profile_id, plan_id, self.db):
             raise NotEntitled
         start = start or today
         if not today <= start <= date.fromordinal(today.toordinal() + MAX_LEAD_DAYS):

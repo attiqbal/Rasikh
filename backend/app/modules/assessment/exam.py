@@ -279,7 +279,7 @@ class ExamService:
             "label": "Examutor simulation; not an official SAT score",
             # What the student may use; the app only shows it. The built-in calculator is free.
             "features": {"desmos": entitlements.has_desmos(
-                self.settings, attempt.student_profile_id)},
+                self.settings, attempt.student_profile_id, self.db)},
         }
         if attempt.status == "break" and attempt.break_deadline_at:
             out["break_deadline_at"] = attempt.break_deadline_at.isoformat()
