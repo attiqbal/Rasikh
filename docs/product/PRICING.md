@@ -11,6 +11,8 @@ Status: advice for Atif, 2026-11-05. Nothing is charged, built into payments or 
 | **Prep** (3 months) | **USD 99** | USD 69 | 4 months |
 | **Mastery** (6 months) | **USD 159** | USD 109 | 8 months |
 | **AI tutor add-on** | **USD 9 for 1 month**, or for the length of a plan: Sprint +12, Prep +29, Mastery +49 | First month free with a founding plan | Prepaid, never renews by itself; fair use 300 AI replies a month |
+| **Graphing calculator** (Desmos, Atif 2026-11-05: paid) | **USD 3 for 1 month**, or for the length of a plan: Sprint +5, Prep +10, Mastery +15 | | Prepaid, never renews by itself (section 3a) |
+| **Plus bundle** (AI tutor + graphing calculator) | **USD 10 for 1 month**, or Sprint +15, Prep +35, Mastery +59 | First month free with a founding plan | About 10% less than buying both |
 | Extra mock pack (optional, for free members) | USD 12 for 3 mocks with guided debriefs | | 6 months |
 | Second and later child | 30% off any plan and the AI add-on | Stacks with founding price | Same family account |
 | Second try (same student, same package) | 50% off | | As STUDY_PLANS.md section 7 |
@@ -78,6 +80,24 @@ So with only a daily cap, a heavy student on Opus costs more than the USD 9 they
 
 At the founding prices the plans still keep about 85%. At the 40% regional tier, Sprint (USD 15.60) still keeps about 85%, but Paddle's fixed USD 0.50 grows quickly as a share below that, which is one reason tier C stops at 40%. The real cost not in the table is **people time**: content review, support emails and refunds. That, plus about USD 100 a month of fixed costs, is what the margin pays for. Two Prep sales a month cover the fixed costs.
 
+## 3a. Graphing calculator (Desmos)
+
+Atif decided on 2026-11-05 that the Desmos calculator is a paid extra.
+
+**What Desmos's terms say** (Desmos Studio API Terms of Service, version 1.0, updated 2025-07-11, [github.com/desmosinc/policies/blob/main/api-terms.md](https://github.com/desmosinc/policies/blob/main/api-terms.md), read 2026-11-05):
+- Any use that end users reach in production counts as commercial use and needs the paid **Commercial Tier**, by a self-service plan or a signed Commercial Addendum (sections 2(a), 3(a)). The free Trial Tier covers only personal non-commercial use or a 90-day internal test.
+- Fees are paid **in advance** and cannot be cancelled or refunded (3(b)). So this is a fixed cost we pay whether or not students buy the add-on.
+- We may not use the Desmos name or logo in marketing without Desmos's written consent (6(b)), and Desmos branding inside the calculator must stay visible (5(b)(iii)). So the pricing page says **"graphing calculator"**, not "Desmos", until consent is given.
+- The terms do not say whether we may charge users for access to the calculator. Confirm this in the Commercial Addendum before selling it (**LAWYER**).
+
+**What it costs.** Desmos's commercial price list could not be read from here on 2026-11-05: the help page "API Plans for Commercial Use" did not load. Atif should get the price from his Desmos account (desmos.com/my-api) or by asking Desmos for a quote. Until then, use the break-even rule: after fees and VAT, each USD 3 month nets about USD 2. So a Desmos fee of F dollars a year needs about F / 24 paying student-years, or F / 2 paid months. For example, a USD 1,200 a year fee needs about 50 students on the calculator all year. If the quote is a flat yearly fee and it is more than about USD 1,000, do not sell the calculator on its own: put it only in the Plus bundle and the paid plans.
+
+**Why the price is low.** Students already get Desmos free at desmos.com, and it is built into Bluebook on test day. What we sell is having it inside our timed mocks and practice, like the real test. A high price would push students to use desmos.com in another tab.
+
+**Two things to watch.**
+- A free member's mock should still have a calculator so it stays a fair simulation. Recommendation: free members get a basic on-screen calculator in mocks (or may use a handheld one, which the real test allows), and paid members get the graphing calculator. This keeps "mocks are free" true while Desmos stays paid.
+- If the Commercial Tier costs the same for 1 or 10,000 users, putting the graphing calculator into every paid plan may earn more than selling it alone, because it makes the plans more attractive at no extra cost per student. Test this after launch (section 8).
+
 ## 4. Family and multi-child
 
 - Each child needs their own plan, because a plan is one student's schedule.
@@ -124,7 +144,8 @@ Run tests one after another (for example, one month at each price) rather than s
 5. **Family discount:** how many families add a second child.
 6. **Regional tiers:** sales and refunds per tier once B and C are open; any VPN abuse.
 7. **Completion:** share of plan sessions done per week, by package. Low completion on Mastery would suggest selling it as Prep plus an extension instead.
-8. **Mock pack:** whether free members buy extra mocks, and whether the 1-a-month cap pushes them to a plan or away.
+8. **Graphing calculator:** take-up alone and in the Plus bundle; whether including it in every plan increases plan sales; total add-on income against the Desmos fee.
+9. **Mock pack:** whether free members buy extra mocks, and whether the 1-a-month cap pushes them to a plan or away.
 
 ## 9. Decisions for Atif
 
@@ -138,5 +159,6 @@ Run tests one after another (for example, one month at each price) rather than s
 | P6 | Regional prices | Tier A only at launch, tiers B (60%) and C (40%) after first sales |
 | P7 | Scholarships | Free codes through schools and charities, up to 1 in 10 paid plans |
 | P8 | Extra mock pack | Sell it at USD 12 for 3, only if D4 (1 free mock a month) is chosen |
+| P9 | Graphing calculator (Desmos) | USD 3 a month or 5 / 10 / 15 per plan, plus a Plus bundle with the AI tutor at USD 10 a month or 15 / 35 / 59. First get Desmos's commercial quote and confirm in writing that we may charge for access. Basic calculator for free members in mocks |
 
 Still open from STUDY_PLANS.md: payment provider (D1), refund terms (D6), and the lawyer review before any public sale.
