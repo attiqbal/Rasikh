@@ -44,7 +44,7 @@ and none chosen yet, a tab opens a "which student?" page.
 | Tab | Path | Sub-menu and pages |
 | --- | --- | --- |
 | Today | `/app/s/<id>` | Running mock (resume or end), Daily 10 and streak, today's plan tasks, "work on this next" skill, doors to everything |
-| Learn | `/app/s/<id>/lessons` | Sub-menu: Lessons and videos, Trap guide (`/app/traps`). Lesson `/lessons/LESSON-<skill>` (Lesson and Videos tabs); trap page `/app/traps/<code>` |
+| Learn | `/app/s/<id>/lessons` | Sub-menu: Lessons and videos, Trap guide (`/app/traps`). Lesson `/lessons/LESSON-<skill>` (Lesson and Videos tabs, `#video-<label>` opens one video); watch page `/watch/<label>` for Start here, basics, test-day and library videos; trap page `/app/traps/<code>`. Learn, lesson, watch, Practice and Skill map pages carry the learning-path tracker (docs/product/LEARNING_PATH.md) |
 | Practice | `/app/s/<id>/practice` | Sub-menu: Start (quick set + next skill), Skill map, Flashcards, My traps, Spot the trap. Running set `/app/practice/<set>` |
 | Mock | `/app/s/<id>/mock` | Running mock, start mock or practice mode, test layout, before-you-start tips. Exam `/app/exam/<id>`, results `/app/exam/<id>/report` |
 | Plan | `/app/s/<id>/plan` | Choose a plan, or today's tasks and catch-up |

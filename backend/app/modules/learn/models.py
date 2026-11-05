@@ -69,6 +69,24 @@ class LessonProgress(Base):
     )
 
 
+class VideoProgress(Base):
+    """How much of a lecture video a student has watched. Only ever moves forward."""
+
+    __tablename__ = "learn_video_progress"
+    __table_args__ = (UniqueConstraint("student_profile_id", "video_label"),)
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    student_profile_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("identity_student_profiles.id", ondelete="CASCADE"), index=True
+    )
+    video_label: Mapped[str] = mapped_column(String(64))
+    seconds_watched: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+
+
 class TrapRound(Base):
     """One round of Spot the trap: answer an item, then name the trap behind each wrong option.
 

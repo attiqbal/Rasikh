@@ -108,7 +108,7 @@ export type PracticeItem = {
   hint_level_used?: number;
   feedback?: Feedback;
 };
-export type PracticeSet = { id: string; status: string; items: PracticeItem[] };
+export type PracticeSet = { id: string; status: string; items: PracticeItem[]; selection?: Record<string, unknown> };
 
 export type ExamQuestion = {
   position: number;
@@ -218,6 +218,7 @@ export type LessonListItem = LessonSummary & {
   domain: string | null;
   videos: number;
   videos_ready: number;
+  videos_watched?: number;
 };
 // A lecture video. "coming" until the video files are hosted; then src and captions are set.
 export type Video = {
@@ -232,6 +233,9 @@ export type Video = {
   src: string | null;
   captions: string | null;
   exercise: { exercise_id: string; purpose: string; questions: number } | null;
+  /** This student's progress: set once the video has been played to the end. */
+  watched?: boolean;
+  seconds_watched?: number;
 };
 export type VideoLibrary = Record<"test_day" | "basics" | "trap" | "app" | "promo", Video[]>;
 export type LessonList = { lessons: LessonListItem[]; orientation: Video[]; library: VideoLibrary };

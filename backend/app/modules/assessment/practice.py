@@ -51,7 +51,11 @@ class PracticeService:
 
     def create_set(self, user: User, student_id: UUID, selection: qb.Selection,
                    count: int, daily: date | None = None,
-                   exercise_id: str | None = None) -> PracticeSet:
+                   exercise_id: str | None = None,
+                   mix: list[tuple[qb.Selection, int]] | None = None,
+                   unit: dict[str, str] | None = None) -> PracticeSet:
+        """A new set. With `mix`, questions are drawn per (selection, count) and interleaved,
+        which is how a unit check covers every skill of a learning-path unit."""
         profile = self.identity.owned_profile(user, student_id)
         if not self.identity.has_consent(profile.id, "guardian_consent"):
             raise ConsentRequired
@@ -62,7 +66,15 @@ class PracticeService:
             .join(PracticeSet, PracticeSet.id == PracticeItem.practice_set_id)
             .where(PracticeSet.student_profile_id == profile.id)
         ))
-        versions = qb.pick_for_practice(self.db, self.settings, selection, count, seen, self.rng)
+        if mix:
+            versions: list[Any] = []
+            for sel, n in mix:
+                taken = seen | {v.id for v in versions}
+                versions += qb.pick_for_practice(self.db, self.settings, sel, n, taken, self.rng)
+            self.rng.shuffle(versions)
+        else:
+            versions = qb.pick_for_practice(self.db, self.settings, selection, count, seen,
+                                            self.rng)
         if not versions:
             raise NoQuestions
         pset = PracticeSet(student_profile_id=profile.id, selection={
@@ -71,6 +83,7 @@ class PracticeService:
             **({"difficulty": [selection.difficulty_min, selection.difficulty_max]}
                if selection.difficulty_min or selection.difficulty_max else {}),
             **({"exercise_id": exercise_id} if exercise_id else {}),
+            **(unit or {}),
             **({"daily": daily.isoformat()} if daily else {})})
         self.db.add(pset)
         self.db.flush()

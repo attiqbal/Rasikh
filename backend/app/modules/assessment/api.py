@@ -14,7 +14,7 @@ from app.api.deps import Principal, check_origin, current_principal, get_db, get
 from app.config import Settings, get_settings
 from app.core import idempotency
 from app.modules.assessment import practice as pr
-from app.modules.curriculum import videos
+from app.modules.curriculum import learning_path, videos
 from app.modules.identity.service import IdentityService, NotFound
 from app.modules.question_bank.service import Selection
 
@@ -43,6 +43,9 @@ class NewSet(BaseModel):
     # number of questions and difficulty band from the committed exercise file; the other fields
     # are ignored.
     exercise_id: str | None = Field(default=None, max_length=64)
+    # A unit check from the learning path: the server picks the skills and the number of
+    # questions per skill (learning_path.unit_check_plan).
+    unit_id: str | None = Field(default=None, max_length=16)
 
 
 class AnswerIn(BaseModel):
@@ -67,6 +70,16 @@ def create_set(
                 Selection(skill_id=ex.skill_id, difficulty_min=ex.difficulty_min,
                           difficulty_max=ex.difficulty_max),
                 ex.questions, exercise_id=ex.exercise_id)
+        elif body.unit_id:
+            u = learning_path.unit(body.unit_id)
+            plan = learning_path.unit_check_plan(u) if u else []
+            if u is None or not plan:
+                raise NotFound
+            pset = practice.create_set(
+                who.user, student_id, Selection(), sum(n for _, n in plan),
+                mix=[(Selection(skill_id=s), n) for s, n in plan],
+                unit={"unit_id": u.unit_id, "unit_check": learning_path.UNIT_CHECK_VERSION,
+                      "path_version": learning_path.version()})
         else:
             pset = practice.create_set(who.user, student_id,
                                        Selection(body.section, body.domain, body.skill_id),

@@ -1,10 +1,11 @@
 "use client";
 
 import { use, useEffect, useState, type ReactNode } from "react";
-import { Check, Crosshair, Layers, ShieldAlert } from "lucide-react";
+import { Check, ClipboardCheck, Crosshair, Layers, ShieldAlert } from "lucide-react";
 import { ApiError, get, newKey, post, type PracticeSet, type SkillMap, type SkillRow } from "@/lib/api";
 import { PageTitle } from "@/components/app-nav";
 import { Button, Card, ErrorNote } from "@/components/ui";
+import { LearnFrame, Meter, useLearnData, useUnitCheck } from "@/components/learn-tracker";
 
 const SECTIONS = [
   { value: "", label: "Mixed" },
@@ -22,6 +23,8 @@ export default function PracticeHub({ params }: { params: Promise<{ id: string }
   const [busy, setBusy] = useState(false);
   const [focus, setFocus] = useState<SkillRow | null>(null);
   const [due, setDue] = useState<number | null>(null);
+  const path = useLearnData(id);
+  const unitCheck = useUnitCheck(id);
 
   useEffect(() => {
     get<SkillMap>(`/students/${id}/skills`)
@@ -49,6 +52,7 @@ export default function PracticeHub({ params }: { params: Promise<{ id: string }
   }
 
   return (
+    <LearnFrame studentId={id} view={path.view}>
     <div className="flex flex-col gap-5">
       <PageTitle title="Practice">
         Short sets with an explanation after each answer. Every miss becomes a flashcard.
@@ -102,7 +106,40 @@ export default function PracticeHub({ params }: { params: Promise<{ id: string }
         <Door href={`/app/s/${id}/traps`} icon={<ShieldAlert />} title="My traps" body="The tricky answers that catch you most, and the check for each." />
         <Door href={`/app/s/${id}/spot`} icon={<Crosshair />} title="Spot the trap" body="A quick game: find the answer built to fool you." />
       </ul>
+      <section aria-labelledby="unit-checks" className="flex flex-col gap-3">
+        <h2 id="unit-checks" className="font-display text-3xl">Unit checks</h2>
+        <p className="text-sm text-muted-foreground">
+          A mixed set across one unit of your learning path. Take one after the unit's lessons to see what has stuck.
+        </p>
+        <ErrorNote message={unitCheck.error} />
+        {path.view.subjects.filter((s) => s.units.some((u) => u.check)).map((s) => (
+          <div key={s.id} className="flex flex-col gap-2">
+            <p className="eyebrow text-primary">{s.name}</p>
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {s.units.filter((u) => u.check).map((u) => (
+                <li key={u.id}>
+                  <button
+                    onClick={() => unitCheck.start(u.id)}
+                    disabled={unitCheck.busy !== null}
+                    className="flex h-full min-h-16 w-full items-center gap-3 rounded-[var(--radius-md)] bg-card px-4 py-3 text-left ring-2 ring-transparent hover:ring-primary disabled:opacity-50"
+                  >
+                    <ClipboardCheck aria-hidden className="size-6 shrink-0 text-primary" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-semibold text-heading">{unitCheck.busy === u.id ? "Starting…" : u.title}</span>
+                      <span className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
+                        <Meter value={u.done} max={u.total} label={`${u.title} lessons done`} className="w-16" />
+                        {u.done}/{u.total} learnt · {u.check} questions
+                      </span>
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
     </div>
+    </LearnFrame>
   );
 }
 
