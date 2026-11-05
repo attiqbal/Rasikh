@@ -12,7 +12,7 @@ Status: advice for Atif, 2026-11-05. Nothing is charged, built into payments or 
 | **Mastery** (6 months) | **USD 159** | USD 109 | 8 months |
 | **AI tutor add-on** | **USD 9 for 1 month**, or for the length of a plan: Sprint +12, Prep +29, Mastery +49 | First month free with a founding plan | Prepaid, never renews by itself; fair use 300 AI replies a month |
 | **Graphing calculator** (Desmos, Atif 2026-11-05: paid) | **USD 3 for 1 month**, or for the length of a plan: Sprint +5, Prep +10, Mastery +15 | | Prepaid, never renews by itself (section 3a) |
-| **Plus bundle** (AI tutor + graphing calculator) | **USD 10 for 1 month**, or Sprint +15, Prep +35, Mastery +59 | First month free with a founding plan | About 10% less than buying both |
+| **Plus bundle** (AI tutor + graphing calculator) | **USD 10 for 1 month**, or Sprint +15, Prep +35, Mastery +59 | First month free with a founding plan | 8 to 17% less than buying both |
 | Extra mock pack (optional, for free members) | USD 12 for 3 mocks with guided debriefs | | 6 months |
 | Second and later child | 30% off any plan and the AI add-on | Stacks with founding price | Same family account |
 | Second try (same student, same package) | 50% off | | As STUDY_PLANS.md section 7 |
