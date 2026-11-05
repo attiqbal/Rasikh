@@ -1,0 +1,580 @@
+{
+  "note": "Skill playbooks for the built-in tutor: a three-step hint ladder, the method, a speed tip and a self-check per skill. Skill-level only, so they never contain an item's answer. Draft until reviewed; a change after approval bumps the entry's version.",
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any College Board material or any other publisher's text.",
+  "playbooks": [
+    {
+      "skill_id": "RW-IAI-01",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "The main idea covers the whole text; a detail is just one part of it.",
+      "hints": [
+        "Before looking at the choices, sum up the whole text in about ten words of your own.",
+        "Check each choice against your summary. Does it cover the whole text, or only one sentence of it?",
+        "Cross out choices that are too narrow (one detail), too broad (bigger than the text) or never said. Compare what is left with your summary."
+      ],
+      "method": [
+        "Read the question first so you know if it wants the main idea or a detail.",
+        "Sum up the text in your own words before reading the choices.",
+        "For a detail, find the exact sentence that answers it.",
+        "Cross out choices that are too narrow, too broad or not in the text.",
+        "Pick the choice closest to your own summary."
+      ],
+      "fast_tip": "The first and last sentences usually carry the main point. Read them twice, the middle once.",
+      "self_check": "Could the author agree that your choice sums up the whole text, not just one part?"
+    },
+    {
+      "skill_id": "RW-IAI-02",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "The right evidence matches every part of the claim, not just its topic.",
+      "hints": [
+        "Find the claim in the question. Which words in it are the ones that need proof?",
+        "Split the claim into its parts. A choice has to back up each part, not just mention the topic.",
+        "Check the question's verb: support, weaken or illustrate. Then test each choice against every part of the claim and drop any that only share the topic."
+      ],
+      "method": [
+        "Underline the claim the question is about.",
+        "Split the claim into its key parts.",
+        "Check the verb: support, weaken or illustrate.",
+        "Keep only a choice that matches every part, in the right direction."
+      ],
+      "fast_tip": "Read the claim, then scan the choices for the one that repeats its key idea in different words.",
+      "self_check": "If the claim were false, would your choice still make sense? If yes, it is not strong evidence."
+    },
+    {
+      "skill_id": "RW-IAI-03",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "A data choice must be true to the table or graph and must finish the claim in the text.",
+      "hints": [
+        "What claim is the text making? Find the sentence the blank has to finish.",
+        "Read the title, labels and units of the table or graph before checking any numbers.",
+        "For each choice, check two things: is it true in the data, and does it support the claim? A choice can be true and still miss the claim."
+      ],
+      "method": [
+        "Read the text's claim first.",
+        "Read the title, labels and units.",
+        "Check every comparison in a choice against the data, including its direction.",
+        "Keep only a choice that is both accurate and on the claim."
+      ],
+      "fast_tip": "Start from the claim, not the data. Then only look up the numbers the choices mention.",
+      "self_check": "Is every number and comparison in your choice really in the data, pointing the right way?"
+    },
+    {
+      "skill_id": "RW-IAI-04",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "The best inference must be true from the text alone, with no outside facts added.",
+      "hints": [
+        "What do the sentences before the blank set up? Look for words like however, only, unless or because.",
+        "Say what must follow from the text in your own words, before reading the choices.",
+        "Drop any choice that adds a new fact, uses extreme words like always or never, or only might be true. Keep the one that must be true."
+      ],
+      "method": [
+        "Read the whole text and mark the logic words.",
+        "Predict the conclusion in your own words.",
+        "Cross out choices that add outside facts or go too far.",
+        "Pick the choice that must be true, not one that might be."
+      ],
+      "fast_tip": "The last sentence before the blank usually holds the key. Read it carefully, then predict.",
+      "self_check": "Can you point to the words in the text that force your choice to be true?"
+    },
+    {
+      "skill_id": "RW-CAS-01",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Pick the word that fits the meaning and the strength of the sentence, using clues nearby.",
+      "hints": [
+        "Cover the choices. What simple word would you put in the blank yourself?",
+        "Look near the blank for a clue: a contrast word (but, although), a cause (because, so) or a phrase that restates the idea.",
+        "Put each choice into the sentence and reread it. Keep the one closest to your own word, with the same strength and tone."
+      ],
+      "method": [
+        "Cover the choices and read the sentence.",
+        "Find the clue words near the blank.",
+        "Predict your own simple word.",
+        "Match each choice to your word, checking strength and tone."
+      ],
+      "fast_tip": "Predict first. It takes three seconds and stops tempting near-miss words from pulling you in.",
+      "self_check": "Read the sentence again with your choice in it. Does it say exactly what the clues demand?"
+    },
+    {
+      "skill_id": "RW-CAS-02",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Purpose questions ask what the writer is doing, so what you are looking for is really a verb.",
+      "hints": [
+        "Is the question about the whole text or about one sentence?",
+        "Tag each sentence with what it does: claim, example, contrast, problem or result.",
+        "Look at the verb at the start of each choice (describes, argues, contrasts). Keep the choice whose verb matches what the text actually does."
+      ],
+      "method": [
+        "Find what the question points at: the whole text or one sentence.",
+        "Tag each sentence with its job.",
+        "Say the purpose with a verb in your own words.",
+        "Match the verb first, then the topic."
+      ],
+      "fast_tip": "Read only the first word or two of each choice first. Wrong verbs knock out most choices fast.",
+      "self_check": "Does your choice name what the text does, not just what it is about?"
+    },
+    {
+      "skill_id": "RW-CAS-03",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Compare the two texts first, then decide how one author would answer the other.",
+      "hints": [
+        "Sum up each text in a few words. What is the main claim of Text 1, and of Text 2?",
+        "Do the two authors agree, disagree, or does one add a condition or detail to the other?",
+        "Check which author is responding to which, and how strongly. Drop choices that reverse the direction or overstate the disagreement."
+      ],
+      "method": [
+        "Sum up Text 1 in a few words.",
+        "Sum up Text 2 in a few words.",
+        "Name the relationship: agree, disagree, qualify or add.",
+        "Check who responds to whom, and match the strength."
+      ],
+      "fast_tip": "Write two tiny summaries in your head before reading the choices. Most traps fall away.",
+      "self_check": "Would the author named in the question really say this, in this strength, about the other text?"
+    },
+    {
+      "skill_id": "RW-EOI-01",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "A transition shows how two ideas link: contrast, cause, addition, example or sequence.",
+      "hints": [
+        "Ignore the choices. Read the sentence before the blank and the one after it.",
+        "How do the two ideas relate? Is it a contrast, a result, an extra point, an example or a next step?",
+        "Find the choices from that family, then check the exact shade of meaning. Reread the two sentences with your pick in the gap."
+      ],
+      "method": [
+        "Read the sentence before and after the blank.",
+        "Name the relationship in one word.",
+        "Keep only choices from that family.",
+        "Test your pick by reading both sentences with it."
+      ],
+      "fast_tip": "Name the relationship before you read any choice. Many choices are there to sound smooth, not to be right.",
+      "self_check": "If you swap your word for 'but', 'so' or 'also', which one would fit? Does your choice mean that?"
+    },
+    {
+      "skill_id": "RW-EOI-02",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Notes questions are about the goal: every choice is true, only one does the job asked.",
+      "hints": [
+        "Read the goal in the question first. Which words say what the sentence must do?",
+        "Underline every part of the goal, for example 'compare two', 'explain to an audience unfamiliar with' or 'emphasize a difference'.",
+        "Check each choice against every part of the goal. Facts from the notes are not enough on their own: the choice must do what the goal says."
+      ],
+      "method": [
+        "Read the goal before the notes.",
+        "Underline every part of the goal.",
+        "Skim the notes only for what the goal needs.",
+        "Pick the choice that meets every part of the goal."
+      ],
+      "fast_tip": "You do not need to read all the notes. Read the goal, then check the choices against it.",
+      "self_check": "Does your choice do every part of the goal, not just repeat true facts from the notes?"
+    },
+    {
+      "skill_id": "RW-SEC-01",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Punctuation shows where one idea ends: check if each side is a complete sentence.",
+      "hints": [
+        "Look at the words on each side of the blank. Could each side stand alone as a complete sentence?",
+        "Two complete sentences need a period, a semicolon, or a comma plus and, but or so. A comma alone cannot join them.",
+        "If only the first part is complete, a colon or a dash can introduce what comes next. If the middle part can be lifted out, it needs a matching pair of commas or dashes."
+      ],
+      "method": [
+        "Find the blank and read what comes before and after it.",
+        "Ask: is each side a complete sentence?",
+        "Two complete sentences: period, semicolon or comma plus a joining word.",
+        "Extra information: a matching pair of commas or dashes.",
+        "Colon: only after a complete sentence."
+      ],
+      "fast_tip": "Cover the punctuation and ask 'complete or not?' for each side. That one test settles most of these.",
+      "self_check": "Read your choice aloud in your head. Does each part it joins follow the rule for that mark?"
+    },
+    {
+      "skill_id": "RW-SEC-02",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Grammar questions test agreement, tense, pronouns and describing phrases that must sit in the right place.",
+      "hints": [
+        "What does the blank need to agree with? Find the subject or the word it refers to.",
+        "Cross out extra phrases between the subject and the verb, and check the tense the rest of the text uses.",
+        "Test each choice: singular or plural, past or present, right pronoun, and is any describing phrase next to the thing it describes?"
+      ],
+      "method": [
+        "Find the word the blank must match.",
+        "Cross out phrases between the subject and the verb.",
+        "Keep the tense the text already uses.",
+        "Check the describing phrase sits next to what it describes."
+      ],
+      "fast_tip": "Most of these hinge on one word. Find the subject first, then every choice is a quick yes or no.",
+      "self_check": "Read the sentence with your choice. Does the verb match its real subject and the text's tense?"
+    },
+    {
+      "skill_id": "MATH-ALG-01",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Undo the operations in reverse order, doing the same thing to both sides.",
+      "hints": [
+        "What is the unknown, and what is being done to it in the equation?",
+        "Undo the operations in reverse order: first the adding or subtracting, then the multiplying or dividing.",
+        "Do the first undo step on both sides and write the new equation. What is left to undo?"
+      ],
+      "method": [
+        "Name the unknown and write the equation.",
+        "Expand any brackets and collect like terms.",
+        "Undo adding or subtracting, then multiplying or dividing.",
+        "Put your answer back into the original equation to check."
+      ],
+      "fast_tip": "Before solving, check what the question asks for. Sometimes it wants 2x or x + 3, not x.",
+      "self_check": "Does your value make the original equation true, and is it the quantity the question asked for?"
+    },
+    {
+      "skill_id": "MATH-ALG-02",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "In ax + by = c, each term is one part of a total, and the two variables trade off.",
+      "hints": [
+        "What do x and y stand for, and what is the total?",
+        "Each term is a rate times an amount. Write one term for each item and set their sum equal to the total.",
+        "Put the value you know into the equation, or set one variable to 0, and solve for the other."
+      ],
+      "method": [
+        "Name what each variable counts.",
+        "Write rate times amount for each part.",
+        "Set the parts equal to the total.",
+        "Plug in what you know and solve, then check."
+      ],
+      "fast_tip": "Check the units of each coefficient. They tell you which variable each number goes with.",
+      "self_check": "Does your pair of values give the right total when you put both back into the equation?"
+    },
+    {
+      "skill_id": "MATH-ALG-03",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "A linear function has a starting value and a constant rate of change.",
+      "hints": [
+        "What changes by the same amount each step, and what is the starting value?",
+        "Find the slope as change in y over change in x, using two points or two rows of the table.",
+        "Write f(x) = mx + b with your slope and starting value, then use it for what the question asks."
+      ],
+      "method": [
+        "Find two points or two rows of the table.",
+        "Slope = change in y over change in x.",
+        "Find the starting value b (the y-value when x is 0).",
+        "Use f(x) = mx + b and say what each number means in context."
+      ],
+      "fast_tip": "Use the two easiest points to read. On a graph, pick points that sit exactly on grid corners.",
+      "self_check": "Does your rule give the right y for a second point you did not use?"
+    },
+    {
+      "skill_id": "MATH-ALG-04",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "The solution of a system is the point that works in both equations at once.",
+      "hints": [
+        "What two facts does the question give? Each one is an equation.",
+        "Would substitution or elimination be quicker here? Look for a variable already alone, or matching coefficients.",
+        "Do the first step: substitute one equation into the other, or add or subtract them to remove one variable. Then solve for what is left."
+      ],
+      "method": [
+        "Write both equations.",
+        "Choose substitution or elimination.",
+        "Remove one variable and solve for the other.",
+        "Put it back to find the second variable, then check both equations."
+      ],
+      "fast_tip": "If the question asks for x + y or a combination, try adding or subtracting the equations straight away.",
+      "self_check": "Does your pair work in both equations, and is it what the question asked for?"
+    },
+    {
+      "skill_id": "MATH-ALG-05",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Solve an inequality like an equation, but flip the sign when you multiply or divide by a negative.",
+      "hints": [
+        "Which words set the direction: at least, at most, more than, no more than?",
+        "Write the inequality, then solve it like an equation, step by step.",
+        "If you multiply or divide both sides by a negative, flip the sign. Then check if the answer must be a whole number."
+      ],
+      "method": [
+        "Translate the words into an inequality sign.",
+        "Solve step by step like an equation.",
+        "Flip the sign when multiplying or dividing by a negative.",
+        "Check whole-number limits and test a value."
+      ],
+      "fast_tip": "Test one easy number from your answer range in the original inequality. It catches flipped signs.",
+      "self_check": "Does a value inside your range really satisfy the original inequality?"
+    },
+    {
+      "skill_id": "MATH-ADV-01",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Equivalent expressions are the same value written differently: expand, factor or simplify.",
+      "hints": [
+        "Which form do the choices use: expanded, factored, or simplified? Aim for that form.",
+        "Expand carefully: every term in the first bracket multiplies every term in the second.",
+        "Collect like terms and simplify the exponents. Then compare with the choices, or plug in a small number like x = 2 to test."
+      ],
+      "method": [
+        "Look at the form of the choices.",
+        "Expand or factor step by step.",
+        "Collect like terms and apply the exponent rules.",
+        "Check by putting a small number in for x."
+      ],
+      "fast_tip": "Plug in x = 2 (or another small value) into the question and the choices. The match is the answer.",
+      "self_check": "Does your expression give the same value as the original for x = 2 and x = 3?"
+    },
+    {
+      "skill_id": "MATH-ADV-02",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Get zero on one side, then factor, use the quadratic formula, or set the expressions equal.",
+      "hints": [
+        "What kind of equation is this: a quadratic, a line meeting a curve, or something else?",
+        "Move everything to one side so it equals 0. For a line and a curve, set the two expressions for y equal.",
+        "Factor or use the quadratic formula. Then check which solution the question wants: both, the sum, or the positive one."
+      ],
+      "method": [
+        "Move everything to one side so it equals 0.",
+        "Factor, or use the quadratic formula.",
+        "Use the discriminant if it asks how many solutions.",
+        "Check which solution the question wants."
+      ],
+      "fast_tip": "If the question asks for the sum or product of solutions, for ax^2 + bx + c = 0 they are -b/a and c/a.",
+      "self_check": "Do your solutions make the original equation true, and is it the one the question asked for?"
+    },
+    {
+      "skill_id": "MATH-ADV-03",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Each form of a nonlinear function shows something: vertex, roots, start value or growth factor.",
+      "hints": [
+        "What feature does the question ask about: a maximum, a root, a start value or a growth rate?",
+        "Which form shows that feature directly? Vertex form shows the vertex, factored form the roots, a·b^t the start and growth factor.",
+        "Rewrite the function in that form, or read the number from it, and say what it means in context."
+      ],
+      "method": [
+        "Name the feature the question asks for.",
+        "Choose the form that shows it.",
+        "Rewrite or read the value from that form.",
+        "Say what the number means, with units."
+      ],
+      "fast_tip": "Graphing the function on the calculator often shows the vertex or roots in seconds.",
+      "self_check": "Does your answer make sense in the context, with the right units and size?"
+    },
+    {
+      "skill_id": "MATH-PSD-01",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Write units on every number and set up a proportion with like units in matching places.",
+      "hints": [
+        "What units does the answer need? Write them down first.",
+        "Write the given rate with its units, and set up a proportion or a chain of conversions.",
+        "Cancel units as you multiply. If the units you are left with match the answer's units, do the arithmetic."
+      ],
+      "method": [
+        "Write the units the answer needs.",
+        "Write every given number with its units.",
+        "Set up the proportion or conversion chain.",
+        "Cancel units and calculate."
+      ],
+      "fast_tip": "Units are your map: line them up so the ones you do not want cancel out.",
+      "self_check": "Are your final units the ones the question asked for, and is the size reasonable?"
+    },
+    {
+      "skill_id": "MATH-PSD-02",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "A percent change is a multiplier: increase by p% means times (1 + p/100).",
+      "hints": [
+        "Is this a percent of a number, a percent change, or finding the original before a change?",
+        "Turn each percent change into a multiplier: up 20% is times 1.2, down 20% is times 0.8.",
+        "Multiply by the multipliers in order. To find the original value, divide by the multiplier instead."
+      ],
+      "method": [
+        "Name the type of percent question.",
+        "Turn each change into a multiplier.",
+        "Multiply in order for successive changes.",
+        "Divide by the multiplier to undo a change."
+      ],
+      "fast_tip": "Use multipliers instead of finding the percent and then adding. It is one step and avoids slips.",
+      "self_check": "Did you divide by the original value for a percent change, not by the new one?"
+    },
+    {
+      "skill_id": "MATH-PSD-03",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "The mean is pulled by outliers; the median stays put. Spread is how far data sits from the center.",
+      "hints": [
+        "Is the question about the center (mean, median) or the spread (range, standard deviation)?",
+        "Order the data, or count positions in the frequency table, before finding the median.",
+        "Think about what an added or removed value does: does it pull the mean, move the median, or widen the spread?"
+      ],
+      "method": [
+        "Name which measure the question asks about.",
+        "Order the data or count positions in the table.",
+        "Calculate, or reason about the effect of a change.",
+        "Remember: outliers pull the mean, not the median."
+      ],
+      "fast_tip": "Many of these need reasoning, not arithmetic. Ask what the change does before calculating anything.",
+      "self_check": "Does your answer match what an outlier or extra value would really do to that measure?"
+    },
+    {
+      "skill_id": "MATH-PSD-04",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "The line of best fit predicts y from x; its slope is the predicted change per unit of x.",
+      "hints": [
+        "What do the axes stand for, with units?",
+        "For a prediction, put the x-value into the model. For slope, say it as 'per 1 unit of x'.",
+        "If it asks about a residual, use actual minus predicted. If it asks about cause, remember a scatterplot shows only association."
+      ],
+      "method": [
+        "Read the axis labels and units.",
+        "Use the model to predict, or read the slope in context.",
+        "Residual = actual - predicted.",
+        "Association is not cause."
+      ],
+      "fast_tip": "Read the slope as a sentence: 'for each extra (x unit), y goes up by about (slope)'.",
+      "self_check": "Does your answer use the right units and talk about prediction, not certainty?"
+    },
+    {
+      "skill_id": "MATH-PSD-05",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Probability = favourable over total. 'Given that' changes the total to that group.",
+      "hints": [
+        "Which group is the question about? Look for 'given that' or 'of those'.",
+        "Name the denominator in words: out of all people, or out of only one group?",
+        "Find the count for the favourable outcome inside that group, then divide by the group's total."
+      ],
+      "method": [
+        "Read for 'given that' or 'of those who'.",
+        "Name the denominator in words.",
+        "Find the favourable count in that group.",
+        "Divide, and simplify if needed."
+      ],
+      "fast_tip": "Say the denominator out loud: 'out of the ___'. That one habit fixes most of these.",
+      "self_check": "Is your denominator the total of the group named after 'given that'?"
+    },
+    {
+      "skill_id": "MATH-PSD-06",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "A random sample estimates a population; the margin of error gives a likely range, not a certainty.",
+      "hints": [
+        "Was the sample random, and from which population?",
+        "An estimate for the population is the sample proportion times the population size.",
+        "Estimate plus or minus the margin of error gives the plausible range. Check what the question claims about that range."
+      ],
+      "method": [
+        "Check the sample was random and who it came from.",
+        "Find the sample proportion or mean.",
+        "Scale up to the population if asked.",
+        "Use estimate ± margin of error for the plausible range."
+      ],
+      "fast_tip": "Words like 'exactly' or 'definitely' in a choice are almost always wrong for margin-of-error questions.",
+      "self_check": "Does your choice talk about a plausible range, for the population the sample came from?"
+    },
+    {
+      "skill_id": "MATH-PSD-07",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Random sampling lets you generalise; random assignment lets you claim cause.",
+      "hints": [
+        "How were the subjects chosen, and how were they put into groups?",
+        "Random sampling means you can apply results to the population sampled. Random assignment means you can claim cause.",
+        "Check what the choice claims: cause or association, and about which group. Drop any that claims more than the design allows."
+      ],
+      "method": [
+        "Find how subjects were chosen.",
+        "Find how they were assigned to groups.",
+        "Decide what the study can show: cause, association, and for whom.",
+        "Pick the choice that claims no more than that."
+      ],
+      "fast_tip": "Two quick questions: randomly chosen? randomly assigned? The answers decide the right choice.",
+      "self_check": "Does your choice claim only what the study design supports?"
+    },
+    {
+      "skill_id": "MATH-GEO-01",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Use the right formula and units; when lengths scale by k, area scales by k^2 and volume by k^3.",
+      "hints": [
+        "Which shape or solid is this, and is the question about area or volume?",
+        "Write the formula from the reference sheet and mark which lengths you know.",
+        "Put in the numbers carefully, or break the shape into simple parts. For scaling, multiply area by k^2 and volume by k^3."
+      ],
+      "method": [
+        "Name the shape and the measure asked for.",
+        "Write the formula.",
+        "Substitute the known lengths.",
+        "Check the units: square for area, cubic for volume."
+      ],
+      "fast_tip": "The reference sheet has the formulas. Spend your time on which lengths go where, not on memorising.",
+      "self_check": "Are the units right (square or cubic), and did you use the radius, not the diameter?"
+    },
+    {
+      "skill_id": "MATH-GEO-02",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "Angles on a line make 180°, a triangle's angles make 180°, and similar triangles share one scale factor.",
+      "hints": [
+        "Mark every angle and length you know on the figure.",
+        "Which rule links them: a straight line, a triangle sum, parallel lines, or similar triangles?",
+        "Use that rule to find one missing value at a time until you reach the one asked for."
+      ],
+      "method": [
+        "Mark what you know on the figure.",
+        "Pick the rule that links them.",
+        "Find one missing value at a time.",
+        "Check the angles sum correctly."
+      ],
+      "fast_tip": "Write each found angle on the figure as you go. The next step often becomes obvious.",
+      "self_check": "Do the angles in each triangle add to 180°, and do matching sides use the same scale factor?"
+    },
+    {
+      "skill_id": "MATH-GEO-03",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "In a right triangle use a^2 + b^2 = c^2 for sides, and SOH CAH TOA for angles.",
+      "hints": [
+        "Is it a right triangle? Which side is the hypotenuse, and which angle are you working from?",
+        "Sides only: use a^2 + b^2 = c^2 or a special triangle. With an angle: label opposite, adjacent and hypotenuse from that angle.",
+        "Pick the ratio that uses the two sides you have or want (sine, cosine or tangent), set it up and solve."
+      ],
+      "method": [
+        "Find the right angle and the hypotenuse.",
+        "Label opposite and adjacent from the given angle.",
+        "Choose Pythagoras, a special triangle or SOH CAH TOA.",
+        "Solve, then check the hypotenuse is the longest side."
+      ],
+      "fast_tip": "Look for 3-4-5, 5-12-13 or their multiples first. They save the whole calculation.",
+      "self_check": "Is the hypotenuse the longest side, and did you use the sides from the right angle's point of view?"
+    },
+    {
+      "skill_id": "MATH-GEO-04",
+      "version": 1,
+      "status": "draft",
+      "big_idea": "A circle question uses the center and radius: (x - h)^2 + (y - k)^2 = r^2, and arcs are a fraction of the whole.",
+      "hints": [
+        "Do you need the center, the radius, an arc length or a sector area?",
+        "For an equation, complete the square to get (x - h)^2 + (y - k)^2 = r^2. For an arc or sector, find what fraction of 360° the angle is.",
+        "Read h, k and r carefully (watch the signs), or multiply the fraction by the full circumference or area."
+      ],
+      "method": [
+        "Name what the question asks for.",
+        "Rewrite the equation in center-radius form if needed.",
+        "For arcs and sectors, use angle over 360° times the whole.",
+        "Check signs and whether it asks for r or r^2."
+      ],
+      "fast_tip": "(y + 2)^2 means the center's y-value is -2. Reading the sign is the whole trick on many of these.",
+      "self_check": "Did you use the radius, not r^2, and the right sign for the center?"
+    }
+  ]
+}

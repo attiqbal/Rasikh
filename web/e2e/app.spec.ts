@@ -67,6 +67,24 @@ test("practise a question, answer it and see the explanation", async ({ page }) 
   await accessible(page, "practice feedback");
 });
 
+test("hints before answering, then the tutor coaches step by step", async ({ page }) => {
+  const student = await openStudent(page);
+  await page.goto(`${student}/skills`);
+  await page.getByRole("button", { name: /Boundaries.*Practise/ }).click();
+  await page.waitForURL("**/app/practice/**");
+  // Reading questions have no hints of their own: the skill's written ladder answers instead.
+  await page.getByRole("button", { name: "Stuck? Get a hint" }).click();
+  const tutor = page.getByRole("region", { name: "Tutor" });
+  await expect(tutor.getByText("Hint 1 of 3")).toBeVisible();
+  await accessible(page, "hints");
+  await answerQuestion(page);
+  await page.getByRole("button", { name: "Ask tutor" }).click();
+  await tutor.getByRole("button", { name: "Walk me through it" }).click();
+  await expect(tutor.getByText(/^Step 1 of \d+:/)).toBeVisible();
+  await expect(tutor.getByRole("link", { name: "Open the lesson" })).toBeVisible();
+  await accessible(page, "tutor walkthrough");
+});
+
 test("a data table shows as a table, not as raw text", async ({ page }) => {
   const student = await openStudent(page);
   await page.goto(`${student}/skills`);
