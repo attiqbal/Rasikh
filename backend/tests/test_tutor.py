@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 
 from app.config import Settings, get_settings
 from app.core.email import FakeEmailSender
+from app.modules.ai_gateway.builtin import PERSONAL_REPLY
 from app.modules.ai_gateway.models import TutorInteraction
 from app.modules.ai_gateway.provider import (
     ProviderError,
@@ -61,9 +62,9 @@ def gateway(session: Session, provider: object, cap: int = 30,
 
 def test_a_hint_is_served_and_recorded_with_versions(session: Session) -> None:
     reply = gateway(session, StubProvider()).ask(STUDENT, None, CTX, "hint", 1)
-    assert (reply.outcome, reply.source, reply.prompt_version) == ("served", "ai", "tutor-v1")
+    assert (reply.outcome, reply.source, reply.prompt_version) == ("served", "ai", "tutor-v2")
     row = session.scalars(select(TutorInteraction)).one()
-    assert row.prompt_version == "tutor-v1" and row.model == "test-model"
+    assert row.prompt_version == "tutor-v2" and row.model == "test-model"
     assert row.expires_at - row.created_at <= timedelta(days=90, seconds=5)
 
 
@@ -83,7 +84,7 @@ def test_a_wrong_stated_answer_falls_back_to_the_stored_explanation(session: Ses
     spy = Scripted({"reply": "It is C because it is biggest.", "stated_answer": "C"})
     reply = gateway(session, spy).ask(STUDENT, None, CTX, "explain", 0)
     assert (reply.outcome, reply.source) == ("fell_back", "stored")
-    assert CTX.explanation in reply.text and "It is C because" not in reply.text
+    assert 'The answer is B ("7")' in reply.text and "It is C because" not in reply.text
     assert session.scalars(select(TutorInteraction)).one().fallback_reason == (
         "stated_answer_mismatch")
 
@@ -102,16 +103,18 @@ def test_a_hint_that_gives_the_answer_is_replaced(session: Session, leak: str) -
 def test_any_provider_trouble_falls_back_to_stored_text(session: Session,
                                                         provider: Scripted) -> None:
     reply = gateway(session, provider).ask(STUDENT, None, CTX, "explain", 0)
-    assert reply.outcome == "fell_back" and CTX.explanation in reply.text
+    assert reply.outcome == "fell_back" and 'The answer is B ("7")' in reply.text
+    assert reply.suggestions  # the fallback still offers the next taps
 
 
-def test_personal_data_is_masked_before_the_provider_and_the_log(session: Session) -> None:
+def test_personal_details_never_reach_the_provider_or_the_log(session: Session) -> None:
     spy = Scripted({"reply": "Ok.", "stated_answer": None})
-    gateway(session, spy).ask(STUDENT, None, CTX, "hint", 1,
-                              "email me at kid@example.com or call 555 123 4567")
-    assert "kid@example.com" not in spy.calls[0].user and "4567" not in spy.calls[0].user
+    reply = gateway(session, spy).ask(STUDENT, None, CTX, "explain", 0,
+                                      "email me at kid@example.com or call 555 123 4567")
+    assert not spy.calls and reply.text == PERSONAL_REPLY
     row = session.scalars(select(TutorInteraction)).one()
     assert "@" not in (row.student_message or "") and "4567" not in (row.student_message or "")
+    assert mask_personal_data("mail kid@example.com, 555 123 4567") == "mail [email], [number]"
     assert mask_personal_data("a" * 2000) == "a" * 600
 
 
@@ -163,19 +166,21 @@ WITH_WHY = GroundedContext(
     steps=("Start at 2.", "Count on 5 more to reach 7."))
 
 
-def test_the_built_in_tutor_explains_a_wrong_choice_from_its_rationale(session: Session) -> None:
+def test_the_built_in_tutor_opens_with_why_the_choice_was_wrong(session: Session) -> None:
     reply = gateway(session, None).ask(STUDENT, None, WITH_WHY, "explain", 1)
     assert (reply.outcome, reply.source, reply.prompt_version) == (
-        "served", "builtin", "builtin-v1")
-    assert "You chose C) 9" in reply.text and "added 2 twice" in reply.text
-    assert "The correct answer is B) 7" in reply.text and CTX.explanation in reply.text
-    assert "Count on 5 more" in reply.text
+        "served", "builtin", "builtin-v2")
+    assert 'You picked C ("9"). What went wrong: added 2 twice.' in reply.text
+    assert 'The answer is B ("7")' in reply.text
+    # The page already shows the explanation, so the opener coaches instead of repeating it.
+    assert CTX.explanation not in reply.text
+    assert "Walk me through it" in [s.label for s in reply.suggestions]
 
 
 @pytest.mark.parametrize(("message", "expected"), [
-    ("why not D?", "it is what you get if you multiplied"),
+    ("why not D?", 'D ("14") is not correct: multiplied'),
     ("why is A wrong", "subtracted instead of adding"),
-    ("what about choice b", "B) 7 is the correct answer"),
+    ("what about choice b", 'B ("7") is the correct answer'),
     ("show me the steps", "1. Start at 2."),
 ])
 def test_the_built_in_tutor_answers_what_was_asked(session: Session, message: str,

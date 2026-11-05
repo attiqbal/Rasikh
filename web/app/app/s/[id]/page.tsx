@@ -43,8 +43,8 @@ export default function Today({ params }: { params: Promise<{ id: string }> }) {
         </ul>
       </section>
       <p className="text-center text-sm text-muted-foreground">
-        Guardian settings, such as the AI tutor, are under{" "}
-        <a href="/app" className="font-semibold text-primary underline">Students and settings</a>.
+        Progress for parents, and settings such as the AI tutor, are under{" "}
+        <a href="/app" className="font-semibold text-primary underline">{me.account_type === "parent" ? "Your family" : "Account and settings"}</a>.
       </p>
     </div>
   );

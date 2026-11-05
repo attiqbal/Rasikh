@@ -19,8 +19,9 @@ from pathlib import Path
 from typing import Any
 
 from app.config import Settings
+from app.modules.curriculum import exams
 
-ROOT = Path(__file__).resolve().parents[4] / "content/sat"
+ROOT = exams.content_dir("sat")
 CATALOGUE = ROOT / "plans/video_catalogue.json"
 EXERCISES = ROOT / "exercises/video-exercises.json"
 KIND_ORDER = {"intro": 0, "concept": 1, "worked": 2, "traps": 3}

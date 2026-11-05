@@ -14,6 +14,7 @@ browser ──HTTPS──> Caddy (ports 80/443)
                      │  1. password prompt for everything (deploy/access/users.caddy)
                      │  2. HTTPS certificate from Let's Encrypt, renewed automatically
                      ├── /api/v1/*  ──> api   (FastAPI; runs migrations on start)
+                     ├── /videos/*  ──> files in /srv/examutor/videos (lecture videos)
                      └── everything ──> web   (Next.js)
                                          api ──> postgres (data)   api ──> redis (rate limits)
 ```
@@ -26,6 +27,7 @@ browser ──HTTPS──> Caddy (ports 80/443)
 | Settings and secrets | `deploy/.env` on the server only (template: `deploy/env.example`; git-ignored) |
 | People allowed in | `deploy/access/users.caddy` on the server only (bcrypt hashes; git-ignored) |
 | Backups | `/var/backups/examutor` on the server, nightly at 03:15 + before every deploy |
+| Lecture videos | `/srv/examutor/videos` on the server (`<label>.mp4` + `.vtt`; never in git) |
 
 Only ports 22, 80 and 443 are open. Postgres, Redis, the API and the web app have no published
 ports; they talk on a private Docker network.
@@ -60,53 +62,59 @@ Also note the instance's **public IP address**.
 
 ### 2. Get the code onto the server
 
+Everything runs as the normal **`ubuntu`** login, which has passwordless `sudo` on Oracle's image.
+Do not use `sudo -i` or make other users: the checkout, the GitHub key and Claude Code all belong
+to `ubuntu`, and only the scripts themselves run with `sudo`. (Mixing users is what locked the
+first install up on 2026-11-04.)
+
 The repo is private, so the server gets a read-only **deploy key**. SSH in (`ssh ubuntu@<ip>`) and:
 
 ```bash
-sudo -i                                   # everything below runs as root
-ssh-keygen -t ed25519 -N "" -f ~/.ssh/examutor_deploy -C "examutor server"
-cat >> ~/.ssh/config <<'EOF'
-Host github.com
-  IdentityFile ~/.ssh/examutor_deploy
-  IdentitiesOnly yes
-EOF
-cat ~/.ssh/examutor_deploy.pub            # copy this line
+ssh-keygen -t ed25519 -N "" -f ~/.ssh/examutor_deploy -C examutor-server && printf 'Host github.com\n  IdentityFile ~/.ssh/examutor_deploy\n  IdentitiesOnly yes\n' >> ~/.ssh/config && cat ~/.ssh/examutor_deploy.pub
 ```
 
-On GitHub: repo **Settings > Deploy keys > Add deploy key**, paste it, leave "Allow write access"
-**off**. Then on the server:
+On GitHub: repo **Settings > Deploy keys > Add deploy key**, paste the line it printed, leave
+"Allow write access" **off**. Then (answer `yes` to GitHub's host key):
 
 ```bash
-apt-get update && apt-get install -y git
-git clone git@github.com:attiqbal/examutor.git /opt/examutor
-cd /opt/examutor
+sudo mkdir -p /opt/examutor && sudo chown ubuntu:ubuntu /opt/examutor && git clone git@github.com:attiqbal/examutor.git /opt/examutor && cd /opt/examutor
 ```
 
 ### 3. Prepare the server, settings and the first person
 
 ```bash
-deploy/server-setup.sh        # Docker, firewall (Oracle iptables), security updates, nightly backup
-deploy/setup-env.sh           # writes deploy/.env; asks for an email; then adds the first person
+sudo deploy/server-setup.sh && sudo usermod -aG docker ubuntu   # Docker, firewall, updates, nightly backup
+sudo deploy/setup-env.sh "" you@example.com                      # deploy/.env, then the first person
 ```
 
-`setup-env.sh` with no arguments uses `<public-ip>.sslip.io` as the address. That name always
-points at the IP inside it, so Caddy can get a real HTTPS certificate before any DNS is set up.
-It then runs `people.sh add`: pick a username (e.g. `atif`) and **save the password it prints**,
-it is shown once.
+`setup-env.sh` with an empty first argument uses `<public-ip>.sslip.io` as the address. That name
+always points at the IP inside it, so Caddy can get a real HTTPS certificate before any DNS is set
+up. It then runs `people.sh add`: pick a username (e.g. `atif`) and **save the password it
+prints**, it is shown once. `deploy/.env` and `deploy/access/` stay root-only on purpose.
 
 ### 4. Deploy
 
 ```bash
-deploy/deploy.sh --no-pull    # first build takes ~10 minutes on 1 core
-deploy/account.sh create attiqbal@gmail.com Atif 18+     # prints the app password once
+sudo deploy/deploy.sh --no-pull && sudo deploy/account.sh create attiqbal@gmail.com Atif 18+
 ```
 
-Open `https://<public-ip>.sslip.io`, enter the site username/password, then sign in to Examutor
-with the email and the password `account.sh` printed.
+The first build takes about 10 minutes on 1 core. Open `https://<public-ip>.sslip.io`, enter the
+site username/password, then sign in to Examutor with the email and the password `account.sh`
+printed.
+
+### 5. Claude Code on the server (optional)
+
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+```
+
+Log out and back in, then `cd /opt/examutor && claude`. Running as `ubuntu`, it can edit the
+checkout, `git pull`, and run the deploy scripts with `sudo`.
 
 ## Day to day
 
-All commands from `/opt/examutor` as root (`sudo -i`).
+All commands from `/opt/examutor` as `ubuntu`. The scripts need `sudo` in front, e.g.
+`sudo deploy/deploy.sh`; the table leaves it out for space.
 
 | Task | Command |
 |---|---|
@@ -128,6 +136,46 @@ in the guardian's name with the student's nickname, as `account.sh` does.
 
 Database migrations run automatically when the API container starts. Draft questions are refreshed
 by the import step; approved/published questions are never changed by it (invariant 4).
+
+## Lecture videos
+
+The 101 rendered videos (about 570 MB) are served from the server itself, behind the same
+password lock as the app. Caddy serves `/videos/<label>.mp4` with range requests (seeking works
+without downloading the whole file) and `Cache-Control: private`. The API marks a video "ready"
+only when its file is in the folder, so missing ones show as "coming".
+
+**1. From your Mac** (Terminal). This copies only `.mp4` and `.vtt` files from the Examutor folder,
+keeping any subfolders. It resumes if interrupted, so just run it again:
+
+```bash
+rsync -av --partial --progress --prune-empty-dirs \
+  --include='*/' --include='*.mp4' --include='*.vtt' --exclude='*' \
+  ~/AgenticAI/Examutor/ ubuntu@<server-ip>:videos-upload/
+```
+
+(Use the same user and key you SSH in with. If the videos are in a subfolder, you can point at it
+directly, e.g. `~/AgenticAI/Examutor/video/`.)
+
+**2. On the server:**
+
+```bash
+sudo /opt/examutor/deploy/videos.sh /home/ubuntu/videos-upload   # renames + copies, checks disk
+sudo /opt/examutor/deploy/videos.sh status                       # e.g. "101 of 102", disk free
+rm -rf /home/ubuntu/videos-upload
+```
+
+It accepts the render names (`examutor_<label>_720p.mp4`, `examutor_<label>.vtt`) in any
+subfolder, takes only labels in `content/sat/plans/video_catalogue.json`, and lists any it could
+not find. No restart is needed. To replace a video, upload and run it again; the newer file wins.
+
+A server set up before this section existed needs one `sudo deploy/deploy.sh` first, so Caddy and
+the API see the folder.
+
+**Space and bandwidth.** Oracle's default boot volume is about 47 GB, so 570 MB is small
+(`videos.sh` refuses if less than the upload + 2 GB would be left). Oracle includes 10 TB a month
+of outbound traffic. One full watch of every video is about 570 MB, so even 100 people watching
+everything is about 57 GB, far below that. If the series gets much bigger, or the site goes
+public, move the files to a video host or CDN and point `EXAMUTOR_VIDEO_BASE_URL` at it.
 
 ## Moving to the real domain (Cloudflare)
 

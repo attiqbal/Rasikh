@@ -10,6 +10,7 @@ import {
   Check,
   ChevronDown,
   ClipboardCheck,
+  GraduationCap,
   Laptop,
   Layers,
   PlayCircle,
@@ -18,7 +19,9 @@ import {
   Sparkles,
   Tablet,
   Timer,
+  Users,
 } from "lucide-react";
+import { exams as catalogueExams } from "@/lib/catalogue";
 
 // Signed-out landing page. Leads with the testing and tuition offer (tests, lessons, tutor, plans,
 // progress); the SAT is the first exam we cover, not the whole pitch. Copy is draft for review
@@ -61,7 +64,7 @@ const offers: { icon: ReactNode; title: string; body: string; points: string[]; 
     icon: <ChartLine />,
     title: "Progress tracking",
     body: "A skill map that shows what you have mastered, streaks that forgive a missed day, and flashcards made from your mistakes.",
-    points: ["Spot your common traps", "Guardian-friendly reports"],
+    points: ["Spot your common traps", "A parent dashboard for each child"],
   },
 ];
 
@@ -78,9 +81,27 @@ const plans = [
   { name: "Mastery", length: "6 months", body: "Detailed lessons with exercises between them, for students who want to build from the ground up." },
 ];
 
+// Exams come from content/exams.json through the catalogue, so a new live course shows up here.
 const exams = [
-  { name: "Digital SAT", status: "Available now" },
+  ...catalogueExams.map((e) => ({ name: e.name, status: e.status === "live" ? "Available now" : "Coming later" })),
   { name: "More exams", status: "Coming later" },
+];
+
+const audiences = [
+  {
+    icon: <GraduationCap />,
+    title: "Studying for yourself",
+    body: "Your own account, straight into lessons, practice and mocks. Pick up where you left off on any device.",
+    href: "/sign-up?as=learner",
+    cta: "Start as a learner",
+  },
+  {
+    icon: <Users />,
+    title: "Parents and guardians",
+    body: "Add each of your children (13 or older) and see their week, their skills and their plan on one dashboard.",
+    href: "/sign-up?as=parent",
+    cta: "Start as a parent",
+  },
 ];
 
 const faqs = [
@@ -95,6 +116,10 @@ const faqs = [
   {
     q: "How much do study plans cost?",
     a: "Prices for the Sprint, Prep and Mastery plans will be announced before launch. A guardian pays for students aged 13 to 17.",
+  },
+  {
+    q: "Can I follow my child's progress?",
+    a: "Yes. Sign up as a parent, add each child and confirm by email. Your family dashboard shows each child's streak, skills and study plan, and you choose settings such as the AI tutor for each one.",
   },
   {
     q: "Is this the official SAT?",
@@ -166,7 +191,7 @@ export default function Home() {
               ))}
             </div>
             <div className="mt-10 flex flex-wrap justify-center gap-3">
-              <SecondaryButton href="/courses/sat">See the Digital SAT course</SecondaryButton>
+              <SecondaryButton href="/courses">See our courses</SecondaryButton>
             </div>
           </div>
         </section>
@@ -214,6 +239,29 @@ export default function Home() {
             <div className="mt-10 flex justify-center">
               <SecondaryButton href="/how-it-works">More on how it works</SecondaryButton>
             </div>
+          </div>
+        </section>
+
+        {/* Band 4b, cream: two ways in, learner or parent. */}
+        <section id="who" className="band-cream px-4 py-20 sm:px-6 md:py-28" aria-labelledby="who-title">
+          <div className="mx-auto max-w-5xl">
+            <SectionTitle id="who-title" eyebrow="Who it is for">
+              For learners and their parents
+            </SectionTitle>
+            <ul className="mt-12 grid gap-3 md:grid-cols-2">
+              {audiences.map((a) => (
+                <li key={a.title} className="flex flex-col gap-4 rounded-[var(--radius-lg)] bg-card p-6 text-foreground">
+                  <span aria-hidden className="grid size-12 place-items-center rounded-[14px] bg-primary text-primary-foreground [&>svg]:size-6">
+                    {a.icon}
+                  </span>
+                  <span className="font-display text-3xl leading-[0.95] text-heading">{a.title}</span>
+                  <span className="text-muted-foreground">{a.body}</span>
+                  <a href={a.href} className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 rounded-full border-2 border-primary px-5 font-semibold text-heading hover:bg-primary hover:text-primary-foreground">
+                    {a.cta}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

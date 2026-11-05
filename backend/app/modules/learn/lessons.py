@@ -13,8 +13,9 @@ from pathlib import Path
 from typing import Any
 
 from app.config import Settings
+from app.modules.curriculum import exams
 
-LESSON_DIR = Path(__file__).resolve().parents[4] / "content/sat/lessons"
+LESSON_DIR = exams.content_dir("sat") / "lessons"
 BLOCK_KINDS = ("text", "worked_example", "key_points", "checkpoint")
 SERVABLE = ("approved",)
 

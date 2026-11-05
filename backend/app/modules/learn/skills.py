@@ -2,17 +2,17 @@
 
 import json
 from dataclasses import dataclass
-from pathlib import Path
 from typing import Any
 from uuid import UUID
 
 from sqlalchemy.orm import Session
 
 from app.modules.assessment.service import skill_results
+from app.modules.curriculum import exams
 from app.modules.learn import mastery
 from app.modules.question_bank.service import skills_of
 
-CATALOGUE = Path(__file__).resolve().parents[4] / "content/sat/blueprint/skills.json"
+CATALOGUE = exams.content_dir("sat") / "blueprint/skills.json"
 
 
 @dataclass(frozen=True)

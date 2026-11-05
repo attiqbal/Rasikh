@@ -67,6 +67,24 @@ test("practise a question, answer it and see the explanation", async ({ page }) 
   await accessible(page, "practice feedback");
 });
 
+test("hints before answering, then the tutor coaches step by step", async ({ page }) => {
+  const student = await openStudent(page);
+  await page.goto(`${student}/skills`);
+  await page.getByRole("button", { name: /Boundaries.*Practise/ }).click();
+  await page.waitForURL("**/app/practice/**");
+  // Reading questions have no hints of their own: the skill's written ladder answers instead.
+  await page.getByRole("button", { name: "Stuck? Get a hint" }).click();
+  const tutor = page.getByRole("region", { name: "Tutor" });
+  await expect(tutor.getByText("Hint 1 of 3")).toBeVisible();
+  await accessible(page, "hints");
+  await answerQuestion(page);
+  await page.getByRole("button", { name: "Ask tutor" }).click();
+  await tutor.getByRole("button", { name: "Walk me through it" }).click();
+  await expect(tutor.getByText(/^Step 1 of \d+:/)).toBeVisible();
+  await expect(tutor.getByRole("link", { name: "Open the lesson" })).toBeVisible();
+  await accessible(page, "tutor walkthrough");
+});
+
 test("a data table shows as a table, not as raw text", async ({ page }) => {
   const student = await openStudent(page);
   await page.goto(`${student}/skills`);
@@ -216,4 +234,25 @@ test("ask the examiner during a mock", async ({ page }) => {
   await sheet.getByRole("button", { name: "Back to the test", exact: true }).click();
   await expect(sheet).toBeHidden();
   await expect(page.getByRole("timer")).toBeVisible();
+});
+
+test("sign-up offers two paths and the courses page lists the exams", async ({ page }) => {
+  await page.goto("/sign-up");
+  await expect(page.getByRole("button", { name: /I want to study/ })).toBeVisible();
+  await accessible(page, "sign-up choice");
+  await page.getByRole("button", { name: /parent or guardian/ }).click();
+  await expect(page.getByRole("heading", { name: /parent account/i })).toBeVisible();
+  await page.goto("/sign-up?as=learner");
+  await expect(page.getByLabel("What should we call you?")).toBeVisible();
+  await page.goto("/courses");
+  await expect(page.getByRole("link", { name: /Digital SAT/ }).first()).toBeVisible();
+  await accessible(page, "courses");
+});
+
+test("the family dashboard shows each child's week, skills and plan", async ({ page }) => {
+  await page.goto("/app");
+  await expect(page.getByRole("heading", { name: "Your family" })).toBeVisible();
+  await expect(page.getByText("This week").first()).toBeVisible();
+  await expect(page.getByText("Study plan").first()).toBeVisible();
+  await accessible(page, "family dashboard");
 });
