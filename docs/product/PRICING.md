@@ -1,26 +1,27 @@
 # Pricing recommendation
 
-Status: advice for Atif, 2026-11-05. Nothing is charged, built into payments or shown on the site. This replaces the price lines in STUDY_PLANS.md section 7 and decision D3, so there is still only one price proposal. All prices are in USD; the payment provider converts them (see section 6).
+Status: prices approved by Atif on 2026-11-05 (no founding package; launch discounts come from voucher codes Atif issues, section 5). Nothing is charged, built into payments or shown on the site. This replaces the price lines in STUDY_PLANS.md section 7 and decision D3, so there is still only one price proposal. All prices are in USD; the payment provider converts them (see section 6).
 
 ## 1. The answer
 
-| Product | Recommended price | Founding price (section 5) | Access |
+| Product | Price (approved 2026-11-05) | Notes | Access |
 | --- | --- | --- | --- |
 | **Free** | USD 0 | | Everything that is content: question bank, all videos, lessons, flashcards, traps, built-in tutor, Daily 10, starting check, 1 mock a month (D4) |
-| **Sprint** (30-day crash course) | **USD 39** | USD 29 | 45 days |
-| **Prep** (3 months) | **USD 99** | USD 69 | 4 months |
-| **Mastery** (6 months) | **USD 159** | USD 109 | 8 months |
-| **AI tutor add-on** | **USD 9 for 1 month**, or for the length of a plan: Sprint +12, Prep +29, Mastery +49 | First month free with a founding plan | Prepaid, never renews by itself; fair use 300 AI replies a month |
+| **Sprint** (30-day crash course) | **USD 39** | | 45 days |
+| **Prep** (3 months) | **USD 99** | | 4 months |
+| **Mastery** (6 months) | **USD 159** | | 8 months |
+| **AI tutor add-on** | **USD 9 for 1 month**, or for the length of a plan: Sprint +12, Prep +29, Mastery +49 | | Prepaid, never renews by itself; fair use 300 AI replies a month |
 | **Graphing calculator** (Desmos, Atif 2026-11-05: paid) | **USD 3 for 1 month**, or for the length of a plan: Sprint +5, Prep +10, Mastery +15 | | Prepaid, never renews by itself (section 3a) |
-| **Plus bundle** (AI tutor + graphing calculator) | **USD 10 for 1 month**, or Sprint +15, Prep +35, Mastery +59 | First month free with a founding plan | 8 to 17% less than buying both |
+| **Plus bundle** (AI tutor + graphing calculator) | **USD 10 for 1 month**, or Sprint +15, Prep +35, Mastery +59 | | 8 to 17% less than buying both |
 | Extra mock pack (optional, for free members) | USD 12 for 3 mocks with guided debriefs | | 6 months |
-| Second and later child | 30% off any plan and the AI add-on | Stacks with founding price | Same family account |
+| Second and later child | 30% off any plan and the AI add-on | Does not stack with a voucher; the bigger discount applies | Same family account |
 | Second try (same student, same package) | 50% off | | As STUDY_PLANS.md section 7 |
 | Upgrade (Sprint to Prep, Prep to Mastery) | Pay the difference | | Within the access period |
 | Regional prices | 3 tiers: 100%, 60%, 40% of the USD price (AI add-on never below 50%) | | Section 6 |
 | Scholarship | Free plan (and AI add-on with a lower cap) by code | | Section 7 |
+| Vouchers and codes | Percent off, amount off, free plan or free AI month, issued by Atif | One code per order | Section 5 |
 
-Changes from the 2026-11-02 proposal: Prep 89 to 99 and Mastery 149 to 159 (both still well under every paid competitor's course price, and under USD 100 for the main package); the AI add-on gets plan-length passes and a monthly cap; family, founding, regional and scholarship rules are new.
+Changes from the 2026-11-02 proposal: Prep 89 to 99 and Mastery 149 to 159 (both still well under every paid competitor's course price, and under USD 100 for the main package); the AI add-on gets plan-length passes and a monthly cap; family, voucher, regional and scholarship rules are new.
 
 Plans stay **one-time passes, no monthly subscription** (D2). A plan has an end date and parents pay for it, so a renewing charge mostly creates forgotten-renewal refunds. Sprint is the "one month" option for anyone who wants to try paid for a short time. No annual plan either: the longest real need is Mastery's 8 months.
 
@@ -78,7 +79,7 @@ So with only a daily cap, a heavy student on Opus costs more than the USD 9 they
 | Refund allowance (5% of price) | 1.95 | 4.95 | 7.95 |
 | **Left over** | **about 34 (87%)** | **about 88 (89%)** | **about 141 (89%)** |
 
-At the founding prices the plans still keep about 85%. At the 40% regional tier, Sprint (USD 15.60) still keeps about 85%, but Paddle's fixed USD 0.50 grows quickly as a share below that, which is one reason tier C stops at 40%. The real cost not in the table is **people time**: content review, support emails and refunds. That, plus about USD 100 a month of fixed costs, is what the margin pays for. Two Prep sales a month cover the fixed costs.
+A 30% voucher still leaves the plans about 85%. At the 40% regional tier, Sprint (USD 15.60) still keeps about 85%, but Paddle's fixed USD 0.50 grows quickly as a share below that, which is one reason tier C stops at 40%. The real cost not in the table is **people time**: content review, support emails and refunds. That, plus about USD 100 a month of fixed costs, is what the margin pays for. Two Prep sales a month cover the fixed costs.
 
 ## 3a. Graphing calculator (Desmos)
 
@@ -109,12 +110,16 @@ Atif decided on 2026-11-05 that the Desmos calculator is a paid extra.
 - A parent studying for themselves (the "for self" profile from the family accounts work) counts as a family member for the discount.
 - No "family unlimited" bundle at launch: it is hard to price before we know how many families have 2 or more children taking the SAT in the same year.
 
-## 5. Founding students
+## 5. Vouchers and codes (replaces the founding offer)
 
-- **Founding price** (USD 29 / 69 / 109, about 30% off) for the first 300 paying families or the first 6 months after public launch, whichever comes first, plus the AI add-on free for the first month of a founding plan.
-- In return: a short survey after week 2 and after the test (no scores asked, invariant 9), and permission to quote their written feedback without their name.
-- Show it as "founding price, until <date> or 300 families", never as a crossed-out "was" price that nobody has paid. UK and EU consumer rules restrict reference prices that were not really charged (**LAWYER**).
-- Founding families keep the founding price for a second try and for younger siblings who start within 2 years.
+Atif decided on 2026-11-05: no founding package. Atif gives out voucher and discount codes himself.
+
+- **Types of code:** percent off (for example 30% for early families, schools or partners), a fixed amount off, a free plan (scholarships, section 7, and testers), and a free month of the AI tutor or the Plus bundle.
+- **Each code sets:** what it applies to (any plan, one package, the AI add-on, the calculator), its value, its expiry date, total uses, and uses per family. It may be single-use (a code for one family) or shared (a code for a school or a campaign).
+- **Rules:** one code per order. A code does not stack with the second-child discount; the bigger discount applies. Codes never apply to an upgrade difference or a second try (already 50%). A refunded order frees the code's use again.
+- **Where it lives:** with a merchant of record, codes are created in the provider's dashboard (Paddle calls them discounts) and our webhook records the code on the order. An admin screen for creating codes is item 10 in STUDY_PLANS.md section 12, so Atif does not need the provider's dashboard for everyday codes.
+- **Showing a discount:** the checkout shows "Code SCHOOL30: -USD 30". The pricing page never shows a crossed-out "was" price, because UK and EU consumer rules limit reference prices that nobody really paid (**LAWYER**).
+- **Tracking:** every order stores its code, so section 8 can compare families who used codes with those who didn't.
 
 ## 6. Regional prices
 
@@ -155,8 +160,8 @@ Run tests one after another (for example, one month at each price) rather than s
 
 | # | Decision | Recommendation |
 | --- | --- | --- |
-| P1 | Plan prices | Sprint 39, Prep 99, Mastery 159 |
-| P2 | Founding offer | About 30% off (29 / 69 / 109) for the first 300 families or 6 months, plus the first AI month free |
+| P1 | Plan prices | **Approved 2026-11-05:** Sprint 39, Prep 99, Mastery 159, and the add-on prices in section 1 |
+| P2 | Founding offer | **Decided 2026-11-05:** no founding package; Atif issues voucher and discount codes (section 5) |
 | P3 | AI add-on price and cap | USD 9 a month or a plan-length pass (12 / 29 / 49), prepaid, 300 replies a month; add the monthly cap before selling it |
 | P4 | Tutor model | Evaluate Sonnet 5.5 and Haiku 5.5 against the golden set before launch; keep Opus 5.5 only if the cheaper models fall short |
 | P5 | Family discount | 30% off for the second and later child |
