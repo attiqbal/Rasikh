@@ -9,14 +9,20 @@
 	email {$ACME_EMAIL}
 }
 
-{$EXAMUTOR_DOMAIN} {
-	encode zstd gzip
-
+# Applied to normal answers and again in handle_errors below: Caddy drops these on error answers
+# (such as the 401 password prompt), so without the second import those went out without them.
+(security_headers) {
 	header {
 		X-Robots-Tag "noindex, nofollow, noarchive, nosnippet"
 		Strict-Transport-Security "max-age=31536000"
 		-Server
 	}
+}
+
+{$EXAMUTOR_DOMAIN} {
+	encode zstd gzip
+
+	import security_headers
 
 	basic_auth {
 		import /etc/caddy/access/users.caddy
@@ -45,6 +51,11 @@
 		reverse_proxy web:3000 {
 			header_up -Authorization
 		}
+	}
+
+	handle_errors {
+		import security_headers
+		respond "{err.status_code} {err.status_text}" {err.status_code}
 	}
 
 	log {

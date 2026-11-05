@@ -16,9 +16,11 @@ WORKDIR /srv/examutor/backend
 COPY backend/pyproject.toml backend/uv.lock ./
 RUN uv sync --frozen --no-dev --no-install-project --no-cache --python /usr/local/bin/python3.12
 
-# The code reads content/sat (blueprint, lessons, plans, traps, items) relative to the repo root,
-# so keep the same layout: /srv/examutor/{backend,content}.
+# The code reads content/exams.json (the exam registry) and content/sat (blueprint, lessons,
+# plans, traps, items) relative to the repo root, so keep the same layout:
+# /srv/examutor/{backend,content}.
 COPY backend/ ./
+COPY content/exams.json /srv/examutor/content/exams.json
 COPY content/sat /srv/examutor/content/sat
 
 RUN useradd --system --home /srv/examutor examutor
