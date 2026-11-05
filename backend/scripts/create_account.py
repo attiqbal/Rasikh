@@ -7,8 +7,10 @@ sending them, so nothing bypasses the usual checks, consent records or audit log
 
   python -m scripts.create_account create <email> <student nickname> [13-15|16-17|18+]
   python -m scripts.create_account reset-password <email>
+  python -m scripts.create_account make-admin <email>
 
-The password is generated, shown once, and only its hash is stored.
+The password is generated, shown once, and only its hash is stored. make-admin opens Admin
+(packages, prices and voucher codes) to an existing account; it is recorded in the audit log.
 """
 
 import re
@@ -21,6 +23,7 @@ from sqlalchemy.orm import Session, sessionmaker
 from app.config import Settings, get_settings
 from app.core.email import FakeEmailSender
 from app.db import make_engine
+from app.modules.admin_audit import service as audit
 from app.modules.identity.models import User
 from app.modules.identity.service import IdentityService, normalise_email
 
@@ -75,12 +78,27 @@ def reset_password(db: Session, settings: Settings, email: str) -> str:
     return password
 
 
+def make_admin(db: Session, email: str) -> None:
+    """Give an existing account the owner's Admin pages. Recorded in the audit log."""
+    user = db.scalar(select(User).where(User.email == normalise_email(email)))
+    if user is None:
+        raise SystemExit(f"No account for {email}.")
+    if user.role != "admin":
+        user.role = "admin"
+        audit.record(db, None, "identity.made_admin", "user", str(user.id), {"by": "server"})
+
+
 def main(argv: list[str]) -> None:
     usage = __doc__.split("\n\n")[2] if __doc__ else ""
     if len(argv) < 2:
         raise SystemExit(usage)
     settings = get_settings()
     with sessionmaker(make_engine())() as db:
+        if argv[0] == "make-admin" and len(argv) == 2:
+            make_admin(db, argv[1])
+            db.commit()
+            print(f"\n  {normalise_email(argv[1])} can now open Admin (sign out and in again).\n")
+            return
         if argv[0] == "create" and len(argv) in (3, 4):
             password = create(db, settings, argv[1], argv[2], *argv[3:])
         elif argv[0] == "reset-password" and len(argv) == 2:

@@ -19,8 +19,8 @@ export function ChooseStudent({ title, to = "", children }: { title: string; to?
       <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">{title}</h1>
       {ready.length === 0 && (
         <p>
-          Add a student and confirm consent from the email we send you to get started.{" "}
-          <a href="/app" className="font-semibold text-primary underline">Students and settings</a>
+          Add a child and confirm consent from the email we send you, or add your own study profile, to get started.{" "}
+          <a href="/app" className="font-semibold text-primary underline">Your account</a>
         </p>
       )}
       {ready.map((s) => (

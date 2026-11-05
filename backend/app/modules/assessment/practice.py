@@ -107,6 +107,15 @@ class PracticeService:
             raise NotFound
         return pset, self._version(item), item.answer if item.answered_at else None
 
+    def confidence_of(self, user: User, set_id: UUID, position: int) -> str | None:
+        """What the student said about how sure they were (sure, think, guess), if anything."""
+        pset = self.owned_set(user, set_id)
+        item = self.db.scalar(select(PracticeItem).where(
+            PracticeItem.practice_set_id == pset.id, PracticeItem.position == position))
+        if item is None:
+            raise NotFound
+        return item.confidence
+
     def answered_item(self, user: User, set_id: UUID,
                       position: int) -> tuple[Any, str, bool] | None:
         """(question version, the student's answer, correct?) once answered, else None."""

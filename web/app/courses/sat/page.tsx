@@ -15,7 +15,7 @@ export default function SatCourse() {
   const { sections, totals, orientation } = catalogue;
   const total = sections.reduce((n, s) => n + s.minutes, 0);
   return (
-    <SitePage current="/courses/sat">
+    <SitePage current="/courses">
       <PageHero eyebrow="Course · Available now" title={<>Digital <span className="text-pulse">SAT</span></>}>
         <p>
           The whole test, skill by skill. {totals.skills} skills, each with a step-by-step lesson, short animated

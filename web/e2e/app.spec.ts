@@ -43,17 +43,39 @@ test("signed-out pages have the site menu and footer", async ({ page }) => {
   for (const [path, heading] of [
     ["/courses/sat", /Digital/],
     ["/how-it-works", /Test\. Learn/],
-    ["/plans", /A course that fits/],
-    ["/about", /Built to/],
+    ["/packages", /Packages/],
+    ["/about", /late-night/i],
   ] as const) {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
     await expect(page.getByRole("contentinfo")).toBeVisible();
     await accessible(page, path);
   }
-  await page.locator("summary[aria-label=Menu]").click();
-  await page.getByRole("link", { name: "Plans", exact: true }).first().click();
-  await page.waitForURL("**/plans");
+  // Phones keep the whole menu in a tab bar, with no hidden menu.
+  await page.getByRole("navigation", { name: "Site" }).getByRole("link", { name: "Packages" }).click();
+  await page.waitForURL("**/packages");
+  await expect(page.getByRole("heading", { name: "Prep" })).toBeVisible();
+  // The old address still works.
+  await page.goto("/plans");
+  await page.waitForURL("**/packages");
+});
+
+test("a voucher code unlocks a plan, and Admin lists the code as used", async ({ page }) => {
+  await page.goto("/packages#code");
+  await page.fill("input[name=code]", "e2e-free");
+  await page.selectOption("select[name=package]", "sprint");
+  await page.getByRole("button", { name: "Use code" }).click();
+  await page.waitForURL("**/app/packages?**");
+  await page.getByRole("button", { name: "Use code" }).click();
+  await expect(page.getByRole("status")).toContainText("Sprint is now on Sam's account");
+  await accessible(page, "packages and codes");
+  await page.goto("/app/admin");
+  await page.getByRole("tab", { name: "Voucher codes" }).click();
+  await expect(page.getByText("E2E-FREE")).toBeVisible();
+  await accessible(page, "admin codes");
+  await page.getByRole("tab", { name: "Packages and prices" }).click();
+  await expect(page.getByRole("button", { name: "Save packages" })).toBeVisible();
+  await accessible(page, "admin packages");
 });
 
 test("practise a question, answer it and see the explanation", async ({ page }) => {
@@ -65,6 +87,24 @@ test("practise a question, answer it and see the explanation", async ({ page }) 
   await accessible(page, "practice question");
   await answerQuestion(page);
   await accessible(page, "practice feedback");
+});
+
+test("hints before answering, then the tutor coaches step by step", async ({ page }) => {
+  const student = await openStudent(page);
+  await page.goto(`${student}/skills`);
+  await page.getByRole("button", { name: /Boundaries.*Practise/ }).click();
+  await page.waitForURL("**/app/practice/**");
+  // Reading questions have no hints of their own: the skill's written ladder answers instead.
+  await page.getByRole("button", { name: "Stuck? Get a hint" }).click();
+  const tutor = page.getByRole("region", { name: "Tutor" });
+  await expect(tutor.getByText("Hint 1 of 3")).toBeVisible();
+  await accessible(page, "hints");
+  await answerQuestion(page);
+  await page.getByRole("button", { name: "Ask tutor" }).click();
+  await tutor.getByRole("button", { name: "Walk me through it" }).click();
+  await expect(tutor.getByText(/^Step 1 of \d+:/)).toBeVisible();
+  await expect(tutor.getByRole("link", { name: "Open the lesson" })).toBeVisible();
+  await accessible(page, "tutor walkthrough");
 });
 
 test("a data table shows as a table, not as raw text", async ({ page }) => {
@@ -216,4 +256,70 @@ test("ask the examiner during a mock", async ({ page }) => {
   await sheet.getByRole("button", { name: "Back to the test", exact: true }).click();
   await expect(sheet).toBeHidden();
   await expect(page.getByRole("timer")).toBeVisible();
+});
+
+test("sign-up offers two paths and the courses page lists the exams", async ({ page }) => {
+  await page.goto("/sign-up");
+  await expect(page.getByRole("button", { name: /I want to study/ })).toBeVisible();
+  await accessible(page, "sign-up choice");
+  await page.getByRole("button", { name: /parent or guardian/ }).click();
+  await expect(page.getByRole("heading", { name: /parent account/i })).toBeVisible();
+  await page.goto("/sign-up?as=learner");
+  await expect(page.getByLabel("What should we call you?")).toBeVisible();
+  await page.goto("/courses");
+  await expect(page.getByRole("link", { name: /Digital SAT/ }).first()).toBeVisible();
+  await accessible(page, "courses");
+});
+
+test("the family dashboard shows each child's week, skills and plan", async ({ page }) => {
+  await page.goto("/app");
+  await expect(page.getByRole("heading", { name: "Your family" })).toBeVisible();
+  await expect(page.getByText("This week").first()).toBeVisible();
+  await expect(page.getByText("Study plan").first()).toBeVisible();
+  await accessible(page, "family dashboard");
+});
+
+// CI builds without a Desmos key, so this is the built-in calculator that covers the backup path.
+test("the built-in calculator works in a Math module", async ({ page }) => {
+  const now = Date.now();
+  const state = {
+    id: "e2e-calc", mode: "mock", status: "in_progress", server_now: new Date(now).toISOString(),
+    label: "Examutor simulation; not an official SAT score",
+    module: {
+      section: "math", module_no: 1, started_at: new Date(now).toISOString(),
+      deadline_at: new Date(now + 35 * 60_000).toISOString(),
+      questions: [{
+        position: 1, answer: null, flagged: false, eliminated: [], revision: 0,
+        question: { question_id: "q1", answer_type: "multiple_choice", section: "math",
+          stem: "If 3x + 2 = 11, what is the value of x?", options: ["2", "3", "4", "5"] },
+      }],
+    },
+  };
+  await page.route("**/api/v1/exams/e2e-calc", (r) => r.fulfill({ json: state }));
+  await page.goto("/app/exam/e2e-calc");
+  await page.getByRole("button", { name: "Calculator" }).click();
+  const panel = page.getByRole("region", { name: "Calculator" });
+  await expect(panel).toHaveAttribute("data-mode", "local");
+
+  await panel.getByRole("textbox", { name: "Line 1" }).fill("2^10/4");
+  await expect(panel.getByText("= 256")).toBeVisible();
+  // the keypad types into the line that is being edited
+  await panel.getByRole("textbox", { name: "Line 1" }).fill("");
+  const pad = panel.getByRole("group", { name: "Keypad" });
+  await pad.getByRole("button", { name: "7", exact: true }).click();
+  await pad.getByRole("button", { name: "times" }).click();
+  await pad.getByRole("button", { name: "6", exact: true }).click();
+  await expect(panel.getByText("= 42")).toBeVisible();
+
+  await panel.getByText("+ Add a line").click();
+  await panel.getByRole("textbox", { name: "Line 2" }).fill("y = x^2 - 4");
+  await panel.getByRole("tab", { name: "Graph" }).click();
+  await expect(panel.getByLabel("Points on the graph")).toContainText("(−2, 0)");
+  await expect(panel.getByLabel("Points on the graph")).toContainText("(0, −4)");
+  await accessible(page, "built-in calculator");
+
+  // closing and reopening keeps the student's lines
+  await panel.getByRole("button", { name: "Close" }).click();
+  await page.getByRole("button", { name: "Calculator" }).click();
+  await expect(page.getByRole("textbox", { name: "Line 2" })).toHaveValue("y = x^2 - 4");
 });

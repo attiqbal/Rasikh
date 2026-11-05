@@ -123,6 +123,12 @@ export default function StudyPlan({ params }: { params: Promise<{ id: string }> 
           plan puts them in the right order and keeps you on track.
         </PageTitle>
         <ErrorNote message={error} />
+        {error?.includes("paid package") && (
+          <p className="text-sm">
+            <a href="/app/packages" className="font-medium text-primary underline underline-offset-4">Use a voucher code</a> or{" "}
+            <a href="/packages" className="font-medium text-primary underline underline-offset-4">see packages and prices</a>.
+          </p>
+        )}
         {plans.length === 0 && <Card>Study plans are being reviewed and will appear here soon.</Card>}
         {plans.map((p) => (
           <Card key={p.plan_id} className="flex flex-col gap-2">

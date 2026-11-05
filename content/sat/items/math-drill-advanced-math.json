@@ -38045,6 +38045,981 @@
     "There f = -1(0 - (-3))(0 - 3) = 9."
    ],
    "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "EX-M-ADV01H4-0001",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In the equation (ax - 3)(4x + b) = 24x^2 + kx - 15, a, b and k are constants, and the equation is true for all values of x. What is the value of k?",
+   "correct_answer": "18",
+   "explanation": "Match coefficients: 4a = 24, so a = 6; -3b = -15, so b = 5. The x-coefficient is ab - 3*4 = 6*5 - 12 = 18.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "18",
+    "18.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h4_match_product",
+   "hints": [
+    "Expand the left side and match it, term by term, to the right side.",
+    "The x squared terms and the constant terms each give one unknown.",
+    "Once both unknowns are known, add the two cross products to get the middle coefficient."
+   ],
+   "solution_steps": [
+    "Match coefficients: 4a = 24, so a = 6; -3b = -15, so b = 5.",
+    "The x-coefficient is ab - 3*4 = 6*5 - 12 = 18."
+   ]
+  },
+  {
+   "question_id": "EX-M-ADV01H4-0002",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "The expression (5x^2 - 7x - 8)/(x + 4) can be rewritten as ax + b + c/(x + 4), where a, b and c are constants and x ≠ -4. What is the value of c?",
+   "correct_answer": "A",
+   "explanation": "c is the remainder when dividing by x + 4, which equals the numerator evaluated at x = -4: 5(-4)^2 - 7(-4) - 8 = 100.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 100",
+    "B) 50",
+    "C) 200",
+    "D) 99"
+   ],
+   "distractor_rationales": {
+    "B": "Half the correct value: divided one time too many.",
+    "C": "Double the correct value: skipped a division by 2.",
+    "D": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h4_remainder",
+   "hints": [
+    "What part of the division is left over as the constant over the divisor?",
+    "The remainder of dividing by x plus s equals the numerator evaluated at x equal to negative s.",
+    "Substitute that value into the numerator carefully, keeping every sign."
+   ],
+   "solution_steps": [
+    "c is the remainder when dividing by x + 4, which equals the numerator evaluated at x = -4.",
+    "5(-4)^2 - 7(-4) - 8 = 100."
+   ],
+   "distractor_traps": {
+    "B": "m-factor",
+    "C": "m-factor",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ADV01H4-0003",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "For x > 0, which expression is equivalent to (x^4 * x^2)^3 / x^10?",
+   "correct_answer": "B",
+   "explanation": "Inside: x^(4 + 2) = x^6. Raise to the 3: x^18. Divide by x^10: x^8.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) x^14",
+    "B) x^8",
+    "C) x^28",
+    "D) x^-1"
+   ],
+   "distractor_rationales": {
+    "A": "multiplied the exponents",
+    "C": "added the exponent of the denominator",
+    "D": "added the exponents"
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h4_exponents",
+   "hints": [
+    "Simplify inside the parentheses before applying the outer power.",
+    "Multiplying powers of x adds the exponents; raising a power to a power multiplies them.",
+    "Dividing by a power of x subtracts its exponent."
+   ],
+   "solution_steps": [
+    "Inside: x^(4 + 2) = x^6.",
+    "Raise to the 3: x^18.",
+    "Divide by x^10: x^8."
+   ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "C": "m-rule",
+    "D": "m-rule"
+   }
+  },
+  {
+   "question_id": "EX-M-ADV01H4-0004",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the equation (ax + 2)(5x + b) = 20x^2 + kx - 8, a, b and k are constants, and the equation is true for all values of x. What is the value of k?",
+   "correct_answer": "A",
+   "explanation": "Match coefficients: 5a = 20, so a = 4; 2b = -8, so b = -4. The x-coefficient is ab + 2*5 = 4*-4 + 10 = -6.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) -6",
+    "B) 36",
+    "C) -5",
+    "D) 6"
+   ],
+   "distractor_rationales": {
+    "B": "Squared the answer instead of stopping.",
+    "C": "Off by one: a small arithmetic slip.",
+    "D": "Right size, wrong sign."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h4_match_product",
+   "hints": [
+    "Expand the left side and match it, term by term, to the right side.",
+    "The x squared terms and the constant terms each give one unknown.",
+    "Once both unknowns are known, add the two cross products to get the middle coefficient."
+   ],
+   "solution_steps": [
+    "Match coefficients: 5a = 20, so a = 4; 2b = -8, so b = -4.",
+    "The x-coefficient is ab + 2*5 = 4*-4 + 10 = -6."
+   ],
+   "distractor_traps": {
+    "B": "m-extra",
+    "C": "m-slip",
+    "D": "m-sign"
+   }
+  },
+  {
+   "question_id": "EX-M-ADV01H4-0005",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "The expression (3x^2 + 5x + 20)/(x + 5) can be rewritten as ax + b + c/(x + 5), where a, b and c are constants and x ≠ -5. What is the value of c?",
+   "correct_answer": "A",
+   "explanation": "c is the remainder when dividing by x + 5, which equals the numerator evaluated at x = -5: 3(-5)^2 + 5(-5) + 20 = 70.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 70",
+    "B) 71",
+    "C) 4900",
+    "D) 35"
+   ],
+   "distractor_rationales": {
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Squared the answer instead of stopping.",
+    "D": "Half the correct value: divided one time too many."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h4_remainder",
+   "hints": [
+    "What part of the division is left over as the constant over the divisor?",
+    "The remainder of dividing by x plus s equals the numerator evaluated at x equal to negative s.",
+    "Substitute that value into the numerator carefully, keeping every sign."
+   ],
+   "solution_steps": [
+    "c is the remainder when dividing by x + 5, which equals the numerator evaluated at x = -5.",
+    "3(-5)^2 + 5(-5) + 20 = 70."
+   ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-extra",
+    "D": "m-factor"
+   }
+  },
+  {
+   "question_id": "EX-M-ADV01H4-0006",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "For x > 0, which expression is equivalent to (x^4 * x^2)^2 / x^5?",
+   "correct_answer": "C",
+   "explanation": "Inside: x^(4 + 2) = x^6. Raise to the 2: x^12. Divide by x^5: x^7.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) x^11",
+    "B) x^17",
+    "C) x^7",
+    "D) x^3"
+   ],
+   "distractor_rationales": {
+    "A": "multiplied the exponents",
+    "B": "added the exponent of the denominator",
+    "D": "added the exponents"
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h4_exponents",
+   "hints": [
+    "Simplify inside the parentheses before applying the outer power.",
+    "Multiplying powers of x adds the exponents; raising a power to a power multiplies them.",
+    "Dividing by a power of x subtracts its exponent."
+   ],
+   "solution_steps": [
+    "Inside: x^(4 + 2) = x^6.",
+    "Raise to the 2: x^12.",
+    "Divide by x^5: x^7."
+   ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "B": "m-rule",
+    "D": "m-rule"
+   }
+  },
+  {
+   "question_id": "EX-M-ADV01H4-0007",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the equation (ax - 7)(3x + b) = 15x^2 + kx + 63, a, b and k are constants, and the equation is true for all values of x. What is the value of k?",
+   "correct_answer": "D",
+   "explanation": "Match coefficients: 3a = 15, so a = 5; -7b = 63, so b = -9. The x-coefficient is ab - 7*3 = 5*-9 - 21 = -66.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) -33",
+    "B) 4356",
+    "C) -68",
+    "D) -66"
+   ],
+   "distractor_rationales": {
+    "A": "Half the correct value: divided one time too many.",
+    "B": "Squared the answer instead of stopping.",
+    "C": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h4_match_product",
+   "hints": [
+    "Expand the left side and match it, term by term, to the right side.",
+    "The x squared terms and the constant terms each give one unknown.",
+    "Once both unknowns are known, add the two cross products to get the middle coefficient."
+   ],
+   "solution_steps": [
+    "Match coefficients: 3a = 15, so a = 5; -7b = 63, so b = -9.",
+    "The x-coefficient is ab - 7*3 = 5*-9 - 21 = -66."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-extra",
+    "C": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ADV01H4-0008",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The expression (6x^2 - 7x + 5)/(x - 5) can be rewritten as ax + b + c/(x - 5), where a, b and c are constants and x ≠ 5. What is the value of c?",
+   "correct_answer": "120",
+   "explanation": "c is the remainder when dividing by x - 5, which equals the numerator evaluated at x = 5: 6(5)^2 - 7(5) + 5 = 120.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "120",
+    "120.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h4_remainder",
+   "hints": [
+    "What part of the division is left over as the constant over the divisor?",
+    "The remainder of dividing by x plus s equals the numerator evaluated at x equal to negative s.",
+    "Substitute that value into the numerator carefully, keeping every sign."
+   ],
+   "solution_steps": [
+    "c is the remainder when dividing by x - 5, which equals the numerator evaluated at x = 5.",
+    "6(5)^2 - 7(5) + 5 = 120."
+   ]
+  },
+  {
+   "question_id": "EX-M-ADV01H4-0009",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "For x > 0, which expression is equivalent to (x^3 * x^6)^2 / x^5?",
+   "correct_answer": "A",
+   "explanation": "Inside: x^(3 + 6) = x^9. Raise to the 2: x^18. Divide by x^5: x^13.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) x^13",
+    "B) x^31",
+    "C) x^23",
+    "D) x^6"
+   ],
+   "distractor_rationales": {
+    "B": "multiplied the exponents",
+    "C": "added the exponent of the denominator",
+    "D": "added the exponents"
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h4_exponents",
+   "hints": [
+    "Simplify inside the parentheses before applying the outer power.",
+    "Multiplying powers of x adds the exponents; raising a power to a power multiplies them.",
+    "Dividing by a power of x subtracts its exponent."
+   ],
+   "solution_steps": [
+    "Inside: x^(3 + 6) = x^9.",
+    "Raise to the 2: x^18.",
+    "Divide by x^5: x^13."
+   ],
+   "distractor_traps": {
+    "B": "m-rule",
+    "C": "m-rule",
+    "D": "m-rule"
+   }
+  },
+  {
+   "question_id": "EX-M-ADV01H4-0010",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the equation (ax - 2)(4x + b) = 8x^2 + kx - 12, a, b and k are constants, and the equation is true for all values of x. What is the value of k?",
+   "correct_answer": "C",
+   "explanation": "Match coefficients: 4a = 8, so a = 2; -2b = -12, so b = 6. The x-coefficient is ab - 2*4 = 2*6 - 8 = 4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 6",
+    "B) 5",
+    "C) 4",
+    "D) 3"
+   ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "B": "Off by one: a small arithmetic slip.",
+    "D": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h4_match_product",
+   "hints": [
+    "Expand the left side and match it, term by term, to the right side.",
+    "The x squared terms and the constant terms each give one unknown.",
+    "Once both unknowns are known, add the two cross products to get the middle coefficient."
+   ],
+   "solution_steps": [
+    "Match coefficients: 4a = 8, so a = 2; -2b = -12, so b = 6.",
+    "The x-coefficient is ab - 2*4 = 2*6 - 8 = 4."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ADV01H4-0011",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "For x > 0, which expression is equivalent to (x^4 * x^3)^2 / x^10?",
+   "correct_answer": "B",
+   "explanation": "Inside: x^(4 + 3) = x^7. Raise to the 2: x^14. Divide by x^10: x^4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) x^14",
+    "B) x^4",
+    "C) x^24",
+    "D) x^-1"
+   ],
+   "distractor_rationales": {
+    "A": "multiplied the exponents",
+    "C": "added the exponent of the denominator",
+    "D": "added the exponents"
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h4_exponents",
+   "hints": [
+    "Simplify inside the parentheses before applying the outer power.",
+    "Multiplying powers of x adds the exponents; raising a power to a power multiplies them.",
+    "Dividing by a power of x subtracts its exponent."
+   ],
+   "solution_steps": [
+    "Inside: x^(4 + 3) = x^7.",
+    "Raise to the 2: x^14.",
+    "Divide by x^10: x^4."
+   ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "C": "m-rule",
+    "D": "m-rule"
+   }
+  },
+  {
+   "question_id": "EX-M-ADV01H4-0012",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In the equation (ax - 5)(3x + b) = 6x^2 + kx + 25, a, b and k are constants, and the equation is true for all values of x. What is the value of k?",
+   "correct_answer": "-25",
+   "explanation": "Match coefficients: 3a = 6, so a = 2; -5b = 25, so b = -5. The x-coefficient is ab - 5*3 = 2*-5 - 15 = -25.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-25",
+    "-25.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h4_match_product",
+   "hints": [
+    "Expand the left side and match it, term by term, to the right side.",
+    "The x squared terms and the constant terms each give one unknown.",
+    "Once both unknowns are known, add the two cross products to get the middle coefficient."
+   ],
+   "solution_steps": [
+    "Match coefficients: 3a = 6, so a = 2; -5b = 25, so b = -5.",
+    "The x-coefficient is ab - 5*3 = 2*-5 - 15 = -25."
+   ]
+  },
+  {
+   "question_id": "EX-M-ADV01H4-0013",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The expression (3x^2 - 7x + 2)/(x + 3) can be rewritten as ax + b + c/(x + 3), where a, b and c are constants and x ≠ -3. What is the value of c?",
+   "correct_answer": "50",
+   "explanation": "c is the remainder when dividing by x + 3, which equals the numerator evaluated at x = -3: 3(-3)^2 - 7(-3) + 2 = 50.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "50",
+    "50.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h4_remainder",
+   "hints": [
+    "What part of the division is left over as the constant over the divisor?",
+    "The remainder of dividing by x plus s equals the numerator evaluated at x equal to negative s.",
+    "Substitute that value into the numerator carefully, keeping every sign."
+   ],
+   "solution_steps": [
+    "c is the remainder when dividing by x + 3, which equals the numerator evaluated at x = -3.",
+    "3(-3)^2 - 7(-3) + 2 = 50."
+   ]
+  },
+  {
+   "question_id": "EX-M-ADV01H4-0014",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "For x > 0, which expression is equivalent to (x^5 * x^5)^4 / x^19?",
+   "correct_answer": "A",
+   "explanation": "Inside: x^(5 + 5) = x^10. Raise to the 4: x^40. Divide by x^19: x^21.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) x^21",
+    "B) x^81",
+    "C) x^59",
+    "D) x^-5"
+   ],
+   "distractor_rationales": {
+    "B": "multiplied the exponents",
+    "C": "added the exponent of the denominator",
+    "D": "added the exponents"
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h4_exponents",
+   "hints": [
+    "Simplify inside the parentheses before applying the outer power.",
+    "Multiplying powers of x adds the exponents; raising a power to a power multiplies them.",
+    "Dividing by a power of x subtracts its exponent."
+   ],
+   "solution_steps": [
+    "Inside: x^(5 + 5) = x^10.",
+    "Raise to the 4: x^40.",
+    "Divide by x^19: x^21."
+   ],
+   "distractor_traps": {
+    "B": "m-rule",
+    "C": "m-rule",
+    "D": "m-rule"
+   }
+  },
+  {
+   "question_id": "EX-M-ADV01H4-0015",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the equation (ax + 5)(2x + b) = 10x^2 + kx - 20, a, b and k are constants, and the equation is true for all values of x. What is the value of k?",
+   "correct_answer": "B",
+   "explanation": "Match coefficients: 2a = 10, so a = 5; 5b = -20, so b = -4. The x-coefficient is ab + 5*2 = 5*-4 + 10 = -10.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) -12",
+    "B) -10",
+    "C) -20",
+    "D) -8"
+   ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "C": "Double the correct value: skipped a division by 2.",
+    "D": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h4_match_product",
+   "hints": [
+    "Expand the left side and match it, term by term, to the right side.",
+    "The x squared terms and the constant terms each give one unknown.",
+    "Once both unknowns are known, add the two cross products to get the middle coefficient."
+   ],
+   "solution_steps": [
+    "Match coefficients: 2a = 10, so a = 5; 5b = -20, so b = -4.",
+    "The x-coefficient is ab + 5*2 = 5*-4 + 10 = -10."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-factor",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ADV01H4-0016",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "For x > 0, which expression is equivalent to (x^5 * x^3)^2 / x^10?",
+   "correct_answer": "D",
+   "explanation": "Inside: x^(5 + 3) = x^8. Raise to the 2: x^16. Divide by x^10: x^6.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) x^20",
+    "B) x^26",
+    "C) x^0",
+    "D) x^6"
+   ],
+   "distractor_rationales": {
+    "A": "multiplied the exponents",
+    "B": "added the exponent of the denominator",
+    "C": "added the exponents"
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h4_exponents",
+   "hints": [
+    "Simplify inside the parentheses before applying the outer power.",
+    "Multiplying powers of x adds the exponents; raising a power to a power multiplies them.",
+    "Dividing by a power of x subtracts its exponent."
+   ],
+   "solution_steps": [
+    "Inside: x^(5 + 3) = x^8.",
+    "Raise to the 2: x^16.",
+    "Divide by x^10: x^6."
+   ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "B": "m-rule",
+    "C": "m-rule"
+   }
+  },
+  {
+   "question_id": "EX-M-ADV01H4-0017",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the equation (ax + 2)(4x + b) = 20x^2 + kx + 6, a, b and k are constants, and the equation is true for all values of x. What is the value of k?",
+   "correct_answer": "B",
+   "explanation": "Match coefficients: 4a = 20, so a = 5; 2b = 6, so b = 3. The x-coefficient is ab + 2*4 = 5*3 + 8 = 23.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 46",
+    "B) 23",
+    "C) 21",
+    "D) 529"
+   ],
+   "distractor_rationales": {
+    "A": "Double the correct value: skipped a division by 2.",
+    "C": "Off by two: an arithmetic slip.",
+    "D": "Squared the answer instead of stopping."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h4_match_product",
+   "hints": [
+    "Expand the left side and match it, term by term, to the right side.",
+    "The x squared terms and the constant terms each give one unknown.",
+    "Once both unknowns are known, add the two cross products to get the middle coefficient."
+   ],
+   "solution_steps": [
+    "Match coefficients: 4a = 20, so a = 5; 2b = 6, so b = 3.",
+    "The x-coefficient is ab + 2*4 = 5*3 + 8 = 23."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "C": "m-slip",
+    "D": "m-extra"
+   }
+  },
+  {
+   "question_id": "EX-M-ADV01H4-0018",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The expression (2x^2 - x - 20)/(x - 4) can be rewritten as ax + b + c/(x - 4), where a, b and c are constants and x ≠ 4. What is the value of c?",
+   "correct_answer": "8",
+   "explanation": "c is the remainder when dividing by x - 4, which equals the numerator evaluated at x = 4: 2(4)^2 - 1(4) - 20 = 8.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "8",
+    "8.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h4_remainder",
+   "hints": [
+    "What part of the division is left over as the constant over the divisor?",
+    "The remainder of dividing by x plus s equals the numerator evaluated at x equal to negative s.",
+    "Substitute that value into the numerator carefully, keeping every sign."
+   ],
+   "solution_steps": [
+    "c is the remainder when dividing by x - 4, which equals the numerator evaluated at x = 4.",
+    "2(4)^2 - 1(4) - 20 = 8."
+   ]
+  },
+  {
+   "question_id": "EX-M-ADV01H4-0019",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "For x > 0, which expression is equivalent to (x^3 * x^2)^3 / x^4?",
+   "correct_answer": "A",
+   "explanation": "Inside: x^(3 + 2) = x^5. Raise to the 3: x^15. Divide by x^4: x^11.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) x^11",
+    "B) x^14",
+    "C) x^19",
+    "D) x^4"
+   ],
+   "distractor_rationales": {
+    "B": "multiplied the exponents",
+    "C": "added the exponent of the denominator",
+    "D": "added the exponents"
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h4_exponents",
+   "hints": [
+    "Simplify inside the parentheses before applying the outer power.",
+    "Multiplying powers of x adds the exponents; raising a power to a power multiplies them.",
+    "Dividing by a power of x subtracts its exponent."
+   ],
+   "solution_steps": [
+    "Inside: x^(3 + 2) = x^5.",
+    "Raise to the 3: x^15.",
+    "Divide by x^4: x^11."
+   ],
+   "distractor_traps": {
+    "B": "m-rule",
+    "C": "m-rule",
+    "D": "m-rule"
+   }
+  },
+  {
+   "question_id": "EX-M-ADV01H4-0020",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the equation (ax + 2)(3x + b) = 6x^2 + kx - 16, a, b and k are constants, and the equation is true for all values of x. What is the value of k?",
+   "correct_answer": "C",
+   "explanation": "Match coefficients: 3a = 6, so a = 2; 2b = -16, so b = -8. The x-coefficient is ab + 2*3 = 2*-8 + 6 = -10.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) -8",
+    "B) 100",
+    "C) -10",
+    "D) -5"
+   ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "B": "Squared the answer instead of stopping.",
+    "D": "Half the correct value: divided one time too many."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h4_match_product",
+   "hints": [
+    "Expand the left side and match it, term by term, to the right side.",
+    "The x squared terms and the constant terms each give one unknown.",
+    "Once both unknowns are known, add the two cross products to get the middle coefficient."
+   ],
+   "solution_steps": [
+    "Match coefficients: 3a = 6, so a = 2; 2b = -16, so b = -8.",
+    "The x-coefficient is ab + 2*3 = 2*-8 + 6 = -10."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-extra",
+    "D": "m-factor"
+   }
   }
  ]
 }

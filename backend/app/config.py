@@ -46,6 +46,11 @@ class Settings(BaseSettings):
     ai_tutor_access: str = "off"
     ai_tutor_daily_cap: int = 30
 
+    # Desmos graphing calculator, a paid extra on top of the free built-in calculator.
+    # Until billing exists: "off" (paid students only, so nobody yet) or "all" (private testing).
+    # Switch it on for testing with EXAMUTOR_DESMOS_ACCESS=all.
+    desmos_access: str = "off"
+
     # Study plans (Sprint 30-day, Prep 3-month, Mastery 6-month) are sold as packages.
     # Until billing exists:
     # "off" (nobody can enrol; plans can still be previewed) or "all" (private testing only).

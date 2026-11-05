@@ -1,0 +1,177 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { CalendarClock, Gift, PartyPopper } from "lucide-react";
+import { ApiError, get, post } from "@/lib/api";
+import { useMe } from "@/lib/session";
+import { PageTitle } from "@/components/app-nav";
+import { Button, Card, ErrorNote } from "@/components/ui";
+import { accessLength, usd, type SitePackage } from "@/lib/packages";
+
+// "Packages and codes": what each student has and until when, and a box to use a voucher code.
+// The server decides whether a code works and what it unlocks (invariant 1); this page only
+// shows the answer in plain words.
+
+type Grant = { id: string; package_id: string; name: string; source: string; starts_at: string; ends_at: string | null };
+type Mine = { current: Grant[]; past: Grant[]; features: string[] };
+
+const day = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
+
+export default function MyPackages() {
+  const { me } = useMe();
+  const students = me.students.filter((s) => s.consents.guardian_consent);
+  const [packages, setPackages] = useState<SitePackage[]>([]);
+  const [mine, setMine] = useState<Record<string, Mine>>({});
+
+  async function load() {
+    const all = await Promise.all(students.map(async (s) => [s.id, await get<Mine>(`/students/${s.id}/packages`)] as const));
+    setMine(Object.fromEntries(all));
+  }
+  useEffect(() => {
+    void get<{ packages: SitePackage[] }>("/packages").then((r) => setPackages(r.packages));
+    void load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  return (
+    <div className="flex flex-col gap-5">
+      <PageTitle eyebrow="Account" title="Packages and codes">
+        What each student has, and until when. Everything that is learning material stays free.
+      </PageTitle>
+
+      <RedeemBox students={students} packages={packages} onDone={load} />
+
+      {students.length === 0 && (
+        <Card>A guardian needs to confirm a student before a package can be added.</Card>
+      )}
+      {students.map((s) => {
+        const m = mine[s.id];
+        return (
+          <Card key={s.id} className="flex flex-col gap-4">
+            <h2 className="font-display text-3xl leading-[0.9]">{s.nickname}</h2>
+            {!m ? (
+              <p className="text-muted-foreground">Loading…</p>
+            ) : m.current.length === 0 ? (
+              <p className="text-muted-foreground">
+                On the free package: practice, lessons, videos, mocks and the built-in tutor.{" "}
+                <a href="/packages" className="font-medium text-primary underline underline-offset-4">See what a plan adds</a>
+              </p>
+            ) : (
+              <ul className="grid gap-3 sm:grid-cols-2">
+                {m.current.map((g) => (
+                  <li key={g.id} className="rounded-[var(--radius-md)] bg-background p-4">
+                    <span className="eyebrow text-primary">Active</span>
+                    <span className="mt-2 block text-lg font-semibold text-heading">{g.name}</span>
+                    <span className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
+                      <CalendarClock aria-hidden className="size-4" />
+                      {g.ends_at ? `Until ${day(g.ends_at)}` : "No end date"}
+                    </span>
+                    {g.package_id.startsWith("ai_") ? null : (
+                      <a href={`/app/s/${s.id}/plan`} className="mt-3 inline-block text-sm font-medium text-primary underline underline-offset-4">
+                        Open the plan
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {m && m.past.length > 0 && (
+              <p className="text-sm text-muted-foreground">
+                Ended: {m.past.map((g) => `${g.name} (${g.ends_at ? day(g.ends_at) : ""})`).join(", ")}
+              </p>
+            )}
+          </Card>
+        );
+      })}
+      <a href="/packages" className="text-center text-sm font-medium text-primary underline underline-offset-4">
+        All packages and prices
+      </a>
+    </div>
+  );
+}
+
+function RedeemBox({ students, packages, onDone }: { students: { id: string; nickname: string }[]; packages: SitePackage[]; onDone: () => Promise<void> }) {
+  const sold = packages.filter((p) => p.kind !== "free");
+  const params = typeof window === "undefined" ? null : new URLSearchParams(window.location.search);
+  const [code, setCode] = useState(() => (params?.get("code") ?? "").toUpperCase());
+  const [pkg, setPkg] = useState(() => params?.get("package") ?? "");
+  const [sid, setSid] = useState(students[0]?.id ?? "");
+  const [error, setError] = useState<string | null>(null);
+  const [done, setDone] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const chosen = pkg || sold.find((p) => p.highlight)?.id || sold[0]?.id || "";
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+    setDone(null);
+    setBusy(true);
+    try {
+      const g = await post<{ name: string; ends_at: string | null }>(`/students/${sid}/redeem`, { code, package_id: chosen });
+      const who = students.find((s) => s.id === sid)?.nickname ?? "";
+      setDone(`${g.name} is now on ${who}'s account${g.ends_at ? `, until ${day(g.ends_at)}` : ""}.`);
+      setCode("");
+      await onDone();
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : "Could not use the code. Try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (students.length === 0) return null;
+  return (
+    <form onSubmit={submit} className="flex flex-col gap-4 rounded-[var(--radius-lg)] border-2 border-dashed border-hairline p-5">
+      <div className="flex items-center gap-3">
+        <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
+          <Gift className="size-5" />
+        </span>
+        <span>
+          <span className="block font-semibold text-heading">Use a voucher code</span>
+          <span className="text-sm text-muted-foreground">A code that covers the whole price unlocks the package straight away.</span>
+        </span>
+      </div>
+      <div className="grid gap-3 sm:grid-cols-3">
+        <label className="grid gap-1.5 text-sm font-medium text-heading">
+          Code
+          <input
+            value={code}
+            onChange={(e) => setCode(e.target.value.toUpperCase())}
+            required
+            maxLength={40}
+            autoComplete="off"
+            spellCheck={false}
+            className="min-h-12 w-full min-w-0 rounded-full border-2 border-border bg-background px-4 font-mono uppercase tracking-wider text-heading"
+          />
+        </label>
+        <label className="grid gap-1.5 text-sm font-medium text-heading">
+          Package
+          <select value={chosen} onChange={(e) => setPkg(e.target.value)} className="min-h-12 w-full min-w-0 rounded-full border-2 border-border bg-background px-4 text-heading">
+            {sold.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.name} ({usd(p.price_cents)}, {accessLength(p.access_days)})
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="grid gap-1.5 text-sm font-medium text-heading">
+          For
+          <select value={sid} onChange={(e) => setSid(e.target.value)} className="min-h-12 w-full min-w-0 rounded-full border-2 border-border bg-background px-4 text-heading">
+            {students.map((s) => (
+              <option key={s.id} value={s.id}>{s.nickname}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <ErrorNote message={error} />
+      {done && (
+        <p role="status" className="flex items-center gap-2 rounded-[var(--radius-md)] bg-primary px-4 py-3 font-medium text-primary-foreground">
+          <PartyPopper aria-hidden className="size-5" /> {done}
+        </p>
+      )}
+      <Button type="submit" disabled={busy || !code} className="sm:w-fit">
+        {busy ? "Checking…" : "Use code"}
+      </Button>
+    </form>
+  );
+}

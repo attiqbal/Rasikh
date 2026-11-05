@@ -28414,6 +28414,952 @@
     "The predicted value at x = 15 is 77 + 4(15) = 137.",
     "The residual is 140 - 137 = 3."
    ]
+  },
+  {
+   "question_id": "EX-M-PSD03H4-0001",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The mean of 12 test scores is 90. When one score is removed, the mean of the remaining 11 scores is 92. What is the score that was removed?",
+   "correct_answer": "D",
+   "explanation": "Total before: 12*90 = 1080. Total after: 11*92 = 1012. Removed score: 1080 - 1012 = 68.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 70",
+    "B) 136",
+    "C) -68",
+    "D) 68"
+   ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "B": "Double the correct value: skipped a division by 2.",
+    "C": "Right size, wrong sign."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-03:h4_removed_value",
+   "hints": [
+    "Turn each mean into a total.",
+    "The total before minus the total after is the removed value.",
+    "Multiply each mean by its number of values."
+   ],
+   "solution_steps": [
+    "Total before: 12*90 = 1080.",
+    "Total after: 11*92 = 1012.",
+    "Removed score: 1080 - 1012 = 68."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-factor",
+    "C": "m-sign"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD03H4-0002",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-03",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "A class of 22 students had a mean quiz score of 84. A second class had a mean quiz score of 77. The mean score of all the students in both classes together was 79. How many students are in the second class?",
+   "correct_answer": "55",
+   "explanation": "22*84 + 77n = 79(22 + n), so 22*(84 - 79) = n*(79 - 77) and n = 110/2 = 55.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "55",
+    "55.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-03:h4_group_size",
+   "hints": [
+    "Write the combined total in two ways.",
+    "The combined mean times all students equals the sum of both class totals.",
+    "Collect the terms with the unknown class size on one side."
+   ],
+   "solution_steps": [
+    "22*84 + 77n = 79(22 + n).",
+    "22*(84 - 79) = n*(79 - 77) and n = 110/2 = 55."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD03H4-0003",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A data set consists of seven values: 12, 19, 28, 45, 52, 58 and x. The mean of the data set is 43. What is the median of the data set?",
+   "correct_answer": "D",
+   "explanation": "The total is 7*43 = 301, so x = 301 - 214 = 87. In order, the values are 12, 19, 28, 45, 52, 58, 87; the median is 45.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 90",
+    "B) 44",
+    "C) 47",
+    "D) 45"
+   ],
+   "distractor_rationales": {
+    "A": "Double the correct value: skipped a division by 2.",
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-03:h4_missing_for_median",
+   "hints": [
+    "Use the mean to find the missing value first.",
+    "The total is the mean times the number of values.",
+    "Put all values in order; the middle one is the median."
+   ],
+   "solution_steps": [
+    "The total is 7*43 = 301, so x = 301 - 214 = 87.",
+    "In order, the values are 12, 19, 28, 45, 52, 58, 87; the median is 45."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-slip",
+    "C": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD03H4-0004",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The mean of 14 test scores is 76. When one score is removed, the mean of the remaining 13 scores is 73. What is the score that was removed?",
+   "correct_answer": "A",
+   "explanation": "Total before: 14*76 = 1064. Total after: 13*73 = 949. Removed score: 1064 - 949 = 115.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 115",
+    "B) 114",
+    "C) 230",
+    "D) 113"
+   ],
+   "distractor_rationales": {
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Double the correct value: skipped a division by 2.",
+    "D": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-03:h4_removed_value",
+   "hints": [
+    "Turn each mean into a total.",
+    "The total before minus the total after is the removed value.",
+    "Multiply each mean by its number of values."
+   ],
+   "solution_steps": [
+    "Total before: 14*76 = 1064.",
+    "Total after: 13*73 = 949.",
+    "Removed score: 1064 - 949 = 115."
+   ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-factor",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD03H4-0005",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The mean of 20 test scores is 65. When one score is removed, the mean of the remaining 19 scores is 66. What is the score that was removed?",
+   "correct_answer": "A",
+   "explanation": "Total before: 20*65 = 1300. Total after: 19*66 = 1254. Removed score: 1300 - 1254 = 46.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 46",
+    "B) 23",
+    "C) -46",
+    "D) 48"
+   ],
+   "distractor_rationales": {
+    "B": "Half the correct value: divided one time too many.",
+    "C": "Right size, wrong sign.",
+    "D": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-03:h4_removed_value",
+   "hints": [
+    "Turn each mean into a total.",
+    "The total before minus the total after is the removed value.",
+    "Multiply each mean by its number of values."
+   ],
+   "solution_steps": [
+    "Total before: 20*65 = 1300.",
+    "Total after: 19*66 = 1254.",
+    "Removed score: 1300 - 1254 = 46."
+   ],
+   "distractor_traps": {
+    "B": "m-factor",
+    "C": "m-sign",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD03H4-0006",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-03",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "A class of 8 students had a mean quiz score of 90. A second class had a mean quiz score of 74. The mean score of all the students in both classes together was 82. How many students are in the second class?",
+   "correct_answer": "8",
+   "explanation": "8*90 + 74n = 82(8 + n), so 8*(90 - 82) = n*(82 - 74) and n = 64/8 = 8.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "8",
+    "8.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-03:h4_group_size",
+   "hints": [
+    "Write the combined total in two ways.",
+    "The combined mean times all students equals the sum of both class totals.",
+    "Collect the terms with the unknown class size on one side."
+   ],
+   "solution_steps": [
+    "8*90 + 74n = 82(8 + n).",
+    "8*(90 - 82) = n*(82 - 74) and n = 64/8 = 8."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD03H4-0007",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The mean of 14 test scores is 44. When one score is removed, the mean of the remaining 13 scores is 41. What is the score that was removed?",
+   "correct_answer": "B",
+   "explanation": "Total before: 14*44 = 616. Total after: 13*41 = 533. Removed score: 616 - 533 = 83.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 82",
+    "B) 83",
+    "C) 85",
+    "D) 166"
+   ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "C": "Off by two: an arithmetic slip.",
+    "D": "Double the correct value: skipped a division by 2."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-03:h4_removed_value",
+   "hints": [
+    "Turn each mean into a total.",
+    "The total before minus the total after is the removed value.",
+    "Multiply each mean by its number of values."
+   ],
+   "solution_steps": [
+    "Total before: 14*44 = 616.",
+    "Total after: 13*41 = 533.",
+    "Removed score: 616 - 533 = 83."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-slip",
+    "D": "m-factor"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD03H4-0008",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-03",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "A class of 5 students had a mean quiz score of 87. A second class had a mean quiz score of 75. The mean score of all the students in both classes together was 80. How many students are in the second class?",
+   "correct_answer": "7",
+   "explanation": "5*87 + 75n = 80(5 + n), so 5*(87 - 80) = n*(80 - 75) and n = 35/5 = 7.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "7",
+    "7.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-03:h4_group_size",
+   "hints": [
+    "Write the combined total in two ways.",
+    "The combined mean times all students equals the sum of both class totals.",
+    "Collect the terms with the unknown class size on one side."
+   ],
+   "solution_steps": [
+    "5*87 + 75n = 80(5 + n).",
+    "5*(87 - 80) = n*(80 - 75) and n = 35/5 = 7."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD03H4-0009",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "A data set consists of seven values: 10, 18, 31, 41, 49, 57 and x. The mean of the data set is 34. What is the median of the data set?",
+   "correct_answer": "32",
+   "explanation": "The total is 7*34 = 238, so x = 238 - 206 = 32. In order, the values are 10, 18, 31, 32, 41, 49, 57; the median is 32.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "32",
+    "32.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-03:h4_missing_for_median",
+   "hints": [
+    "Use the mean to find the missing value first.",
+    "The total is the mean times the number of values.",
+    "Put all values in order; the middle one is the median."
+   ],
+   "solution_steps": [
+    "The total is 7*34 = 238, so x = 238 - 206 = 32.",
+    "In order, the values are 10, 18, 31, 32, 41, 49, 57; the median is 32."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD03H4-0010",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The mean of 8 test scores is 48. When one score is removed, the mean of the remaining 7 scores is 51. What is the score that was removed?",
+   "correct_answer": "27",
+   "explanation": "Total before: 8*48 = 384. Total after: 7*51 = 357. Removed score: 384 - 357 = 27.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "27",
+    "27.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-03:h4_removed_value",
+   "hints": [
+    "Turn each mean into a total.",
+    "The total before minus the total after is the removed value.",
+    "Multiply each mean by its number of values."
+   ],
+   "solution_steps": [
+    "Total before: 8*48 = 384.",
+    "Total after: 7*51 = 357.",
+    "Removed score: 384 - 357 = 27."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD03H4-0011",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-03",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "A class of 12 students had a mean quiz score of 73. A second class had a mean quiz score of 57. The mean score of all the students in both classes together was 65. How many students are in the second class?",
+   "correct_answer": "12",
+   "explanation": "12*73 + 57n = 65(12 + n), so 12*(73 - 65) = n*(65 - 57) and n = 96/8 = 12.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "12",
+    "12.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-03:h4_group_size",
+   "hints": [
+    "Write the combined total in two ways.",
+    "The combined mean times all students equals the sum of both class totals.",
+    "Collect the terms with the unknown class size on one side."
+   ],
+   "solution_steps": [
+    "12*73 + 57n = 65(12 + n).",
+    "12*(73 - 65) = n*(65 - 57) and n = 96/8 = 12."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD03H4-0012",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The mean of 17 test scores is 79. When one score is removed, the mean of the remaining 16 scores is 82. What is the score that was removed?",
+   "correct_answer": "C",
+   "explanation": "Total before: 17*79 = 1343. Total after: 16*82 = 1312. Removed score: 1343 - 1312 = 31.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 33",
+    "B) 30",
+    "C) 31",
+    "D) 29"
+   ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "B": "Off by one: a small arithmetic slip.",
+    "D": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-03:h4_removed_value",
+   "hints": [
+    "Turn each mean into a total.",
+    "The total before minus the total after is the removed value.",
+    "Multiply each mean by its number of values."
+   ],
+   "solution_steps": [
+    "Total before: 17*79 = 1343.",
+    "Total after: 16*82 = 1312.",
+    "Removed score: 1343 - 1312 = 31."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD03H4-0013",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "A data set consists of seven values: 22, 23, 34, 45, 52, 58 and x. The mean of the data set is 45. What is the median of the data set?",
+   "correct_answer": "45",
+   "explanation": "The total is 7*45 = 315, so x = 315 - 234 = 81. In order, the values are 22, 23, 34, 45, 52, 58, 81; the median is 45.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "45",
+    "45.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-03:h4_missing_for_median",
+   "hints": [
+    "Use the mean to find the missing value first.",
+    "The total is the mean times the number of values.",
+    "Put all values in order; the middle one is the median."
+   ],
+   "solution_steps": [
+    "The total is 7*45 = 315, so x = 315 - 234 = 81.",
+    "In order, the values are 22, 23, 34, 45, 52, 58, 81; the median is 45."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD03H4-0014",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The mean of 8 test scores is 76. When one score is removed, the mean of the remaining 7 scores is 73. What is the score that was removed?",
+   "correct_answer": "B",
+   "explanation": "Total before: 8*76 = 608. Total after: 7*73 = 511. Removed score: 608 - 511 = 97.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 96",
+    "B) 97",
+    "C) 9409",
+    "D) 194"
+   ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "C": "Squared the answer instead of stopping.",
+    "D": "Double the correct value: skipped a division by 2."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-03:h4_removed_value",
+   "hints": [
+    "Turn each mean into a total.",
+    "The total before minus the total after is the removed value.",
+    "Multiply each mean by its number of values."
+   ],
+   "solution_steps": [
+    "Total before: 8*76 = 608.",
+    "Total after: 7*73 = 511.",
+    "Removed score: 608 - 511 = 97."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-extra",
+    "D": "m-factor"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD03H4-0015",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-03",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "A class of 29 students had a mean quiz score of 83. A second class had a mean quiz score of 73. The mean score of all the students in both classes together was 78. How many students are in the second class?",
+   "correct_answer": "B",
+   "explanation": "29*83 + 73n = 78(29 + n), so 29*(83 - 78) = n*(78 - 73) and n = 145/5 = 29.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 31",
+    "B) 29",
+    "C) 27",
+    "D) 841"
+   ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "C": "Off by two: an arithmetic slip.",
+    "D": "Squared the answer instead of stopping."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-03:h4_group_size",
+   "hints": [
+    "Write the combined total in two ways.",
+    "The combined mean times all students equals the sum of both class totals.",
+    "Collect the terms with the unknown class size on one side."
+   ],
+   "solution_steps": [
+    "29*83 + 73n = 78(29 + n).",
+    "29*(83 - 78) = n*(78 - 73) and n = 145/5 = 29."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-slip",
+    "D": "m-extra"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD03H4-0016",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A data set consists of seven values: 10, 19, 27, 31, 45, 54 and x. The mean of the data set is 27. What is the median of the data set?",
+   "correct_answer": "D",
+   "explanation": "The total is 7*27 = 189, so x = 189 - 186 = 3. In order, the values are 3, 10, 19, 27, 31, 45, 54; the median is 27.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 29",
+    "B) -27",
+    "C) 54",
+    "D) 27"
+   ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "B": "Right size, wrong sign.",
+    "C": "Double the correct value: skipped a division by 2."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-03:h4_missing_for_median",
+   "hints": [
+    "Use the mean to find the missing value first.",
+    "The total is the mean times the number of values.",
+    "Put all values in order; the middle one is the median."
+   ],
+   "solution_steps": [
+    "The total is 7*27 = 189, so x = 189 - 186 = 3.",
+    "In order, the values are 3, 10, 19, 27, 31, 45, 54; the median is 27."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-sign",
+    "C": "m-factor"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD03H4-0017",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The mean of 11 test scores is 56. When one score is removed, the mean of the remaining 10 scores is 57. What is the score that was removed?",
+   "correct_answer": "46",
+   "explanation": "Total before: 11*56 = 616. Total after: 10*57 = 570. Removed score: 616 - 570 = 46.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "46",
+    "46.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-03:h4_removed_value",
+   "hints": [
+    "Turn each mean into a total.",
+    "The total before minus the total after is the removed value.",
+    "Multiply each mean by its number of values."
+   ],
+   "solution_steps": [
+    "Total before: 11*56 = 616.",
+    "Total after: 10*57 = 570.",
+    "Removed score: 616 - 570 = 46."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD03H4-0018",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The mean of 19 test scores is 41. When one score is removed, the mean of the remaining 18 scores is 38. What is the score that was removed?",
+   "correct_answer": "D",
+   "explanation": "Total before: 19*41 = 779. Total after: 18*38 = 684. Removed score: 779 - 684 = 95.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 94",
+    "B) -95",
+    "C) 190",
+    "D) 95"
+   ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "B": "Right size, wrong sign.",
+    "C": "Double the correct value: skipped a division by 2."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-03:h4_removed_value",
+   "hints": [
+    "Turn each mean into a total.",
+    "The total before minus the total after is the removed value.",
+    "Multiply each mean by its number of values."
+   ],
+   "solution_steps": [
+    "Total before: 19*41 = 779.",
+    "Total after: 18*38 = 684.",
+    "Removed score: 779 - 684 = 95."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-sign",
+    "C": "m-factor"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD03H4-0019",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A data set consists of seven values: 14, 16, 24, 26, 37, 41 and x. The mean of the data set is 31. What is the median of the data set?",
+   "correct_answer": "D",
+   "explanation": "The total is 7*31 = 217, so x = 217 - 158 = 59. In order, the values are 14, 16, 24, 26, 37, 41, 59; the median is 26.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 24",
+    "B) 676",
+    "C) 28",
+    "D) 26"
+   ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "B": "Squared the answer instead of stopping.",
+    "C": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-03:h4_missing_for_median",
+   "hints": [
+    "Use the mean to find the missing value first.",
+    "The total is the mean times the number of values.",
+    "Put all values in order; the middle one is the median."
+   ],
+   "solution_steps": [
+    "The total is 7*31 = 217, so x = 217 - 158 = 59.",
+    "In order, the values are 14, 16, 24, 26, 37, 41, 59; the median is 26."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-extra",
+    "C": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD03H4-0020",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The mean of 15 test scores is 80. When one score is removed, the mean of the remaining 14 scores is 78. What is the score that was removed?",
+   "correct_answer": "B",
+   "explanation": "Total before: 15*80 = 1200. Total after: 14*78 = 1092. Removed score: 1200 - 1092 = 108.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 54",
+    "B) 108",
+    "C) 110",
+    "D) 109"
+   ],
+   "distractor_rationales": {
+    "A": "Half the correct value: divided one time too many.",
+    "C": "Off by two: an arithmetic slip.",
+    "D": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-03:h4_removed_value",
+   "hints": [
+    "Turn each mean into a total.",
+    "The total before minus the total after is the removed value.",
+    "Multiply each mean by its number of values."
+   ],
+   "solution_steps": [
+    "Total before: 15*80 = 1200.",
+    "Total after: 14*78 = 1092.",
+    "Removed score: 1200 - 1092 = 108."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "C": "m-slip",
+    "D": "m-slip"
+   }
   }
  ]
 }

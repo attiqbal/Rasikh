@@ -1,10 +1,12 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { CalendarCheck, ChevronDown, Home, PlayCircle, Target, Timer, type LucideIcon } from "lucide-react";
+import { CalendarCheck, Check, ChevronDown, Home, PlayCircle, Target, Timer, type LucideIcon } from "lucide-react";
 import { ApiError, csrf, post, type Student } from "@/lib/api";
 import { useMe } from "@/lib/session";
 import { studentHref, useCurrentStudent } from "@/lib/current-student";
+import { examName, exams } from "@/lib/catalogue";
+import { Logo } from "@/components/logo";
 
 // Signed-in navigation (docs/product/SITEMAP.md): five main tabs (Today, Learn, Practice, Mock,
 // Plan), shown as a bottom bar on phones and in the top header on wider screens, plus a pill
@@ -52,10 +54,7 @@ export function AppHeader() {
     <header className="sticky top-0 z-30 bg-background/90 px-3 pb-2 pt-3 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-2 rounded-full bg-[#232323] px-2 text-[#fdf9f0]">
         <a href={studentHref(student, "", "/app")} className="flex items-center gap-2 font-display text-lg" aria-label="Examutor, Today">
-          <span aria-hidden className="grid size-10 place-items-center rounded-[14px] bg-[var(--color-ember-orange)] text-[#141414]">
-            e
-          </span>
-          <span aria-hidden className="hidden sm:inline">examutor</span>
+          <Logo wordmark="sm" />
         </a>
         <nav aria-label="Main" className="hidden items-center gap-1 text-sm font-medium md:flex">
           {TABS.map((t) => (
@@ -76,10 +75,11 @@ export function AppHeader() {
   );
 }
 
-/** Student switcher and account links. <details> keeps it working without extra state. */
+/** Student switcher, course switcher and account links. <details> keeps it working without extra state. */
 function AccountMenu({ student }: { student: Student | null }) {
   const { me } = useMe();
   const others = me.students.filter((s) => s.consents.guardian_consent && s.id !== student?.id);
+  const parent = me.account_type === "parent";
   return (
     <details className="group relative [&_summary::-webkit-details-marker]:hidden">
       <summary className="flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-full border-2 border-primary pl-1 pr-3 text-sm font-medium">
@@ -103,10 +103,21 @@ function AccountMenu({ student }: { student: Student | null }) {
             <hr className="my-2 border-hairline" />
           </>
         )}
+        {student && <CourseSwitcher student={student} />}
         <ul>
           <li>
-            <a href="/app" className="flex min-h-11 items-center rounded-full px-4 hover:bg-[#333]">Students and settings</a>
+            <a href="/app" className="flex min-h-11 items-center rounded-full px-4 hover:bg-[#333]">
+              {parent ? "Your family" : "Account and settings"}
+            </a>
           </li>
+          <li>
+            <a href="/app/packages" className="flex min-h-11 items-center rounded-full px-4 hover:bg-[#333]">Packages and codes</a>
+          </li>
+          {me.role === "admin" && (
+            <li>
+              <a href="/app/admin" className="flex min-h-11 items-center rounded-full px-4 font-medium text-primary hover:bg-[#333]">Admin</a>
+            </li>
+          )}
           <li>
             <a href="/how-it-works" className="flex min-h-11 items-center rounded-full px-4 hover:bg-[#333]">How Examutor works</a>
           </li>
@@ -119,6 +130,37 @@ function AccountMenu({ student }: { student: Student | null }) {
         <p className="truncate px-4 pb-1 pt-2 text-xs text-muted-foreground">{me.email}</p>
       </div>
     </details>
+  );
+}
+
+/**
+ * The student's courses (one per exam in content/exams.json). Everything in the app is the SAT
+ * course today; when a second exam goes live this list lets a student move between courses, and
+ * "More courses" leads to the public catalogue (docs/architecture/ADDING_AN_EXAM.md).
+ */
+function CourseSwitcher({ student }: { student: Student }) {
+  const courses = student.exams.length ? student.exams : ["sat"];
+  const more = exams.some((e) => !courses.includes(e.id));
+  return (
+    <>
+      <p className="eyebrow px-4 pb-1 pt-2 text-muted-foreground">Course</p>
+      <ul>
+        {courses.map((id, i) => (
+          <li key={id}>
+            <span className="flex min-h-11 items-center justify-between rounded-full px-4" aria-current={i === 0 ? "true" : undefined}>
+              {examName(id)}
+              {i === 0 && <Check aria-hidden className="size-4 text-primary" />}
+            </span>
+          </li>
+        ))}
+        {more && (
+          <li>
+            <a href="/courses" className="flex min-h-11 items-center rounded-full px-4 text-muted-foreground hover:bg-[#333]">More courses</a>
+          </li>
+        )}
+      </ul>
+      <hr className="my-2 border-hairline" />
+    </>
   );
 }
 

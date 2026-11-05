@@ -25388,6 +25388,2828 @@
     "Then 14 * 4 = 56, which is not 13, so the lines are parallel and distinct.",
     "So the answer is 20."
    ]
+  },
+  {
+   "question_id": "EX-M-ALG01H4-0001",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In the equation 3(x - 5) - 6x = kx + 20, k is a constant. The equation has no solution. What is the value of k?",
+   "correct_answer": "-3",
+   "explanation": "The left side is -3x - 15. With no solution, the x-coefficients match and the constants differ: k = -3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-3",
+    "-3.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h4_no_solution",
+   "hints": [
+    "When does a linear equation have no solution?",
+    "Simplify the left side into the form of some multiple of x plus a constant.",
+    "The x coefficients must match while the constants differ."
+   ],
+   "solution_steps": [
+    "The left side is -3x - 15.",
+    "With no solution, the x-coefficients match and the constants differ: k = -3."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG01H4-0002",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the equation 6(6x + 5) - 3 = px + q, p and q are constants. The equation has infinitely many solutions. What is the value of p + q?",
+   "correct_answer": "D",
+   "explanation": "Expand: 36x + 30 - 3 = 36x + 27. Infinitely many solutions means p = 36 and q = 27, so p + q = 63.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) -63",
+    "B) 65",
+    "C) 61",
+    "D) 63"
+   ],
+   "distractor_rationales": {
+    "A": "Right size, wrong sign.",
+    "B": "Off by two: an arithmetic slip.",
+    "C": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h4_infinite",
+   "hints": [
+    "When does a linear equation have infinitely many solutions?",
+    "Expand the left side completely.",
+    "Both sides must be identical, so match the x coefficients and the constants."
+   ],
+   "solution_steps": [
+    "Expand: 36x + 30 - 3 = 36x + 27.",
+    "Infinitely many solutions means p = 36 and q = 27, so p + q = 63."
+   ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "B": "m-slip",
+    "C": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG01H4-0003",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Tank A holds 556 liters of water and is drained at a constant rate of 9 liters per minute. At the same time, tank B, which holds 116 liters, is filled at a constant rate of 11 liters per minute. After how many minutes will the two tanks hold the same amount of water?",
+   "correct_answer": "D",
+   "explanation": "Solve 556 - 9t = 116 + 11t: 440 = 20t, so t = 22.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 20",
+    "B) 21",
+    "C) 484",
+    "D) 22"
+   ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Squared the answer instead of stopping."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h4_tanks",
+   "hints": [
+    "Write an expression for the water in each tank after t minutes.",
+    "One tank loses water at its rate; the other gains at its rate.",
+    "Set the two expressions equal and solve for t."
+   ],
+   "solution_steps": [
+    "Solve 556 - 9t = 116 + 11t.",
+    "440 = 20t.",
+    "t = 22."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "C": "m-extra"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG01H4-0004",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the equation 2(x - 4) + 3x = kx - 3, k is a constant. The equation has no solution. What is the value of k?",
+   "correct_answer": "C",
+   "explanation": "The left side is 5x - 8. With no solution, the x-coefficients match and the constants differ: k = 5.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 6",
+    "B) 25",
+    "C) 5",
+    "D) 10"
+   ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "B": "Squared the answer instead of stopping.",
+    "D": "Double the correct value: skipped a division by 2."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h4_no_solution",
+   "hints": [
+    "When does a linear equation have no solution?",
+    "Simplify the left side into the form of some multiple of x plus a constant.",
+    "The x coefficients must match while the constants differ."
+   ],
+   "solution_steps": [
+    "The left side is 5x - 8.",
+    "With no solution, the x-coefficients match and the constants differ: k = 5."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-extra",
+    "D": "m-factor"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG01H4-0005",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the equation 5(2x + 7) - 3 = px + q, p and q are constants. The equation has infinitely many solutions. What is the value of p + q?",
+   "correct_answer": "D",
+   "explanation": "Expand: 10x + 35 - 3 = 10x + 32. Infinitely many solutions means p = 10 and q = 32, so p + q = 42.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 44",
+    "B) 43",
+    "C) 40",
+    "D) 42"
+   ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h4_infinite",
+   "hints": [
+    "When does a linear equation have infinitely many solutions?",
+    "Expand the left side completely.",
+    "Both sides must be identical, so match the x coefficients and the constants."
+   ],
+   "solution_steps": [
+    "Expand: 10x + 35 - 3 = 10x + 32.",
+    "Infinitely many solutions means p = 10 and q = 32, so p + q = 42."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "C": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG01H4-0006",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "Tank A holds 761 liters of water and is drained at a constant rate of 15 liters per minute. At the same time, tank B, which holds 20 liters, is filled at a constant rate of 4 liters per minute. After how many minutes will the two tanks hold the same amount of water?",
+   "correct_answer": "39",
+   "explanation": "Solve 761 - 15t = 20 + 4t: 741 = 19t, so t = 39.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "39",
+    "39.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h4_tanks",
+   "hints": [
+    "Write an expression for the water in each tank after t minutes.",
+    "One tank loses water at its rate; the other gains at its rate.",
+    "Set the two expressions equal and solve for t."
+   ],
+   "solution_steps": [
+    "Solve 761 - 15t = 20 + 4t.",
+    "741 = 19t.",
+    "t = 39."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG01H4-0007",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In the equation 9(x - 6) + 3x = kx + 16, k is a constant. The equation has no solution. What is the value of k?",
+   "correct_answer": "12",
+   "explanation": "The left side is 12x - 54. With no solution, the x-coefficients match and the constants differ: k = 12.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "12",
+    "12.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h4_no_solution",
+   "hints": [
+    "When does a linear equation have no solution?",
+    "Simplify the left side into the form of some multiple of x plus a constant.",
+    "The x coefficients must match while the constants differ."
+   ],
+   "solution_steps": [
+    "The left side is 12x - 54.",
+    "With no solution, the x-coefficients match and the constants differ: k = 12."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG01H4-0008",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the equation 5(5x + 3) - 10 = px + q, p and q are constants. The equation has infinitely many solutions. What is the value of p + q?",
+   "correct_answer": "A",
+   "explanation": "Expand: 25x + 15 - 10 = 25x + 5. Infinitely many solutions means p = 25 and q = 5, so p + q = 30.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 30",
+    "B) 60",
+    "C) 15",
+    "D) 32"
+   ],
+   "distractor_rationales": {
+    "B": "Double the correct value: skipped a division by 2.",
+    "C": "Half the correct value: divided one time too many.",
+    "D": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h4_infinite",
+   "hints": [
+    "When does a linear equation have infinitely many solutions?",
+    "Expand the left side completely.",
+    "Both sides must be identical, so match the x coefficients and the constants."
+   ],
+   "solution_steps": [
+    "Expand: 25x + 15 - 10 = 25x + 5.",
+    "Infinitely many solutions means p = 25 and q = 5, so p + q = 30."
+   ],
+   "distractor_traps": {
+    "B": "m-factor",
+    "C": "m-factor",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG01H4-0009",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Tank A holds 269 liters of water and is drained at a constant rate of 9 liters per minute. At the same time, tank B, which holds 60 liters, is filled at a constant rate of 2 liters per minute. After how many minutes will the two tanks hold the same amount of water?",
+   "correct_answer": "C",
+   "explanation": "Solve 269 - 9t = 60 + 2t: 209 = 11t, so t = 19.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 361",
+    "B) -19",
+    "C) 19",
+    "D) 17"
+   ],
+   "distractor_rationales": {
+    "A": "Squared the answer instead of stopping.",
+    "B": "Right size, wrong sign.",
+    "D": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h4_tanks",
+   "hints": [
+    "Write an expression for the water in each tank after t minutes.",
+    "One tank loses water at its rate; the other gains at its rate.",
+    "Set the two expressions equal and solve for t."
+   ],
+   "solution_steps": [
+    "Solve 269 - 9t = 60 + 2t.",
+    "209 = 11t.",
+    "t = 19."
+   ],
+   "distractor_traps": {
+    "A": "m-extra",
+    "B": "m-sign",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG01H4-0010",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In the equation 3(5x - 9) - 8 = px + q, p and q are constants. The equation has infinitely many solutions. What is the value of p + q?",
+   "correct_answer": "-20",
+   "explanation": "Expand: 15x - 27 - 8 = 15x - 35. Infinitely many solutions means p = 15 and q = -35, so p + q = -20.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-20",
+    "-20.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h4_infinite",
+   "hints": [
+    "When does a linear equation have infinitely many solutions?",
+    "Expand the left side completely.",
+    "Both sides must be identical, so match the x coefficients and the constants."
+   ],
+   "solution_steps": [
+    "Expand: 15x - 27 - 8 = 15x - 35.",
+    "Infinitely many solutions means p = 15 and q = -35, so p + q = -20."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG01H4-0011",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Tank A holds 621 liters of water and is drained at a constant rate of 11 liters per minute. At the same time, tank B, which holds 49 liters, is filled at a constant rate of 11 liters per minute. After how many minutes will the two tanks hold the same amount of water?",
+   "correct_answer": "C",
+   "explanation": "Solve 621 - 11t = 49 + 11t: 572 = 22t, so t = 26.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 676",
+    "B) 28",
+    "C) 26",
+    "D) 25"
+   ],
+   "distractor_rationales": {
+    "A": "Squared the answer instead of stopping.",
+    "B": "Off by two: an arithmetic slip.",
+    "D": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h4_tanks",
+   "hints": [
+    "Write an expression for the water in each tank after t minutes.",
+    "One tank loses water at its rate; the other gains at its rate.",
+    "Set the two expressions equal and solve for t."
+   ],
+   "solution_steps": [
+    "Solve 621 - 11t = 49 + 11t.",
+    "572 = 22t.",
+    "t = 26."
+   ],
+   "distractor_traps": {
+    "A": "m-extra",
+    "B": "m-slip",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG01H4-0012",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the equation 9(x - 9) - 6x = kx - 17, k is a constant. The equation has no solution. What is the value of k?",
+   "correct_answer": "A",
+   "explanation": "The left side is 3x - 81. With no solution, the x-coefficients match and the constants differ: k = 3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 3",
+    "B) -3",
+    "C) 2",
+    "D) 1"
+   ],
+   "distractor_rationales": {
+    "B": "Right size, wrong sign.",
+    "C": "Off by one: a small arithmetic slip.",
+    "D": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h4_no_solution",
+   "hints": [
+    "When does a linear equation have no solution?",
+    "Simplify the left side into the form of some multiple of x plus a constant.",
+    "The x coefficients must match while the constants differ."
+   ],
+   "solution_steps": [
+    "The left side is 3x - 81.",
+    "With no solution, the x-coefficients match and the constants differ: k = 3."
+   ],
+   "distractor_traps": {
+    "B": "m-sign",
+    "C": "m-slip",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG01H4-0013",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the equation 6(2x - 4) - 30 = px + q, p and q are constants. The equation has infinitely many solutions. What is the value of p + q?",
+   "correct_answer": "B",
+   "explanation": "Expand: 12x - 24 - 30 = 12x - 54. Infinitely many solutions means p = 12 and q = -54, so p + q = -42.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) -40",
+    "B) -42",
+    "C) -21",
+    "D) 42"
+   ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "C": "Half the correct value: divided one time too many.",
+    "D": "Right size, wrong sign."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h4_infinite",
+   "hints": [
+    "When does a linear equation have infinitely many solutions?",
+    "Expand the left side completely.",
+    "Both sides must be identical, so match the x coefficients and the constants."
+   ],
+   "solution_steps": [
+    "Expand: 12x - 24 - 30 = 12x - 54.",
+    "Infinitely many solutions means p = 12 and q = -54, so p + q = -42."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-factor",
+    "D": "m-sign"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG01H4-0014",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Tank A holds 522 liters of water and is drained at a constant rate of 13 liters per minute. At the same time, tank B, which holds 90 liters, is filled at a constant rate of 3 liters per minute. After how many minutes will the two tanks hold the same amount of water?",
+   "correct_answer": "C",
+   "explanation": "Solve 522 - 13t = 90 + 3t: 432 = 16t, so t = 27.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) -27",
+    "B) 729",
+    "C) 27",
+    "D) 26"
+   ],
+   "distractor_rationales": {
+    "A": "Right size, wrong sign.",
+    "B": "Squared the answer instead of stopping.",
+    "D": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h4_tanks",
+   "hints": [
+    "Write an expression for the water in each tank after t minutes.",
+    "One tank loses water at its rate; the other gains at its rate.",
+    "Set the two expressions equal and solve for t."
+   ],
+   "solution_steps": [
+    "Solve 522 - 13t = 90 + 3t.",
+    "432 = 16t.",
+    "t = 27."
+   ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "B": "m-extra",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG01H4-0015",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the equation 7(x - 6) - 2x = kx - 12, k is a constant. The equation has no solution. What is the value of k?",
+   "correct_answer": "C",
+   "explanation": "The left side is 5x - 42. With no solution, the x-coefficients match and the constants differ: k = 5.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 4",
+    "B) 10",
+    "C) 5",
+    "D) 25"
+   ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "B": "Double the correct value: skipped a division by 2.",
+    "D": "Squared the answer instead of stopping."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h4_no_solution",
+   "hints": [
+    "When does a linear equation have no solution?",
+    "Simplify the left side into the form of some multiple of x plus a constant.",
+    "The x coefficients must match while the constants differ."
+   ],
+   "solution_steps": [
+    "The left side is 5x - 42.",
+    "With no solution, the x-coefficients match and the constants differ: k = 5."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-factor",
+    "D": "m-extra"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG01H4-0016",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In the equation 6(6x - 3) - 9 = px + q, p and q are constants. The equation has infinitely many solutions. What is the value of p + q?",
+   "correct_answer": "9",
+   "explanation": "Expand: 36x - 18 - 9 = 36x - 27. Infinitely many solutions means p = 36 and q = -27, so p + q = 9.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "9",
+    "9.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h4_infinite",
+   "hints": [
+    "When does a linear equation have infinitely many solutions?",
+    "Expand the left side completely.",
+    "Both sides must be identical, so match the x coefficients and the constants."
+   ],
+   "solution_steps": [
+    "Expand: 36x - 18 - 9 = 36x - 27.",
+    "Infinitely many solutions means p = 36 and q = -27, so p + q = 9."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG01H4-0017",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Tank A holds 719 liters of water and is drained at a constant rate of 12 liters per minute. At the same time, tank B, which holds 89 liters, is filled at a constant rate of 6 liters per minute. After how many minutes will the two tanks hold the same amount of water?",
+   "correct_answer": "B",
+   "explanation": "Solve 719 - 12t = 89 + 6t: 630 = 18t, so t = 35.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 70",
+    "B) 35",
+    "C) 37",
+    "D) 34"
+   ],
+   "distractor_rationales": {
+    "A": "Double the correct value: skipped a division by 2.",
+    "C": "Off by two: an arithmetic slip.",
+    "D": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h4_tanks",
+   "hints": [
+    "Write an expression for the water in each tank after t minutes.",
+    "One tank loses water at its rate; the other gains at its rate.",
+    "Set the two expressions equal and solve for t."
+   ],
+   "solution_steps": [
+    "Solve 719 - 12t = 89 + 6t.",
+    "630 = 18t.",
+    "t = 35."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "C": "m-slip",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG01H4-0018",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the equation 3(x - 7) - 2x = kx - 9, k is a constant. The equation has no solution. What is the value of k?",
+   "correct_answer": "C",
+   "explanation": "The left side is x - 21. With no solution, the x-coefficients match and the constants differ: k = 1.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 0",
+    "B) -1",
+    "C) 1",
+    "D) 2"
+   ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "B": "Right size, wrong sign.",
+    "D": "Double the correct value: skipped a division by 2."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h4_no_solution",
+   "hints": [
+    "When does a linear equation have no solution?",
+    "Simplify the left side into the form of some multiple of x plus a constant.",
+    "The x coefficients must match while the constants differ."
+   ],
+   "solution_steps": [
+    "The left side is x - 21.",
+    "With no solution, the x-coefficients match and the constants differ: k = 1."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-sign",
+    "D": "m-factor"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG01H4-0019",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In the equation 4(2x + 2) - 5 = px + q, p and q are constants. The equation has infinitely many solutions. What is the value of p + q?",
+   "correct_answer": "11",
+   "explanation": "Expand: 8x + 8 - 5 = 8x + 3. Infinitely many solutions means p = 8 and q = 3, so p + q = 11.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "11",
+    "11.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h4_infinite",
+   "hints": [
+    "When does a linear equation have infinitely many solutions?",
+    "Expand the left side completely.",
+    "Both sides must be identical, so match the x coefficients and the constants."
+   ],
+   "solution_steps": [
+    "Expand: 8x + 8 - 5 = 8x + 3.",
+    "Infinitely many solutions means p = 8 and q = 3, so p + q = 11."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG01H4-0020",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Tank A holds 955 liters of water and is drained at a constant rate of 15 liters per minute. At the same time, tank B, which holds 43 liters, is filled at a constant rate of 9 liters per minute. After how many minutes will the two tanks hold the same amount of water?",
+   "correct_answer": "B",
+   "explanation": "Solve 955 - 15t = 43 + 9t: 912 = 24t, so t = 38.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 76",
+    "B) 38",
+    "C) 39",
+    "D) 36"
+   ],
+   "distractor_rationales": {
+    "A": "Double the correct value: skipped a division by 2.",
+    "C": "Off by one: a small arithmetic slip.",
+    "D": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h4_tanks",
+   "hints": [
+    "Write an expression for the water in each tank after t minutes.",
+    "One tank loses water at its rate; the other gains at its rate.",
+    "Set the two expressions equal and solve for t."
+   ],
+   "solution_steps": [
+    "Solve 955 - 15t = 43 + 9t.",
+    "912 = 24t.",
+    "t = 38."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "C": "m-slip",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG02H4-0001",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The equation 12x + 8y = W gives the total kilograms, W, of a truck's load, where x is the number of small crates and y is the number of large crates. If x increases by 8 and W stays the same, by how much must y decrease?",
+   "correct_answer": "12",
+   "explanation": "Keeping 12x + 8y fixed, a change of +8 in x needs 8*Δy = -12*8, so y decreases by 96/8 = 12.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "12",
+    "12.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h4_trade_off",
+   "hints": [
+    "If the total stays the same, how must the two changes balance?",
+    "The change in the first term must cancel the change in the second term.",
+    "Divide the first term's change by the second coefficient."
+   ],
+   "solution_steps": [
+    "Keeping 12x + 8y fixed, a change of +8 in x needs 8*Δy = -12*8.",
+    "y decreases by 96/8 = 12."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG02H4-0002",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The point (c, d) lies on the graph of 5x + 5y = -105 in the xy-plane, and d is 9 less than c. What is the value of c?",
+   "correct_answer": "-6",
+   "explanation": "Substitute d = c - 9: 5c + 5(c - 9) = -105, so 10c = -60 and c = -6.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-6",
+    "-6.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h4_point_on_line",
+   "hints": [
+    "Use the relationship between the two coordinates to remove one unknown.",
+    "Replace d with an expression in c.",
+    "Substitute into the line's equation and solve for c."
+   ],
+   "solution_steps": [
+    "Substitute d = c - 9.",
+    "5c + 5(c - 9) = -105.",
+    "10c = -60 and c = -6."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG02H4-0003",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the xy-plane, line ℓ has equation 3x - 2y = 3. Line m is parallel to line ℓ and passes through the point (-8, 8). The equation of line m can be written as 3x - 2y = w, where w is a constant. What is the value of w?",
+   "correct_answer": "C",
+   "explanation": "Parallel lines share the left side. Substitute (-8, 8): 3(-8) - 2(8) = -40.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) -41",
+    "B) -39",
+    "C) -40",
+    "D) -20"
+   ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "B": "Off by one: a small arithmetic slip.",
+    "D": "Half the correct value: divided one time too many."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h4_parallel_constant",
+   "hints": [
+    "What do parallel lines in this form have in common?",
+    "Parallel lines can share the same left side and differ only in the constant.",
+    "Substitute the given point into the left side to find the constant."
+   ],
+   "solution_steps": [
+    "Parallel lines share the left side.",
+    "Substitute (-8, 8): 3(-8) - 2(8) = -40."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "D": "m-factor"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG02H4-0004",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "The equation 10x + 4y = W gives the total seconds, W, of a playlist, where x is the number of short songs and y is the number of long songs. If x increases by 8 and W stays the same, by how much must y decrease?",
+   "correct_answer": "C",
+   "explanation": "Keeping 10x + 4y fixed, a change of +8 in x needs 4*Δy = -10*8, so y decreases by 80/4 = 20.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 21",
+    "B) 400",
+    "C) 20",
+    "D) -20"
+   ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "B": "Squared the answer instead of stopping.",
+    "D": "Right size, wrong sign."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h4_trade_off",
+   "hints": [
+    "If the total stays the same, how must the two changes balance?",
+    "The change in the first term must cancel the change in the second term.",
+    "Divide the first term's change by the second coefficient."
+   ],
+   "solution_steps": [
+    "Keeping 10x + 4y fixed, a change of +8 in x needs 4*Δy = -10*8.",
+    "y decreases by 80/4 = 20."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-extra",
+    "D": "m-sign"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG02H4-0005",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The point (c, d) lies on the graph of 7x - 3y = 7 in the xy-plane, and d is 1 less than c. What is the value of c?",
+   "correct_answer": "D",
+   "explanation": "Substitute d = c - 1: 7c - 3(c - 1) = 7, so 4c = 4 and c = 1.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 0",
+    "B) -1",
+    "C) 2",
+    "D) 1"
+   ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "B": "Off by two: an arithmetic slip.",
+    "C": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h4_point_on_line",
+   "hints": [
+    "Use the relationship between the two coordinates to remove one unknown.",
+    "Replace d with an expression in c.",
+    "Substitute into the line's equation and solve for c."
+   ],
+   "solution_steps": [
+    "Substitute d = c - 1.",
+    "7c - 3(c - 1) = 7.",
+    "4c = 4 and c = 1."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "C": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG02H4-0006",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the xy-plane, line ℓ has equation 4x + 2y = 6. Line m is parallel to line ℓ and passes through the point (8, 2). The equation of line m can be written as 4x + 2y = w, where w is a constant. What is the value of w?",
+   "correct_answer": "D",
+   "explanation": "Parallel lines share the left side. Substitute (8, 2): 4(8) + 2(2) = 36.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 1296",
+    "B) 35",
+    "C) -36",
+    "D) 36"
+   ],
+   "distractor_rationales": {
+    "A": "Squared the answer instead of stopping.",
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Right size, wrong sign."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h4_parallel_constant",
+   "hints": [
+    "What do parallel lines in this form have in common?",
+    "Parallel lines can share the same left side and differ only in the constant.",
+    "Substitute the given point into the left side to find the constant."
+   ],
+   "solution_steps": [
+    "Parallel lines share the left side.",
+    "Substitute (8, 2): 4(8) + 2(2) = 36."
+   ],
+   "distractor_traps": {
+    "A": "m-extra",
+    "B": "m-slip",
+    "C": "m-sign"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG02H4-0007",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The equation 12x + 8y = W gives the total dollars, W, of the night's sales, where x is the number of adult tickets and y is the number of child tickets. If x increases by 40 and W stays the same, by how much must y decrease?",
+   "correct_answer": "60",
+   "explanation": "Keeping 12x + 8y fixed, a change of +40 in x needs 8*Δy = -12*40, so y decreases by 480/8 = 60.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "60",
+    "60.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h4_trade_off",
+   "hints": [
+    "If the total stays the same, how must the two changes balance?",
+    "The change in the first term must cancel the change in the second term.",
+    "Divide the first term's change by the second coefficient."
+   ],
+   "solution_steps": [
+    "Keeping 12x + 8y fixed, a change of +40 in x needs 8*Δy = -12*40.",
+    "y decreases by 480/8 = 60."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG02H4-0008",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The point (c, d) lies on the graph of 4x - 3y = 18 in the xy-plane, and d is 7 less than c. What is the value of c?",
+   "correct_answer": "-3",
+   "explanation": "Substitute d = c - 7: 4c - 3(c - 7) = 18, so c = -3 and c = -3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-3",
+    "-3.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h4_point_on_line",
+   "hints": [
+    "Use the relationship between the two coordinates to remove one unknown.",
+    "Replace d with an expression in c.",
+    "Substitute into the line's equation and solve for c."
+   ],
+   "solution_steps": [
+    "Substitute d = c - 7.",
+    "4c - 3(c - 7) = 18.",
+    "c = -3 and c = -3."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG02H4-0009",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the xy-plane, line ℓ has equation 8x - 4y = 14. Line m is parallel to line ℓ and passes through the point (-3, 2). The equation of line m can be written as 8x - 4y = w, where w is a constant. What is the value of w?",
+   "correct_answer": "B",
+   "explanation": "Parallel lines share the left side. Substitute (-3, 2): 8(-3) - 4(2) = -32.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 1024",
+    "B) -32",
+    "C) -34",
+    "D) -30"
+   ],
+   "distractor_rationales": {
+    "A": "Squared the answer instead of stopping.",
+    "C": "Off by two: an arithmetic slip.",
+    "D": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h4_parallel_constant",
+   "hints": [
+    "What do parallel lines in this form have in common?",
+    "Parallel lines can share the same left side and differ only in the constant.",
+    "Substitute the given point into the left side to find the constant."
+   ],
+   "solution_steps": [
+    "Parallel lines share the left side.",
+    "Substitute (-3, 2): 8(-3) - 4(2) = -32."
+   ],
+   "distractor_traps": {
+    "A": "m-extra",
+    "C": "m-slip",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG02H4-0010",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "The equation 10x + 4y = W gives the total kilograms, W, of a truck's load, where x is the number of small crates and y is the number of large crates. If x increases by 20 and W stays the same, by how much must y decrease?",
+   "correct_answer": "C",
+   "explanation": "Keeping 10x + 4y fixed, a change of +20 in x needs 4*Δy = -10*20, so y decreases by 200/4 = 50.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 52",
+    "B) 51",
+    "C) 50",
+    "D) 25"
+   ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "B": "Off by one: a small arithmetic slip.",
+    "D": "Half the correct value: divided one time too many."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h4_trade_off",
+   "hints": [
+    "If the total stays the same, how must the two changes balance?",
+    "The change in the first term must cancel the change in the second term.",
+    "Divide the first term's change by the second coefficient."
+   ],
+   "solution_steps": [
+    "Keeping 10x + 4y fixed, a change of +20 in x needs 4*Δy = -10*20.",
+    "y decreases by 200/4 = 50."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "D": "m-factor"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG02H4-0011",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The point (c, d) lies on the graph of 4x - 3y = -28 in the xy-plane, and d is 8 more than c. What is the value of c?",
+   "correct_answer": "D",
+   "explanation": "Substitute d = c + 8: 4c - 3(c + 8) = -28, so c = -4 and c = -4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) -2",
+    "B) 16",
+    "C) 4",
+    "D) -4"
+   ],
+   "distractor_rationales": {
+    "A": "Half the correct value: divided one time too many.",
+    "B": "Squared the answer instead of stopping.",
+    "C": "Right size, wrong sign."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h4_point_on_line",
+   "hints": [
+    "Use the relationship between the two coordinates to remove one unknown.",
+    "Replace d with an expression in c.",
+    "Substitute into the line's equation and solve for c."
+   ],
+   "solution_steps": [
+    "Substitute d = c + 8.",
+    "4c - 3(c + 8) = -28.",
+    "c = -4 and c = -4."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-extra",
+    "C": "m-sign"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG02H4-0012",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the xy-plane, line ℓ has equation 6x - 4y = 36. Line m is parallel to line ℓ and passes through the point (8, -2). The equation of line m can be written as 6x - 4y = w, where w is a constant. What is the value of w?",
+   "correct_answer": "D",
+   "explanation": "Parallel lines share the left side. Substitute (8, -2): 6(8) - 4(-2) = 56.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 28",
+    "B) 57",
+    "C) 55",
+    "D) 56"
+   ],
+   "distractor_rationales": {
+    "A": "Half the correct value: divided one time too many.",
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h4_parallel_constant",
+   "hints": [
+    "What do parallel lines in this form have in common?",
+    "Parallel lines can share the same left side and differ only in the constant.",
+    "Substitute the given point into the left side to find the constant."
+   ],
+   "solution_steps": [
+    "Parallel lines share the left side.",
+    "Substitute (8, -2): 6(8) - 4(-2) = 56."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-slip",
+    "C": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG02H4-0013",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "The equation 18x + 12y = W gives the total seconds, W, of a playlist, where x is the number of short songs and y is the number of long songs. If x increases by 24 and W stays the same, by how much must y decrease?",
+   "correct_answer": "A",
+   "explanation": "Keeping 18x + 12y fixed, a change of +24 in x needs 12*Δy = -18*24, so y decreases by 432/12 = 36.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 36",
+    "B) 72",
+    "C) 34",
+    "D) 35"
+   ],
+   "distractor_rationales": {
+    "B": "Double the correct value: skipped a division by 2.",
+    "C": "Off by two: an arithmetic slip.",
+    "D": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h4_trade_off",
+   "hints": [
+    "If the total stays the same, how must the two changes balance?",
+    "The change in the first term must cancel the change in the second term.",
+    "Divide the first term's change by the second coefficient."
+   ],
+   "solution_steps": [
+    "Keeping 18x + 12y fixed, a change of +24 in x needs 12*Δy = -18*24.",
+    "y decreases by 432/12 = 36."
+   ],
+   "distractor_traps": {
+    "B": "m-factor",
+    "C": "m-slip",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG02H4-0014",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The point (c, d) lies on the graph of 6x - 3y = 39 in the xy-plane, and d is 8 less than c. What is the value of c?",
+   "correct_answer": "A",
+   "explanation": "Substitute d = c - 8: 6c - 3(c - 8) = 39, so 3c = 15 and c = 5.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 5",
+    "B) 25",
+    "C) 7",
+    "D) 4"
+   ],
+   "distractor_rationales": {
+    "B": "Squared the answer instead of stopping.",
+    "C": "Off by two: an arithmetic slip.",
+    "D": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h4_point_on_line",
+   "hints": [
+    "Use the relationship between the two coordinates to remove one unknown.",
+    "Replace d with an expression in c.",
+    "Substitute into the line's equation and solve for c."
+   ],
+   "solution_steps": [
+    "Substitute d = c - 8.",
+    "6c - 3(c - 8) = 39.",
+    "3c = 15 and c = 5."
+   ],
+   "distractor_traps": {
+    "B": "m-extra",
+    "C": "m-slip",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG02H4-0015",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the xy-plane, line ℓ has equation 3x + 3y = 36. Line m is parallel to line ℓ and passes through the point (1, -3). The equation of line m can be written as 3x + 3y = w, where w is a constant. What is the value of w?",
+   "correct_answer": "C",
+   "explanation": "Parallel lines share the left side. Substitute (1, -3): 3(1) + 3(-3) = -6.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) -12",
+    "B) -4",
+    "C) -6",
+    "D) -5"
+   ],
+   "distractor_rationales": {
+    "A": "Double the correct value: skipped a division by 2.",
+    "B": "Off by two: an arithmetic slip.",
+    "D": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h4_parallel_constant",
+   "hints": [
+    "What do parallel lines in this form have in common?",
+    "Parallel lines can share the same left side and differ only in the constant.",
+    "Substitute the given point into the left side to find the constant."
+   ],
+   "solution_steps": [
+    "Parallel lines share the left side.",
+    "Substitute (1, -3): 3(1) + 3(-3) = -6."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-slip",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG02H4-0016",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The equation 18x + 12y = W gives the total dollars, W, of the night's sales, where x is the number of adult tickets and y is the number of child tickets. If x increases by 60 and W stays the same, by how much must y decrease?",
+   "correct_answer": "90",
+   "explanation": "Keeping 18x + 12y fixed, a change of +60 in x needs 12*Δy = -18*60, so y decreases by 1080/12 = 90.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "90",
+    "90.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h4_trade_off",
+   "hints": [
+    "If the total stays the same, how must the two changes balance?",
+    "The change in the first term must cancel the change in the second term.",
+    "Divide the first term's change by the second coefficient."
+   ],
+   "solution_steps": [
+    "Keeping 18x + 12y fixed, a change of +60 in x needs 12*Δy = -18*60.",
+    "y decreases by 1080/12 = 90."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG02H4-0017",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The point (c, d) lies on the graph of 8x + 3y = 106 in the xy-plane, and d is 6 more than c. What is the value of c?",
+   "correct_answer": "A",
+   "explanation": "Substitute d = c + 6: 8c + 3(c + 6) = 106, so 11c = 88 and c = 8.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 8",
+    "B) 6",
+    "C) 4",
+    "D) 7"
+   ],
+   "distractor_rationales": {
+    "B": "Off by two: an arithmetic slip.",
+    "C": "Half the correct value: divided one time too many.",
+    "D": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h4_point_on_line",
+   "hints": [
+    "Use the relationship between the two coordinates to remove one unknown.",
+    "Replace d with an expression in c.",
+    "Substitute into the line's equation and solve for c."
+   ],
+   "solution_steps": [
+    "Substitute d = c + 6.",
+    "8c + 3(c + 6) = 106.",
+    "11c = 88 and c = 8."
+   ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-factor",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG02H4-0018",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In the xy-plane, line ℓ has equation 8x + 5y = 31. Line m is parallel to line ℓ and passes through the point (-2, -2). The equation of line m can be written as 8x + 5y = w, where w is a constant. What is the value of w?",
+   "correct_answer": "-26",
+   "explanation": "Parallel lines share the left side. Substitute (-2, -2): 8(-2) + 5(-2) = -26.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-26",
+    "-26.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h4_parallel_constant",
+   "hints": [
+    "What do parallel lines in this form have in common?",
+    "Parallel lines can share the same left side and differ only in the constant.",
+    "Substitute the given point into the left side to find the constant."
+   ],
+   "solution_steps": [
+    "Parallel lines share the left side.",
+    "Substitute (-2, -2): 8(-2) + 5(-2) = -26."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG02H4-0019",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The equation 9x + 6y = W gives the total dollars, W, of the night's sales, where x is the number of adult tickets and y is the number of child tickets. If x increases by 18 and W stays the same, by how much must y decrease?",
+   "correct_answer": "27",
+   "explanation": "Keeping 9x + 6y fixed, a change of +18 in x needs 6*Δy = -9*18, so y decreases by 162/6 = 27.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "27",
+    "27.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h4_trade_off",
+   "hints": [
+    "If the total stays the same, how must the two changes balance?",
+    "The change in the first term must cancel the change in the second term.",
+    "Divide the first term's change by the second coefficient."
+   ],
+   "solution_steps": [
+    "Keeping 9x + 6y fixed, a change of +18 in x needs 6*Δy = -9*18.",
+    "y decreases by 162/6 = 27."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG02H4-0020",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The point (c, d) lies on the graph of 8x - 4y = -32 in the xy-plane, and d is 6 more than c. What is the value of c?",
+   "correct_answer": "C",
+   "explanation": "Substitute d = c + 6: 8c - 4(c + 6) = -32, so 4c = -8 and c = -2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 4",
+    "B) 2",
+    "C) -2",
+    "D) 0"
+   ],
+   "distractor_rationales": {
+    "A": "Squared the answer instead of stopping.",
+    "B": "Right size, wrong sign.",
+    "D": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h4_point_on_line",
+   "hints": [
+    "Use the relationship between the two coordinates to remove one unknown.",
+    "Replace d with an expression in c.",
+    "Substitute into the line's equation and solve for c."
+   ],
+   "solution_steps": [
+    "Substitute d = c + 6.",
+    "8c - 4(c + 6) = -32.",
+    "4c = -8 and c = -2."
+   ],
+   "distractor_traps": {
+    "A": "m-extra",
+    "B": "m-sign",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG03H4-0001",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The total cost, in dollars, of a gym membership is a linear function of the number of months, m, a person has been a member, and includes a one-time joining fee. After 3 months, the total cost is $196. After 9 months, the total cost is $520. What is the joining fee, in dollars?",
+   "correct_answer": "34",
+   "explanation": "Monthly rate = (520 - 196)/(9 - 3) = 54. Fee = 196 - 54*3 = 34.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "34",
+    "34.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h4_plan_fee",
+   "hints": [
+    "The cost grows by the same amount each month.",
+    "Find the monthly rate from the change in cost over the change in months.",
+    "Subtract the monthly charges from either total to find the fee."
+   ],
+   "solution_steps": [
+    "Monthly rate = (520 - 196)/(9 - 3) = 54.",
+    "Fee = 196 - 54*3 = 34."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG03H4-0002",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "For the linear function h, h(-2) = -32; h(-1) = -26; h(1) = -14. For what value of x does h(x) = 124?",
+   "correct_answer": "A",
+   "explanation": "Slope = 6, so h(x) = 6x - 20. Solve 6x - 20 = 124: x = 24.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 24",
+    "B) 23",
+    "C) 48",
+    "D) 22"
+   ],
+   "distractor_rationales": {
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Double the correct value: skipped a division by 2.",
+    "D": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h4_input_for_output",
+   "hints": [
+    "Find the slope from two rows of the table.",
+    "Use the slope and one row to write the function.",
+    "Set the function equal to the target value and solve."
+   ],
+   "solution_steps": [
+    "Slope = 6, so h(x) = 6x - 20.",
+    "Solve 6x - 20 = 124: x = 24."
+   ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-factor",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG03H4-0003",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "For the linear function f, f(0) = 7 and f(6) = 25. The function g is defined by g(x) = f(2x) - 7. What is the value of g(-5)?",
+   "correct_answer": "-30",
+   "explanation": "Slope = (25 - 7)/(6 - 0) = 3, so f(x) = 3x + 7. Then g(-5) = f(-10) - 7 = -23 - 7 = -30.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-30",
+    "-30.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h4_scaled_input",
+   "hints": [
+    "Find the slope of f from the two given values.",
+    "Write f in slope-intercept form.",
+    "Evaluate f at twice the input, then subtract the constant."
+   ],
+   "solution_steps": [
+    "Slope = (25 - 7)/(6 - 0) = 3, so f(x) = 3x + 7.",
+    "Then g(-5) = f(-10) - 7 = -23 - 7 = -30."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG03H4-0004",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The total cost, in dollars, of a gym membership is a linear function of the number of months, m, a person has been a member, and includes a one-time joining fee. After 4 months, the total cost is $183. After 14 months, the total cost is $343. What is the joining fee, in dollars?",
+   "correct_answer": "119",
+   "explanation": "Monthly rate = (343 - 183)/(14 - 4) = 16. Fee = 183 - 16*4 = 119.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "119",
+    "119.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h4_plan_fee",
+   "hints": [
+    "The cost grows by the same amount each month.",
+    "Find the monthly rate from the change in cost over the change in months.",
+    "Subtract the monthly charges from either total to find the fee."
+   ],
+   "solution_steps": [
+    "Monthly rate = (343 - 183)/(14 - 4) = 16.",
+    "Fee = 183 - 16*4 = 119."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG03H4-0005",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "For the linear function h, h(-2) = 7; h(0) = 19; h(5) = 49. For what value of x does h(x) = 79?",
+   "correct_answer": "B",
+   "explanation": "Slope = 6, so h(x) = 6x + 19. Solve 6x + 19 = 79: x = 10.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 11",
+    "B) 10",
+    "C) 12",
+    "D) 9"
+   ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "C": "Off by two: an arithmetic slip.",
+    "D": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h4_input_for_output",
+   "hints": [
+    "Find the slope from two rows of the table.",
+    "Use the slope and one row to write the function.",
+    "Set the function equal to the target value and solve."
+   ],
+   "solution_steps": [
+    "Slope = 6, so h(x) = 6x + 19.",
+    "Solve 6x + 19 = 79: x = 10."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-slip",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG03H4-0006",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "For the linear function f, f(2) = -2 and f(9) = 12. The function g is defined by g(x) = f(2x) - 6. What is the value of g(-4)?",
+   "correct_answer": "D",
+   "explanation": "Slope = (12 + 2)/(9 - 2) = 2, so f(x) = 2x - 6. Then g(-4) = f(-8) - 6 = -22 - 6 = -28.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) -56",
+    "B) -27",
+    "C) -30",
+    "D) -28"
+   ],
+   "distractor_rationales": {
+    "A": "Double the correct value: skipped a division by 2.",
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h4_scaled_input",
+   "hints": [
+    "Find the slope of f from the two given values.",
+    "Write f in slope-intercept form.",
+    "Evaluate f at twice the input, then subtract the constant."
+   ],
+   "solution_steps": [
+    "Slope = (12 + 2)/(9 - 2) = 2, so f(x) = 2x - 6.",
+    "Then g(-4) = f(-8) - 6 = -22 - 6 = -28."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-slip",
+    "C": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG03H4-0007",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The total cost, in dollars, of a gym membership is a linear function of the number of months, m, a person has been a member, and includes a one-time joining fee. After 4 months, the total cost is $237. After 12 months, the total cost is $501. What is the joining fee, in dollars?",
+   "correct_answer": "B",
+   "explanation": "Monthly rate = (501 - 237)/(12 - 4) = 33. Fee = 237 - 33*4 = 105.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 103",
+    "B) 105",
+    "C) 210",
+    "D) 104"
+   ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "C": "Double the correct value: skipped a division by 2.",
+    "D": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h4_plan_fee",
+   "hints": [
+    "The cost grows by the same amount each month.",
+    "Find the monthly rate from the change in cost over the change in months.",
+    "Subtract the monthly charges from either total to find the fee."
+   ],
+   "solution_steps": [
+    "Monthly rate = (501 - 237)/(12 - 4) = 33.",
+    "Fee = 237 - 33*4 = 105."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-factor",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG03H4-0008",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "For the linear function h, h(-3) = -19; h(1) = 5; h(2) = 11. For what value of x does h(x) = 89?",
+   "correct_answer": "15",
+   "explanation": "Slope = 6, so h(x) = 6x - 1. Solve 6x - 1 = 89: x = 15.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "15",
+    "15.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h4_input_for_output",
+   "hints": [
+    "Find the slope from two rows of the table.",
+    "Use the slope and one row to write the function.",
+    "Set the function equal to the target value and solve."
+   ],
+   "solution_steps": [
+    "Slope = 6, so h(x) = 6x - 1.",
+    "Solve 6x - 1 = 89: x = 15."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG03H4-0009",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "For the linear function f, f(-1) = -10 and f(8) = 17. The function g is defined by g(x) = f(2x) - 7. What is the value of g(-1)?",
+   "correct_answer": "C",
+   "explanation": "Slope = (17 + 10)/(8 + 1) = 3, so f(x) = 3x - 7. Then g(-1) = f(-2) - 7 = -13 - 7 = -20.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 400",
+    "B) -21",
+    "C) -20",
+    "D) -18"
+   ],
+   "distractor_rationales": {
+    "A": "Squared the answer instead of stopping.",
+    "B": "Off by one: a small arithmetic slip.",
+    "D": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h4_scaled_input",
+   "hints": [
+    "Find the slope of f from the two given values.",
+    "Write f in slope-intercept form.",
+    "Evaluate f at twice the input, then subtract the constant."
+   ],
+   "solution_steps": [
+    "Slope = (17 + 10)/(8 + 1) = 3, so f(x) = 3x - 7.",
+    "Then g(-1) = f(-2) - 7 = -13 - 7 = -20."
+   ],
+   "distractor_traps": {
+    "A": "m-extra",
+    "B": "m-slip",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG03H4-0010",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The total cost, in dollars, of a gym membership is a linear function of the number of months, m, a person has been a member, and includes a one-time joining fee. After 3 months, the total cost is $284. After 9 months, the total cost is $560. What is the joining fee, in dollars?",
+   "correct_answer": "146",
+   "explanation": "Monthly rate = (560 - 284)/(9 - 3) = 46. Fee = 284 - 46*3 = 146.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "146",
+    "146.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h4_plan_fee",
+   "hints": [
+    "The cost grows by the same amount each month.",
+    "Find the monthly rate from the change in cost over the change in months.",
+    "Subtract the monthly charges from either total to find the fee."
+   ],
+   "solution_steps": [
+    "Monthly rate = (560 - 284)/(9 - 3) = 46.",
+    "Fee = 284 - 46*3 = 146."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG03H4-0011",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "For the linear function h, h(-2) = 21; h(-1) = 17; h(5) = -7. For what value of x does h(x) = 61?",
+   "correct_answer": "D",
+   "explanation": "Slope = -4, so h(x) = -4x + 13. Solve -4x + 13 = 61: x = -12.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) -6",
+    "B) -11",
+    "C) -24",
+    "D) -12"
+   ],
+   "distractor_rationales": {
+    "A": "Half the correct value: divided one time too many.",
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Double the correct value: skipped a division by 2."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h4_input_for_output",
+   "hints": [
+    "Find the slope from two rows of the table.",
+    "Use the slope and one row to write the function.",
+    "Set the function equal to the target value and solve."
+   ],
+   "solution_steps": [
+    "Slope = -4, so h(x) = -4x + 13.",
+    "Solve -4x + 13 = 61: x = -12."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-slip",
+    "C": "m-factor"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG03H4-0012",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "For the linear function f, f(0) = -13 and f(8) = -53. The function g is defined by g(x) = f(2x) - 1. What is the value of g(3)?",
+   "correct_answer": "-44",
+   "explanation": "Slope = (-53 + 13)/(8 - 0) = -5, so f(x) = -5x - 13. Then g(3) = f(6) - 1 = -43 - 1 = -44.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-44",
+    "-44.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h4_scaled_input",
+   "hints": [
+    "Find the slope of f from the two given values.",
+    "Write f in slope-intercept form.",
+    "Evaluate f at twice the input, then subtract the constant."
+   ],
+   "solution_steps": [
+    "Slope = (-53 + 13)/(8 - 0) = -5, so f(x) = -5x - 13.",
+    "Then g(3) = f(6) - 1 = -43 - 1 = -44."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG03H4-0013",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The total cost, in dollars, of a gym membership is a linear function of the number of months, m, a person has been a member, and includes a one-time joining fee. After 3 months, the total cost is $197. After 8 months, the total cost is $492. What is the joining fee, in dollars?",
+   "correct_answer": "20",
+   "explanation": "Monthly rate = (492 - 197)/(8 - 3) = 59. Fee = 197 - 59*3 = 20.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "20",
+    "20.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h4_plan_fee",
+   "hints": [
+    "The cost grows by the same amount each month.",
+    "Find the monthly rate from the change in cost over the change in months.",
+    "Subtract the monthly charges from either total to find the fee."
+   ],
+   "solution_steps": [
+    "Monthly rate = (492 - 197)/(8 - 3) = 59.",
+    "Fee = 197 - 59*3 = 20."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG03H4-0014",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "For the linear function h, h(-1) = -6; h(0) = -3; h(5) = 12. For what value of x does h(x) = -30?",
+   "correct_answer": "-9",
+   "explanation": "Slope = 3, so h(x) = 3x - 3. Solve 3x - 3 = -30: x = -9.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-9",
+    "-9.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h4_input_for_output",
+   "hints": [
+    "Find the slope from two rows of the table.",
+    "Use the slope and one row to write the function.",
+    "Set the function equal to the target value and solve."
+   ],
+   "solution_steps": [
+    "Slope = 3, so h(x) = 3x - 3.",
+    "Solve 3x - 3 = -30: x = -9."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG03H4-0015",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "For the linear function f, f(-3) = 10 and f(4) = -18. The function g is defined by g(x) = f(2x) - 7. What is the value of g(1)?",
+   "correct_answer": "-17",
+   "explanation": "Slope = (-18 - 10)/(4 + 3) = -4, so f(x) = -4x - 2. Then g(1) = f(2) - 7 = -10 - 7 = -17.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-17",
+    "-17.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h4_scaled_input",
+   "hints": [
+    "Find the slope of f from the two given values.",
+    "Write f in slope-intercept form.",
+    "Evaluate f at twice the input, then subtract the constant."
+   ],
+   "solution_steps": [
+    "Slope = (-18 - 10)/(4 + 3) = -4, so f(x) = -4x - 2.",
+    "Then g(1) = f(2) - 7 = -10 - 7 = -17."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG03H4-0016",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The total cost, in dollars, of a gym membership is a linear function of the number of months, m, a person has been a member, and includes a one-time joining fee. After 6 months, the total cost is $454. After 11 months, the total cost is $749. What is the joining fee, in dollars?",
+   "correct_answer": "100",
+   "explanation": "Monthly rate = (749 - 454)/(11 - 6) = 59. Fee = 454 - 59*6 = 100.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "100",
+    "100.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h4_plan_fee",
+   "hints": [
+    "The cost grows by the same amount each month.",
+    "Find the monthly rate from the change in cost over the change in months.",
+    "Subtract the monthly charges from either total to find the fee."
+   ],
+   "solution_steps": [
+    "Monthly rate = (749 - 454)/(11 - 6) = 59.",
+    "Fee = 454 - 59*6 = 100."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG03H4-0017",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "For the linear function h, h(-3) = -36; h(-2) = -30; h(1) = -12. For what value of x does h(x) = 36?",
+   "correct_answer": "C",
+   "explanation": "Slope = 6, so h(x) = 6x - 18. Solve 6x - 18 = 36: x = 9.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 11",
+    "B) 7",
+    "C) 9",
+    "D) 18"
+   ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "B": "Off by two: an arithmetic slip.",
+    "D": "Double the correct value: skipped a division by 2."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h4_input_for_output",
+   "hints": [
+    "Find the slope from two rows of the table.",
+    "Use the slope and one row to write the function.",
+    "Set the function equal to the target value and solve."
+   ],
+   "solution_steps": [
+    "Slope = 6, so h(x) = 6x - 18.",
+    "Solve 6x - 18 = 36: x = 9."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "D": "m-factor"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG03H4-0018",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "For the linear function f, f(-3) = -15 and f(4) = 13. The function g is defined by g(x) = f(2x) - 11. What is the value of g(1)?",
+   "correct_answer": "-6",
+   "explanation": "Slope = (13 + 15)/(4 + 3) = 4, so f(x) = 4x - 3. Then g(1) = f(2) - 11 = 5 - 11 = -6.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-6",
+    "-6.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h4_scaled_input",
+   "hints": [
+    "Find the slope of f from the two given values.",
+    "Write f in slope-intercept form.",
+    "Evaluate f at twice the input, then subtract the constant."
+   ],
+   "solution_steps": [
+    "Slope = (13 + 15)/(4 + 3) = 4, so f(x) = 4x - 3.",
+    "Then g(1) = f(2) - 11 = 5 - 11 = -6."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG03H4-0019",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The total cost, in dollars, of a gym membership is a linear function of the number of months, m, a person has been a member, and includes a one-time joining fee. After 3 months, the total cost is $179. After 13 months, the total cost is $609. What is the joining fee, in dollars?",
+   "correct_answer": "D",
+   "explanation": "Monthly rate = (609 - 179)/(13 - 3) = 43. Fee = 179 - 43*3 = 50.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) -50",
+    "B) 25",
+    "C) 51",
+    "D) 50"
+   ],
+   "distractor_rationales": {
+    "A": "Right size, wrong sign.",
+    "B": "Half the correct value: divided one time too many.",
+    "C": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h4_plan_fee",
+   "hints": [
+    "The cost grows by the same amount each month.",
+    "Find the monthly rate from the change in cost over the change in months.",
+    "Subtract the monthly charges from either total to find the fee."
+   ],
+   "solution_steps": [
+    "Monthly rate = (609 - 179)/(13 - 3) = 43.",
+    "Fee = 179 - 43*3 = 50."
+   ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "B": "m-factor",
+    "C": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG03H4-0020",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "For the linear function h, h(-3) = -10; h(0) = -16; h(4) = -24. For what value of x does h(x) = -34?",
+   "correct_answer": "B",
+   "explanation": "Slope = -2, so h(x) = -2x - 16. Solve -2x - 16 = -34: x = 9.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 18",
+    "B) 9",
+    "C) 11",
+    "D) 7"
+   ],
+   "distractor_rationales": {
+    "A": "Double the correct value: skipped a division by 2.",
+    "C": "Off by two: an arithmetic slip.",
+    "D": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h4_input_for_output",
+   "hints": [
+    "Find the slope from two rows of the table.",
+    "Use the slope and one row to write the function.",
+    "Set the function equal to the target value and solve."
+   ],
+   "solution_steps": [
+    "Slope = -2, so h(x) = -2x - 16.",
+    "Solve -2x - 16 = -34: x = 9."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "C": "m-slip",
+    "D": "m-slip"
+   }
   }
  ]
 }

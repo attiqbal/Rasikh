@@ -10,19 +10,26 @@ a drop-down (hamburger) on phones, plus a "Start free" bar in the thumb zone.
 
 | Page | Path | What it is for |
 | --- | --- | --- |
-| Home | `/` | Testing-and-tuition pitch, "Look inside" demo, plans teaser, FAQ |
+| Courses | `/courses` | Every live exam (and planned ones Atif chose to list), same Test, Learn, Practise, Re-test shape |
+| Home | `/` | Testing-and-tuition pitch, pick your course (score-scale cards), what you get (each marked Free, Plan or Add-on), "Look inside" demo, packages with prices, FAQ |
 | Digital SAT course | `/courses/sat` | Test format, every skill with its lesson title, minutes and video count, getting-started videos |
 | How it works | `/how-it-works` | Test, learn, practise, re-test loop; the five in-app tabs; our promises; devices |
-| Study plans | `/plans` | Sprint, Prep, Mastery from the plan files; free vs plan table (no prices yet) |
+| Packages | `/packages` (`/plans` redirects) | Free starter, Sprint, Prep, Mastery cards with prices from the API (Admin edits them), voucher code box, add-ons, free vs plan table, FAQ |
 | About | `/about` | How we work, where we are, disclaimers |
-| Log in, Start free, Reset password | `/sign-in`, `/sign-up`, `/reset-password` | Account |
+| Log in, Start free, Reset password | `/sign-in`, `/sign-up`, `/reset-password` | Account. Sign-up asks "I want to study" or "I'm a parent" (`?as=learner` / `?as=parent` skip the question); under-18s get a link to send a parent |
 
-Header menu: Digital SAT, How it works, Plans, About, Log in. Footer: Courses, Examutor, Your
-account columns, plus the College Board disclaimer.
+Header menu (laid out like Mock Test Room's, 2026-11-05): logo as Home, Digital SAT, Try free,
+Packages, How it works, About, then Sign in, Sign up and Start free. Phones and tablets keep every
+link in a bottom tab bar (no hidden menu). Footer: Courses, Free, Account, Examutor columns, the
+giant EXAMUTOR wordmark and the small print. Logo: `web/components/logo.tsx` (also `app/icon.svg`).
 
 The course and plans pages read `web/lib/catalogue.json`, generated from `content/sat` by
 `web/scripts/build-catalogue.mjs` (the web image only contains `web/`). `npm test` fails when the
 file is stale; regenerate it after changing skills, lessons, videos, traps or plans.
+
+Signed in, from the account menu: **Packages and codes** (`/app/packages`: what each student has
+and until when, and a box to use a voucher code) and, for the owner only, **Admin** (`/app/admin`:
+overview, voucher codes, packages and prices, students, codes used). See docs/product/ADMIN.md.
 
 ## Signed in
 
@@ -42,8 +49,10 @@ and none chosen yet, a tab opens a "which student?" page.
 | Mock | `/app/s/<id>/mock` | Running mock, start mock or practice mode, test layout, before-you-start tips. Exam `/app/exam/<id>`, results `/app/exam/<id>/report` |
 | Plan | `/app/s/<id>/plan` | Choose a plan, or today's tasks and catch-up |
 
-`/app` is the guardian's "Students and settings" page: open a student, add a student, and the AI
-tutor switch for each student (moved here from the student's home page).
+`/app` is the family dashboard for parent accounts ("Your family": each child's streak and week, skills,
+study plan, a door into their area and their AI tutor setting; add a child; add your own study
+profile) and "Account and settings" for learner accounts, who land on their own Today page after
+sign-in. The account menu also has a Course switcher (the student's enrolled exams).
 
 ## Cross-links
 

@@ -82,4 +82,4 @@ The web app has a Study plan page at `/app/s/{id}/plan`.
 
 ## Pricing (Atif to decide)
 
-Pricing is proposed in `docs/product/STUDY_PLANS.md` section 7 (one-time passes: Sprint USD 39, Prep USD 89, Mastery USD 149) and is not decided. An earlier draft of this document suggested USD 29 / 59 / 89; that suggestion is withdrawn so there is one proposal to review. The scheduled mock counts here (4 / 5 / 7) are higher than the proposal's package table (2 / 3 / 5); Atif to confirm which to sell.
+Pricing is proposed in `docs/product/PRICING.md` (one-time passes: Sprint USD 39, Prep USD 99, Mastery USD 159) and is not decided. An earlier draft of this document suggested USD 29 / 59 / 89; that suggestion is withdrawn so there is one proposal to review. The scheduled mock counts here (4 / 5 / 7) are higher than the proposal's package table (2 / 3 / 5); Atif to confirm which to sell.

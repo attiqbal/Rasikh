@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ApiError, csrf, post } from "@/lib/api";
+import { ApiError, csrf, get, post, type Me } from "@/lib/api";
+import { homeFor } from "@/lib/current-student";
 import { Button, ErrorNote, Field, Shell } from "@/components/ui";
 
 export default function SignIn() {
@@ -17,7 +18,9 @@ export default function SignIn() {
     try {
       const r = await post<{ csrf_token: string }>("/auth/login", { email, password });
       csrf.set(r.csrf_token);
-      window.location.href = "/app";
+      // Back to the page that sent you here (only pages inside the app), else your home.
+      const next = new URLSearchParams(window.location.search).get("next");
+      window.location.href = next && /^\/app(\/|\?|$)/.test(next) ? next : homeFor(await get<Me>("/me").catch(() => null));
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Could not sign in. Try again.");
       setBusy(false);
