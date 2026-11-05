@@ -84,7 +84,7 @@ This is one student. Different students may overlap, so the targets are a minimu
 | 10 | Text structure and purpose (+21), rhetorical synthesis (+20), textual evidence findings (+20), form, structure and sense (+19); closes those four gaps; blind solve 80/80 | 80 | merged (#75) |
 | 11 | The last gaps: words in context (+18), transitions (+18), quantitative evidence (+14, code-checked templates), boundaries (+13), central ideas (+10), inferences (+10), cross-text (+4); blind solve 86/87; the miss and the flagged items were rewritten | 87 | merged (#75) |
 | 12 | Math hard items (bands 6 and 7): ADV-01, ALG-01, ALG-02, ALG-03, GEO-03, PSD-03, +20 each; blind solve 120/120 | 120 | this PR |
-| 13 | Exam-grade Math candidates (`math-exam-candidates.json`, written one by one, not templates): 66 for a full form plus 60 hard; blind solve 126/126 | 126 | this PR |
+| 13 | Exam-grade Math candidates (`math-exam-candidates.json`, written one by one, not templates): 66 for a full form plus 108 more (60 hard, 48 easy and medium for a second form); blind solve 174/174 | 174 | this PR |
 
 Batches 1 to 6 bring Sprint and Prep to full coverage with headroom and halve the Mastery gap. Mastery needs batch 7 as well (decision D8 already puts Mastery last).
 
@@ -106,6 +106,6 @@ One full mock form uses, per section, Module 1 plus both Module 2 variants: Read
 | R&W, drafts allowed | about 12 | easy items |
 | R&W, reviewed only | 2 | only about 50 approved hard items |
 | Math drill bank | about 22 | but every item is a template variant, so forms repeat patterns |
-| Math exam-grade candidates | 1 | 126 hand-written items; a second form needs about 45 more |
+| Math exam-grade candidates | 2 | 174 hand-written items (sets 1 to 4); the second form is complete |
 
 So the next gains come from reviewing the hard R&W drafts and writing more hand-made Math. An AI reviewer rated most hand-written "hard" Math items as medium; difficulty bands should be recalibrated from real student responses once the learning loop has data.

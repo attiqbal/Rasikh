@@ -420,6 +420,8 @@ def build() -> list[dict]:
           sp.expand((x - 5) ** 2 + (y + 2) ** 2 - 36 - (x**2 + y**2 - 10 * x + 4 * y - 7)) == 0)
     set2(s)
     set3(s)
+    from math_exam4 import set4
+    set4(s)
     return s.items
 
 
