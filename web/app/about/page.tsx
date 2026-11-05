@@ -3,59 +3,92 @@ import { ClosingCta, PageHero, SecondaryButton, SectionTitle, SitePage } from "@
 
 export const metadata: Metadata = {
   title: "About: Examutor",
-  description: "Examutor is an online testing and tuition service. Original questions, people-reviewed lessons, fair scoring.",
+  description: "Examutor is made for the student who knew it, got it wrong anyway, and wants to know why.",
 };
 
-const values = [
+const moments = [
   {
-    title: "Teach, don't just test",
-    body: "A score on its own does not help anyone improve. Every question comes with an explanation, every skill with a lesson, and every miss becomes something to practise.",
+    title: "“I knew that!”",
+    body: "You did. You read the question too fast, solved for x when it asked for 2x, or picked the answer that sounded smart. That is not a lack of ability, it is a habit, and habits can be fixed. Examutor names yours and shows you when you dodge it.",
   },
   {
-    title: "Our own work, checked by people",
-    body: "Questions, lessons and videos are written for Examutor. Nothing is copied from official test material. People review each one before it is used.",
+    title: "Stuck at 11pm",
+    body: "Nobody to ask, and the answer key only says “C”. So you can ask the tutor, and it nudges you one step at a time instead of dumping the whole solution. Stop the moment it clicks.",
   },
   {
-    title: "Rules decide scores, not AI",
-    body: "Answer keys, timers and results come from fixed, tested rules on our server. AI helps explain and coach, but it never marks your work.",
+    title: "Same score, third time",
+    body: "Taking another full test and hoping is exhausting. Instead, every miss turns into a few short questions on exactly that skill, so the next attempt is different for a reason.",
   },
   {
-    title: "Safe for teenagers",
-    body: "Students aged 13 to 17 join with a guardian's consent. We ask for an age range only, keep personal data to a minimum and never show ads.",
+    title: "Test-day nerves",
+    body: "Part of the fear is the unknown: the timer, the screen, the pressure. The mock runs on a real-feeling clock, so by test day it already feels familiar.",
   },
+];
+
+const promises = [
+  "You can be wrong here. Nothing is judged, and every miss is just information.",
+  "No ads and no selling your data, ever.",
+  "No copied test material. Every question and lesson is written for Examutor and checked by a person.",
+  "No score promises. Our mock score is an honest estimate, and we say so.",
 ];
 
 export default function About() {
   return (
     <SitePage current="/about">
-      <PageHero eyebrow="About us" title={<>Built to <span className="text-pulse">teach</span></>}>
+      <PageHero eyebrow="Why this exists" title={<>Made for the <span className="text-pulse">late-night</span> you</>}>
         <p>
-          Examutor is an online testing and tuition service. We started with the Digital SAT. A practice test can show you
-          where you are stuck; we want to show you how to get unstuck too.
+          The one with a phone in one hand, a practice question that will not make sense, and a test that feels a long way
+          off and far too close at the same time. Examutor is built for that person.
         </p>
       </PageHero>
 
-      <section className="band-cream px-4 py-20 sm:px-6 md:py-28" aria-labelledby="values-title">
+      <section className="band-cream px-4 py-20 sm:px-6 md:py-28" aria-labelledby="moments-title">
         <div className="mx-auto max-w-5xl">
-          <SectionTitle id="values-title" eyebrow="What we believe">How we work</SectionTitle>
+          <SectionTitle id="moments-title" eyebrow="Sound familiar?">We have all been there</SectionTitle>
           <ol className="mt-12 grid gap-4 md:grid-cols-2">
-            {values.map((v, i) => (
-              <li key={v.title} className="band-dark rounded-[var(--radius-lg)] p-6 md:p-8">
-                <span className="font-display text-5xl text-primary">0{i + 1}</span>
-                <h2 className="mt-4 font-display text-3xl leading-[0.9]">{v.title}</h2>
-                <p className="mt-3 leading-relaxed text-foreground">{v.body}</p>
+            {moments.map((m) => (
+              <li key={m.title} className="band-dark rounded-[var(--radius-lg)] p-6 md:p-8">
+                <h3 className="font-display text-3xl leading-[0.9]">{m.title}</h3>
+                <p className="mt-4 leading-relaxed text-foreground">{m.body}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
+      <section className="band-dark px-4 py-20 sm:px-6 md:py-28" aria-labelledby="idea-title">
+        <div className="mx-auto max-w-3xl text-center">
+          <SectionTitle id="idea-title" eyebrow="The idea">A wrong answer is useful</SectionTitle>
+          <p className="mt-8 text-lg leading-relaxed text-foreground">
+            A score tells you where you are. It cannot tell you why. So we spend less time on the number and more on the
+            reason behind each mistake, because that is the part you can actually change.
+          </p>
+          <p className="mt-6 text-lg leading-relaxed text-foreground">
+            Study in ten minutes on the bus or an hour at the desk. Either way, the next thing you see is chosen because
+            it helps you.
+          </p>
+        </div>
+      </section>
+
+      <section className="band-cream px-4 py-20 sm:px-6 md:py-28" aria-labelledby="promises-title">
+        <div className="mx-auto max-w-3xl">
+          <SectionTitle id="promises-title" eyebrow="Our side of the deal">Straight with you</SectionTitle>
+          <ul className="mt-12 space-y-4">
+            {promises.map((p) => (
+              <li key={p} className="band-dark rounded-[var(--radius-lg)] px-6 py-5 text-lg leading-snug">
+                {p}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section className="band-dark px-4 py-20 sm:px-6 md:py-28" aria-labelledby="now-title">
         <div className="mx-auto max-w-3xl text-center">
-          <SectionTitle id="now-title" eyebrow="Where we are">Early days</SectionTitle>
+          <SectionTitle id="now-title" eyebrow="Where we are">Early, on purpose</SectionTitle>
           <p className="mt-8 leading-relaxed text-foreground">
-            Examutor is in private testing. The Digital SAT course is first; more exams will follow once it is right.
-            Prices, the final plan line-up and our legal terms will be published before we open to everyone.
+            Examutor is in private testing. The Digital SAT is first, and more exams come once it is right. Prices and our
+            legal terms will be published before we open to everyone.
           </p>
           <p className="mt-6 text-sm text-muted-foreground">
             Examutor is not affiliated with or endorsed by the College Board. SAT is a trademark registered by the College
