@@ -44,7 +44,7 @@ test("signed-out pages have the site menu and footer", async ({ page }) => {
     ["/courses/sat", /Digital/],
     ["/how-it-works", /Test\. Learn/],
     ["/plans", /A course that fits/],
-    ["/about", /Built to/],
+    ["/about", /late-night/i],
   ] as const) {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
