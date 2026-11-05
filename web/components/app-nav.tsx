@@ -6,6 +6,7 @@ import { ApiError, csrf, post, type Student } from "@/lib/api";
 import { useMe } from "@/lib/session";
 import { studentHref, useCurrentStudent } from "@/lib/current-student";
 import { examName, exams } from "@/lib/catalogue";
+import { Logo } from "@/components/logo";
 
 // Signed-in navigation (docs/product/SITEMAP.md): five main tabs (Today, Learn, Practice, Mock,
 // Plan), shown as a bottom bar on phones and in the top header on wider screens, plus a pill
@@ -53,10 +54,7 @@ export function AppHeader() {
     <header className="sticky top-0 z-30 bg-background/90 px-3 pb-2 pt-3 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-2 rounded-full bg-[#232323] px-2 text-[#fdf9f0]">
         <a href={studentHref(student, "", "/app")} className="flex items-center gap-2 font-display text-lg" aria-label="Examutor, Today">
-          <span aria-hidden className="grid size-10 place-items-center rounded-[14px] bg-[var(--color-ember-orange)] text-[#141414]">
-            e
-          </span>
-          <span aria-hidden className="hidden sm:inline">examutor</span>
+          <Logo wordmark="sm" />
         </a>
         <nav aria-label="Main" className="hidden items-center gap-1 text-sm font-medium md:flex">
           {TABS.map((t) => (
@@ -112,6 +110,14 @@ function AccountMenu({ student }: { student: Student | null }) {
               {parent ? "Your family" : "Account and settings"}
             </a>
           </li>
+          <li>
+            <a href="/app/packages" className="flex min-h-11 items-center rounded-full px-4 hover:bg-[#333]">Packages and codes</a>
+          </li>
+          {me.role === "admin" && (
+            <li>
+              <a href="/app/admin" className="flex min-h-11 items-center rounded-full px-4 font-medium text-primary hover:bg-[#333]">Admin</a>
+            </li>
+          )}
           <li>
             <a href="/how-it-works" className="flex min-h-11 items-center rounded-full px-4 hover:bg-[#333]">How Examutor works</a>
           </li>

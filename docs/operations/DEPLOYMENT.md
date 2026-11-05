@@ -123,6 +123,7 @@ All commands from `/opt/examutor` as `ubuntu`. The scripts need `sudo` in front,
 | New site password | `deploy/people.sh password <username>` |
 | Take someone's access away | `deploy/people.sh remove <username>` (instant) |
 | Forgotten app password | `deploy/account.sh reset-password <email>` (signs them out everywhere) |
+| Open Admin (packages, prices, voucher codes) to an account | `deploy/account.sh make-admin <email>`, then sign out and in again |
 | Who has access | `deploy/people.sh list` |
 | Status / logs | `docker compose -f deploy/compose.yml ps` / `... logs -f --tail 100 api` |
 | Restart one part | `docker compose -f deploy/compose.yml restart api` |

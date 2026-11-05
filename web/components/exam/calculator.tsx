@@ -60,7 +60,7 @@ export function Calculator({ onClose, desmosAllowed }: { onClose: () => void; de
         <p role="status" className="border-b border-border bg-muted px-3 py-2 text-sm">
           The Desmos graphing calculator comes with a paid plan. This built-in calculator is free for
           everyone and works the same way on every Math question.{" "}
-          <a href="/plans" target="_blank" rel="noopener" className="font-semibold underline">See plans</a>
+          <a href="/packages" target="_blank" rel="noopener" className="font-semibold underline">See packages</a>
         </p>
       )}
       {mode === "desmos" && desmosAllowed ? (

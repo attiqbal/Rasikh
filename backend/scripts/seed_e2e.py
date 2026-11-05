@@ -6,6 +6,7 @@ slice of the question bank as reviewed drafts, so the web app has something to s
 """
 
 import re
+from datetime import date
 from typing import Any
 
 from sqlalchemy import select
@@ -14,6 +15,7 @@ from sqlalchemy.orm import sessionmaker
 from app.config import Settings
 from app.core.email import FakeEmailSender
 from app.db import make_engine
+from app.modules.billing.models import Voucher
 from app.modules.identity.models import User
 from app.modules.identity.service import IdentityService
 from app.modules.question_bank.importer import DEFAULT_DIR, import_items, load_dir
@@ -54,6 +56,10 @@ def main() -> None:
         profile = svc.create_student(user, "Sam", "16-17")
         svc.confirm_guardian_consent(_token(mail))
         svc.set_optional_consent(user, profile.id, "ai_tutor", True)
+        # Admin too, so the browser checks can open Admin; and one free code for the Sprint plan.
+        user.role = "admin"
+        db.add(Voucher(code="E2E-FREE", kind="percent", value=100, package_ids=["sprint"],
+                       starts_on=date.today(), note="browser checks"))
         db.commit()
         print(f"seeded {EMAIL} with student {profile.id} and {len(chosen)} questions")
 

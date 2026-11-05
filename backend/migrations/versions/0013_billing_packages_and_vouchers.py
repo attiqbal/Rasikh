@@ -25,7 +25,7 @@ def _now() -> sa.TextClause:
 PACKAGES = [
     # id, kind, name, label, summary, price_cents, access_days, features, bullets, highlight,
     # active, sort
-    ('free', 'free', 'Free', 'Try it', 'No card needed', 0, None, [],
+    ('free', 'free', 'Free starter', 'Try it', 'No card needed', 0, None, [],
      ['Every practice question, with explanations', 'All lessons and videos',
       'Skill map, flashcards and the trap guide', 'Starting check and full mock exams',
       'Built-in tutor'], False, True, 0),

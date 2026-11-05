@@ -43,7 +43,7 @@ test("signed-out pages have the site menu and footer", async ({ page }) => {
   for (const [path, heading] of [
     ["/courses/sat", /Digital/],
     ["/how-it-works", /Test\. Learn/],
-    ["/plans", /A course that fits/],
+    ["/packages", /Packages/],
     ["/about", /late-night/i],
   ] as const) {
     await page.goto(path);
@@ -51,9 +51,31 @@ test("signed-out pages have the site menu and footer", async ({ page }) => {
     await expect(page.getByRole("contentinfo")).toBeVisible();
     await accessible(page, path);
   }
-  await page.locator("summary[aria-label=Menu]").click();
-  await page.getByRole("link", { name: "Plans", exact: true }).first().click();
-  await page.waitForURL("**/plans");
+  // Phones keep the whole menu in a tab bar, with no hidden menu.
+  await page.getByRole("navigation", { name: "Site" }).getByRole("link", { name: "Packages" }).click();
+  await page.waitForURL("**/packages");
+  await expect(page.getByRole("heading", { name: "Prep" })).toBeVisible();
+  // The old address still works.
+  await page.goto("/plans");
+  await page.waitForURL("**/packages");
+});
+
+test("a voucher code unlocks a plan, and Admin lists the code as used", async ({ page }) => {
+  await page.goto("/packages#code");
+  await page.fill("input[name=code]", "e2e-free");
+  await page.selectOption("select[name=package]", "sprint");
+  await page.getByRole("button", { name: "Use code" }).click();
+  await page.waitForURL("**/app/packages?**");
+  await page.getByRole("button", { name: "Use code" }).click();
+  await expect(page.getByRole("status")).toContainText("Sprint is now on Sam's account");
+  await accessible(page, "packages and codes");
+  await page.goto("/app/admin");
+  await page.getByRole("tab", { name: "Voucher codes" }).click();
+  await expect(page.getByText("E2E-FREE")).toBeVisible();
+  await accessible(page, "admin codes");
+  await page.getByRole("tab", { name: "Packages and prices" }).click();
+  await expect(page.getByRole("button", { name: "Save packages" })).toBeVisible();
+  await accessible(page, "admin packages");
 });
 
 test("practise a question, answer it and see the explanation", async ({ page }) => {

@@ -1,0 +1,86 @@
+import { ArrowRight } from "lucide-react";
+import { accessLine, price, type SitePackage } from "@/lib/packages";
+
+// Package cards and add-on rows for the Packages page and the landing page, laid out like Mock
+// Test Room's: an eyebrow label, the name, a big price, one line on access, the features as
+// chips and one button at the bottom. Colours are Examutor's own (Poster palette).
+
+export function PackageCards({ packages, cta = "sign-up" }: { packages: SitePackage[]; cta?: "sign-up" | "app" }) {
+  const cards = packages.filter((p) => p.kind !== "addon");
+  return (
+    <div className={`grid gap-4 sm:grid-cols-2 ${cards.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+      {cards.map((p) => (
+        <PackageCard key={p.id} pkg={p} href={cta === "app" ? "/app/packages" : p.kind === "free" ? "/sign-up" : `/sign-up?package=${p.id}`} />
+      ))}
+    </div>
+  );
+}
+
+function PackageCard({ pkg, href }: { pkg: SitePackage; href: string }) {
+  const hi = pkg.highlight;
+  return (
+    <article
+      className={`flex flex-col rounded-[var(--radius-lg)] p-6 ${hi ? "band-lilac ring-4 ring-primary" : "bg-card text-card-foreground"}`}
+      aria-labelledby={`pkg-${pkg.id}`}
+    >
+      {pkg.label ? (
+        <span className={`eyebrow w-fit ${hi ? "rounded-full bg-[#141414] px-3 py-1.5 text-primary" : "text-muted-foreground"}`}>{pkg.label}</span>
+      ) : (
+        <span className="eyebrow text-muted-foreground">{pkg.kind === "free" ? "Try it" : "Study plan"}</span>
+      )}
+      <h3 id={`pkg-${pkg.id}`} className="mt-3 text-xl font-semibold text-heading">
+        {pkg.name}
+      </h3>
+      <p className="mt-2 flex items-start gap-1 font-display text-heading">
+        {pkg.price_cents === 0 ? (
+          <span className="text-6xl leading-[0.85]">Free</span>
+        ) : (
+          <>
+            <span className="mt-1 text-base">USD</span>
+            <span className="text-6xl leading-[0.85]">{price(pkg.price_cents)}</span>
+          </>
+        )}
+      </p>
+      <p className="mt-3 text-sm text-muted-foreground">{pkg.summary ? `${pkg.summary}. ` : ""}{accessLine(pkg)}</p>
+      <ul className="mt-5 flex flex-1 flex-col items-start gap-2">
+        {pkg.bullets.map((b) => (
+          <li key={b} className={`rounded-2xl px-3 py-1.5 text-sm ${hi ? "bg-[#141414]/10 text-heading" : "bg-muted text-foreground"}`}>
+            {b}
+          </li>
+        ))}
+      </ul>
+      <a
+        href={href}
+        className={`mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 font-semibold transition active:scale-[0.98] ${
+          hi ? "bg-[#141414] text-[#fdf9f0]" : "bg-primary text-primary-foreground hover:brightness-105"
+        }`}
+      >
+        {pkg.kind === "free" ? "Start free" : `Choose ${pkg.name}`} <ArrowRight aria-hidden className="size-4" />
+      </a>
+    </article>
+  );
+}
+
+/** Add-ons ("top-ups" on Mock Test Room): one row each, name, what it is, price. */
+export function AddOnRows({ packages }: { packages: SitePackage[] }) {
+  const addons = packages.filter((p) => p.kind === "addon");
+  if (!addons.length) return null;
+  return (
+    <ul className="grid gap-3 md:grid-cols-2">
+      {addons.map((a) => (
+        <li key={a.id} className="flex items-center justify-between gap-4 rounded-[var(--radius-lg)] bg-card px-5 py-4">
+          <span className="grid">
+            <span className="font-medium text-heading">{a.name}</span>
+            <span className="text-sm text-muted-foreground">
+              {[a.summary, ...a.bullets].filter(Boolean).join(" · ")}
+            </span>
+          </span>
+          <span className="shrink-0 font-display text-2xl text-heading">
+            <span className="text-sm">USD</span>
+            {price(a.price_cents)}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
