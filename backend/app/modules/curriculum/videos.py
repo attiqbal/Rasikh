@@ -23,8 +23,12 @@ from app.modules.curriculum import exams
 
 ROOT = exams.content_dir("sat")
 CATALOGUE = ROOT / "plans/video_catalogue.json"
+# Series 2 and 3. The study plans read only CATALOGUE, so this file is kept apart from plans/.
+EXTRA = ROOT / "videos/video_catalogue_extra.json"
 EXERCISES = ROOT / "exercises/video-exercises.json"
-KIND_ORDER = {"intro": 0, "concept": 1, "worked": 2, "traps": 3}
+KIND_ORDER = {"intro": 0, "concept": 1, "words": 2, "worked": 3, "hard": 4, "traps": 5}
+# Library groups for videos that belong to no one skill, in the order the Learn page shows them.
+GROUPS = ("start", "test_day", "basics", "trap", "app", "promo")
 
 
 @dataclass(frozen=True)
@@ -47,11 +51,15 @@ class Video:
     seconds: int
     order: int
     exercise: ExerciseSet | None
+    group: str = "skill"
+    draft: bool = False
 
 
 @lru_cache
 def catalogue() -> tuple[Video, ...]:
     videos = json.loads(CATALOGUE.read_text())["videos"]
+    videos = [{**v, "group": "skill" if v["skill_id"] else "start"} for v in videos]
+    videos += json.loads(EXTRA.read_text())["videos"]
     rows = {r["video"]: r for r in json.loads(EXERCISES.read_text())["exercises"]}
     out = []
     for v in videos:
@@ -61,7 +69,8 @@ def catalogue() -> tuple[Video, ...]:
             v["label"], v["skill_id"], v["kind"], v["title"], int(v["seconds"]),
             int(row.get("order", 999)),
             ExerciseSet(ex["id"], v["label"], v["skill_id"], ex["purpose"], int(ex["questions"]),
-                        int(ex["difficulty_min"]), int(ex["difficulty_max"])) if ex else None))
+                        int(ex["difficulty_min"]), int(ex["difficulty_max"])) if ex else None,
+            v["group"], bool(v.get("draft", False))))
     return tuple(sorted(out, key=lambda x: x.order))
 
 
@@ -71,7 +80,18 @@ def for_skill(skill_id: str) -> list[Video]:
 
 
 def orientation() -> list[Video]:
-    return [v for v in catalogue() if v.skill_id is None]
+    return [v for v in catalogue() if v.group == "start"]
+
+
+def library() -> dict[str, list[Video]]:
+    """Videos that belong to no skill (strategy, basics, app guides, promos), by group."""
+    return {g: [v for v in catalogue() if v.group == g] for g in GROUPS if g != "start"}
+
+
+def trap_short(code: str) -> Video | None:
+    """The short film for a trap page: code `m-sign` is the video TRAP-M-SIGN_short-01."""
+    label = f"TRAP-{code.upper()}_short-01"
+    return next((v for v in catalogue() if v.label == label), None)
 
 
 def exercise(exercise_id: str) -> ExerciseSet | None:
@@ -92,7 +112,7 @@ def public(video: Video, settings: Settings) -> dict[str, Any]:
     base = settings.video_base_url.rstrip("/")
     out: dict[str, Any] = {
         "label": video.label, "skill_id": video.skill_id, "kind": video.kind,
-        "title": video.title, "seconds": video.seconds,
+        "title": video.title, "seconds": video.seconds, "group": video.group, "draft": video.draft,
         "status": "ready" if ready else "coming",
         "src": f"{base}/{video.label}.mp4" if ready else None,
         "captions": f"{base}/{video.label}.vtt" if ready else None,

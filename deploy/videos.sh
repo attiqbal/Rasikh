@@ -17,8 +17,8 @@ mkdir -p "$dest" && chmod 755 "$dest"
 case "${1:-}" in
   status|"")
     echo "Videos in $dest: $(find "$dest" -maxdepth 1 -name '*.mp4' | wc -l) of" \
-      "$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1]))["videos"]))' \
-      "$REPO_DIR/content/sat/plans/video_catalogue.json") ($(du -sh "$dest" | cut -f1))"
+      "$(python3 -c 'import json,sys; print(sum(len(json.load(open(f))["videos"]) for f in sys.argv[1:]))' \
+      "$REPO_DIR/content/sat/plans/video_catalogue.json" "$REPO_DIR/content/sat/videos/video_catalogue_extra.json") ($(du -sh "$dest" | cut -f1))"
     df -h "$dest" | tail -n1 | awk '{print "Disk: " $4 " free of " $2}'
     [ -n "${1:-}" ] || { echo; sed -n '2,4p' "$0"; } ;;
   *)

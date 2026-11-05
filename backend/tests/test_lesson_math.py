@@ -69,9 +69,9 @@ def test_every_video_has_an_exercise_set_for_a_real_skill() -> None:
         for sk in json.loads((LESSONS.parent / "blueprint" / "skills.json").read_text())["skills"]
     }
     entries = raw["exercises"]
-    assert len(entries) == 102 and len({e["video"] for e in entries}) == 102
+    assert len(entries) == 204 and len({e["video"] for e in entries}) == 204
     for e in entries:
         if e["exercise"] is None:
-            assert e["video"].startswith("ORIENT_")
+            assert not e.get("skill_id")  # orientation, strategy, app guides, word banks, shorts
         else:
             assert e["skill_id"] in skills and e["exercise"]["questions"] >= 5

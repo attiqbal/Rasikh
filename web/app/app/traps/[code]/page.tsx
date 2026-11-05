@@ -6,6 +6,7 @@ import { ApiError, get, type TrapPage } from "@/lib/api";
 import { Card, ErrorNote } from "@/components/ui";
 import { DraftNote } from "@/components/traps";
 import { Crumbs } from "@/components/app-nav";
+import { VideoCard } from "@/components/video";
 import { skillName } from "@/lib/catalogue";
 import { useCurrentStudent } from "@/lib/current-student";
 
@@ -38,6 +39,7 @@ export default function TrapDetail({ params }: { params: Promise<{ code: string 
         <p className="mt-1 text-lg">{trap.one_liner}</p>
       </div>
       {trap.unreviewed && <DraftNote />}
+      {trap.video && <VideoCard video={trap.video} studentId="" />}
       <Card className="flex flex-col gap-2">
         <h2 className="font-display text-2xl leading-[0.95]">What it is</h2>
         <p>{trap.definition}</p>

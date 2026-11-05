@@ -23,17 +23,29 @@ from tests.test_practice import bank, consented_student, new_set  # noqa: F401
 def test_every_video_is_in_the_exercise_file_and_every_skill_has_videos() -> None:
     known = {s.skill_id for s in skills.catalogue()}
     found = videos.catalogue()
-    assert len(found) == 102
+    assert len(found) == 204  # series 1 (102) + series 2 and 3 (102)
+    assert len({v.label for v in found}) == 204
     raw = json.loads(videos.EXERCISES.read_text())["exercises"]
     assert {r["video"] for r in raw} == {v.label for v in found}
     for v in found:
         if v.skill_id is None:
-            assert v.kind == "intro" and v.exercise is None
+            assert v.group != "skill" and v.exercise is None
+        elif v.kind == "words":
+            assert v.skill_id in known and v.exercise is None
         else:
             assert v.skill_id in known and v.exercise is not None
             assert v.exercise.skill_id == v.skill_id and 1 <= v.exercise.questions <= 20
             assert 1 <= v.exercise.difficulty_min <= v.exercise.difficulty_max <= 7
     assert len(videos.orientation()) == 5
+    lib = videos.library()
+    assert {g: len(vs) for g, vs in lib.items()} == {
+        "test_day": 9, "basics": 12, "trap": 34, "app": 14, "promo": 3}
+    assert all(v.draft for vs in lib.values() for v in vs)  # not signed off yet
+    # every trap short belongs to a real trap page
+    from app.modules.learn import traps
+    codes = {t.code for t in traps.visible(Settings(serve_unreviewed_items=True))}
+    assert all(videos.trap_short(c) is not None for c in codes if c.startswith("m-") or c in codes
+               and c not in {"rw-routine", "math-routine"})
     for lesson in lessons.load_all():
         kinds = [v.kind for v in videos.for_skill(lesson.skill_id)]
         assert kinds[0] == "concept" and "worked" in kinds and "traps" in kinds
@@ -70,14 +82,14 @@ def test_lessons_and_skill_map_link_videos_and_question_counts(
     listed = client.get(f"/api/v1/students/{sid}/lessons").json()
     assert len(listed["orientation"]) == 5
     alg = next(x for x in listed["lessons"] if x["skill_id"] == "MATH-ALG-01")
-    assert alg["section"] == "math" and alg["videos"] == 3 and alg["videos_ready"] == 0
+    assert alg["section"] == "math" and alg["videos"] == 4 and alg["videos_ready"] == 0
     assert alg["questions"] == 40  # the test bank holds 40 questions for this skill
     detail = client.get(f"/api/v1/students/{sid}/lessons/{alg['lesson_id']}").json()
-    assert [v["kind"] for v in detail["videos"]] == ["concept", "worked", "traps"]
+    assert [v["kind"] for v in detail["videos"]] == ["concept", "concept", "worked", "traps"]
     assert all(v["status"] == "coming" and v["exercise"] for v in detail["videos"])
     row = next(s for s in client.get(f"/api/v1/students/{sid}/skills").json()["skills"]
                if s["skill_id"] == "MATH-ALG-01")
-    assert row["lesson_id"] == alg["lesson_id"] and row["questions"] == 40 and row["videos"] == 3
+    assert row["lesson_id"] == alg["lesson_id"] and row["questions"] == 40 and row["videos"] == 4
 
 
 @pytest.mark.usefixtures("bank")
