@@ -10,14 +10,15 @@ a drop-down (hamburger) on phones, plus a "Start free" bar in the thumb zone.
 
 | Page | Path | What it is for |
 | --- | --- | --- |
+| Courses | `/courses` | Every live exam (and planned ones Atif chose to list), same Test, Learn, Practise, Re-test shape |
 | Home | `/` | Testing-and-tuition pitch, "Look inside" demo, plans teaser, FAQ |
 | Digital SAT course | `/courses/sat` | Test format, every skill with its lesson title, minutes and video count, getting-started videos |
 | How it works | `/how-it-works` | Test, learn, practise, re-test loop; the five in-app tabs; our promises; devices |
 | Study plans | `/plans` | Sprint, Prep, Mastery from the plan files; free vs plan table (no prices yet) |
 | About | `/about` | How we work, where we are, disclaimers |
-| Log in, Start free, Reset password | `/sign-in`, `/sign-up`, `/reset-password` | Account |
+| Log in, Start free, Reset password | `/sign-in`, `/sign-up`, `/reset-password` | Account. Sign-up asks "I want to study" or "I'm a parent" (`?as=learner` / `?as=parent` skip the question); under-18s get a link to send a parent |
 
-Header menu: Digital SAT, How it works, Plans, About, Log in. Footer: Courses, Examutor, Your
+Header menu: Courses, How it works, Plans, About, Log in. Footer: Courses, Examutor, Your
 account columns, plus the College Board disclaimer.
 
 The course and plans pages read `web/lib/catalogue.json`, generated from `content/sat` by
@@ -42,8 +43,10 @@ and none chosen yet, a tab opens a "which student?" page.
 | Mock | `/app/s/<id>/mock` | Running mock, start mock or practice mode, test layout, before-you-start tips. Exam `/app/exam/<id>`, results `/app/exam/<id>/report` |
 | Plan | `/app/s/<id>/plan` | Choose a plan, or today's tasks and catch-up |
 
-`/app` is the guardian's "Students and settings" page: open a student, add a student, and the AI
-tutor switch for each student (moved here from the student's home page).
+`/app` is the family dashboard for parent accounts ("Your family": each child's streak and week, skills,
+study plan, a door into their area and their AI tutor setting; add a child; add your own study
+profile) and "Account and settings" for learner accounts, who land on their own Today page after
+sign-in. The account menu also has a Course switcher (the student's enrolled exams).
 
 ## Cross-links
 

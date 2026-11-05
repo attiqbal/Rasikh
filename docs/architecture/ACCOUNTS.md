@@ -2,6 +2,13 @@
 
 Implements the guardian-owned model in `BUILD_PLAN.md` and the promises in `docs/legal/`.
 
+## Two ways to sign up (2026-11-04)
+- **Learner** (`account_type: "learner"`, 18+): gives a nickname at sign-up and gets their own study profile (`login_user_id` and `guardian_user_id` both point at them). Consent for that profile is recorded in the app (`detail: {"self": true}`) when the email is confirmed; nothing is saved before. After sign-in they land on their own Today page.
+- **Parent** (`account_type: "parent"`, the default): starts empty, adds children (13+), confirms each one by the consent email as below, and lands on the family dashboard (`/app`): each child's week, skills, plan and settings.
+- Either account can do both: a parent can add their own study profile (`POST /students` with `for_self: true`, adults only, one per account) and a learner can add a child. `account_type` only picks the home screen.
+- Under-18s cannot sign up themselves; the sign-up page offers to send a parent the parent sign-up link. Minimum age 13 and the guardian consent rules are unchanged.
+- Each student has enrolments (`identity_enrolments`, one row per exam from `content/exams.json`). See `ADDING_AN_EXAM.md`.
+
 ## Flow
 1. **Register** (`POST /api/v1/auth/register`): an adult guardian gives email and password, confirms they are 18+ and accept the Terms and Privacy Policy (recorded as consent records with the document version). A verification link is emailed. An email that already has an account gets the same 202 response plus an "you already have an account" email, so nobody can probe which addresses exist.
 2. **Verify email** (`POST /auth/verify-email`): single-use link, 2 days. Sign-in is refused until verified.

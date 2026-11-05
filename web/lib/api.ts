@@ -72,8 +72,14 @@ export type Student = {
   age_band: string;
   timing_profile: string;
   consents: Consents;
+  /** The account holder's own study profile (an adult learner, or a parent who studies too). */
+  is_self: boolean;
+  /** Courses this student has open, by exam id from content/exams.json ("sat", ...). */
+  exams: string[];
 };
-export type Me = { id: string; email: string; role: string; students: Student[] };
+/** "learner" lands on their own study area; "parent" on the family dashboard. */
+export type AccountType = "parent" | "learner";
+export type Me = { id: string; email: string; role: string; account_type: AccountType; students: Student[] };
 
 export type Question = {
   question_id: string;

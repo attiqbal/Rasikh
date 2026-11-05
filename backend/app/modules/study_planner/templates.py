@@ -15,7 +15,9 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-PLAN_DIR = Path(__file__).resolve().parents[4] / "content/sat/plans"
+from app.modules.curriculum import exams
+
+PLAN_DIR = exams.content_dir("sat") / "plans"
 SCHEDULE_VERSION = "plan-schedule-v1"
 TASK_TYPES = ("video", "reading", "practice", "spot_trap", "flashcards", "mock", "mock_review",
               "focus")

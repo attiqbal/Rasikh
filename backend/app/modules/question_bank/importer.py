@@ -18,9 +18,10 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from app.db import make_engine, session_scope
+from app.modules.curriculum import exams
 from app.modules.question_bank.models import Question, QuestionVersion
 
-DEFAULT_DIR = Path(__file__).resolve().parents[4] / "content" / "sat" / "items"
+DEFAULT_DIR = exams.content_dir("sat") / "items"
 FROZEN = ("approved", "published", "retired")
 # Columns kept outside `content` so they can be queried and constrained.
 ROW_KEYS = {

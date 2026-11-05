@@ -1,0 +1,53 @@
+{
+ "note": "Every exam Examutor teaches or plans to teach. Add an exam here first; see docs/architecture/ADDING_AN_EXAM.md. Only 'live' exams can be enrolled in. 'listed' controls whether a planned exam is named on the public site.",
+ "exams": [
+  {
+   "id": "sat",
+   "name": "Digital SAT",
+   "short": "SAT",
+   "status": "live",
+   "listed": true,
+   "content_dir": "sat",
+   "audience": "High-school students applying to US universities",
+   "tagline": "Reading and Writing plus Math, adaptive, 2 hours 14 minutes.",
+   "score_label": "400 to 1600",
+   "disclaimer": "SAT is a trademark registered by the College Board, which is not affiliated with Examutor."
+  },
+  {
+   "id": "gre",
+   "name": "GRE General Test",
+   "short": "GRE",
+   "status": "planned",
+   "listed": false,
+   "content_dir": "gre",
+   "audience": "Graduate school applicants",
+   "tagline": "Verbal, Quantitative and Analytical Writing.",
+   "score_label": "130 to 170 per section",
+   "disclaimer": "GRE is a registered trademark of ETS, which is not affiliated with Examutor."
+  },
+  {
+   "id": "gmat",
+   "name": "GMAT Focus Edition",
+   "short": "GMAT",
+   "status": "planned",
+   "listed": false,
+   "content_dir": "gmat",
+   "audience": "Business school applicants",
+   "tagline": "Quantitative, Verbal and Data Insights.",
+   "score_label": "205 to 805",
+   "disclaimer": "GMAT is a trademark of GMAC, which is not affiliated with Examutor."
+  },
+  {
+   "id": "cfa-l1",
+   "name": "CFA Level I",
+   "short": "CFA L1",
+   "status": "planned",
+   "listed": false,
+   "content_dir": "cfa-l1",
+   "audience": "Investment professionals",
+   "tagline": "Ten topic areas, two sessions of multiple choice.",
+   "score_label": "Pass or fail",
+   "disclaimer": "CFA is a trademark owned by CFA Institute, which is not affiliated with Examutor."
+  }
+ ]
+}
