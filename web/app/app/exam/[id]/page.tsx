@@ -238,7 +238,7 @@ function Module({ id, state, serverNow, online, pending, onState, onQueued }: {
         </div>
       </header>
       {alert5 && <p role="status" className="bg-muted px-3 py-1 text-center text-sm">5 minutes remaining.</p>}
-      {calc && <Calculator onClose={() => setCalc(false)} />}
+      {calc && <Calculator onClose={() => setCalc(false)} desmosAllowed={state.features?.desmos === true} />}
 
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-5">
         {view === "question" && q && (

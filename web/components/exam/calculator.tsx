@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { LocalCalculator } from "./local-calculator";
 
-// The calculator panel (Math only). It tries the Desmos graphing calculator first; its API key is a
-// public config value (NEXT_PUBLIC_DESMOS_API_KEY). Whenever Desmos cannot be used (no key, script
-// blocked or slow to load, no internet, or an error while starting) the panel shows Examutor's own
-// calculator instead (local-calculator.tsx), so a student always has one.
+// The calculator panel (Math only). Examutor's own calculator (local-calculator.tsx) is the default
+// and always works. When a Desmos key is configured (NEXT_PUBLIC_DESMOS_API_KEY, a public config
+// value) a "Try Desmos" button offers the Desmos graphing calculator as an extra. If Desmos cannot be
+// used (script blocked or slow to load, no internet, or an error while starting) the panel goes
+// straight back to the built-in calculator.
 const KEY = process.env.NEXT_PUBLIC_DESMOS_API_KEY;
 const LOAD_TIMEOUT_MS = 8000;
 
@@ -19,9 +20,10 @@ let savedState: unknown = null;
 export type Mode = "desmos" | "local";
 export const desmosConfigured = Boolean(KEY);
 
-export function Calculator({ onClose }: { onClose: () => void }) {
-  const [mode, setMode] = useState<Mode>(KEY ? "desmos" : "local");
+export function Calculator({ onClose, desmosAllowed }: { onClose: () => void; desmosAllowed: boolean }) {
+  const [mode, setMode] = useState<Mode>("local");
   const [why, setWhy] = useState<string | undefined>(undefined);
+  const [upsell, setUpsell] = useState(false);
 
   const fallBack = (reason: string) => { setWhy(reason); setMode("local"); };
 
@@ -34,18 +36,34 @@ export function Calculator({ onClose }: { onClose: () => void }) {
       <div className="flex items-center justify-between border-b border-border px-4 py-2">
         <h2 className="font-semibold">Calculator</h2>
         <div className="flex items-center">
-          {KEY && (
+          {/* Desmos is a paid extra (the server decides, via desmosAllowed); the built-in one is free. */}
+          {KEY && desmosAllowed && (
             <button
-              onClick={() => mode === "desmos" ? fallBack("Using the built-in calculator.") : (setWhy(undefined), setMode("desmos"))}
+              onClick={() => { setWhy(undefined); setMode(mode === "desmos" ? "local" : "desmos"); }}
               className="min-h-11 px-3 text-sm font-semibold text-muted-foreground"
             >
-              {mode === "desmos" ? "Use built-in" : "Try Desmos"}
+              {mode === "desmos" ? "Built-in calculator" : "Try Desmos"}
+            </button>
+          )}
+          {KEY && !desmosAllowed && (
+            <button
+              onClick={() => setUpsell(!upsell)} aria-expanded={upsell}
+              className="min-h-11 px-3 text-sm font-semibold text-muted-foreground"
+            >
+              Desmos (paid)
             </button>
           )}
           <button onClick={onClose} className="min-h-11 px-3 font-semibold">Close</button>
         </div>
       </div>
-      {mode === "desmos" ? (
+      {upsell && !desmosAllowed && (
+        <p role="status" className="border-b border-border bg-muted px-3 py-2 text-sm">
+          The Desmos graphing calculator comes with a paid plan. This built-in calculator is free for
+          everyone and works the same way on every Math question.{" "}
+          <a href="/plans" target="_blank" rel="noopener" className="font-semibold underline">See plans</a>
+        </p>
+      )}
+      {mode === "desmos" && desmosAllowed ? (
         <DesmosPanel onFail={fallBack} />
       ) : (
         <LocalCalculator note={why} />
