@@ -17,8 +17,9 @@ from pathlib import Path
 from typing import Any
 
 from app.config import Settings
+from app.modules.curriculum import exams
 
-TRAP_DIR = Path(__file__).resolve().parents[4] / "content/sat/traps"
+TRAP_DIR = exams.content_dir("sat") / "traps"
 SERVABLE = ("approved",)
 KINDS = ("trap", "routine")
 SECTIONS = ("reading_writing", "math")

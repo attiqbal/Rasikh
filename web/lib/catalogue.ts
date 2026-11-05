@@ -1,5 +1,7 @@
-// The public course outline (sections, domains, skills, lessons, videos, plans), generated from
-// content/sat by scripts/build-catalogue.mjs. Safe to show signed out: titles and counts only.
+// The exam list and the public course outline (sections, domains, skills, lessons, videos,
+// plans), generated from content/ by scripts/build-catalogue.mjs. Safe to show signed out: titles
+// and counts only. The outline is the SAT's for now; a second exam gets its own outline keyed by
+// exam id (docs/architecture/ADDING_AN_EXAM.md).
 import data from "./catalogue.json" with { type: "json" };
 
 export type CatalogueSkill = {
@@ -28,7 +30,18 @@ export type CataloguePlan = {
   summary: string;
   best_for: string;
 };
+export type CatalogueExam = {
+  id: string;
+  name: string;
+  short: string;
+  status: "live" | "planned";
+  audience: string;
+  tagline: string;
+  score_label: string;
+  disclaimer: string;
+};
 export type Catalogue = {
+  exams: CatalogueExam[];
   sections: CatalogueSection[];
   orientation: { title: string; seconds: number }[];
   totals: { skills: number; lessons: number; videos: number };
@@ -36,6 +49,18 @@ export type Catalogue = {
 };
 
 export const catalogue = data as Catalogue;
+
+/** Every exam on the site: live courses first, then listed planned ones. */
+export const exams: CatalogueExam[] = catalogue.exams;
+export const liveExams = exams.filter((e) => e.status === "live");
+
+/** Name of an exam id for chips and the course switcher; falls back to the id. */
+export function examName(id: string): string {
+  return exams.find((e) => e.id === id)?.name ?? id.toUpperCase();
+}
+
+/** Public course page of an exam. */
+export const courseHref = (id: string) => `/courses/${id}`;
 
 const bySkill = new Map(
   catalogue.sections.flatMap((s) => s.domains.flatMap((d) => d.skills.map((k) => [k.id, { ...k, section: s.id, domain: d.name }] as const))),

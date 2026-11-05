@@ -62,53 +62,59 @@ Also note the instance's **public IP address**.
 
 ### 2. Get the code onto the server
 
+Everything runs as the normal **`ubuntu`** login, which has passwordless `sudo` on Oracle's image.
+Do not use `sudo -i` or make other users: the checkout, the GitHub key and Claude Code all belong
+to `ubuntu`, and only the scripts themselves run with `sudo`. (Mixing users is what locked the
+first install up on 2026-11-04.)
+
 The repo is private, so the server gets a read-only **deploy key**. SSH in (`ssh ubuntu@<ip>`) and:
 
 ```bash
-sudo -i                                   # everything below runs as root
-ssh-keygen -t ed25519 -N "" -f ~/.ssh/examutor_deploy -C "examutor server"
-cat >> ~/.ssh/config <<'EOF'
-Host github.com
-  IdentityFile ~/.ssh/examutor_deploy
-  IdentitiesOnly yes
-EOF
-cat ~/.ssh/examutor_deploy.pub            # copy this line
+ssh-keygen -t ed25519 -N "" -f ~/.ssh/examutor_deploy -C examutor-server && printf 'Host github.com\n  IdentityFile ~/.ssh/examutor_deploy\n  IdentitiesOnly yes\n' >> ~/.ssh/config && cat ~/.ssh/examutor_deploy.pub
 ```
 
-On GitHub: repo **Settings > Deploy keys > Add deploy key**, paste it, leave "Allow write access"
-**off**. Then on the server:
+On GitHub: repo **Settings > Deploy keys > Add deploy key**, paste the line it printed, leave
+"Allow write access" **off**. Then (answer `yes` to GitHub's host key):
 
 ```bash
-apt-get update && apt-get install -y git
-git clone git@github.com:attiqbal/examutor.git /opt/examutor
-cd /opt/examutor
+sudo mkdir -p /opt/examutor && sudo chown ubuntu:ubuntu /opt/examutor && git clone git@github.com:attiqbal/examutor.git /opt/examutor && cd /opt/examutor
 ```
 
 ### 3. Prepare the server, settings and the first person
 
 ```bash
-deploy/server-setup.sh        # Docker, firewall (Oracle iptables), security updates, nightly backup
-deploy/setup-env.sh           # writes deploy/.env; asks for an email; then adds the first person
+sudo deploy/server-setup.sh && sudo usermod -aG docker ubuntu   # Docker, firewall, updates, nightly backup
+sudo deploy/setup-env.sh "" you@example.com                      # deploy/.env, then the first person
 ```
 
-`setup-env.sh` with no arguments uses `<public-ip>.sslip.io` as the address. That name always
-points at the IP inside it, so Caddy can get a real HTTPS certificate before any DNS is set up.
-It then runs `people.sh add`: pick a username (e.g. `atif`) and **save the password it prints**,
-it is shown once.
+`setup-env.sh` with an empty first argument uses `<public-ip>.sslip.io` as the address. That name
+always points at the IP inside it, so Caddy can get a real HTTPS certificate before any DNS is set
+up. It then runs `people.sh add`: pick a username (e.g. `atif`) and **save the password it
+prints**, it is shown once. `deploy/.env` and `deploy/access/` stay root-only on purpose.
 
 ### 4. Deploy
 
 ```bash
-deploy/deploy.sh --no-pull    # first build takes ~10 minutes on 1 core
-deploy/account.sh create attiqbal@gmail.com Atif 18+     # prints the app password once
+sudo deploy/deploy.sh --no-pull && sudo deploy/account.sh create attiqbal@gmail.com Atif 18+
 ```
 
-Open `https://<public-ip>.sslip.io`, enter the site username/password, then sign in to Examutor
-with the email and the password `account.sh` printed.
+The first build takes about 10 minutes on 1 core. Open `https://<public-ip>.sslip.io`, enter the
+site username/password, then sign in to Examutor with the email and the password `account.sh`
+printed.
+
+### 5. Claude Code on the server (optional)
+
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+```
+
+Log out and back in, then `cd /opt/examutor && claude`. Running as `ubuntu`, it can edit the
+checkout, `git pull`, and run the deploy scripts with `sudo`.
 
 ## Day to day
 
-All commands from `/opt/examutor` as root (`sudo -i`).
+All commands from `/opt/examutor` as `ubuntu`. The scripts need `sudo` in front, e.g.
+`sudo deploy/deploy.sh`; the table leaves it out for space.
 
 | Task | Command |
 |---|---|

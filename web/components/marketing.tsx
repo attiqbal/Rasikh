@@ -5,7 +5,7 @@ import { ArrowRight, Menu } from "lucide-react";
 // footer, the phone call-to-action bar and the poster type pieces. See docs/product/SITEMAP.md.
 
 export const SITE_MENU = [
-  { href: "/courses/sat", label: "Digital SAT" },
+  { href: "/courses", label: "Courses" },
   { href: "/how-it-works", label: "How it works" },
   { href: "/plans", label: "Plans" },
   { href: "/about", label: "About" },
@@ -74,6 +74,7 @@ const FOOTER: { title: string; links: { href: string; label: string }[] }[] = [
   {
     title: "Courses",
     links: [
+      { href: "/courses", label: "All courses" },
       { href: "/courses/sat", label: "Digital SAT" },
       { href: "/courses/sat#skills", label: "Skills and lessons" },
       { href: "/courses/sat#format", label: "Test format" },
@@ -92,7 +93,8 @@ const FOOTER: { title: string; links: { href: string; label: string }[] }[] = [
   {
     title: "Your account",
     links: [
-      { href: "/sign-up", label: "Start free" },
+      { href: "/sign-up?as=learner", label: "Start as a learner" },
+      { href: "/sign-up?as=parent", label: "Start as a parent" },
       { href: "/sign-in", label: "Log in" },
       { href: "/reset-password", label: "Reset password" },
     ],

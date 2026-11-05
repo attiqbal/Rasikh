@@ -23,8 +23,8 @@ in it. People's site passwords can be re-issued with `people.sh password`.
 ### Restore
 
 ```bash
-sudo -i; cd /opt/examutor
-deploy/restore.sh /var/backups/examutor/examutor-YYYYMMDD-HHMMSS.dump    # asks you to type RESTORE
+cd /opt/examutor
+sudo deploy/restore.sh /var/backups/examutor/examutor-YYYYMMDD-HHMMSS.dump    # asks you to type RESTORE
 ```
 
 It takes a safety backup first, stops the API and web app, renames the live database to

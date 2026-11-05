@@ -9,7 +9,9 @@ grep -q . access/users.caddy 2>/dev/null || die "Nobody is allowed in yet. Run: 
 
 if [ "${1:-}" != "--no-pull" ]; then
   say "Fetching the latest code"
-  git -C "$REPO_DIR" pull --ff-only
+  # Pull as the checkout's owner (normally the ubuntu login), whose SSH key GitHub knows.
+  owner="$(stat -c %U "$REPO_DIR")"
+  sudo -u "$owner" -H git -C "$REPO_DIR" pull --ff-only
 fi
 echo "Deploying $(git -C "$REPO_DIR" log -1 --format='%h %s')"
 

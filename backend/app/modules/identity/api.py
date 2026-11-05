@@ -5,7 +5,7 @@ all look the same (invariant 7, no account enumeration).
 """
 
 from datetime import date
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Request, Response, status
@@ -47,6 +47,10 @@ class RegisterIn(BaseModel):
     password: str = Field(max_length=512)
     accepted_terms: bool
     is_adult: bool
+    # "learner": an adult studying for themselves; "parent": adds and follows their children.
+    account_type: Literal["parent", "learner"] = "parent"
+    nickname: str | None = Field(default=None, max_length=60)  # learner accounts only
+    exam: str = Field(default="sat", max_length=16)
 
 
 class LoginIn(BaseModel):
@@ -71,6 +75,12 @@ class StudentIn(BaseModel):
     age_band: str
     turns_18_month: date | None = None
     timing_profile: str = "standard"
+    exam: str = Field(default="sat", max_length=16)
+    for_self: bool = False  # the account holder's own adult study profile
+
+
+class EnrolIn(BaseModel):
+    exam: str = Field(max_length=16)
 
 
 class ConsentIn(BaseModel):
@@ -87,7 +97,8 @@ def register(
 ) -> dict[str, str]:
     limit(request, limiter, "register-ip", client_key(request), 10, 3600)
     try:
-        identity.register_guardian(body.email, body.password, body.accepted_terms, body.is_adult)
+        identity.register_guardian(body.email, body.password, body.accepted_terms, body.is_adult,
+                                   body.account_type, body.nickname, body.exam)
     except (InvalidInput, PasswordPolicyError) as exc:
         raise _bad(exc) from exc
     return {"status": "check_your_email"}
@@ -153,13 +164,16 @@ def reset_confirm(body: ResetIn, identity: Identity) -> dict[str, str]:
 def me(who: Me, identity: Identity) -> dict[str, Any]:
     return {
         "id": str(who.user.id), "email": who.user.email, "role": who.user.role,
+        "account_type": who.user.account_type,
         "students": [_student(identity, p) for p in identity.list_students(who.user)],
     }
 
 
 def _student(identity: IdentityService, p: Any) -> dict[str, Any]:
     return {"id": str(p.id), "nickname": p.nickname, "age_band": p.age_band,
-            "timing_profile": p.timing_profile, "consents": identity.consent_state(p.id)}
+            "timing_profile": p.timing_profile, "consents": identity.consent_state(p.id),
+            "is_self": p.login_user_id is not None and p.login_user_id == p.guardian_user_id,
+            "exams": identity.enrolments(p.id)}
 
 
 @router.post("/students", status_code=status.HTTP_201_CREATED)
@@ -172,7 +186,8 @@ def create_student(
 
     def action() -> tuple[int, dict[str, Any]]:
         profile = identity.create_student(who.user, body.nickname, body.age_band,
-                                          body.turns_18_month, body.timing_profile)
+                                          body.turns_18_month, body.timing_profile, body.exam,
+                                          body.for_self)
         return 201, _student(identity, profile)
 
     try:
@@ -212,6 +227,16 @@ def set_consent(student_id: UUID, kind: str, body: ConsentIn, who: Me,
     except InvalidInput as exc:
         raise _bad(exc) from exc
     return {"consents": identity.consent_state(student_id)}
+
+
+@router.put("/students/{student_id}/enrolments")
+def enrol(student_id: UUID, body: EnrolIn, who: Me, identity: Identity) -> dict[str, Any]:
+    """Open another course for a student. PUT because repeating it changes nothing."""
+    _owned(identity, who, student_id)
+    try:
+        return {"exams": identity.enrol(who.user, student_id, body.exam)}
+    except InvalidInput as exc:
+        raise _bad(exc) from exc
 
 
 @router.get("/students/{student_id}/export")

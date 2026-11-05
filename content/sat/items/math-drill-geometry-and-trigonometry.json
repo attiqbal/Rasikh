@@ -18207,6 +18207,973 @@
     "Complete the square: (x - 6)^2 + (y - 4)^2 = 36 + 16 - (43) = 9.",
     "The radius is sqrt(9) = 3."
    ]
+  },
+  {
+   "question_id": "EX-M-GEO03H4-0001",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In right triangle ABC, angle C is the right angle and tan A = 24/7. What is the value of sin B?",
+   "correct_answer": "B",
+   "explanation": "tan A = 24/7 means the side opposite A is 24k and the side adjacent to A is 7k, so the hypotenuse is 25k. The side opposite B is the side adjacent to A, so sin B = 7/25.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 24/25",
+    "B) 7/25",
+    "C) 7/24",
+    "D) 25/7"
+   ],
+   "distractor_rationales": {
+    "A": "used a different trigonometric ratio of the same angle",
+    "C": "inverted the ratio",
+    "D": "inverted the ratio"
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-03:h4_complement",
+   "hints": [
+    "How are the two acute angles of a right triangle related?",
+    "The side opposite one acute angle is adjacent to the other.",
+    "Find the hypotenuse with the Pythagorean theorem, then write the sine of the other angle."
+   ],
+   "solution_steps": [
+    "tan A = 24/7 means the side opposite A is 24k and the side adjacent to A is 7k, so the hypotenuse is 25k.",
+    "The side opposite B is the side adjacent to A, so sin B = 7/25."
+   ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "C": "m-formula",
+    "D": "m-formula"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO03H4-0002",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In right triangle PQR, the altitude from the right angle R to the hypotenuse PQ divides PQ into segments of lengths 36 and 64. What is the length of the altitude?",
+   "correct_answer": "A",
+   "explanation": "The altitude to the hypotenuse is the geometric mean of the two segments: √(36*64) = √2304 = 48.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 48",
+    "B) -48",
+    "C) 47",
+    "D) 2304"
+   ],
+   "distractor_rationales": {
+    "B": "Right size, wrong sign.",
+    "C": "Off by one: a small arithmetic slip.",
+    "D": "Squared the answer instead of stopping."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-03:h4_altitude",
+   "hints": [
+    "The altitude to the hypotenuse creates similar triangles.",
+    "The altitude is the geometric mean of the two hypotenuse segments.",
+    "Multiply the two segments and take the square root."
+   ],
+   "solution_steps": [
+    "The altitude to the hypotenuse is the geometric mean of the two segments.",
+    "√(36*64) = √2304 = 48."
+   ],
+   "distractor_traps": {
+    "B": "m-sign",
+    "C": "m-slip",
+    "D": "m-extra"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO03H4-0003",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The diagonal of a square is 12√2 inches long. What is the area of the square, in square inches?",
+   "correct_answer": "D",
+   "explanation": "In a 45-45-90 triangle the hypotenuse is √2 times a leg, so each side is 12 and the area is 144.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 146",
+    "B) 143",
+    "C) 142",
+    "D) 144"
+   ],
+   "distractor_rationales": {
+    "A": "Off by two: an arithmetic slip.",
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-03:h4_special",
+   "hints": [
+    "Which special right triangle appears here?",
+    "In a thirty-sixty-ninety triangle, the long leg is root three over two times the side; in a forty-five triangle, the hypotenuse is root two times a leg.",
+    "Find the side length first, then the perimeter or area."
+   ],
+   "solution_steps": [
+    "In a 45-45-90 triangle the hypotenuse is √2 times a leg.",
+    "Each side is 12 and the area is 144."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-slip",
+    "C": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO03H4-0004",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In right triangle ABC, angle C is the right angle and tan A = 12/5. What is the value of sin B?",
+   "correct_answer": "D",
+   "explanation": "tan A = 12/5 means the side opposite A is 12k and the side adjacent to A is 5k, so the hypotenuse is 13k. The side opposite B is the side adjacent to A, so sin B = 5/13.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 12/13",
+    "B) 5/12",
+    "C) 13/5",
+    "D) 5/13"
+   ],
+   "distractor_rationales": {
+    "A": "used a different trigonometric ratio of the same angle",
+    "B": "inverted the ratio",
+    "C": "inverted the ratio"
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-03:h4_complement",
+   "hints": [
+    "How are the two acute angles of a right triangle related?",
+    "The side opposite one acute angle is adjacent to the other.",
+    "Find the hypotenuse with the Pythagorean theorem, then write the sine of the other angle."
+   ],
+   "solution_steps": [
+    "tan A = 12/5 means the side opposite A is 12k and the side adjacent to A is 5k, so the hypotenuse is 13k.",
+    "The side opposite B is the side adjacent to A, so sin B = 5/13."
+   ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "C": "m-formula"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO03H4-0005",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In right triangle PQR, the altitude from the right angle R to the hypotenuse PQ divides PQ into segments of lengths 9 and 16. What is the length of the altitude?",
+   "correct_answer": "12",
+   "explanation": "The altitude to the hypotenuse is the geometric mean of the two segments: √(9*16) = √144 = 12.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "12",
+    "12.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-03:h4_altitude",
+   "hints": [
+    "The altitude to the hypotenuse creates similar triangles.",
+    "The altitude is the geometric mean of the two hypotenuse segments.",
+    "Multiply the two segments and take the square root."
+   ],
+   "solution_steps": [
+    "The altitude to the hypotenuse is the geometric mean of the two segments.",
+    "√(9*16) = √144 = 12."
+   ]
+  },
+  {
+   "question_id": "EX-M-GEO03H4-0006",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The diagonal of a square is 5√2 inches long. What is the area of the square, in square inches?",
+   "correct_answer": "A",
+   "explanation": "In a 45-45-90 triangle the hypotenuse is √2 times a leg, so each side is 5 and the area is 25.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 25",
+    "B) -25",
+    "C) 23",
+    "D) 625"
+   ],
+   "distractor_rationales": {
+    "B": "Right size, wrong sign.",
+    "C": "Off by two: an arithmetic slip.",
+    "D": "Squared the answer instead of stopping."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-03:h4_special",
+   "hints": [
+    "Which special right triangle appears here?",
+    "In a thirty-sixty-ninety triangle, the long leg is root three over two times the side; in a forty-five triangle, the hypotenuse is root two times a leg.",
+    "Find the side length first, then the perimeter or area."
+   ],
+   "solution_steps": [
+    "In a 45-45-90 triangle the hypotenuse is √2 times a leg.",
+    "Each side is 5 and the area is 25."
+   ],
+   "distractor_traps": {
+    "B": "m-sign",
+    "C": "m-slip",
+    "D": "m-extra"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO03H4-0007",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In right triangle ABC, angle C is the right angle and tan A = 21/20. What is the value of sin B?",
+   "correct_answer": "D",
+   "explanation": "tan A = 21/20 means the side opposite A is 21k and the side adjacent to A is 20k, so the hypotenuse is 29k. The side opposite B is the side adjacent to A, so sin B = 20/29.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 21/29",
+    "B) 20/21",
+    "C) 29/20",
+    "D) 20/29"
+   ],
+   "distractor_rationales": {
+    "A": "used a different trigonometric ratio of the same angle",
+    "B": "inverted the ratio",
+    "C": "inverted the ratio"
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-03:h4_complement",
+   "hints": [
+    "How are the two acute angles of a right triangle related?",
+    "The side opposite one acute angle is adjacent to the other.",
+    "Find the hypotenuse with the Pythagorean theorem, then write the sine of the other angle."
+   ],
+   "solution_steps": [
+    "tan A = 21/20 means the side opposite A is 21k and the side adjacent to A is 20k, so the hypotenuse is 29k.",
+    "The side opposite B is the side adjacent to A, so sin B = 20/29."
+   ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "C": "m-formula"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO03H4-0008",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In right triangle PQR, the altitude from the right angle R to the hypotenuse PQ divides PQ into segments of lengths 27 and 48. What is the length of the altitude?",
+   "correct_answer": "36",
+   "explanation": "The altitude to the hypotenuse is the geometric mean of the two segments: √(27*48) = √1296 = 36.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "36",
+    "36.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-03:h4_altitude",
+   "hints": [
+    "The altitude to the hypotenuse creates similar triangles.",
+    "The altitude is the geometric mean of the two hypotenuse segments.",
+    "Multiply the two segments and take the square root."
+   ],
+   "solution_steps": [
+    "The altitude to the hypotenuse is the geometric mean of the two segments.",
+    "√(27*48) = √1296 = 36."
+   ]
+  },
+  {
+   "question_id": "EX-M-GEO03H4-0009",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The height of an equilateral triangle is 10√3 centimeters. What is the perimeter of the triangle, in centimeters?",
+   "correct_answer": "60",
+   "explanation": "The height splits the triangle into two 30-60-90 triangles; the height is (√3/2) times the side, so the side is 20 and the perimeter is 60.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "60",
+    "60.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-03:h4_special",
+   "hints": [
+    "Which special right triangle appears here?",
+    "In a thirty-sixty-ninety triangle, the long leg is root three over two times the side; in a forty-five triangle, the hypotenuse is root two times a leg.",
+    "Find the side length first, then the perimeter or area."
+   ],
+   "solution_steps": [
+    "The height splits the triangle into two 30-60-90 triangles; the height is (√3/2) times the side.",
+    "The side is 20 and the perimeter is 60."
+   ]
+  },
+  {
+   "question_id": "EX-M-GEO03H4-0010",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In right triangle ABC, angle C is the right angle and tan A = 40/9. What is the value of sin B?",
+   "correct_answer": "D",
+   "explanation": "tan A = 40/9 means the side opposite A is 40k and the side adjacent to A is 9k, so the hypotenuse is 41k. The side opposite B is the side adjacent to A, so sin B = 9/41.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 40/41",
+    "B) 9/40",
+    "C) 41/9",
+    "D) 9/41"
+   ],
+   "distractor_rationales": {
+    "A": "used a different trigonometric ratio of the same angle",
+    "B": "inverted the ratio",
+    "C": "inverted the ratio"
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-03:h4_complement",
+   "hints": [
+    "How are the two acute angles of a right triangle related?",
+    "The side opposite one acute angle is adjacent to the other.",
+    "Find the hypotenuse with the Pythagorean theorem, then write the sine of the other angle."
+   ],
+   "solution_steps": [
+    "tan A = 40/9 means the side opposite A is 40k and the side adjacent to A is 9k, so the hypotenuse is 41k.",
+    "The side opposite B is the side adjacent to A, so sin B = 9/41."
+   ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "C": "m-formula"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO03H4-0011",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In right triangle PQR, the altitude from the right angle R to the hypotenuse PQ divides PQ into segments of lengths 45 and 80. What is the length of the altitude?",
+   "correct_answer": "60",
+   "explanation": "The altitude to the hypotenuse is the geometric mean of the two segments: √(45*80) = √3600 = 60.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "60",
+    "60.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-03:h4_altitude",
+   "hints": [
+    "The altitude to the hypotenuse creates similar triangles.",
+    "The altitude is the geometric mean of the two hypotenuse segments.",
+    "Multiply the two segments and take the square root."
+   ],
+   "solution_steps": [
+    "The altitude to the hypotenuse is the geometric mean of the two segments.",
+    "√(45*80) = √3600 = 60."
+   ]
+  },
+  {
+   "question_id": "EX-M-GEO03H4-0012",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The height of an equilateral triangle is 4√3 centimeters. What is the perimeter of the triangle, in centimeters?",
+   "correct_answer": "D",
+   "explanation": "The height splits the triangle into two 30-60-90 triangles; the height is (√3/2) times the side, so the side is 8 and the perimeter is 24.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 23",
+    "B) -24",
+    "C) 22",
+    "D) 24"
+   ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "B": "Right size, wrong sign.",
+    "C": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-03:h4_special",
+   "hints": [
+    "Which special right triangle appears here?",
+    "In a thirty-sixty-ninety triangle, the long leg is root three over two times the side; in a forty-five triangle, the hypotenuse is root two times a leg.",
+    "Find the side length first, then the perimeter or area."
+   ],
+   "solution_steps": [
+    "The height splits the triangle into two 30-60-90 triangles; the height is (√3/2) times the side.",
+    "The side is 8 and the perimeter is 24."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-sign",
+    "C": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO03H4-0013",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In right triangle ABC, angle C is the right angle and tan A = 7/24. What is the value of sin B?",
+   "correct_answer": "B",
+   "explanation": "tan A = 7/24 means the side opposite A is 7k and the side adjacent to A is 24k, so the hypotenuse is 25k. The side opposite B is the side adjacent to A, so sin B = 24/25.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 7/25",
+    "B) 24/25",
+    "C) 24/7",
+    "D) 25/24"
+   ],
+   "distractor_rationales": {
+    "A": "used a different trigonometric ratio of the same angle",
+    "C": "inverted the ratio",
+    "D": "inverted the ratio"
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-03:h4_complement",
+   "hints": [
+    "How are the two acute angles of a right triangle related?",
+    "The side opposite one acute angle is adjacent to the other.",
+    "Find the hypotenuse with the Pythagorean theorem, then write the sine of the other angle."
+   ],
+   "solution_steps": [
+    "tan A = 7/24 means the side opposite A is 7k and the side adjacent to A is 24k, so the hypotenuse is 25k.",
+    "The side opposite B is the side adjacent to A, so sin B = 24/25."
+   ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "C": "m-formula",
+    "D": "m-formula"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO03H4-0014",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The height of an equilateral triangle is 14√3 centimeters. What is the perimeter of the triangle, in centimeters?",
+   "correct_answer": "D",
+   "explanation": "The height splits the triangle into two 30-60-90 triangles; the height is (√3/2) times the side, so the side is 28 and the perimeter is 84.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 168",
+    "B) 85",
+    "C) 83",
+    "D) 84"
+   ],
+   "distractor_rationales": {
+    "A": "Double the correct value: skipped a division by 2.",
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-03:h4_special",
+   "hints": [
+    "Which special right triangle appears here?",
+    "In a thirty-sixty-ninety triangle, the long leg is root three over two times the side; in a forty-five triangle, the hypotenuse is root two times a leg.",
+    "Find the side length first, then the perimeter or area."
+   ],
+   "solution_steps": [
+    "The height splits the triangle into two 30-60-90 triangles; the height is (√3/2) times the side.",
+    "The side is 28 and the perimeter is 84."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-slip",
+    "C": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO03H4-0015",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In right triangle ABC, angle C is the right angle and tan A = 8/15. What is the value of sin B?",
+   "correct_answer": "B",
+   "explanation": "tan A = 8/15 means the side opposite A is 8k and the side adjacent to A is 15k, so the hypotenuse is 17k. The side opposite B is the side adjacent to A, so sin B = 15/17.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 8/17",
+    "B) 15/17",
+    "C) 15/8",
+    "D) 17/15"
+   ],
+   "distractor_rationales": {
+    "A": "used a different trigonometric ratio of the same angle",
+    "C": "inverted the ratio",
+    "D": "inverted the ratio"
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-03:h4_complement",
+   "hints": [
+    "How are the two acute angles of a right triangle related?",
+    "The side opposite one acute angle is adjacent to the other.",
+    "Find the hypotenuse with the Pythagorean theorem, then write the sine of the other angle."
+   ],
+   "solution_steps": [
+    "tan A = 8/15 means the side opposite A is 8k and the side adjacent to A is 15k, so the hypotenuse is 17k.",
+    "The side opposite B is the side adjacent to A, so sin B = 15/17."
+   ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "C": "m-formula",
+    "D": "m-formula"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO03H4-0016",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The height of an equilateral triangle is 12√3 centimeters. What is the perimeter of the triangle, in centimeters?",
+   "correct_answer": "A",
+   "explanation": "The height splits the triangle into two 30-60-90 triangles; the height is (√3/2) times the side, so the side is 24 and the perimeter is 72.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 72",
+    "B) 71",
+    "C) 73",
+    "D) -72"
+   ],
+   "distractor_rationales": {
+    "B": "Off by one: a small arithmetic slip.",
+    "C": "Off by one: a small arithmetic slip.",
+    "D": "Right size, wrong sign."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-03:h4_special",
+   "hints": [
+    "Which special right triangle appears here?",
+    "In a thirty-sixty-ninety triangle, the long leg is root three over two times the side; in a forty-five triangle, the hypotenuse is root two times a leg.",
+    "Find the side length first, then the perimeter or area."
+   ],
+   "solution_steps": [
+    "The height splits the triangle into two 30-60-90 triangles; the height is (√3/2) times the side.",
+    "The side is 24 and the perimeter is 72."
+   ],
+   "distractor_traps": {
+    "B": "m-slip",
+    "C": "m-slip",
+    "D": "m-sign"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO03H4-0017",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In right triangle ABC, angle C is the right angle and tan A = 9/40. What is the value of sin B?",
+   "correct_answer": "D",
+   "explanation": "tan A = 9/40 means the side opposite A is 9k and the side adjacent to A is 40k, so the hypotenuse is 41k. The side opposite B is the side adjacent to A, so sin B = 40/41.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 9/41",
+    "B) 40/9",
+    "C) 41/40",
+    "D) 40/41"
+   ],
+   "distractor_rationales": {
+    "A": "used a different trigonometric ratio of the same angle",
+    "B": "inverted the ratio",
+    "C": "inverted the ratio"
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-03:h4_complement",
+   "hints": [
+    "How are the two acute angles of a right triangle related?",
+    "The side opposite one acute angle is adjacent to the other.",
+    "Find the hypotenuse with the Pythagorean theorem, then write the sine of the other angle."
+   ],
+   "solution_steps": [
+    "tan A = 9/40 means the side opposite A is 9k and the side adjacent to A is 40k, so the hypotenuse is 41k.",
+    "The side opposite B is the side adjacent to A, so sin B = 40/41."
+   ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-formula",
+    "C": "m-formula"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO03H4-0018",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In right triangle PQR, the altitude from the right angle R to the hypotenuse PQ divides PQ into segments of lengths 54 and 96. What is the length of the altitude?",
+   "correct_answer": "72",
+   "explanation": "The altitude to the hypotenuse is the geometric mean of the two segments: √(54*96) = √5184 = 72.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "72",
+    "72.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-03:h4_altitude",
+   "hints": [
+    "The altitude to the hypotenuse creates similar triangles.",
+    "The altitude is the geometric mean of the two hypotenuse segments.",
+    "Multiply the two segments and take the square root."
+   ],
+   "solution_steps": [
+    "The altitude to the hypotenuse is the geometric mean of the two segments.",
+    "√(54*96) = √5184 = 72."
+   ]
+  },
+  {
+   "question_id": "EX-M-GEO03H4-0019",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The diagonal of a square is 8√2 inches long. What is the area of the square, in square inches?",
+   "correct_answer": "B",
+   "explanation": "In a 45-45-90 triangle the hypotenuse is √2 times a leg, so each side is 8 and the area is 64.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 63",
+    "B) 64",
+    "C) 128",
+    "D) 62"
+   ],
+   "distractor_rationales": {
+    "A": "Off by one: a small arithmetic slip.",
+    "C": "Double the correct value: skipped a division by 2.",
+    "D": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "distractors": "auto-generated numeric slips; not item-specific",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-03:h4_special",
+   "hints": [
+    "Which special right triangle appears here?",
+    "In a thirty-sixty-ninety triangle, the long leg is root three over two times the side; in a forty-five triangle, the hypotenuse is root two times a leg.",
+    "Find the side length first, then the perimeter or area."
+   ],
+   "solution_steps": [
+    "In a 45-45-90 triangle the hypotenuse is √2 times a leg.",
+    "Each side is 8 and the area is 64."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-factor",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-GEO03H4-0020",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In right triangle ABC, angle C is the right angle and tan A = 4/3. What is the value of sin B?",
+   "correct_answer": "A",
+   "explanation": "tan A = 4/3 means the side opposite A is 4k and the side adjacent to A is 3k, so the hypotenuse is 5k. The side opposite B is the side adjacent to A, so sin B = 3/5.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 3/5",
+    "B) 4/5",
+    "C) 3/4",
+    "D) 5/3"
+   ],
+   "distractor_rationales": {
+    "B": "used a different trigonometric ratio of the same angle",
+    "C": "inverted the ratio",
+    "D": "inverted the ratio"
+   },
+   "validation_results": {
+    "key_verified_by": "computed",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-GEO-03:h4_complement",
+   "hints": [
+    "How are the two acute angles of a right triangle related?",
+    "The side opposite one acute angle is adjacent to the other.",
+    "Find the hypotenuse with the Pythagorean theorem, then write the sine of the other angle."
+   ],
+   "solution_steps": [
+    "tan A = 4/3 means the side opposite A is 4k and the side adjacent to A is 3k, so the hypotenuse is 5k.",
+    "The side opposite B is the side adjacent to A, so sin B = 3/5."
+   ],
+   "distractor_traps": {
+    "B": "m-formula",
+    "C": "m-formula",
+    "D": "m-formula"
+   }
   }
  ]
 }
