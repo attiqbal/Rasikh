@@ -22,6 +22,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.config import Settings
+from app.core import entitlements
 from app.modules.assessment import forms
 from app.modules.assessment.models import (
     ExamAttempt,
@@ -276,6 +277,9 @@ class ExamService:
             "id": str(attempt.id), "mode": attempt.mode, "status": attempt.status,
             "server_now": self.now().isoformat(),
             "label": "Examutor simulation; not an official SAT score",
+            # What the student may use; the app only shows it. The built-in calculator is free.
+            "features": {"desmos": entitlements.has_desmos(
+                self.settings, attempt.student_profile_id)},
         }
         if attempt.status == "break" and attempt.break_deadline_at:
             out["break_deadline_at"] = attempt.break_deadline_at.isoformat()

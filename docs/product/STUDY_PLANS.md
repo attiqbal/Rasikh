@@ -237,3 +237,21 @@ About 38 working days for 1 to 11. A private test can run with PRs 1 to 5 and 8 
 | D6 | Refund terms | 14 days, full, no questions |
 | D7 | The ebook PDFs in the project folder: are they yours to use as readings? | Use only if you wrote them or hold the rights; otherwise readings come from our lesson notes |
 | D8 | Launch order | Prep first (largest market, needs only the 41 R1 videos reviewed), then Sprint, then Mastery once all 102 videos are reviewed and the R&W top-up is done |
+
+## Desmos calculator as a paid feature (recommendation, 2026-11-05)
+
+Status: proposal; Atif has decided Desmos is paid and the built-in calculator stays free. No price is
+decided and nothing is billed yet.
+
+- **Recommended: include Desmos in Prep and Mastery, and in Sprint too**, rather than selling it
+  alone. It costs Examutor little per student (the key is shared; confirm Desmos's commercial terms
+  first), a separate USD 3-5 line item would add checkout friction for a small amount, and "graphing
+  calculator included" is an easy reason to choose a plan over the free tier.
+- **If Atif prefers a stand-alone price:** a one-time add-on of about USD 9 for the plan's access
+  period, shown in the same upgrade box.
+- **Free forever:** the built-in calculator, for every Math question, in practice and mocks.
+- **Before charging:** read Desmos's API terms (desmos.com/api-terms; the page did not load for me
+  when I tried on 2026-11-05) and check that selling access to a calculator embedded through the API
+  is allowed. If it is not, the built-in calculator is the fallback and this section is dropped.
+- **Build:** `entitlements.has_desmos` today reads `EXAMUTOR_DESMOS_ACCESS`; when billing arrives it
+  reads a `desmos` entitlement (or the plan tier) like `study_plan`.

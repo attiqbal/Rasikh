@@ -128,6 +128,8 @@ export type ExamState = {
   break_deadline_at?: string;
   can_end_break_early?: boolean;
   answered?: number;
+  /** What the server says this student may use. The built-in calculator is always free. */
+  features?: { desmos?: boolean };
   module?: ExamModule;
 };
 /** The home screen's view of a live exam: the clock, not the questions. */
