@@ -23,10 +23,11 @@ class Settings(BaseSettings):
     session_ttl_days: int = 30
     session_idle_days: int = 7
 
-    # Email: "console" prints to the log (development), "postmark" sends for real.
+    # Email: "console" prints to the log (development); "postmark" or "resend" sends for real.
     email_provider: str = "console"
     email_from: str = "Examutor <no-reply@mail.examutor.com>"
     postmark_server_token: str = ""  # secret: set only through the environment, never committed
+    resend_api_key: str = ""  # secret: set only through the environment, never committed
 
     # Which questions students may be served. By default only items a human has approved.
     # A private test may set this to true to also serve drafts whose difficulty was reviewed;
