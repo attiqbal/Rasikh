@@ -210,10 +210,11 @@ test("flashcards page", async ({ page }) => {
 test("a lesson's videos show as coming and start their practice set", async ({ page }) => {
   const student = await openStudent(page);
   await page.goto(`${student}/lessons/LESSON-MATH-ALG-01#videos`);
-  await expect(page.getByRole("tab", { name: "Videos (3)" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("tab", { name: "Videos (4)" })).toHaveAttribute("aria-selected", "true");
   await expect(page.getByText("Video coming").first()).toBeVisible();
   await accessible(page, "lesson videos");
-  await page.getByRole("button", { name: /Check you understood the idea: 5 questions/ }).click();
+  // ALG-01 has two concept videos, each with this practice button.
+  await page.getByRole("button", { name: /Check you understood the idea: 5 questions/ }).first().click();
   await page.waitForURL("**/app/practice/**");
   await expect(page.getByText("Question 1 of 5")).toBeVisible();
 });
