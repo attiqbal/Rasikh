@@ -196,7 +196,7 @@ Needs: one place for the Next.js web app, FastAPI API, worker, PostgreSQL and Re
 Comparison articles I found were listings only, so confirm prices and regional options before choosing. Nothing is deployed without Atif's approval; production deploys are listed as a human-approval step in CLAUDE.md. Dockerfiles and a `render.yaml`-style blueprint come in the deployment PR.
 
 ### Desmos
-`NEXT_PUBLIC_DESMOS_API_KEY` is read from config. With no key set, the calculator panel shows a clear "Calculator not available in this build" state and the exam still runs; no placeholder key is committed. The landing page does not claim Desmos until it is live and licensed.
+`NEXT_PUBLIC_DESMOS_API_KEY` is read from config; no placeholder key is committed. The calculator panel tries Desmos first and switches to Examutor's own built-in calculator (graphing and scientific, fully local) when there is no key, the browser is offline, or the Desmos script is blocked, slow or fails, so the exam never loses its calculator. See `docs/operations/CALCULATOR.md`. The landing page does not claim Desmos until it is live and licensed.
 
 ### Accounts and age
 Recommended model: a **guardian account** owns consent, billing and data requests, and creates **student profiles** under it. Students 18+ and, optionally, 16-17 may hold their own login; under-16 students can only exist under a guardian. Consent is confirmed by an emailed link (see `docs/legal/guardian-consent.md`). This keeps one consent record per student, one place to export or delete data, and the AI tutor off by default. It lowers privacy risk but is not a legal safe harbour: a lawyer must review `docs/legal/` before public launch. A private test with people Atif knows can run before that.

@@ -256,3 +256,48 @@ test("the family dashboard shows each child's week, skills and plan", async ({ p
   await expect(page.getByText("Study plan").first()).toBeVisible();
   await accessible(page, "family dashboard");
 });
+
+// CI builds without a Desmos key, so this is the built-in calculator that covers the backup path.
+test("the built-in calculator works in a Math module", async ({ page }) => {
+  const now = Date.now();
+  const state = {
+    id: "e2e-calc", mode: "mock", status: "in_progress", server_now: new Date(now).toISOString(),
+    label: "Examutor simulation; not an official SAT score",
+    module: {
+      section: "math", module_no: 1, started_at: new Date(now).toISOString(),
+      deadline_at: new Date(now + 35 * 60_000).toISOString(),
+      questions: [{
+        position: 1, answer: null, flagged: false, eliminated: [], revision: 0,
+        question: { question_id: "q1", answer_type: "multiple_choice", section: "math",
+          stem: "If 3x + 2 = 11, what is the value of x?", options: ["2", "3", "4", "5"] },
+      }],
+    },
+  };
+  await page.route("**/api/v1/exams/e2e-calc", (r) => r.fulfill({ json: state }));
+  await page.goto("/app/exam/e2e-calc");
+  await page.getByRole("button", { name: "Calculator" }).click();
+  const panel = page.getByRole("region", { name: "Calculator" });
+  await expect(panel).toHaveAttribute("data-mode", "local");
+
+  await panel.getByRole("textbox", { name: "Line 1" }).fill("2^10/4");
+  await expect(panel.getByText("= 256")).toBeVisible();
+  // the keypad types into the line that is being edited
+  await panel.getByRole("textbox", { name: "Line 1" }).fill("");
+  const pad = panel.getByRole("group", { name: "Keypad" });
+  await pad.getByRole("button", { name: "7", exact: true }).click();
+  await pad.getByRole("button", { name: "times" }).click();
+  await pad.getByRole("button", { name: "6", exact: true }).click();
+  await expect(panel.getByText("= 42")).toBeVisible();
+
+  await panel.getByText("+ Add a line").click();
+  await panel.getByRole("textbox", { name: "Line 2" }).fill("y = x^2 - 4");
+  await panel.getByRole("tab", { name: "Graph" }).click();
+  await expect(panel.getByLabel("Points on the graph")).toContainText("(−2, 0)");
+  await expect(panel.getByLabel("Points on the graph")).toContainText("(0, −4)");
+  await accessible(page, "built-in calculator");
+
+  // closing and reopening keeps the student's lines
+  await panel.getByRole("button", { name: "Close" }).click();
+  await page.getByRole("button", { name: "Calculator" }).click();
+  await expect(page.getByRole("textbox", { name: "Line 2" })).toHaveValue("y = x^2 - 4");
+});

@@ -205,7 +205,7 @@ See `docs/operations/BACKUP_RESTORE.md`.
 | `EXAMUTOR_AI_PROVIDER` | `builtin` | Built-in tutor, no AI and no key. `anthropic` adds Claude on top (see `docs/ai/AI_GATEWAY.md`). An old `stub` value now also means the built-in tutor |
 | `EXAMUTOR_AI_API_KEY` / `EXAMUTOR_AI_MODEL` | empty | The AI key (secret, only in `deploy/.env`) and an optional model name |
 | `EXAMUTOR_STUDY_PLAN_ACCESS` | `all` | No billing yet; private test only |
-| `NEXT_PUBLIC_DESMOS_API_KEY` | empty | Add when the key arrives, then `deploy.sh --no-pull` |
+| `NEXT_PUBLIC_DESMOS_API_KEY` | empty | Paste the Desmos key, then `deploy.sh --no-pull` (steps in `CALCULATOR.md`). Empty = built-in calculator, which is also the automatic backup if Desmos fails |
 | `POSTGRES_PASSWORD` | random | Made by `setup-env.sh`. To change it later, change it in Postgres first (`ALTER ROLE examutor PASSWORD ...`), then here |
 
 The compose file sets the database/Redis addresses, `EXAMUTOR_PUBLIC_BASE_URL` and
