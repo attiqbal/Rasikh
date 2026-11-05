@@ -223,7 +223,9 @@ export type LessonListItem = LessonSummary & {
 export type Video = {
   label: string;
   skill_id: string | null;
-  kind: "intro" | "concept" | "worked" | "traps";
+  kind: "intro" | "concept" | "words" | "worked" | "hard" | "traps" | "basics" | "short" | "howto" | "promo";
+  group: "start" | "skill" | "test_day" | "basics" | "trap" | "app" | "promo";
+  draft: boolean;
   title: string;
   seconds: number;
   status: "ready" | "coming";
@@ -231,7 +233,8 @@ export type Video = {
   captions: string | null;
   exercise: { exercise_id: string; purpose: string; questions: number } | null;
 };
-export type LessonList = { lessons: LessonListItem[]; orientation: Video[] };
+export type VideoLibrary = Record<"test_day" | "basics" | "trap" | "app" | "promo", Video[]>;
+export type LessonList = { lessons: LessonListItem[]; orientation: Video[]; library: VideoLibrary };
 export type Lesson = LessonSummary & {
   blocks: LessonBlock[];
   ask: { available: boolean; reason: string | null; ai?: boolean };
@@ -260,6 +263,7 @@ export type TrapExample = {
   why: string;
 };
 export type TrapPage = TrapSummary & {
+  video: Video | null;
   definition: string;
   how_it_fools_you: string;
   checklist: string[];

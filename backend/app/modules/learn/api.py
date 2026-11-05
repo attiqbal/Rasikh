@@ -147,7 +147,9 @@ def list_lessons(
                     "videos": len(vids),
                     "videos_ready": sum(videos.is_ready(settings, v.label) for v in vids)})
     return {"lessons": out,
-            "orientation": [videos.public(v, settings) for v in videos.orientation()]}
+            "orientation": [videos.public(v, settings) for v in videos.orientation()],
+            "library": {g: [videos.public(v, settings) for v in vs]
+                        for g, vs in videos.library().items()}}
 
 
 @router.get("/students/{student_id}/lessons/{lesson_id}")

@@ -8,8 +8,14 @@ import { Button, Card, ErrorNote } from "@/components/ui";
 const KIND_LABEL: Record<Video["kind"], string> = {
   intro: "Getting started",
   concept: "The idea",
+  words: "Word bank",
   worked: "Worked examples",
+  hard: "Hard questions",
   traps: "Traps",
+  basics: "Basics",
+  short: "Trap in 75 seconds",
+  howto: "How to use Examutor",
+  promo: "About Examutor",
 };
 
 export const minutes = (seconds: number) => `${Math.max(1, Math.round(seconds / 60))} min`;
@@ -43,7 +49,10 @@ export function VideoCard({ video, studentId }: { video: Video; studentId: strin
     <div id={`video-${video.label}`} className="scroll-mt-4">
       <Card className="flex flex-col gap-3">
         <div className="flex items-baseline justify-between gap-2">
-          <p className="text-sm font-semibold text-primary">{KIND_LABEL[video.kind]}</p>
+          <p className="text-sm font-semibold text-primary">
+            {KIND_LABEL[video.kind]}
+            {video.draft && <span className="ml-2 rounded-full border border-border px-2 py-0.5 text-xs text-muted-foreground">Draft</span>}
+          </p>
           <p className="text-sm text-muted-foreground">{minutes(video.seconds)}</p>
         </div>
         <h3 className="font-display text-2xl leading-[0.95]">{video.title}</h3>

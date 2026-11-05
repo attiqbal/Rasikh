@@ -13,6 +13,7 @@ from app.config import Settings, get_settings
 from app.core import idempotency
 from app.modules.assessment.practice import PracticeService
 from app.modules.assessment.service import has_active_mock
+from app.modules.curriculum import videos
 from app.modules.identity.service import IdentityService, NotFound
 from app.modules.learn import spot_trap as st
 from app.modules.learn import trap_profile, traps
@@ -42,7 +43,8 @@ def get_trap(code: str, who: Me, settings: Cfg) -> dict[str, Any]:
     trap = traps.find(settings, code)
     if trap is None:
         raise HTTPException(404, "Not found")
-    return traps.page(trap)
+    short = videos.trap_short(trap.code)
+    return {**traps.page(trap), "video": videos.public(short, settings) if short else None}
 
 
 @router.get("/students/{student_id}/traps")

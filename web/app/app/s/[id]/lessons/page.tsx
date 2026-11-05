@@ -7,6 +7,12 @@ import { Card, ErrorNote } from "@/components/ui";
 import { PageTitle } from "@/components/app-nav";
 import { VideoCard } from "@/components/video";
 
+const LIBRARY = [
+  { key: "basics", name: "Basics: start here if the maths or grammar feels shaky" },
+  { key: "test_day", name: "Test-day skills and strategy" },
+  { key: "app", name: "How to use Examutor" },
+] as const;
+
 const SECTIONS = [
   { key: "reading_writing", name: "Reading and Writing" },
   { key: "math", name: "Math" },
@@ -44,6 +50,20 @@ export default function Lessons({ params }: { params: Promise<{ id: string }> })
           </div>
         </details>
       )}
+      {LIBRARY.map((g) => {
+        const vids = data.library?.[g.key] ?? [];
+        if (vids.length === 0) return null;
+        return (
+          <details key={g.key} className="group flex flex-col gap-3">
+            <summary className="cursor-pointer font-display text-2xl font-light">
+              {g.name} ({vids.length} videos)
+            </summary>
+            <div className="mt-3 flex flex-col gap-3">
+              {vids.map((v) => <VideoCard key={v.label} video={v} studentId={id} />)}
+            </div>
+          </details>
+        );
+      })}
       {list.length === 0 && (
         <p>Lessons are being reviewed and will appear here once approved. Practice and flashcards are ready now.</p>
       )}

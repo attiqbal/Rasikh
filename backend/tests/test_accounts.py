@@ -1,5 +1,6 @@
 """Accounts: password policy, email adapters, rate limits and the full HTTP flows."""
 
+import json
 import re
 
 import httpx
@@ -15,6 +16,7 @@ from app.core.email import (
     EmailMessage,
     FakeEmailSender,
     PostmarkEmailSender,
+    ResendEmailSender,
     build_email_sender,
 )
 from app.core.ratelimit import MemoryRateLimiter
@@ -79,6 +81,32 @@ def test_postmark_sender_and_provider_selection() -> None:
     with pytest.raises(RuntimeError):
         build_email_sender(Settings(email_provider="postmark", postmark_server_token=""))
     assert isinstance(build_email_sender(Settings(email_provider="console")), ConsoleEmailSender)
+
+
+def test_resend_sender_and_provider_selection() -> None:
+    seen: dict[str, object] = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen["url"] = str(request.url)
+        seen["auth"] = request.headers["Authorization"]
+        seen["body"] = json.loads(request.read())
+        return httpx.Response(200, json={"id": "x"})
+
+    sender = ResendEmailSender("re_key", "Examutor <n@x.com>",
+                               httpx.Client(transport=httpx.MockTransport(handler)))
+    sender.send(EmailMessage("a@b.com", "Hi", "text", html="<p>text</p>"))
+    assert seen["url"] == "https://api.resend.com/emails"
+    assert seen["auth"] == "Bearer re_key"
+    assert seen["body"] == {"from": "Examutor <n@x.com>", "to": ["a@b.com"], "subject": "Hi",
+                            "text": "text", "html": "<p>text</p>"}
+    bad = ResendEmailSender("re_key", "x", httpx.Client(
+        transport=httpx.MockTransport(lambda r: httpx.Response(403))))
+    with pytest.raises(EmailDeliveryError):
+        bad.send(EmailMessage("a@b.com", "Hi", "text"))
+    with pytest.raises(RuntimeError):
+        build_email_sender(Settings(email_provider="resend", resend_api_key=""))
+    built = build_email_sender(Settings(email_provider="resend", resend_api_key="re_key"))
+    assert isinstance(built, ResendEmailSender)
 
 
 def test_memory_rate_limiter_blocks_after_limit() -> None:
