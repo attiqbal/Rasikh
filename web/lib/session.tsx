@@ -21,7 +21,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     } catch (e) {
       if (e instanceof ApiError && e.status === 401) {
         csrf.clear();
-        window.location.href = "/sign-in";
+        const here = window.location.pathname + window.location.search;
+        window.location.href = `/sign-in?next=${encodeURIComponent(here)}`;
       }
     }
   }, []);

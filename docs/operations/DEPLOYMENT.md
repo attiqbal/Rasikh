@@ -123,6 +123,7 @@ All commands from `/opt/examutor` as `ubuntu`. The scripts need `sudo` in front,
 | New site password | `deploy/people.sh password <username>` |
 | Take someone's access away | `deploy/people.sh remove <username>` (instant) |
 | Forgotten app password | `deploy/account.sh reset-password <email>` (signs them out everywhere) |
+| Open Admin (packages, prices, voucher codes) to an account | `deploy/account.sh make-admin <email>`, then sign out and in again |
 | Who has access | `deploy/people.sh list` |
 | Status / logs | `docker compose -f deploy/compose.yml ps` / `... logs -f --tail 100 api` |
 | Restart one part | `docker compose -f deploy/compose.yml restart api` |
@@ -205,7 +206,8 @@ See `docs/operations/BACKUP_RESTORE.md`.
 | `EXAMUTOR_AI_PROVIDER` | `builtin` | Built-in tutor, no AI and no key. `anthropic` adds Claude on top (see `docs/ai/AI_GATEWAY.md`). An old `stub` value now also means the built-in tutor |
 | `EXAMUTOR_AI_API_KEY` / `EXAMUTOR_AI_MODEL` | empty | The AI key (secret, only in `deploy/.env`) and an optional model name |
 | `EXAMUTOR_STUDY_PLAN_ACCESS` | `all` | No billing yet; private test only |
-| `NEXT_PUBLIC_DESMOS_API_KEY` | empty | Add when the key arrives, then `deploy.sh --no-pull` |
+| `EXAMUTOR_DESMOS_ACCESS` | `all` | Desmos is a paid extra; until billing exists this flag stands in for it. `off` = nobody has it. Restart the API after changing |
+| `NEXT_PUBLIC_DESMOS_API_KEY` | empty | Paste the Desmos key, then `deploy.sh --no-pull` (steps in `CALCULATOR.md`). Optional: adds a "Try Desmos" button. Empty = built-in calculator only |
 | `POSTGRES_PASSWORD` | random | Made by `setup-env.sh`. To change it later, change it in Postgres first (`ALTER ROLE examutor PASSWORD ...`), then here |
 
 The compose file sets the database/Redis addresses, `EXAMUTOR_PUBLIC_BASE_URL` and

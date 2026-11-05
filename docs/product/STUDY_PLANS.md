@@ -8,7 +8,7 @@ Every resource stays free for members: the question bank, the 102 lecture videos
 
 ## 2. Recommendations (short)
 
-1. **One-time passes, not subscriptions.** A plan has an end date, parents buy it, and many buyers are minors' guardians. A pass that does not renew avoids surprise charges and most cancellation complaints. Suggested launch prices: Sprint USD 39, Prep USD 89, Mastery USD 149 (section 7).
+1. **One-time passes, not subscriptions.** A plan has an end date, parents buy it, and many buyers are minors' guardians. A pass that does not renew avoids surprise charges and most cancellation complaints. Prices are now in PRICING.md (2026-11-05): Sprint USD 39, Prep USD 99, Mastery USD 159.
 2. **Sell the structure, keep content free.** The paid entitlement is `study_plan` (with a tier and an end date). No video, question or lesson is ever locked behind it, so a free member never meets a paywall in the middle of learning.
 3. **Placement by diagnostic plus test date.** A free 35 to 45 minute starting check places the student; the test date picks the package length. The check is free so the recommendation comes before the payment.
 4. **Plans are versioned content.** Each package is a reviewed template in `content/sat/plans/`, filled in for each student by a deterministic `plan-v1` method. Template version and method version are stored on every enrolment (invariant 3). No LLM decides what is scheduled.
@@ -132,14 +132,14 @@ Videos used: all 102. Practice: about 2,000 to 2,500 questions plus 5 mocks and 
 
 Reference points (stated prices from COMPETITOR_COMPARISON.md, which change often): UWorld USD 99 for 30 days to USD 249 for 360 days, Kaplan from USD 199, Princeton USD 299, PrepScholar USD 397, Magoosh USD 49 a month, Test Innovators USD 49 to 199 a year. Khan Academy and Bluebook are free.
 
-**Recommended: one-time passes.**
+**Recommended: one-time passes.** Prices, founding, family, regional and scholarship rules are in PRICING.md, which replaces the prices that were here.
 
-| Package | Price (suggested) | Access | Includes |
+| Package | Price | Access | Includes |
 | --- | --- | --- | --- |
-| Sprint | USD 39 | 45 days | Plan, weekly check-ins, 2 scheduled mocks + debriefs, weekly report |
-| Prep | USD 89 | 4 months | The same for 3 mocks |
-| Mastery | USD 149 | 8 months | The same for 5 mocks + domain quizzes |
-| AI tutor add-on | USD 9 a month (suggested) | Bought by the month | Needs guardian AI consent, unchanged |
+| Sprint | see PRICING.md | 45 days | Plan, weekly check-ins, 2 scheduled mocks + debriefs, weekly report |
+| Prep | see PRICING.md | 4 months | The same for 3 mocks |
+| Mastery | see PRICING.md | 8 months | The same for 5 mocks + domain quizzes |
+| AI tutor add-on | see PRICING.md | Prepaid, by the month or for the plan length | Needs guardian AI consent, unchanged |
 
 - Access runs longer than the plan so a missed week or a moved test date does not cost the family the plan.
 - **Upgrade:** Sprint to Prep, or Prep to Mastery, within the access period at the price difference.
@@ -231,9 +231,27 @@ About 38 working days for 1 to 11. A private test can run with PRs 1 to 5 and 8 
 | --- | --- | --- |
 | D1 | Payment provider | Merchant of record (Paddle) unless you have a Stripe-supported company and mainly US buyers |
 | D2 | One-time passes or subscription | One-time passes |
-| D3 | Prices, and regional pricing | USD 39 / 89 / 149; regional tiers later |
+| D3 | Prices, and regional pricing | Moved to PRICING.md section 9 (P1 to P8) |
 | D4 | Are mocks fully free, or capped for free members (for example 1 a month) with plans scheduling more | Free but capped at 1 a month; plans include their scheduled mocks. This is the one exception to "everything free", so it is your call |
 | D5 | AI tutor inside Prep and Mastery, or always separate | Separate at launch; revisit after a month of real cost data |
 | D6 | Refund terms | 14 days, full, no questions |
 | D7 | The ebook PDFs in the project folder: are they yours to use as readings? | Use only if you wrote them or hold the rights; otherwise readings come from our lesson notes |
 | D8 | Launch order | Prep first (largest market, needs only the 41 R1 videos reviewed), then Sprint, then Mastery once all 102 videos are reviewed and the R&W top-up is done |
+
+## Desmos calculator as a paid feature (recommendation, 2026-11-05)
+
+Status: proposal; Atif has decided Desmos is paid and the built-in calculator stays free. No price is
+decided and nothing is billed yet.
+
+- **Recommended: include Desmos in Prep and Mastery, and in Sprint too**, rather than selling it
+  alone. It costs Examutor little per student (the key is shared; confirm Desmos's commercial terms
+  first), a separate USD 3-5 line item would add checkout friction for a small amount, and "graphing
+  calculator included" is an easy reason to choose a plan over the free tier.
+- **If Atif prefers a stand-alone price:** a one-time add-on of about USD 9 for the plan's access
+  period, shown in the same upgrade box.
+- **Free forever:** the built-in calculator, for every Math question, in practice and mocks.
+- **Before charging:** read Desmos's API terms (desmos.com/api-terms; the page did not load for me
+  when I tried on 2026-11-05) and check that selling access to a calculator embedded through the API
+  is allowed. If it is not, the built-in calculator is the fallback and this section is dropped.
+- **Build:** `entitlements.has_desmos` today reads `EXAMUTOR_DESMOS_ACCESS`; when billing arrives it
+  reads a `desmos` entitlement (or the plan tier) like `study_plan`.

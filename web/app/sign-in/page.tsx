@@ -18,7 +18,9 @@ export default function SignIn() {
     try {
       const r = await post<{ csrf_token: string }>("/auth/login", { email, password });
       csrf.set(r.csrf_token);
-      window.location.href = homeFor(await get<Me>("/me").catch(() => null));
+      // Back to the page that sent you here (only pages inside the app), else your home.
+      const next = new URLSearchParams(window.location.search).get("next");
+      window.location.href = next && /^\/app(\/|\?|$)/.test(next) ? next : homeFor(await get<Me>("/me").catch(() => null));
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Could not sign in. Try again.");
       setBusy(false);

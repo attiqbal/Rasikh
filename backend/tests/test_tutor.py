@@ -384,6 +384,8 @@ def test_the_canned_stub_is_never_an_ai_outside_development() -> None:
     from app.api.tutor_access import ai_provider_for
 
     class AllConsents:
+        db = None  # no packages: access comes from the setting
+
         def has_consent(self, _pid: object, _kind: str) -> bool:
             return True
 

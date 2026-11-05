@@ -36,7 +36,7 @@ def ai_provider_for(identity: IdentityService, settings: Settings,
                     student_id: UUID) -> AIProvider | None:
     """The AI to use for this student, or None for the built-in tutor."""
     if not (identity.has_consent(student_id, "ai_tutor")
-            and entitlements.has_ai_tutor(settings, student_id)):
+            and entitlements.has_ai_tutor(settings, student_id, identity.db)):
         return None
     if settings.ai_provider == "stub" and settings.env != "development":
         return None  # the canned test provider is never shown to students as an "AI"

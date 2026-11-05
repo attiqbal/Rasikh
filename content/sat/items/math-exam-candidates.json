@@ -3639,6 +3639,2835 @@
    "accepted_answers": [
     "15"
    ]
+  },
+  {
+   "question_id": "EX-MX-ADV02-0014",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The equation x^2 - 10x + k = 0, where k is a constant, has two real solutions that differ by 4. What is the value of k?",
+   "correct_answer": "21",
+   "explanation": "The solutions add to 10 and differ by 4, so they are 7 and 3. Their product is k = 21.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 120,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "What do the solutions add up to?",
+    "Two numbers with a known sum and difference can be found directly.",
+    "The constant term is the product of the solutions."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "21"
+   ]
+  },
+  {
+   "question_id": "EX-MX-ADV02-0015",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "3/(x - 2) + 1 = 6/(x^2 - 4)\n\nWhat is the positive solution to the given equation?",
+   "correct_answer": "1",
+   "explanation": "Multiply by x^2 - 4: 3(x + 2) + x^2 - 4 = 6, so x^2 + 3x - 4 = 0 and x = 1 or x = -4. Neither makes a denominator zero; the positive one is 1.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 120,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Find a common denominator: the difference of squares.",
+    "Multiply every term by it and simplify.",
+    "Check that no solution makes a denominator zero."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "1"
+   ]
+  },
+  {
+   "question_id": "EX-MX-ADV03-0013",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The function f is defined by f(x) = 2x^2 + bx + c, where b and c are constants. The graph of y = f(x) is symmetric about the line x = -3 and passes through (0, 5). What is the value of f(1)?",
+   "correct_answer": "19",
+   "explanation": "The axis is x = -b/(2·2) = -3, so b = 12. f(0) = c = 5. f(1) = 2 + 12 + 5 = 19.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 120,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Where is the axis of symmetry of a parabola?",
+    "It is the opposite of the linear coefficient divided by twice the leading coefficient.",
+    "The point on the y-axis gives the constant."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "19"
+   ]
+  },
+  {
+   "question_id": "EX-MX-ADV03-0014",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "A radioactive sample decays so that 1/8 of the original amount remains after 15 hours. What fraction of the original amount remains after 25 hours?",
+   "correct_answer": "B",
+   "explanation": "1/8 = (1/2)^3, so three half-lives take 15 hours and one half-life is 5 hours. 25 hours is 5 half-lives: (1/2)^5 = 1/32.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 120,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Write the remaining fraction as a power of one half.",
+    "Find how long one halving takes.",
+    "Count the halvings in the new time."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) 1/40",
+    "B) 1/32",
+    "C) 5/24",
+    "D) 1/16"
+   ],
+   "distractor_rationales": {
+    "A": "treated the growth as linear instead of exponential",
+    "C": "used the ratio over n units as the ratio for one unit",
+    "D": "Off by one: a small arithmetic slip."
+   }
+  },
+  {
+   "question_id": "EX-MX-ADV01-0011",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 4,
+   "answer_type": "student_produced_response",
+   "stem": "If x^2 + y^2 = 34 and xy = 15, what is the value of (x - y)^2?",
+   "correct_answer": "4",
+   "explanation": "(x - y)^2 = x^2 + y^2 - 2xy = 34 - 30 = 4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 120,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Expand the square of a difference.",
+    "The expansion contains the sum of squares and twice the product.",
+    "Substitute the given values."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_author": 6,
+    "difficulty_basis": "reviewed"
+   },
+   "accepted_answers": [
+    "4"
+   ]
+  },
+  {
+   "question_id": "EX-MX-ADV02-0016",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "2^(3x) · 4^y = 2^12\nx - y = 1\n\nIf (x, y) is the solution to the given system, what is the value of x?",
+   "correct_answer": "2.8",
+   "explanation": "2^(3x) · 2^(2y) = 2^12, so 3x + 2y = 12. With y = x - 1: 5x - 2 = 12 and x = 14/5 = 2.8.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 120,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Write every power with base two.",
+    "Equal powers of the same base have equal exponents.",
+    "Solve the resulting linear system."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "2.8",
+    "14/5"
+   ]
+  },
+  {
+   "question_id": "EX-MX-ALG04-0007",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "3x + ky = 10\nkx + 3y = 10\n\nIn the given system, k is a constant. The system has infinitely many solutions. What is the value of k?",
+   "correct_answer": "3",
+   "explanation": "The equations must be the same line: 3/k = k/3 = 10/10. So k^2 = 9 and k/3 = 1, giving k = 3. (k = -3 makes the lines parallel with no solution.)",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 120,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "When do two equations describe the same line?",
+    "All three ratios of matching coefficients must be equal.",
+    "Check both possible values against the constants."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "3"
+   ]
+  },
+  {
+   "question_id": "EX-MX-ALG03-0008",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "For the linear function f, f(3) = k and f(k) = 3, where k is a constant and k ≠ 3. What is the slope of the graph of y = f(x)?",
+   "correct_answer": "C",
+   "explanation": "Slope = (3 - k)/(k - 3) = -1.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 120,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "You know two points on the graph.",
+    "Write the slope with the change in output over the change in input.",
+    "Simplify: the numerator is the negative of the denominator."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) 1",
+    "B) k - 3",
+    "C) -1",
+    "D) 3/k"
+   ],
+   "distractor_rationales": {
+    "A": "Right size, wrong sign.",
+    "B": "forgot to divide by the change in x",
+    "D": "inverted the ratio"
+   }
+  },
+  {
+   "question_id": "EX-MX-ALG02-0007",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 4,
+   "answer_type": "student_produced_response",
+   "stem": "A line in the xy-plane passes through the points (a, 2a) and (3a, 8a), where a ≠ 0. What is the slope of the line?",
+   "correct_answer": "3",
+   "explanation": "Slope = (8a - 2a)/(3a - a) = 6a/2a = 3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 100,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Use the slope formula with the two points.",
+    "Simplify the numerator and denominator.",
+    "The constant cancels."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
+   },
+   "accepted_answers": [
+    "3"
+   ]
+  },
+  {
+   "question_id": "EX-MX-ALG05-0007",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "x + y ≤ 12\ny ≥ 2x\ny ≤ 10\n\nFor the solution (x, y) to the given system of inequalities, what is the greatest possible value of x?",
+   "correct_answer": "4",
+   "explanation": "y ≥ 2x and x + y ≤ 12 give x + 2x ≤ 12, so x ≤ 4. At x = 4, y = 8 satisfies all three.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 120,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "To make x large, make y as small as allowed.",
+    "The smallest y allowed is twice x.",
+    "Substitute and check the remaining condition."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "4"
+   ]
+  },
+  {
+   "question_id": "EX-MX-ALG01-0007",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 4,
+   "answer_type": "student_produced_response",
+   "stem": "Two-thirds of a number is 20 more than one-fourth of the number. What is the number?",
+   "correct_answer": "48",
+   "explanation": "(2/3)n = (1/4)n + 20, so (5/12)n = 20 and n = 48.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 100,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Translate the sentence into an equation.",
+    "Collect the terms with the number on one side.",
+    "Use a common denominator."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "48"
+   ]
+  },
+  {
+   "question_id": "EX-MX-PSD03-0004",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-03",
+   "difficulty_initial": 5,
+   "answer_type": "student_produced_response",
+   "stem": "A data set of 9 integers has a median of 20 and a mean of 22. The largest value is increased by 18. What is the mean of the new data set?",
+   "correct_answer": "24",
+   "explanation": "The sum rises by 18, from 198 to 216, so the mean is 216/9 = 24. (The median stays 20.)",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 100,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Turn the mean into a sum.",
+    "Only one value changed, by a known amount.",
+    "Divide the new sum by the number of values."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "24"
+   ]
+  },
+  {
+   "question_id": "EX-MX-PSD03-0005",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which data set has the greatest standard deviation?",
+   "correct_answer": "A",
+   "explanation": "All four sets have mean 30. In 10, 10, 50, 50 every value is 20 from the mean, the most spread.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 120,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Standard deviation measures typical distance from the mean.",
+    "Find each set's mean.",
+    "Compare how far the values sit from it."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) 10, 10, 50, 50",
+    "B) 10, 20, 30, 40",
+    "C) 28, 29, 31, 32",
+    "D) 30, 30, 30, 30"
+   ],
+   "distractor_rationales": {
+    "B": "reversed which set is more spread out",
+    "C": "reversed which set is more spread out",
+    "D": "assumed equal means force equal spread"
+   }
+  },
+  {
+   "question_id": "EX-MX-PSD07-0002",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-07",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Researchers randomly assigned 200 adult volunteers to drink either tea or water each evening for a month. The tea group slept an average of 25 minutes less per night. Which conclusion is best supported?",
+   "correct_answer": "B",
+   "explanation": "Random assignment supports a cause-and-effect conclusion, but volunteers are not a random sample, so it applies to people like them.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 120,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Was the treatment randomly assigned?",
+    "Random assignment supports cause and effect.",
+    "Without random sampling, generalize only to similar people."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) Drinking tea in the evening causes less sleep for all adults.",
+    "B) Drinking tea in the evening likely causes less sleep for people like these volunteers.",
+    "C) People who sleep less are more likely to choose tea.",
+    "D) No conclusion is possible because the volunteers were not a random sample."
+   ],
+   "distractor_rationales": {
+    "A": "overreaches what the design supports",
+    "C": "overreaches what the design supports",
+    "D": "overreaches what the design supports"
+   }
+  },
+  {
+   "question_id": "EX-MX-PSD01-0004",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-01",
+   "difficulty_initial": 4,
+   "answer_type": "student_produced_response",
+   "stem": "A metal block measures 4 cm by 5 cm by 10 cm. The metal has a density of 7.8 grams per cubic centimeter. What is the mass of the block, in kilograms?",
+   "correct_answer": "1.56",
+   "explanation": "Volume = 200 cubic centimeters. Mass = 200 × 7.8 = 1,560 grams = 1.56 kilograms.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 120,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Find the volume of the block.",
+    "Mass is density times volume.",
+    "Convert grams to kilograms."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_author": 6,
+    "difficulty_basis": "reviewed"
+   },
+   "accepted_answers": [
+    "1.56"
+   ]
+  },
+  {
+   "question_id": "EX-MX-PSD02-0004",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "A coat was discounted by 30%, and then an 8% sales tax was added to the discounted price. The final cost was $75.60. What was the original price of the coat, in dollars?",
+   "correct_answer": "100",
+   "explanation": "0.70 × 1.08 × p = 75.60, so 0.756p = 75.60 and p = 100.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 120,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Write each change as a multiplying factor.",
+    "Apply both factors to the original price.",
+    "Divide the final cost by the combined factor."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "100"
+   ]
+  },
+  {
+   "question_id": "EX-MX-PSD04-0002",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 4,
+   "answer_type": "student_produced_response",
+   "stem": "The number of visitors to a website is modeled by n(t) = 500(1.2)^t, where t is the number of weeks since launch. According to the model, how many visitors are there 3 weeks after launch?",
+   "correct_answer": "864",
+   "explanation": "n(3) = 500 × 1.728 = 864.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 100,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Substitute the number of weeks.",
+    "Raise the factor to that power first.",
+    "Then multiply by the starting value."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "864"
+   ]
+  },
+  {
+   "question_id": "EX-MX-GEO01-0005",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A sphere has a volume of 36π cubic centimeters. What is its surface area, in square centimeters?",
+   "correct_answer": "B",
+   "explanation": "(4/3)πr^3 = 36π gives r^3 = 27 and r = 3. Surface area = 4π(9) = 36π.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 120,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Use the volume to find the radius.",
+    "Solve for the cube of the radius, then take the cube root.",
+    "Surface area is four times pi times the radius squared."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) 9π",
+    "B) 36π",
+    "C) 12π",
+    "D) 108π"
+   ],
+   "distractor_rationales": {
+    "A": "forgot to square the radius",
+    "C": "used the circumference formula",
+    "D": "used the sphere's surface area instead of its volume"
+   }
+  },
+  {
+   "question_id": "EX-MX-GEO02-0004",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "Two triangles are similar, and the ratio of their corresponding sides is 2 to 5. The area of the smaller triangle is 12 square units. What is the area of the larger triangle, in square units?",
+   "correct_answer": "75",
+   "explanation": "Areas scale with the square of the side ratio: 12 × (5/2)^2 = 12 × 25/4 = 75.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 120,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "How do areas of similar figures compare?",
+    "Square the ratio of corresponding sides.",
+    "Multiply the known area by that factor."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "75"
+   ]
+  },
+  {
+   "question_id": "EX-MX-GEO03-0005",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In a right triangle, one acute angle θ has tan θ = 5/12. The hypotenuse has length 39. What is the length of the shorter leg?",
+   "correct_answer": "15",
+   "explanation": "The sides are in the ratio 5 : 12 : 13. The scale is 39/13 = 3, so the shorter leg is 15.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 120,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Tangent is opposite over adjacent.",
+    "Find the hypotenuse of the basic triangle.",
+    "Scale up to the given hypotenuse."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "15"
+   ]
+  },
+  {
+   "question_id": "EX-MX-GEO04-0005",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-04",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "A circle in the xy-plane has its center at (2, -1) and passes through the point (5, 3). What is the area of the circle?",
+   "correct_answer": "C",
+   "explanation": "Radius = √((5 - 2)^2 + (3 + 1)^2) = 5, so the area is 25π.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 100,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "The radius is the distance from the center to a point on the circle.",
+    "Use the distance formula.",
+    "Area is pi times the radius squared."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
+   },
+   "options": [
+    "A) 5π",
+    "B) 10π",
+    "C) 25π",
+    "D) 100π"
+   ],
+   "distractor_rationales": {
+    "A": "forgot to square the radius",
+    "B": "used the circumference formula",
+    "D": "used the diameter in the area formula"
+   }
+  },
+  {
+   "question_id": "EX-MX-GEO04-0006",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-04",
+   "difficulty_initial": 4,
+   "answer_type": "student_produced_response",
+   "stem": "In a circle, an inscribed angle intercepts an arc of 100°. What is the measure, in degrees, of the inscribed angle?",
+   "correct_answer": "50",
+   "explanation": "An inscribed angle is half its intercepted arc: 100/2 = 50.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 100,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "How is an inscribed angle related to its arc?",
+    "It is half the arc's measure.",
+    "Divide."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "50"
+   ]
+  },
+  {
+   "question_id": "EX-MX-ADV03-0015",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "The function g is defined by g(x) = |x - 3| + 2. For how many integer values of x is g(x) < 5?",
+   "correct_answer": "5",
+   "explanation": "|x - 3| < 3 means 0 < x < 6, so x = 1, 2, 3, 4, 5.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 120,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Isolate the absolute value.",
+    "Write the absolute-value inequality as a two-sided inequality.",
+    "Count the integers strictly inside the interval."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "5"
+   ]
+  },
+  {
+   "question_id": "EX-MX-ADV02-0017",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "x^4 - 13x^2 + 36 = 0\n\nWhat is the sum of the positive solutions to the given equation?",
+   "correct_answer": "5",
+   "explanation": "Let u = x^2: u^2 - 13u + 36 = 0, so u = 4 or 9 and x = ±2 or ±3. The positive solutions sum to 5.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 120,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Treat the square of x as a single variable.",
+    "Factor the resulting quadratic.",
+    "Take square roots and keep the positive ones."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "5"
+   ]
+  },
+  {
+   "question_id": "EX-MX-ALG04-0008",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 4,
+   "answer_type": "student_produced_response",
+   "stem": "The sum of two numbers is 40. The larger number is 4 more than 3 times the smaller number. What is the larger number?",
+   "correct_answer": "31",
+   "explanation": "s + (3s + 4) = 40, so 4s = 36, s = 9 and the larger number is 31.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 100,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Write the larger number in terms of the smaller one.",
+    "Use the sum to write one equation.",
+    "Answer for the larger number."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "31"
+   ]
+  },
+  {
+   "question_id": "EX-MX-ADV03-0016",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 4,
+   "answer_type": "student_produced_response",
+   "stem": "The function f is defined by f(x) = (x - 2)(x + 4)(x - k), where k is a constant. If f(0) = 24, what is the value of k?",
+   "correct_answer": "3",
+   "explanation": "f(0) = (-2)(4)(-k) = 8k = 24, so k = 3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 120,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Substitute zero for x.",
+    "Multiply the constant factors carefully with their signs.",
+    "Solve for k."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_author": 6,
+    "difficulty_basis": "reviewed"
+   },
+   "accepted_answers": [
+    "3"
+   ]
+  },
+  {
+   "question_id": "EX-MX-ADV01-0012",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "For x > 0 and y > 0, which expression is equivalent to (x^(-2)y^3)^(-2) / (xy^(-1))?",
+   "correct_answer": "B",
+   "explanation": "(x^(-2)y^3)^(-2) = x^4y^(-6). Dividing by xy^(-1) gives x^3y^(-5) = x^3/y^5.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 120,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Apply the outer exponent to each factor.",
+    "Dividing subtracts exponents of the same base.",
+    "Rewrite negative exponents as fractions."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) x^5/y^7",
+    "B) x^3/y^5",
+    "C) x^3y^5",
+    "D) y^5/x^3"
+   ],
+   "distractor_rationales": {
+    "A": "added the exponent of the denominator",
+    "C": "flipped one sign",
+    "D": "flipped both signs"
+   }
+  },
+  {
+   "question_id": "EX-MX-PSD05-0004",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-05",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "In a class, 40% of students play soccer, 30% play basketball and 10% play both. If a soccer player from the class is chosen at random, what is the probability that the student also plays basketball?",
+   "correct_answer": "D",
+   "explanation": "Among soccer players (40%), those who also play basketball are 10%: 10/40 = 1/4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 120,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Which group is the student chosen from?",
+    "Use that group's share as the denominator.",
+    "Divide the overlap by it."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_author": 6,
+    "difficulty_basis": "reviewed"
+   },
+   "options": [
+    "A) 1/10",
+    "B) 1/3",
+    "C) 3/4",
+    "D) 1/4"
+   ],
+   "distractor_rationales": {
+    "A": "used the whole group as the denominator",
+    "B": "conditioned on the wrong variable",
+    "C": "gave the complement"
+   }
+  },
+  {
+   "question_id": "EX-MX-PSD06-0002",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-06",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "A survey of a random sample produced an estimate with a margin of error of 6 percentage points. If a new random sample four times as large were surveyed in the same way, the margin of error would most likely be about",
+   "correct_answer": "A",
+   "explanation": "The margin of error shrinks with the square root of the sample size; √4 = 2, so it halves to about 3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 120,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "How does the margin of error change as a sample grows?",
+    "It depends on the square root of the sample size.",
+    "Divide the margin by that square root."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_author": 6,
+    "difficulty_basis": "reviewed"
+   },
+   "options": [
+    "A) 3 percentage points",
+    "B) 1.5 percentage points",
+    "C) 24 percentage points",
+    "D) 6 percentage points"
+   ],
+   "distractor_rationales": {
+    "B": "Half the correct value: divided one time too many.",
+    "C": "wrong direction",
+    "D": "ignored the condition"
+   }
+  },
+  {
+   "question_id": "EX-MX-ALG03-0009",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "The cost, in dollars, of renting a kayak for h hours is given by C(h) = 18 + 12h. Which statement is the best interpretation of 18 in this context?",
+   "correct_answer": "D",
+   "explanation": "18 is the constant term: the cost when h = 0, a fixed fee.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 100,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Which number does not multiply the variable?",
+    "The constant term is the value when the variable is zero.",
+    "Interpret it in context."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
+   },
+   "options": [
+    "A) The kayak costs $18 per hour.",
+    "B) Renting for 18 hours costs $12.",
+    "C) The cost increases by $18 every 12 hours.",
+    "D) There is a fixed $18 charge in addition to the hourly rate."
+   ],
+   "distractor_rationales": {
+    "A": "confused the slope with the intercept",
+    "B": "read the slope as a value of y",
+    "C": "inverted run over rise"
+   }
+  },
+  {
+   "question_id": "EX-MX-ALG01-0008",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "stem": "If 5x + 7 = 3x + 19, what is the value of x?",
+   "correct_answer": "C",
+   "explanation": "Subtract 3x and 7 from both sides: 2x = 12, so x = 6.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 80,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Collect the x terms on one side.",
+    "Collect the plain numbers on the other side.",
+    "Divide by the coefficient."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) 12",
+    "B) 3.25",
+    "C) 6",
+    "D) -6"
+   ],
+   "distractor_rationales": {
+    "A": "stopped before dividing by the coefficient",
+    "B": "added the x terms instead of subtracting",
+    "D": "sign error"
+   }
+  },
+  {
+   "question_id": "EX-MX-ALG01-0009",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "If 2(3x - 4) = 4x + 10, what is the value of x?",
+   "correct_answer": "C",
+   "explanation": "6x - 8 = 4x + 10 gives 2x = 18, so x = 9.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 100,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Distribute the multiplier to every term in the parentheses.",
+    "Move the x terms to one side.",
+    "Divide to finish."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) 7",
+    "B) 1",
+    "C) 9",
+    "D) 18"
+   ],
+   "distractor_rationales": {
+    "A": "did not distribute the 2 to the second term",
+    "B": "sign error when moving terms",
+    "D": "stopped before dividing"
+   }
+  },
+  {
+   "question_id": "EX-MX-ALG01-0010",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 4,
+   "answer_type": "student_produced_response",
+   "stem": "If x/4 + x/6 = 10, what is the value of x?",
+   "correct_answer": "24",
+   "explanation": "Use a common denominator of 12: 3x/12 + 2x/12 = 5x/12 = 10, so x = 24.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 100,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Rewrite both fractions over a common denominator.",
+    "Combine the like terms.",
+    "Multiply both sides by the reciprocal of the coefficient."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "24"
+   ]
+  },
+  {
+   "question_id": "EX-MX-ALG01-0011",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 4,
+   "answer_type": "student_produced_response",
+   "stem": "3(x - 2) = 2(x + 5) - k\n\nIn the given equation, k is a constant. If x = 4 is a solution to the equation, what is the value of k?",
+   "correct_answer": "12",
+   "explanation": "Substitute x = 4: 3(2) = 2(9) - k, so 6 = 18 - k and k = 12.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 100,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "A solution can be substituted for the variable.",
+    "Evaluate both sides with that value.",
+    "Solve the resulting equation for the constant."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
+   },
+   "accepted_answers": [
+    "12"
+   ]
+  },
+  {
+   "question_id": "EX-MX-ALG02-0008",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "stem": "In the xy-plane, a line has a slope of 2 and a y-intercept of 3. Which equation defines the line?",
+   "correct_answer": "A",
+   "explanation": "Slope-intercept form is y = mx + b with m = 2 and b = 3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 80,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Recall the slope-intercept form.",
+    "Which number multiplies x?",
+    "Which number is added at the end?"
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) y = 2x + 3",
+    "B) y = 3x + 2",
+    "C) y = 2x - 3",
+    "D) y = -2x + 3"
+   ],
+   "distractor_rationales": {
+    "B": "swapped the slope and the intercept",
+    "C": "sign error on the intercept",
+    "D": "sign error on the slope"
+   }
+  },
+  {
+   "question_id": "EX-MX-ALG02-0009",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 3,
+   "answer_type": "student_produced_response",
+   "stem": "What is the slope of the line in the xy-plane defined by 4x - 5y = 20?",
+   "correct_answer": "4/5",
+   "explanation": "Solve for y: -5y = -4x + 20, so y = (4/5)x - 4. The slope is 4/5.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 80,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Solve the equation for y.",
+    "Divide every term by the coefficient of y.",
+    "The slope is the coefficient of x."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "4/5",
+    "0.8"
+   ]
+  },
+  {
+   "question_id": "EX-MX-ALG02-0010",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "In the xy-plane, line ℓ has a slope of -3 and passes through the point (2, 1). What is the y-coordinate of the y-intercept of ℓ?",
+   "correct_answer": "C",
+   "explanation": "y - 1 = -3(x - 2) gives y = -3x + 7, so the y-intercept is 7.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 100,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Write the line using the point and the slope.",
+    "Rewrite it in slope-intercept form.",
+    "Read off the constant term."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) -5",
+    "B) 1",
+    "C) 7",
+    "D) 5"
+   ],
+   "distractor_rationales": {
+    "A": "sign error",
+    "B": "used the y-coordinate of the given point",
+    "D": "used the wrong sign on the slope term"
+   }
+  },
+  {
+   "question_id": "EX-MX-ALG03-0010",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "A candle is 20 centimeters tall when lit and burns down at a constant rate of 2.5 centimeters per hour. Which function h gives the height of the candle, in centimeters, t hours after it is lit?",
+   "correct_answer": "C",
+   "explanation": "The height starts at 20 and decreases by 2.5 each hour, so h(t) = 20 - 2.5t.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 80,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "What is the height when the candle is first lit?",
+    "Is the height rising or falling?",
+    "The rate multiplies the number of hours."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) h(t) = 20 + 2.5t",
+    "B) h(t) = 2.5 - 20t",
+    "C) h(t) = 20 - 2.5t",
+    "D) h(t) = 20t - 2.5"
+   ],
+   "distractor_rationales": {
+    "A": "wrong direction",
+    "B": "swapped the rate and the starting height",
+    "D": "attached the rate to the wrong quantity"
+   }
+  },
+  {
+   "question_id": "EX-MX-ALG03-0011",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 4,
+   "answer_type": "student_produced_response",
+   "stem": "The function f is defined by f(x) = 3x + b, where b is a constant. If f(4) = 17, what is the value of f(10)?",
+   "correct_answer": "35",
+   "explanation": "f(4) = 12 + b = 17, so b = 5. Then f(10) = 30 + 5 = 35.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 100,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Use the given value to find the constant.",
+    "Write the complete rule.",
+    "Evaluate the rule at the new input."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "35"
+   ]
+  },
+  {
+   "question_id": "EX-MX-ALG04-0009",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 3,
+   "answer_type": "student_produced_response",
+   "stem": "3x + 2y = 21\nx - y = 2\n\nWhat is the value of x in the solution to the given system of equations?",
+   "correct_answer": "5",
+   "explanation": "From the second equation x = y + 2. Then 3(y + 2) + 2y = 21, so 5y = 15, y = 3 and x = 5.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 80,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Solve one equation for a variable.",
+    "Substitute into the other equation.",
+    "Answer for the requested variable."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "5"
+   ]
+  },
+  {
+   "question_id": "EX-MX-ALG04-0010",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 4,
+   "answer_type": "student_produced_response",
+   "stem": "The length of a rectangle is 3 more than twice its width. The perimeter of the rectangle is 66. What is the width of the rectangle?",
+   "correct_answer": "10",
+   "explanation": "With width w, the length is 2w + 3, so 2(w + 2w + 3) = 66. Then 6w + 6 = 66 and w = 10.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 100,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Write the length in terms of the width.",
+    "The perimeter is twice the sum of the length and width.",
+    "Solve for the width."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "10"
+   ]
+  },
+  {
+   "question_id": "EX-MX-ALG05-0008",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "The sum of 5 and three times a number x is at most 26. Which inequality represents this situation?",
+   "correct_answer": "A",
+   "explanation": "Three times x plus 5 is 3x + 5, and at most means less than or equal to 26.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 80,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Write the expression for the sum first.",
+    "At most means the value can equal the limit.",
+    "Which way does the symbol point?"
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) 3x + 5 ≤ 26",
+    "B) 3x + 5 ≥ 26",
+    "C) 3(x + 5) ≤ 26",
+    "D) 3x + 5 < 26"
+   ],
+   "distractor_rationales": {
+    "B": "reversed the inequality",
+    "C": "multiplied the 5 by three as well",
+    "D": "treated at most as strictly less than"
+   }
+  },
+  {
+   "question_id": "EX-MX-ALG05-0009",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 4,
+   "answer_type": "student_produced_response",
+   "stem": "What is the greatest value of x that satisfies -2(x - 3) ≥ 10?",
+   "correct_answer": "-2",
+   "explanation": "-2x + 6 ≥ 10 gives -2x ≥ 4. Dividing by -2 reverses the inequality: x ≤ -2, so the greatest value is -2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 100,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Distribute first.",
+    "Dividing by a negative number reverses the inequality.",
+    "The greatest allowed value is the boundary."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "-2"
+   ]
+  },
+  {
+   "question_id": "EX-MX-ALG05-0010",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-05",
+   "difficulty_initial": 4,
+   "answer_type": "student_produced_response",
+   "stem": "Maya has $60 to spend. Notebooks cost $4 each and pens cost $1.50 each. She buys 6 notebooks. What is the greatest number of pens she can buy with the money that remains?",
+   "correct_answer": "24",
+   "explanation": "The notebooks cost 24 dollars, leaving 36. Then 1.5p ≤ 36 gives p ≤ 24.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 100,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Find the money left after the notebooks.",
+    "Write an inequality for the pens.",
+    "Divide by the price of one pen."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_author": 5,
+    "difficulty_basis": "reviewed"
+   },
+   "accepted_answers": [
+    "24"
+   ]
+  },
+  {
+   "question_id": "EX-MX-ADV01-0013",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "stem": "Which expression is equivalent to (x + 3)(x - 5)?",
+   "correct_answer": "B",
+   "explanation": "x^2 - 5x + 3x - 15 = x^2 - 2x - 15.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 80,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Multiply each term of one factor by each term of the other.",
+    "Combine the two middle terms.",
+    "Mind the signs."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) x^2 + 2x - 15",
+    "B) x^2 - 2x - 15",
+    "C) x^2 - 2x + 15",
+    "D) x^2 - 15"
+   ],
+   "distractor_rationales": {
+    "A": "sign error on the middle term",
+    "C": "sign error on the constant",
+    "D": "dropped the middle term"
+   }
+  },
+  {
+   "question_id": "EX-MX-ADV01-0014",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Which expression is equivalent to 2x^2 + 8x + 6?",
+   "correct_answer": "B",
+   "explanation": "Factor out 2: 2(x^2 + 4x + 3) = 2(x + 1)(x + 3).",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 100,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Look for a common factor first.",
+    "Factor the remaining quadratic.",
+    "Expand your answer to check."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) (x + 1)(x + 3)",
+    "B) 2(x + 1)(x + 3)",
+    "C) 2(x - 1)(x - 3)",
+    "D) 2(x + 2)(x + 3)"
+   ],
+   "distractor_rationales": {
+    "A": "dropped the common factor",
+    "C": "sign error",
+    "D": "wrong factor pair"
+   }
+  },
+  {
+   "question_id": "EX-MX-ADV01-0015",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 4,
+   "answer_type": "student_produced_response",
+   "stem": "For a > 0, (a^(2/3))^6 = a^m. What is the value of m?",
+   "correct_answer": "4",
+   "explanation": "Multiply the exponents: (2/3) × 6 = 4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 100,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Raising a power to a power multiplies exponents.",
+    "Compute the product.",
+    "Compare with the right side."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "4"
+   ]
+  },
+  {
+   "question_id": "EX-MX-ADV01-0016",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which expression is equivalent to (2x - 3)^2 - (x + 1)^2?",
+   "correct_answer": "B",
+   "explanation": "(4x^2 - 12x + 9) - (x^2 + 2x + 1) = 3x^2 - 14x + 8.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 100,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Expand each square separately.",
+    "Subtract every term of the second result.",
+    "Combine like terms."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) 3x^2 - 10x + 10",
+    "B) 3x^2 - 14x + 8",
+    "C) 3x^2 - 14x + 10",
+    "D) 3x^2 - 12x + 8"
+   ],
+   "distractor_rationales": {
+    "A": "distributed the subtraction incorrectly",
+    "C": "added instead of subtracting the constant",
+    "D": "dropped a cross term"
+   }
+  },
+  {
+   "question_id": "EX-MX-ADV02-0018",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 3,
+   "answer_type": "student_produced_response",
+   "stem": "What is the sum of the solutions to x^2 - 9x + 14 = 0?",
+   "correct_answer": "9",
+   "explanation": "The equation factors as (x - 2)(x - 7) = 0, so the solutions are 2 and 7. Their sum is 9.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 80,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Factor the quadratic.",
+    "Find each solution.",
+    "Add them."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "9"
+   ]
+  },
+  {
+   "question_id": "EX-MX-ADV02-0019",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "stem": "What are the solutions to (x - 3)(x + 7) = 0?",
+   "correct_answer": "D",
+   "explanation": "Each factor can be zero: x - 3 = 0 gives 3, and x + 7 = 0 gives -7.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 80,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "A product is zero when a factor is zero.",
+    "Set each factor equal to zero.",
+    "Solve each one."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) x = -3 and x = 7",
+    "B) x = 3 and x = 7",
+    "C) x = -3 and x = -7",
+    "D) x = 3 and x = -7"
+   ],
+   "distractor_rationales": {
+    "A": "sign error on both",
+    "B": "sign error on one",
+    "C": "sign error on one"
+   }
+  },
+  {
+   "question_id": "EX-MX-ADV02-0020",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 3,
+   "answer_type": "student_produced_response",
+   "stem": "x^2 + 6x = 40\n\nWhat is the positive solution to the given equation?",
+   "correct_answer": "4",
+   "explanation": "x^2 + 6x - 40 = 0 factors as (x + 10)(x - 4) = 0, so the positive solution is 4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 80,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Move every term to one side.",
+    "Factor the quadratic.",
+    "Choose the positive solution."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "4"
+   ]
+  },
+  {
+   "question_id": "EX-MX-ADV02-0021",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 5,
+   "answer_type": "student_produced_response",
+   "stem": "What is the sum of all solutions to |2x - 5| = 9?",
+   "correct_answer": "5",
+   "explanation": "Either 2x - 5 = 9 or 2x - 5 = -9, so x = 7 or x = -2. The sum is 5.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 100,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "An absolute value equation has two cases.",
+    "Solve each case.",
+    "Add the solutions."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "5"
+   ]
+  },
+  {
+   "question_id": "EX-MX-ADV02-0022",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "What are the solutions to x^2 - 6x + 4 = 0?",
+   "correct_answer": "C",
+   "explanation": "By the quadratic formula, x = (6 ± √(36 - 16))/2 = (6 ± 2√5)/2 = 3 ± √5.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 100,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "The expression does not factor over the integers.",
+    "Use the quadratic formula or complete the square.",
+    "Simplify the radical and divide."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) x = 3 ± √13",
+    "B) x = -3 ± √5",
+    "C) x = 3 ± √5",
+    "D) x = 6 ± √5"
+   ],
+   "distractor_rationales": {
+    "A": "used the wrong value under the radical",
+    "B": "sign error on the first term",
+    "D": "forgot to divide by 2a"
+   }
+  },
+  {
+   "question_id": "EX-MX-ADV03-0017",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "stem": "The function f is defined by f(x) = -2x^2 + 5. What is the value of f(3)?",
+   "correct_answer": "D",
+   "explanation": "f(3) = -2(9) + 5 = -18 + 5 = -13.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 80,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Substitute for x.",
+    "Square before multiplying.",
+    "Then add the constant."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) 41",
+    "B) -23",
+    "C) 13",
+    "D) -13"
+   ],
+   "distractor_rationales": {
+    "A": "squared -2x as a whole",
+    "B": "sign error on the constant",
+    "C": "sign error on the squared term"
+   }
+  },
+  {
+   "question_id": "EX-MX-ADV03-0018",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "What are the x-intercepts of the graph of y = (x - 2)^2 - 9 in the xy-plane?",
+   "correct_answer": "A",
+   "explanation": "Set y = 0: (x - 2)^2 = 9, so x - 2 = ±3 and x = 5 or x = -1.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 80,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Set y equal to zero.",
+    "Isolate the squared term and take square roots.",
+    "Solve both cases."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) (-1, 0) and (5, 0)",
+    "B) (-5, 0) and (1, 0)",
+    "C) (-1, 0) and (3, 0)",
+    "D) (-7, 0) and (11, 0)"
+   ],
+   "distractor_rationales": {
+    "B": "shifted the vertex the wrong way",
+    "C": "arithmetic error",
+    "D": "forgot to take the square root"
+   }
+  },
+  {
+   "question_id": "EX-MX-ADV03-0019",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "A $2,500 investment earns 4% interest compounded annually. Which function gives the value, in dollars, of the investment after t years?",
+   "correct_answer": "A",
+   "explanation": "Each year multiplies the value by 1.04, so V(t) = 2,500(1.04)^t.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 80,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Is the growth a repeated multiplication or a repeated addition?",
+    "Write the percent as a multiplying factor.",
+    "Place the exponent on the factor."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) V(t) = 2,500(1.04)^t",
+    "B) V(t) = 2,500(0.04)^t",
+    "C) V(t) = 2,500(5)^t",
+    "D) V(t) = 2,500 + 0.04t"
+   ],
+   "distractor_rationales": {
+    "B": "used the rate instead of the growth factor",
+    "C": "added 4 instead of 0.04",
+    "D": "treated the growth as linear"
+   }
+  },
+  {
+   "question_id": "EX-MX-ADV03-0020",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-03",
+   "difficulty_initial": 5,
+   "answer_type": "student_produced_response",
+   "stem": "The height of a ball, in feet, t seconds after it is hit is modeled by h(t) = -5t^2 + 30t + 2. What is the maximum height, in feet, of the ball?",
+   "correct_answer": "47",
+   "explanation": "The vertex is at t = -30/(2(-5)) = 3, and h(3) = -45 + 90 + 2 = 47.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 100,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "The maximum of a downward parabola is at its vertex.",
+    "Use the axis of symmetry formula for the time.",
+    "Evaluate the function at that time."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "47"
+   ]
+  },
+  {
+   "question_id": "EX-MX-ADV01-0017",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 5,
+   "answer_type": "student_produced_response",
+   "stem": "If a + b = 9 and ab = 14, what is the value of a^2 + b^2?",
+   "correct_answer": "53",
+   "explanation": "a^2 + b^2 = (a + b)^2 - 2ab = 81 - 28 = 53.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 100,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Square the sum.",
+    "Compare the result with the target expression.",
+    "Subtract twice the product."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "53"
+   ]
+  },
+  {
+   "question_id": "EX-MX-PSD01-0005",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-01",
+   "difficulty_initial": 2,
+   "answer_type": "student_produced_response",
+   "stem": "On a map, 1 inch represents 25 miles. Two towns are 3.5 inches apart on the map. What is the actual distance, in miles, between the towns?",
+   "correct_answer": "87.5",
+   "explanation": "3.5 × 25 = 87.5 miles.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 80,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Each inch stands for the same distance.",
+    "Multiply the map distance by the scale.",
+    "Include the units."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "87.5",
+    "175/2"
+   ]
+  },
+  {
+   "question_id": "EX-MX-PSD01-0006",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-01",
+   "difficulty_initial": 4,
+   "answer_type": "student_produced_response",
+   "stem": "A train travels at 72 kilometers per hour. What is its speed, in meters per second?",
+   "correct_answer": "20",
+   "explanation": "72 × 1,000 meters per 3,600 seconds = 20 meters per second.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 100,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Convert kilometers to meters.",
+    "Convert hours to seconds.",
+    "Divide the distance by the time."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "20"
+   ]
+  },
+  {
+   "question_id": "EX-MX-PSD02-0005",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-02",
+   "difficulty_initial": 2,
+   "answer_type": "student_produced_response",
+   "stem": "20 is what percent of 80?",
+   "correct_answer": "25",
+   "explanation": "20/80 = 0.25, which is 25%.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 80,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Divide the part by the whole.",
+    "Convert the decimal to a percent.",
+    "Check that the part is smaller than the whole."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "25"
+   ]
+  },
+  {
+   "question_id": "EX-MX-PSD02-0006",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-02",
+   "difficulty_initial": 4,
+   "answer_type": "student_produced_response",
+   "stem": "A town's population grew from 8,000 to 9,360. By what percent did the population increase?",
+   "correct_answer": "17",
+   "explanation": "The increase is 1,360, and 1,360/8,000 = 0.17, or 17%.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 100,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Find the amount of the increase.",
+    "Divide by the original amount.",
+    "Convert to a percent."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "17"
+   ]
+  },
+  {
+   "question_id": "EX-MX-PSD03-0006",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-03",
+   "difficulty_initial": 2,
+   "answer_type": "student_produced_response",
+   "stem": "What is the mean of the data set 6, 9, 10, 15?",
+   "correct_answer": "10",
+   "explanation": "(6 + 9 + 10 + 15)/4 = 40/4 = 10.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 80,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Add all the values.",
+    "Divide by the number of values.",
+    "Check that the answer is within the range."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "10"
+   ]
+  },
+  {
+   "question_id": "EX-MX-PSD03-0007",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-03",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "A data set has several values and one very large outlier. Which measure of the data set is least affected by the outlier?",
+   "correct_answer": "C",
+   "explanation": "The median depends only on the middle position, so one extreme value barely changes it.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 100,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Which measures use every value in a sum?",
+    "Which depends only on position?",
+    "Think about how an extreme value affects each."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) Mean",
+    "B) Range",
+    "C) Median",
+    "D) Standard deviation"
+   ],
+   "distractor_rationales": {
+    "A": "the mean is pulled toward outliers",
+    "B": "the range includes the outlier directly",
+    "D": "spread grows with an outlier"
+   }
+  },
+  {
+   "question_id": "EX-MX-PSD04-0003",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 3,
+   "answer_type": "student_produced_response",
+   "stem": "A line of best fit for a data set is ŷ = 2.4x + 15. According to the line, what is the predicted value of y when x = 10?",
+   "correct_answer": "39",
+   "explanation": "ŷ = 2.4(10) + 15 = 24 + 15 = 39.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 80,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Substitute the given input.",
+    "Multiply first.",
+    "Then add the intercept."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "39"
+   ]
+  },
+  {
+   "question_id": "EX-MX-PSD05-0005",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-05",
+   "difficulty_initial": 3,
+   "answer_type": "student_produced_response",
+   "stem": "A fair six-sided die is rolled once. What is the probability that the result is an even number greater than 2?",
+   "correct_answer": "1/3",
+   "explanation": "The qualifying results are 4 and 6, so the probability is 2/6 = 1/3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 80,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "List the outcomes that meet both conditions.",
+    "Count them.",
+    "Divide by the number of equally likely outcomes."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "1/3",
+    "0.333",
+    "0.3333"
+   ]
+  },
+  {
+   "question_id": "EX-MX-PSD06-0003",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-06",
+   "difficulty_initial": 4,
+   "answer_type": "student_produced_response",
+   "stem": "In a random sample of 150 residents of a town of 4,000 people, 36 said they walk to work. Based on the sample, about how many residents of the town walk to work?",
+   "correct_answer": "960",
+   "explanation": "36/150 = 0.24, and 0.24 × 4,000 = 960.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 100,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Find the sample proportion.",
+    "Apply it to the whole population.",
+    "Because the sample is random, the estimate applies to the town."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "960"
+   ]
+  },
+  {
+   "question_id": "EX-MX-PSD07-0003",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-07",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "A researcher wants to estimate the average number of hours per week adults in a city exercise. She surveys 200 people as they leave a fitness center. Which is the most important concern about this method?",
+   "correct_answer": "B",
+   "explanation": "People leaving a fitness center exercise more than typical adults, so the sample is biased and does not support a conclusion about all adults.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 80,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Who is likely to be at a fitness center?",
+    "Does that group look like the whole city?",
+    "A biased sample limits the conclusion."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) Two hundred people is too many to survey at one location.",
+    "B) The people surveyed are not representative of all adults in the city.",
+    "C) The researcher did not randomly assign people to exercise.",
+    "D) Hours per week cannot be measured by asking people."
+   ],
+   "distractor_rationales": {
+    "A": "a sample cannot be too large for that reason",
+    "C": "assignment applies to experiments, not surveys",
+    "D": "self-report is a normal survey method"
+   }
+  },
+  {
+   "question_id": "EX-MX-GEO01-0006",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 2,
+   "answer_type": "student_produced_response",
+   "stem": "A triangle has a base of 14 and a height of 9. What is the area of the triangle?",
+   "correct_answer": "63",
+   "explanation": "Area = (1/2)(14)(9) = 63.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 80,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Recall the triangle area formula.",
+    "Half the base times the height.",
+    "Multiply carefully."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "63"
+   ]
+  },
+  {
+   "question_id": "EX-MX-GEO01-0007",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "A right circular cone has a radius of 3 centimeters and a height of 4 centimeters. What is the volume of the cone, in cubic centimeters?",
+   "correct_answer": "C",
+   "explanation": "V = (1/3)π(3^2)(4) = 12π.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 80,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Recall the cone volume formula.",
+    "Square the radius.",
+    "Multiply by the height, then by one third."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) 36π",
+    "B) 4π",
+    "C) 12π",
+    "D) 48π"
+   ],
+   "distractor_rationales": {
+    "A": "forgot the factor of one third",
+    "B": "used only one of the dimensions",
+    "D": "used the volume of a different solid"
+   }
+  },
+  {
+   "question_id": "EX-MX-GEO01-0008",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-01",
+   "difficulty_initial": 4,
+   "answer_type": "student_produced_response",
+   "stem": "A square has a diagonal of length 10√2. What is the perimeter of the square?",
+   "correct_answer": "40",
+   "explanation": "The diagonal is s√2, so the side is 10 and the perimeter is 4 × 10 = 40.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 100,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "A diagonal splits a square into two right triangles.",
+    "Find the side length.",
+    "Multiply by the number of sides."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "40"
+   ]
+  },
+  {
+   "question_id": "EX-MX-GEO02-0005",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 3,
+   "answer_type": "student_produced_response",
+   "stem": "Two angles that form a straight line measure (5x)° and (3x + 20)°. What is the value of x?",
+   "correct_answer": "20",
+   "explanation": "5x + 3x + 20 = 180, so 8x = 160 and x = 20.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 80,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Angles on a straight line add to a fixed total.",
+    "Write an equation.",
+    "Solve for x."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "20"
+   ]
+  },
+  {
+   "question_id": "EX-MX-GEO02-0006",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-02",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Two sides of a triangle have lengths 7 and 10. Which could be the length of the third side?",
+   "correct_answer": "B",
+   "explanation": "The third side must be greater than 10 - 7 = 3 and less than 10 + 7 = 17. Only 12 qualifies.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 100,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "The third side is limited by the sum of the other two.",
+    "It is also limited by their difference.",
+    "Pick the choice strictly between the limits."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) 3",
+    "B) 12",
+    "C) 17",
+    "D) 20"
+   ],
+   "distractor_rationales": {
+    "A": "equal to the difference, which gives no triangle",
+    "C": "equal to the sum, which gives no triangle",
+    "D": "longer than the sum of the other sides"
+   }
+  },
+  {
+   "question_id": "EX-MX-GEO03-0006",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-03",
+   "difficulty_initial": 3,
+   "answer_type": "student_produced_response",
+   "stem": "A right triangle has a hypotenuse of length 25 and one leg of length 7. What is the length of the other leg?",
+   "correct_answer": "24",
+   "explanation": "The other leg is √(625 - 49) = √576 = 24.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 80,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Use the Pythagorean theorem.",
+    "Subtract the square of the known leg from the square of the hypotenuse.",
+    "Take the square root."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "24"
+   ]
+  },
+  {
+   "question_id": "EX-MX-GEO03-0007",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-03",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "In a right triangle, one acute angle measures 30° and the hypotenuse has length 18. What is the length of the longer leg?",
+   "correct_answer": "D",
+   "explanation": "The shorter leg is half the hypotenuse, 9. The longer leg is 9√3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 100,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Which leg is opposite the smaller angle?",
+    "In this special triangle it is half the hypotenuse.",
+    "The longer leg is that length times the square root of three."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) 9",
+    "B) 9√2",
+    "C) 18√3",
+    "D) 9√3"
+   ],
+   "distractor_rationales": {
+    "A": "gave the shorter leg",
+    "B": "used the 45-45-90 ratio",
+    "C": "multiplied the hypotenuse instead of the shorter leg"
+   }
+  },
+  {
+   "question_id": "EX-MX-GEO04-0007",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-04",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "A circle in the xy-plane has center (3, -2) and radius 5. Which equation defines the circle?",
+   "correct_answer": "B",
+   "explanation": "The equation is (x - h)^2 + (y - k)^2 = r^2 with h = 3, k = -2 and r^2 = 25.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 80,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "Recall the center-radius form.",
+    "Subtract each center coordinate.",
+    "The right side is the radius squared."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) (x + 3)^2 + (y - 2)^2 = 25",
+    "B) (x - 3)^2 + (y + 2)^2 = 25",
+    "C) (x - 3)^2 + (y - 2)^2 = 25",
+    "D) (x - 3)^2 + (y + 2)^2 = 5"
+   ],
+   "distractor_rationales": {
+    "A": "sign error on both center coordinates",
+    "C": "sign error on the y-coordinate",
+    "D": "used the radius instead of its square"
+   }
+  },
+  {
+   "question_id": "EX-MX-GEO04-0008",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-04",
+   "difficulty_initial": 4,
+   "answer_type": "student_produced_response",
+   "stem": "A sector of a circle has a central angle of 90° and a radius of 8. The area of the sector is kπ. What is the value of k?",
+   "correct_answer": "16",
+   "explanation": "The sector is 90/360 = 1/4 of the circle, so its area is (1/4)(π)(64) = 16π.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 100,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "What fraction of the circle is the sector?",
+    "Find the area of the whole circle.",
+    "Take that fraction of it."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "16"
+   ]
+  },
+  {
+   "question_id": "EX-MX-GEO04-0009",
+   "version": 1,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
+   "section": "math",
+   "domain": "Geometry and Trigonometry",
+   "skill_id": "MATH-GEO-04",
+   "difficulty_initial": 5,
+   "answer_type": "student_produced_response",
+   "stem": "A square is inscribed in a circle with a radius of 5, so all four vertices of the square lie on the circle. What is the area of the square?",
+   "correct_answer": "50",
+   "explanation": "The diagonal of the square is the diameter, 10. Its area is d^2/2 = 100/2 = 50.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item written for Examutor. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted)",
+   "estimated_time_seconds": 100,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "calculator_allowed": true,
+   "hints": [
+    "The diagonal of the square is a diameter of the circle.",
+    "Relate the diagonal to the side length.",
+    "Square the side for the area."
+   ],
+   "validation_results": {
+    "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "50"
+   ]
   }
  ]
 }

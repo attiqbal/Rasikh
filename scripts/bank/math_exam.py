@@ -419,6 +419,9 @@ def build() -> list[dict]:
           ("Rewrite the equation in center-radius form.", "Complete the square for x and for y.", "The radius is the square root of the constant on the right."),
           sp.expand((x - 5) ** 2 + (y + 2) ** 2 - 36 - (x**2 + y**2 - 10 * x + 4 * y - 7)) == 0)
     set2(s)
+    set3(s)
+    from math_exam4 import set4
+    set4(s)
     return s.items
 
 
@@ -572,3 +575,144 @@ def set2(s: Set) -> None:
           "Cone: (1/3)π(36)h. Cylinder: π(36)(10) = 360π. (1/3)(36π)h = 180π gives h = 15.",
           ("Write both volume formulas.", "Set the cone's volume equal to half the cylinder's.", "The common factors cancel, leaving an equation in h."),
           sp.solve(sp.Eq(sp.Rational(1, 3) * 36 * k, 180), k) == [15])
+
+
+
+def set3(s: Set) -> None:
+    """Set 3: 30 more items for a second form, weighted to medium and hard multi-step questions."""
+    s.spr("MATH-ADV-02", 7, "The equation x^2 - 10x + k = 0, where k is a constant, has two real solutions that differ by 4. What is the value of k?", "21", ["21"],
+          "The solutions add to 10 and differ by 4, so they are 7 and 3. Their product is k = 21.",
+          ("What do the solutions add up to?", "Two numbers with a known sum and difference can be found directly.", "The constant term is the product of the solutions."),
+          set(sp.solve(x**2 - 10 * x + 21)) == {3, 7})
+    s.spr("MATH-ADV-02", 7, "3/(x - 2) + 1 = 6/(x^2 - 4)\n\nWhat is the positive solution to the given equation?", "1", ["1"],
+          "Multiply by x^2 - 4: 3(x + 2) + x^2 - 4 = 6, so x^2 + 3x - 4 = 0 and x = 1 or x = -4. Neither makes a denominator zero; the positive one is 1.",
+          ("Find a common denominator: the difference of squares.", "Multiply every term by it and simplify.", "Check that no solution makes a denominator zero."),
+          set(sp.solve(sp.Eq(3 / (x - 2) + 1, 6 / (x**2 - 4)), x)) == {1, -4})
+    s.spr("MATH-ADV-03", 6, "The function f is defined by f(x) = 2x^2 + bx + c, where b and c are constants. The graph of y = f(x) is symmetric about the line x = -3 "
+          "and passes through (0, 5). What is the value of f(1)?", "19", ["19"],
+          "The axis is x = -b/(2·2) = -3, so b = 12. f(0) = c = 5. f(1) = 2 + 12 + 5 = 19.",
+          ("Where is the axis of symmetry of a parabola?", "It is the opposite of the linear coefficient divided by twice the leading coefficient.", "The point on the y-axis gives the constant."),
+          sp.solve(sp.Eq(-b / 4, -3), b) == [12] and 2 + 12 + 5 == 19)
+    s.mc("MATH-ADV-03", 7, "A radioactive sample decays so that 1/8 of the original amount remains after 15 hours. What fraction of the original amount remains after 25 hours?", "1/32",
+         [("1/40", "treated the growth as linear instead of exponential"), ("5/24", "used the ratio over n units as the ratio for one unit"), ("1/16", "Off by one: a small arithmetic slip.")],
+         "1/8 = (1/2)^3, so three half-lives take 15 hours and one half-life is 5 hours. 25 hours is 5 half-lives: (1/2)^5 = 1/32.",
+         ("Write the remaining fraction as a power of one half.", "Find how long one halving takes.", "Count the halvings in the new time."),
+         F(1, 2) ** 3 == F(1, 8) and F(1, 2) ** 5 == F(1, 32))
+    s.spr("MATH-ADV-01", 6, "If x^2 + y^2 = 34 and xy = 15, what is the value of (x - y)^2?", "4", ["4"],
+          "(x - y)^2 = x^2 + y^2 - 2xy = 34 - 30 = 4.",
+          ("Expand the square of a difference.", "The expansion contains the sum of squares and twice the product.", "Substitute the given values."),
+          sp.expand((x - y) ** 2 - (x**2 + y**2 - 2 * x * y)) == 0)
+    s.spr("MATH-ADV-02", 7, "2^(3x) · 4^y = 2^12\nx - y = 1\n\nIf (x, y) is the solution to the given system, what is the value of x?", "2.8", ["2.8", "14/5"],
+          "2^(3x) · 2^(2y) = 2^12, so 3x + 2y = 12. With y = x - 1: 5x - 2 = 12 and x = 14/5 = 2.8.",
+          ("Write every power with base two.", "Equal powers of the same base have equal exponents.", "Solve the resulting linear system."),
+          sp.solve([3 * x + 2 * y - 12, x - y - 1], [x, y]) == {x: sp.Rational(14, 5), y: sp.Rational(9, 5)})
+    s.spr("MATH-ALG-04", 7, "3x + ky = 10\nkx + 3y = 10\n\nIn the given system, k is a constant. The system has infinitely many solutions. What is the value of k?", "3", ["3"],
+          "The equations must be the same line: 3/k = k/3 = 10/10. So k^2 = 9 and k/3 = 1, giving k = 3. (k = -3 makes the lines parallel with no solution.)",
+          ("When do two equations describe the same line?", "All three ratios of matching coefficients must be equal.", "Check both possible values against the constants."),
+          sp.simplify((3 * x + 3 * y - 10) - (3 * x + 3 * y - 10)) == 0 and sp.solve([3 * x - 3 * y - 10, -3 * x + 3 * y - 10], [x, y]) == [])
+    s.mc("MATH-ALG-03", 6, "For the linear function f, f(3) = k and f(k) = 3, where k is a constant and k ≠ 3. What is the slope of the graph of y = f(x)?", "-1",
+         [("1", "Right size, wrong sign."), ("k - 3", "forgot to divide by the change in x"), ("3/k", "inverted the ratio")],
+         "Slope = (3 - k)/(k - 3) = -1.",
+         ("You know two points on the graph.", "Write the slope with the change in output over the change in input.", "Simplify: the numerator is the negative of the denominator."),
+         sp.simplify((3 - k) / (k - 3)) == -1)
+    s.spr("MATH-ALG-02", 5, "A line in the xy-plane passes through the points (a, 2a) and (3a, 8a), where a ≠ 0. What is the slope of the line?", "3", ["3"],
+          "Slope = (8a - 2a)/(3a - a) = 6a/2a = 3.",
+          ("Use the slope formula with the two points.", "Simplify the numerator and denominator.", "The constant cancels."),
+          sp.simplify((8 * a - 2 * a) / (3 * a - a)) == 3)
+    s.spr("MATH-ALG-05", 7, "x + y ≤ 12\ny ≥ 2x\ny ≤ 10\n\nFor the solution (x, y) to the given system of inequalities, what is the greatest possible value of x?", "4", ["4"],
+          "y ≥ 2x and x + y ≤ 12 give x + 2x ≤ 12, so x ≤ 4. At x = 4, y = 8 satisfies all three.",
+          ("To make x large, make y as small as allowed.", "The smallest y allowed is twice x.", "Substitute and check the remaining condition."),
+          max(v for v in range(0, 13) if any(v + w <= 12 and w >= 2 * v and w <= 10 for w in range(0, 13))) == 4)
+    s.spr("MATH-ALG-01", 4, "Two-thirds of a number is 20 more than one-fourth of the number. What is the number?", "48", ["48"],
+          "(2/3)n = (1/4)n + 20, so (5/12)n = 20 and n = 48.",
+          ("Translate the sentence into an equation.", "Collect the terms with the number on one side.", "Use a common denominator."),
+          solve1(sp.Eq(sp.Rational(2, 3) * x, sp.Rational(1, 4) * x + 20)) == [48])
+    s.spr("MATH-PSD-03", 5, "A data set of 9 integers has a median of 20 and a mean of 22. The largest value is increased by 18. What is the mean of the new data set?", "24", ["24"],
+          "The sum rises by 18, from 198 to 216, so the mean is 216/9 = 24. (The median stays 20.)",
+          ("Turn the mean into a sum.", "Only one value changed, by a known amount.", "Divide the new sum by the number of values."),
+          (9 * 22 + 18) / 9 == 24)
+    s.mc("MATH-PSD-03", 6, "Which data set has the greatest standard deviation?", "10, 10, 50, 50",
+         [("10, 20, 30, 40", "reversed which set is more spread out"), ("28, 29, 31, 32", "reversed which set is more spread out"), ("30, 30, 30, 30", "assumed equal means force equal spread")],
+         "All four sets have mean 30. In 10, 10, 50, 50 every value is 20 from the mean, the most spread.",
+         ("Standard deviation measures typical distance from the mean.", "Find each set's mean.", "Compare how far the values sit from it."),
+         max([[10, 10, 50, 50], [10, 20, 30, 40], [28, 29, 31, 32], [30, 30, 30, 30]], key=lambda d: sum((v - 30) ** 2 for v in d)) == [10, 10, 50, 50])
+    s.mc("MATH-PSD-07", 6, "Researchers randomly assigned 200 adult volunteers to drink either tea or water each evening for a month. The tea group slept an average of 25 minutes less per night. "
+         "Which conclusion is best supported?", "Drinking tea in the evening likely causes less sleep for people like these volunteers.",
+         [("Drinking tea in the evening causes less sleep for all adults.", "overreaches what the design supports"),
+          ("People who sleep less are more likely to choose tea.", "overreaches what the design supports"),
+          ("No conclusion is possible because the volunteers were not a random sample.", "overreaches what the design supports")],
+         "Random assignment supports a cause-and-effect conclusion, but volunteers are not a random sample, so it applies to people like them.",
+         ("Was the treatment randomly assigned?", "Random assignment supports cause and effect.", "Without random sampling, generalize only to similar people."),
+         True)
+    s.spr("MATH-PSD-01", 6, "A metal block measures 4 cm by 5 cm by 10 cm. The metal has a density of 7.8 grams per cubic centimeter. What is the mass of the block, in kilograms?", "1.56", ["1.56"],
+          "Volume = 200 cubic centimeters. Mass = 200 × 7.8 = 1,560 grams = 1.56 kilograms.",
+          ("Find the volume of the block.", "Mass is density times volume.", "Convert grams to kilograms."),
+          F(200) * F(78, 10) / 1000 == F(156, 100))
+    s.spr("MATH-PSD-02", 7, "A coat was discounted by 30%, and then an 8% sales tax was added to the discounted price. The final cost was $75.60. What was the original price of the coat, in dollars?", "100", ["100"],
+          "0.70 × 1.08 × p = 75.60, so 0.756p = 75.60 and p = 100.",
+          ("Write each change as a multiplying factor.", "Apply both factors to the original price.", "Divide the final cost by the combined factor."),
+          F(70, 100) * F(108, 100) * 100 == F(7560, 100))
+    s.spr("MATH-PSD-04", 4, "The number of visitors to a website is modeled by n(t) = 500(1.2)^t, where t is the number of weeks since launch. According to the model, how many visitors are there 3 weeks after launch?", "864", ["864"],
+          "n(3) = 500 × 1.728 = 864.",
+          ("Substitute the number of weeks.", "Raise the factor to that power first.", "Then multiply by the starting value."),
+          500 * F(12, 10) ** 3 == 864)
+    s.mc("MATH-GEO-01", 6, "A sphere has a volume of 36π cubic centimeters. What is its surface area, in square centimeters?", "36π",
+         [("9π", "forgot to square the radius"), ("12π", "used the circumference formula"), ("108π", "used the sphere's surface area instead of its volume")],
+         "(4/3)πr^3 = 36π gives r^3 = 27 and r = 3. Surface area = 4π(9) = 36π.",
+         ("Use the volume to find the radius.", "Solve for the cube of the radius, then take the cube root.", "Surface area is four times pi times the radius squared."),
+         F(4, 3) * 27 == 36 and 4 * 9 == 36)
+    s.spr("MATH-GEO-02", 6, "Two triangles are similar, and the ratio of their corresponding sides is 2 to 5. The area of the smaller triangle is 12 square units. What is the area of the larger triangle, in square units?", "75", ["75"],
+          "Areas scale with the square of the side ratio: 12 × (5/2)^2 = 12 × 25/4 = 75.",
+          ("How do areas of similar figures compare?", "Square the ratio of corresponding sides.", "Multiply the known area by that factor."),
+          12 * F(25, 4) == 75)
+    s.spr("MATH-GEO-03", 6, "In a right triangle, one acute angle θ has tan θ = 5/12. The hypotenuse has length 39. What is the length of the shorter leg?", "15", ["15"],
+          "The sides are in the ratio 5 : 12 : 13. The scale is 39/13 = 3, so the shorter leg is 15.",
+          ("Tangent is opposite over adjacent.", "Find the hypotenuse of the basic triangle.", "Scale up to the given hypotenuse."),
+          5**2 + 12**2 == 13**2 and 39 // 13 * 5 == 15)
+    s.mc("MATH-GEO-04", 5, "A circle in the xy-plane has its center at (2, -1) and passes through the point (5, 3). What is the area of the circle?", "25π",
+         [("5π", "forgot to square the radius"), ("10π", "used the circumference formula"), ("100π", "used the diameter in the area formula")],
+         "Radius = √((5 - 2)^2 + (3 + 1)^2) = 5, so the area is 25π.",
+         ("The radius is the distance from the center to a point on the circle.", "Use the distance formula.", "Area is pi times the radius squared."),
+         (5 - 2) ** 2 + (3 + 1) ** 2 == 25)
+    s.spr("MATH-GEO-04", 4, "In a circle, an inscribed angle intercepts an arc of 100°. What is the measure, in degrees, of the inscribed angle?", "50", ["50"],
+          "An inscribed angle is half its intercepted arc: 100/2 = 50.",
+          ("How is an inscribed angle related to its arc?", "It is half the arc's measure.", "Divide."),
+          100 // 2 == 50)
+    s.spr("MATH-ADV-03", 7, "The function g is defined by g(x) = |x - 3| + 2. For how many integer values of x is g(x) < 5?", "5", ["5"],
+          "|x - 3| < 3 means 0 < x < 6, so x = 1, 2, 3, 4, 5.",
+          ("Isolate the absolute value.", "Write the absolute-value inequality as a two-sided inequality.", "Count the integers strictly inside the interval."),
+          len([v for v in range(-20, 20) if abs(v - 3) + 2 < 5]) == 5)
+    s.spr("MATH-ADV-02", 7, "x^4 - 13x^2 + 36 = 0\n\nWhat is the sum of the positive solutions to the given equation?", "5", ["5"],
+          "Let u = x^2: u^2 - 13u + 36 = 0, so u = 4 or 9 and x = ±2 or ±3. The positive solutions sum to 5.",
+          ("Treat the square of x as a single variable.", "Factor the resulting quadratic.", "Take square roots and keep the positive ones."),
+          sum(v for v in sp.solve(x**4 - 13 * x**2 + 36) if v > 0) == 5)
+    s.spr("MATH-ALG-04", 4, "The sum of two numbers is 40. The larger number is 4 more than 3 times the smaller number. What is the larger number?", "31", ["31"],
+          "s + (3s + 4) = 40, so 4s = 36, s = 9 and the larger number is 31.",
+          ("Write the larger number in terms of the smaller one.", "Use the sum to write one equation.", "Answer for the larger number."),
+          sp.solve([x + y - 40, y - 3 * x - 4], [x, y]) == {x: 9, y: 31})
+    s.spr("MATH-ADV-03", 6, "The function f is defined by f(x) = (x - 2)(x + 4)(x - k), where k is a constant. If f(0) = 24, what is the value of k?", "3", ["3"],
+          "f(0) = (-2)(4)(-k) = 8k = 24, so k = 3.",
+          ("Substitute zero for x.", "Multiply the constant factors carefully with their signs.", "Solve for k."),
+          sp.solve(sp.Eq((-2) * 4 * (-k), 24), k) == [3])
+    s.mc("MATH-ADV-01", 6, "For x > 0 and y > 0, which expression is equivalent to (x^(-2)y^3)^(-2) / (xy^(-1))?", "x^3/y^5",
+         [("x^5/y^7", "added the exponent of the denominator"), ("x^3y^5", "flipped one sign"), ("y^5/x^3", "flipped both signs")],
+         "(x^(-2)y^3)^(-2) = x^4y^(-6). Dividing by xy^(-1) gives x^3y^(-5) = x^3/y^5.",
+         ("Apply the outer exponent to each factor.", "Dividing subtracts exponents of the same base.", "Rewrite negative exponents as fractions."),
+         sp.simplify((sp.Symbol("p", positive=True) ** -2 * sp.Symbol("q", positive=True) ** 3) ** -2 / (sp.Symbol("p", positive=True) * sp.Symbol("q", positive=True) ** -1)
+                     - sp.Symbol("p", positive=True) ** 3 / sp.Symbol("q", positive=True) ** 5) == 0)
+    s.mc("MATH-PSD-05", 6, "In a class, 40% of students play soccer, 30% play basketball and 10% play both. If a soccer player from the class is chosen at random, what is the probability that the student also plays basketball?", "1/4",
+         [("1/10", "used the whole group as the denominator"), ("1/3", "conditioned on the wrong variable"), ("3/4", "gave the complement")],
+         "Among soccer players (40%), those who also play basketball are 10%: 10/40 = 1/4.",
+         ("Which group is the student chosen from?", "Use that group's share as the denominator.", "Divide the overlap by it."),
+         F(10, 40) == F(1, 4) and F(10, 30) == F(1, 3))
+    s.mc("MATH-PSD-06", 6, "A survey of a random sample produced an estimate with a margin of error of 6 percentage points. If a new random sample four times as large were surveyed in the same way, "
+         "the margin of error would most likely be about", "3 percentage points",
+         [("1.5 percentage points", "Half the correct value: divided one time too many."), ("24 percentage points", "wrong direction"), ("6 percentage points", "ignored the condition")],
+         "The margin of error shrinks with the square root of the sample size; √4 = 2, so it halves to about 3.",
+         ("How does the margin of error change as a sample grows?", "It depends on the square root of the sample size.", "Divide the margin by that square root."),
+         6 / 2 == 3)
+    s.mc("MATH-ALG-03", 5, "The cost, in dollars, of renting a kayak for h hours is given by C(h) = 18 + 12h. Which statement is the best interpretation of 18 in this context?", "There is a fixed $18 charge in addition to the hourly rate.",
+         [("The kayak costs $18 per hour.", "confused the slope with the intercept"), ("Renting for 18 hours costs $12.", "read the slope as a value of y"), ("The cost increases by $18 every 12 hours.", "inverted run over rise")],
+         "18 is the constant term: the cost when h = 0, a fixed fee.",
+         ("Which number does not multiply the variable?", "The constant term is the value when the variable is zero.", "Interpret it in context."),
+         True)

@@ -423,3 +423,16 @@ def test_a_finished_exam_cannot_be_abandoned_and_others_cannot_end_it(
     csrf_b = sign_in(client, "b@example.com")
     assert client.post(f"/api/v1/exams/{aid2}/abandon", headers=csrf_b).status_code == 404
     assert client.get(f"/api/v1/students/{sid}/exams/current").status_code == 404
+
+
+@pytest.mark.usefixtures("exam_env")
+def test_exam_state_says_whether_desmos_is_allowed(
+    client: TestClient, mail: FakeEmailSender, session: Session, clock: Clock
+) -> None:
+    from app.main import app
+    _sid, aid, _csrf, state = begin(client, mail)
+    assert state["features"] == {"desmos": False}  # paid extra, off until billing or testing flag
+    on = Settings(serve_unreviewed_items=True, desmos_access="all")
+    app.dependency_overrides[get_exam] = lambda: ex.ExamService(
+        session, IdentityService(session, mail, on), on, random.Random(7), clock)  # noqa: S311
+    assert client.get(f"/api/v1/exams/{aid}").json()["features"] == {"desmos": True}
