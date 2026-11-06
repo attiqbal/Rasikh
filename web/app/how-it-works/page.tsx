@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import { FAQS, faqJsonLd, pageMeta } from "@/lib/site";
+import { JsonLd } from "@/components/json-ld";
 import type { ReactNode } from "react";
 import {
   BookOpen,
+  ChevronDown,
   Brain,
   CalendarCheck,
   ClipboardCheck,
@@ -21,10 +24,7 @@ import {
 } from "lucide-react";
 import { ClosingCta, PageHero, PrimaryButton, SecondaryButton, SectionTitle, SitePage } from "@/components/marketing";
 
-export const metadata: Metadata = {
-  title: "How it works: Examutor",
-  description: "Test, learn, practise and re-test: how Examutor's tests, lessons, videos, tutor and plans fit together.",
-};
+export const metadata: Metadata = pageMeta("/how-it-works", "How it works", "Test, learn, practise and re-test: how the tests, lessons, videos, tutor and plans fit together, plus answers to common questions.");
 
 const loop: { icon: ReactNode; title: string; body: string; tools: string[] }[] = [
   {
@@ -145,6 +145,26 @@ export default function HowItWorks() {
           <div className="mt-12 flex flex-wrap justify-center gap-3">
             <PrimaryButton href="/sign-up">Start free</PrimaryButton>
             <SecondaryButton href="/courses/sat">See the SAT course</SecondaryButton>
+          </div>
+        </div>
+      </section>
+      {/* General questions; moved here from the home page (2026-11-05). Also marked up as FAQPage. */}
+      <section id="faq" className="band-orange scroll-mt-20 px-4 py-20 sm:px-6 md:py-28" aria-labelledby="faq-title">
+        <JsonLd data={faqJsonLd(FAQS)} />
+        <div className="mx-auto max-w-3xl">
+          <SectionTitle id="faq-title" eyebrow="FAQ">
+            Good to know
+          </SectionTitle>
+          <div className="mt-10 grid gap-3">
+            {FAQS.map((f, i) => (
+              <details key={f.q} open={i === 0} className="group [&_summary::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-full bg-[#141414] px-6 font-medium text-[#fdf9f0]">
+                  <h3 className="text-base font-medium text-[#fdf9f0]">{f.q}</h3>
+                  <ChevronDown aria-hidden className="size-5 shrink-0 transition-transform group-open:rotate-180" strokeWidth={2} />
+                </summary>
+                <p className="mt-2 rounded-[28px] bg-card p-6 text-heading">{f.a}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>

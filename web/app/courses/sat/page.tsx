@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
+import { courseJsonLd, pageMeta } from "@/lib/site";
+import { JsonLd } from "@/components/json-ld";
 import { BookOpen, Calculator, Clock, Layers, PlayCircle, Route } from "lucide-react";
 import { catalogue } from "@/lib/catalogue";
 import { ClosingCta, PageHero, PrimaryButton, SecondaryButton, SectionTitle, SitePage } from "@/components/marketing";
 
-export const metadata: Metadata = {
-  title: "Digital SAT course: Examutor",
-  description: "Every Digital SAT skill with a lesson, short videos, practice questions and timed mock exams.",
-};
+export const metadata: Metadata = pageMeta("/courses/sat", "Digital SAT course", "Every Digital SAT skill with a step-by-step lesson, short videos and practice questions, plus timed adaptive mock exams. Start free.");
 
 const mins = (s: number) => `${Math.round(s / 60)} min`;
 
@@ -16,6 +15,7 @@ export default function SatCourse() {
   const total = sections.reduce((n, s) => n + s.minutes, 0);
   return (
     <SitePage current="/courses">
+      <JsonLd data={courseJsonLd("sat")} />
       <PageHero eyebrow="Course · Available now" title={<>Digital <span className="text-pulse">SAT</span></>}>
         <p>
           The whole test, skill by skill. {totals.skills} skills, each with a step-by-step lesson, short animated

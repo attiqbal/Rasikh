@@ -1,87 +1,69 @@
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { ArrowRight, BookOpen, ClipboardCheck, GraduationCap, Layers, Repeat, Sparkles, Users } from "lucide-react";
 import { IconTiles } from "@/components/icon-tiles";
+import { JsonLd } from "@/components/json-ld";
 import { LandingPreview } from "@/components/landing-preview";
 import { PrimaryButton, SecondaryButton, SectionTitle, SiteFooter, SiteHeader, SiteTabBar } from "@/components/marketing";
-import { AddOnRows, PackageCards } from "@/components/packages";
-import { loadPackages } from "@/lib/packages";
-import {
-  BookOpen,
-  Brain,
-  CalendarCheck,
-  ChartLine,
-  Check,
-  ArrowRight,
-  ChevronDown,
-  ClipboardCheck,
-  GraduationCap,
-  Laptop,
-  Layers,
-  PlayCircle,
-  Repeat,
-  Smartphone,
-  Sparkles,
-  Tablet,
-  Timer,
-  Users,
-} from "lucide-react";
 import { exams as catalogueExams } from "@/lib/catalogue";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, pageMeta, siteJsonLd } from "@/lib/site";
 
-// Signed-out landing page. Leads with the testing and tuition offer (tests, lessons, tutor, plans,
-// progress); the SAT is the first exam we cover, not the whole pitch. Copy is draft for review
-// (docs/product/DESIGN_SYSTEM.md section 6.1). Keep the College Board disclaimers (CLAUDE.md invariant 9).
+// Signed-out home page. Short on purpose: it says what Examutor is and routes to the page that has
+// the detail (Atif, 2026-11-05). Hero, Pick your course, one merged "What you get + How it works"
+// strip, the free try-out, the two ways in. Prices live on /packages and the FAQ on /how-it-works.
+// Copy is draft for review (docs/product/DESIGN_SYSTEM.md section 6.1). Keep the College Board
+// disclaimers (CLAUDE.md invariant 9).
 
-const offers: { icon: ReactNode; title: string; cost: "Free" | "Plan" | "Add-on"; body: string; points: string[]; tone?: "default" | "accent" | "outline" }[] = [
+const HOME_TITLE = `${SITE_NAME} | ${SITE_TAGLINE}: practice tests, mock exams and lessons`;
+const home = pageMeta("/", HOME_TITLE, SITE_DESCRIPTION);
+export const metadata: Metadata = {
+  ...home,
+  // The home page's title stands alone, without the " | Examutor" template.
+  title: { absolute: HOME_TITLE },
+  openGraph: { ...home.openGraph, title: HOME_TITLE },
+  twitter: { ...home.twitter, title: HOME_TITLE },
+};
+
+type Tool = { name: string; tag?: "Plan" | "Add-on" };
+
+// What you get, in the order you use it. Every tool is free unless tagged.
+const steps: { icon: ReactNode; label: string; title: string; body: string; tools: Tool[]; href: string; link: string }[] = [
   {
     icon: <ClipboardCheck />,
-    title: "Practice tests",
-    cost: "Free",
-    body: "Thousands of original questions, sorted by skill and difficulty. Short sets for your phone, longer ones when you have time.",
-    points: ["An explanation for every question", "Highlighter, line reader and formula sheet"],
+    label: "Test",
+    title: "Find your gaps",
+    body: "A quick starting check, then full mocks timed like test day. You see where you stand, skill by skill.",
+    tools: [{ name: "Starting check" }, { name: "Practice tests" }, { name: "Full mock exams" }],
+    href: "/courses/sat#format",
+    link: "The test format",
   },
   {
-    icon: <Timer />,
-    title: "Full mock exams",
-    cost: "Free",
-    tone: "accent",
-    body: "Timed, adaptive mock tests that run like test day, with a break, a calculator and a results breakdown at the end.",
-    points: ["Server-timed, so the clock is fair", "Shows what to fix next"],
+    icon: <BookOpen />,
+    label: "Learn",
+    title: "Get why, not just what",
+    body: "A short lesson and a few minutes of video for the exact skill you missed. Stuck? Ask the tutor.",
+    tools: [{ name: "Lessons" }, { name: "Videos" }, { name: "Tutor" }, { name: "AI tutor", tag: "Add-on" }],
+    href: "/courses/sat#skills",
+    link: "Every skill and lesson",
   },
   {
-    icon: <PlayCircle />,
-    title: "Lessons and videos",
-    cost: "Free",
-    body: "Step-by-step lessons for every skill and 100+ short animated videos, each followed by a practice set.",
-    points: ["Reveal one step at a time", "Watch on any device"],
+    icon: <Layers />,
+    label: "Practise",
+    title: "Make it stick",
+    body: "Ten-question sets on your phone, an explanation after every answer, and flashcards made from your mistakes.",
+    tools: [{ name: "Practice sets" }, { name: "Flashcards" }, { name: "Spot the trap" }],
+    href: "/how-it-works",
+    link: "How practice works",
   },
   {
-    icon: <Brain />,
-    title: "AI tutor",
-    cost: "Add-on",
-    tone: "outline",
-    body: "Stuck? Ask why. The tutor gives hints and walks you through reviewed explanations. It never decides your answers or scores.",
-    points: ["Ask inside any lesson", "Hints before answers"],
+    icon: <Repeat />,
+    label: "Re-test",
+    title: "Watch it move",
+    body: "Your skill map shows what moved. A study plan puts the whole loop on a calendar to your test date.",
+    tools: [{ name: "Skill map" }, { name: "Streaks" }, { name: "Study plan", tag: "Plan" }],
+    href: "/packages",
+    link: "What a plan adds",
   },
-  {
-    icon: <CalendarCheck />,
-    title: "Study plans",
-    cost: "Plan",
-    body: "A day-by-day plan to your test date that says what to watch, read and practise today, and re-plans when you miss a day.",
-    points: ["30-day, 3-month or 6-month courses", "Weekly check-ins"],
-  },
-  {
-    icon: <ChartLine />,
-    title: "Progress tracking",
-    cost: "Free",
-    body: "A skill map that shows what you have mastered, streaks that forgive a missed day, and flashcards made from your mistakes.",
-    points: ["Spot your common traps", "A parent dashboard for each child"],
-  },
-];
-
-const loop = [
-  { icon: <ClipboardCheck />, title: "Test", body: "A free starting check finds what you know and what you don't, skill by skill." },
-  { icon: <BookOpen />, title: "Learn", body: "Lessons, videos and the tutor teach the exact skills holding you back." },
-  { icon: <Layers />, title: "Practise", body: "Targeted sets and flashcards lock it in, a few minutes a day." },
-  { icon: <Repeat />, title: "Re-test", body: "Mock exams show your progress and point to the next thing to fix." },
 ];
 
 // Courses come from content/exams.json through the catalogue, so a new live course shows up here.
@@ -90,81 +72,50 @@ const courses = catalogueExams;
 const audiences = [
   {
     icon: <GraduationCap />,
-    title: "Studying for yourself",
-    body: "Your own account, straight into lessons, practice and mocks. Pick up where you left off on any device.",
+    title: "I'm studying",
+    body: "Your own account. Lessons, practice and mocks, on any device.",
     href: "/sign-up?as=learner",
     cta: "Start as a learner",
   },
   {
     icon: <Users />,
-    title: "Parents and guardians",
-    body: "Add each of your children (13 or older) and see their week, their skills and their plan on one dashboard.",
+    title: "I'm a parent",
+    body: "Add each child (13 or older) and see their week, skills and plan on one dashboard.",
     href: "/sign-up?as=parent",
     cta: "Start as a parent",
   },
 ];
 
-const faqs = [
-  {
-    q: "What is Examutor?",
-    a: "An online testing and tuition service. You take practice tests and mock exams, learn from lessons, videos and a tutor, and follow a plan that adapts to your results. Our first course is for the Digital SAT.",
-  },
-  {
-    q: "What can I use for free?",
-    a: "Signing up is free and includes the starting check, practice questions, lessons and videos, so you can see how it works before choosing a study plan.",
-  },
-  {
-    q: "How much do study plans cost?",
-    a: "Signing up and learning are free. Study plans are one payment, never a subscription: Sprint (30 days), Prep (3 months) and Mastery (6 months). See Packages for prices. A guardian pays for students aged 13 to 17.",
-  },
-  {
-    q: "Can I follow my child's progress?",
-    a: "Yes. Sign up as a parent, add each child and confirm by email. Your family dashboard shows each child's streak, skills and study plan, and you choose settings such as the AI tutor for each one.",
-  },
-  {
-    q: "Is this the official SAT?",
-    a: "No. Examutor is an independent practice service and is not affiliated with or endorsed by the College Board. Our mock results are Examutor estimates, not official scores.",
-  },
-  {
-    q: "Who writes the questions and lessons?",
-    a: "Every question and lesson is original and reviewed by people before it reaches you. Answer keys and scores are set by our own checked rules, never by AI.",
-  },
-  {
-    q: "Can I use it on my phone?",
-    a: "Yes. Practice, lessons, your plan and your progress are built for phones first. Full mocks run best on a laptop or tablet, just like test day.",
-  },
-];
-
-export default async function Home() {
-  const packages = await loadPackages();
+export default function Home() {
   return (
     <div className="relative overflow-x-clip">
+      <JsonLd data={siteJsonLd()} />
       <SiteHeader current="/" />
 
       <main>
-        {/* Band 1, dark hero: testing and tuition, the icon quintet. */}
-        <section className="band-dark -mt-20 px-4 pb-20 pt-36 text-center sm:px-6 md:pb-28 md:pt-44">
+        {/* Hero: what this is, in one line, and the two ways to start. */}
+        <section className="band-dark -mt-20 px-4 pb-16 pt-32 text-center sm:px-6 md:pb-24 md:pt-40" aria-labelledby="hero-title">
           <p className="eyebrow inline-flex items-center gap-2 rounded-full border-2 border-primary px-4 py-2 text-heading">
             <Sparkles aria-hidden className="size-4 text-primary" strokeWidth={2} />
             Online testing and tuition
           </p>
           {/* The page's one lime keyword. */}
-          <h1 className="mx-auto mt-8 max-w-6xl font-display text-[3.2rem] uppercase leading-[0.85] tracking-[-0.04em] sm:text-[6rem] lg:text-[8.5rem]">
+          <h1 id="hero-title" className="mx-auto mt-8 max-w-6xl font-display text-[3.2rem] uppercase leading-[0.85] tracking-[-0.04em] sm:text-[6rem] lg:text-[8.5rem]">
             Test. Learn. <span className="text-pulse">Improve.</span>
           </h1>
           <p className="mx-auto mt-8 max-w-[34rem] text-lg leading-relaxed text-foreground md:text-xl">
-            Mock exams that run like test day. Lessons and a tutor for everything they show you.
+            Mock exams that feel like test day, then lessons, videos and a tutor for whatever they show you.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <PrimaryButton href="/sign-up">Start free</PrimaryButton>
             <SecondaryButton href="#look-inside">Try a question</SecondaryButton>
           </div>
-          <p className="eyebrow mt-5 text-muted-foreground">Free starting check · No card needed</p>
-          <IconTiles className="mt-14 md:mt-20" />
+          <p className="eyebrow mt-5 text-muted-foreground">Free to start · No card needed</p>
+          <IconTiles className="mt-12 md:mt-16" />
         </section>
 
-        {/* Pick your course: one card per exam, with its score scale, as on Mock Test Room. */}
-        <section id="courses" className="band-dark border-t border-hairline px-4 py-20 sm:px-6 md:py-24" aria-labelledby="courses-title">
+        {/* Pick your course: one card per exam, with its score scale. */}
+        <section id="courses" className="band-dark scroll-mt-20 border-t border-hairline px-4 py-16 sm:px-6 md:py-24" aria-labelledby="courses-title">
           <div className="mx-auto max-w-6xl">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <h2 id="courses-title" className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em] md:text-7xl">
@@ -185,35 +136,52 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* Band 2, cream: everything that's on offer. */}
-        <section id="offer" className="band-cream px-4 py-20 sm:px-6 md:py-28" aria-labelledby="offer-title">
+        {/* What you get and how it works, merged: four steps, each naming its tools and its page. */}
+        <section id="how" className="band-cream scroll-mt-20 px-4 py-16 sm:px-6 md:py-24" aria-labelledby="how-title">
           <div className="mx-auto max-w-6xl">
-            <SectionTitle id="offer-title" eyebrow="What you get">
-              Testing and tuition in one place
+            <SectionTitle id="how-title" eyebrow="What you get · How it works">
+              Find it. Fix it. Prove it.
             </SectionTitle>
-            <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {offers.map((o) => (
-                <BentoCard key={o.title} icon={o.icon} title={o.title} tone={o.tone} cost={o.cost}>
-                  {o.body}
-                  <span className="mt-4 grid gap-1.5">
-                    {o.points.map((p) => (
-                      <span key={p} className="flex items-start gap-2 text-sm">
-                        <Check aria-hidden className="mt-0.5 size-4 shrink-0" strokeWidth={2.5} />
-                        {p}
-                      </span>
-                    ))}
+            <ol className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {steps.map((s, i) => (
+                <li key={s.label} className="band-dark flex flex-col rounded-[var(--radius-lg)] p-6">
+                  <span className="flex items-center gap-3">
+                    <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary font-display text-lg text-primary-foreground">{i + 1}</span>
+                    <span className="eyebrow text-heading">{s.label}</span>
+                    <span aria-hidden className="ml-auto text-primary [&>svg]:size-6 [&>svg]:stroke-[1.75]">{s.icon}</span>
                   </span>
-                </BentoCard>
+                  <h3 className="mt-5 font-display text-3xl leading-[0.95] text-heading">{s.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-foreground">{s.body}</p>
+                  <ul className="mt-5 flex flex-wrap gap-1.5" aria-label={`${s.label}: what you get`}>
+                    {s.tools.map((t) => (
+                      <li key={t.name} className="rounded-full border-2 border-hairline px-3 py-1 text-xs text-heading">
+                        {t.name}
+                        {t.tag && <span className="ml-1.5 font-semibold text-primary">{t.tag}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                  <a href={s.href} className="mt-auto inline-flex min-h-11 items-center gap-1.5 pt-5 text-sm font-medium text-heading underline-offset-4 hover:underline">
+                    {s.link} <ArrowRight aria-hidden className="size-4" />
+                  </a>
+                </li>
               ))}
-            </div>
-            <div className="mt-10 flex flex-wrap justify-center gap-3">
-              <SecondaryButton href="/courses">See our courses</SecondaryButton>
+            </ol>
+            <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-heading">
+              Everything is free except where it says <b>Plan</b> or <b>Add-on</b>. Built for your phone; full mocks run best on a laptop or tablet.
+            </p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <a href="/how-it-works" className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#141414] px-6 font-medium text-[#fdf9f0]">
+                How it works in detail
+              </a>
+              <a href="/packages" className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-[#141414] px-6 font-medium text-[#141414]">
+                Free vs plans
+              </a>
             </div>
           </div>
         </section>
 
-        {/* Band 3, dark: try sample screens without an account. */}
-        <section id="look-inside" className="band-dark px-4 py-20 sm:px-6 md:py-28" aria-labelledby="look-title">
+        {/* Try sample screens without an account. */}
+        <section id="look-inside" className="band-dark scroll-mt-20 px-4 py-16 sm:px-6 md:py-24" aria-labelledby="look-title">
           <div className="mx-auto max-w-6xl">
             <SectionTitle id="look-title" eyebrow="No sign-up needed">
               Look inside
@@ -227,113 +195,31 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* Band 4, dark (card row): how testing and tuition work together. */}
-        <section id="how" className="band-dark border-t border-hairline px-4 py-20 sm:px-6 md:py-28" aria-labelledby="how-title">
-          <div className="mx-auto max-w-6xl">
-            <SectionTitle id="how-title" eyebrow="How it works">
-              Test, learn, repeat
-            </SectionTitle>
-            <ol className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {loop.map((s, i) => (
-                <li key={s.title} className="rounded-[var(--radius-lg)] bg-card p-6">
-                  <span className="flex items-center gap-3">
-                    <span className="grid size-12 shrink-0 place-items-center rounded-full bg-primary font-display text-xl text-primary-foreground">
-                      {i + 1}
-                    </span>
-                    <span aria-hidden className="text-primary [&>svg]:size-6 [&>svg]:stroke-[1.75]">{s.icon}</span>
-                  </span>
-                  <span className="mt-5 block font-display text-2xl leading-[0.95] text-heading">{s.title}</span>
-                  <span className="mt-2 block text-muted-foreground">{s.body}</span>
-                </li>
-              ))}
-            </ol>
-            <div className="mt-12 grid gap-3 sm:grid-cols-3">
-              <DeviceChip icon={<Smartphone />} label="Phone" note="Practice and lessons on the go" />
-              <DeviceChip icon={<Tablet />} label="Tablet" note="Practice, videos and full mocks" />
-              <DeviceChip icon={<Laptop />} label="Laptop" note="Test-day mock experience" />
-            </div>
-            <div className="mt-10 flex justify-center">
-              <SecondaryButton href="/how-it-works">More on how it works</SecondaryButton>
-            </div>
-          </div>
-        </section>
-
-        {/* Band 4b, cream: two ways in, learner or parent. */}
-        <section id="who" className="band-cream px-4 py-20 sm:px-6 md:py-28" aria-labelledby="who-title">
-          <div className="mx-auto max-w-5xl">
-            <SectionTitle id="who-title" eyebrow="Who it is for">
-              For learners and their parents
-            </SectionTitle>
-            <ul className="mt-12 grid gap-3 md:grid-cols-2">
+        {/* Two ways in, then the closing line. */}
+        <section id="start" className="band-dark border-t border-hairline px-4 py-16 sm:px-6 md:py-24" aria-labelledby="start-title">
+          <div className="mx-auto max-w-5xl text-center">
+            <h2 id="start-title" className="mx-auto max-w-4xl font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em] md:text-7xl">
+              Find out where you stand today
+            </h2>
+            <ul className="mt-10 grid gap-3 text-left md:grid-cols-2">
               {audiences.map((a) => (
-                <li key={a.title} className="flex flex-col gap-4 rounded-[var(--radius-lg)] bg-card p-6 text-foreground">
-                  <span aria-hidden className="grid size-12 place-items-center rounded-[14px] bg-primary text-primary-foreground [&>svg]:size-6">
-                    {a.icon}
-                  </span>
-                  <span className="font-display text-3xl leading-[0.95] text-heading">{a.title}</span>
-                  <span className="text-muted-foreground">{a.body}</span>
-                  <a href={a.href} className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 rounded-full border-2 border-primary px-5 font-semibold text-heading hover:bg-primary hover:text-primary-foreground">
-                    {a.cta}
+                <li key={a.title}>
+                  <a href={a.href} className="group flex h-full items-center gap-4 rounded-[var(--radius-lg)] bg-card p-5 hover:ring-2 hover:ring-primary">
+                    <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-[14px] bg-primary text-primary-foreground [&>svg]:size-6">
+                      {a.icon}
+                    </span>
+                    <span className="grid gap-1">
+                      <span className="font-display text-2xl leading-[0.95] text-heading">{a.title}</span>
+                      <span className="text-sm text-muted-foreground">{a.body}</span>
+                      <span className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-heading">
+                        {a.cta} <ArrowRight aria-hidden className="size-4 transition group-hover:translate-x-0.5" />
+                      </span>
+                    </span>
                   </a>
                 </li>
               ))}
             </ul>
-          </div>
-        </section>
-
-        {/* Band 5, dark: packages with prices, as on Mock Test Room's home page. */}
-        <section id="packages" className="band-dark border-t border-hairline px-4 py-20 sm:px-6 md:py-28" aria-labelledby="packages-title">
-          <div className="mx-auto max-w-6xl">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 id="packages-title" className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em] md:text-7xl">
-                Packages
-              </h2>
-              <p className="eyebrow rounded-full border-2 border-hairline px-4 py-2 text-muted-foreground">One payment · never a subscription</p>
-            </div>
-            <p className="mt-5 max-w-xl text-foreground">
-              Start free. When you want a coach, pick a plan by how long you have until your test.
-            </p>
-            <div className="mt-10">
-              <PackageCards packages={packages} />
-            </div>
-            <div className="mt-8">
-              <AddOnRows packages={packages.filter((p) => p.id === "ai_month")} />
-            </div>
-            <div className="mt-10 flex flex-wrap justify-center gap-3">
-              <SecondaryButton href="/packages">All packages, add-ons and codes</SecondaryButton>
-            </div>
-          </div>
-        </section>
-
-        {/* Band 6, orange: FAQ as dark question pills over cream answer cards. */}
-        <section id="faq" className="band-orange px-4 py-20 sm:px-6 md:py-28" aria-labelledby="faq-title">
-          <div className="mx-auto max-w-3xl">
-            <SectionTitle id="faq-title" eyebrow="You ask, we answer">
-              Good to know
-            </SectionTitle>
-            <div className="mt-10 grid gap-3">
-              {faqs.map((f, i) => (
-                <details key={f.q} open={i === 0} className="group [&_summary::-webkit-details-marker]:hidden">
-                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-full bg-[#141414] px-6 font-medium text-[#fdf9f0]">
-                    {f.q}
-                    <ChevronDown aria-hidden className="size-5 shrink-0 transition-transform group-open:rotate-180" strokeWidth={2} />
-                  </summary>
-                  <p className="mt-2 rounded-[28px] bg-card p-6 text-heading">{f.a}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Band 7, dark: closing poster. */}
-        <section id="start" className="band-dark px-4 py-20 text-center sm:px-6 md:py-32">
-          <IconTiles size="md" />
-          <h2 className="mx-auto mt-12 max-w-5xl font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em] md:text-8xl">
-            Find out where you stand today
-          </h2>
-          <p className="mx-auto mt-6 max-w-xl text-foreground">Free starting check. No card needed.</p>
-          <div className="mt-8 flex justify-center">
-            <PrimaryButton href="/sign-up">Start free</PrimaryButton>
+            <p className="eyebrow mt-8 text-muted-foreground">Free to start · No card needed</p>
           </div>
         </section>
       </main>
@@ -342,59 +228,6 @@ export default async function Home() {
 
       <SiteTabBar current="/" />
     </div>
-  );
-}
-
-function BentoCard({
-  title,
-  icon,
-  children,
-  cost,
-  className = "",
-  tone = "default",
-}: {
-  title: string;
-  icon: ReactNode;
-  children: ReactNode;
-  cost: string;
-  className?: string;
-  tone?: "default" | "accent" | "outline";
-}) {
-  // One yellow accent card per grid at most; "outline" is a yellow hairline for a second highlight.
-  const tones = {
-    default: "band-dark",
-    accent: "band-orange",
-    outline: "band-lilac",
-  };
-  const body = "text-foreground";
-  return (
-    <article className={`rounded-[var(--radius-lg)] p-6 md:p-8 ${tones[tone]} ${className}`}>
-      <span
-        aria-hidden
-        className={`grid size-12 place-items-center rounded-full [&>svg]:size-6 [&>svg]:stroke-[2.25] ${
-          tone === "default" ? "bg-primary text-primary-foreground" : "bg-[#141414] text-[#fdf9f0]"
-        }`}
-      >
-        {icon}
-      </span>
-      <span className="float-right eyebrow rounded-full border-2 border-current px-3 py-1 text-[0.7rem]">{cost}</span>
-      <h3 className="mt-8 font-display text-3xl leading-[0.9] md:text-[2.25rem]">{title}</h3>
-      <p className={`mt-2 leading-relaxed ${body}`}>{children}</p>
-    </article>
-  );
-}
-
-function DeviceChip({ icon, label, note }: { icon: ReactNode; label: string; note: string }) {
-  return (
-    <span className="flex items-center gap-3 rounded-full border-2 border-hairline px-5 py-3 text-foreground">
-      <span aria-hidden className="text-primary [&>svg]:size-6 [&>svg]:stroke-[1.5]">
-        {icon}
-      </span>
-      <span className="grid">
-        <span className="font-medium text-heading">{label}</span>
-        <span className="text-sm text-muted-foreground">{note}</span>
-      </span>
-    </span>
   );
 }
 

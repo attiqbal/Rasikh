@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
+import { faqJsonLd, pageMeta } from "@/lib/site";
+import { JsonLd } from "@/components/json-ld";
 import { Check, Minus, Plus } from "lucide-react";
 import { AddOnRows, PackageCards } from "@/components/packages";
 import { CodeBox } from "@/components/code-box";
 import { ClosingCta, SitePage } from "@/components/marketing";
 import { loadPackages, usd } from "@/lib/packages";
 
-export const metadata: Metadata = {
-  title: "Packages and prices: Examutor",
-  description: "Start free. Sprint, Prep and Mastery study plans are one payment, never a subscription.",
-};
+export const metadata: Metadata = pageMeta("/packages", "Packages and prices", "Start free. Sprint, Prep and Mastery study plans are one payment, never a subscription. Add the AI tutor or use a voucher code.");
 
 // Prices come from the server (Admin edits them); one-time passes, no founding offer, voucher
 // codes for gifts and scholarships (docs/product/PRICING.md, approved by Atif 2026-11-05).
@@ -134,6 +133,7 @@ export default async function Packages() {
       </section>
 
       <section className="band-dark px-4 py-20 sm:px-6 md:py-28" aria-labelledby="pk-faq-title">
+        <JsonLd data={faqJsonLd(faqs)} />
         <div className="mx-auto max-w-4xl">
           <h2 id="pk-faq-title" className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em] md:text-7xl">
             Questions

@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
 import { ClosingCta, PageHero, SecondaryButton, SectionTitle, SitePage } from "@/components/marketing";
 
-export const metadata: Metadata = {
-  title: "About: Examutor",
-  description: "Examutor is made for the student who knew it, got it wrong anyway, and wants to know why.",
-};
+export const metadata: Metadata = pageMeta("/about", "About", "Examutor is made for the student who knew it, got it wrong anyway, and wants to know why.");
 
 const moments = [
   {

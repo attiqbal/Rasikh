@@ -118,7 +118,7 @@ const FOOTER: { title: string; links: { href: string; label: string }[] }[] = [
     links: [
       { href: "/how-it-works", label: "How it works" },
       { href: "/about", label: "About us" },
-      { href: "/#faq", label: "FAQ" },
+      { href: "/how-it-works#faq", label: "FAQ" },
       { href: "/reset-password", label: "Reset password" },
     ],
   },

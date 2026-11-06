@@ -1,16 +1,24 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Archivo_Black, Inter } from "next/font/google";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // Archivo Black for chunky display type, Inter for UI and body.
 const archivoBlack = Archivo_Black({ weight: "400", subsets: ["latin"], variable: "--font-archivo-black", display: "swap" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
+// Defaults for every page; public pages set their own title, description and canonical link with
+// pageMeta() (lib/site.ts). See docs/product/SEO.md.
 export const metadata: Metadata = {
-  title: "Examutor: online testing and tuition",
-  description: "Practice tests, mock exams, lessons, videos and a personal tutor in one place. Starting with the Digital SAT.",
-  appleWebApp: { capable: true, title: "Examutor", statusBarStyle: "black-translucent" },
+  metadataBase: new URL(SITE_URL),
+  title: { default: `${SITE_NAME}: ${SITE_TAGLINE.toLowerCase()}`, template: `%s | ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  openGraph: { type: "website", siteName: SITE_NAME, locale: "en_US" },
+  twitter: { card: "summary_large_image" },
+  formatDetection: { telephone: false },
+  appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "black-translucent" },
 };
 
 export const viewport: Viewport = {
