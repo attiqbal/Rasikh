@@ -22,7 +22,8 @@ import {
 import { ClosingCta, PageHero, PrimaryButton, SecondaryButton, SectionTitle, SitePage } from "@/components/marketing";
 
 export const metadata: Metadata = {
-  title: "How it works: Examutor",
+  title: "How it works",
+  alternates: { canonical: "/how-it-works" },
   description: "Test, learn, practise and re-test: how Examutor's tests, lessons, videos, tutor and plans fit together.",
 };
 
