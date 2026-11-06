@@ -8,6 +8,7 @@ import { Bar } from "@/components/progress";
 import { LessonAsk } from "@/components/lesson-ask";
 import { Button, Card, ErrorNote } from "@/components/ui";
 import { VideoStage } from "@/components/video";
+import { VideoAsk } from "@/components/video-ask";
 import { LearnFrame, useLearnData } from "@/components/learn-tracker";
 import { stepAfter } from "@/lib/learning-path";
 import { Crumbs } from "@/components/app-nav";
@@ -135,6 +136,7 @@ export default function LessonPlayer({ params }: { params: Promise<{ id: string;
             }
           />
         )}
+        <VideoAsk studentId={id} lessonId={lessonId} />
         <Card className="flex flex-col gap-3">
           <h2 className="font-display text-2xl leading-[0.95]">More practice</h2>
           <p className="text-sm text-muted-foreground">
