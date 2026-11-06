@@ -7,15 +7,21 @@ import { catalogue } from "@/lib/catalogue";
 import { PageTitle } from "@/components/app-nav";
 import { LiveExam } from "@/components/live-exam";
 import { Button, Card, ErrorNote } from "@/components/ui";
+import { GuideFrame, useLearnData } from "@/components/learn-tracker";
+import { ContinueCard, UnitCard, VideoShelf } from "@/components/path-cards";
+import { watchHref } from "@/lib/learning-path";
 
-// The Mock hub: resume a running mock, or start a new one in mock or practice mode, with what
-// to expect on the day.
+// The Mock hub: get familiar with the digital SAT. The exam guide (how the test is built, the
+// on-screen tools, pacing, test-day skills) with its own side tracker, then the full mock in mock
+// or practice mode.
 export default function MockHub({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const sections = catalogue.sections;
   const total = sections.reduce((n, s) => n + s.minutes, 0) + 10;
+  const { lessons, view } = useLearnData(id);
+  const guide = view.guide;
 
   async function start(mode: "mock" | "practice") {
     setBusy(true);
@@ -34,11 +40,15 @@ export default function MockHub({ params }: { params: Promise<{ id: string }> })
   }
 
   return (
-    <div className="flex flex-col gap-5">
+    <GuideFrame view={view}>
+    <div className="flex flex-col gap-6">
       <PageTitle eyebrow="Mock" title="Mock exams">
-        A full test that runs like test day, then a breakdown of every question.
+        Get to know the digital SAT, then sit a full test that runs like test day, with a breakdown of every question.
       </PageTitle>
       <LiveExam studentId={id} />
+      {lessons && view.guideNext && (
+        <ContinueCard step={view.guideNext} unit={guide.units.find((u) => u.steps.includes(view.guideNext!))} label="Before your mock" />
+      )}
       <ErrorNote message={error} />
       <Card className="flex flex-col gap-4">
         <h2 className="font-display text-2xl leading-[0.95]">Full mock exam</h2>
@@ -77,11 +87,36 @@ export default function MockHub({ params }: { params: Promise<{ id: string }> })
           <Tip icon={<DoorOpen />}>Need to stop? Leave for now and resume from here, or end the test. An ended test is not scored.</Tip>
           <Tip icon={<ListChecks />}>Afterwards you get counts by section, module and skill, with every question explained.</Tip>
         </ul>
-        <a href={`/app/s/${id}/lessons`} className="text-sm font-semibold text-primary underline">
-          Watch the getting-started videos on pacing and the mock first
-        </a>
       </Card>
+      {lessons && (
+        <section aria-labelledby="know-the-test" className="flex flex-col gap-4">
+          <div className="flex flex-col gap-1">
+            <h2 id="know-the-test" className="font-display text-4xl uppercase leading-[0.85] tracking-[-0.04em]">{guide.title}</h2>
+            <p className="text-sm text-muted-foreground">{guide.summary} {guide.done} of {guide.total} watched.</p>
+          </div>
+          <ol className="flex flex-col gap-4">
+            {guide.units.map((u, i) => (
+              <li key={u.id}>
+                <UnitCard unit={u} number={i + 1} open={u.steps.some((st) => st.key === view.guideNext?.key)} checking={false} onCheck={() => undefined} />
+              </li>
+            ))}
+          </ol>
+          <VideoShelf
+            name="How to use Examutor"
+            blurb="Short guides to every part of the app, the mock included."
+            videos={lessons.library?.app ?? []}
+            href={(l) => watchHref(id, l, "mock")}
+          />
+          <VideoShelf
+            name="About Examutor"
+            blurb="What Examutor is and who it is for."
+            videos={lessons.library?.promo ?? []}
+            href={(l) => watchHref(id, l, "mock")}
+          />
+        </section>
+      )}
     </div>
+    </GuideFrame>
   );
 }
 

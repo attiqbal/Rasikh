@@ -190,6 +190,12 @@ export type SkillRow = {
   videos: number;
 };
 export type SkillMap = { skills: SkillRow[]; focus: string | null };
+/** Seconds per question by skill (pace-v1) and the test's pace per section. A study aid. */
+export type Pace = {
+  pace_version: string;
+  targets: Record<string, number>;
+  skills: Record<string, { timed: number; median_seconds: number | null; correct: number }>;
+};
 
 export type LessonBlock = {
   type: "text" | "worked_example" | "key_points" | "checkpoint";

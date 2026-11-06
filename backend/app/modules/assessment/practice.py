@@ -15,6 +15,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.config import Settings
+from app.modules.assessment import pace
 from app.modules.assessment.models import PracticeItem, PracticeSet
 from app.modules.identity.models import User
 from app.modules.identity.service import IdentityService, NotFound
@@ -53,7 +54,7 @@ class PracticeService:
                    count: int, daily: date | None = None,
                    exercise_id: str | None = None,
                    mix: list[tuple[qb.Selection, int]] | None = None,
-                   unit: dict[str, str] | None = None) -> PracticeSet:
+                   unit: dict[str, str] | None = None, timed: bool = False) -> PracticeSet:
         """A new set. With `mix`, questions are drawn per (selection, count) and interleaved,
         which is how a unit check covers every skill of a learning-path unit."""
         profile = self.identity.owned_profile(user, student_id)
@@ -84,6 +85,7 @@ class PracticeService:
                if selection.difficulty_min or selection.difficulty_max else {}),
             **({"exercise_id": exercise_id} if exercise_id else {}),
             **(unit or {}),
+            **({"timed": True, "pace_version": pace.PACE_VERSION} if timed else {}),
             **({"daily": daily.isoformat()} if daily else {})})
         self.db.add(pset)
         self.db.flush()
@@ -216,8 +218,14 @@ class PracticeService:
             self.db.flush()
         items = self._items(pset)
         by_skill: dict[str, dict[str, int]] = {}
+        times: list[int] = []
+        allowed: list[int] = []
         for item in items:
             qv = self._version(item)
+            if item.answered_at is not None and item.time_ms is not None:
+                times.append(item.time_ms)
+                section = getattr(getattr(qv, "question", None), "section", None)
+                allowed.append(pace.targets().get(str(section), 0))
             skill = qv.content.get("skill_id") or self._skill(qv)
             row = by_skill.setdefault(str(skill), {"answered": 0, "correct": 0, "total": 0})
             row["total"] += 1
@@ -227,7 +235,12 @@ class PracticeService:
         return {"id": str(pset.id), "status": pset.status,
                 "answered": sum(r["answered"] for r in by_skill.values()),
                 "correct": sum(r["correct"] for r in by_skill.values()),
-                "total": len(items), "by_skill": by_skill}
+                "total": len(items), "by_skill": by_skill,
+                # Median time per answered question against the test's pace (pace-v1).
+                "pace": {"pace_version": pace.PACE_VERSION,
+                         "median_seconds": pace.median_seconds(times),
+                         "target_seconds": round(sum(allowed) / len(allowed)) if allowed else None,
+                         "timed": bool(pset.selection.get("timed"))}}
 
     # ---- helpers ----
     def _items(self, pset: PracticeSet) -> list[PracticeItem]:
