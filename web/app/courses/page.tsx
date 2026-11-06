@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
 import { ArrowRight, BookOpen, ClipboardCheck, PlayCircle, Timer } from "lucide-react";
 import { catalogue, courseHref, exams } from "@/lib/catalogue";
 import { ClosingCta, PageHero, SectionTitle, SitePage } from "@/components/marketing";
 
-export const metadata: Metadata = {
-  title: "Courses: Examutor",
-  description: "Exam courses with practice tests, mock exams, lessons, videos, a tutor and a study plan.",
-};
+export const metadata: Metadata = pageMeta("/courses", "Courses", "Exam courses with practice tests, mock exams, lessons, videos, a tutor and a study plan. The Digital SAT is live now.");
 
 // Signed-out course list. Each exam in content/exams.json that is live, or planned and listed,
 // gets a card; every course follows the same Test, Learn, Practise, Re-test shape

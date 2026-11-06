@@ -11,9 +11,9 @@ a drop-down (hamburger) on phones, plus a "Start free" bar in the thumb zone.
 | Page | Path | What it is for |
 | --- | --- | --- |
 | Courses | `/courses` | Every live exam (and planned ones Atif chose to list), same Test, Learn, Practise, Re-test shape |
-| Home | `/` | Testing-and-tuition pitch, pick your course (score-scale cards), what you get (each marked Free, Plan or Add-on), "Look inside" demo, packages with prices, FAQ |
+| Home | `/` | Short and routing (2026-11-05): hero, Pick your course (score-scale cards), one merged "What you get · How it works" strip (Test, Learn, Practise, Re-test, each tool marked Plan or Add-on when not free, each linking to its page), "Look inside" demo, learner/parent ways in. No prices or FAQ here |
 | Digital SAT course | `/courses/sat` | Test format, every skill with its lesson title, minutes and video count, getting-started videos |
-| How it works | `/how-it-works` | Test, learn, practise, re-test loop; the five in-app tabs; our promises; devices |
+| How it works | `/how-it-works` | Test, learn, practise, re-test loop; the five in-app tabs; our promises; devices; the general FAQ (`#faq`) |
 | Packages | `/packages` (`/plans` redirects) | Free starter, Sprint, Prep, Mastery cards with prices from the API (Admin edits them), voucher code box, add-ons, free vs plan table, FAQ |
 | About | `/about` | How we work, where we are, disclaimers |
 | Log in, Start free, Reset password | `/sign-in`, `/sign-up`, `/reset-password` | Account. Sign-up asks "I want to study" or "I'm a parent" (`?as=learner` / `?as=parent` skip the question); under-18s get a link to send a parent |
@@ -22,6 +22,10 @@ Header menu (laid out like Mock Test Room's, 2026-11-05): logo as Home, Digital 
 Packages, How it works, About, then Sign in, Sign up and Start free. Phones and tablets keep every
 link in a bottom tab bar (no hidden menu). Footer: Courses, Free, Account, Examutor columns, the
 giant EXAMUTOR wordmark and the small print. Logo: `web/components/logo.tsx` (also `app/icon.svg`).
+
+Search engines and AI agents: every public page sets its own title, description, canonical link
+and share card; `/robots.txt`, `/sitemap.xml` and `/llms.txt` are built from `web/lib/site.ts`. A new
+public page goes into `PUBLIC_PAGES` there. See docs/product/SEO.md.
 
 The course and plans pages read `web/lib/catalogue.json`, generated from `content/sat` by
 `web/scripts/build-catalogue.mjs` (the web image only contains `web/`). `npm test` fails when the

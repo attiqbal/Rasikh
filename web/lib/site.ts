@@ -1,0 +1,210 @@
+// What search engines and AI agents read about the public site: the site address, the public
+// pages (for sitemap.xml, robots.txt and canonical links), the shared FAQ, the JSON-LD blocks and
+// /llms.txt. Pure functions, tested in site.test.ts. See docs/product/SEO.md.
+//
+// Rules (CLAUDE.md invariant 9): no official-score claims, no College Board affiliation, no
+// ratings or reviews we do not have. Every claim here must also be true on the page itself.
+import type { Metadata } from "next";
+import { catalogue, courseHref, exams, liveExams } from "./catalogue.ts";
+
+/** The public address. EXAMUTOR_SITE_URL overrides it (a staging host, say); no trailing slash. */
+export const SITE_URL = (process.env.EXAMUTOR_SITE_URL || "https://examutor.com").replace(/\/+$/, "");
+export const SITE_NAME = "Examutor";
+export const SITE_TAGLINE = "Online testing and tuition";
+export const SITE_DESCRIPTION =
+  "Practice tests, timed mock exams, lessons, short videos and a tutor in one place, with a study plan that adapts to your results. First course: the Digital SAT.";
+export const DISCLAIMER =
+  "SAT is a trademark registered by the College Board, which is not affiliated with and does not endorse Examutor. Mock results are Examutor estimates, not official scores.";
+
+export const abs = (path: string) => (path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`);
+
+export type PublicPage = { path: string; title: string; summary: string; priority: number };
+
+/** Every page a crawler may index, in menu order. A new public page goes here and in SITEMAP.md. */
+export const PUBLIC_PAGES: PublicPage[] = [
+  { path: "/", title: "Home", summary: "What Examutor is, the courses, and a free try-out of practice, lessons and mocks.", priority: 1 },
+  { path: "/courses", title: "Courses", summary: "Every exam course, live and coming next.", priority: 0.8 },
+  ...liveExams.map((e) => ({
+    path: courseHref(e.id),
+    title: `${e.name} course`,
+    summary: `${e.tagline} Test format, every skill with its lesson and videos, and the mock exams.`,
+    priority: 0.9,
+  })),
+  { path: "/how-it-works", title: "How it works", summary: "The test, learn, practise, re-test loop, the five app tabs, our promises and the FAQ.", priority: 0.7 },
+  { path: "/packages", title: "Packages and prices", summary: "What is free, the Sprint, Prep and Mastery study plans, the AI tutor add-on and voucher codes.", priority: 0.7 },
+  { path: "/about", title: "About", summary: "Who Examutor is for and why it exists.", priority: 0.5 },
+  { path: "/sign-up", title: "Sign up", summary: "Free account for a learner or a parent.", priority: 0.4 },
+];
+
+/** Paths crawlers must not index: the signed-in app, the API and one-time email links. */
+export const PRIVATE_PATHS = ["/app/", "/api/", "/consent/", "/reset-password", "/verify-email", "/sign-in", "/videos/"];
+
+/**
+ * Per-page title, description, canonical link and share card. `title` is the page's own name;
+ * the layout's template adds " | Examutor". The share image is app/opengraph-image.tsx.
+ */
+export function pageMeta(path: string, title: string, description: string): Metadata {
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: { type: "website", siteName: SITE_NAME, url: path, title: `${title} | ${SITE_NAME}`, description, locale: "en_US" },
+    twitter: { card: "summary_large_image", title: `${title} | ${SITE_NAME}`, description },
+  };
+}
+
+/** For pages that must stay out of search results (sign-in, email links, the app). */
+export const NO_INDEX: Metadata["robots"] = { index: false, follow: false };
+
+export type Faq = { q: string; a: string };
+
+/** General questions, shown on How it works and marked up as FAQPage there. */
+export const FAQS: Faq[] = [
+  {
+    q: "What is Examutor?",
+    a: "An online testing and tuition service. You take practice tests and mock exams, learn from lessons, videos and a tutor, and follow a plan that adapts to your results. Our first course is for the Digital SAT.",
+  },
+  {
+    q: "What can I use for free?",
+    a: "Signing up is free and includes the starting check, practice questions with explanations, lessons, videos and mock exams, so you can see how it works before choosing a study plan.",
+  },
+  {
+    q: "How much do study plans cost?",
+    a: "Study plans are one payment, never a subscription: Sprint (30 days), Prep (3 months) and Mastery (6 months). The Packages page has the prices. A parent or guardian pays for students aged 13 to 17.",
+  },
+  {
+    q: "Can I follow my child's progress?",
+    a: "Yes. Sign up as a parent, add each child and confirm by email. Your family dashboard shows each child's streak, skills and study plan, and you choose settings such as the AI tutor for each one.",
+  },
+  {
+    q: "Is this the official SAT?",
+    a: "No. Examutor is an independent practice service and is not affiliated with or endorsed by the College Board. Our mock results are Examutor estimates, not official scores.",
+  },
+  {
+    q: "Who writes the questions and lessons?",
+    a: "Every question and lesson is original and reviewed by people before it reaches you. Answer keys, timers and scores are set by our own checked rules, never by AI.",
+  },
+  {
+    q: "Can I use it on my phone?",
+    a: "Yes. Practice, lessons, videos, your plan and your progress are built for phones first. Full mocks run best on a laptop or tablet, just like test day.",
+  },
+];
+
+type Json = Record<string, unknown>;
+
+const ORG_ID = `${SITE_URL}/#organization`;
+
+/** Organization and WebSite, on the home page. No logo file yet, so no logo property. */
+export function siteJsonLd(): Json {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "EducationalOrganization",
+        "@id": ORG_ID,
+        name: SITE_NAME,
+        url: abs("/"),
+        description: SITE_DESCRIPTION,
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        name: SITE_NAME,
+        url: abs("/"),
+        description: SITE_DESCRIPTION,
+        inLanguage: "en",
+        publisher: { "@id": ORG_ID },
+      },
+    ],
+  };
+}
+
+/** A live course as schema.org Course. The provider is us; the exam owner is never named as one. */
+export function courseJsonLd(examId: string): Json {
+  const exam = exams.find((e) => e.id === examId);
+  if (!exam) throw new Error(`unknown exam ${examId}`);
+  const { totals, sections } = catalogue;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "@id": `${abs(courseHref(exam.id))}#course`,
+    name: `${exam.name} preparation course`,
+    description: `${exam.tagline} ${totals.skills} skills, each with a step-by-step lesson, short videos and practice questions, plus timed mock exams. ${exam.disclaimer}`,
+    url: abs(courseHref(exam.id)),
+    inLanguage: "en",
+    isAccessibleForFree: true,
+    educationalLevel: "High school",
+    audience: { "@type": "EducationalAudience", educationalRole: "student", audienceType: exam.audience },
+    teaches: sections.flatMap((s) => s.domains.map((d) => `${s.name}: ${d.name}`)),
+    provider: { "@type": "EducationalOrganization", "@id": ORG_ID, name: SITE_NAME, url: abs("/") },
+    hasCourseInstance: { "@type": "CourseInstance", courseMode: "online" },
+    offers: { "@type": "Offer", category: "Free", price: 0, priceCurrency: "USD", url: abs("/sign-up") },
+  };
+}
+
+export function faqJsonLd(faqs: Faq[]): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
+}
+
+/** Safe to put inside a <script type="application/ld+json">: no "</script>" can close it early. */
+export const jsonLdString = (data: Json) => JSON.stringify(data).replace(/</g, "\\u003c");
+
+/**
+ * /llms.txt (llmstxt.org): a plain Markdown map of the public site for AI agents and assistants.
+ * Built from the same catalogue the pages use, so the numbers always agree with the pages.
+ */
+export function llmsTxt(): string {
+  const { totals, sections, plans, path } = catalogue;
+  const lines: string[] = [];
+  lines.push(`# ${SITE_NAME}`, "");
+  lines.push(`> ${SITE_TAGLINE}. ${SITE_DESCRIPTION}`, "");
+  lines.push(
+    "Examutor is an independent practice service. Every question and lesson is original and reviewed by people. Answer keys, timers and scores are set by fixed, checked rules on our server, never by AI. Students are 13 or older; a parent or guardian consents for students aged 13 to 17.",
+    "",
+    DISCLAIMER,
+    "",
+  );
+  lines.push("## Pages", "");
+  for (const p of PUBLIC_PAGES) lines.push(`- [${p.title}](${abs(p.path)}): ${p.summary}`);
+  lines.push("");
+  lines.push("## Courses", "");
+  for (const e of exams) {
+    const state = e.status === "live" ? "available now" : "planned";
+    const link = e.status === "live" ? `[${e.name}](${abs(courseHref(e.id))})` : e.name;
+    lines.push(`- ${link} (${state}): ${e.tagline} Score scale: ${e.score_label}.`);
+  }
+  lines.push("");
+  const sat = liveExams[0];
+  if (sat) {
+    lines.push(`## ${sat.name} course outline`, "");
+    lines.push(`${totals.skills} skills, ${totals.lessons} lessons and ${totals.videos} short videos.`, "");
+    for (const s of sections) {
+      lines.push(`- ${s.name}: ${s.modules} modules, ${s.questions} questions, ${s.minutes} minutes.`);
+      for (const d of s.domains) lines.push(`  - ${d.name}: ${d.skills.map((k) => k.name).join("; ")}.`);
+    }
+    lines.push("");
+    lines.push("Learning path, in teaching order:", "");
+    lines.push(`- ${path.start.title}: ${path.start.summary}`);
+    for (const subj of path.subjects) {
+      lines.push(`- ${subj.name}: ${subj.units.map((u) => u.title).join(", ")}.`);
+    }
+    lines.push("");
+  }
+  lines.push("## What you get", "");
+  lines.push(
+    "- Free: starting check, practice questions with explanations, lessons, videos, timed adaptive mock exams with a results breakdown, skill map, flashcards and the built-in tutor.",
+    `- Study plans (one payment, never a subscription): ${plans.map((p) => p.title).join(", ")}. A day-by-day plan to the test date that re-plans when a day is missed. Prices are on [Packages](${abs("/packages")}).`,
+    "- AI tutor add-on: hints and walk-throughs of reviewed explanations. It never decides answers or scores and is off during mock exams.",
+    "- Parents: a family dashboard with each child's streak, skills and plan.",
+    "",
+  );
+  lines.push("## FAQ", "");
+  for (const f of FAQS) lines.push(`### ${f.q}`, "", f.a, "");
+  lines.push("## Not for crawling", "");
+  lines.push("The signed-in app (/app/), the API and email links are private to each account. Please do not crawl them.", "");
+  return lines.join("\n");
+}
