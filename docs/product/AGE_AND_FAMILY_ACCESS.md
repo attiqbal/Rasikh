@@ -42,8 +42,8 @@ None of these is identity verification. Real age verification (ID document or fa
 
 ## Decisions for Atif
 
-1. **Google birthday scope**: apply for Google's verification so we can ask for the birthday (stronger check, a few weeks, needs the privacy policy live), or launch with Google sign-in only (email proof, no age) and rely on the 18+ box, school-email rule and parent invites. Recommended: launch without, apply later.
-2. **School emails**: refuse adult self sign-up from school addresses (built), or only warn.
+1. **Google birthday scope**: DECIDED 2026-11-06: launch without it (`EXAMUTOR_GOOGLE_ASK_BIRTHDAY=false`), apply for Google's verification later.
+2. **School emails**: DECIDED 2026-11-06: blocked for adult self sign-up (as built). Note: Gmail, Outlook and Yahoo give ordinary accounts to teens (13+ in most countries, higher in a few), so a personal address says nothing about age; only school domains can be blocked.
 3. **Under-16s with their own login**: built as allowed for 13 to 17 once the parent consents and invites them. The older plan said 16+ only; say if 13 to 15 should stay on the parent's login.
 4. **Google Cloud setup**: Atif creates the OAuth client (Web application, redirect `https://examutor.com/auth/google`) and puts the id and secret in `deploy/.env` only.
 5. **Legal drafts**: privacy policy and guardian-consent drafts need a line on Google sign-in, the child's email and the invite, for the lawyer review before launch.
