@@ -18,8 +18,6 @@ export function buildCatalogue() {
   const structure = read("blueprint/test_structure.json");
   const skills = read("blueprint/skills.json").skills;
   const videos = read("plans/video_catalogue.json").videos;
-  // Series 1 (plans/) and series 2 and 3 (videos/): the public counts cover all of them.
-  const allVideos = [...videos, ...read("videos/video_catalogue_extra.json").videos];
   const lessons = Object.fromEntries(
     readdirSync(join(sat, "lessons"))
       .filter((f) => f.endsWith(".json"))
@@ -33,7 +31,7 @@ export function buildCatalogue() {
     .filter((t) => t.status === "approved")
     .sort((a, b) => a.code.localeCompare(b.code));
   const trapsFor = (id) => traps.filter((t) => (t.skills ?? []).includes(id)).map((t) => ({ code: t.code, name: t.name }));
-  const videoCount = (id) => allVideos.filter((v) => v.skill_id === id).length;
+  const videoCount = (id) => videos.filter((v) => v.skill_id === id).length;
   const sections = structure.sections.map((s) => ({
     id: s.section,
     name: s.section === "math" ? "Math" : "Reading and Writing",
@@ -74,6 +72,7 @@ export function buildCatalogue() {
     }));
   // The learning path (content/sat/learning_path.json): subjects, units in teaching order, the
   // basics videos of each unit (with titles from both video catalogues) and its skills.
+  const allVideos = [...videos, ...read("videos/video_catalogue_extra.json").videos];
   const vid = (label) => {
     const v = allVideos.find((x) => x.label === label);
     if (!v) throw new Error(`learning_path.json names an unknown video ${label}`);
@@ -99,7 +98,7 @@ export function buildCatalogue() {
     totals: {
       skills: skills.length,
       lessons: Object.keys(lessons).length,
-      videos: allVideos.length,
+      videos: videos.length,
     },
     plans,
   };
