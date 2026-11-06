@@ -213,6 +213,7 @@ test("finish a lesson and ask the tutor a question", async ({ page }) => {
   // No AI is configured in CI, so the built-in tutor answers from the lesson notes.
   await expect(page.getByText(/says about that:|does not mention that directly|does not cover that yet/)).toBeVisible();
   await accessible(page, "lesson ask");
+  await page.getByRole("button", { name: "Close the tutor" }).click();
 
   const cont = page.getByRole("button", { name: /Continue|Finish lesson/, disabled: false });
   const reveal = page.getByRole("button", { name: /Show (first|next) step/ });
