@@ -39,26 +39,31 @@ test("the tab bar and sub-menus reach every part of a student's area", async ({ 
   await accessible(page, "plan");
 });
 
-test("signed-out pages have the site menu and footer", async ({ page }) => {
-  for (const [path, heading] of [
-    ["/", /Test\. Learn/],
-    ["/courses/sat", /Digital/],
-    ["/how-it-works", /Test\. Learn/],
-    ["/packages", /Packages/],
-    ["/about", /late-night/i],
-  ] as const) {
-    await page.goto(path);
-    await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
-    await expect(page.getByRole("contentinfo")).toBeVisible();
-    await accessible(page, path);
-  }
-  // Phones keep the whole menu in a tab bar, with no hidden menu.
-  await page.getByRole("navigation", { name: "Site" }).getByRole("link", { name: "Packages" }).click();
-  await page.waitForURL("**/packages");
-  await expect(page.getByRole("heading", { name: "Prep" })).toBeVisible();
-  // The old address still works.
-  await page.goto("/plans");
-  await page.waitForURL("**/packages");
+test.describe("signed out", () => {
+  // A visitor who has never signed in (a signed-in one is sent from the home page to the app).
+  test.use({ storageState: { cookies: [], origins: [] } });
+
+  test("signed-out pages have the site menu and footer", async ({ page }) => {
+    for (const [path, heading] of [
+      ["/", /Test\. Learn/],
+      ["/courses/sat", /Digital/],
+      ["/how-it-works", /Test\. Learn/],
+      ["/packages", /Packages/],
+      ["/about", /late-night/i],
+    ] as const) {
+      await page.goto(path);
+      await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
+      await expect(page.getByRole("contentinfo")).toBeVisible();
+      await accessible(page, path);
+    }
+    // Phones keep the whole menu in a tab bar, with no hidden menu.
+    await page.getByRole("navigation", { name: "Site" }).getByRole("link", { name: "Packages" }).click();
+    await page.waitForURL("**/packages");
+    await expect(page.getByRole("heading", { name: "Prep" })).toBeVisible();
+    // The old address still works.
+    await page.goto("/plans");
+    await page.waitForURL("**/packages");
+  });
 });
 
 test("crawlers and AI agents get robots.txt, sitemap.xml, llms.txt and page metadata", async ({ page, request }) => {
@@ -351,4 +356,18 @@ test("the built-in calculator works in a Math module", async ({ page }) => {
   await panel.getByRole("button", { name: "Close" }).click();
   await page.getByRole("button", { name: "Calculator" }).click();
   await expect(page.getByRole("textbox", { name: "Line 2" })).toHaveValue("y = x^2 - 4");
+});
+
+test("a returning visitor who is still signed in is not asked to sign in again", async ({ page }) => {
+  // Opening the site goes straight to the study area.
+  await page.goto("/");
+  await page.waitForURL("**/app**");
+  // The sign-in page skips the form and carries on.
+  await page.goto("/sign-in");
+  await page.waitForURL("**/app**");
+  // Other public pages offer the study area instead of Sign in.
+  await page.goto("/about");
+  const header = page.getByRole("banner");
+  await expect(header.getByRole("link", { name: "My study area" })).toBeVisible();
+  await expect(header.getByRole("link", { name: "Sign in", exact: true })).toHaveCount(0);
 });
