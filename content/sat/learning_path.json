@@ -1,0 +1,102 @@
+{
+  "path_version": "learning-path-v1",
+  "note": "The order Examutor teaches the SAT in: foundations first, then each topic builds on the one before, with a unit check (a mixed practice set) after every unit. This is a teaching order, not the College Board's question order. Every skill appears in exactly one unit; basics and test-day videos are referenced by label. Checked by backend/tests/test_learning_path.py.",
+  "start": {
+    "title": "Start here",
+    "summary": "How the test works and how to get the most out of Examutor. Five short videos.",
+    "videos": ["ORIENT_intro-01", "ORIENT_intro-02", "ORIENT_intro-03", "ORIENT_intro-04", "ORIENT_intro-05"]
+  },
+  "subjects": [
+    {
+      "id": "math",
+      "name": "Math",
+      "goal": "Number sense first, then equations and lines, then the harder algebra, data and geometry built on them.",
+      "units": [
+        {
+          "id": "M1",
+          "title": "Number foundations",
+          "summary": "Negatives, fractions, percents and powers, then ratios and percent questions that use them.",
+          "basics": ["BASICS-MATH_basics-01", "BASICS-MATH_basics-02", "BASICS-MATH_basics-03", "BASICS-MATH_basics-04"],
+          "skills": ["MATH-PSD-01", "MATH-PSD-02"]
+        },
+        {
+          "id": "M2",
+          "title": "Equations and lines",
+          "summary": "Solve one equation, then graph a line, then handle two lines and inequalities.",
+          "basics": ["BASICS-MATH_basics-05", "BASICS-MATH_basics-06"],
+          "skills": ["MATH-ALG-01", "MATH-ALG-02", "MATH-ALG-03", "MATH-ALG-04", "MATH-ALG-05"]
+        },
+        {
+          "id": "M3",
+          "title": "Beyond straight lines",
+          "summary": "Rewrite expressions, solve quadratics and other nonlinear equations, and read their graphs.",
+          "basics": [],
+          "skills": ["MATH-ADV-01", "MATH-ADV-02", "MATH-ADV-03"]
+        },
+        {
+          "id": "M4",
+          "title": "Data and chance",
+          "summary": "Read graphs and tables, describe data, then probability, samples and claims.",
+          "basics": ["BASICS-MATH_basics-07"],
+          "skills": ["MATH-PSD-03", "MATH-PSD-04", "MATH-PSD-05", "MATH-PSD-06", "MATH-PSD-07"]
+        },
+        {
+          "id": "M5",
+          "title": "Shapes and triangles",
+          "summary": "Angles and triangles first, then area and volume, right-triangle trig and circles.",
+          "basics": ["BASICS-MATH_basics-08"],
+          "skills": ["MATH-GEO-02", "MATH-GEO-01", "MATH-GEO-03", "MATH-GEO-04"]
+        }
+      ]
+    },
+    {
+      "id": "reading_writing",
+      "name": "Reading and Writing",
+      "goal": "Build clean sentences first, then read for the point, then use words and evidence precisely.",
+      "units": [
+        {
+          "id": "RW1",
+          "title": "Sentences that work",
+          "summary": "Clauses and word jobs, then punctuation, grammar and the transitions that join ideas.",
+          "basics": ["BASICS-RW_basics-01", "BASICS-RW_basics-02"],
+          "skills": ["RW-SEC-01", "RW-SEC-02", "RW-EOI-01"]
+        },
+        {
+          "id": "RW2",
+          "title": "Read for the point",
+          "summary": "Find the claim and its support, see how a text is built, then infer what it implies.",
+          "basics": ["BASICS-RW_basics-03"],
+          "skills": ["RW-IAI-01", "RW-CAS-02", "RW-IAI-04"]
+        },
+        {
+          "id": "RW3",
+          "title": "Words and evidence",
+          "summary": "Pin down word meanings, back a claim with text or data, compare two texts and write to a goal.",
+          "basics": ["BASICS-RW_basics-04"],
+          "skills": ["RW-CAS-01", "RW-IAI-02", "RW-IAI-03", "RW-CAS-03", "RW-EOI-02"]
+        }
+      ]
+    },
+    {
+      "id": "test_day",
+      "name": "Test-day skills",
+      "goal": "Answer methods that save marks, then everything for the week and the day of the test.",
+      "units": [
+        {
+          "id": "T1",
+          "title": "Answer smart",
+          "summary": "Typed answers, the calculator, backsolving and the safe-answer routines.",
+          "basics": ["STRAT_intro-01", "STRAT_intro-02", "STRAT_intro-03", "STRAT_intro-04", "STRAT_intro-05"],
+          "skills": []
+        },
+        {
+          "id": "T2",
+          "title": "Ready for the day",
+          "summary": "The last week, what to bring, the day itself and what to do if something goes wrong.",
+          "basics": ["TESTDAY_intro-04", "TESTDAY_intro-01", "TESTDAY_intro-02", "TESTDAY_intro-03"],
+          "skills": []
+        }
+      ]
+    }
+  ]
+}

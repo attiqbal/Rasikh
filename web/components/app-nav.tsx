@@ -52,7 +52,7 @@ export function AppHeader() {
   const active = tabFor(path);
   return (
     <header className="sticky top-0 z-30 bg-background/90 px-3 pb-2 pt-3 backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-2 rounded-full bg-[#232323] px-2 text-[#fdf9f0]">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 rounded-full bg-[#232323] px-2 text-[#fdf9f0]">
         <a href={studentHref(student, "", "/app")} className="flex items-center gap-2 font-display text-lg" aria-label="Examutor, Today">
           <Logo wordmark="sm" />
         </a>
@@ -264,6 +264,19 @@ export function PageTitle({ eyebrow, title, children }: { eyebrow?: string; titl
       {eyebrow && <p className="eyebrow text-muted-foreground">{eyebrow}</p>}
       <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">{title}</h1>
       {children && <p className="text-muted-foreground">{children}</p>}
+    </div>
+  );
+}
+
+/** Pages that carry the learning-path tracker get a wider column on laptops for the sidebar. */
+const WIDE = /^\/app\/s\/[^/]+\/(lessons|watch|skills|practice)(\/|$)/;
+
+export function AppMain({ children }: { children: React.ReactNode }) {
+  const path = usePathname();
+  const wide = WIDE.test(path);
+  return (
+    <div className={`mx-auto min-h-dvh px-4 pb-28 pt-4 sm:px-6 md:pb-16 ${wide ? "max-w-3xl lg:max-w-6xl" : "max-w-3xl"}`}>
+      {children}
     </div>
   );
 }

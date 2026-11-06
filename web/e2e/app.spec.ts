@@ -178,8 +178,10 @@ test("finish a lesson and ask the tutor a question", async ({ page }) => {
   await page.goto(`${student}/lessons`);
   await expect(page.getByRole("heading", { name: "Learn" })).toBeVisible();
   await accessible(page, "lesson list");
-  await page.getByRole("link", { name: /Linear equations in one variable/ }).click();
-  await expect(page.getByText(/\d+ of \d+/).first()).toBeVisible();
+  // Units are collapsed except the next one, so open the lesson by its address, as a link would.
+  await page.goto(`${student}/lessons/LESSON-MATH-ALG-01`);
+  // The lesson's own step counter (the path tracker above it also shows "x of y" while collapsed).
+  await expect(page.getByText(/Linear equations in one variable · \d+ of \d+/)).toBeVisible();
   await accessible(page, "lesson");
   await page.getByRole("button", { name: "Ask tutor" }).click();
   await page.getByLabel("Your question about this lesson").fill("Why do both sides change?");
@@ -193,7 +195,8 @@ test("finish a lesson and ask the tutor a question", async ({ page }) => {
   for (let i = 0; i < 40 && !(await page.getByText("Lesson done").count()); i++) {
     if (await reveal.count()) await reveal.first().click();
     else if (await page.getByRole("button", { name: "Check answer" }).count()) await answerQuestion(page);
-    else if (await cont.count()) await cont.click();
+    // A new block can replace the one just finished between the check and the click; try again.
+    else if (await cont.count()) await cont.first().click({ timeout: 2000 }).catch(() => undefined);
     else await page.waitForTimeout(150);
   }
   await expect(page.getByText("Lesson done")).toBeVisible();
@@ -210,11 +213,11 @@ test("flashcards page", async ({ page }) => {
 test("a lesson's videos show as coming and start their practice set", async ({ page }) => {
   const student = await openStudent(page);
   await page.goto(`${student}/lessons/LESSON-MATH-ALG-01#videos`);
-  await expect(page.getByRole("tab", { name: "Videos (4)" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("tab", { name: /Videos \(\d+\)/ })).toHaveAttribute("aria-selected", "true");
   await expect(page.getByText("Video coming").first()).toBeVisible();
+  await expect(page.getByText("Check you understood the idea")).toBeVisible();
   await accessible(page, "lesson videos");
-  // ALG-01 has two concept videos, each with this practice button.
-  await page.getByRole("button", { name: /Check you understood the idea: 5 questions/ }).first().click();
+  await page.getByRole("button", { name: "Start practice" }).click();
   await page.waitForURL("**/app/practice/**");
   await expect(page.getByText("Question 1 of 5")).toBeVisible();
 });

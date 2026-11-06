@@ -40,7 +40,16 @@ export type CatalogueExam = {
   score_label: string;
   disclaimer: string;
 };
+export type PathVideo = { label: string; title: string; seconds: number };
+export type PathUnit = { id: string; title: string; summary: string; basics: PathVideo[]; skills: string[] };
+export type PathSubject = { id: "math" | "reading_writing" | "test_day"; name: string; goal: string; units: PathUnit[] };
+export type LearningPath = {
+  version: string;
+  start: { title: string; summary: string; videos: PathVideo[] };
+  subjects: PathSubject[];
+};
 export type Catalogue = {
+  path: LearningPath;
   exams: CatalogueExam[];
   sections: CatalogueSection[];
   orientation: { title: string; seconds: number }[];
@@ -83,3 +92,6 @@ export const skillOrder: string[] = catalogue.sections.flatMap((s) => s.domains.
 export function lessonHref(studentId: string, skillId: string): string {
   return `/app/s/${studentId}/lessons/LESSON-${skillId}`;
 }
+
+/** The order Examutor teaches in: subjects, then units, foundations first (content/sat/learning_path.json). */
+export const learningPath: LearningPath = catalogue.path;

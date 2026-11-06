@@ -7,7 +7,9 @@ import { Choices, QuestionBody, SprInput } from "@/components/question-view";
 import { Bar } from "@/components/progress";
 import { LessonAsk } from "@/components/lesson-ask";
 import { Button, Card, ErrorNote } from "@/components/ui";
-import { VideoCard } from "@/components/video";
+import { VideoStage } from "@/components/video";
+import { LearnFrame, useLearnData } from "@/components/learn-tracker";
+import { stepAfter } from "@/lib/learning-path";
 import { Crumbs } from "@/components/app-nav";
 import { skillInfo, skillOrder } from "@/lib/catalogue";
 
@@ -26,9 +28,13 @@ export default function LessonPlayer({ params }: { params: Promise<{ id: string;
   // "read" steps through the lesson; "watch" shows the skill's videos and their practice sets.
   const [view, setView] = useState<"read" | "watch">("read");
   const [starting, setStarting] = useState(false);
+  const [videoLabel, setVideoLabel] = useState<string | null>(null);
+  const path = useLearnData(id);
 
   useEffect(() => {
-    if (window.location.hash.startsWith("#video")) setView("watch");
+    const h = window.location.hash;
+    if (h.startsWith("#video")) setView("watch");
+    if (h.startsWith("#video-")) setVideoLabel(h.slice("#video-".length));
   }, []);
 
   useEffect(() => {
@@ -88,14 +94,47 @@ export default function LessonPlayer({ params }: { params: Promise<{ id: string;
       ))}
     </div>
   );
+  const frame = (body: React.ReactNode) => (
+    <LearnFrame studentId={id} current={lesson.skill_id} view={path.view}>{body}</LearnFrame>
+  );
   if (view === "watch") {
-    return (
+    const first = lesson.videos.find((v) => !v.watched) ?? lesson.videos[0];
+    const current = lesson.videos.some((v) => v.label === videoLabel) ? videoLabel! : first?.label;
+    const after = stepAfter(path.view, lesson.skill_id);
+    return frame(
       <div className="flex flex-col gap-5">
         <Crumbs trail={[{ label: "Learn", href: `/app/s/${id}/lessons` }, { label: lesson.title }]} />
         {tabs}
         <ErrorNote message={error} />
         {lesson.videos.length === 0 && <p>No videos for this skill yet.</p>}
-        {lesson.videos.map((v) => <VideoCard key={v.label} video={v} studentId={id} />)}
+        {current && (
+          <VideoStage
+            studentId={id}
+            playlist={lesson.videos}
+            current={current}
+            heading="Videos in this lesson"
+            onSelect={(l) => {
+              setVideoLabel(l);
+              window.history.replaceState(null, "", `#video-${l}`);
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+            onWatched={(v) => setLesson({ ...lesson, videos: lesson.videos.map((x) => (x.label === v.label ? v : x)) })}
+            after={
+              <Card className="flex flex-col gap-3">
+                <p className="eyebrow text-primary">That is every video in this lesson</p>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {!lesson.completed && <Button variant="ghost" onClick={() => setView("read")}>Read the lesson</Button>}
+                  <Button onClick={practiseSkill} disabled={starting}>{starting ? "Starting…" : "Practise 10 questions"}</Button>
+                  {after && (
+                    <a href={after.href} className="inline-flex min-h-11 items-center justify-center rounded-full border-2 border-hairline px-5 font-semibold hover:border-primary sm:col-span-2">
+                      Up next: {after.title}
+                    </a>
+                  )}
+                </div>
+              </Card>
+            }
+          />
+        )}
         <Card className="flex flex-col gap-3">
           <h2 className="font-display text-2xl leading-[0.95]">More practice</h2>
           <p className="text-sm text-muted-foreground">
@@ -104,11 +143,11 @@ export default function LessonPlayer({ params }: { params: Promise<{ id: string;
           <Button onClick={practiseSkill} disabled={starting}>{starting ? "Starting…" : "Practise 10 questions"}</Button>
         </Card>
         <Related id={id} skillId={lesson.skill_id} />
-      </div>
+      </div>,
     );
   }
   if (lesson.completed && last) {
-    return (
+    return frame(
       <div className="flex flex-col items-center gap-5 text-center">
         <CheckCircle2 aria-hidden className="size-16 animate-pop text-success" />
         <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">Lesson done</h1>
@@ -118,13 +157,22 @@ export default function LessonPlayer({ params }: { params: Promise<{ id: string;
         {lesson.videos.length > 0 && (
           <Button variant="ghost" onClick={() => setView("watch")}>Videos and practice sets</Button>
         )}
+        {(() => {
+          const after = stepAfter(path.view, lesson.skill_id);
+          return after ? (
+            <a href={after.href} className="w-full rounded-[var(--radius-lg)] bg-card px-5 py-4 text-left ring-2 ring-primary">
+              <span className="eyebrow block text-primary">Up next in your path</span>
+              <span className="block font-display text-2xl text-heading">{after.title}</span>
+            </a>
+          ) : null;
+        })()}
         <div className="w-full text-left"><Related id={id} skillId={lesson.skill_id} /></div>
         <a href={`/app/s/${id}/lessons`} className="font-semibold text-primary underline">All lessons</a>
-      </div>
+      </div>,
     );
   }
   const block = lesson.blocks[index];
-  return (
+  return frame(
     <div className="flex flex-col gap-5">
       <Crumbs trail={[{ label: "Learn", href: `/app/s/${id}/lessons` }, { label: lesson.title }]} />
       {tabs}
@@ -155,7 +203,7 @@ export default function LessonPlayer({ params }: { params: Promise<{ id: string;
           {last ? "Finish lesson" : "Continue"}
         </Button>
       </div>
-    </div>
+    </div>,
   );
 }
 

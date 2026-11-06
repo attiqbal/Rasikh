@@ -5,6 +5,7 @@ import { ApiError, get, newKey, post, type PracticeSet, type SkillLevel, type Sk
 import { Ring } from "@/components/progress";
 import { Card, ErrorNote } from "@/components/ui";
 import { PageTitle } from "@/components/app-nav";
+import { LearnFrame, useLearnData } from "@/components/learn-tracker";
 
 const LEVELS: Record<SkillLevel, { label: string; fill: number; stroke: string }> = {
   not_started: { label: "Not started", fill: 0, stroke: "stroke-muted" },
@@ -20,6 +21,7 @@ export default function Skills({ params }: { params: Promise<{ id: string }> }) 
   const [map, setMap] = useState<SkillMap | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
+  const path = useLearnData(id);
 
   useEffect(() => {
     get<SkillMap>(`/students/${id}/skills`)
@@ -42,9 +44,9 @@ export default function Skills({ params }: { params: Promise<{ id: string }> }) 
   if (error && !map) return <ErrorNote message={error} />;
   if (!map) return <p>Loading…</p>;
   const focus = map.skills.find((s) => s.skill_id === map.focus);
-  const sections = ["reading_writing", "math"] as const;
-  const names = { reading_writing: "Reading and Writing", math: "Math" };
+  const bySkill = new Map(map.skills.map((x) => [x.skill_id, x]));
   return (
+    <LearnFrame studentId={id} view={path.view}>
     <div className="flex flex-col gap-6">
       <PageTitle eyebrow="Practice" title="Skill map" />
       <ErrorNote message={error} />
@@ -63,37 +65,47 @@ export default function Skills({ params }: { params: Promise<{ id: string }> }) 
         Based on your last 10 answers in each skill, from practice and finished mocks. A study aid,
         not a score.
       </p>
-      {sections.map((sec) => (
-        <section key={sec} aria-label={names[sec]} className="flex flex-col gap-3">
-          <h2 className="font-display text-2xl font-light">{names[sec]}</h2>
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {map.skills.filter((s) => s.section === sec).map((s) => {
-              const lv = LEVELS[s.level];
-              return (
-                <li key={s.skill_id} className="flex flex-col gap-1">
-                  <button
-                    onClick={() => practise(s)}
-                    disabled={busy !== null}
-                    aria-label={`${s.name}: ${lv.label}. Practise this skill.`}
-                    className="flex w-full flex-1 flex-col items-center gap-2 rounded-lg border border-border bg-card p-3 text-center"
-                  >
-                    <Ring value={lv.fill} max={3} size={64} thickness={6} stroke={lv.stroke}>
-                      <span className="text-xs font-semibold tabular-nums">{s.answered}</span>
-                    </Ring>
-                    <span className="text-sm font-semibold leading-tight">{s.name}</span>
-                    <span className="text-xs text-muted-foreground">{lv.label} · {s.questions} questions</span>
-                  </button>
-                  {s.lesson_id && (
-                    <a href={`/app/s/${id}/lessons/${s.lesson_id}`} className="block min-h-6 text-center text-xs font-semibold text-primary underline">
-                      Lesson{s.videos ? ` + ${s.videos} videos` : ""}
-                    </a>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
+      {path.view.subjects.filter((sub) => sub.units.some((u) => u.steps.some((st) => st.kind === "lesson"))).map((sub) => (
+        <section key={sub.id} aria-label={sub.name} className="flex flex-col gap-4">
+          <h2 className="font-display text-3xl">{sub.name}</h2>
+          {sub.units.map((u, ui) => {
+            const rows = u.steps.flatMap((st) => (st.kind === "lesson" && bySkill.get(st.skillId) ? [bySkill.get(st.skillId)!] : []));
+            if (!rows.length) return null;
+            return (
+              <div key={u.id} className="flex flex-col gap-2">
+                <p className="eyebrow text-muted-foreground">Unit {ui + 1} · {u.title}</p>
+                <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                  {rows.map((s) => {
+                    const lv = LEVELS[s.level];
+                    return (
+                      <li key={s.skill_id} className="flex flex-col gap-1">
+                        <button
+                          onClick={() => practise(s)}
+                          disabled={busy !== null}
+                          aria-label={`${s.name}: ${lv.label}. Practise this skill.`}
+                          className="flex w-full flex-1 flex-col items-center gap-2 rounded-lg border border-border bg-card p-3 text-center"
+                        >
+                          <Ring value={lv.fill} max={3} size={64} thickness={6} stroke={lv.stroke}>
+                            <span className="text-xs font-semibold tabular-nums">{s.answered}</span>
+                          </Ring>
+                          <span className="text-sm font-semibold leading-tight">{s.name}</span>
+                          <span className="text-xs text-muted-foreground">{lv.label} · {s.questions} questions</span>
+                        </button>
+                        {s.lesson_id && (
+                          <a href={`/app/s/${id}/lessons/${s.lesson_id}`} className="block min-h-6 text-center text-xs font-semibold text-primary underline">
+                            Lesson{s.videos ? ` + ${s.videos} videos` : ""}
+                          </a>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            );
+          })}
         </section>
       ))}
     </div>
+    </LearnFrame>
   );
 }

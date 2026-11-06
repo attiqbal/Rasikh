@@ -9,7 +9,7 @@ import { Bar, Ring } from "@/components/progress";
 import { TutorPanel } from "@/components/tutor-panel";
 import { SafetyCard } from "@/components/traps";
 import { Button, Card, ErrorNote } from "@/components/ui";
-import { skillName } from "@/lib/catalogue";
+import { learningPath, skillName } from "@/lib/catalogue";
 import { useCurrentStudent } from "@/lib/current-student";
 
 type Summary = {
@@ -135,13 +135,27 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
 
   const q = item.question;
   const answeredCount = set.items.filter((i) => i.answered).length;
+  const correctCount = set.items.filter((i) => i.correct).length;
+  const frontier = set.items.findIndex((i) => !i.answered);
+  const go = (i: number) => {
+    setIndex(i);
+    setDraft("");
+    setConfidence(null);
+    setRevealed(1);
+    setShownAt(Date.now());
+  };
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex flex-col gap-2">
-        <p className="text-sm font-medium text-muted-foreground" aria-live="polite">
-          Question {index + 1} of {set.items.length}
+      <div className="flex flex-col gap-3 rounded-[var(--radius-lg)] bg-card p-4">
+        <div className="flex items-baseline justify-between gap-3">
+          <p className="eyebrow text-primary">{setTitle(set)}</p>
+          <p className="text-xs tabular-nums text-muted-foreground">{correctCount} correct of {answeredCount} answered</p>
+        </div>
+        <p className="font-display text-2xl text-heading" aria-live="polite">
+          Question {index + 1} <span className="text-muted-foreground">of {set.items.length}</span>
         </p>
         <Bar value={answeredCount} max={set.items.length} label="Questions answered" />
+        <QuestionNav items={set.items} index={index} frontier={frontier} onGo={go} />
       </div>
       {q.unreviewed && (
         <p className="rounded-sm bg-accent px-3 py-2 text-sm font-medium text-accent-foreground">
@@ -203,7 +217,9 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
       )}
       <TutorPanel key={`${item.position}-${item.answered}`} setId={id} position={item.position} answered={item.answered} />
       <div className="sticky bottom-[4.75rem] z-10 -mx-4 bg-background/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6">
-        {item.answered ? (
+        {item.answered && frontier > index + 1 ? (
+          <Button className="w-full" onClick={() => go(frontier)}>Back to question {frontier + 1}</Button>
+        ) : item.answered ? (
           <Button className="w-full" onClick={next}>{last ? "Finish" : "Next question"}</Button>
         ) : (
           <Button className="w-full" onClick={check} disabled={!draft || busy}>
@@ -215,6 +231,54 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
         </p>
       </div>
     </div>
+  );
+}
+
+/** What this set is, from the selection the server stored when it was made. */
+function setTitle(set: PracticeSet): string {
+  const sel = set.selection ?? {};
+  if (typeof sel.unit_id === "string") {
+    const unit = learningPath.subjects.flatMap((s) => s.units).find((u) => u.id === sel.unit_id);
+    return unit ? `Unit check · ${unit.title}` : "Unit check";
+  }
+  if (typeof sel.exercise_id === "string") return `Video practice · ${typeof sel.skill_id === "string" ? skillName(sel.skill_id) : ""}`;
+  if (typeof sel.daily === "string") return "Daily set";
+  if (typeof sel.skill_id === "string") return skillName(sel.skill_id);
+  if (sel.section === "math") return "Math practice";
+  if (sel.section === "reading_writing") return "Reading and Writing practice";
+  return "Mixed practice";
+}
+
+/**
+ * One dot per question: green if right, red if missed, outlined for the current one. Answered
+ * questions can be opened again to re-read the explanation; the next open question is reachable;
+ * later ones unlock in order (the first answer to each question is final).
+ */
+function QuestionNav({ items, index, frontier, onGo }: { items: PracticeItem[]; index: number; frontier: number; onGo: (i: number) => void }) {
+  return (
+    <nav aria-label="Questions in this set">
+      <ol className="flex flex-wrap gap-1.5">
+        {items.map((it, i) => {
+          const open = it.answered || i === frontier;
+          const state = it.answered ? (it.correct ? "correct" : "missed") : i === frontier ? "next" : "locked";
+          return (
+            <li key={it.position}>
+              <button
+                onClick={() => onGo(i)}
+                disabled={!open}
+                aria-current={i === index ? "step" : undefined}
+                aria-label={`Question ${i + 1}: ${{ correct: "correct", missed: "missed", next: "not answered yet", locked: "locked" }[state]}`}
+                className={`grid size-9 place-items-center rounded-full text-xs font-bold tabular-nums transition-transform ${
+                  state === "correct" ? "bg-success text-background" : state === "missed" ? "bg-danger text-background" : state === "next" ? "border-2 border-primary text-heading" : "bg-muted text-muted-foreground"
+                } ${i === index ? "scale-110 ring-2 ring-heading ring-offset-2 ring-offset-card" : ""} disabled:cursor-not-allowed`}
+              >
+                {i + 1}
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
   );
 }
 
@@ -295,6 +359,7 @@ function Done({ summary }: { summary: Summary; studentSet: PracticeSet }) {
         </a>
         {area && (
           <div className="flex flex-wrap justify-center gap-x-5 gap-y-1">
+            <a href={`${area}/lessons`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">Your learning path</a>
             <a href={`${area}/cards`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">Review flashcards</a>
             <a href={`${area}/skills`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">Skill map</a>
             <a href={area} className="inline-flex min-h-11 items-center font-semibold text-primary underline">Today</a>
