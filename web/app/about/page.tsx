@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { ClosingCta, PageHero, SecondaryButton, SectionTitle, SitePage } from "@/components/marketing";
 
 export const metadata: Metadata = {
-  title: "About",
-  alternates: { canonical: "/about" },
+  title: "About: Examutor",
   description: "Examutor is made for the student who knew it, got it wrong anyway, and wants to know why.",
 };
 

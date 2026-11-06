@@ -6,8 +6,7 @@ import { ClosingCta, SitePage } from "@/components/marketing";
 import { loadPackages, usd } from "@/lib/packages";
 
 export const metadata: Metadata = {
-  title: "Packages and prices",
-  alternates: { canonical: "/packages" },
+  title: "Packages and prices: Examutor",
   description: "Start free. Sprint, Prep and Mastery study plans are one payment, never a subscription.",
 };
 

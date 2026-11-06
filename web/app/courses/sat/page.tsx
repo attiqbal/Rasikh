@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
 import { BookOpen, Calculator, Clock, Layers, PlayCircle, Route } from "lucide-react";
 import { catalogue } from "@/lib/catalogue";
-import { JsonLd } from "@/components/json-ld";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { ClosingCta, PageHero, PrimaryButton, SecondaryButton, SectionTitle, SitePage } from "@/components/marketing";
 
 export const metadata: Metadata = {
-  title: "Digital SAT course",
-  alternates: { canonical: "/courses/sat" },
+  title: "Digital SAT course: Examutor",
   description: "Every Digital SAT skill with a lesson, short videos, practice questions and timed mock exams.",
 };
 
@@ -19,19 +16,6 @@ export default function SatCourse() {
   const total = sections.reduce((n, s) => n + s.minutes, 0);
   return (
     <SitePage current="/courses">
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Course",
-          name: "Digital SAT preparation",
-          description: `${totals.skills} skills, each with a lesson, short videos and practice questions, plus timed mock exams. Independent practice; not affiliated with or endorsed by the College Board.`,
-          url: `${SITE_URL}/courses/sat`,
-          provider: { "@type": "EducationalOrganization", name: SITE_NAME, url: SITE_URL },
-          isAccessibleForFree: true,
-          inLanguage: "en",
-          educationalLevel: "High school",
-        }}
-      />
       <PageHero eyebrow="Course · Available now" title={<>Digital <span className="text-pulse">SAT</span></>}>
         <p>
           The whole test, skill by skill. {totals.skills} skills, each with a step-by-step lesson, short animated

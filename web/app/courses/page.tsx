@@ -4,8 +4,7 @@ import { catalogue, courseHref, exams } from "@/lib/catalogue";
 import { ClosingCta, PageHero, SectionTitle, SitePage } from "@/components/marketing";
 
 export const metadata: Metadata = {
-  title: "Courses",
-  alternates: { canonical: "/courses" },
+  title: "Courses: Examutor",
   description: "Exam courses with practice tests, mock exams, lessons, videos, a tutor and a study plan.",
 };
 
