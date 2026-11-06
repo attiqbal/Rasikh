@@ -206,12 +206,14 @@ test("finish a lesson and ask the tutor a question", async ({ page }) => {
   // The lesson's own step counter (the path tracker above it also shows "x of y" while collapsed).
   await expect(page.getByText(/Linear equations in one variable · \d+ of \d+/)).toBeVisible();
   await accessible(page, "lesson");
-  await page.getByRole("button", { name: "Ask tutor" }).click();
+  // The tutor chat floats on every page and asks about the lesson in view.
+  await page.getByRole("button", { name: "Tutor chat" }).click();
   await page.getByLabel("Your question about this lesson").fill("Why do both sides change?");
   await page.getByRole("button", { name: "Ask", exact: true }).click();
   // No AI is configured in CI, so the built-in tutor answers from the lesson notes.
   await expect(page.getByText(/says about that:|does not mention that directly|does not cover that yet/)).toBeVisible();
   await accessible(page, "lesson ask");
+  await page.getByRole("button", { name: "Close the tutor" }).click();
 
   const cont = page.getByRole("button", { name: /Continue|Finish lesson/, disabled: false });
   const reveal = page.getByRole("button", { name: /Show (first|next) step/ });

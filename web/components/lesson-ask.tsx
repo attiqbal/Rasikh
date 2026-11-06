@@ -16,6 +16,7 @@ export function LessonAsk({
   available,
   reason,
   ai,
+  startOpen = false,
 }: {
   studentId: string;
   lessonId: string;
@@ -23,8 +24,9 @@ export function LessonAsk({
   available: boolean;
   reason: string | null;
   ai: boolean;
+  startOpen?: boolean;
 }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(startOpen);
   const [turns, setTurns] = useState<{ q: string; a: string; stored: boolean }[]>([]);
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
@@ -65,8 +67,8 @@ export function LessonAsk({
     );
   }
   return (
-    <section aria-label="Ask the tutor" className="flex flex-col gap-3 rounded-md border border-border p-4">
-      <h2 className="font-semibold">Ask about this lesson</h2>
+    <section aria-label="Ask the tutor" className={startOpen ? "flex flex-col gap-3" : "flex flex-col gap-3 rounded-md border border-border p-4"}>
+      {!startOpen && <h2 className="font-semibold">Ask about this lesson</h2>}
       {turns.map((t, i) => (
         <div key={i} className="flex flex-col gap-1">
           <p className="text-sm text-muted-foreground">You: {t.q}</p>

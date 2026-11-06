@@ -5,9 +5,9 @@ import { CheckCircle2, XCircle } from "lucide-react";
 import { ApiError, get, newKey, post, put, type Lesson, type LessonBlock, type PracticeItem, type PracticeSet } from "@/lib/api";
 import { Choices, QuestionBody, SprInput } from "@/components/question-view";
 import { Bar } from "@/components/progress";
-import { LessonAsk } from "@/components/lesson-ask";
 import { Button, Card, ErrorNote } from "@/components/ui";
 import { VideoStage } from "@/components/video";
+import { useTutorPage } from "@/components/tutor-dock";
 import { LearnFrame, useLearnData } from "@/components/learn-tracker";
 import { stepAfter } from "@/lib/learning-path";
 import { Crumbs } from "@/components/app-nav";
@@ -23,6 +23,7 @@ export default function LessonPlayer({ params }: { params: Promise<{ id: string;
   const { id, lessonId } = use(params);
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [index, setIndex] = useState(0);
+  useTutorPage({ studentId: id, lessonId, block: lesson ? Math.min(index, Math.max(lesson.blocks.length - 1, 0)) : 0 });
   const [ready, setReady] = useState(true);
   const [error, setError] = useState<string | null>(null);
   // "read" steps through the lesson; "watch" shows the skill's videos and their practice sets.
@@ -189,15 +190,6 @@ export default function LessonPlayer({ params }: { params: Promise<{ id: string;
       )}
       <ErrorNote message={error} />
       <BlockView key={`${lesson.lesson_id}-${index}`} block={block} skillId={lesson.skill_id} studentId={id} onReady={setReady} />
-      <LessonAsk
-        key={`ask-${index}`}
-        studentId={id}
-        lessonId={lessonId}
-        block={index}
-        available={lesson.ask.available}
-        reason={lesson.ask.reason}
-        ai={lesson.ask.ai ?? false}
-      />
       <div className="sticky bottom-[4.75rem] z-10 md:bottom-0 -mx-4 bg-background/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6">
         <Button className="w-full" onClick={advance} disabled={!ready}>
           {last ? "Finish lesson" : "Continue"}

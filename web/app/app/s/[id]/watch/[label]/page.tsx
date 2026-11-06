@@ -6,6 +6,7 @@ import type { Video } from "@/lib/api";
 import { findStep, stepAfter } from "@/lib/learning-path";
 import { LearnFrame, useLearnData } from "@/components/learn-tracker";
 import { VideoStage } from "@/components/video";
+import { useTutorPage } from "@/components/tutor-dock";
 import { Crumbs } from "@/components/app-nav";
 import { ErrorNote } from "@/components/ui";
 
@@ -36,6 +37,8 @@ export default function Watch({ params }: { params: Promise<{ id: string; label:
     if (!v) return [];
     return [...all.values()].filter((x) => x.group === v.group && !x.skill_id);
   }, [place, all, current]);
+  const askLesson = place?.unit.steps.find((s) => s.kind === "lesson");
+  useTutorPage(askLesson && askLesson.kind === "lesson" ? { studentId: id, lessonId: askLesson.lessonId } : null);
   const heading = place ? place.unit.title : GROUP_NAME[all.get(current)?.group ?? ""] ?? "Videos";
 
   useEffect(() => {
