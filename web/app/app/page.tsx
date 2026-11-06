@@ -14,8 +14,9 @@ import { StudentCard } from "@/components/family";
 export default function Dashboard() {
   const { me, reload } = useMe();
   const parent = me.account_type === "parent";
-  const own = me.students.find((s) => s.is_self);
-  const children = me.students.filter((s) => !s.is_self);
+  const invitedChild = me.role === "student"; // a child signed in with their own login
+  const own = me.students.find((s) => s.is_self || s.signs_in_here);
+  const children = me.students.filter((s) => s !== own);
   const [adding, setAdding] = useState(parent && me.students.length === 0);
 
   return (
@@ -28,20 +29,22 @@ export default function Dashboard() {
       {[...(parent ? children : []), ...(own ? [own] : []), ...(parent ? [] : children)].map((s) => (
         <StudentCard key={s.id} student={s} onChange={reload} />
       ))}
-      {adding ? (
+      {invitedChild ? null : adding ? (
         <AddChild onDone={async () => { setAdding(false); await reload(); }} />
       ) : (
         <Button variant="ghost" onClick={() => setAdding(true)}>
           {children.length ? "Add another child" : "Add a child"}
         </Button>
       )}
-      {!own && <StudyYourself onDone={reload} />}
+      {!own && !invitedChild && <StudyYourself onDone={reload} />}
     </div>
   );
 }
 
 function AddChild({ onDone }: { onDone: () => Promise<void> }) {
   const [nickname, setNickname] = useState("");
+  const [email, setEmail] = useState("");
+  const [birth, setBirth] = useState("");
   const [band, setBand] = useState("16-17");
   const [timing, setTiming] = useState("standard");
   const [error, setError] = useState<string | null>(null);
@@ -51,7 +54,18 @@ function AddChild({ onDone }: { onDone: () => Promise<void> }) {
     e.preventDefault();
     setError(null);
     try {
-      await post("/students", { nickname, age_band: band, timing_profile: timing, exam: "sat" }, key);
+      await post(
+        "/students",
+        {
+          nickname,
+          age_band: band,
+          timing_profile: timing,
+          exam: "sat",
+          ...(email.trim() ? { email: email.trim() } : {}),
+          ...(birth ? { birth_date: birth } : {}),
+        },
+        key,
+      );
       await onDone();
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Could not add the child.");
@@ -62,11 +76,25 @@ function AddChild({ onDone }: { onDone: () => Promise<void> }) {
       <form onSubmit={submit} className="flex flex-col gap-4">
         <h2 className="font-display text-2xl leading-[0.95]">Add a child</h2>
         <p className="text-sm text-muted-foreground">
-          We email you a link to confirm consent. We ask for an age range only, never a birth date. Children must be 13 or
-          older.
+          We email you a link to confirm consent. Children must be 13 or older. Add their email and, once you confirm, they
+          get their own sign-in (a password or Google) that opens their profile on your account.
         </p>
         <Field label="Nickname" required maxLength={40} value={nickname} onChange={(e) => setNickname(e.target.value)} />
-        <label className="block">
+        <Field
+          label="Their email (optional)"
+          type="email"
+          hint="Their own address, not yours. You can add it later."
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <Field
+          label="Date of birth (optional)"
+          type="date"
+          hint="We work out their age range and the month they turn 18, then forget the date."
+          value={birth}
+          onChange={(e) => setBirth(e.target.value)}
+        />
+        <label className={birth ? "hidden" : "block"}>
           <span className="mb-1 block text-sm font-medium">Age</span>
           <select className="min-h-11 w-full rounded-sm border border-border bg-background px-3 text-heading" value={band} onChange={(e) => setBand(e.target.value)}>
             <option value="13-15">13 to 15</option>

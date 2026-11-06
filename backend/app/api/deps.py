@@ -16,6 +16,7 @@ from app.core.email import EmailSender, build_email_sender
 from app.core.ratelimit import RateLimiter, build_rate_limiter, hashed
 from app.db import make_engine
 from app.modules.identity import security
+from app.modules.identity.google import GoogleClient, HttpGoogleClient
 from app.modules.identity.models import AuthSession, User
 from app.modules.identity.service import AuthError, IdentityService
 
@@ -53,6 +54,13 @@ def get_identity(
     settings: Settings = Depends(get_settings),
 ) -> IdentityService:
     return IdentityService(db, mailer, settings)
+
+
+def get_google(settings: Settings = Depends(get_settings)) -> GoogleClient | None:
+    """None when Sign in with Google is not set up (no client id)."""
+    if not settings.google_client_id:
+        return None
+    return HttpGoogleClient(settings.google_client_id, settings.google_client_secret)
 
 
 def check_origin(request: Request, settings: Settings = Depends(get_settings)) -> None:

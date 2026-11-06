@@ -20,6 +20,7 @@ from sqlalchemy import (
     Identity,
     Index,
     String,
+    UniqueConstraint,
     Uuid,
     func,
 )
@@ -82,6 +83,9 @@ class StudentProfile(Base):
     timing_scope: Mapped[str] = mapped_column(String(8), default="all", server_default="all")
     target_score: Mapped[int | None] = mapped_column()
     test_date: Mapped[date | None] = mapped_column(Date)
+    # The child's own email while a parent's invite to sign in is open. Cleared once the child
+    # accepts (their login account holds the email from then on) or the parent withdraws it.
+    invite_email: Mapped[str | None] = mapped_column(String(320))
     created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
@@ -122,7 +126,8 @@ class EmailToken(Base):
     __tablename__ = "identity_email_tokens"
     __table_args__ = (
         CheckConstraint(
-            "purpose in ('verify_email','reset_password','guardian_consent')", name="purpose"
+            "purpose in ('verify_email','reset_password','guardian_consent','child_invite')",
+            name="purpose",
         ),
     )
 
@@ -171,3 +176,41 @@ class ConsentRecord(Base):
     method: Mapped[str] = mapped_column(String(16))
     detail: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
     recorded_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
+
+
+class ExternalLogin(Base):
+    """A Google account linked to a user. `subject` is Google's stable id for the account."""
+
+    __tablename__ = "identity_external_logins"
+    __table_args__ = (
+        CheckConstraint("provider in ('google')", name="provider"),
+        UniqueConstraint("provider", "subject", name="uq_identity_external_logins_subject"),
+    )
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("identity_users.id", ondelete="CASCADE"), index=True
+    )
+    provider: Mapped[str] = mapped_column(String(16))
+    subject: Mapped[str] = mapped_column(String(255))
+    created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
+
+
+class LoginState(Base):
+    """One "Continue with Google" round trip: the state we sent and what to do on return.
+    Single use, ten minutes. Only a hash of the state is stored."""
+
+    __tablename__ = "identity_login_states"
+    __table_args__ = (
+        CheckConstraint("intent in ('sign_in','sign_up','accept_invite')", name="intent"),
+    )
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    state_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    nonce: Mapped[str] = mapped_column(String(64))
+    code_verifier: Mapped[str] = mapped_column(String(128))
+    intent: Mapped[str] = mapped_column(String(16))
+    payload: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

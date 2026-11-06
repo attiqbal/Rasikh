@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ApiError, csrf, get, post, type Me } from "@/lib/api";
 import { homeFor } from "@/lib/current-student";
 import { Button, ErrorNote, Field, Shell } from "@/components/ui";
+import { GoogleButton } from "@/components/google-button";
 
 export default function SignIn() {
   const [email, setEmail] = useState("");
@@ -29,6 +30,7 @@ export default function SignIn() {
 
   return (
     <Shell title="Sign in">
+      <GoogleButton start={{ intent: "sign_in" }} />
       <form onSubmit={submit} className="flex flex-col gap-4">
         <Field label="Email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
         <Field label="Password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />

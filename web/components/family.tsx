@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { CalendarCheck, ChevronDown, Flame, Target } from "lucide-react";
-import { ApiError, get, put, type PlanState, type SkillMap, type Student } from "@/lib/api";
+import { api, ApiError, get, put, type ChildSignIn, type PlanState, type SkillMap, type Student } from "@/lib/api";
 import { examName, skillName } from "@/lib/catalogue";
 import { useProgress } from "@/components/streak";
-import { Card, ErrorNote } from "@/components/ui";
+import { Button, Card, ErrorNote, Field } from "@/components/ui";
 
 // One card per student on the family dashboard (/app): streak and this week, skills, the study
 // plan, a door into their area, and the parent's settings for that student. Everything comes
@@ -69,12 +69,21 @@ export function StudentCard({ student, onChange }: { student: Student; onChange:
               {student.is_self ? "Your settings" : `Settings for ${student.nickname}`}
               <ChevronDown aria-hidden className="size-5 transition-transform group-open:rotate-180" />
             </summary>
-            <TutorSetting student={student} onChange={onChange} />
+            {student.managed_by_me === false ? (
+              <p className="mt-2 text-sm text-muted-foreground">
+                Your parent or guardian manages your consents and the AI tutor setting.
+              </p>
+            ) : (
+              <TutorSetting student={student} onChange={onChange} />
+            )}
+            {student.sign_in && <SignInSetting student={student} signIn={student.sign_in} onChange={onChange} />}
           </details>
         </>
       ) : (
         <p className="text-sm text-muted-foreground">
           Open the link we emailed you to confirm consent. Until then nothing about {student.nickname} is saved.
+          {student.sign_in?.status === "after_consent" &&
+            ` Then we send ${student.nickname} a link at ${student.sign_in.email} to set up their own sign-in.`}
         </p>
       )}
     </Card>
@@ -202,6 +211,80 @@ function TutorSetting({ student, onChange }: { student: Student; onChange: () =>
         <input type="checkbox" className="size-5" checked={student.consents.ai_tutor} onChange={(e) => toggle(e.target.checked)} />
         <span>Allow the AI tutor{student.is_self ? "" : ` for ${student.nickname}`}</span>
       </label>
+      <ErrorNote message={error} />
+    </div>
+  );
+}
+
+/** The child's own sign-in: invite by email, resend, change the email, or end it. */
+function SignInSetting({ student, signIn, onChange }: { student: Student; signIn: ChildSignIn; onChange: () => Promise<void> }) {
+  const [email, setEmail] = useState(signIn.email ?? "");
+  const [editing, setEditing] = useState(signIn.status === "none");
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  async function run(action: () => Promise<unknown>) {
+    setBusy(true);
+    setError(null);
+    try {
+      await action();
+      setEditing(false);
+      await onChange();
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : "Could not change that.");
+    } finally {
+      setBusy(false);
+    }
+  }
+  const invite = () => run(() => put(`/students/${student.id}/sign-in`, { email }));
+  const remove = () => run(() => api("DELETE", `/students/${student.id}/sign-in`));
+  return (
+    <div className="mt-5 flex flex-col gap-2">
+      <h4 className="font-semibold text-heading">{student.nickname}&apos;s own sign-in</h4>
+      {signIn.status === "active" && (
+        <p className="text-sm text-muted-foreground">
+          {student.nickname} signs in with <strong>{signIn.email}</strong>. You still see their progress and choose their settings.
+        </p>
+      )}
+      {signIn.status === "invited" && (
+        <p className="text-sm text-muted-foreground">
+          We sent an invite to <strong>{signIn.email}</strong>. It works for 7 days.
+        </p>
+      )}
+      {signIn.status === "none" && (
+        <p className="text-sm text-muted-foreground">
+          Add {student.nickname}&apos;s email and we send them a link to set up their own sign-in, with a password or Google.
+        </p>
+      )}
+      {editing ? (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            void invite();
+          }}
+          className="flex flex-col gap-3"
+        >
+          <Field label={`${student.nickname}'s email`} type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+          <Button disabled={busy}>Send invite</Button>
+        </form>
+      ) : (
+        <div className="flex flex-wrap gap-4 text-sm">
+          {signIn.status === "invited" && (
+            <button onClick={invite} disabled={busy} className="font-semibold text-primary underline">
+              Send again
+            </button>
+          )}
+          {signIn.status !== "active" && (
+            <button onClick={() => setEditing(true)} className="font-semibold text-primary underline">
+              Change email
+            </button>
+          )}
+          {signIn.status !== "none" && (
+            <button onClick={remove} disabled={busy} className="font-semibold text-primary underline">
+              {signIn.status === "active" ? "End their sign-in" : "Cancel invite"}
+            </button>
+          )}
+        </div>
+      )}
       <ErrorNote message={error} />
     </div>
   );

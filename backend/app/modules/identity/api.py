@@ -18,6 +18,7 @@ from app.api.deps import (
     client_key,
     current_principal,
     get_db,
+    get_google,
     get_identity,
     get_limiter,
     limit,
@@ -26,20 +27,27 @@ from app.config import Settings, get_settings
 from app.core import idempotency
 from app.core.ratelimit import RateLimiter
 from app.modules.ai_gateway import tutor
+from app.modules.identity.google import GoogleClient
+from app.modules.identity.models import User
 from app.modules.identity.security import PasswordPolicyError
 from app.modules.identity.service import (
+    AskAParent,
     AuthError,
     EmailNotVerified,
     IdentityService,
     InvalidInput,
     InvalidToken,
+    IssuedSession,
     NotFound,
+    NotRegistered,
 )
 
 router = APIRouter(prefix="/api/v1", tags=["identity"], dependencies=[Depends(check_origin)])
 Identity = Annotated[IdentityService, Depends(get_identity)]
 Limiter = Annotated[RateLimiter, Depends(get_limiter)]
 Me = Annotated[Principal, Depends(current_principal)]
+Google = Annotated[GoogleClient | None, Depends(get_google)]
+Config = Annotated[Settings, Depends(get_settings)]
 
 
 class RegisterIn(BaseModel):
@@ -77,6 +85,34 @@ class StudentIn(BaseModel):
     timing_profile: str = "standard"
     exam: str = Field(default="sat", max_length=16)
     for_self: bool = False  # the account holder's own adult study profile
+    # Optional for a child: their own email (invited to sign in once consent is confirmed) and
+    # their birth date (turned into the age band and the month they turn 18, then dropped).
+    email: str | None = Field(default=None, max_length=320)
+    birth_date: date | None = None
+
+
+class ChildLoginIn(BaseModel):
+    email: str = Field(max_length=320)
+
+
+class AcceptInviteIn(TokenIn):
+    password: str = Field(max_length=512)
+    accepted_terms: bool = False
+
+
+class GoogleStartIn(BaseModel):
+    intent: Literal["sign_in", "sign_up", "accept_invite"]
+    account_type: Literal["parent", "learner"] = "parent"
+    accepted_terms: bool = False
+    is_adult: bool = False
+    nickname: str | None = Field(default=None, max_length=60)
+    exam: str = Field(default="sat", max_length=16)
+    token: str | None = Field(default=None, max_length=200)  # the invite, for accept_invite
+
+
+class GoogleFinishIn(BaseModel):
+    state: str = Field(min_length=10, max_length=200)
+    code: str = Field(min_length=1, max_length=2048)
 
 
 class EnrolIn(BaseModel):
@@ -88,7 +124,23 @@ class ConsentIn(BaseModel):
 
 
 def _bad(exc: Exception) -> HTTPException:
+    if isinstance(exc, AskAParent):
+        return HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY,
+                             {"error": exc.code, "message": str(exc)})
     return HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(exc))
+
+
+def _signed_in(response: Response, settings: Settings, issued: IssuedSession) -> dict[str, Any]:
+    response.set_cookie(
+        settings.session_cookie_name, issued.token, httponly=True, secure=settings.cookie_secure,
+        samesite="lax", max_age=settings.session_ttl_days * 86400, path="/",
+    )
+    user = {"id": str(issued.user.id), "role": issued.user.role}
+    return {"csrf_token": issued.csrf, "user": user}
+
+
+def _google_redirect(settings: Settings) -> str:
+    return f"{settings.public_base_url}/auth/google"
 
 
 @router.post("/auth/register", status_code=status.HTTP_202_ACCEPTED)
@@ -124,12 +176,79 @@ def login(body: LoginIn, request: Request, response: Response, identity: Identit
         raise HTTPException(403, "Confirm your email first. Check your inbox.") from exc
     except AuthError as exc:
         raise HTTPException(401, "Email or password is wrong.") from exc
-    response.set_cookie(
-        settings.session_cookie_name, issued.token, httponly=True, secure=settings.cookie_secure,
-        samesite="lax", max_age=settings.session_ttl_days * 86400, path="/",
-    )
-    user = {"id": str(issued.user.id), "role": issued.user.role}
-    return {"csrf_token": issued.csrf, "user": user}
+    return _signed_in(response, settings, issued)
+
+
+@router.get("/auth/google")
+def google_available(google: Google) -> dict[str, bool]:
+    """Whether to show the Continue with Google button."""
+    return {"enabled": google is not None}
+
+
+@router.post("/auth/google/start")
+def google_start(body: GoogleStartIn, request: Request, identity: Identity, google: Google,
+                 limiter: Limiter, settings: Config) -> dict[str, str]:
+    if google is None:
+        raise HTTPException(404, "Google sign-in is not set up.")
+    limit(request, limiter, "google-ip", client_key(request), 30, 900)
+    try:
+        url = identity.google_start(google, body.intent, _google_redirect(settings),
+                                    body.model_dump(exclude={"intent"}))
+    except InvalidToken as exc:
+        raise HTTPException(400, "This link is invalid or has expired.") from exc
+    except InvalidInput as exc:
+        raise _bad(exc) from exc
+    return {"url": url}
+
+
+@router.post("/auth/google/finish")
+def google_finish(body: GoogleFinishIn, request: Request, response: Response,
+                  identity: Identity, google: Google, limiter: Limiter,
+                  settings: Config) -> dict[str, Any]:
+    """Called by the web page Google sends the person back to, with Google's code."""
+    if google is None:
+        raise HTTPException(404, "Google sign-in is not set up.")
+    limit(request, limiter, "google-ip", client_key(request), 30, 900)
+    try:
+        issued = identity.google_finish(google, body.state, body.code, _google_redirect(settings))
+    except InvalidToken as exc:
+        raise HTTPException(400, "That sign-in took too long or was already used. "
+                                 "Try again.") from exc
+    except NotRegistered as exc:
+        raise HTTPException(404, {"error": "no_account", "message":
+                                  "No Examutor account uses this Google account yet. "
+                                  "Create one first."}) from exc
+    except AuthError as exc:
+        raise HTTPException(401, "Google sign-in did not work. Try again.") from exc
+    except InvalidInput as exc:
+        raise _bad(exc) from exc
+    return _signed_in(response, settings, issued)
+
+
+@router.post("/invites/peek")
+def invite_peek(body: TokenIn, identity: Identity) -> dict[str, Any]:
+    """What the child's join page shows. The token holder already has the email."""
+    try:
+        return identity.invite_info(body.token)
+    except InvalidToken as exc:
+        raise HTTPException(400, "This link is invalid or has expired. Ask your parent to "
+                                 "send a new one.") from exc
+
+
+@router.post("/invites/accept")
+def invite_accept(body: AcceptInviteIn, request: Request, response: Response,
+                  identity: Identity, limiter: Limiter, settings: Config) -> dict[str, Any]:
+    limit(request, limiter, "invite-ip", client_key(request), 20, 900)
+    try:
+        issued = identity.accept_invite(body.token, body.password, body.accepted_terms)
+    except InvalidToken as exc:
+        raise HTTPException(400, "This link is invalid or has expired. Ask your parent to "
+                                 "send a new one.") from exc
+    except AuthError as exc:
+        raise HTTPException(401, "That password is wrong for this email.") from exc
+    except (InvalidInput, PasswordPolicyError) as exc:
+        raise _bad(exc) from exc
+    return _signed_in(response, settings, issued)
 
 
 @router.post("/auth/logout", status_code=status.HTTP_204_NO_CONTENT)
@@ -165,7 +284,8 @@ def me(who: Me, identity: Identity) -> dict[str, Any]:
     return {
         "id": str(who.user.id), "email": who.user.email, "role": who.user.role,
         "account_type": who.user.account_type,
-        "students": [_student(identity, p) for p in identity.list_students(who.user)],
+        "students": [_student_for(identity, who.user, p)
+                     for p in identity.list_students(who.user)],
     }
 
 
@@ -174,6 +294,17 @@ def _student(identity: IdentityService, p: Any) -> dict[str, Any]:
             "timing_profile": p.timing_profile, "consents": identity.consent_state(p.id),
             "is_self": p.login_user_id is not None and p.login_user_id == p.guardian_user_id,
             "exams": identity.enrolments(p.id)}
+
+
+def _student_for(identity: IdentityService, who: User, p: Any) -> dict[str, Any]:
+    """A student as this user sees it: the guardian also sees and manages the child's sign-in;
+    a child signed in to their own profile sees that a parent manages it."""
+    out = _student(identity, p)
+    out["managed_by_me"] = p.guardian_user_id == who.id
+    out["signs_in_here"] = p.login_user_id == who.id
+    if out["managed_by_me"] and not out["is_self"]:
+        out["sign_in"] = identity.login_state(p)
+    return out
 
 
 @router.post("/students", status_code=status.HTTP_201_CREATED)
@@ -187,8 +318,8 @@ def create_student(
     def action() -> tuple[int, dict[str, Any]]:
         profile = identity.create_student(who.user, body.nickname, body.age_band,
                                           body.turns_18_month, body.timing_profile, body.exam,
-                                          body.for_self)
-        return 201, _student(identity, profile)
+                                          body.for_self, body.email, body.birth_date)
+        return 201, _student_for(identity, who.user, profile)
 
     try:
         code, payload = idempotency.run_once(db, who.user.id, idempotency_key, "POST",
@@ -218,10 +349,42 @@ def _owned(identity: IdentityService, who: Principal, student_id: UUID) -> None:
         raise HTTPException(404, "Not found") from exc
 
 
+def _guardian(identity: IdentityService, who: Principal, student_id: UUID) -> None:
+    """Consents, sign-in, export and delete are the guardian's; a child gets a 404."""
+    try:
+        identity.guardian_profile(who.user, student_id)
+    except NotFound as exc:
+        raise HTTPException(404, "Not found") from exc
+
+
+@router.put("/students/{student_id}/sign-in")
+def invite_child(student_id: UUID, body: ChildLoginIn, request: Request, who: Me,
+                 identity: Identity, limiter: Limiter) -> dict[str, Any]:
+    """Invite the child to their own sign-in (or send a fresh invite). PUT: the result is the
+    same open invite however often it is repeated."""
+    _guardian(identity, who, student_id)
+    limit(request, limiter, "consent-mail", str(who.user.id), 20, 86400)
+    try:
+        profile = identity.set_child_login(who.user, student_id, body.email)
+    except InvalidInput as exc:
+        raise _bad(exc) from exc
+    return {"sign_in": identity.login_state(profile)}
+
+
+@router.delete("/students/{student_id}/sign-in")
+def remove_child_sign_in(student_id: UUID, who: Me, identity: Identity) -> dict[str, Any]:
+    _guardian(identity, who, student_id)
+    try:
+        profile = identity.remove_child_login(who.user, student_id)
+    except InvalidInput as exc:
+        raise _bad(exc) from exc
+    return {"sign_in": identity.login_state(profile)}
+
+
 @router.put("/students/{student_id}/consents/{kind}")
 def set_consent(student_id: UUID, kind: str, body: ConsentIn, who: Me,
                 identity: Identity) -> dict[str, Any]:
-    _owned(identity, who, student_id)
+    _guardian(identity, who, student_id)
     try:
         identity.set_optional_consent(who.user, student_id, kind, body.granted)
     except InvalidInput as exc:
@@ -241,12 +404,12 @@ def enrol(student_id: UUID, body: EnrolIn, who: Me, identity: Identity) -> dict[
 
 @router.get("/students/{student_id}/export")
 def export_student(student_id: UUID, who: Me, identity: Identity) -> dict[str, Any]:
-    _owned(identity, who, student_id)
+    _guardian(identity, who, student_id)
     return identity.export_student(who.user, student_id)
 
 
 @router.delete("/students/{student_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_student(student_id: UUID, who: Me, identity: Identity) -> None:
-    _owned(identity, who, student_id)
+    _guardian(identity, who, student_id)
     tutor.erase_student(identity.db, student_id)  # no foreign key there, so no cascade
     identity.delete_student(who.user, student_id)
