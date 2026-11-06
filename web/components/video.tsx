@@ -245,7 +245,7 @@ export function VideoStage({ studentId, playlist, current, onSelect, heading, af
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className={`block truncate ${v.label === video.label ? "font-semibold text-heading" : ""}`}>{v.title}</span>
-                  <span className="block text-xs text-muted-foreground">{KIND_LABEL[v.kind]} · {minutes(v.seconds)}{v.watched ? " · watched" : (v.seconds_watched ?? 0) > 0 ? " · started" : ""}</span>
+                  <span className={`block text-xs ${v.label === video.label ? "text-foreground" : "text-muted-foreground"}`}>{KIND_LABEL[v.kind]} · {minutes(v.seconds)}{v.watched ? " · watched" : (v.seconds_watched ?? 0) > 0 ? " · started" : ""}</span>
                 </span>
                 {v.exercise && <Target aria-label="Has a practice set" className="size-4 shrink-0 text-muted-foreground" />}
               </button>
