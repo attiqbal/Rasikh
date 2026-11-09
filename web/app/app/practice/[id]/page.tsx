@@ -9,7 +9,7 @@ import { Bar, Ring } from "@/components/progress";
 import { TutorPanel } from "@/components/tutor-panel";
 import { SafetyCard } from "@/components/traps";
 import { Button, Card, ErrorNote } from "@/components/ui";
-import { learningPath, skillName } from "@/lib/catalogue";
+import { catalogue, learningPath, skillName } from "@/lib/catalogue";
 import { useCurrentStudent } from "@/lib/current-student";
 
 type Summary = {
@@ -17,6 +17,13 @@ type Summary = {
   answered: number;
   correct: number;
   by_skill: Record<string, { answered: number; correct: number; total: number }>;
+  pace?: { median_seconds: number | null; target_seconds: number | null; timed: boolean };
+};
+
+/** Seconds per question the real test allows in a section (same rule as the server's pace-v1). */
+const testPace = (section: string) => {
+  const s = catalogue.sections.find((x) => x.id === section);
+  return s ? Math.round((s.minutes * 60) / s.questions) : 80;
 };
 
 /** Explanation split into short steps the student reveals one at a time. */
@@ -155,6 +162,9 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
           Question {index + 1} <span className="text-muted-foreground">of {set.items.length}</span>
         </p>
         <Bar value={answeredCount} max={set.items.length} label="Questions answered" />
+        {set.selection?.timed === true && !item.answered && (
+          <PaceClock key={item.position} since={shownAt} target={testPace(q.section)} />
+        )}
         <QuestionNav items={set.items} index={index} frontier={frontier} onGo={go} />
       </div>
       {q.unreviewed && (
@@ -234,6 +244,29 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
   );
 }
 
+/** A clock for timed sets: time on this question against the test's pace. Display only. */
+function PaceClock({ since, target }: { since: number; target: number }) {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const t = window.setInterval(() => setNow(Date.now()), 500);
+    return () => window.clearInterval(t);
+  }, []);
+  const secs = Math.max(0, Math.floor((now - since) / 1000));
+  const over = secs > target;
+  const tone = secs <= target * 0.8 ? "bg-success" : !over ? "bg-warning" : "bg-danger";
+  return (
+    <div className="flex items-center gap-3" role="timer" aria-label={`${secs} seconds on this question; test pace is about ${target} seconds`}>
+      <span className={`font-display text-xl tabular-nums ${over ? "text-danger" : "text-heading"}`}>
+        {Math.floor(secs / 60)}:{String(secs % 60).padStart(2, "0")}
+      </span>
+      <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted" aria-hidden>
+        <span className={`block h-full rounded-full transition-[width] duration-500 ${tone}`} style={{ width: `${Math.min(100, (secs / target) * 100)}%` }} />
+      </span>
+      <span className="text-xs text-muted-foreground">{over ? "Over test pace: pick your best answer and move on" : `Test pace ${target} s`}</span>
+    </div>
+  );
+}
+
 /** What this set is, from the selection the server stored when it was made. */
 function setTitle(set: PracticeSet): string {
   const sel = set.selection ?? {};
@@ -243,6 +276,7 @@ function setTitle(set: PracticeSet): string {
   }
   if (typeof sel.exercise_id === "string") return `Video practice · ${typeof sel.skill_id === "string" ? skillName(sel.skill_id) : ""}`;
   if (typeof sel.daily === "string") return "Daily set";
+  if (sel.timed === true) return `Timed · ${typeof sel.skill_id === "string" ? skillName(sel.skill_id) : sel.section === "math" ? "Math" : sel.section === "reading_writing" ? "Reading and Writing" : "Mixed"}`;
   if (typeof sel.skill_id === "string") return skillName(sel.skill_id);
   if (sel.section === "math") return "Math practice";
   if (sel.section === "reading_writing") return "Reading and Writing practice";
@@ -268,7 +302,7 @@ function QuestionNav({ items, index, frontier, onGo }: { items: PracticeItem[]; 
                 disabled={!open}
                 aria-current={i === index ? "step" : undefined}
                 aria-label={`Question ${i + 1}: ${{ correct: "correct", missed: "missed", next: "not answered yet", locked: "locked" }[state]}`}
-                className={`grid size-9 place-items-center rounded-full text-xs font-bold tabular-nums transition-transform ${
+                className={`grid size-8 place-items-center rounded-full text-xs font-bold sm:size-9 tabular-nums transition-transform ${
                   state === "correct" ? "bg-success text-background" : state === "missed" ? "bg-danger text-background" : state === "next" ? "border-2 border-primary text-heading" : "bg-muted text-muted-foreground"
                 } ${i === index ? "scale-110 ring-2 ring-heading ring-offset-2 ring-offset-card" : ""} disabled:cursor-not-allowed`}
               >
@@ -328,6 +362,19 @@ function Done({ summary }: { summary: Summary; studentSet: PracticeSet }) {
       </Ring>
       {summary.answered < summary.total && (
         <p className="text-muted-foreground">{summary.total - summary.answered} left unanswered.</p>
+      )}
+      {summary.pace?.median_seconds != null && summary.pace.target_seconds != null && (
+        <Card className="w-full text-left">
+          <p className="eyebrow text-primary">Your pace</p>
+          <p className="font-display text-3xl text-heading">
+            {summary.pace.median_seconds} s <span className="text-muted-foreground">a question</span>
+          </p>
+          <p className="text-sm text-muted-foreground">
+            {summary.pace.median_seconds <= summary.pace.target_seconds
+              ? `Within the test's pace of about ${summary.pace.target_seconds} s. Keep accuracy up at this speed.`
+              : `The test allows about ${summary.pace.target_seconds} s. Try a timed set on these skills to close the gap.`}
+          </p>
+        </Card>
       )}
       <Card className="w-full text-left">
         <h2 className="mb-3 font-display text-2xl leading-[0.95]">By skill</h2>

@@ -269,7 +269,7 @@ export function PageTitle({ eyebrow, title, children }: { eyebrow?: string; titl
 }
 
 /** Pages that carry the learning-path tracker get a wider column on laptops for the sidebar. */
-const WIDE = /^\/app\/s\/[^/]+\/(lessons|watch|skills|practice)(\/|$)/;
+const WIDE = /^\/app\/s\/[^/]+\/(lessons|watch|skills|practice|mock)(\/|$)/;
 
 export function AppMain({ children }: { children: React.ReactNode }) {
   const path = usePathname();
