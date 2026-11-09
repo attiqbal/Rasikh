@@ -202,9 +202,8 @@ class ExamService:
 
     @staticmethod
     def _is_correct(qv: QuestionVersion, answer: str) -> bool:
-        if qv.answer_type == "multiple_choice":
-            return marking.mark_multiple_choice(answer, qb.answer_key(qv))
-        return marking.mark_student_produced(answer, qb.accepted_answers(qv))
+        return marking.mark_typed(qv.answer_type, answer, qb.answer_key(qv),
+                                  qb.accepted_answers(qv))
 
     def _close(self, attempt: ExamAttempt, module: ModuleAttempt, reason: str,
                at: datetime) -> None:
@@ -372,12 +371,9 @@ class ExamService:
         answer = marking.normalise_answer(qv.answer_type, raw)
         if not answer:
             return None
-        if qv.answer_type == "multiple_choice":
-            if answer not in marking.LETTERS:
-                raise BadAnswer("Choose A, B, C or D.")
-        elif marking.parse_student_produced(answer) is None:
-            raise BadAnswer("Use digits with at most one . or /, up to 5 characters "
-                            "(6 with a minus sign).")
+        options, parts = qb.answer_shape(qv)
+        if problem := marking.entry_problem(qv.answer_type, answer, options, parts):
+            raise BadAnswer(problem)
         return answer
 
     def _event(self, module: ModuleAttempt, qv: QuestionVersion, revision: int,

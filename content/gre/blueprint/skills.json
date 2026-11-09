@@ -1,6 +1,6 @@
 {
   "spec_version": "ets-2026-11-09",
-  "note": "Skill names and groupings are Examutor's own, based on public ETS descriptions of GRE content.",
+  "note": "Skill names and groupings are Examutor's own, based on public ETS descriptions of GRE content. Stage 1b added GRE-QR-07 to 11 and GRE-VR-07 after reading the ETS Math Review contents.",
   "skills": [
     {
       "skill_id": "GRE-VR-01",
@@ -361,6 +361,177 @@
       },
       "sources": [
         "https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html"
+      ],
+      "spec_version": "ets-2026-11-09"
+    },
+    {
+      "skill_id": "GRE-QR-07",
+      "section": "quantitative_reasoning",
+      "domain": "Arithmetic",
+      "name": "Fractions, decimals and estimation",
+      "description": "Compare, add and simplify fractions and decimals; estimate to check results; sequences.",
+      "prerequisites": [],
+      "question_format": "numeric_entry",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "A short computation or comparison where simplifying or estimating beats long arithmetic.",
+        "common_distractor_patterns": [
+          "common denominator slips",
+          "decimal place errors",
+          "rounding too early"
+        ],
+        "difficulty_levers": [
+          "size of numbers",
+          "mixed fractions and decimals"
+        ]
+      },
+      "sources": [
+        "https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html",
+        "https://www.ets.org/pdfs/gre/gre-math-review.pdf"
+      ],
+      "spec_version": "ets-2026-11-09"
+    },
+    {
+      "skill_id": "GRE-QR-08",
+      "section": "quantitative_reasoning",
+      "domain": "Algebra",
+      "name": "Rates, work and word problems",
+      "description": "Translate distance, work, mixture and interest situations into equations.",
+      "prerequisites": [
+        "GRE-QR-02",
+        "GRE-QR-03"
+      ],
+      "question_format": "multiple_choice",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "A word problem needing one or two equations.",
+        "common_distractor_patterns": [
+          "adding times instead of rates",
+          "average speed taken as mean of speeds",
+          "wrong unit"
+        ],
+        "difficulty_levers": [
+          "number of unknowns",
+          "unit conversion"
+        ]
+      },
+      "sources": [
+        "https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html",
+        "https://www.ets.org/pdfs/gre/gre-math-review.pdf"
+      ],
+      "spec_version": "ets-2026-11-09"
+    },
+    {
+      "skill_id": "GRE-QR-09",
+      "section": "quantitative_reasoning",
+      "domain": "Algebra",
+      "name": "Quantitative comparison strategy",
+      "description": "Compare two quantities without computing both: simplify, test values, and know when the answer is 'cannot be determined'.",
+      "prerequisites": [
+        "GRE-QR-03"
+      ],
+      "question_format": "quantitative_comparison",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "Two quantities, sometimes with a condition on a variable.",
+        "common_distractor_patterns": [
+          "testing only positive integers",
+          "assuming a figure is to scale",
+          "choosing 'equal' after one test value"
+        ],
+        "difficulty_levers": [
+          "whether variable ranges are restricted",
+          "number of cases to test"
+        ]
+      },
+      "sources": [
+        "https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html",
+        "https://www.ets.org/pdfs/gre/gre-math-review.pdf"
+      ],
+      "spec_version": "ets-2026-11-09"
+    },
+    {
+      "skill_id": "GRE-QR-10",
+      "section": "quantitative_reasoning",
+      "domain": "Data analysis",
+      "name": "Data interpretation sets",
+      "description": "Read tables and graphs, compute percent and ratio from displayed data.",
+      "prerequisites": [
+        "GRE-QR-02"
+      ],
+      "question_format": "multiple_choice",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "A table or graph (figure required) with two or three linked questions.",
+        "common_distractor_patterns": [
+          "misreading axis units",
+          "comparing counts when percents are asked",
+          "using the wrong series"
+        ],
+        "difficulty_levers": [
+          "number of series",
+          "derived measures such as percent change"
+        ]
+      },
+      "sources": [
+        "https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html",
+        "https://www.ets.org/pdfs/gre/gre-math-review.pdf"
+      ],
+      "spec_version": "ets-2026-11-09"
+    },
+    {
+      "skill_id": "GRE-QR-11",
+      "section": "quantitative_reasoning",
+      "domain": "Algebra",
+      "name": "Coordinate geometry and function graphs",
+      "description": "Slope, lines, distance, and reading graphs of functions.",
+      "prerequisites": [
+        "GRE-QR-04"
+      ],
+      "question_format": "multiple_choice",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "A line or function described in words or drawn on a coordinate plane.",
+        "common_distractor_patterns": [
+          "slope sign errors",
+          "swapping x and y",
+          "reading the wrong intercept"
+        ],
+        "difficulty_levers": [
+          "number of lines",
+          "whether a graph is given"
+        ]
+      },
+      "sources": [
+        "https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html",
+        "https://www.ets.org/pdfs/gre/gre-math-review.pdf"
+      ],
+      "spec_version": "ets-2026-11-09"
+    },
+    {
+      "skill_id": "GRE-VR-07",
+      "section": "verbal_reasoning",
+      "domain": "Text Completion and Sentence Equivalence",
+      "name": "Vocabulary building",
+      "description": "Learn high-frequency college-level words in context, with roots, affixes and word families.",
+      "prerequisites": [],
+      "question_format": "multiple_choice",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "A word in a sentence and a meaning or best-substitute question; mainly used for flashcards.",
+        "common_distractor_patterns": [
+          "secondary meaning of a common word",
+          "look-alike words",
+          "opposite with similar sound"
+        ],
+        "difficulty_levers": [
+          "word frequency",
+          "number of meanings"
+        ]
+      },
+      "sources": [
+        "https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html",
+        "https://www.ets.org/pdfs/gre/gre-math-review.pdf"
       ],
       "spec_version": "ets-2026-11-09"
     }

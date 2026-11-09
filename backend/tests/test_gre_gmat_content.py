@@ -80,13 +80,15 @@ def test_items_are_draft_original_and_well_formed(exam: str) -> None:
         assert it["skill_id"] in skills and it["domain"] == skills[it["skill_id"]]["domain"]
         assert it["section"] == skills[it["skill_id"]]["section"]
         assert 1 <= it["difficulty_initial"] <= 7
+        letters = [o[0] for o in it.get("options", [])]
+        assert letters == list("ABCDEF"[:len(letters)]), it["question_id"]
         if it["answer_type"] in ("multiple_choice", "quantitative_comparison", "data_sufficiency"):
-            assert it["correct_answer"] in it["options"], it["question_id"]
-        if it["answer_type"] in ("multi_select",):
-            assert all(c.strip() in it["options"] for c in it["correct_answer"].split("|"))
+            assert it["correct_answer"] in letters, it["question_id"]
+        if it["answer_type"] == "multi_select":
+            assert set(it["correct_answer"].split(",")) <= set(letters)
         if it["answer_type"] == "text_completion":
-            for b in it["blanks"]:
-                assert b["correct"] in b["options"]
+            for b, letter in zip(it["blanks"], it["correct_answer"].split("|"), strict=True):
+                assert b["options"]["ABCDEF".index(letter)] == b["correct"]
         assert it["explanation"]
 
 

@@ -1,6 +1,6 @@
 {
   "spec_version": "gmac-2026-11-09",
-  "note": "Skill names and groupings are Examutor's own, based on public GMAC descriptions of GMAT Focus content.",
+  "note": "Skill names and groupings are Examutor's own, based on public GMAC descriptions of GMAT Focus content. Stage 1b added GM-QR-04 to 06.",
   "skills": [
     {
       "skill_id": "GM-QR-01",
@@ -343,6 +343,87 @@
         "difficulty_levers": [
           "number of tabs",
           "hidden rule in text"
+        ]
+      },
+      "sources": [
+        "https://www.mba.com/exams/gmat-exam/about/exam-structure"
+      ],
+      "spec_version": "gmac-2026-11-09"
+    },
+    {
+      "skill_id": "GM-QR-04",
+      "section": "quantitative_reasoning",
+      "domain": "Algebra",
+      "name": "Word problems and rates",
+      "description": "Translate distance, mixture, interest and age situations into equations.",
+      "prerequisites": [
+        "GM-QR-02",
+        "GM-QR-03"
+      ],
+      "question_format": "multiple_choice",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "A word problem needing one or two equations, solvable without a calculator.",
+        "common_distractor_patterns": [
+          "average speed as mean of speeds",
+          "wrong unit",
+          "mixing part and whole"
+        ],
+        "difficulty_levers": [
+          "number of unknowns",
+          "unit conversion"
+        ]
+      },
+      "sources": [
+        "https://www.mba.com/exams/gmat-exam/about/exam-structure"
+      ],
+      "spec_version": "gmac-2026-11-09"
+    },
+    {
+      "skill_id": "GM-QR-05",
+      "section": "quantitative_reasoning",
+      "domain": "Arithmetic",
+      "name": "Counting, probability and statistics",
+      "description": "Combinations, arrangements, simple probability, mean, median and range.",
+      "prerequisites": [
+        "GM-QR-01"
+      ],
+      "question_format": "multiple_choice",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "A counting or data-set problem with five options.",
+        "common_distractor_patterns": [
+          "order counted when it should not be",
+          "median of unsorted data"
+        ],
+        "difficulty_levers": [
+          "size of set",
+          "dependent events"
+        ]
+      },
+      "sources": [
+        "https://www.mba.com/exams/gmat-exam/about/exam-structure"
+      ],
+      "spec_version": "gmac-2026-11-09"
+    },
+    {
+      "skill_id": "GM-QR-06",
+      "section": "quantitative_reasoning",
+      "domain": "Arithmetic",
+      "name": "Mental maths and estimation",
+      "description": "Fast arithmetic without a calculator: benchmarks, simplifying, approximating.",
+      "prerequisites": [],
+      "question_format": "multiple_choice",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "A computation made easy by estimating or simplifying.",
+        "common_distractor_patterns": [
+          "rounding too early",
+          "decimal place slips"
+        ],
+        "difficulty_levers": [
+          "size of numbers",
+          "how close the options are"
         ]
       },
       "sources": [

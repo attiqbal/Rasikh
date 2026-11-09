@@ -18,7 +18,10 @@
         "Arithmetic",
         "Algebra"
       ],
-      "calculator": "not provided (unverified; confirm before relying on it)"
+      "calculator": "not allowed (GMAC exam-content page)",
+      "question_types": [
+        "problem_solving"
+      ]
     },
     {
       "section": "verbal_reasoning",
@@ -27,7 +30,8 @@
       "domains": [
         "Reading Comprehension",
         "Critical Reasoning"
-      ]
+      ],
+      "calculator": "not stated on the pages read"
     },
     {
       "section": "data_insights",
@@ -40,7 +44,7 @@
         "Two-Part Analysis",
         "Multi-Source Reasoning"
       ],
-      "calculator": "on-screen calculator (unverified; confirm before relying on it)"
+      "calculator": "on-screen calculator available (GMAC exam-content page)"
     }
   ],
   "section_order": "any order, chosen by the test taker",
@@ -77,8 +81,8 @@
   ],
   "unverified": [
     "question-level adaptivity wording",
-    "score scales",
-    "calculator availability per section",
-    "Data Insights question mix"
+    "score scales and increments (page moved)",
+    "Data Insights question mix per test",
+    "Verbal split between Reading Comprehension and Critical Reasoning"
   ]
 }

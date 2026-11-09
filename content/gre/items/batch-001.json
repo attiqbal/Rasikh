@@ -13,7 +13,7 @@
       "difficulty_initial": 2,
       "answer_type": "multiple_choice",
       "stem": "Although the committee's report was praised for its thoroughness, critics found its conclusions surprisingly ______, since it offered little guidance on what to do next.",
-      "correct_answer": "inconclusive",
+      "correct_answer": "C",
       "explanation": "'Although' signals a contrast with praise for thoroughness. 'Little guidance on what to do next' means the conclusions settled nothing: inconclusive.",
       "provenance": "original_ai_assisted",
       "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
@@ -22,11 +22,11 @@
       "created_at": "2026-11-09",
       "updated_at": "2026-11-09",
       "options": [
-        "decisive",
-        "inconclusive",
-        "provocative",
-        "lengthy",
-        "optimistic"
+        "A) lengthy",
+        "B) optimistic",
+        "C) inconclusive",
+        "D) provocative",
+        "E) decisive"
       ]
     },
     {
@@ -39,7 +39,7 @@
       "difficulty_initial": 3,
       "answer_type": "multiple_choice",
       "stem": "The scientist's ______ approach, in which every claim was checked three times before publication, frustrated colleagues who wanted quick results.",
-      "correct_answer": "meticulous",
+      "correct_answer": "D",
       "explanation": "Checking every claim three times is careful and exact. Cavalier and haphazard mean careless; flamboyant and derivative do not describe checking.",
       "provenance": "original_ai_assisted",
       "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
@@ -48,11 +48,11 @@
       "created_at": "2026-11-09",
       "updated_at": "2026-11-09",
       "options": [
-        "cavalier",
-        "haphazard",
-        "meticulous",
-        "flamboyant",
-        "derivative"
+        "A) haphazard",
+        "B) cavalier",
+        "C) derivative",
+        "D) meticulous",
+        "E) flamboyant"
       ]
     },
     {
@@ -65,7 +65,7 @@
       "difficulty_initial": 3,
       "answer_type": "text_completion",
       "stem": "The politician's speech was remarkably (i)______, avoiding any specific commitment, yet her supporters, eager for hope, read its (ii)______ phrases as promises.",
-      "correct_answer": "evasive | ambiguous",
+      "correct_answer": "C|A",
       "explanation": "Avoiding commitments is evasive. Phrases that can be read as promises while committing to nothing are ambiguous.",
       "provenance": "original_ai_assisted",
       "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
@@ -77,20 +77,22 @@
         {
           "label": "i",
           "options": [
-            "evasive",
             "blunt",
-            "scholarly"
+            "scholarly",
+            "evasive"
           ],
-          "correct": "evasive"
+          "correct": "evasive",
+          "correct_letter": "C"
         },
         {
           "label": "ii",
           "options": [
             "ambiguous",
-            "binding",
-            "technical"
+            "technical",
+            "binding"
           ],
-          "correct": "ambiguous"
+          "correct": "ambiguous",
+          "correct_letter": "A"
         }
       ]
     },
@@ -104,7 +106,7 @@
       "difficulty_initial": 4,
       "answer_type": "text_completion",
       "stem": "Far from being (i)______, the new regulations proved so (ii)______ that firms spent months working out what they required.",
-      "correct_answer": "lucid | opaque",
+      "correct_answer": "A|A",
       "explanation": "'Far from being' needs the opposite of what followed, and months spent working out the rules point to unclear wording: not lucid, but opaque.",
       "provenance": "original_ai_assisted",
       "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
@@ -117,10 +119,11 @@
           "label": "i",
           "options": [
             "lucid",
-            "burdensome",
-            "popular"
+            "popular",
+            "burdensome"
           ],
-          "correct": "lucid"
+          "correct": "lucid",
+          "correct_letter": "A"
         },
         {
           "label": "ii",
@@ -129,7 +132,8 @@
             "concise",
             "lenient"
           ],
-          "correct": "opaque"
+          "correct": "opaque",
+          "correct_letter": "A"
         }
       ]
     },
@@ -143,7 +147,7 @@
       "difficulty_initial": 3,
       "answer_type": "multi_select",
       "stem": "The archivist was known for her ______ attention to detail; no misfiled page ever escaped her notice.",
-      "correct_answer": "scrupulous | meticulous",
+      "correct_answer": "B,F",
       "explanation": "Both words mean extremely careful and complete, giving two sentences of the same meaning. Careless and perfunctory mean the opposite; fleeting and sporadic do not describe attention to detail.",
       "provenance": "original_ai_assisted",
       "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
@@ -152,12 +156,12 @@
       "created_at": "2026-11-09",
       "updated_at": "2026-11-09",
       "options": [
-        "scrupulous",
-        "careless",
-        "meticulous",
-        "perfunctory",
-        "fleeting",
-        "sporadic"
+        "A) perfunctory",
+        "B) scrupulous",
+        "C) sporadic",
+        "D) careless",
+        "E) fleeting",
+        "F) meticulous"
       ],
       "select_count": 2
     },
@@ -171,7 +175,7 @@
       "difficulty_initial": 4,
       "answer_type": "multi_select",
       "stem": "Though the instructions seemed ______, assembling the cabinet took hours because every step depended on an unstated assumption.",
-      "correct_answer": "simple | uncomplicated",
+      "correct_answer": "A,F",
       "explanation": "'Though' sets up a contrast: the instructions looked easy but were not. Simple and uncomplicated are the matching pair. Cryptic and evasive would not contrast with what followed.",
       "provenance": "original_ai_assisted",
       "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
@@ -180,12 +184,12 @@
       "created_at": "2026-11-09",
       "updated_at": "2026-11-09",
       "options": [
-        "cryptic",
-        "simple",
-        "tedious",
-        "uncomplicated",
-        "dated",
-        "evasive"
+        "A) simple",
+        "B) evasive",
+        "C) dated",
+        "D) cryptic",
+        "E) tedious",
+        "F) uncomplicated"
       ],
       "select_count": 2
     },
@@ -199,7 +203,7 @@
       "difficulty_initial": 3,
       "answer_type": "multiple_choice",
       "stem": "Which of the following best describes the passage?",
-      "correct_answer": "It presents a popular practice, a concern about it, and a way to ease the concern.",
+      "correct_answer": "B",
       "explanation": "The passage states the practice, the ecologists' concern, and their suggestion of native plantings. The ecologists explicitly do not call for a ban, and the other options add claims the passage never makes.",
       "provenance": "original_ai_assisted",
       "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
@@ -209,11 +213,11 @@
       "updated_at": "2026-11-09",
       "stimulus": "Urban beekeeping has grown quickly in cities such as London and New York. Supporters argue that rooftop hives help pollinate nearby gardens and give residents a link to nature. Some ecologists caution, however, that dense colonies of managed honeybees can compete for scarce flowers with wild pollinators, which are often better suited to local plants. The ecologists do not call for a ban; they suggest that cities pair new hives with plantings of native flowers.",
       "options": [
-        "It presents a popular practice, a concern about it, and a way to ease the concern.",
-        "It argues that urban beekeeping should be banned.",
-        "It compares honeybees with wild pollinators in terms of lifespan.",
-        "It explains why rooftop hives produce more honey than rural hives.",
-        "It reports a study showing that gardens near hives grow faster."
+        "A) It reports a study showing that gardens near hives grow faster.",
+        "B) It presents a popular practice, a concern about it, and a way to ease the concern.",
+        "C) It explains why rooftop hives produce more honey than rural hives.",
+        "D) It compares honeybees with wild pollinators in terms of lifespan.",
+        "E) It argues that urban beekeeping should be banned."
       ]
     },
     {
@@ -226,7 +230,7 @@
       "difficulty_initial": 2,
       "answer_type": "multiple_choice",
       "stem": "According to the passage, ecologists are concerned that managed honeybees may",
-      "correct_answer": "compete with wild pollinators for limited flowers",
+      "correct_answer": "D",
       "explanation": "This is stated directly: dense colonies 'can compete for scarce flowers with wild pollinators'.",
       "provenance": "original_ai_assisted",
       "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
@@ -236,11 +240,11 @@
       "updated_at": "2026-11-09",
       "stimulus": "Urban beekeeping has grown quickly in cities such as London and New York. Supporters argue that rooftop hives help pollinate nearby gardens and give residents a link to nature. Some ecologists caution, however, that dense colonies of managed honeybees can compete for scarce flowers with wild pollinators, which are often better suited to local plants. The ecologists do not call for a ban; they suggest that cities pair new hives with plantings of native flowers.",
       "options": [
-        "pollinate gardens less effectively than wild insects",
-        "compete with wild pollinators for limited flowers",
-        "spread disease to native plants",
-        "lose their way between rooftop hives",
-        "make residents less connected to nature"
+        "A) spread disease to native plants",
+        "B) make residents less connected to nature",
+        "C) lose their way between rooftop hives",
+        "D) compete with wild pollinators for limited flowers",
+        "E) pollinate gardens less effectively than wild insects"
       ]
     },
     {
@@ -253,7 +257,7 @@
       "difficulty_initial": 3,
       "answer_type": "multiple_choice",
       "stem": "Which of the following can most reasonably be inferred from the passage?",
-      "correct_answer": "How visible a fee is may affect how well it works.",
+      "correct_answer": "E",
       "explanation": "Bag use rose where the fee was rarely mentioned, which suggests visibility matters. The passage does not say the fee fails everywhere, that it rose in every area, or that the fee should end.",
       "provenance": "original_ai_assisted",
       "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
@@ -263,11 +267,11 @@
       "updated_at": "2026-11-09",
       "stimulus": "When the city introduced a fee for plastic bags, shoppers' bag use fell sharply in the first year. In the second year the decline slowed, and bag use began to creep upward in neighbourhoods where the fee was rarely mentioned on shop signs.",
       "options": [
-        "Bag fees stop working after one year everywhere.",
-        "How visible a fee is may affect how well it works.",
-        "Shoppers dislike shop signs about fees.",
-        "Bag use rose in every neighbourhood in the second year.",
-        "The fee should be removed."
+        "A) Bag use rose in every neighbourhood in the second year.",
+        "B) Shoppers dislike shop signs about fees.",
+        "C) Bag fees stop working after one year everywhere.",
+        "D) The fee should be removed.",
+        "E) How visible a fee is may affect how well it works."
       ]
     },
     {
@@ -280,7 +284,7 @@
       "difficulty_initial": 3,
       "answer_type": "multiple_choice",
       "stem": "A library extended its opening hours, and loans rose by 15 percent over the next quarter. The head librarian concluded that the longer hours caused more people to borrow. Which of the following, if true, most weakens the librarian's conclusion?",
-      "correct_answer": "The library began a popular children's reading programme in the same month the hours were extended.",
+      "correct_answer": "A",
       "explanation": "A second change at the same time offers a rival explanation for the rise in loans. The other options do not give another cause of the increase.",
       "provenance": "original_ai_assisted",
       "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
@@ -289,11 +293,11 @@
       "created_at": "2026-11-09",
       "updated_at": "2026-11-09",
       "options": [
-        "The library began a popular children's reading programme in the same month the hours were extended.",
-        "The longer hours were announced on the library's website.",
-        "Some members borrowed fewer books than the quarter before.",
-        "The library employs more staff than a decade ago.",
-        "Neighbouring libraries kept their hours unchanged."
+        "A) The library began a popular children's reading programme in the same month the hours were extended.",
+        "B) The longer hours were announced on the library's website.",
+        "C) The library employs more staff than a decade ago.",
+        "D) Neighbouring libraries kept their hours unchanged.",
+        "E) Some members borrowed fewer books than the quarter before."
       ]
     },
     {
@@ -306,7 +310,7 @@
       "difficulty_initial": 4,
       "answer_type": "multiple_choice",
       "stem": "After a school moved its start time 30 minutes later, average first-period test scores rose. A researcher argues that the later start gave students more sleep. Which of the following, if true, most strengthens the researcher's argument?",
-      "correct_answer": "Surveys show students at the school slept on average 40 minutes more each night after the change.",
+      "correct_answer": "E",
       "explanation": "Evidence that students actually slept more links the later start to the score rise. The other options give no link between sleep and scores.",
       "provenance": "original_ai_assisted",
       "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
@@ -315,11 +319,11 @@
       "created_at": "2026-11-09",
       "updated_at": "2026-11-09",
       "options": [
-        "Surveys show students at the school slept on average 40 minutes more each night after the change.",
-        "The school's first-period tests are written by the same teachers.",
-        "Test scores at the school have been rising slowly for a decade.",
-        "Some students arrive at school by bus.",
-        "The school's lunch break was shortened."
+        "A) The school's first-period tests are written by the same teachers.",
+        "B) The school's lunch break was shortened.",
+        "C) Some students arrive at school by bus.",
+        "D) Test scores at the school have been rising slowly for a decade.",
+        "E) Surveys show students at the school slept on average 40 minutes more each night after the change."
       ]
     },
     {
@@ -332,7 +336,7 @@
       "difficulty_initial": 2,
       "answer_type": "quantitative_comparison",
       "stem": "Compare the two quantities.\n\nQuantity A: The number of positive integer divisors of 36\nQuantity B: 8",
-      "correct_answer": "Quantity A is greater.",
+      "correct_answer": "A",
       "explanation": "36 = 2^2 x 3^2, so it has (2+1)(2+1) = 9 positive divisors, which is more than 8.",
       "provenance": "original_ai_assisted",
       "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
@@ -341,10 +345,10 @@
       "created_at": "2026-11-09",
       "updated_at": "2026-11-09",
       "options": [
-        "Quantity A is greater.",
-        "Quantity B is greater.",
-        "The two quantities are equal.",
-        "The relationship cannot be determined from the information given."
+        "A) Quantity A is greater.",
+        "B) Quantity B is greater.",
+        "C) The two quantities are equal.",
+        "D) The relationship cannot be determined from the information given."
       ],
       "calculator_allowed": true
     },
@@ -358,7 +362,7 @@
       "difficulty_initial": 3,
       "answer_type": "multiple_choice",
       "stem": "What is the units digit of 3^47?",
-      "correct_answer": "7",
+      "correct_answer": "D",
       "explanation": "The units digits of powers of 3 repeat 3, 9, 7, 1. Since 47 = 4(11) + 3, the 47th power matches the third in the cycle: 7.",
       "provenance": "original_ai_assisted",
       "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
@@ -367,11 +371,11 @@
       "created_at": "2026-11-09",
       "updated_at": "2026-11-09",
       "options": [
-        "1",
-        "3",
-        "5",
-        "7",
-        "9"
+        "A) 1",
+        "B) 3",
+        "C) 5",
+        "D) 7",
+        "E) 9"
       ],
       "calculator_allowed": true
     },
@@ -410,7 +414,7 @@
       "difficulty_initial": 2,
       "answer_type": "multiple_choice",
       "stem": "The ratio of boys to girls in a class of 40 is 3 to 5. How many more girls than boys are in the class?",
-      "correct_answer": "10",
+      "correct_answer": "C",
       "explanation": "3 + 5 = 8 parts, so one part is 5 students. Girls are 25 and boys 15, a difference of 10.",
       "provenance": "original_ai_assisted",
       "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
@@ -419,11 +423,11 @@
       "created_at": "2026-11-09",
       "updated_at": "2026-11-09",
       "options": [
-        "5",
-        "8",
-        "10",
-        "15",
-        "25"
+        "A) 5",
+        "B) 8",
+        "C) 10",
+        "D) 15",
+        "E) 25"
       ],
       "calculator_allowed": true
     },
@@ -437,7 +441,7 @@
       "difficulty_initial": 2,
       "answer_type": "quantitative_comparison",
       "stem": "If 3x - 7 = 2x + 5, compare the two quantities.\n\nQuantity A: x\nQuantity B: 12",
-      "correct_answer": "The two quantities are equal.",
+      "correct_answer": "C",
       "explanation": "Subtract 2x from both sides and add 7: x = 12, so the quantities are equal.",
       "provenance": "original_ai_assisted",
       "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
@@ -446,10 +450,10 @@
       "created_at": "2026-11-09",
       "updated_at": "2026-11-09",
       "options": [
-        "Quantity A is greater.",
-        "Quantity B is greater.",
-        "The two quantities are equal.",
-        "The relationship cannot be determined from the information given."
+        "A) Quantity A is greater.",
+        "B) Quantity B is greater.",
+        "C) The two quantities are equal.",
+        "D) The relationship cannot be determined from the information given."
       ],
       "calculator_allowed": true
     },
@@ -463,7 +467,7 @@
       "difficulty_initial": 3,
       "answer_type": "multi_select",
       "stem": "Which of the following are solutions of |2x - 3| = 9? Select all that apply.",
-      "correct_answer": "-3 | 6",
+      "correct_answer": "A,D",
       "explanation": "Either 2x - 3 = 9, giving x = 6, or 2x - 3 = -9, giving x = -3. Check 0, 3 and 9: they give 3, 3 and 15.",
       "provenance": "original_ai_assisted",
       "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
@@ -472,11 +476,11 @@
       "created_at": "2026-11-09",
       "updated_at": "2026-11-09",
       "options": [
-        "-3",
-        "0",
-        "3",
-        "6",
-        "9"
+        "A) -3",
+        "B) 0",
+        "C) 3",
+        "D) 6",
+        "E) 9"
       ],
       "calculator_allowed": true,
       "select_count": "any"
@@ -491,7 +495,7 @@
       "difficulty_initial": 3,
       "answer_type": "multiple_choice",
       "stem": "If 4^(x-1) = 8^(x-3), what is x?",
-      "correct_answer": "7",
+      "correct_answer": "C",
       "explanation": "Write both sides as powers of 2: 2^(2x-2) = 2^(3x-9). So 2x - 2 = 3x - 9, giving x = 7.",
       "provenance": "original_ai_assisted",
       "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
@@ -500,11 +504,11 @@
       "created_at": "2026-11-09",
       "updated_at": "2026-11-09",
       "options": [
-        "3",
-        "5",
-        "7",
-        "9",
-        "11"
+        "A) 3",
+        "B) 5",
+        "C) 7",
+        "D) 9",
+        "E) 11"
       ],
       "calculator_allowed": true
     },
@@ -542,7 +546,7 @@
       "difficulty_initial": 2,
       "answer_type": "multiple_choice",
       "stem": "A rectangle has a perimeter of 30 and a length twice its width. What is its area?",
-      "correct_answer": "50",
+      "correct_answer": "C",
       "explanation": "With width w the perimeter is 2(2w + w) = 6w = 30, so w = 5 and the length is 10. Area = 5 x 10 = 50.",
       "provenance": "original_ai_assisted",
       "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
@@ -551,11 +555,11 @@
       "created_at": "2026-11-09",
       "updated_at": "2026-11-09",
       "options": [
-        "25",
-        "40",
-        "50",
-        "75",
-        "100"
+        "A) 25",
+        "B) 40",
+        "C) 50",
+        "D) 75",
+        "E) 100"
       ],
       "calculator_allowed": true
     },
@@ -569,7 +573,7 @@
       "difficulty_initial": 3,
       "answer_type": "quantitative_comparison",
       "stem": "A right triangle has legs of length 5 and 12. Compare the two quantities.\n\nQuantity A: The length of the hypotenuse\nQuantity B: 13",
-      "correct_answer": "The two quantities are equal.",
+      "correct_answer": "C",
       "explanation": "By the Pythagorean theorem the hypotenuse is the square root of 25 + 144 = 169, which is 13. The quantities are equal.",
       "provenance": "original_ai_assisted",
       "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
@@ -578,10 +582,10 @@
       "created_at": "2026-11-09",
       "updated_at": "2026-11-09",
       "options": [
-        "Quantity A is greater.",
-        "Quantity B is greater.",
-        "The two quantities are equal.",
-        "The relationship cannot be determined from the information given."
+        "A) Quantity A is greater.",
+        "B) Quantity B is greater.",
+        "C) The two quantities are equal.",
+        "D) The relationship cannot be determined from the information given."
       ],
       "calculator_allowed": true
     },
@@ -595,7 +599,7 @@
       "difficulty_initial": 3,
       "answer_type": "multiple_choice",
       "stem": "The average (arithmetic mean) of five numbers is 12. When a sixth number is added, the average of the six numbers is 14. What is the sixth number?",
-      "correct_answer": "24",
+      "correct_answer": "D",
       "explanation": "The five numbers sum to 60 and the six numbers to 84. The sixth number is 84 - 60 = 24.",
       "provenance": "original_ai_assisted",
       "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
@@ -604,11 +608,11 @@
       "created_at": "2026-11-09",
       "updated_at": "2026-11-09",
       "options": [
-        "18",
-        "20",
-        "22",
-        "24",
-        "26"
+        "A) 18",
+        "B) 20",
+        "C) 22",
+        "D) 24",
+        "E) 26"
       ],
       "calculator_allowed": true
     },
