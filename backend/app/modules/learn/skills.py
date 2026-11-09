@@ -12,7 +12,7 @@ from app.modules.curriculum import exams
 from app.modules.learn import mastery
 from app.modules.question_bank.service import skills_of
 
-CATALOGUE = exams.content_dir("sat") / "blueprint/skills.json"
+CATALOGUE = exams.content_dir("sat") / "blueprint/skills.json"  # the SAT default
 
 
 @dataclass(frozen=True)
@@ -23,19 +23,20 @@ class SkillInfo:
     domain: str
 
 
-def catalogue() -> list[SkillInfo]:
-    data = json.loads(CATALOGUE.read_text())
+def catalogue(exam: str = exams.DEFAULT_EXAM) -> list[SkillInfo]:
+    data = json.loads((exams.content_dir(exam) / "blueprint/skills.json").read_text())
     return [SkillInfo(s["skill_id"], s["name"], s["section"], s["domain"]) for s in data["skills"]]
 
 
-def skill_map(db: Session, student_id: UUID) -> dict[str, Any]:
+def skill_map(db: Session, student_id: UUID,
+              exam: str = exams.DEFAULT_EXAM) -> dict[str, Any]:
     rows = skill_results(db, student_id)
     skill_of = skills_of(db, list({v for v, _, _ in rows}))
     per_skill: dict[str, list[bool]] = {}
     for vid, ok, _when in rows:  # oldest first
         per_skill.setdefault(skill_of.get(vid, "unknown"), []).append(ok)
     skills = []
-    for info in catalogue():
+    for info in catalogue(exam):
         res = per_skill.get(info.skill_id, [])
         skills.append({
             "skill_id": info.skill_id, "name": info.name, "section": info.section,

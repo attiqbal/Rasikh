@@ -73,16 +73,17 @@ def _eligible(db: Session, settings: Settings,
     return out
 
 
-def count_by_skill(db: Session, settings: Settings) -> dict[str, int]:
-    """How many questions a student could be served for each skill."""
+def count_by_skill(db: Session, settings: Settings, exam: str = "sat") -> dict[str, int]:
+    """How many questions a student could be served for each skill of an exam."""
     counts: dict[str, int] = {}
-    for _vid, _qid, _d, skill in _eligible(db, settings, Selection()):
+    for _vid, _qid, _d, skill in _eligible(db, settings, Selection(exam=exam)):
         counts[skill] = counts.get(skill, 0) + 1
     return counts
 
 
 def pick_for_form(db: Session, settings: Settings, section: str, bands: dict[str, int],
-                  taken: set[str], rng: random.Random) -> list[QuestionVersion]:
+                  taken: set[str], rng: random.Random,
+                  exam: str = "sat") -> list[QuestionVersion]:
     """Questions for one exam module: `bands` maps "easy"/"medium"/"hard" to how many are wanted.
 
     Easy is difficulty 1-3, medium 4-5, hard 6-7. Within a band the domain with most questions
@@ -93,7 +94,7 @@ def pick_for_form(db: Session, settings: Settings, section: str, bands: dict[str
     ranges = {"easy": (1, 3), "medium": (4, 5), "hard": (6, 7)}
     order = ["easy", "medium", "hard"]
     pool: dict[str, dict[str, list[QuestionVersion]]] = {b: {} for b in order}
-    for vid, qid in _eligible_rows(db, settings, Selection(section=section)):
+    for vid, qid in _eligible_rows(db, settings, Selection(section=section, exam=exam)):
         if qid in taken:
             continue
         qv = db.get(QuestionVersion, vid)

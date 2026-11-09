@@ -81,6 +81,7 @@ class PracticeService:
         pset = PracticeSet(student_profile_id=profile.id, selection={
             "section": selection.section, "domain": selection.domain,
             "skill_id": selection.skill_id, "count": count,
+            **({"exam": selection.exam} if selection.exam != "sat" else {}),
             **({"difficulty": [selection.difficulty_min, selection.difficulty_max]}
                if selection.difficulty_min or selection.difficulty_max else {}),
             **({"exercise_id": exercise_id} if exercise_id else {}),

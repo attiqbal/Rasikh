@@ -15,7 +15,7 @@ from app.config import Settings, get_settings
 from app.core import idempotency
 from app.modules.assessment import pace
 from app.modules.assessment import practice as pr
-from app.modules.curriculum import learning_path, videos
+from app.modules.curriculum import exams, learning_path, videos
 from app.modules.identity.service import IdentityService, NotFound
 from app.modules.question_bank.service import Selection
 
@@ -47,6 +47,8 @@ class NewSet(BaseModel):
     # A unit check from the learning path: the server picks the skills and the number of
     # questions per skill (learning_path.unit_check_plan).
     unit_id: str | None = Field(default=None, max_length=16)
+    # The course the questions come from (content/exams.json id); the SAT unless stated.
+    exam: str = Field(default="sat", max_length=16)
     # A timed set shows a per-question clock at test pace. A study aid: marking is unchanged.
     timed: bool = False
 
@@ -64,6 +66,10 @@ def create_set(
     idempotency_key: Annotated[str, Header(min_length=8, max_length=128)],
 ) -> dict[str, Any]:
     def action() -> tuple[int, dict[str, Any]]:
+        try:
+            exams.get(body.exam)
+        except exams.UnknownExam as exc:
+            raise NotFound from exc
         if body.exercise_id:
             ex = videos.exercise(body.exercise_id)
             if ex is None:
@@ -84,9 +90,8 @@ def create_set(
                 unit={"unit_id": u.unit_id, "unit_check": learning_path.UNIT_CHECK_VERSION,
                       "path_version": learning_path.version()})
         else:
-            pset = practice.create_set(who.user, student_id,
-                                       Selection(body.section, body.domain, body.skill_id),
-                                       body.count, timed=body.timed)
+            pick = Selection(body.section, body.domain, body.skill_id, exam=body.exam)
+            pset = practice.create_set(who.user, student_id, pick, body.count, timed=body.timed)
         return 201, practice.view(pset)
 
     try:
