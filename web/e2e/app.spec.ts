@@ -64,28 +64,29 @@ test.describe("signed out", () => {
     await page.goto("/plans");
     await page.waitForURL("**/packages");
   });
-});
 
-test("crawlers and AI agents get robots.txt, sitemap.xml, llms.txt and page metadata", async ({ page, request }) => {
-  const robots = await (await request.get("/robots.txt")).text();
-  expect(robots).toContain("Disallow: /app/");
-  expect(robots).toContain("Sitemap: ");
-  const sitemap = await (await request.get("/sitemap.xml")).text();
-  expect(sitemap).toContain("/courses/sat</loc>");
-  expect(sitemap).not.toContain("/app/");
-  const llms = await request.get("/llms.txt");
-  expect(llms.headers()["content-type"]).toContain("text/markdown");
-  expect(await llms.text()).toContain("not affiliated with and does not endorse Examutor");
-  await page.goto("/courses/sat");
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/courses\/sat$/);
-  await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
-  // The home page is short: no prices or FAQ there any more; the FAQ lives on How it works.
-  await page.goto("/");
-  await expect(page.locator("#packages, #faq")).toHaveCount(0);
-  await page.goto("/how-it-works#faq");
-  await expect(page.getByRole("heading", { name: "Good to know" })).toBeVisible();
-  await page.goto("/sign-in");
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  // Crawlers are never signed in.
+  test("crawlers and AI agents get robots.txt, sitemap.xml, llms.txt and page metadata", async ({ page, request }) => {
+    const robots = await (await request.get("/robots.txt")).text();
+    expect(robots).toContain("Disallow: /app/");
+    expect(robots).toContain("Sitemap: ");
+    const sitemap = await (await request.get("/sitemap.xml")).text();
+    expect(sitemap).toContain("/courses/sat</loc>");
+    expect(sitemap).not.toContain("/app/");
+    const llms = await request.get("/llms.txt");
+    expect(llms.headers()["content-type"]).toContain("text/markdown");
+    expect(await llms.text()).toContain("not affiliated with and does not endorse Examutor");
+    await page.goto("/courses/sat");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/courses\/sat$/);
+    await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
+    // The home page is short: no prices or FAQ there any more; the FAQ lives on How it works.
+    await page.goto("/");
+    await expect(page.locator("#packages, #faq")).toHaveCount(0);
+    await page.goto("/how-it-works#faq");
+    await expect(page.getByRole("heading", { name: "Good to know" })).toBeVisible();
+    await page.goto("/sign-in");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  });
 });
 
 test("a voucher code unlocks a plan, and Admin lists the code as used", async ({ page }) => {

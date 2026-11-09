@@ -187,11 +187,11 @@ export function llmsTxt(): string {
       for (const d of s.domains) lines.push(`  - ${d.name}: ${d.skills.map((k) => k.name).join("; ")}.`);
     }
     lines.push("");
-    lines.push("Learning path, in teaching order:", "");
-    lines.push(`- ${path.start.title}: ${path.start.summary}`);
+    lines.push("Learning path (Learn tab), in teaching order:", "");
     for (const subj of path.subjects) {
       lines.push(`- ${subj.name}: ${subj.units.map((u) => u.title).join(", ")}.`);
     }
+    lines.push("", `Exam guide (Mock tab), ${path.exam_guide.title}: ${path.exam_guide.summary}`);
     lines.push("");
   }
   lines.push("## What you get", "");
