@@ -42,11 +42,12 @@ export type CatalogueExam = {
 };
 export type PathVideo = { label: string; title: string; seconds: number };
 export type PathUnit = { id: string; title: string; summary: string; basics: PathVideo[]; skills: string[] };
-export type PathSubject = { id: "math" | "reading_writing" | "test_day"; name: string; goal: string; units: PathUnit[] };
+export type PathSubject = { id: "math" | "reading_writing"; name: string; goal: string; units: PathUnit[] };
 export type LearningPath = {
   version: string;
-  start: { title: string; summary: string; videos: PathVideo[] };
   subjects: PathSubject[];
+  /** How the digital SAT works and test-day skills: the Mock tab's tracker. */
+  exam_guide: { title: string; summary: string; units: PathUnit[] };
 };
 export type Catalogue = {
   path: LearningPath;

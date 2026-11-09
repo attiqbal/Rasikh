@@ -1,13 +1,16 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { BookOpen, Check, ChevronDown, CircleDot, ClipboardCheck, ListTree, PlayCircle, X } from "lucide-react";
-import { ApiError, get, newKey, post, type LessonList, type PracticeSet, type SkillLevel, type SkillMap } from "@/lib/api";
+import { BookOpen, Check, ChevronDown, CircleDot, ClipboardCheck, Gauge, ListTree, MonitorPlay, PlayCircle, Timer, X } from "lucide-react";
+import { ApiError, get, newKey, post, type LessonList, type Pace, type PracticeSet, type SkillLevel, type SkillMap, type SkillRow, type Video } from "@/lib/api";
 import { buildPath, findStep, type PathView, type Status, type Step, type UnitView } from "@/lib/learning-path";
+import { learningPath } from "@/lib/catalogue";
 import { minutes } from "@/components/video";
 
-// The side tracker for Learn and Practice: the learning path (subjects, units in teaching order,
-// each unit's basics videos and lessons, then its unit check) with this student's progress.
+// Side trackers, one per tab, each about that tab's job:
+// - Learn: concept units of Math and Reading and Writing (basics videos, lessons, unit check).
+// - Practice: speed and accuracy per skill against the test's pace, with timed sets.
+// - Mock: the exam guide (how the digital SAT works, answering smart, test day).
 // A sticky column on laptops; on phones a bar at the top that opens the same list in a drawer.
 
 /** Lessons + skill map for one student, folded into the learning path. */
@@ -23,7 +26,16 @@ export function useLearnData(studentId: string) {
   }, [studentId]);
   useEffect(load, [load]);
   const view = useMemo(() => buildPath(studentId, lessons, skills), [studentId, lessons, skills]);
-  return { lessons, skills, view, error, reload: load };
+  /** Fold a video's new watch progress in, so the tracker ticks it off straight away. */
+  const markVideo = useCallback((v: Video) => {
+    const swap = (list: Video[]) => list.map((x) => (x.label === v.label ? { ...x, watched: v.watched, seconds_watched: v.seconds_watched } : x));
+    setLessons((l) => l && {
+      ...l,
+      orientation: swap(l.orientation),
+      library: Object.fromEntries(Object.entries(l.library).map(([g, list]) => [g, swap(list)])) as LessonList["library"],
+    });
+  }, []);
+  return { lessons, skills, view, error, reload: load, markVideo };
 }
 
 /** Start the unit check of a unit. The server picks the skills and the number of questions. */
@@ -79,36 +91,40 @@ export function Meter({ value, max, label, className = "" }: { value: number; ma
   );
 }
 
-const SUBJECT_SHORT: Record<string, string> = { start: "Start", math: "Math", reading_writing: "Reading & Writing", test_day: "Test day" };
 
-/** The tracker list itself, used in the sidebar and in the phone drawer. */
+const SUBJECT_SHORT: Record<string, string> = { math: "Math", reading_writing: "Reading & Writing" };
+
+function SubjectTabs({ value, onChange }: { value: string; onChange: (id: string) => void }) {
+  return (
+    <div role="tablist" aria-label="Subjects" className="grid grid-cols-2 gap-1 rounded-full bg-background p-1">
+      {learningPath.subjects.map((s) => (
+        <button
+          key={s.id}
+          role="tab"
+          aria-selected={s.id === value}
+          onClick={() => onChange(s.id)}
+          className={`min-h-9 truncate rounded-full px-2 text-xs font-semibold ${s.id === value ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-heading"}`}
+        >
+          {SUBJECT_SHORT[s.id] ?? s.name}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** Learn: the concept units of each subject, with lesson and video progress. */
 export function PathTracker({ view, studentId, current, onNavigate }: { view: PathView; studentId: string; current?: string; onNavigate?: () => void }) {
   const here = current ? findStep(view, current) : null;
-  const initial = here?.unit.subject === "start" ? "math" : (here?.unit.subject ?? (view.next ? (findStep(view, view.next.key)?.unit.subject ?? "math") : "math"));
-  const [subject, setSubject] = useState(initial === "start" ? "math" : initial);
+  const nextSubject = view.next ? findStep(view, view.next.key)?.unit.subject : undefined;
+  const [subject, setSubject] = useState(here?.area === "learn" ? here.unit.subject : (nextSubject ?? "math"));
   const check = useUnitCheck(studentId);
   const shown = view.subjects.find((s) => s.id === subject) ?? view.subjects[0];
   const firstOpen = shown.units.find((u) => u.done < u.total)?.id;
   return (
     <div className="flex flex-col gap-3">
-      <UnitBlock unit={view.start} current={current} open={here?.unit.id === "START" || view.start.done < view.start.total} onNavigate={onNavigate} />
-      <div role="tablist" aria-label="Subjects" className="grid grid-cols-3 gap-1 rounded-full bg-background p-1">
-        {view.subjects.map((s) => (
-          <button
-            key={s.id}
-            role="tab"
-            aria-selected={s.id === shown.id}
-            onClick={() => setSubject(s.id)}
-            className={`min-h-9 truncate rounded-full px-2 text-xs font-semibold ${s.id === shown.id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-heading"}`}
-          >
-            {SUBJECT_SHORT[s.id] ?? s.name}
-          </button>
-        ))}
-      </div>
+      <SubjectTabs value={shown.id} onChange={setSubject} />
       <div role="tabpanel" aria-label={shown.name} className="flex flex-col gap-2">
-        <div className="flex items-center justify-between gap-2 px-1">
-          <p className="text-xs text-muted-foreground">{shown.goal}</p>
-        </div>
+        <p className="px-1 text-xs text-muted-foreground">{shown.goal}</p>
         <div className="flex items-center gap-2 px-1">
           <Meter value={shown.done} max={shown.total} label={`${shown.name} progress`} className="flex-1" />
           <span className="text-xs font-semibold tabular-nums text-heading">{shown.done}/{shown.total}</span>
@@ -127,6 +143,131 @@ export function PathTracker({ view, studentId, current, onNavigate }: { view: Pa
         ))}
         {check.error && <p role="alert" className="px-1 text-xs text-danger">{check.error}</p>}
       </div>
+    </div>
+  );
+}
+
+/** Mock: the exam guide, so the test feels familiar before a mock. */
+export function GuideTracker({ view, current, onNavigate }: { view: PathView; current?: string; onNavigate?: () => void }) {
+  const here = current ? findStep(view, current) : null;
+  const firstOpen = view.guide.units.find((u) => u.done < u.total)?.id;
+  return (
+    <div className="flex flex-col gap-2">
+      <p className="px-1 text-xs text-muted-foreground">{view.guide.summary}</p>
+      {view.guide.units.map((u, i) => (
+        <UnitBlock key={u.id} unit={u} number={i + 1} current={current} open={here ? here.unit.id === u.id : u.id === firstOpen} onNavigate={onNavigate} />
+      ))}
+    </div>
+  );
+}
+
+/** Seconds per question by skill and the test's pace, for the Practice tracker. */
+export function usePace(studentId: string) {
+  const [pace, setPace] = useState<Pace | null>(null);
+  const [skills, setSkills] = useState<SkillMap | null>(null);
+  useEffect(() => {
+    get<Pace>(`/students/${studentId}/pace`).then(setPace).catch(() => setPace(null));
+    get<SkillMap>(`/students/${studentId}/skills`).then(setSkills).catch(() => setSkills(null));
+  }, [studentId]);
+  return { pace, skills };
+}
+
+/** Start a timed set (a clock at test pace on each question) on one skill or a whole section. */
+export function useTimedSet(studentId: string) {
+  const [busy, setBusy] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  async function start(key: string, body: Record<string, unknown>) {
+    setBusy(key);
+    setError(null);
+    try {
+      const set = await post<PracticeSet>(`/students/${studentId}/practice-sets`, { count: 10, ...body, timed: true }, newKey("timed"));
+      window.location.href = `/app/practice/${set.id}`;
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message : "Could not start practice.");
+      setBusy(null);
+    }
+  }
+  return { busy, error, start };
+}
+
+/** "48 s" against the test pace: green at or under it, amber up to a quarter over, red beyond. */
+export function PaceChip({ seconds, target, className = "" }: { seconds: number | null | undefined; target: number; className?: string }) {
+  if (seconds == null) return <span className={`text-[11px] text-muted-foreground ${className}`} title="No timed answers yet">– s</span>;
+  const tone = seconds <= target ? "bg-success/15 text-success" : seconds <= target * 1.25 ? "bg-warning/15 text-warning" : "bg-danger/15 text-danger";
+  return (
+    <span title={`Your median time per question; the test allows about ${target} s`} className={`rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums ${tone} ${className}`}>
+      {seconds} s
+    </span>
+  );
+}
+
+/** Practice: how fast and how well each skill is going, unit by unit, with a timed set per skill. */
+export function PracticeTracker({ studentId, pace, skills }: { studentId: string; pace: Pace | null; skills: SkillMap | null }) {
+  const [subject, setSubject] = useState("math");
+  const timed = useTimedSet(studentId);
+  const check = useUnitCheck(studentId);
+  const shown = learningPath.subjects.find((s) => s.id === subject) ?? learningPath.subjects[0];
+  const target = pace?.targets[shown.id] ?? (shown.id === "math" ? 95 : 71);
+  const row = new Map((skills?.skills ?? []).map((s) => [s.skill_id, s]));
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex items-center gap-3 rounded-[var(--radius-md)] bg-background/60 px-3 py-2 ring-1 ring-hairline">
+        <Gauge aria-hidden className="size-5 shrink-0 text-primary" />
+        <p className="text-xs leading-snug">
+          <span className="font-semibold text-heading">Test pace:</span> about {pace?.targets.reading_writing ?? 71} s a question in Reading and Writing, {pace?.targets.math ?? 95} s in Math.
+        </p>
+      </div>
+      <SubjectTabs value={shown.id} onChange={setSubject} />
+      {shown.units.map((u, i) => {
+        const rows = u.skills.map((id) => row.get(id)).filter((r): r is SkillRow => !!r);
+        const solid = rows.filter((r) => r.level === "solid" || r.level === "mastered").length;
+        return (
+          <details key={u.id} open={i === 0 || rows.some((r) => r.answered > 0)} className="group rounded-[var(--radius-md)] bg-background/60 ring-1 ring-hairline [&_summary::-webkit-details-marker]:hidden">
+            <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 px-3 py-2">
+              <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-muted font-display text-xs text-heading">{i + 1}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-sm font-semibold text-heading">{u.title}</span>
+                <span className="block text-[11px] text-muted-foreground">{solid} of {u.skills.length} skills solid</span>
+              </span>
+              <ChevronDown aria-hidden className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
+            </summary>
+            <ul className="flex flex-col gap-0.5 px-2 pb-2">
+              {u.skills.map((id) => {
+                const r = row.get(id);
+                const p = pace?.skills[id];
+                return (
+                  <li key={id}>
+                    <button
+                      onClick={() => timed.start(id, { skill_id: id })}
+                      disabled={timed.busy !== null}
+                      aria-label={`${r?.name ?? id}: start a timed set of 10`}
+                      className="flex min-h-11 w-full items-center gap-2 rounded-full px-3 py-1.5 text-left text-sm hover:bg-muted disabled:opacity-50"
+                    >
+                      <Timer aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+                      <span className="min-w-0 flex-1 leading-tight">{timed.busy === id ? "Starting…" : (r?.name ?? id)}</span>
+                      <PaceChip seconds={p?.median_seconds} target={target} />
+                      <Mastery level={r?.level ?? "not_started"} />
+                    </button>
+                  </li>
+                );
+              })}
+              <li>
+                <button
+                  onClick={() => check.start(u.id)}
+                  disabled={check.busy !== null}
+                  className="mt-1 flex min-h-11 w-full items-center gap-3 rounded-full border border-dashed border-border px-3 text-left text-sm hover:border-primary disabled:opacity-50"
+                >
+                  <ClipboardCheck aria-hidden className="size-5 shrink-0 text-primary" />
+                  <span className="flex-1 font-semibold text-heading">{check.busy === u.id ? "Starting…" : "Unit check"}</span>
+                  <span className="text-xs text-muted-foreground">mixed set</span>
+                </button>
+              </li>
+            </ul>
+          </details>
+        );
+      })}
+      {(timed.error || check.error) && <p role="alert" className="px-1 text-xs text-danger">{timed.error ?? check.error}</p>}
+      <p className="px-1 text-[11px] text-muted-foreground">Tap a skill for a timed set of 10. Times are a study aid, not a score.</p>
     </div>
   );
 }
@@ -193,10 +334,20 @@ function StepRow({ step, current, onNavigate }: { step: Step; current: boolean; 
 }
 
 /**
- * Page frame with the tracker: a sticky left column from `lg`, and on smaller screens a bar
- * under the header that opens the tracker as a drawer.
+ * Page frame with a tracker: a sticky left column from `lg`, and on smaller screens a bar under
+ * the header that opens the tracker as a drawer.
  */
-export function LearnFrame({ studentId, current, view, children }: { studentId: string; current?: string; view: PathView; children: ReactNode }) {
+export function SideFrame({ title, detail, barTitle, barDetail, done, total, icon = "path", tracker, children }: {
+  title: string;
+  detail: string;
+  barTitle: string;
+  barDetail: string;
+  done?: number;
+  total?: number;
+  icon?: "path" | "pace" | "guide";
+  tracker: (onNavigate?: () => void) => ReactNode;
+  children: ReactNode;
+}) {
   const [open, setOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
@@ -206,52 +357,54 @@ export function LearnFrame({ studentId, current, view, children }: { studentId: 
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
+    const back = opener.current;
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
-      opener.current?.focus();
+      back?.focus();
     };
   }, [open]);
-  const here = current ? findStep(view, current) : null;
-  const all = [view.start, ...view.subjects.flatMap((s) => s.units)];
-  const done = all.reduce((n, u) => n + u.done, 0);
-  const total = all.reduce((n, u) => n + u.total, 0);
+  const Icon = icon === "pace" ? Gauge : icon === "guide" ? MonitorPlay : ListTree;
+  const heading = (
+    <div className="mb-3 flex items-baseline justify-between gap-2 px-1">
+      <p className="font-display text-xl text-heading">{title}</p>
+      <p className="text-xs tabular-nums text-muted-foreground">{detail}</p>
+    </div>
+  );
   return (
     <div className="lg:grid lg:grid-cols-[19rem_minmax(0,1fr)] lg:items-start lg:gap-8">
-      <aside aria-label="Your learning path" className="sticky top-24 hidden max-h-[calc(100dvh-7rem)] overflow-y-auto rounded-[var(--radius-lg)] bg-card p-3 lg:block">
-        <TrackerHeading done={done} total={total} />
-        <PathTracker view={view} studentId={studentId} current={current} />
+      <aside aria-label={title} className="sticky top-24 hidden max-h-[calc(100dvh-7rem)] overflow-y-auto rounded-[var(--radius-lg)] bg-card p-3 lg:block">
+        {heading}
+        {tracker()}
       </aside>
       <div className="min-w-0">
         <button
           ref={opener}
           onClick={() => setOpen(true)}
           aria-expanded={open}
-          aria-controls="path-drawer"
+          aria-controls="side-drawer"
           className="mb-4 flex min-h-12 w-full items-center gap-3 rounded-full bg-card px-4 text-left lg:hidden"
         >
-          <ListTree aria-hidden className="size-5 shrink-0 text-primary" />
+          <Icon aria-hidden className="size-5 shrink-0 text-primary" />
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-sm font-semibold text-heading">{here ? here.unit.title : "Your learning path"}</span>
-            <span className="block text-xs text-muted-foreground">{here ? `Step ${here.index + 1} of ${here.unit.total}` : `${done} of ${total} steps done`}</span>
+            <span className="block truncate text-sm font-semibold text-heading">{barTitle}</span>
+            <span className="block truncate text-xs text-muted-foreground">{barDetail}</span>
           </span>
-          <Meter value={done} max={total} label="Path progress" className="w-16" />
+          {total ? <Meter value={done ?? 0} max={total} label={`${title} progress`} className="w-16" /> : <ChevronDown aria-hidden className="size-4 text-muted-foreground" />}
         </button>
         {children}
       </div>
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <button aria-label="Close" tabIndex={-1} className="absolute inset-0 bg-black/60" onClick={() => setOpen(false)} />
-          <div id="path-drawer" role="dialog" aria-modal="true" aria-label="Your learning path" className="animate-rise absolute inset-y-0 left-0 flex w-[min(24rem,92vw)] flex-col bg-card">
+          <div id="side-drawer" role="dialog" aria-modal="true" aria-label={title} className="animate-rise absolute inset-y-0 left-0 flex w-[min(24rem,92vw)] flex-col bg-card">
             <div className="flex items-center justify-between gap-2 p-3 pb-0">
-              <TrackerHeading done={done} total={total} />
-              <button ref={closeRef} onClick={() => setOpen(false)} aria-label="Close the path" className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-muted">
+              <div className="flex-1">{heading}</div>
+              <button ref={closeRef} onClick={() => setOpen(false)} aria-label="Close" className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-muted">
                 <X aria-hidden className="size-5" />
               </button>
             </div>
-            <div className="flex-1 overflow-y-auto p-3 pb-8">
-              <PathTracker view={view} studentId={studentId} current={current} onNavigate={() => setOpen(false)} />
-            </div>
+            <div className="flex-1 overflow-y-auto p-3 pb-8">{tracker(() => setOpen(false))}</div>
           </div>
         </div>
       )}
@@ -259,11 +412,59 @@ export function LearnFrame({ studentId, current, view, children }: { studentId: 
   );
 }
 
-function TrackerHeading({ done, total }: { done: number; total: number }) {
+/** Learn pages: the concept path. */
+export function LearnFrame({ studentId, current, view, children }: { studentId: string; current?: string; view: PathView; children: ReactNode }) {
+  const here = current ? findStep(view, current) : null;
+  const done = view.subjects.reduce((n, s) => n + s.done, 0);
+  const total = view.subjects.reduce((n, s) => n + s.total, 0);
   return (
-    <div className="mb-3 flex items-baseline justify-between gap-2 px-1">
-      <p className="font-display text-xl text-heading">Your path</p>
-      <p className="text-xs tabular-nums text-muted-foreground">{done} of {total} done</p>
-    </div>
+    <SideFrame
+      title="Your topics"
+      detail={`${done} of ${total} done`}
+      barTitle={here?.area === "learn" ? here.unit.title : "Your topics"}
+      barDetail={here?.area === "learn" ? `Step ${here.index + 1} of ${here.unit.total}` : `${done} of ${total} steps done`}
+      done={done}
+      total={total}
+      tracker={(nav) => <PathTracker view={view} studentId={studentId} current={current} onNavigate={nav} />}
+    >
+      {children}
+    </SideFrame>
+  );
+}
+
+/** Mock pages: the exam guide. */
+export function GuideFrame({ current, view, children }: { current?: string; view: PathView; children: ReactNode }) {
+  const here = current ? findStep(view, current) : null;
+  return (
+    <SideFrame
+      title="The digital SAT"
+      detail={`${view.guide.done} of ${view.guide.total} watched`}
+      barTitle={here?.area === "mock" ? here.unit.title : view.guide.title}
+      barDetail={here?.area === "mock" ? `Video ${here.index + 1} of ${here.unit.total}` : `${view.guide.done} of ${view.guide.total} videos watched`}
+      done={view.guide.done}
+      total={view.guide.total}
+      icon="guide"
+      tracker={(nav) => <GuideTracker view={view} current={current} onNavigate={nav} />}
+    >
+      {children}
+    </SideFrame>
+  );
+}
+
+/** Practice pages: speed and accuracy. */
+export function PracticeFrame({ studentId, children }: { studentId: string; children: ReactNode }) {
+  const { pace, skills } = usePace(studentId);
+  const timedSkills = Object.values(pace?.skills ?? {}).filter((s) => s.timed > 0).length;
+  return (
+    <SideFrame
+      title="Your speed"
+      detail={`${timedSkills} skills timed`}
+      barTitle="Your speed"
+      barDetail={`Test pace: ${pace?.targets.reading_writing ?? 71} s R&W, ${pace?.targets.math ?? 95} s Math`}
+      icon="pace"
+      tracker={() => <PracticeTracker studentId={studentId} pace={pace} skills={skills} />}
+    >
+      {children}
+    </SideFrame>
   );
 }

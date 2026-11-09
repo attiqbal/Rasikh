@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { ArrowRight, BookOpen, ClipboardCheck, GraduationCap, Layers, Repeat, Sparkles, Users } from "lucide-react";
 import { IconTiles } from "@/components/icon-tiles";
 import { JsonLd } from "@/components/json-ld";
+import { SendSignedInHome } from "@/components/returning-visitor";
 import { LandingPreview } from "@/components/landing-preview";
 import { PrimaryButton, SecondaryButton, SectionTitle, SiteFooter, SiteHeader, SiteTabBar } from "@/components/marketing";
 import { exams as catalogueExams } from "@/lib/catalogue";
@@ -90,6 +91,7 @@ export default function Home() {
   return (
     <div className="relative overflow-x-clip">
       <JsonLd data={siteJsonLd()} />
+      <SendSignedInHome />
       <SiteHeader current="/" />
 
       <main>

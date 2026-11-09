@@ -9,6 +9,9 @@ Implements the guardian-owned model in `BUILD_PLAN.md` and the promises in `docs
 - Under-18s cannot sign up themselves; the sign-up page offers to send a parent the parent sign-up link. Minimum age 13 and the guardian consent rules are unchanged.
 - Each student has enrolments (`identity_enrolments`, one row per exam from `content/exams.json`). See `ADDING_AN_EXAM.md`.
 
+## Google sign-in, age checks and children's own sign-in (2026-11-06)
+Continue with Google, school-email and Google-birthday age checks, and parents inviting each child to their own login by email: see `docs/product/AGE_AND_FAMILY_ACCESS.md`. Tests in `backend/tests/test_family_access.py`.
+
 ## Flow
 1. **Register** (`POST /api/v1/auth/register`): an adult guardian gives email and password, confirms they are 18+ and accept the Terms and Privacy Policy (recorded as consent records with the document version). A verification link is emailed. An email that already has an account gets the same 202 response plus an "you already have an account" email, so nobody can probe which addresses exist.
 2. **Verify email** (`POST /auth/verify-email`): single-use link, 2 days. Sign-in is refused until verified.
@@ -30,7 +33,7 @@ Implements the guardian-owned model in `BUILD_PLAN.md` and the promises in `docs
 - Email goes through `EmailSender` (`console`, `postmark`, fake for tests), chosen by `EXAMUTOR_EMAIL_PROVIDER`; the Postmark token is read from the environment only.
 
 ## Not in this PR
-- A student aged 16+ signing in with their own login and a teen-initiated sign-up that asks a guardian to confirm by email. The schema supports it (`login_user_id`); the flow comes with the web app.
+- A teen-initiated sign-up that asks a guardian to confirm by email (children get their own login by parent invite instead, see above).
 - Account closure for the guardian, 18th-birthday handover, MFA, breached-password check, Redis limiter wiring in deployment.
 - Web screens for any of this (next PRs).
 

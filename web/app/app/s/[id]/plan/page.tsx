@@ -24,9 +24,11 @@ function taskLink(id: string, t: PlanTask): string | null {
     case "mock_review":
       return `/app/s/${id}/mock`;
     case "video": {
-      // A video lives on its skill's lesson; the getting-started videos are on the Learn page.
+      // A video lives on its skill's lesson; the getting-started videos are in the Mock tab's
+      // guide to the digital SAT.
       const skill = t.ref?.split("_")[0];
-      if (!t.ref || !skill || skill === "ORIENT") return `/app/s/${id}/lessons`;
+      if (!t.ref || !skill) return `/app/s/${id}/lessons`;
+      if (skill === "ORIENT") return `/app/s/${id}/mock/watch/${t.ref}`;
       return `/app/s/${id}/lessons/LESSON-${skill}#video-${t.ref}`;
     }
     default:

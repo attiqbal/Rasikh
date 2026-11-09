@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { GraduationCap, Users, type LucideIcon } from "lucide-react";
 import { ApiError, post, type AccountType } from "@/lib/api";
 import { Button, ErrorNote, Field, Shell } from "@/components/ui";
+import { GoogleButton } from "@/components/google-button";
 
 // Two ways in (docs/architecture/ACCOUNTS.md): study for yourself, or sign up as a parent and
 // add your children. `?as=learner` or `?as=parent` skips the first step.
@@ -29,6 +30,7 @@ export default function SignUp() {
   useEffect(() => {
     const q = new URLSearchParams(window.location.search).get("as");
     if (q === "learner" || q === "parent") setAs(q);
+    if (new URLSearchParams(window.location.search).get("ask") === "parent") setUnder18(true);
   }, []);
 
   if (under18) return <AskAParent onBack={() => setUnder18(false)} />;
@@ -156,6 +158,17 @@ function SignUpForm({ as, onBack }: { as: AccountType; onBack: () => void }) {
         <ErrorNote message={error} />
         <Button disabled={busy || !terms || !adult}>{busy ? "Creating…" : "Create account"}</Button>
       </form>
+      <GoogleButton
+        label="Or continue with Google"
+        disabled={!terms || !adult || (learner && !nickname.trim())}
+        start={{
+          intent: "sign_up",
+          account_type: as,
+          accepted_terms: terms,
+          is_adult: adult,
+          ...(learner ? { nickname, exam: "sat" } : {}),
+        }}
+      />
       <SignInLink />
     </Shell>
   );
@@ -180,8 +193,8 @@ function AskAParent({ onBack }: { onBack: () => void }) {
   return (
     <Shell title="Ask a parent">
       <p>
-        If you are 13 to 17, a parent or guardian creates the account and adds you. They confirm by email, then you can
-        start straight away on their account.
+        If you are 13 to 17, a parent or guardian creates the account and adds you with your email address. Once they
+        confirm by email, you get your own sign-in link: choose a password or continue with Google.
       </p>
       <Button onClick={share}>{copied ? "Copied, now send it to them" : "Send them the link"}</Button>
       <p className="text-sm text-muted-foreground">Examutor is for learners aged 13 and older.</p>

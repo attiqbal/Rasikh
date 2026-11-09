@@ -5,7 +5,7 @@ import { ApiError, get, newKey, post, type PracticeSet, type SkillLevel, type Sk
 import { Ring } from "@/components/progress";
 import { Card, ErrorNote } from "@/components/ui";
 import { PageTitle } from "@/components/app-nav";
-import { LearnFrame, useLearnData } from "@/components/learn-tracker";
+import { PaceChip, PracticeFrame, useLearnData, usePace } from "@/components/learn-tracker";
 
 const LEVELS: Record<SkillLevel, { label: string; fill: number; stroke: string }> = {
   not_started: { label: "Not started", fill: 0, stroke: "stroke-muted" },
@@ -22,6 +22,7 @@ export default function Skills({ params }: { params: Promise<{ id: string }> }) 
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const path = useLearnData(id);
+  const { pace } = usePace(id);
 
   useEffect(() => {
     get<SkillMap>(`/students/${id}/skills`)
@@ -46,7 +47,7 @@ export default function Skills({ params }: { params: Promise<{ id: string }> }) 
   const focus = map.skills.find((s) => s.skill_id === map.focus);
   const bySkill = new Map(map.skills.map((x) => [x.skill_id, x]));
   return (
-    <LearnFrame studentId={id} view={path.view}>
+    <PracticeFrame studentId={id}>
     <div className="flex flex-col gap-6">
       <PageTitle eyebrow="Practice" title="Skill map" />
       <ErrorNote message={error} />
@@ -90,6 +91,7 @@ export default function Skills({ params }: { params: Promise<{ id: string }> }) 
                           </Ring>
                           <span className="text-sm font-semibold leading-tight">{s.name}</span>
                           <span className="text-xs text-muted-foreground">{lv.label} · {s.questions} questions</span>
+                          <PaceChip seconds={pace?.skills[s.skill_id]?.median_seconds} target={pace?.targets[s.section] ?? (s.section === "math" ? 95 : 71)} />
                         </button>
                         {s.lesson_id && (
                           <a href={`/app/s/${id}/lessons/${s.lesson_id}`} className="block min-h-6 text-center text-xs font-semibold text-primary underline">
@@ -106,6 +108,6 @@ export default function Skills({ params }: { params: Promise<{ id: string }> }) 
         </section>
       ))}
     </div>
-    </LearnFrame>
+    </PracticeFrame>
   );
 }

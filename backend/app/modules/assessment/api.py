@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session
 from app.api.deps import Principal, check_origin, current_principal, get_db, get_identity
 from app.config import Settings, get_settings
 from app.core import idempotency
+from app.modules.assessment import pace
 from app.modules.assessment import practice as pr
 from app.modules.curriculum import learning_path, videos
 from app.modules.identity.service import IdentityService, NotFound
@@ -46,6 +47,8 @@ class NewSet(BaseModel):
     # A unit check from the learning path: the server picks the skills and the number of
     # questions per skill (learning_path.unit_check_plan).
     unit_id: str | None = Field(default=None, max_length=16)
+    # A timed set shows a per-question clock at test pace. A study aid: marking is unchanged.
+    timed: bool = False
 
 
 class AnswerIn(BaseModel):
@@ -83,7 +86,7 @@ def create_set(
         else:
             pset = practice.create_set(who.user, student_id,
                                        Selection(body.section, body.domain, body.skill_id),
-                                       body.count)
+                                       body.count, timed=body.timed)
         return 201, practice.view(pset)
 
     try:
@@ -149,3 +152,17 @@ def finish(set_id: UUID, who: Me, practice: Practice) -> dict[str, Any]:
         return practice.finish(who.user, set_id)
     except NotFound as exc:
         raise HTTPException(404, "Not found") from exc
+
+
+@router.get("/students/{student_id}/pace")
+def student_pace(
+    student_id: UUID, who: Me,
+    identity: Annotated[IdentityService, Depends(get_identity)],
+    db: Annotated[Session, Depends(get_db)],
+) -> dict[str, Any]:
+    """Seconds per question by skill (last 10 practice answers) and the test's pace."""
+    try:
+        profile = identity.owned_profile(who.user, student_id)
+    except NotFound as exc:
+        raise HTTPException(404, "Not found") from exc
+    return pace.student_pace(db, profile.id)

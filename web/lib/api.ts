@@ -8,7 +8,13 @@ export class ApiError extends Error {
     public status: number,
     public detail: unknown,
   ) {
-    super(typeof detail === "string" ? detail : `Request failed (${status})`);
+    super(
+      typeof detail === "string"
+        ? detail
+        : typeof (detail as { message?: unknown } | undefined)?.message === "string"
+          ? (detail as { message: string }).message
+          : `Request failed (${status})`,
+    );
   }
   /** The `error` code when the server sent {error: "..."} */
   get code(): string | undefined {
@@ -76,7 +82,15 @@ export type Student = {
   is_self: boolean;
   /** Courses this student has open, by exam id from content/exams.json ("sat", ...). */
   exams: string[];
+  /** This account is the student's guardian: it manages consents, sign-in, export and delete. */
+  managed_by_me?: boolean;
+  /** This account signs in to this profile (an adult's own, or a child's own login). */
+  signs_in_here?: boolean;
+  /** For the guardian only: the child's own sign-in. */
+  sign_in?: ChildSignIn;
 };
+/** "after_consent": the invite goes out when the parent confirms consent. */
+export type ChildSignIn = { status: "none" | "after_consent" | "invited" | "active"; email: string | null };
 /** "learner" lands on their own study area; "parent" on the family dashboard. */
 export type AccountType = "parent" | "learner";
 export type Me = { id: string; email: string; role: string; account_type: AccountType; students: Student[] };
@@ -190,6 +204,12 @@ export type SkillRow = {
   videos: number;
 };
 export type SkillMap = { skills: SkillRow[]; focus: string | null };
+/** Seconds per question by skill (pace-v1) and the test's pace per section. A study aid. */
+export type Pace = {
+  pace_version: string;
+  targets: Record<string, number>;
+  skills: Record<string, { timed: number; median_seconds: number | null; correct: number }>;
+};
 
 export type LessonBlock = {
   type: "text" | "worked_example" | "key_points" | "checkpoint";

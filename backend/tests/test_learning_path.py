@@ -21,14 +21,16 @@ def test_every_skill_is_taught_once_and_every_video_label_exists() -> None:
     assert sorted(taught) == sorted(known)  # each skill in exactly one unit
     labels = {v.label for v in videos.catalogue()}
     raw = learning_path.raw()
-    assert all(lbl in labels for lbl in raw["start"]["videos"])
-    used = [b for u in learning_path.units() for b in u.basics]
+    guide = [b for u in raw["exam_guide"]["units"] for b in u["basics"]]
+    assert all(lbl in labels for lbl in guide)
+    assert all(not u["skills"] for u in raw["exam_guide"]["units"])  # the guide teaches no skill
+    used = [b for u in learning_path.units() for b in u.basics] + guide
     assert all(b in labels for b in used) and len(used) == len(set(used))
     by_label = {v.label: v for v in videos.catalogue()}
     assert all(by_label[b].skill_id is None for b in used)
     ids = [u.unit_id for u in learning_path.units()]
     assert len(ids) == len(set(ids))
-    assert [s["id"] for s in raw["subjects"]] == ["math", "reading_writing", "test_day"]
+    assert [s["id"] for s in raw["subjects"]] == ["math", "reading_writing"]
 
 
 def test_unit_check_size_is_fixed_by_code() -> None:
@@ -68,7 +70,7 @@ def test_a_unit_check_draws_only_from_the_unit_skills(
     items = pset["items"]
     assert isinstance(items, list) and len(items) == dict(
         learning_path.unit_check_plan(learning_path.unit("RW1")))["RW-SEC-01"]  # type: ignore[arg-type]
-    for bad in ("T1", "NOPE"):  # a unit with no skills has no check; unknown units 404
+    for bad in ("E1", "NOPE"):  # exam-guide units have no check; unknown units 404
         r = client.post(f"/api/v1/students/{sid}/practice-sets", json={"unit_id": bad},
                         headers={"Idempotency-Key": f"unit-check-{bad}", **csrf})
         assert r.status_code == 404
@@ -113,3 +115,37 @@ def test_video_progress_is_owned_and_needs_consent(
     r = client.put(f"/api/v1/students/{sid}/videos/{label}/progress", json={"seconds": 1},
                    headers=csrf_b)
     assert r.status_code == 404
+
+
+def test_pace_targets_come_from_the_test_design() -> None:
+    from app.modules.assessment import pace
+    assert pace.targets() == {"reading_writing": 71, "math": 95}
+    assert pace.median_seconds([]) is None
+    assert pace.median_seconds([30_000, 50_000, 90_000]) == 50
+
+
+@pytest.mark.usefixtures("bank")
+def test_pace_by_skill_and_in_the_set_summary(
+    client: TestClient, mail: FakeEmailSender, session: Session
+) -> None:
+    sid, csrf = consented_student(client, mail)
+    pset = new_set(client, sid, csrf, skill_id="MATH-ALG-01", count=3, timed=True)
+    row = session.get(PracticeSet, UUID(str(pset["id"])))
+    assert row is not None and row.selection["timed"] is True
+    assert row.selection["pace_version"] == "pace-v1"
+    items = pset["items"]
+    assert isinstance(items, list)
+    for item, secs in zip(items, (40, 80, 120), strict=True):
+        answer = "A" if item["question"]["answer_type"] == "multiple_choice" else "1"
+        r = client.put(f"/api/v1/practice-sets/{pset['id']}/items/{item['position']}",
+                       json={"answer": answer, "time_ms": secs * 1000}, headers=csrf)
+        assert r.status_code == 200, r.text
+    summary = client.post(f"/api/v1/practice-sets/{pset['id']}/finish", headers=csrf).json()
+    assert summary["pace"] == {"pace_version": "pace-v1", "median_seconds": 80,
+                               "target_seconds": 95, "timed": True}
+    out = client.get(f"/api/v1/students/{sid}/pace").json()
+    assert out["targets"]["math"] == 95
+    assert out["skills"]["MATH-ALG-01"]["timed"] == 3
+    assert out["skills"]["MATH-ALG-01"]["median_seconds"] == 80
+    consented_student(client, mail, "b@example.com")  # now signed in as another guardian
+    assert client.get(f"/api/v1/students/{sid}/pace").status_code == 404
