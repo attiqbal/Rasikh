@@ -37,8 +37,4 @@ export function studentHref(student: Student | null, sub: string, chooser: strin
   return student ? `/app/s/${student.id}${sub}` : chooser;
 }
 
-/** Where to land after sign-in: a learner's own Today page, otherwise the family dashboard. */
-export function homeFor(me: Me | null): string {
-  const own = me?.students.find((s) => s.is_self && s.consents.guardian_consent);
-  return me?.account_type === "learner" && own ? `/app/s/${own.id}` : "/app";
-}
+export { homeFor } from "./landing.ts";

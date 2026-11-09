@@ -399,3 +399,16 @@ def test_deleting_a_student_also_erases_their_tutor_records(
     left = session.scalar(text("select count(*) from ai_gateway_interactions "
                                "where student_profile_id = :i"), {"i": sid})
     assert left == 0
+
+
+def test_sign_in_cookie_survives_a_browser_restart(
+    client: TestClient, mail: FakeEmailSender
+) -> None:
+    """The session cookie is persistent (Max-Age), not a browser-session cookie, so closing and
+    reopening the browser keeps you signed in until the session's own expiry."""
+    signup(client, mail)
+    r = client.post("/api/v1/auth/login", json={"email": "g@example.com", "password": GOOD})
+    header = r.headers["set-cookie"].lower()
+    days = get_settings().session_ttl_days
+    assert f"max-age={days * 86400}" in header
+    assert "httponly" in header and "samesite=lax" in header and "path=/" in header

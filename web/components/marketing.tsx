@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ArrowRight, GraduationCap, Info, Package, Route, Sparkles } from "lucide-react";
 import { Logo } from "@/components/logo";
+import { HeaderAccount } from "@/components/returning-visitor";
 
 // Shared chrome for the signed-out site: the floating pill header with its menu, the sitemap
 // footer, the phone call-to-action bar and the poster type pieces. See docs/product/SITEMAP.md.
@@ -38,18 +39,7 @@ export function SiteHeader({ current }: { current?: string }) {
           ))}
         </nav>
         <div className="flex items-center gap-1 text-sm font-medium">
-          <a href="/sign-in" className="inline-flex min-h-10 items-center rounded-full px-3 hover:bg-[#333]">
-            Sign in
-          </a>
-          <a href="/sign-up" className="hidden min-h-10 items-center rounded-full px-3 hover:bg-[#333] sm:inline-flex">
-            Sign up
-          </a>
-          <a
-            href="/sign-up"
-            className="hidden min-h-10 items-center gap-1.5 rounded-full bg-primary px-4 text-primary-foreground hover:brightness-105 sm:inline-flex"
-          >
-            Start free <ArrowRight aria-hidden className="size-4" />
-          </a>
+          <HeaderAccount />
         </div>
       </div>
     </header>
