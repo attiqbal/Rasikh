@@ -1,0 +1,54 @@
+{
+  "lesson_id": "LESSON-GM-QR-02",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "GM-QR-02",
+  "title": "Combined rates and work",
+  "summary": "Add rates, never times, and use them for pipes, machines and people working together.",
+  "minutes": 8,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAT material.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Think in rates",
+      "body": "A rate is how much gets done in one unit of time. If a pipe fills a tank in 6 hours, its rate is 1/6 of the tank per hour.\n\nWhen things work together their rates add. When one works against another (a pipe that empties), subtract."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: filling and emptying",
+      "problem": "One pipe fills a tank in 6 hours. A second empties the full tank in 12 hours. With both open, how long does the empty tank take to fill?",
+      "steps": [
+        "Filling rate: 1/6 per hour. Emptying rate: 1/12 per hour.",
+        "Net rate: 1/6 - 1/12 = 2/12 - 1/12 = 1/12 per hour.",
+        "Time = 1 / (1/12) = 12 hours."
+      ],
+      "answer": "12 hours"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "A practice question on combined rates."
+    },
+    {
+      "type": "text",
+      "title": "Machines with different outputs",
+      "body": "If machine A fills 120 bottles in 5 hours, its rate is 24 an hour. Always convert to a per-hour rate first, then add and multiply by the time."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Rate = amount / time. Add rates for working together; subtract for working against.",
+        "Never add times.",
+        "Total time = whole job / combined rate."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another question on the same skill."
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+{
+  "spec_version": "ets-2026-11-09",
+  "note": "Skill names and groupings are Examutor's own, based on public ETS descriptions of GRE content.",
+  "skills": [
+    {
+      "skill_id": "GRE-VR-01",
+      "section": "verbal_reasoning",
+      "domain": "Text Completion and Sentence Equivalence",
+      "name": "Text completion, one blank",
+      "description": "Choose the word that fits the logic of a one-sentence passage.",
+      "prerequisites": [],
+      "question_format": "multiple_choice",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "One or two sentences with one blank and five options.",
+        "common_distractor_patterns": [
+          "right tone, wrong logic",
+          "word that fits only half the sentence",
+          "opposite of what the clue requires",
+          "common word with an unusual meaning"
+        ],
+        "difficulty_levers": [
+          "vocabulary level",
+          "how explicit the clue is",
+          "contrast or reversal words (although, far from)"
+        ]
+      },
+      "sources": [
+        "https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html"
+      ],
+      "spec_version": "ets-2026-11-09"
+    },
+    {
+      "skill_id": "GRE-VR-02",
+      "section": "verbal_reasoning",
+      "domain": "Text Completion and Sentence Equivalence",
+      "name": "Text completion, two or three blanks",
+      "description": "Fill several blanks so the whole passage stays consistent.",
+      "prerequisites": [
+        "GRE-VR-01"
+      ],
+      "question_format": "text_completion",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "Two to five sentences with two or three blanks, three options per blank; all blanks must be right.",
+        "common_distractor_patterns": [
+          "blank one right, blank two clashes with it",
+          "options that repeat the same idea in a different tone"
+        ],
+        "difficulty_levers": [
+          "number of blanks",
+          "how much blank two depends on blank one",
+          "abstract vocabulary"
+        ]
+      },
+      "sources": [
+        "https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html"
+      ],
+      "spec_version": "ets-2026-11-09"
+    },
+    {
+      "skill_id": "GRE-VR-03",
+      "section": "verbal_reasoning",
+      "domain": "Text Completion and Sentence Equivalence",
+      "name": "Sentence equivalence",
+      "description": "Pick the two options that complete one sentence with the same meaning.",
+      "prerequisites": [
+        "GRE-VR-01"
+      ],
+      "question_format": "multi_select",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "One sentence, one blank, six options; exactly two give sentences of equal meaning.",
+        "common_distractor_patterns": [
+          "a synonym pair that does not fit the sentence",
+          "a single option that fits but has no partner",
+          "near synonyms with different strength"
+        ],
+        "difficulty_levers": [
+          "vocabulary level",
+          "number of near-synonym decoys"
+        ]
+      },
+      "sources": [
+        "https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html"
+      ],
+      "spec_version": "ets-2026-11-09"
+    },
+    {
+      "skill_id": "GRE-VR-04",
+      "section": "verbal_reasoning",
+      "domain": "Reading Comprehension",
+      "name": "Main idea and detail",
+      "description": "Find what a passage is mainly about and what it states directly.",
+      "prerequisites": [],
+      "question_format": "multiple_choice",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "A passage of one paragraph (about 60-150 words) and a main idea or detail question; sometimes select-in-passage.",
+        "common_distractor_patterns": [
+          "true detail that is not the main point",
+          "too broad or too narrow",
+          "claim the passage never makes"
+        ],
+        "difficulty_levers": [
+          "passage length and density",
+          "abstract vocabulary",
+          "how many competing details"
+        ]
+      },
+      "sources": [
+        "https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html"
+      ],
+      "spec_version": "ets-2026-11-09"
+    },
+    {
+      "skill_id": "GRE-VR-05",
+      "section": "verbal_reasoning",
+      "domain": "Reading Comprehension",
+      "name": "Inference and author's purpose",
+      "description": "Work out what must follow from a passage and why the author wrote a sentence or paragraph.",
+      "prerequisites": [
+        "GRE-VR-04"
+      ],
+      "question_format": "multiple_choice",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "A passage and a question asking what can be inferred or what a part does.",
+        "common_distractor_patterns": [
+          "overreaches beyond what the text supports",
+          "restates the text without inferring",
+          "reverses the author's attitude"
+        ],
+        "difficulty_levers": [
+          "amount of unstated reasoning",
+          "tone and hedging words"
+        ]
+      },
+      "sources": [
+        "https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html"
+      ],
+      "spec_version": "ets-2026-11-09"
+    },
+    {
+      "skill_id": "GRE-VR-06",
+      "section": "verbal_reasoning",
+      "domain": "Reading Comprehension",
+      "name": "Argument evaluation",
+      "description": "Strengthen, weaken or find the assumption in a short argument.",
+      "prerequisites": [
+        "GRE-VR-05"
+      ],
+      "question_format": "multiple_choice",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "A short argument of three or four sentences and a question about its support.",
+        "common_distractor_patterns": [
+          "irrelevant detail",
+          "strengthens when asked to weaken",
+          "restates the conclusion",
+          "extreme wording"
+        ],
+        "difficulty_levers": [
+          "how hidden the assumption is",
+          "plausible rival explanations"
+        ]
+      },
+      "sources": [
+        "https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html"
+      ],
+      "spec_version": "ets-2026-11-09"
+    },
+    {
+      "skill_id": "GRE-QR-01",
+      "section": "quantitative_reasoning",
+      "domain": "Arithmetic",
+      "name": "Arithmetic and number properties",
+      "description": "Integers, factors, multiples, remainders, powers and roots.",
+      "prerequisites": [],
+      "question_format": "multiple_choice",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "A compact problem with integer properties; numeric entry or quantitative comparison are common.",
+        "common_distractor_patterns": [
+          "forgetting 1 or 0",
+          "counting a repeated factor twice",
+          "using the wrong unit digit cycle"
+        ],
+        "difficulty_levers": [
+          "size of the numbers",
+          "number of steps",
+          "hidden restrictions (positive, integer)"
+        ]
+      },
+      "sources": [
+        "https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html"
+      ],
+      "spec_version": "ets-2026-11-09"
+    },
+    {
+      "skill_id": "GRE-QR-02",
+      "section": "quantitative_reasoning",
+      "domain": "Arithmetic",
+      "name": "Ratio, percent and rates",
+      "description": "Percent change, ratios, proportion and rate problems.",
+      "prerequisites": [
+        "GRE-QR-01"
+      ],
+      "question_format": "numeric_entry",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "A word problem with percent change, ratio parts or a rate.",
+        "common_distractor_patterns": [
+          "adding successive percents",
+          "using the wrong base for a percent",
+          "mixing part and whole in a ratio"
+        ],
+        "difficulty_levers": [
+          "successive changes",
+          "unit conversion",
+          "whether the base is stated"
+        ]
+      },
+      "sources": [
+        "https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html"
+      ],
+      "spec_version": "ets-2026-11-09"
+    },
+    {
+      "skill_id": "GRE-QR-03",
+      "section": "quantitative_reasoning",
+      "domain": "Algebra",
+      "name": "Equations, inequalities and absolute value",
+      "description": "Solve linear equations, inequalities and absolute value equations.",
+      "prerequisites": [
+        "GRE-QR-02"
+      ],
+      "question_format": "multi_select",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "An equation or inequality; may ask for all solutions or a quantitative comparison.",
+        "common_distractor_patterns": [
+          "dropping the negative case of absolute value",
+          "flipping an inequality wrongly",
+          "dividing by zero"
+        ],
+        "difficulty_levers": [
+          "number of cases",
+          "whether the variable's sign is known"
+        ]
+      },
+      "sources": [
+        "https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html"
+      ],
+      "spec_version": "ets-2026-11-09"
+    },
+    {
+      "skill_id": "GRE-QR-04",
+      "section": "quantitative_reasoning",
+      "domain": "Algebra",
+      "name": "Exponents and functions",
+      "description": "Laws of exponents, evaluate and compare functions.",
+      "prerequisites": [
+        "GRE-QR-03"
+      ],
+      "question_format": "multiple_choice",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "An exponential equation or a function evaluation.",
+        "common_distractor_patterns": [
+          "multiplying exponents when they should be added",
+          "sign errors on negative inputs"
+        ],
+        "difficulty_levers": [
+          "different bases that share a prime",
+          "nested functions"
+        ]
+      },
+      "sources": [
+        "https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html"
+      ],
+      "spec_version": "ets-2026-11-09"
+    },
+    {
+      "skill_id": "GRE-QR-05",
+      "section": "quantitative_reasoning",
+      "domain": "Geometry",
+      "name": "Geometry",
+      "description": "Perimeter, area, right triangles, circles and angles.",
+      "prerequisites": [
+        "GRE-QR-03"
+      ],
+      "question_format": "multiple_choice",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "A figure described in words or a diagram; formulas are not supplied.",
+        "common_distractor_patterns": [
+          "area for perimeter",
+          "assuming a diagram is to scale",
+          "using diameter as radius"
+        ],
+        "difficulty_levers": [
+          "number of shapes combined",
+          "whether a diagram is given"
+        ]
+      },
+      "sources": [
+        "https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html"
+      ],
+      "spec_version": "ets-2026-11-09"
+    },
+    {
+      "skill_id": "GRE-QR-06",
+      "section": "quantitative_reasoning",
+      "domain": "Data analysis",
+      "name": "Statistics, counting and probability",
+      "description": "Mean, median, combinations, permutations and simple probability.",
+      "prerequisites": [
+        "GRE-QR-02"
+      ],
+      "question_format": "multiple_choice",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "A data set or counting situation.",
+        "common_distractor_patterns": [
+          "order counted when it should not be",
+          "median taken from unsorted data",
+          "forgetting equal-weight averages"
+        ],
+        "difficulty_levers": [
+          "size of the set",
+          "whether order matters"
+        ]
+      },
+      "sources": [
+        "https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html"
+      ],
+      "spec_version": "ets-2026-11-09"
+    },
+    {
+      "skill_id": "GRE-AW-01",
+      "section": "analytical_writing",
+      "domain": "Analyze an Issue",
+      "name": "Analyze an Issue essay",
+      "description": "Write a focused, supported essay taking a position on a general issue.",
+      "prerequisites": [],
+      "question_format": "essay",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "A short claim and instructions; the response is a 30-minute essay.",
+        "common_distractor_patterns": [
+          "restating the prompt only",
+          "one-sided treatment",
+          "examples with no link to the claim"
+        ],
+        "difficulty_levers": [
+          "abstract of the prompt",
+          "need to weigh both sides"
+        ],
+        "scoring_note": "Not auto-scored. Learners self-assess against Examutor's own rubric; no AI-decided score is shown (invariant 1)."
+      },
+      "sources": [
+        "https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html"
+      ],
+      "spec_version": "ets-2026-11-09"
+    }
+  ]
+}

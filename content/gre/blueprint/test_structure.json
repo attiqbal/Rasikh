@@ -1,0 +1,114 @@
+{
+  "spec_version": "ets-2026-11-09",
+  "accessed": "2026-11-09",
+  "verified": true,
+  "sources": [
+    "https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html"
+  ],
+  "exam": "gre",
+  "total_minutes": 118,
+  "total_minutes_note": "ETS says about 1 hour 58 minutes; sections sum to 118.",
+  "sections": [
+    {
+      "section": "analytical_writing",
+      "order": 1,
+      "fixed_first": true,
+      "tasks": 1,
+      "task": "Analyze an Issue",
+      "minutes": 30,
+      "scored_by": "writing rubric (self-assessed in Examutor)"
+    },
+    {
+      "section": "verbal_reasoning",
+      "parts": [
+        {
+          "part": 1,
+          "questions": 12,
+          "minutes": 18,
+          "difficulty": "average"
+        },
+        {
+          "part": 2,
+          "questions": 15,
+          "minutes": 23,
+          "difficulty": "easier, average or harder by part 1"
+        }
+      ],
+      "questions": 27,
+      "minutes": 41,
+      "domains": [
+        "Text Completion and Sentence Equivalence",
+        "Reading Comprehension"
+      ],
+      "scale": "130 to 170, 1-point steps",
+      "scale_verified": true,
+      "question_formats": [
+        "multiple_choice_single",
+        "multiple_choice_multiple",
+        "text_completion",
+        "sentence_equivalence",
+        "reading_comprehension",
+        "select_in_passage"
+      ]
+    },
+    {
+      "section": "quantitative_reasoning",
+      "parts": [
+        {
+          "part": 1,
+          "questions": 12,
+          "minutes": 21,
+          "difficulty": "average"
+        },
+        {
+          "part": 2,
+          "questions": 15,
+          "minutes": 26,
+          "difficulty": "easier, average or harder by part 1"
+        }
+      ],
+      "questions": 27,
+      "minutes": 47,
+      "domains": [
+        "Arithmetic",
+        "Algebra",
+        "Geometry",
+        "Data analysis"
+      ],
+      "scale": "130 to 170, 1-point steps",
+      "scale_verified": true,
+      "calculator": "on-screen calculator provided",
+      "question_formats": [
+        "quantitative_comparison",
+        "multiple_choice_single",
+        "multiple_choice_multiple",
+        "numeric_entry",
+        "data_interpretation_set"
+      ]
+    }
+  ],
+  "order_rule": "Analytical Writing first; Verbal and Quantitative follow in either order.",
+  "adaptive": {
+    "type": "section_level",
+    "part1": "average difficulty",
+    "part2": "difficulty set by part 1 performance",
+    "scoring_note": "ETS: score uses the number correct across both parts and the difficulty of part 2.",
+    "examutor_routing_policy": "Examutor's own versioned routing rule (not published by ETS); see docs/assessment/GRE_GMAT_SCORING.md"
+  },
+  "navigation": "Within a part: skip, return, change answers, Mark and Review.",
+  "answer_types": [
+    "multiple_choice",
+    "multi_select",
+    "text_completion",
+    "quantitative_comparison",
+    "numeric_entry"
+  ],
+  "answer_types_note": "Item formats are public knowledge from ETS descriptions; Examutor's wording of each is its own.",
+  "unverified": [
+    "exact content-area percentages",
+    "whether an unscored section appears in the shorter test",
+    "raw-to-scaled conversion (not public)"
+  ],
+  "scale_aw": "0 to 6 in half-point steps (ETS)",
+  "multiple_answer_partial_credit": false
+}

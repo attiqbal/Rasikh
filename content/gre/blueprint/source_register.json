@@ -1,0 +1,33 @@
+{
+  "rule": "A source is usable only when its licence text, publisher and provenance are recorded here and permit commercial reuse.",
+  "sources": [
+    {
+      "id": "ets-official",
+      "source": "ETS GRE official pages",
+      "url": "https://www.ets.org/gre/",
+      "status": "reference_only",
+      "detail": "Test design facts paraphrased. No ETS question text is stored. No ETS logos, no endorsement claims."
+    },
+    {
+      "id": "ets-powerprep",
+      "source": "ETS POWERPREP and Official Guide",
+      "url": "https://www.ets.org/gre/test-takers/general-test/prepare/",
+      "status": "prohibited",
+      "detail": "Copyrighted ETS questions. Never copy, closely paraphrase or store."
+    },
+    {
+      "id": "third-party-gre-banks",
+      "source": "Commercial and community GRE question sets and word lists",
+      "url": "https://www.ets.org/gre/",
+      "status": "prohibited",
+      "detail": "Provenance unknown or copyrighted; vocabulary lists from them are not used. Examutor writes its own sentences."
+    },
+    {
+      "id": "public-domain-prose",
+      "source": "US government works and pre-1930 published prose",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105",
+      "status": "candidate_not_used",
+      "detail": "Possible later source for Reading Comprehension passages once Atif approves; same rules as the SAT register entry."
+    }
+  ]
+}

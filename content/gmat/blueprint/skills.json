@@ -1,0 +1,354 @@
+{
+  "spec_version": "gmac-2026-11-09",
+  "note": "Skill names and groupings are Examutor's own, based on public GMAC descriptions of GMAT Focus content.",
+  "skills": [
+    {
+      "skill_id": "GM-QR-01",
+      "section": "quantitative_reasoning",
+      "domain": "Arithmetic",
+      "name": "Number properties and counting",
+      "description": "Divisibility, multiples, factors and counting integers that meet a condition.",
+      "prerequisites": [],
+      "question_format": "multiple_choice",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "A short problem on integer properties with five options.",
+        "common_distractor_patterns": [
+          "off-by-one counting",
+          "using the sum instead of the lowest common multiple",
+          "forgetting the condition is on both numbers"
+        ],
+        "difficulty_levers": [
+          "size of the numbers",
+          "number of conditions"
+        ]
+      },
+      "sources": [
+        "https://www.mba.com/exams/gmat-exam/about/exam-structure"
+      ],
+      "spec_version": "gmac-2026-11-09"
+    },
+    {
+      "skill_id": "GM-QR-02",
+      "section": "quantitative_reasoning",
+      "domain": "Arithmetic",
+      "name": "Percents, ratios and rates",
+      "description": "Successive percent changes, ratios, combined rates and work problems.",
+      "prerequisites": [
+        "GM-QR-01"
+      ],
+      "question_format": "multiple_choice",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "A word problem with a percent change or a rate.",
+        "common_distractor_patterns": [
+          "adding successive percents",
+          "adding times instead of rates",
+          "wrong base for a percent"
+        ],
+        "difficulty_levers": [
+          "number of steps",
+          "unit changes"
+        ]
+      },
+      "sources": [
+        "https://www.mba.com/exams/gmat-exam/about/exam-structure"
+      ],
+      "spec_version": "gmac-2026-11-09"
+    },
+    {
+      "skill_id": "GM-QR-03",
+      "section": "quantitative_reasoning",
+      "domain": "Algebra",
+      "name": "Equations and inequalities",
+      "description": "Solve systems, quadratics and ranges for expressions.",
+      "prerequisites": [
+        "GM-QR-02"
+      ],
+      "question_format": "multiple_choice",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "Equations or ranges with five options; Quantitative has no geometry in the Focus Edition.",
+        "common_distractor_patterns": [
+          "sign errors when subtracting ranges",
+          "missing a second root"
+        ],
+        "difficulty_levers": [
+          "number of variables",
+          "strict versus non-strict bounds"
+        ]
+      },
+      "sources": [
+        "https://www.mba.com/exams/gmat-exam/about/exam-structure"
+      ],
+      "spec_version": "gmac-2026-11-09"
+    },
+    {
+      "skill_id": "GM-VR-01",
+      "section": "verbal_reasoning",
+      "domain": "Reading Comprehension",
+      "name": "Main idea and structure",
+      "description": "Identify a passage's main point and what a part of it does.",
+      "prerequisites": [],
+      "question_format": "multiple_choice",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "A passage of 100-250 words and one or more questions.",
+        "common_distractor_patterns": [
+          "true detail, wrong scope",
+          "too broad",
+          "reverses the author's attitude"
+        ],
+        "difficulty_levers": [
+          "passage density",
+          "abstract vocabulary"
+        ]
+      },
+      "sources": [
+        "https://www.mba.com/exams/gmat-exam/about/exam-structure"
+      ],
+      "spec_version": "gmac-2026-11-09"
+    },
+    {
+      "skill_id": "GM-VR-02",
+      "section": "verbal_reasoning",
+      "domain": "Reading Comprehension",
+      "name": "Inference and detail",
+      "description": "Decide what a passage states or implies.",
+      "prerequisites": [
+        "GM-VR-01"
+      ],
+      "question_format": "multiple_choice",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "A passage and a question asking what is supported or implied.",
+        "common_distractor_patterns": [
+          "overreach beyond the text",
+          "restating without inference"
+        ],
+        "difficulty_levers": [
+          "hedged language",
+          "length of the inference chain"
+        ]
+      },
+      "sources": [
+        "https://www.mba.com/exams/gmat-exam/about/exam-structure"
+      ],
+      "spec_version": "gmac-2026-11-09"
+    },
+    {
+      "skill_id": "GM-VR-03",
+      "section": "verbal_reasoning",
+      "domain": "Critical Reasoning",
+      "name": "Assumption",
+      "description": "Name the unstated premise an argument needs.",
+      "prerequisites": [],
+      "question_format": "multiple_choice",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "A short argument and a question asking what it assumes.",
+        "common_distractor_patterns": [
+          "restates the conclusion",
+          "too extreme",
+          "relevant to the topic but not needed"
+        ],
+        "difficulty_levers": [
+          "how hidden the gap is"
+        ]
+      },
+      "sources": [
+        "https://www.mba.com/exams/gmat-exam/about/exam-structure"
+      ],
+      "spec_version": "gmac-2026-11-09"
+    },
+    {
+      "skill_id": "GM-VR-04",
+      "section": "verbal_reasoning",
+      "domain": "Critical Reasoning",
+      "name": "Strengthen and weaken",
+      "description": "Choose the fact that most supports or undermines a conclusion.",
+      "prerequisites": [
+        "GM-VR-03"
+      ],
+      "question_format": "multiple_choice",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "A short argument and a strengthen or weaken question.",
+        "common_distractor_patterns": [
+          "strengthens when asked to weaken",
+          "irrelevant detail",
+          "out of scope"
+        ],
+        "difficulty_levers": [
+          "strength of rival explanation"
+        ]
+      },
+      "sources": [
+        "https://www.mba.com/exams/gmat-exam/about/exam-structure"
+      ],
+      "spec_version": "gmac-2026-11-09"
+    },
+    {
+      "skill_id": "GM-VR-05",
+      "section": "verbal_reasoning",
+      "domain": "Critical Reasoning",
+      "name": "Flaws and evaluation",
+      "description": "Name the reasoning error in an argument.",
+      "prerequisites": [
+        "GM-VR-03"
+      ],
+      "question_format": "multiple_choice",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "A short argument and a question asking what is wrong with the reasoning.",
+        "common_distractor_patterns": [
+          "describes a flaw the argument does not commit",
+          "too vague"
+        ],
+        "difficulty_levers": [
+          "common flaw type: sample, cause, scope"
+        ]
+      },
+      "sources": [
+        "https://www.mba.com/exams/gmat-exam/about/exam-structure"
+      ],
+      "spec_version": "gmac-2026-11-09"
+    },
+    {
+      "skill_id": "GM-DI-01",
+      "section": "data_insights",
+      "domain": "Data Sufficiency",
+      "name": "Data sufficiency",
+      "description": "Decide whether the given statements are enough to answer a question.",
+      "prerequisites": [
+        "GM-QR-03"
+      ],
+      "question_format": "data_sufficiency",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "A question and two statements; five fixed answer choices about which statements suffice.",
+        "common_distractor_patterns": [
+          "answering the question rather than judging sufficiency",
+          "combining statements too soon",
+          "ignoring a constraint in the stem"
+        ],
+        "difficulty_levers": [
+          "hidden constraints",
+          "yes/no versus value questions"
+        ]
+      },
+      "sources": [
+        "https://www.mba.com/exams/gmat-exam/about/exam-structure"
+      ],
+      "spec_version": "gmac-2026-11-09"
+    },
+    {
+      "skill_id": "GM-DI-02",
+      "section": "data_insights",
+      "domain": "Table Analysis",
+      "name": "Table analysis",
+      "description": "Sort and read a data table to judge statements.",
+      "prerequisites": [
+        "GM-QR-02"
+      ],
+      "question_format": "table_analysis",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "A table and several statements, each judged yes/no or true/false.",
+        "common_distractor_patterns": [
+          "treating equal percent changes as different",
+          "comparing counts when percents are asked"
+        ],
+        "difficulty_levers": [
+          "number of columns",
+          "derived measures"
+        ]
+      },
+      "sources": [
+        "https://www.mba.com/exams/gmat-exam/about/exam-structure"
+      ],
+      "spec_version": "gmac-2026-11-09"
+    },
+    {
+      "skill_id": "GM-DI-03",
+      "section": "data_insights",
+      "domain": "Graphics Interpretation",
+      "name": "Graphics interpretation",
+      "description": "Read a chart or graph and complete statements using menus.",
+      "prerequisites": [
+        "GM-DI-02"
+      ],
+      "question_format": "graphics_interpretation",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "A chart (figure required) and statements with drop-down answers.",
+        "common_distractor_patterns": [
+          "misreading axis scale",
+          "reading the wrong series"
+        ],
+        "difficulty_levers": [
+          "scale",
+          "number of series"
+        ]
+      },
+      "sources": [
+        "https://www.mba.com/exams/gmat-exam/about/exam-structure"
+      ],
+      "spec_version": "gmac-2026-11-09"
+    },
+    {
+      "skill_id": "GM-DI-04",
+      "section": "data_insights",
+      "domain": "Two-Part Analysis",
+      "name": "Two-part analysis",
+      "description": "Choose one value for each of two linked parts.",
+      "prerequisites": [
+        "GM-QR-03"
+      ],
+      "question_format": "two_part_analysis",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "A scenario with two answers to select from one shared list.",
+        "common_distractor_patterns": [
+          "one part right, the other breaks the link",
+          "picking the same value twice"
+        ],
+        "difficulty_levers": [
+          "number of constraints"
+        ]
+      },
+      "sources": [
+        "https://www.mba.com/exams/gmat-exam/about/exam-structure"
+      ],
+      "spec_version": "gmac-2026-11-09"
+    },
+    {
+      "skill_id": "GM-DI-05",
+      "section": "data_insights",
+      "domain": "Multi-Source Reasoning",
+      "name": "Multi-source reasoning",
+      "description": "Combine information from several tabs of text, tables and charts.",
+      "prerequisites": [
+        "GM-DI-02",
+        "GM-VR-02"
+      ],
+      "question_format": "multiple_choice",
+      "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; no official bands are published for this exam.",
+      "authoring": {
+        "item_shape": "Two or three tabs and questions needing facts from more than one tab.",
+        "common_distractor_patterns": [
+          "using one tab only",
+          "ignoring a rule stated in another tab"
+        ],
+        "difficulty_levers": [
+          "number of tabs",
+          "hidden rule in text"
+        ]
+      },
+      "sources": [
+        "https://www.mba.com/exams/gmat-exam/about/exam-structure"
+      ],
+      "spec_version": "gmac-2026-11-09"
+    }
+  ]
+}
