@@ -14,6 +14,11 @@ test("a learner lands on their own Today page, a parent on the family dashboard"
   assert.equal(homeFor(null), "/app");
 });
 
+test("an invited child who signs in here lands on their own Today page", () => {
+  const child = { ...student("c1", false), signs_in_here: true } as unknown as Me["students"][number];
+  assert.equal(homeFor(me("learner", [child])), "/app/s/c1");
+});
+
 test("next only ever points inside the app", () => {
   assert.equal(safeNext("/app/s/s1/learn"), "/app/s/s1/learn");
   assert.equal(safeNext("/app?x=1"), "/app?x=1");

@@ -17,12 +17,15 @@ from app.config import Settings
 from app.core.email import EmailMessage, EmailSender
 from app.modules.admin_audit import service as audit
 from app.modules.curriculum import exams
-from app.modules.identity import security
+from app.modules.identity import age, security
+from app.modules.identity.google import GoogleClient, GoogleError, GoogleIdentity
 from app.modules.identity.models import (
     AuthSession,
     ConsentRecord,
     EmailToken,
     Enrolment,
+    ExternalLogin,
+    LoginState,
     StudentProfile,
     User,
 )
@@ -44,7 +47,10 @@ TOKEN_TTL = {
     "verify_email": timedelta(days=2),
     "reset_password": timedelta(hours=1),
     "guardian_consent": timedelta(days=7),
+    "child_invite": timedelta(days=7),
 }
+GOOGLE_STATE_TTL = timedelta(minutes=10)
+GOOGLE_INTENTS = ("sign_in", "sign_up", "accept_invite")
 NICKNAME_RE = re.compile(r"^[\w .'-]{1,40}$")
 ACCOUNT_TYPES = ("parent", "learner")
 
@@ -67,6 +73,16 @@ class NotFound(Exception):
 
 class InvalidInput(ValueError):
     pass
+
+
+class AskAParent(InvalidInput):
+    """The age signals say this person is under 18, so a parent has to add them."""
+
+    code = "ask_a_parent"
+
+
+class NotRegistered(Exception):
+    """Continue with Google on the sign-in page, but no account has that email yet."""
 
 
 def now() -> datetime:
@@ -111,6 +127,7 @@ class IdentityService:
             raise InvalidInput(
                 "Confirm you are 18 or older and accept the Terms and Privacy Policy."
             )
+        self._check_adult_signals(age.check_self_sign_up(email, now().date()))
         own_name = ""
         if account_type == "learner":
             own_name = self._check_nickname(nickname or "")
@@ -237,13 +254,26 @@ class IdentityService:
     # ---- student profiles and consent ---------------------------------------------------
     def create_student(self, guardian: User, nickname: str, age_band: str,
                        turns_18_month: date | None = None, timing_profile: str = "standard",
-                       exam_code: str = exams.DEFAULT_EXAM, for_self: bool = False
+                       exam_code: str = exams.DEFAULT_EXAM, for_self: bool = False,
+                       child_email: str | None = None, birth_date: date | None = None
                        ) -> StudentProfile:
         """Add a child (consent by email link) or, with `for_self`, the account holder's own
-        adult study profile (consent recorded in the app: they are signed in and verified)."""
+        adult study profile (consent recorded in the app: they are signed in and verified).
+
+        A parent may give the child's birth date instead of an age band: it is turned into the
+        band and the month they turn 18, and the date itself is not kept. With `child_email`
+        the child is invited to their own login once the parent has confirmed consent.
+        """
         if guardian.role != "guardian":
             raise NotFound
         nickname = self._check_nickname(nickname)
+        if birth_date is not None and not for_self:
+            try:
+                age_band = age.band_for(birth_date, now().date())
+            except age.TooYoung as exc:
+                raise InvalidInput(str(exc)) from exc
+            turns_18_month = age.turns_18_month(birth_date) if age_band != "18+" else None
+        invite_to = self._check_child_email(guardian, child_email) if child_email else None
         if age_band not in ("13-15", "16-17", "18+"):
             raise InvalidInput("Students must be 13 or older.")
         if timing_profile not in ("standard", "time_and_half", "double_time"):
@@ -263,6 +293,7 @@ class IdentityService:
             return profile
         profile = self._add_profile(guardian, nickname, age_band, turns_18_month,
                                     timing_profile, exam_code, is_self=False)
+        profile.invite_email = invite_to
         self._issue_email_link(guardian, "guardian_consent", guardian.email,
                                f"/consent/{profile.id}", "Confirm consent for your student",
                                f"Review what Examutor collects and confirm consent for "
@@ -279,18 +310,204 @@ class IdentityService:
         if profile is None or profile.deleted_at is not None:
             raise InvalidToken
         self._record_consent(row.user_id, profile.id, "guardian_consent", True, "email_link")
+        if profile.invite_email and profile.login_user_id is None:
+            self._send_child_invite(profile)  # no invite before the parent has consented
         return profile
 
     def set_optional_consent(self, guardian: User, profile_id: UUID, kind: str,
                              granted: bool) -> None:
         if kind not in OPTIONAL_CONSENTS:
             raise InvalidInput("Unknown consent.")
-        profile = self.owned_profile(guardian, profile_id)
+        profile = self.guardian_profile(guardian, profile_id)
         if kind == "ai_tutor" and granted and not self.has_consent(profile.id, "guardian_consent"):
             raise InvalidInput("Confirm guardian consent first.")
         self._record_consent(guardian.id, profile.id, kind, granted, "in_app")
         audit.record(self.db, guardian.id, "consent_changed", "student_profile", str(profile.id),
                      {"kind": kind, "granted": granted})
+
+    # ---- a child's own login, invited by the parent ------------------------------------
+    def set_child_login(self, guardian: User, profile_id: UUID, email: str) -> StudentProfile:
+        """Invite (or re-invite) a child to sign in with their own email. Sent at once if
+        consent is already confirmed, otherwise when the parent confirms it."""
+        profile = self.guardian_profile(guardian, profile_id)
+        if profile.login_user_id is not None:
+            raise InvalidInput("This profile already has its own sign-in. Remove it first.")
+        profile.invite_email = self._check_child_email(guardian, email)
+        self._cancel_invites(profile.id)
+        if self.has_consent(profile.id, "guardian_consent"):
+            self._send_child_invite(profile)
+        audit.record(self.db, guardian.id, "child_login_invited", "student_profile",
+                     str(profile.id))
+        self.db.flush()
+        return profile
+
+    def remove_child_login(self, guardian: User, profile_id: UUID) -> StudentProfile:
+        """Withdraw an open invite, or end the child's own sign-in. Their progress stays."""
+        profile = self.guardian_profile(guardian, profile_id)
+        if profile.login_user_id == guardian.id:
+            raise InvalidInput("This is your own study profile.")
+        child_id, profile.login_user_id, profile.invite_email = profile.login_user_id, None, None
+        self._cancel_invites(profile.id)
+        if child_id is not None and not self.db.scalar(select(StudentProfile.id).where(
+                StudentProfile.login_user_id == child_id, StudentProfile.deleted_at.is_(None))):
+            self.revoke_all_sessions(child_id)
+        audit.record(self.db, guardian.id, "child_login_removed", "student_profile",
+                     str(profile.id))
+        self.db.flush()
+        return profile
+
+    def login_state(self, profile: StudentProfile) -> dict[str, Any]:
+        """What a parent sees about a child's sign-in. The email is the child's, shown only to
+        the guardian who entered it or to the child."""
+        if profile.login_user_id is not None and profile.login_user_id != profile.guardian_user_id:
+            child = self.db.get(User, profile.login_user_id)
+            return {"status": "active", "email": child.email if child else None}
+        if profile.invite_email:
+            sent = self.has_consent(profile.id, "guardian_consent")
+            return {"status": "invited" if sent else "after_consent",
+                    "email": profile.invite_email}
+        return {"status": "none", "email": None}
+
+    def invite_info(self, token: str) -> dict[str, Any]:
+        row, profile = self._open_invite(token)
+        has_account = self._user_by_email(row.target_email) is not None
+        return {"nickname": profile.nickname, "email": row.target_email,
+                "has_account": has_account}
+
+    def accept_invite(self, token: str, password: str, accepted_terms: bool) -> IssuedSession:
+        """The child sets a password (new account) or proves an existing one, and the profile
+        becomes theirs to sign in to. The invite link proves the mailbox."""
+        row, profile = self._open_invite(token)
+        user = self._user_by_email(row.target_email)
+        if user is None:
+            if not accepted_terms:
+                raise InvalidInput("Accept the Terms and Privacy Policy to continue.")
+            security.check_password_policy(password, row.target_email)
+            user = self._new_child_user(row.target_email, security.hash_password(password))
+        elif not security.verify_password(user.password_hash, password):
+            raise AuthError
+        return self._link_child(row, profile, user)
+
+    # ---- Continue with Google -----------------------------------------------------------
+    def google_start(self, client: GoogleClient, intent: str, redirect_uri: str,
+                     payload: dict[str, Any]) -> str:
+        """Remembers what this round trip is for and returns the Google address to go to."""
+        if intent not in GOOGLE_INTENTS:
+            raise InvalidInput("Unknown sign-in step.")
+        if intent == "sign_up":
+            if payload.get("account_type") not in ACCOUNT_TYPES:
+                raise InvalidInput("Choose whether you are signing up to study or as a parent.")
+            if not (payload.get("accepted_terms") and payload.get("is_adult")):
+                raise InvalidInput(
+                    "Confirm you are 18 or older and accept the Terms and Privacy Policy.")
+            if payload["account_type"] == "learner":
+                payload["nickname"] = self._check_nickname(str(payload.get("nickname") or ""))
+                self._check_exam(str(payload.get("exam") or exams.DEFAULT_EXAM))
+        if intent == "accept_invite":
+            row, _ = self._open_invite(str(payload.pop("token", "")))
+            payload = {"invite": row.token_hash,
+                       "accepted_terms": bool(payload.get("accepted_terms"))}
+        state, nonce, verifier = security.new_token(), security.new_token(), security.new_token()
+        self.db.add(LoginState(state_hash=security.token_hash(state), nonce=nonce,
+                               code_verifier=verifier, intent=intent, payload=payload,
+                               expires_at=now() + GOOGLE_STATE_TTL))
+        self.db.flush()
+        return client.auth_url(state, nonce, verifier, redirect_uri,
+                               self.settings.google_ask_birthday)
+
+    def google_finish(self, client: GoogleClient, state: str, code: str,
+                      redirect_uri: str) -> IssuedSession:
+        row = self.db.scalar(select(LoginState).where(
+            LoginState.state_hash == security.token_hash(state)))
+        if row is None or row.used_at is not None or row.expires_at <= now():
+            raise InvalidToken
+        row.used_at = now()
+        self.db.flush()
+        try:
+            ident = client.finish(code, row.code_verifier, row.nonce, redirect_uri,
+                                  self.settings.google_ask_birthday)
+        except GoogleError as exc:
+            raise AuthError from exc
+        if not ident.email_verified:
+            raise InvalidInput("Google has not confirmed this email yet. Use another account.")
+        email = normalise_email(ident.email)
+        user = self._google_user(ident, email)
+        if row.intent == "accept_invite":
+            return self._google_accept_invite(row, ident, email, user)
+        if user is None and row.intent == "sign_in":
+            raise NotRegistered
+        if user is None:
+            user = self._google_sign_up(row.payload, ident, email)
+        elif user.status in ("suspended", "closed"):
+            raise AuthError
+        self._link_google(user, ident)
+        return self._new_session(user)
+
+    def _google_user(self, ident: GoogleIdentity, email: str) -> User | None:
+        linked = self.db.scalar(select(ExternalLogin).where(
+            ExternalLogin.provider == "google", ExternalLogin.subject == ident.subject))
+        if linked is not None:
+            return self.db.get(User, linked.user_id)
+        user = self._user_by_email(email)
+        if user is not None and user.email_verified_at is None:
+            # Someone created this account but never proved the mailbox; Google just did.
+            # Drop that password so whoever typed it cannot get in (account pre-hijacking).
+            user.password_hash = None
+            user.email_verified_at, user.status = now(), "active"
+        return user
+
+    def _google_sign_up(self, payload: dict[str, Any], ident: GoogleIdentity,
+                        email: str) -> User:
+        try:
+            check = age.check_self_sign_up(email, now().date(), ident.birth_date,
+                                           ident.hosted_domain)
+        except age.TooYoung as exc:
+            raise InvalidInput(str(exc)) from exc
+        self._check_adult_signals(check)
+        account_type = str(payload["account_type"])
+        user = User(email=email, password_hash=None, role="guardian", account_type=account_type,
+                    status="active", email_verified_at=now())
+        self.db.add(user)
+        self.db.flush()
+        detail = {"age_check": check.detail(), "via": "google"}
+        for kind in ("terms", "privacy"):
+            self._record_consent(user.id, None, kind, True, "in_app", detail)
+        if account_type == "learner":
+            own = self._add_profile(user, str(payload["nickname"]), "18+", None, "standard",
+                                    str(payload.get("exam") or exams.DEFAULT_EXAM),
+                                    is_self=True)
+            self._record_consent(user.id, own.id, "guardian_consent", True, "in_app",
+                                 {"self": True, **detail})
+        audit.record(self.db, user.id, "account_created", "user", str(user.id),
+                     {"via": "google", "age_source": check.source})
+        return user
+
+    def _google_accept_invite(self, row: LoginState, ident: GoogleIdentity, email: str,
+                              user: User | None) -> IssuedSession:
+        invite = self.db.scalar(select(EmailToken).where(
+            EmailToken.token_hash == str(row.payload.get("invite")),
+            EmailToken.purpose == "child_invite"))
+        if invite is None:
+            raise InvalidToken
+        _, profile = self._open_invite_row(invite)
+        if email != invite.target_email:
+            raise InvalidInput("Use the Google account for the email your parent entered.")
+        birth = ident.birth_date
+        if birth is not None and age.age_on(birth, now().date()) < age.MIN_AGE:
+            raise InvalidInput("Examutor is for students aged 13 and over.")
+        if user is None:
+            if not row.payload.get("accepted_terms"):
+                raise InvalidInput("Accept the Terms and Privacy Policy to continue.")
+            user = self._new_child_user(email, None)
+        self._link_google(user, ident)
+        return self._link_child(invite, profile, user)
+
+    def _link_google(self, user: User, ident: GoogleIdentity) -> None:
+        if self.db.scalar(select(ExternalLogin).where(
+                ExternalLogin.provider == "google", ExternalLogin.subject == ident.subject)):
+            return
+        self.db.add(ExternalLogin(user_id=user.id, provider="google", subject=ident.subject))
+        self.db.flush()
 
     def own_profile(self, user: User) -> StudentProfile | None:
         """The account holder's own study profile, if they study too."""
@@ -324,6 +541,14 @@ class IdentityService:
         return {k: self.has_consent(profile_id, k)
                 for k in ("guardian_consent", *OPTIONAL_CONSENTS)}
 
+    def guardian_profile(self, user: User, profile_id: UUID) -> StudentProfile:
+        """Like owned_profile, for what only the guardian may do: consents, invites, export and
+        delete. A child signed in to their own profile gets the same 404 as a stranger."""
+        profile = self.owned_profile(user, profile_id)
+        if profile.guardian_user_id != user.id:
+            raise NotFound
+        return profile
+
     def owned_profile(self, user: User, profile_id: UUID) -> StudentProfile:
         """Ownership check for every learner resource (invariant 7)."""
         profile = self.db.get(StudentProfile, profile_id)
@@ -342,7 +567,7 @@ class IdentityService:
         ))
 
     def export_student(self, guardian: User, profile_id: UUID) -> dict[str, Any]:
-        profile = self.owned_profile(guardian, profile_id)
+        profile = self.guardian_profile(guardian, profile_id)
         consents = self.db.scalars(
             select(ConsentRecord).where(ConsentRecord.student_profile_id == profile.id)
             .order_by(ConsentRecord.seq)
@@ -352,6 +577,7 @@ class IdentityService:
                         "age_band": profile.age_band, "timing_profile": profile.timing_profile,
                         "target_score": profile.target_score,
                         "exams": self.enrolments(profile.id),
+                        "sign_in": self.login_state(profile),
                         "created_at": profile.created_at.isoformat()},
             "consents": [
                 {"kind": c.kind, "granted": c.granted, "method": c.method,
@@ -362,7 +588,7 @@ class IdentityService:
         }
 
     def delete_student(self, guardian: User, profile_id: UUID) -> None:
-        profile = self.owned_profile(guardian, profile_id)
+        profile = self.guardian_profile(guardian, profile_id)
         audit.record(self.db, guardian.id, "student_deleted", "student_profile", str(profile.id))
         self.db.delete(profile)  # exam data cascades; consent records are kept per the policy
         self.db.flush()
@@ -373,6 +599,77 @@ class IdentityService:
         if not NICKNAME_RE.match(nickname.strip()):
             raise InvalidInput("Use a nickname of 1 to 40 characters. No full names needed.")
         return nickname.strip()
+
+    @staticmethod
+    def _check_adult_signals(check: age.AgeCheck) -> None:
+        if check.is_minor:
+            raise AskAParent(
+                "This looks like the account of someone under 18. Ask a parent to add you: "
+                "they enter your email and you get your own sign-in."
+                if check.source == "google_birthday" else
+                "This looks like a school email. If you are under 18, ask a parent to add you "
+                "with it. Adults: sign up with a personal email.")
+
+    def _check_child_email(self, guardian: User, raw: str) -> str:
+        email = normalise_email(raw)
+        if email == guardian.email.lower():
+            raise InvalidInput("Use your child's own email, not yours.")
+        return email
+
+    def _send_child_invite(self, profile: StudentProfile) -> None:
+        guardian = self.db.get(User, profile.guardian_user_id) if profile.guardian_user_id else None
+        if guardian is None or not profile.invite_email:
+            return
+        self._cancel_invites(profile.id)
+        self._issue_email_link(guardian, "child_invite", profile.invite_email, "/join",
+                               "Your Examutor sign-in is ready",
+                               f"A parent or guardian set up Examutor for you as "
+                               f"{profile.nickname}. Open this link to choose how you sign in "
+                               "(a password, or Continue with Google). It works for 7 days.",
+                               profile_id=profile.id)
+
+    def _cancel_invites(self, profile_id: UUID) -> None:
+        for row in self.db.scalars(select(EmailToken).where(
+                EmailToken.student_profile_id == profile_id,
+                EmailToken.purpose == "child_invite", EmailToken.used_at.is_(None))):
+            row.used_at = now()
+
+    def _open_invite(self, token: str) -> tuple[EmailToken, StudentProfile]:
+        row = self.db.scalar(select(EmailToken).where(
+            EmailToken.token_hash == security.token_hash(token),
+            EmailToken.purpose == "child_invite"))
+        if row is None:
+            raise InvalidToken
+        return self._open_invite_row(row)
+
+    def _open_invite_row(self, row: EmailToken) -> tuple[EmailToken, StudentProfile]:
+        if row.used_at is not None or row.expires_at <= now() or row.student_profile_id is None:
+            raise InvalidToken
+        profile = self.db.get(StudentProfile, row.student_profile_id)
+        if (profile is None or profile.deleted_at is not None or profile.login_user_id is not None
+                or profile.invite_email != row.target_email
+                or not self.has_consent(profile.id, "guardian_consent")):
+            raise InvalidToken
+        return row, profile
+
+    def _new_child_user(self, email: str, password_hash: str | None) -> User:
+        user = User(email=email, password_hash=password_hash, role="student",
+                    account_type="learner", status="active", email_verified_at=now())
+        self.db.add(user)
+        self.db.flush()
+        for kind in ("terms", "privacy"):
+            self._record_consent(user.id, None, kind, True, "in_app", {"invited": True})
+        return user
+
+    def _link_child(self, row: EmailToken, profile: StudentProfile, user: User) -> IssuedSession:
+        if user.status in ("suspended", "closed") or user.id == profile.guardian_user_id:
+            raise AuthError
+        row.used_at = now()
+        profile.login_user_id, profile.invite_email = user.id, None
+        self._cancel_invites(profile.id)
+        audit.record(self.db, user.id, "child_login_accepted", "student_profile", str(profile.id))
+        self.db.flush()
+        return self._new_session(user)
 
     @staticmethod
     def _check_exam(exam_code: str) -> None:

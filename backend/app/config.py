@@ -63,6 +63,14 @@ class Settings(BaseSettings):
     video_base_url: str = ""
     video_dir: str = ""
 
+    # Sign in with Google (docs/product/AGE_AND_FAMILY_ACCESS.md). Empty client id = the Google
+    # button is hidden and the endpoints answer 404. google_ask_birthday also asks Google for the
+    # birthday on the account (a "sensitive" scope: Google must verify the app before it works
+    # for the public); the birthday is turned into an age band and never stored.
+    google_client_id: str = ""
+    google_client_secret: str = ""  # secret: set only through the environment, never committed
+    google_ask_birthday: bool = False
+
     # Rate limiting: "memory" (single process, dev/tests) or "redis".
     rate_limit_backend: str = "memory"
 

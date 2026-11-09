@@ -8,7 +8,9 @@ All rows below hang off `student_profile_id` and are deleted with the student (d
 
 | Table | Module | What it holds | Personal? |
 | --- | --- | --- | --- |
-| `identity_student_profiles` | identity | nickname, age band, timing profile | yes |
+| `identity_student_profiles` | identity | nickname, age band, timing profile, month they turn 18, the child's own email while a parent's sign-in invite is open (`invite_email`) | yes |
+| `identity_external_logins` | identity | Google account id (`sub`) linked to a user; no Google profile data | yes; deleted with the user |
+| `identity_login_states` | identity | ten-minute "Continue with Google" round trip (state hash, nonce, PKCE verifier, sign-up choices) | no direct identifiers; short-lived |
 | `identity_consent_records` | identity | consent history | yes; kept after deletion as proof (append-only) |
 | `assessment_practice_sets`, `assessment_practice_items` | assessment | practice answers, timing | yes |
 | `assessment_exam_attempts`, `assessment_module_attempts`, `assessment_responses`, `assessment_response_events` | assessment | mock answers, timing, route | yes |

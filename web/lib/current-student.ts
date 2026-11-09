@@ -28,7 +28,7 @@ export function useCurrentStudent(): Student | null {
     }
   }, [fromPath]);
   const id = fromPath ?? stored;
-  const own = me.account_type === "learner" ? ready.find((s) => s.is_self) : undefined;
+  const own = me.account_type === "learner" ? ready.find((s) => s.is_self || s.signs_in_here) : undefined;
   return ready.find((s) => s.id === id) ?? own ?? (ready.length === 1 ? ready[0] : null);
 }
 
