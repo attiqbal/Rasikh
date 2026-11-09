@@ -13,6 +13,7 @@ from app.config import Settings, get_settings
 from app.core import idempotency
 from app.modules.assessment import exam as ex
 from app.modules.assessment import practice as pr
+from app.modules.curriculum import exams
 from app.modules.identity.service import IdentityService, NotFound
 
 router = APIRouter(prefix="/api/v1", tags=["exam"], dependencies=[Depends(check_origin)])
@@ -32,10 +33,12 @@ Exam = Annotated[ex.ExamService, Depends(get_exam)]
 
 class NewExam(BaseModel):
     mode: str = Field(pattern="^(mock|practice)$")
+    exam: str = Field(default="sat", max_length=16)
 
 
 class ModuleRef(BaseModel):
-    section: str = Field(pattern="^(reading_writing|math)$")
+    section: str = Field(
+        pattern="^(reading_writing|math|verbal_reasoning|quantitative_reasoning|data_insights)$")
     module_no: int = Field(ge=1, le=2)
 
 
@@ -58,7 +61,7 @@ def start_exam(
     idempotency_key: Annotated[str, Header(min_length=8, max_length=128)],
 ) -> dict[str, Any]:
     def action() -> tuple[int, dict[str, Any]]:
-        attempt = exam.start(who.user, student_id, body.mode)
+        attempt = exam.start(who.user, student_id, body.mode, exam=body.exam)
         return 201, exam.state(attempt)
 
     try:
@@ -73,6 +76,8 @@ def start_exam(
         raise HTTPException(403, "A guardian must confirm consent before an exam.") from exc
     except ex.AttemptRunning as exc:
         raise HTTPException(409, {"error": "exam_running", "id": str(exc.attempt_id)}) from exc
+    except exams.UnknownExam as exc:
+        raise HTTPException(404, "Not found") from exc
     except ex.NoForm as exc:
         raise HTTPException(404, "No exam is available yet: the question bank is still "
                                  "being reviewed.") from exc

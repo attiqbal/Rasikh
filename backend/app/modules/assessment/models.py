@@ -114,6 +114,7 @@ class ExamAttempt(Base):
         Uuid, ForeignKey("identity_student_profiles.id", ondelete="CASCADE"), index=True
     )
     form_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey("assessment_forms.id"))
+    exam_code: Mapped[str] = mapped_column(String(16), default="sat", server_default="sat")
     mode: Mapped[str] = mapped_column(String(8))
     status: Mapped[str] = mapped_column(String(12), default="created", server_default="created")
     break_deadline_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

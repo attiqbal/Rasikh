@@ -57,3 +57,4 @@ def test_gre_form_has_the_real_part_sizes_and_only_gre_questions(session: Sessio
 def test_gmat_forms_wait_for_question_level_routing(session: Session) -> None:
     with pytest.raises(forms.UnsupportedFormat):
         forms.assemble_form(session, Settings(), "gmat-test-1", random.Random(1), exam="gmat")  # noqa: S311
+

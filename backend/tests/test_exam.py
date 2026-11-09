@@ -436,3 +436,45 @@ def test_exam_state_says_whether_desmos_is_allowed(
     app.dependency_overrides[get_exam] = lambda: ex.ExamService(
         session, IdentityService(session, mail, on), on, random.Random(7), clock)  # noqa: S311
     assert client.get(f"/api/v1/exams/{aid}").json()["features"] == {"desmos": True}
+
+
+@pytest.fixture
+def gre_env(session: Session, mail: FakeEmailSender, clock: Clock) -> Iterator[None]:
+    from tests.test_exam_forms import _fill_gre
+    _fill_gre(session)
+    settings = Settings(serve_unreviewed_items=True)
+    from app.main import app
+    app.dependency_overrides[get_settings] = lambda: settings
+    app.dependency_overrides[get_exam] = lambda: ex.ExamService(
+        session, IdentityService(session, mail, settings), settings, random.Random(7), clock)  # noqa: S311
+    yield
+
+
+@pytest.mark.usefixtures("gre_env")
+def test_a_gre_mock_runs_verbal_then_quant_without_a_break_and_is_labelled_gre(
+    client: TestClient, mail: FakeEmailSender, session: Session
+) -> None:
+    sid, csrf = consented_student(client, mail, "gre@example.com")
+    r = client.post(f"/api/v1/students/{sid}/exams", json={"mode": "mock", "exam": "gre"},
+                    headers={"Idempotency-Key": "exam-gre-1", **csrf})
+    assert r.status_code == 201, r.text
+    state, aid = r.json(), r.json()["id"]
+    assert "not an official GRE score" in state["label"]
+    seen = []
+    for expected in (("verbal_reasoning", 1, 12, 18), ("verbal_reasoning", 2, 15, 23),
+                     ("quantitative_reasoning", 1, 12, 21), ("quantitative_reasoning", 2, 15, 26)):
+        mod = state["module"]
+        started = datetime.fromisoformat(mod["started_at"])
+        minutes = (datetime.fromisoformat(mod["deadline_at"]) - started) / timedelta(minutes=1)
+        assert (mod["section"], mod["module_no"], len(mod["questions"]), minutes) == expected
+        seen.append(mod["section"])
+        answer_module(client, session, aid, csrf, state, correct=True)
+        state = finish(client, aid, csrf, state).json()
+    assert state["status"] == "scored" and "break_deadline_at" not in state
+    report = client.get(f"/api/v1/exams/{aid}/report").json()
+    assert report["routing_policy_version"] == "gre-route-v0"
+    sections = report["counts"]["sections"]
+    assert set(sections) == {"verbal_reasoning", "quantitative_reasoning"}
+    assert sections["verbal_reasoning"]["scored"] == 27
+    assert sections["quantitative_reasoning"]["correct"] == 27  # every key marked itself right
+    assert "not an official GRE score" in report["label"]
