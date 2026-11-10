@@ -14,6 +14,44 @@ const content = join(web, "..", "content");
 const sat = join(content, "sat");
 const read = (p) => JSON.parse(readFileSync(join(sat, p), "utf8"));
 
+// The public outline of any exam with a content folder, built from its own blueprint, so a second
+// course page needs no SAT-specific code. Sections come from test_structure.json (SAT modules or
+// GRE parts); sections without questions (GRE Analytical Writing) list their skills but no counts.
+// Exams that are neither live nor listed are never written to the web bundle: this function lets
+// them be checked in tests before Atif lists them.
+export function buildExamOutline(examId) {
+  const registry = JSON.parse(readFileSync(join(content, "exams.json"), "utf8")).exams;
+  const entry = registry.find((e) => e.id === examId);
+  if (!entry) throw new Error(`unknown exam ${examId}`);
+  const dir = join(content, entry.content_dir);
+  const rd = (p) => JSON.parse(readFileSync(join(dir, p), "utf8"));
+  const structure = rd("blueprint/test_structure.json");
+  const skills = rd("blueprint/skills.json").skills;
+  const lessonDir = join(dir, "lessons");
+  const lessons = Object.fromEntries(
+    readdirSync(lessonDir).filter((f) => f.endsWith(".json"))
+      .map((f) => JSON.parse(readFileSync(join(lessonDir, f), "utf8")))
+      .map((l) => [l.skill_id, { title: l.title, summary: l.summary, minutes: l.minutes }]),
+  );
+  const pretty = (id) => id.split("_").map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : w)).join(" ");
+  const sections = structure.sections.map((s) => {
+    const domains = s.domains ?? [...new Set(skills.filter((k) => k.section === s.section).map((k) => k.domain))];
+    return {
+      id: s.section,
+      name: pretty(s.section),
+      minutes: s.minutes,
+      questions: s.questions ?? null,
+      domains: domains.map((d) => ({
+        name: d,
+        skills: skills.filter((k) => k.section === s.section && k.domain === d).map((k) => ({
+          id: k.skill_id, name: k.name, description: k.description, lesson: lessons[k.skill_id] ?? null,
+        })),
+      })),
+    };
+  });
+  return { exam: examId, sections, totals: { skills: skills.length, lessons: Object.keys(lessons).length } };
+}
+
 export function buildCatalogue() {
   const structure = read("blueprint/test_structure.json");
   const skills = read("blueprint/skills.json").skills;
