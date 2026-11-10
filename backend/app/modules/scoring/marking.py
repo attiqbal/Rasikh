@@ -70,11 +70,12 @@ def normalise_answer(answer_type: str, answer: str | None) -> str | None:
 # ---- Other exams' answer types (GRE, GMAT). Same rules: pure code, never a model (invariant 1).
 # Canonical answer strings, all built from option letters so they can be compared exactly:
 #   single choice types: "C"                     multi_select: "A,D" (sorted)
-#   text_completion, two_part_analysis: "B|A"    table_analysis: "Y|N|N"
+#   text_completion, two_part_analysis, graphics_interpretation: "B|A"    table_analysis: "Y|N|N"
 #   numeric_entry: a number typed by the student (exact value compared, like student-produced)
 ANSWER_RULES_VERSION = "answers-v1"
 CHOICE_TYPES = ("multiple_choice", "quantitative_comparison", "data_sufficiency")
-SEQUENCE_TYPES = ("text_completion", "two_part_analysis", "table_analysis")
+SEQUENCE_TYPES = ("text_completion", "two_part_analysis", "table_analysis",
+                  "graphics_interpretation")
 NUMERIC_ENTRY_MAX_CHARS = 12
 _ALL_LETTERS = "ABCDEF"
 

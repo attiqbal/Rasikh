@@ -1,0 +1,100 @@
+{
+  "blueprint_version": "gmat-forms-v1",
+  "status": "draft",
+  "exam": "gmat",
+  "note": "Examutor's own targets for GMAT Focus-style practice forms built from original items. Not a GMAC specification. Question-level adaptivity is not built yet, so the engine refuses GMAT forms; this file states the pool each section must hold first.",
+  "bands": {
+    "easy": [
+      1,
+      3
+    ],
+    "medium": [
+      4,
+      5
+    ],
+    "hard": [
+      6,
+      7
+    ]
+  },
+  "sections": [
+    {
+      "section": "quantitative_reasoning",
+      "questions": 21,
+      "minutes": 45,
+      "calculator": false,
+      "domain_share": {
+        "Arithmetic": 0.5,
+        "Algebra": 0.5
+      },
+      "format_targets": {
+        "multiple_choice": 21
+      }
+    },
+    {
+      "section": "verbal_reasoning",
+      "questions": 23,
+      "minutes": 45,
+      "domain_share": {
+        "Reading Comprehension": 0.5,
+        "Critical Reasoning": 0.5
+      },
+      "format_targets": {
+        "reading_comprehension": [
+          10,
+          13
+        ],
+        "critical_reasoning": [
+          10,
+          13
+        ]
+      },
+      "rules": [
+        "Reading questions on one passage appear together (3 to 4 per passage)."
+      ]
+    },
+    {
+      "section": "data_insights",
+      "questions": 20,
+      "minutes": 45,
+      "calculator": "on-screen calculator allowed",
+      "format_targets": {
+        "data_sufficiency": [
+          5,
+          7
+        ],
+        "table_analysis": [
+          2,
+          4
+        ],
+        "graphics_interpretation": [
+          2,
+          4
+        ],
+        "two_part_analysis": [
+          2,
+          4
+        ],
+        "multi_source_reasoning": [
+          2,
+          4
+        ]
+      },
+      "rules": [
+        "Multi-source questions on one set appear together."
+      ]
+    }
+  ],
+  "adaptive_start_band": "medium",
+  "pool_needs": {
+    "rule_of_thumb": "About 6 items per position per band for question-level adaptivity, so roughly 120+ distinct items per section before GMAT mocks open.",
+    "per_section_minimum": {
+      "quantitative_reasoning": 130,
+      "verbal_reasoning": 140,
+      "data_insights": 120
+    }
+  },
+  "review_and_edit": {
+    "max_edits": 3
+  }
+}

@@ -1,5 +1,4 @@
 """GRE mock forms are assembled from the GRE structure and bank, never from SAT questions."""
-import copy
 import random
 
 import pytest
@@ -14,21 +13,23 @@ from app.modules.question_bank.models import QuestionVersion
 
 
 def _fill_gre(session: Session) -> None:
-    """Enough approved GRE-shaped questions for a form, cloned from the seed items."""
-    seed = importer.load_dir(exams.content_dir("gre") / "items")
-    items = []
-    for n in range(8):
-        for it in seed:
-            c = copy.deepcopy(it)
-            c["question_id"] = f"{it['question_id']}-c{n}"
-            tag = "".join(chr(97 + (len(items) // 26 ** k) % 26) for k in range(3))
-            c["stem"] = f"{it['stem']} Form note {tag}."  # unique wording: clones are skipped
-            c["difficulty_initial"] = 1 + (n * 3 + len(items)) % 7
-            items.append(c)
-    importer.import_items(session, items, "gre")
+    """The real GRE bank (seed batch plus generated and written items), marked approved."""
+    importer.import_items(session, importer.load_dir(exams.content_dir("gre") / "items"), "gre")
     session.query(QuestionVersion).filter(
         QuestionVersion.question_id.like("GRE-%")).update({"status": "approved"})
     session.flush()
+
+
+@pytest.mark.parametrize("seed", range(6))
+def test_the_gre_bank_fills_repeated_mock_forms(session: Session, seed: int) -> None:
+    _fill_gre(session)
+    for n in range(3):  # several forms from one bank, each with the right part sizes
+        form = forms.assemble_form(session, Settings(), f"gre-cap-{seed}-{n}",
+                                   random.Random(seed * 10 + n), exam="gre")  # noqa: S311
+        mods = session.query(FormModule).filter(FormModule.form_id == form.id).all()
+        counts = [session.query(FormItem).filter(FormItem.form_module_id == m.id).count()
+                  for m in mods]
+        assert sorted(counts) == sorted([12, 15, 15, 12, 15, 15])
 
 
 def test_gre_form_has_the_real_part_sizes_and_only_gre_questions(session: Session) -> None:

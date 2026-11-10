@@ -43,7 +43,7 @@ def test_every_seed_key_marks_itself_correct_and_a_wrong_entry_wrong(exam: str) 
         entry = key
         opts = len(it.get("options") or []) or 5
         parts = len(it.get("blanks") or it.get("statements") or it.get("columns") or []) or 1
-        if t in ("text_completion",):
+        if it.get("blanks"):  # text completion and graphics interpretation: options per blank
             opts = max(len(b["options"]) for b in it["blanks"])
         assert marking.entry_problem(t, entry, opts, parts) is None, it["question_id"]
         assert marking.mark_typed(t, entry, key, it.get("accepted_answers")), it["question_id"]

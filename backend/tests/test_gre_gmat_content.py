@@ -1,4 +1,4 @@
-"""Content checks for the planned GRE and GMAT courses (seed batches, stage 1)."""
+"""Content checks for the planned GRE and GMAT courses (seed batch and full banks)."""
 import json
 from pathlib import Path
 
@@ -11,6 +11,12 @@ OFFICIAL_ONLY_FIELDS = {"official_difficulty_bands"}
 
 def load(exam: str, rel: str) -> dict:
     return json.loads((CONTENT / exam / rel).read_text())
+
+
+def all_items(exam: str) -> list[dict]:
+    """Every item file for the exam: seed batch plus the generated and written banks."""
+    files = sorted((CONTENT / exam / "items").glob("*.json"))
+    return [it for f in files for it in json.loads(f.read_text())["items"]]
 
 
 def registry() -> dict:
@@ -69,7 +75,7 @@ def test_items_are_draft_original_and_well_formed(exam: str) -> None:
     schema = load(exam, "blueprint/question.schema.json")
     types = set(schema["properties"]["answer_type"]["enum"])
     sections = set(schema["properties"]["section"]["enum"])
-    items = load(exam, "items/batch-001.json")["items"]
+    items = all_items(exam)
     ids = [i["question_id"] for i in items]
     assert len(ids) == len(set(ids)) and items
     for it in items:

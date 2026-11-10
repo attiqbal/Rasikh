@@ -96,6 +96,9 @@ def test_sequence_types_compare_by_position() -> None:
     assert mark_typed("table_analysis", "n|y|n", "N|Y|N")
     assert entry_problem("table_analysis", "N|Y|X", 2, 3)
     assert mark_typed("two_part_analysis", "B|D", "B|D")
+    assert mark_typed("graphics_interpretation", "c|a", "C|A")
+    assert not mark_typed("graphics_interpretation", "A|C", "C|A")
+    assert entry_problem("graphics_interpretation", "C", 4, 2)  # one blank missing
 
 
 def test_numeric_entry_allows_longer_numbers_than_the_sat_grid() -> None:
