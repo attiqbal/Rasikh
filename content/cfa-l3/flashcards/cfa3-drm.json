@@ -1,0 +1,69 @@
+{
+ "id": "cfa3-drm",
+ "exam": "cfa-l3",
+ "kind": "formula",
+ "title": "Derivatives and Risk Management",
+ "blurb": "Key ideas and formulas for Derivatives and Risk Management.",
+ "skills": [
+  "CFA3-DRM-01",
+  "CFA3-DRM-02",
+  "CFA3-DRM-03"
+ ],
+ "version": 1,
+ "status": "draft",
+ "source": "original",
+ "review": {
+  "reviewed_by": null,
+  "reviewed_at": null
+ },
+ "cards": [
+  {
+   "id": "CFA3-DRM-C001",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA3-DRM-01",
+   "front": "What does a collar do?",
+   "back": "Long stock, long put, short call: limits both downside and upside, often for little or no net premium."
+  },
+  {
+   "id": "CFA3-DRM-C002",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA3-DRM-03",
+   "front": "What does a hedge ratio of 0.5 mean?",
+   "back": "Half of the foreign currency exposure is hedged and half is left open."
+  },
+  {
+   "id": "CFA3-DRM-C003",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA3-DRM-01",
+   "front": "Formula: Covered call breakeven and maximum profit",
+   "back": "breakeven = S0 - premium;  max profit = X - S0 + premium. Long stock, short call."
+  },
+  {
+   "id": "CFA3-DRM-C004",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA3-DRM-01",
+   "front": "Formula: Protective put floor",
+   "back": "minimum value = X - premium. Long stock, long put."
+  },
+  {
+   "id": "CFA3-DRM-C005",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA3-DRM-03",
+   "front": "Formula: Hedge cost from forward points",
+   "back": "forward premium or discount = (F - S) / S. Cost of hedging with a forward."
+  },
+  {
+   "id": "CFA3-DRM-C006",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA3-DRM-02",
+   "front": "Formula: Futures needed to change duration",
+   "back": "N = (D_target - D_current) / D_futures x (portfolio value / futures price). Adjust interest rate exposure with futures."
+  }
+ ]
+}

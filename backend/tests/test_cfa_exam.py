@@ -179,3 +179,47 @@ def test_a_cfa_level_one_mock_runs_two_sessions_and_is_labelled(
     assert set(sections) == {"session_1", "session_2"}
     assert sections["session_1"]["scored"] == 90 and sections["session_2"]["correct"] == 90
     assert set(sections["session_1"]["modules"]) == {"1"}  # no Module 2: nothing is routed
+
+
+def test_level_three_mock_is_refused_cleanly_not_with_a_crash(session: Session) -> None:
+    # Level III sessions hold essays, which the exam engine does not serve yet: the builder says
+    # so (it used to fail on a missing key and the mock start returned a 500).
+    with pytest.raises(forms.UnsupportedFormat):
+        forms.assemble_form(session, Settings(), "cfa3-test", random.Random(1),  # noqa: S311
+                            exam="cfa-l3")
+
+
+def test_starting_a_level_three_mock_answers_no_exam_available(
+    client: TestClient, mail: FakeEmailSender, cfa_env: Clock
+) -> None:
+    sid, csrf = consented_student(client, mail, "cfa3@example.com")
+    r = client.post(f"/api/v1/students/{sid}/exams", json={"mode": "mock", "exam": "cfa-l3"},
+                    headers={"Idempotency-Key": "exam-cfa-3", **csrf})
+    assert r.status_code == 404 and "No exam is available yet" in r.json()["detail"]
+
+
+def test_a_question_may_carry_a_long_provenance_note(session: Session) -> None:
+    note = "Written by a Claude model from a brief; own scenarios; checked by code and blind solves"
+    assert len(note) > 32
+    item = {"question_id": "CFA1-ETH-P001", "version": 1, "status": "draft", "section": "ETH",
+            "domain": "ETH domain", "skill_id": _skill_of("cfa-l1", "ETH"),
+            "difficulty_initial": 3, "answer_type": "multiple_choice", "stem": "Which is right?",
+            "options": ["A) one", "B) two", "C) three"], "correct_answer": "A",
+            "explanation": "Synthetic test item.", "provenance": note,
+            "copyright_declaration": "test", "author": "test"}
+    importer.import_items(session, [item], "cfa-l1")
+    session.flush()
+    stored = session.scalars(select(QuestionVersion.provenance).where(
+        QuestionVersion.question_id == "CFA1-ETH-P001")).one()
+    assert stored == note
+
+
+def test_a_practice_set_may_name_any_exams_section(
+    client: TestClient, mail: FakeEmailSender, cfa_env: Clock
+) -> None:
+    sid, csrf = consented_student(client, mail, "gre-section@example.com")
+    for exam, section in (("gre", "verbal_reasoning"), ("cfa-l1", "ETH")):
+        r = client.post(f"/api/v1/students/{sid}/practice-sets",
+                        json={"exam": exam, "section": section, "count": 5},
+                        headers={"Idempotency-Key": f"prac-{exam}-1", **csrf})
+        assert r.status_code != 422, r.text  # the section code was accepted

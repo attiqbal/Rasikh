@@ -36,7 +36,7 @@ Practice = Annotated[pr.PracticeService, Depends(get_practice)]
 
 
 class NewSet(BaseModel):
-    section: str | None = Field(default=None, pattern="^(reading_writing|math)$")
+    section: str | None = Field(default=None, pattern="^[A-Za-z_]{2,24}$")
     domain: str | None = Field(default=None, max_length=48)
     skill_id: str | None = Field(default=None, max_length=16)
     count: int = Field(default=10, ge=1, le=pr.MAX_SET_SIZE)

@@ -70,7 +70,7 @@ class QuestionVersion(Base):
     version: Mapped[int] = mapped_column(Integer)
     status: Mapped[str] = mapped_column(String(12), default="draft", server_default="draft")
     tier: Mapped[str] = mapped_column(String(32))
-    provenance: Mapped[str] = mapped_column(String(32))
+    provenance: Mapped[str] = mapped_column(String(255))
     answer_type: Mapped[str] = mapped_column(String(32))
     difficulty: Mapped[int] = mapped_column(SmallInteger)
     difficulty_basis: Mapped[str] = mapped_column(String(8))

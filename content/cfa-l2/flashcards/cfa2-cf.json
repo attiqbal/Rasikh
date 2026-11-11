@@ -1,0 +1,53 @@
+{
+ "id": "cfa2-cf",
+ "exam": "cfa-l2",
+ "kind": "formula",
+ "title": "Corporate Finance",
+ "blurb": "Key ideas and formulas for Corporate Finance.",
+ "skills": [
+  "CFA2-CF-01",
+  "CFA2-CF-03",
+  "CFA2-CF-04"
+ ],
+ "version": 1,
+ "status": "draft",
+ "source": "original",
+ "review": {
+  "reviewed_by": null,
+  "reviewed_at": null
+ },
+ "cards": [
+  {
+   "id": "CFA2-CF-C001",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-CF-03",
+   "front": "Why re-lever beta for a project?",
+   "back": "A comparable's beta reflects its own leverage. Unlever it, then re-lever at the project's target debt-to-equity."
+  },
+  {
+   "id": "CFA2-CF-C002",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-CF-04",
+   "front": "Name two restructuring actions.",
+   "back": "Spin-off, divestiture, carve-out, or leveraged buyout."
+  },
+  {
+   "id": "CFA2-CF-C003",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-CF-03",
+   "front": "Formula: Levered beta",
+   "back": "beta_L = beta_U [1 + (1 - t) D/E]. Re-lever an asset beta for the target capital structure."
+  },
+  {
+   "id": "CFA2-CF-C004",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-CF-01",
+   "front": "Formula: Payout ratio",
+   "back": "payout = dividends / net income;  retention = 1 - payout. Share of earnings paid out."
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "id": "cfa1-pc",
+ "exam": "cfa-l1",
+ "kind": "formula",
+ "title": "Portfolio Construction",
+ "blurb": "Key ideas and formulas for Portfolio Construction.",
+ "skills": [
+  "CFA1-PC-01",
+  "CFA1-PC-02",
+  "CFA1-PC-03",
+  "CFA1-PC-05",
+  "CFA1-PC-06"
+ ],
+ "version": 1,
+ "status": "draft",
+ "source": "original",
+ "review": {
+  "reviewed_by": null,
+  "reviewed_at": null
+ },
+ "cards": [
+  {
+   "id": "CFA1-PC-C001",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-PC-01",
+   "front": "Why does diversification reduce risk?",
+   "back": "Correlation below 1 means losses in one asset are partly offset by gains in another, so portfolio risk is below the weighted average."
+  },
+  {
+   "id": "CFA1-PC-C002",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-PC-02",
+   "front": "What does the efficient frontier show?",
+   "back": "The highest expected return for each level of risk."
+  },
+  {
+   "id": "CFA1-PC-C003",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-PC-03",
+   "front": "What is an investment policy statement?",
+   "back": "A written plan of the client's objectives and constraints that guides every portfolio decision."
+  },
+  {
+   "id": "CFA1-PC-C004",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-PC-05",
+   "front": "Give one cognitive error and one emotional bias.",
+   "back": "Cognitive: anchoring or confirmation bias (flawed reasoning). Emotional: loss aversion or overconfidence (feelings and impulses)."
+  },
+  {
+   "id": "CFA1-PC-C005",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-PC-06",
+   "front": "What does 5% one-day VaR of $2 million mean?",
+   "back": "On 5% of days you would expect to lose at least $2 million. It says nothing about how much worse."
+  },
+  {
+   "id": "CFA1-PC-C006",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-PC-01",
+   "front": "Formula: Sharpe ratio",
+   "back": "(Rp - Rf) / sigma_p. Excess return per unit of total risk."
+  },
+  {
+   "id": "CFA1-PC-C007",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-PC-01",
+   "front": "Formula: Beta",
+   "back": "beta = Cov(Ri, Rm) / Var(Rm) = rho sigma_i / sigma_m. Sensitivity to the market."
+  },
+  {
+   "id": "CFA1-PC-C008",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-PC-02",
+   "front": "Formula: Investor utility",
+   "back": "U = E(R) - 0.5 A sigma^2. Rank portfolios for a given investor."
+  },
+  {
+   "id": "CFA1-PC-C009",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-PC-02",
+   "front": "Formula: Capital allocation line",
+   "back": "E(Rp) = Rf + [(E(Rc) - Rf) / sigma_c] sigma_p. Return available for a chosen risk."
+  },
+  {
+   "id": "CFA1-PC-C010",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-PC-06",
+   "front": "Formula: Parametric value at risk",
+   "back": "VaR = (z sigma - mu) x portfolio value. Loss threshold at a confidence level."
+  }
+ ]
+}

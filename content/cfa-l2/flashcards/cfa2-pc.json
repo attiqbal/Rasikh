@@ -1,0 +1,86 @@
+{
+ "id": "cfa2-pc",
+ "exam": "cfa-l2",
+ "kind": "formula",
+ "title": "Portfolio Construction",
+ "blurb": "Key ideas and formulas for Portfolio Construction.",
+ "skills": [
+  "CFA2-PC-02",
+  "CFA2-PC-03",
+  "CFA2-PC-04",
+  "CFA2-PC-05"
+ ],
+ "version": 1,
+ "status": "draft",
+ "source": "original",
+ "review": {
+  "reviewed_by": null,
+  "reviewed_at": null
+ },
+ "cards": [
+  {
+   "id": "CFA2-PC-C001",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-PC-02",
+   "front": "What does a high information ratio indicate?",
+   "back": "Consistent active return per unit of tracking error."
+  },
+  {
+   "id": "CFA2-PC-C002",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-PC-04",
+   "front": "What is a factor portfolio?",
+   "back": "A portfolio built to have exposure to one factor and little to others."
+  },
+  {
+   "id": "CFA2-PC-C003",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-PC-05",
+   "front": "Why is stress testing used with VaR?",
+   "back": "VaR ignores extremes and can rely on history; stress tests ask how the portfolio fares in severe scenarios."
+  },
+  {
+   "id": "CFA2-PC-C004",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-PC-03",
+   "front": "How is ETF price kept near NAV?",
+   "back": "Authorised participants create and redeem shares in kind, arbitraging away gaps."
+  },
+  {
+   "id": "CFA2-PC-C005",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-PC-04",
+   "front": "Formula: Multifactor expected return",
+   "back": "E(R) = Rf + sum beta_k x risk premium_k. Return required for factor exposures."
+  },
+  {
+   "id": "CFA2-PC-C006",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-PC-02",
+   "front": "Formula: Information ratio",
+   "back": "IR = active return / tracking error. Active return per unit of active risk."
+  },
+  {
+   "id": "CFA2-PC-C007",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-PC-02",
+   "front": "Formula: Fundamental law of active management",
+   "back": "IR = IC x sqrt(BR). Skill and independent bets."
+  },
+  {
+   "id": "CFA2-PC-C008",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-PC-05",
+   "front": "Formula: Expected shortfall idea",
+   "back": "ES = average loss beyond the VaR threshold. A worse-case summary than VaR; always at least VaR."
+  }
+ ]
+}

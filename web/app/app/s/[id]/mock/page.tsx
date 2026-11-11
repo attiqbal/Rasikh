@@ -50,7 +50,9 @@ export default function MockHub({ params, searchParams }: {
   return (
     <div className="flex flex-col gap-6">
       <PageTitle eyebrow="Mock" title="Mock exams">
-        A full test that runs like test day, with a breakdown of every question. New to the digital SAT? The short videos below show how it works.
+        {gmat
+          ? "A full test that runs like test day, with a breakdown of every question."
+          : "A full test that runs like test day, with a breakdown of every question. New to the digital SAT? The short videos below show how it works."}
       </PageTitle>
       <LiveExam studentId={id} />
       <ErrorNote message={error} />
@@ -88,12 +90,16 @@ export default function MockHub({ params, searchParams }: {
         <ul className="flex flex-col gap-3 text-sm">
           <Tip icon={<Laptop />}>Use a laptop or tablet if you can, somewhere quiet, as on test day.</Tip>
           <Tip icon={<Clock />}>Our server keeps the clock. It keeps running if you close the tab, so set aside the whole time.</Tip>
-          <Tip icon={<Calculator />}>Math has a calculator and a formula list on screen. Reading and Writing has a highlighter and line reader.</Tip>
+          <Tip icon={<Calculator />}>
+            {gmat
+              ? "Data Insights has an on-screen calculator. Quantitative and Verbal do not, as on the real test."
+              : "Math has a calculator and a formula list on screen. Reading and Writing has a highlighter and line reader."}
+          </Tip>
           <Tip icon={<DoorOpen />}>Need to stop? Leave for now and resume from here, or end the test. An ended test is not scored.</Tip>
           <Tip icon={<ListChecks />}>Afterwards you get counts by section, module and skill, with every question explained.</Tip>
         </ul>
       </Card>
-      {lessons && (
+      {lessons && !gmat && ( // the exam guide and app videos are about the digital SAT
         <section aria-labelledby="know-the-test" className="flex flex-col gap-4">
           <div className="flex flex-col gap-1">
             <h2 id="know-the-test" className="font-display text-4xl uppercase leading-[0.85] tracking-[-0.04em]">{guide.title}</h2>

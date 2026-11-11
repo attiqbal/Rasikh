@@ -100,7 +100,7 @@ export default function ReportPage({ params }: { params: Promise<{ id: string }>
       {rows.length === 0 && <p>Nothing to show here.</p>}
       {rows.map((r) => (
         <Card key={`${r.section}-${r.module_no}-${r.position}`} className="flex flex-col gap-2">
-          <p className="text-sm text-muted-foreground">{NAMES[r.section] ?? r.section}{r.number ? "" : `, Module ${r.module_no}`}, question {r.number ?? r.position}</p>
+          <p className="text-sm text-muted-foreground">{NAMES[r.section] ?? r.section}{r.number || r.section.startsWith("session_") ? "" : `, Module ${r.module_no}`}, question {r.number ?? r.position}</p>
           {r.question.stimulus && (
             <RichText text={r.question.stimulus} math={r.question.section === "math"} className="rounded-sm bg-muted p-3 text-sm" />
           )}

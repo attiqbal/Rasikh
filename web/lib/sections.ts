@@ -5,6 +5,9 @@ export const SECTION_NAMES: Record<string, string> = {
   verbal_reasoning: "Verbal Reasoning",
   quantitative_reasoning: "Quantitative Reasoning",
   data_insights: "Data Insights",
+  // CFA exams are timed sessions, not sections.
+  session_1: "Session 1",
+  session_2: "Session 2",
 };
 export const sectionName = (s: string) => SECTION_NAMES[s] ?? s;
 

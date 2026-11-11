@@ -1,0 +1,62 @@
+{
+ "id": "cfa3-aa",
+ "exam": "cfa-l3",
+ "kind": "formula",
+ "title": "Asset Allocation",
+ "blurb": "Key ideas and formulas for Asset Allocation.",
+ "skills": [
+  "CFA3-AA-01",
+  "CFA3-AA-02",
+  "CFA3-AA-04",
+  "CFA3-AA-05"
+ ],
+ "version": 1,
+ "status": "draft",
+ "source": "original",
+ "review": {
+  "reviewed_by": null,
+  "reviewed_at": null
+ },
+ "cards": [
+  {
+   "id": "CFA3-AA-C001",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA3-AA-01",
+   "front": "What are the main steps in forming capital market expectations?",
+   "back": "Define the need, identify limitations, choose methods, gather data, apply judgement, and monitor and revise."
+  },
+  {
+   "id": "CFA3-AA-C002",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA3-AA-02",
+   "front": "Name two ways to forecast asset class returns.",
+   "back": "Build-up (income plus growth plus valuation change) and discounted cash flow or equilibrium (CAPM) approaches."
+  },
+  {
+   "id": "CFA3-AA-C003",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA3-AA-04",
+   "front": "What is the goal of liability-relative asset allocation?",
+   "back": "Keep surplus safe by matching assets to liabilities (for example duration), then add return-seeking assets."
+  },
+  {
+   "id": "CFA3-AA-C004",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA3-AA-05",
+   "front": "Name two constraints that move an allocation away from the optimum.",
+   "back": "Liquidity needs, regulation, taxes, investment horizon, and concentration limits."
+  },
+  {
+   "id": "CFA3-AA-C005",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA3-AA-05",
+   "front": "Formula: Surplus",
+   "back": "surplus = assets - liabilities. Liability-relative framing for institutions."
+  }
+ ]
+}

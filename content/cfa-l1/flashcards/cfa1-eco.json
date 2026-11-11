@@ -1,0 +1,120 @@
+{
+ "id": "cfa1-eco",
+ "exam": "cfa-l1",
+ "kind": "formula",
+ "title": "Economics",
+ "blurb": "Key ideas and formulas for Economics.",
+ "skills": [
+  "CFA1-ECO-01",
+  "CFA1-ECO-02",
+  "CFA1-ECO-03",
+  "CFA1-ECO-04",
+  "CFA1-ECO-06",
+  "CFA1-ECO-08"
+ ],
+ "version": 1,
+ "status": "draft",
+ "source": "original",
+ "review": {
+  "reviewed_by": null,
+  "reviewed_at": null
+ },
+ "cards": [
+  {
+   "id": "CFA1-ECO-C001",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-ECO-02",
+   "front": "What are the phases of a business cycle?",
+   "back": "Expansion, peak, contraction and trough."
+  },
+  {
+   "id": "CFA1-ECO-C002",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-ECO-04",
+   "front": "What does a central bank do to ease policy?",
+   "back": "Lowers its policy rate or buys assets, which pushes interest rates down and encourages borrowing and spending."
+  },
+  {
+   "id": "CFA1-ECO-C003",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-ECO-03",
+   "front": "How can fiscal policy be expansionary?",
+   "back": "The government raises spending or cuts taxes, which raises the budget deficit."
+  },
+  {
+   "id": "CFA1-ECO-C004",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-ECO-06",
+   "front": "What is comparative advantage?",
+   "back": "Producing a good at a lower opportunity cost than a trading partner. Both gain by specialising and trading."
+  },
+  {
+   "id": "CFA1-ECO-C005",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-ECO-08",
+   "front": "In a quote A/B = 1.25, which currency is the base?",
+   "back": "A, the base currency. The quote is how many units of B buy one A."
+  },
+  {
+   "id": "CFA1-ECO-C006",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-ECO-01",
+   "front": "Formula: Herfindahl-Hirschman index",
+   "back": "HHI = sum (market share_i)^2. Concentration; higher means fewer effective competitors."
+  },
+  {
+   "id": "CFA1-ECO-C007",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-ECO-03",
+   "front": "Formula: Fiscal multiplier",
+   "back": "multiplier = 1 / [1 - MPC (1 - t)]. Total change in output from one unit of spending."
+  },
+  {
+   "id": "CFA1-ECO-C008",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-ECO-04",
+   "front": "Formula: Money multiplier",
+   "back": "m = 1 / reserve requirement. Maximum deposit expansion."
+  },
+  {
+   "id": "CFA1-ECO-C009",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-ECO-04",
+   "front": "Formula: Neutral nominal policy rate",
+   "back": "neutral rate = real trend rate + expected inflation. Where policy neither stimulates nor restrains."
+  },
+  {
+   "id": "CFA1-ECO-C010",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-ECO-08",
+   "front": "Formula: Cross rate",
+   "back": "A/C = (A/B) x (B/C). Derive a rate from two others; B must cancel."
+  },
+  {
+   "id": "CFA1-ECO-C011",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-ECO-08",
+   "front": "Formula: Forward exchange rate",
+   "back": "F = S x (1 + r price) / (1 + r base). Covered interest rate parity."
+  },
+  {
+   "id": "CFA1-ECO-C012",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-ECO-08",
+   "front": "Formula: Real interest rate (exact)",
+   "back": "real = (1 + nominal) / (1 + inflation) - 1. Strip inflation out of a nominal rate."
+  }
+ ]
+}

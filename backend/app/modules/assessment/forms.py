@@ -148,6 +148,10 @@ def assemble_linear_form(db: Session, settings: Settings, key: str, rng: random.
     built: list[tuple[str, int, list[QuestionVersion]]] = []
     for sess in blueprint["sessions"]:
         section = f"session_{sess['session']}"
+        if "essay_set_topics" in sess:
+            # Level III's constructed-response half needs the essay marker wired into the exam
+            # engine, which does not exist yet: say so cleanly instead of failing on a missing key.
+            raise UnsupportedFormat(f"{exam}: constructed-response sessions are not served yet")
         picked: list[list[QuestionVersion]] = []
         if "topic_counts" in sess:  # single questions
             for topic, count in sess["topic_counts"].items():

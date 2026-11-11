@@ -1,0 +1,68 @@
+{
+ "id": "cfa3-pm",
+ "exam": "cfa-l3",
+ "kind": "formula",
+ "title": "Performance Measurement",
+ "blurb": "Key ideas and formulas for Performance Measurement.",
+ "skills": [
+  "CFA3-PM-01",
+  "CFA3-PM-03"
+ ],
+ "version": 1,
+ "status": "draft",
+ "source": "original",
+ "review": {
+  "reviewed_by": null,
+  "reviewed_at": null
+ },
+ "cards": [
+  {
+   "id": "CFA3-PM-C001",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA3-PM-01",
+   "front": "What does performance attribution answer?",
+   "back": "Where excess return came from: asset allocation, security selection, and interaction."
+  },
+  {
+   "id": "CFA3-PM-C002",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA3-PM-03",
+   "front": "What is a composite?",
+   "back": "A grouping of portfolios managed to the same strategy, used to present a firm's performance."
+  },
+  {
+   "id": "CFA3-PM-C003",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA3-PM-01",
+   "front": "Formula: Treynor ratio",
+   "back": "(Rp - Rf) / beta_p. Excess return per unit of systematic risk."
+  },
+  {
+   "id": "CFA3-PM-C004",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA3-PM-01",
+   "front": "Formula: Jensen's alpha",
+   "back": "alpha = Rp - [Rf + beta (Rm - Rf)]. Return above what CAPM requires."
+  },
+  {
+   "id": "CFA3-PM-C005",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA3-PM-01",
+   "front": "Formula: M-squared",
+   "back": "M^2 = Rf + Sharpe_p x sigma_m - Rm. Risk-adjusted excess return in percentage points."
+  },
+  {
+   "id": "CFA3-PM-C006",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA3-PM-01",
+   "front": "Formula: Sortino ratio",
+   "back": "(Rp - MAR) / downside deviation. Only downside risk counts."
+  }
+ ]
+}

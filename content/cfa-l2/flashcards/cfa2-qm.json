@@ -1,0 +1,135 @@
+{
+ "id": "cfa2-qm",
+ "exam": "cfa-l2",
+ "kind": "formula",
+ "title": "Quantitative Methods",
+ "blurb": "Key ideas and formulas for Quantitative Methods.",
+ "skills": [
+  "CFA2-QM-01",
+  "CFA2-QM-02",
+  "CFA2-QM-03",
+  "CFA2-QM-05",
+  "CFA2-QM-06"
+ ],
+ "version": 1,
+ "status": "draft",
+ "source": "original",
+ "review": {
+  "reviewed_by": null,
+  "reviewed_at": null
+ },
+ "cards": [
+  {
+   "id": "CFA2-QM-C001",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-QM-01",
+   "front": "Name three assumptions of multiple regression.",
+   "back": "Linear relationship, homoskedastic and uncorrelated errors, no perfect multicollinearity (and normal errors for inference)."
+  },
+  {
+   "id": "CFA2-QM-C002",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-QM-03",
+   "front": "What does heteroskedasticity do to a regression?",
+   "back": "Standard errors are biased, so t-tests mislead; coefficients stay unbiased. Use robust standard errors."
+  },
+  {
+   "id": "CFA2-QM-C003",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-QM-03",
+   "front": "What does serial correlation do?",
+   "back": "Standard errors are biased (often too small with positive correlation), so significance is overstated."
+  },
+  {
+   "id": "CFA2-QM-C004",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-QM-05",
+   "front": "What is a unit root?",
+   "back": "A series that is not mean-reverting (b1 = 1). It is non-stationary and needs differencing before AR modelling."
+  },
+  {
+   "id": "CFA2-QM-C005",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-QM-06",
+   "front": "Supervised versus unsupervised learning?",
+   "back": "Supervised uses labelled targets to predict; unsupervised finds structure in unlabelled data."
+  },
+  {
+   "id": "CFA2-QM-C006",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-QM-06",
+   "front": "What is overfitting?",
+   "back": "The model fits noise in training data and fails on new data. Use validation data or regularisation."
+  },
+  {
+   "id": "CFA2-QM-C007",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-QM-02",
+   "front": "Formula: t-statistic for a coefficient",
+   "back": "t = (b - b0) / s_b. Test whether a slope differs from a hypothesised value."
+  },
+  {
+   "id": "CFA2-QM-C008",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-QM-02",
+   "front": "Formula: Adjusted R-squared",
+   "back": "adj R^2 = 1 - [(n - 1) / (n - k - 1)] (1 - R^2). R-squared that penalises extra variables."
+  },
+  {
+   "id": "CFA2-QM-C009",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-QM-02",
+   "front": "Formula: F-statistic",
+   "back": "F = (RSS / k) / (SSE / (n - k - 1)). Test whether all slopes are jointly zero."
+  },
+  {
+   "id": "CFA2-QM-C010",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-QM-03",
+   "front": "Formula: Variance inflation factor",
+   "back": "VIF = 1 / (1 - R_j^2). Detect multicollinearity; large values are a warning."
+  },
+  {
+   "id": "CFA2-QM-C011",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-QM-05",
+   "front": "Formula: AR(1) mean-reverting level",
+   "back": "x* = b0 / (1 - b1). Long-run level the series is pulled toward."
+  },
+  {
+   "id": "CFA2-QM-C012",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-QM-05",
+   "front": "Formula: AR(1) one-step forecast",
+   "back": "x_t+1 = b0 + b1 x_t. Forecast the next value."
+  },
+  {
+   "id": "CFA2-QM-C013",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-QM-06",
+   "front": "Formula: Precision, recall and F1",
+   "back": "P = TP/(TP+FP);  R = TP/(TP+FN);  F1 = 2PR/(P+R). Judge a classifier."
+  },
+  {
+   "id": "CFA2-QM-C014",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-QM-06",
+   "front": "Formula: Accuracy",
+   "back": "accuracy = (TP + TN) / (TP + TN + FP + FN). Share classified correctly; misleading when classes are unbalanced."
+  }
+ ]
+}

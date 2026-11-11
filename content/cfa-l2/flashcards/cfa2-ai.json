@@ -1,0 +1,54 @@
+{
+ "id": "cfa2-ai",
+ "exam": "cfa-l2",
+ "kind": "formula",
+ "title": "Alternative Investments",
+ "blurb": "Key ideas and formulas for Alternative Investments.",
+ "skills": [
+  "CFA2-AI-01",
+  "CFA2-AI-02",
+  "CFA2-AI-03",
+  "CFA2-AI-04"
+ ],
+ "version": 1,
+ "status": "draft",
+ "source": "original",
+ "review": {
+  "reviewed_by": null,
+  "reviewed_at": null
+ },
+ "cards": [
+  {
+   "id": "CFA2-AI-C001",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-AI-04",
+   "front": "What is convertible arbitrage?",
+   "back": "Long convertible bond, short the stock to hedge, earning from mispricing and volatility."
+  },
+  {
+   "id": "CFA2-AI-C002",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-AI-02",
+   "front": "Public versus private real estate returns?",
+   "back": "Listed vehicles are marked daily and track equities more; private appraisals are smoothed."
+  },
+  {
+   "id": "CFA2-AI-C003",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-AI-01",
+   "front": "Formula: Commodity futures total return",
+   "back": "total = collateral return + spot return + roll return. Components of return on a futures position."
+  },
+  {
+   "id": "CFA2-AI-C004",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-AI-03",
+   "front": "Formula: REIT net asset value per share",
+   "back": "NAV = (value of properties + other assets - liabilities) / shares. Intrinsic comparison with the REIT's market price."
+  }
+ ]
+}

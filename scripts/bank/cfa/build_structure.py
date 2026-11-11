@@ -219,6 +219,46 @@ def flashcards(level: str) -> dict:
             "decks": out}
 
 
+def study_decks(level: str) -> dict[str, dict]:
+    """The flashcard source in the shape the study-deck loader reads (learn/decks.py).
+
+    One deck per topic. A topic with fewer than four cards cannot make a quiz, so such topics
+    are gathered into one "Short topics" deck. Concept cards are `rule` cards, formula cards
+    `formula`; a deck holding both is a `formula` deck ("Formulas and facts"). Card ids are
+    kept, so a learner's review history keeps pointing at the same card. Draft until reviewed.
+    """
+    src = flashcards(level)
+    prefix = LEVELS[level][0]
+
+    def deck(deck_id: str, title: str, blurb: str, cards: list[dict]) -> dict:
+        seen: set[str] = set()
+        rows = []
+        for c in cards:
+            if c["back"] in seen:  # a quiz needs every answer to be different
+                continue
+            seen.add(c["back"])
+            rows.append({"id": c["card_id"], "v": 1, "level": "medium", "skill": c["skill_id"],
+                         "front": c["front"], "back": c["back"]})
+        kinds = {c["kind"] for c in cards}
+        return {"id": deck_id, "exam": level, "kind": "formula" if "formula" in kinds else "rule",
+                "title": title, "blurb": blurb, "skills": sorted({r["skill"] for r in rows}),
+                "version": 1, "status": "draft", "source": "original",
+                "review": {"reviewed_by": None, "reviewed_at": None}, "cards": rows}
+
+    out: dict[str, dict] = {}
+    short: list[dict] = []
+    for d in src["decks"]:
+        if len(d["cards"]) < 4:
+            short += d["cards"]
+            continue
+        out[d["deck_id"].lower()] = deck(
+            d["deck_id"].lower(), d["name"], f"Key ideas and formulas for {d['name']}.", d["cards"])
+    if len(short) >= 4:
+        did = f"{prefix}-short-topics".lower()
+        out[did] = deck(did, "Short topics", "Cards for topics with only a few of their own.", short)
+    return out
+
+
 # ----------------------------------------------------------------------------- mock forms
 def largest_remainder(total: int, shares: dict[str, float]) -> dict[str, int]:
     s = sum(shares.values())
@@ -301,6 +341,8 @@ def outputs() -> dict[Path, str]:
         out[base / "learning_path.json"] = dump(learning_path(level))
         out[base / "formula_sheet.json"] = dump(formula_sheet(level))
         out[base / "flashcard_source" / "decks.json"] = dump(flashcards(level))
+        for name, sd in study_decks(level).items():
+            out[base / "flashcards" / f"{name}.json"] = dump(sd)
         out[base / "blueprint" / "mock_forms.json"] = dump(mock_forms(level))
         for skill_id, lesson in lessons(level).items():
             out[base / "lessons" / f"{skill_id}.json"] = dump(lesson)

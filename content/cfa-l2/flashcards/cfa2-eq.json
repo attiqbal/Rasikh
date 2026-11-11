@@ -1,0 +1,87 @@
+{
+ "id": "cfa2-eq",
+ "exam": "cfa-l2",
+ "kind": "formula",
+ "title": "Equities",
+ "blurb": "Key ideas and formulas for Equities.",
+ "skills": [
+  "CFA2-EQ-02",
+  "CFA2-EQ-03",
+  "CFA2-EQ-04",
+  "CFA2-EQ-05",
+  "CFA2-EQ-06"
+ ],
+ "version": 1,
+ "status": "draft",
+ "source": "original",
+ "review": {
+  "reviewed_by": null,
+  "reviewed_at": null
+ },
+ "cards": [
+  {
+   "id": "CFA2-EQ-C001",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-EQ-05",
+   "front": "When does residual income beat dividend models?",
+   "back": "When dividends are zero or unpredictable but book value and earnings are reasonably reliable."
+  },
+  {
+   "id": "CFA2-EQ-C002",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-EQ-06",
+   "front": "Which discounts typically apply to a private company stake?",
+   "back": "Lack of marketability, and (for minority stakes) lack of control."
+  },
+  {
+   "id": "CFA2-EQ-C003",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-EQ-03",
+   "front": "Formula: FCFF to FCFE",
+   "back": "FCFE = FCFF - interest (1 - t) + net borrowing. Move from firm to equity cash flow."
+  },
+  {
+   "id": "CFA2-EQ-C004",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-EQ-03",
+   "front": "Formula: Terminal value (Gordon)",
+   "back": "TV_n = FCF_n (1 + g) / (r - g). Value at the end of the explicit forecast."
+  },
+  {
+   "id": "CFA2-EQ-C005",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-EQ-05",
+   "front": "Formula: Residual income",
+   "back": "RI = NI - r_e x B_(t-1). Earnings above the equity charge."
+  },
+  {
+   "id": "CFA2-EQ-C006",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-EQ-05",
+   "front": "Formula: Residual income value",
+   "back": "V0 = B0 + sum RI_t / (1 + r)^t. Value from book value plus the present value of residual income."
+  },
+  {
+   "id": "CFA2-EQ-C007",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-EQ-02",
+   "front": "Formula: H-model",
+   "back": "V0 = D0 (1 + gL)/(r - gL) + D0 H (gS - gL)/(r - gL). Growth fades linearly from gS to gL."
+  },
+  {
+   "id": "CFA2-EQ-C008",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-EQ-04",
+   "front": "Formula: Justified price-to-book",
+   "back": "P/B = (ROE - g) / (r - g). Fundamental P/B from ROE, growth and required return."
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "id": "cfa2-fi",
+ "exam": "cfa-l2",
+ "kind": "formula",
+ "title": "Fixed Income",
+ "blurb": "Key ideas and formulas for Fixed Income.",
+ "skills": [
+  "CFA2-FI-02",
+  "CFA2-FI-03",
+  "CFA2-FI-05"
+ ],
+ "version": 1,
+ "status": "draft",
+ "source": "original",
+ "review": {
+  "reviewed_by": null,
+  "reviewed_at": null
+ },
+ "cards": [
+  {
+   "id": "CFA2-FI-C001",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-FI-03",
+   "front": "Which has negative convexity at low yields: callable or putable bond?",
+   "back": "The callable bond, because price gains are capped as the call becomes likely."
+  },
+  {
+   "id": "CFA2-FI-C002",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-FI-05",
+   "front": "Who pays whom in a CDS?",
+   "back": "The protection buyer pays a periodic premium; the seller pays if a credit event occurs."
+  },
+  {
+   "id": "CFA2-FI-C003",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-FI-02",
+   "front": "Formula: Binomial node value",
+   "back": "V = 1/2 [(V_u + C)/(1 + i) + (V_d + C)/(1 + i)]. Backward induction on an interest rate tree."
+  },
+  {
+   "id": "CFA2-FI-C004",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-FI-03",
+   "front": "Formula: Effective duration",
+   "back": "(P- - P+) / (2 P0 dy). Duration for bonds whose cash flows change with rates."
+  },
+  {
+   "id": "CFA2-FI-C005",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-FI-03",
+   "front": "Formula: Callable bond price",
+   "back": "P(callable) = P(straight) - P(call option). Issuer owns the option, so the bond is worth less."
+  },
+  {
+   "id": "CFA2-FI-C006",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-FI-05",
+   "front": "Formula: CDS upfront payment",
+   "back": "upfront ~ (spread - coupon) x effective spread duration x notional. Approximate price change when the CDS spread differs from the standard coupon."
+  }
+ ]
+}

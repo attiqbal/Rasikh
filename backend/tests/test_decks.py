@@ -32,6 +32,14 @@ def test_every_exam_has_original_draft_decks_that_parse(exam: str) -> None:
         assert d.status == "draft"  # nothing is approved until a human reviews it
 
 
+@pytest.mark.parametrize("exam", ["cfa-l1", "cfa-l2", "cfa-l3"])
+def test_cfa_levels_have_draft_study_decks_hidden_until_reviewed(exam: str) -> None:
+    found = decks.all_decks(exam)
+    assert found, f"{exam} showed 'No decks yet'"
+    assert all(d.status == "draft" and len(d.cards) >= 4 for d in found)
+    assert decks.visible(exam, False) == () and decks.visible(exam, True) == found
+
+
 def test_card_ids_are_unique_across_all_exams() -> None:
     ids = [c.id for e in exams.all_exams() for d in decks.all_decks(e.id) for c in d.cards]
     assert ids and len(ids) == len(set(ids))
