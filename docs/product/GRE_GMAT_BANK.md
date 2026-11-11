@@ -78,3 +78,7 @@ Original Examutor items only. Nothing is copied or paraphrased from ETS, GMAC or
 3. Originality check of passages, arguments and Issue prompts against the official published pools.
 4. Fairness and wording check (names, topics, reading load).
 5. Difficulty calibration from response data once learners use them (versioned, Atif's approval to change grading).
+
+## Update 2026-11-11: expansion batch
+
+GRE now 1,636 items and GMAT 2,064 (tables above are from before this batch). Added: GRE Verbal batch 3 (182), hard GRE quant (60), GMAT Verbal batch 3 (214), hard GMAT quant (70), hard Data Insights (61); GRE Verbal length cue removed. Details, blind-solve results and mock capacity: `docs/assessment/EXPANSION_2026-11-11.md`.

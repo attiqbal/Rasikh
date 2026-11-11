@@ -338,7 +338,7 @@ ARGUMENTS = [
      "Other healthy habits linked to tea drinking could explain the lower rate, so the correlation may not show that tea protects."),
     (5, "The town's new bypass road was meant to reduce traffic in the town centre. Traffic in the centre is now higher than before the bypass opened. Therefore, the bypass has failed to reduce traffic in the centre.",
      "Which of the following, if true, most seriously weakens the argument?",
-     "Since the bypass opened, the town's population has grown by 40 percent, and traffic in similar towns without bypasses has risen even faster.",
+     "Over the same period, traffic has risen even faster in the centres of similar towns that have no bypass.",
      ["The bypass cost far more than expected to build, and the council had to delay other road repairs across the town to pay for it.", "Some drivers find the junctions at either end of the bypass confusing and so continue to drive through the centre instead.", "Traffic in the centre is heaviest on weekends, when shoppers from the surrounding villages drive into town to visit the market.", "The bypass has reduced travel times for trucks that once had to pass through the narrow streets of the town centre."],
      "Without the bypass, traffic might have risen more. Comparing with towns lacking bypasses suggests it did reduce centre traffic relative to what would have happened."),
     (5, "Restaurant critic: The Blue Door must have improved its kitchen. Last year I gave it two stars, and this year diners rated it four stars on a popular website.",

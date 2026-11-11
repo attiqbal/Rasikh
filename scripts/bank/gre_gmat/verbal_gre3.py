@@ -214,7 +214,7 @@ GRE_TC2 = [
      [("mixed", "rapturous", "scathing"), ("ambition", "restraint", "frugality"), ("provocative", "trivial", "settled")],
      "Praise and fault make the verdict mixed. What she praised must contrast with timidity: ambition. Retreating is only a fault if the questions were bold: provocative. Restraint is the trap: praising restraint while faulting timidity would be incoherent."),
     (6, "For decades the drug was (i)______ as a cure-all, prescribed for ailments it could not possibly affect. When trials finally showed its benefits to be (ii)______, the reaction among doctors was less (iii)______ than embarrassment.",
-     [("touted", "banned", "ignored"), ("negligible", "enormous", "immediate"), ("astonishment", "relief", "pride")],
+     [("touted", "banned", "ignored"), ("negligible", "enormous", "immediate"), ("astonishment", "relief", "gratitude")],
      "Promoted as a cure-all, touted; trials found little benefit, negligible; doctors had prescribed it widely, so the result was no real surprise but an embarrassment: less astonishment than embarrassment."),
     (5, "The architect insisted that her designs were (i)______ rather than ornamental: every curve, she argued, served a (ii)______ purpose. Critics remained (iii)______, pointing to the buildings' leaking roofs.",
      [("functional", "decorative", "historical"), ("structural", "symbolic", "whimsical"), ("unconvinced", "enthusiastic", "silent")],
