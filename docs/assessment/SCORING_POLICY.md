@@ -18,6 +18,7 @@ Source: https://satsuite.collegeboard.org/scores/what-scores-mean/how-scores-cal
 - The estimate is anchored to public College Board data (Skills Insight bands, practice-test conversion tables, annual report) and is refined with Examutor's own response data over time. It is always a labelled range, never a single number.
 - Every scoring method is versioned and stored with each report; every change ships with fixture tests.
 - Practice adaptation and exam-module routing stay separate code paths.
+- Module 2 cut (decided 2026-11-11, Atif): `routing-v1-fraction` with 60% of scored Module 1 questions (15 of 25 R&W, 12 of 20 Math) is approved for launch. It is recalibrated with the median method (`routing-v2-median`) once about 200 real mocks are in; the new cut ships as a new policy version and old attempts keep theirs.
 - Unscored pretest items are modelled in Examutor's mock exams as "field-test" items: delivered, recorded for statistics, excluded from the score.
 
 ## Design

@@ -9,7 +9,7 @@ Code: `backend/app/modules/assessment/{forms,exam,exam_api}.py`, `scoring/routin
 - **Clock**: deadlines are written when a module opens. Every request first *settles* the attempt: a module past `deadline + 2 s` is closed as `timeout` at its deadline, even if the browser is gone. The next module starts when the previous one ended, so being away never adds time. After the break, Math starts when the student presses Begin, or by itself 5 minutes after the break ends. Timing profiles (x1.5, x2) scale deadlines (`timing-v1`).
 - **Saves**: `PUT /exams/{id}/items/{n}` carries section, module, answer, revision, flag, eliminated choices. Same revision and content is a harmless repeat; an older revision is ignored (`stale`); after the module closed it is refused (`module_closed`). Every attempt is appended to `assessment_response_events`.
 - **Keys**: answer keys, explanations and rationales are not sent until the exam is scored; pretest slots (2 per module, never shown as unscored) are marked but not counted.
-- **Routing**: `routing-v1-fraction`, cut stored per form and section (60% of scored Module 1 items, not yet approved by Atif); raw score, cut and chosen variant are stored on the module attempt.
+- **Routing**: `routing-v1-fraction`, cut stored per form and section (60% of scored Module 1 items, approved by Atif 2026-11-11, recalibrate after about 200 real mocks); raw score, cut and chosen variant are stored on the module attempt.
 - **Break**: mock cannot end early; practice can.
 - **Restart**: closes the old attempt as `interrupted` (excluded from reports), opens a new one on a form the student has not used; a retry returns the same new attempt.
 - **Leaving**: a student can leave in two ways (Leave button in the exam header and on the break screen).

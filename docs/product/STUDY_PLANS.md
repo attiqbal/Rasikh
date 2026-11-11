@@ -26,7 +26,7 @@ Every resource stays free for members: the question bank, the 102 lecture videos
 | Question bank | 2,507 original items, all draft (1,903 Math, 604 R&W) | "Try" (checkpoint) and "Practise" blocks |
 | Traps | 21 R&W and 13 Math trap codes, trap library, Spot the trap, trap profile | Weekly "trap drill" blocks |
 | Flashcards | From misses, `leitner-v1` | Daily 5-minute review block |
-| Mock exams | Adaptive engine; forms assembled from the bank; 60% routing cut not yet approved | Scheduled full mocks with a guided debrief |
+| Mock exams | Adaptive engine; forms assembled from the bank; 60% routing cut approved 2026-11-11 (recalibrate after about 200 real mocks) | Scheduled full mocks with a guided debrief |
 | Skill map | 30 skills, `mastery-v1` | Placement, weekly re-plan, progress report |
 | Personal Daily 10, `plan-v1` idea | Designed in PERSONALIZED_LEARNING.md (item H) | The free plan's daily mix; paid plans extend it |
 

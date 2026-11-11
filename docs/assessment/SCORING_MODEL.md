@@ -23,7 +23,7 @@ Pure, server-side, after module close: MC letter vs key; typed answers normalise
 ## 3. Step 2: route Module 2 (`routing-v2-median`)
 For each form, compute the smallest Module 1 scored raw score whose estimate (summed-score EAP on that form's Module 1 items) reaches the population median section score (R&W 520, Math 490 [S5]). Students at or above it get the harder Module 2. Because the cut is derived from the form's own items, an easier Module 1 automatically gets a higher cut. The cut is stored per form and recorded on each attempt with `routing_policy_version` (invariant 3).
 
-Simulated on the planned form design: R&W 15 of 25 scored (about 16 of 27 counting pretest items), Math 11 of 20 (about 12 of 22). Community estimates put the real cut at about 17-18 of 27 (R&W) and 12-13 of 22 (Math) [C1]-[C3]. Those claims are unverified, but ours land in the same range.
+Simulated on the planned form design: R&W 15 of 25 scored (about 16 of 27 counting pretest items), Math 11 of 20 (about 12 of 22). Community estimates put the real cut at about 17-18 of 27 (R&W) and 12-13 of 22 (Math) [C1]-[C3]. Those claims are unverified, but ours land in the same range. Until items are calibrated, forms use `routing-v1-fraction` at 60% (15 of 25, 12 of 20), approved by Atif on 2026-11-11; the switch to this method comes after about 200 real mocks.
 
 ## 4. Step 3: the estimate (`score-estimate-anchor-v1`, `backend/app/modules/scoring/estimate.py`)
 Without student-reported scores, the estimate is anchored to three public College Board sources instead:
