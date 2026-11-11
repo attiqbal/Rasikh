@@ -451,7 +451,7 @@ def set2(s: Set) -> None:
          "x = 4 works: 3 < c. x = 6 fails: 7 < c is false, so c ≤ 7. Together, 3 < c ≤ 7.",
          ("Substitute each value of x.", "One substitution must make the inequality true and the other false.", "Watch whether each end is included."),
          all(((2 * 4 - 5 < cc) and not (2 * 6 - 5 < cc)) == (3 < cc <= 7) for cc in [F(n, 2) for n in range(0, 20)]))
-    s.spr(H[4], 6, "5(x + 2k) = 3x + 4 + 2(x - k)\n\nIn the given equation, k is a constant. The equation has infinitely many solutions. What is the value of k?", "1/3", ["1/3", ".3333", "0.3333"],
+    s.spr(H[4], 6, "5(x + 2k) = 3x + 4 + 2(x - k)\n\nIn the given equation, k is a constant. The equation has infinitely many solutions. What is the value of k?", "1/3", ["1/3", ".3333", "0.333"],
           "Left: 5x + 10k. Right: 5x + 4 - 2k. Infinitely many solutions require 10k = 4 - 2k, so k = 1/3.",
           ("Expand both sides.", "The x terms already match, so compare the constants.", "Solve the resulting equation for k."),
           sp.solve(sp.Eq(10 * k, 4 - 2 * k), k) == [sp.Rational(1, 3)])
