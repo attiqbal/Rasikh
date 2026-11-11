@@ -42,7 +42,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "How many positive divisors does 720 have?",
    "correct_answer": "B",
@@ -55,7 +55,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_hard_gre.py; needs subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) 24",
@@ -74,7 +76,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "The price of a jacket rises by 25 percent, then falls by 20 percent, then rises by 10 percent. What is the overall change in price?",
    "correct_answer": "D",
@@ -87,7 +89,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_hard_gre.py; needs subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) A 5% decrease",
@@ -106,7 +110,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "How many integers x satisfy |2x - 5| < 7?",
    "correct_answer": "A",
@@ -119,7 +123,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_hard_gre.py; needs subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) 6",
@@ -138,7 +144,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-04",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "If 2^(x + 3) - 2^x = 112, what is the value of x?",
    "correct_answer": "A",
@@ -151,7 +157,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_hard_gre.py; needs subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) 4",
@@ -170,7 +178,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-04",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "If f(x) = 2x + 1 and g(x) = x^2 - 3, what is f(g(2)) - g(f(2))?",
    "correct_answer": "B",
@@ -183,7 +191,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_hard_gre.py; needs subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) -21",
@@ -202,7 +212,7 @@
    "section": "quantitative_reasoning",
    "domain": "Geometry",
    "skill_id": "GRE-QR-05",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "A right triangle has legs of length 9 and 12. What is the length of the altitude drawn to the hypotenuse?",
    "correct_answer": "C",
@@ -215,7 +225,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_hard_gre.py; needs subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) 6",
@@ -234,7 +246,7 @@
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-06",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "A committee of 4 is chosen from 5 men and 4 women. How many different committees include at least 2 women?",
    "correct_answer": "E",
@@ -247,7 +259,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_hard_gre.py; needs subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) 60",
@@ -298,7 +312,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-07",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "Which of the following is closest to (0.0049 × 3,980) / 0.21?",
    "correct_answer": "C",
@@ -311,7 +325,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_hard_gre.py; needs subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) 0.9",
@@ -330,7 +346,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "Pipe A fills a tank in 6 hours and pipe B fills it in 9 hours. A drain empties the full tank in 12 hours. If the tank starts empty with both pipes and the drain open, how many hours does it take to fill?",
    "correct_answer": "E",
@@ -343,7 +359,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_hard_gre.py; needs subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) 27/7",
@@ -362,7 +380,7 @@
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-10",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "By approximately what percent did total sales for the four regions increase from 2024 to 2025?",
    "correct_answer": "C",
@@ -375,7 +393,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_hard_gre.py; needs subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) 10%",
@@ -395,7 +415,7 @@
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-10",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "Which region had the greatest percent change in sales, in either direction, from 2024 to 2025?",
    "correct_answer": "D",
@@ -408,7 +428,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_hard_gre.py; needs subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) North",
@@ -428,7 +450,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-11",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "Line k passes through (2, 5) and is perpendicular to the line y = (2/3)x + 1. What is the y-intercept of line k?",
    "correct_answer": "E",
@@ -441,7 +463,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_hard_gre.py; needs subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) 2",
@@ -460,7 +484,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "quantitative_comparison",
    "stem": "Compare the two quantities.\n\nn is a positive integer less than 100 that has exactly 3 positive divisors.\n\nQuantity A: The number of possible values of n\nQuantity B: 4",
    "correct_answer": "C",
@@ -473,7 +497,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_hard_gre.py; needs subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) Quantity A is greater.",
@@ -491,7 +517,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "quantitative_comparison",
    "stem": "Compare the two quantities.\n\nx > 0\n\nQuantity A: x increased by 40% and then decreased by 40%\nQuantity B: 0.84x",
    "correct_answer": "C",
@@ -504,7 +530,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_hard_gre.py; needs subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) Quantity A is greater.",
@@ -522,7 +550,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-03",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "quantitative_comparison",
    "stem": "Compare the two quantities.\n\nx^2 - 5x + 6 < 0\n\nQuantity A: x\nQuantity B: 2.5",
    "correct_answer": "D",
@@ -535,7 +563,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_hard_gre.py; needs subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) Quantity A is greater.",
@@ -553,7 +583,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-04",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "quantitative_comparison",
    "stem": "Compare the two quantities.\n\nQuantity A: 3^40\nQuantity B: 4^30",
    "correct_answer": "A",
@@ -566,7 +596,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_hard_gre.py; needs subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) Quantity A is greater.",
@@ -584,7 +616,7 @@
    "section": "quantitative_reasoning",
    "domain": "Geometry",
    "skill_id": "GRE-QR-05",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "quantitative_comparison",
    "stem": "Compare the two quantities.\n\nA triangle has sides of length 7, 10 and x, where x is an integer.\n\nQuantity A: The number of possible values of x\nQuantity B: 13",
    "correct_answer": "C",
@@ -597,7 +629,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_hard_gre.py; needs subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) Quantity A is greater.",
@@ -615,7 +649,7 @@
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-06",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "quantitative_comparison",
    "stem": "Compare the two quantities.\n\nTwo fair six-sided dice are rolled.\n\nQuantity A: The probability that the sum is 7\nQuantity B: The probability that the sum is at least 10",
    "correct_answer": "C",
@@ -628,7 +662,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_hard_gre.py; needs subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) Quantity A is greater.",
@@ -646,7 +682,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "quantitative_comparison",
    "stem": "Compare the two quantities.\n\nAnn paints a fence alone in 4 hours. Ann and Bo together paint it in 2.4 hours.\n\nQuantity A: The number of hours Bo takes alone\nQuantity B: 6",
    "correct_answer": "C",
@@ -659,7 +695,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_hard_gre.py; needs subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) Quantity A is greater.",
@@ -677,7 +715,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-09",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "quantitative_comparison",
    "stem": "Compare the two quantities.\n\nx < y < 0\n\nQuantity A: x^2\nQuantity B: xy",
    "correct_answer": "A",
@@ -690,7 +728,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_hard_gre.py; needs subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) Quantity A is greater.",
@@ -708,7 +748,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-09",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "quantitative_comparison",
    "stem": "Compare the two quantities.\n\np is a prime number greater than 2.\n\nQuantity A: The remainder when p^2 is divided by 8\nQuantity B: 1",
    "correct_answer": "C",
@@ -721,7 +761,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_hard_gre.py; needs subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) Quantity A is greater.",
@@ -739,7 +781,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-09",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "quantitative_comparison",
    "stem": "Compare the two quantities.\n\nx > 0\n\nQuantity A: x / (x + 1)\nQuantity B: (x + 1) / (x + 2)",
    "correct_answer": "B",
@@ -752,7 +794,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_hard_gre.py; needs subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) Quantity A is greater.",
@@ -770,7 +814,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-11",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "quantitative_comparison",
    "stem": "Compare the two quantities.\n\nQuantity A: The number of points (x, y) with integer coordinates on the circle x^2 + y^2 = 25\nQuantity B: 12",
    "correct_answer": "C",
@@ -783,7 +827,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_hard_gre.py; needs subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) Quantity A is greater.",
@@ -801,7 +847,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "numeric_entry",
    "stem": "What is the remainder when 3^47 is divided by 5?",
    "correct_answer": "2",
@@ -814,7 +860,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_hard_gre.py; needs subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "2"
@@ -829,7 +877,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "numeric_entry",
    "stem": "Solution A is 20% salt and solution B is 50% salt. How many litres of B must be added to 30 litres of A to make a mixture that is 30% salt?",
    "correct_answer": "15",
@@ -842,7 +890,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_hard_gre.py; needs subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "15"
@@ -857,7 +907,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "numeric_entry",
    "stem": "If 3x + 2y = 19 and 2x + 3y = 16, what is the value of x - y?",
    "correct_answer": "3",
@@ -870,7 +920,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_hard_gre.py; needs subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "3"
@@ -885,7 +937,7 @@
    "section": "quantitative_reasoning",
    "domain": "Geometry",
    "skill_id": "GRE-QR-05",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "numeric_entry",
    "stem": "The interior angles of a convex polygon add up to 1,980 degrees. How many diagonals does the polygon have?",
    "correct_answer": "65",
@@ -898,7 +950,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_hard_gre.py; needs subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "65"
@@ -913,7 +967,7 @@
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-06",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "numeric_entry",
    "stem": "The data set 3, 7, 7, 10, x has a mean equal to its median, and x is greater than 7. What is x?",
    "correct_answer": "8",
@@ -926,7 +980,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_hard_gre.py; needs subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "8"
@@ -941,7 +997,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-07",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "numeric_entry",
    "stem": "What is the value of (1/3 + 1/4) / (1/3 - 1/4)?",
    "correct_answer": "7",
@@ -954,7 +1010,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_hard_gre.py; needs subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "7"
@@ -969,7 +1027,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "numeric_entry",
    "stem": "A car drives from A to B at 60 km per hour and returns along the same road at 40 km per hour. What is its average speed, in km per hour, for the round trip?",
    "correct_answer": "48",
@@ -982,7 +1040,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_hard_gre.py; needs subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "48"
@@ -997,7 +1057,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multi_select",
    "stem": "Which of the following values of x satisfy x^3 - 4x = 0? Indicate all such values.",
    "correct_answer": "A,C,E",
@@ -1010,7 +1070,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_hard_gre.py; needs subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) -2",
@@ -1031,7 +1093,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-01",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "multi_select",
    "stem": "Which of the following are factors of 2^4 × 3^3 × 7? Indicate all such numbers.",
    "correct_answer": "A,B,C,E",
@@ -1044,7 +1106,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_hard_gre.py; needs subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) 12",

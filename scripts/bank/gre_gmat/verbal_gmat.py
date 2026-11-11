@@ -340,7 +340,7 @@ CR = [
      "Different conditions between trials could explain fewer symptoms without the drug being better."),
     ("GM-VR-04", 7, "Over the past decade, the number of people visiting the national museum has risen even though the museum began charging admission. The director claims that charging admission did not discourage visitors.\n\nWhich of the following, if true, most weakens the director's claim?",
      "Over the same decade, visits to comparable free museums in the city rose by a much larger percentage.",
-     ["The museum added a large new wing during the decade, which drew many first-time visitors.", "Admission prices at the national museum are lower than those at the city's private museums.", "Most of the museum's visitors are tourists who visit the city only once.", "The museum offers free entry one day a month, and those days are its busiest."],
+     ["The museum's current director took office halfway through the decade, after the charge began.", "Admission prices at the national museum are lower than those at the city's private museums.", "Most of the museum's visitors are tourists who visit the city only once.", "The museum lets school groups in free, as it did before it began charging other visitors."],
      "If similar free museums grew much faster, the charge may have held down growth."),
     ("GM-VR-04", 7, "Researchers propose that a certain lake's fish population declined because warming water reduced oxygen levels.\n\nWhich of the following, if true, most strengthens the researchers' proposal?",
      "In the lake's deepest, coldest zone, where oxygen stayed high, the fish did not decline.",

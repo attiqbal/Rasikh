@@ -38048,12 +38048,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0001",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "In the equation (ax - 3)(4x + b) = 24x^2 + kx - 15, a, b and k are constants, and the equation is true for all values of x. What is the value of k?",
    "correct_answer": "18",
@@ -38072,7 +38072,9 @@
    ],
    "validation_results": {
     "key_verified_by": "sympy",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_match_product",
    "hints": [
@@ -38087,12 +38089,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0002",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "The expression (5x^2 - 7x - 8)/(x + 4) can be rewritten as ax + b + c/(x + 4), where a, b and c are constants and x ≠ -4. What is the value of c?",
    "correct_answer": "A",
@@ -38119,7 +38121,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_remainder",
    "hints": [
@@ -38139,12 +38143,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0003",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "For x > 0, which expression is equivalent to (x^4 * x^2)^3 / x^10?",
    "correct_answer": "B",
@@ -38170,7 +38174,9 @@
    },
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_exponents",
    "hints": [
@@ -38191,12 +38197,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0004",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "In the equation (ax + 2)(5x + b) = 20x^2 + kx - 8, a, b and k are constants, and the equation is true for all values of x. What is the value of k?",
    "correct_answer": "A",
@@ -38223,7 +38229,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_match_product",
    "hints": [
@@ -38243,12 +38251,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0005",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "The expression (3x^2 + 5x + 20)/(x + 5) can be rewritten as ax + b + c/(x + 5), where a, b and c are constants and x ≠ -5. What is the value of c?",
    "correct_answer": "A",
@@ -38275,7 +38283,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_remainder",
    "hints": [
@@ -38295,12 +38305,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0006",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "For x > 0, which expression is equivalent to (x^4 * x^2)^2 / x^5?",
    "correct_answer": "C",
@@ -38326,7 +38336,9 @@
    },
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_exponents",
    "hints": [
@@ -38347,12 +38359,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0007",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "In the equation (ax - 7)(3x + b) = 15x^2 + kx + 63, a, b and k are constants, and the equation is true for all values of x. What is the value of k?",
    "correct_answer": "D",
@@ -38379,7 +38391,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_match_product",
    "hints": [
@@ -38399,12 +38413,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0008",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "student_produced_response",
    "stem": "The expression (6x^2 - 7x + 5)/(x - 5) can be rewritten as ax + b + c/(x - 5), where a, b and c are constants and x ≠ 5. What is the value of c?",
    "correct_answer": "120",
@@ -38423,7 +38437,9 @@
    ],
    "validation_results": {
     "key_verified_by": "sympy",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_remainder",
    "hints": [
@@ -38438,12 +38454,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0009",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "For x > 0, which expression is equivalent to (x^3 * x^6)^2 / x^5?",
    "correct_answer": "A",
@@ -38469,7 +38485,9 @@
    },
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_exponents",
    "hints": [
@@ -38490,12 +38508,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0010",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "In the equation (ax - 2)(4x + b) = 8x^2 + kx - 12, a, b and k are constants, and the equation is true for all values of x. What is the value of k?",
    "correct_answer": "C",
@@ -38522,7 +38540,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_match_product",
    "hints": [
@@ -38542,12 +38562,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0011",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "For x > 0, which expression is equivalent to (x^4 * x^3)^2 / x^10?",
    "correct_answer": "B",
@@ -38573,7 +38593,9 @@
    },
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_exponents",
    "hints": [
@@ -38594,12 +38616,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0012",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "In the equation (ax - 5)(3x + b) = 6x^2 + kx + 25, a, b and k are constants, and the equation is true for all values of x. What is the value of k?",
    "correct_answer": "-25",
@@ -38618,7 +38640,9 @@
    ],
    "validation_results": {
     "key_verified_by": "sympy",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_match_product",
    "hints": [
@@ -38633,12 +38657,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0013",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "student_produced_response",
    "stem": "The expression (3x^2 - 7x + 2)/(x + 3) can be rewritten as ax + b + c/(x + 3), where a, b and c are constants and x ≠ -3. What is the value of c?",
    "correct_answer": "50",
@@ -38657,7 +38681,9 @@
    ],
    "validation_results": {
     "key_verified_by": "sympy",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_remainder",
    "hints": [
@@ -38672,12 +38698,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0014",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "For x > 0, which expression is equivalent to (x^5 * x^5)^4 / x^19?",
    "correct_answer": "A",
@@ -38703,7 +38729,9 @@
    },
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_exponents",
    "hints": [
@@ -38724,12 +38752,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0015",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "In the equation (ax + 5)(2x + b) = 10x^2 + kx - 20, a, b and k are constants, and the equation is true for all values of x. What is the value of k?",
    "correct_answer": "B",
@@ -38756,7 +38784,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_match_product",
    "hints": [
@@ -38776,12 +38806,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0016",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "For x > 0, which expression is equivalent to (x^5 * x^3)^2 / x^10?",
    "correct_answer": "D",
@@ -38807,7 +38837,9 @@
    },
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_exponents",
    "hints": [
@@ -38828,12 +38860,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0017",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "In the equation (ax + 2)(4x + b) = 20x^2 + kx + 6, a, b and k are constants, and the equation is true for all values of x. What is the value of k?",
    "correct_answer": "B",
@@ -38860,7 +38892,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_match_product",
    "hints": [
@@ -38880,12 +38914,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0018",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "student_produced_response",
    "stem": "The expression (2x^2 - x - 20)/(x - 4) can be rewritten as ax + b + c/(x - 4), where a, b and c are constants and x ≠ 4. What is the value of c?",
    "correct_answer": "8",
@@ -38904,7 +38938,9 @@
    ],
    "validation_results": {
     "key_verified_by": "sympy",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_remainder",
    "hints": [
@@ -38919,12 +38955,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0019",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "For x > 0, which expression is equivalent to (x^3 * x^2)^3 / x^4?",
    "correct_answer": "A",
@@ -38950,7 +38986,9 @@
    },
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_exponents",
    "hints": [
@@ -38971,12 +39009,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0020",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "In the equation (ax + 2)(3x + b) = 6x^2 + kx - 16, a, b and k are constants, and the equation is true for all values of x. What is the value of k?",
    "correct_answer": "C",
@@ -39003,7 +39041,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_match_product",
    "hints": [

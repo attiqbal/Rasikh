@@ -10,7 +10,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A clothing shop marks a jacket at $200 and takes 15% off. A sales tax of 6% is then added to the reduced price. What does a customer pay in total for the jacket?",
    "correct_answer": "D",
@@ -24,7 +24,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:discount_tax:0 (exact arithmetic)"
+    "check": "GRE-QR-02:discount_tax:0 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:discount_tax:0",
    "options": [
@@ -48,7 +50,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A clothing shop marks a jacket at $475 and takes 25% off. A sales tax of 8% is then added to the reduced price. What does a customer pay in total for the jacket?",
    "correct_answer": "D",
@@ -62,7 +64,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:discount_tax:0 (exact arithmetic)"
+    "check": "GRE-QR-02:discount_tax:0 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:discount_tax:0",
    "options": [
@@ -86,7 +90,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A clothing shop marks a jacket at $525 and takes 15% off. A sales tax of 8% is then added to the reduced price. What does a customer pay in total for the jacket?",
    "correct_answer": "C",
@@ -100,7 +104,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:discount_tax:0 (exact arithmetic)"
+    "check": "GRE-QR-02:discount_tax:0 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:discount_tax:0",
    "options": [
@@ -124,7 +130,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A clothing shop marks a jacket at $400 and takes 25% off. A sales tax of 6% is then added to the reduced price. What does a customer pay in total for the jacket?",
    "correct_answer": "E",
@@ -138,7 +144,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:discount_tax:0 (exact arithmetic)"
+    "check": "GRE-QR-02:discount_tax:0 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:discount_tax:0",
    "options": [
@@ -162,7 +170,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "An online store lists a laptop at $650 and offers a 15% discount. A sales tax of 6% is then added to the reduced price. What does a customer pay in total for the laptop?",
    "correct_answer": "B",
@@ -176,7 +184,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:discount_tax:1 (exact arithmetic)"
+    "check": "GRE-QR-02:discount_tax:1 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:discount_tax:1",
    "options": [
@@ -200,7 +210,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "An online store lists a laptop at $375 and offers a 10% discount. A sales tax of 10% is then added to the reduced price. What does a customer pay in total for the laptop?",
    "correct_answer": "B",
@@ -214,7 +224,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:discount_tax:1 (exact arithmetic)"
+    "check": "GRE-QR-02:discount_tax:1 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:discount_tax:1",
    "options": [
@@ -238,7 +250,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "An online store lists a laptop at $800 and offers a 20% discount. A sales tax of 8% is then added to the reduced price. What does a customer pay in total for the laptop?",
    "correct_answer": "B",
@@ -252,7 +264,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:discount_tax:1 (exact arithmetic)"
+    "check": "GRE-QR-02:discount_tax:1 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:discount_tax:1",
    "options": [
@@ -276,7 +290,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "An online store lists a laptop at $450 and offers a 15% discount. A sales tax of 5% is then added to the reduced price. What does a customer pay in total for the laptop?",
    "correct_answer": "C",
@@ -290,7 +304,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:discount_tax:1 (exact arithmetic)"
+    "check": "GRE-QR-02:discount_tax:1 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:discount_tax:1",
    "options": [
@@ -314,7 +330,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A concert ticket has a face price of $725 and gives members 30% off. A sales tax of 8% is then added to the reduced price. What does a customer pay in total for the concert ticket?",
    "correct_answer": "E",
@@ -328,7 +344,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:discount_tax:2 (exact arithmetic)"
+    "check": "GRE-QR-02:discount_tax:2 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:discount_tax:2",
    "options": [
@@ -352,7 +370,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A concert ticket has a face price of $425 and gives members 25% off. A sales tax of 6% is then added to the reduced price. What does a customer pay in total for the concert ticket?",
    "correct_answer": "E",
@@ -366,7 +384,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:discount_tax:2 (exact arithmetic)"
+    "check": "GRE-QR-02:discount_tax:2 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:discount_tax:2",
    "options": [
@@ -390,7 +410,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A concert ticket has a face price of $825 and gives members 15% off. A sales tax of 6% is then added to the reduced price. What does a customer pay in total for the concert ticket?",
    "correct_answer": "E",
@@ -404,7 +424,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:discount_tax:2 (exact arithmetic)"
+    "check": "GRE-QR-02:discount_tax:2 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:discount_tax:2",
    "options": [
@@ -428,7 +450,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A concert ticket has a face price of $1,000 and gives members 25% off. A sales tax of 6% is then added to the reduced price. What does a customer pay in total for the concert ticket?",
    "correct_answer": "D",
@@ -442,7 +464,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:discount_tax:2 (exact arithmetic)"
+    "check": "GRE-QR-02:discount_tax:2 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:discount_tax:2",
    "options": [
@@ -466,7 +490,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A bike shop prices a bicycle at $600 and reduces the price by 15%. A sales tax of 6% is then added to the reduced price. What does a customer pay in total for the bicycle?",
    "correct_answer": "E",
@@ -480,7 +504,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:discount_tax:3 (exact arithmetic)"
+    "check": "GRE-QR-02:discount_tax:3 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:discount_tax:3",
    "options": [
@@ -504,7 +530,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A bike shop prices a bicycle at $650 and reduces the price by 20%. A sales tax of 8% is then added to the reduced price. What does a customer pay in total for the bicycle?",
    "correct_answer": "D",
@@ -518,7 +544,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:discount_tax:3 (exact arithmetic)"
+    "check": "GRE-QR-02:discount_tax:3 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:discount_tax:3",
    "options": [
@@ -542,7 +570,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A bike shop prices a bicycle at $775 and reduces the price by 10%. A sales tax of 5% is then added to the reduced price. What does a customer pay in total for the bicycle?",
    "correct_answer": "B",
@@ -556,7 +584,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:discount_tax:3 (exact arithmetic)"
+    "check": "GRE-QR-02:discount_tax:3 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:discount_tax:3",
    "options": [
@@ -580,7 +610,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A bike shop prices a bicycle at $900 and reduces the price by 30%. A sales tax of 10% is then added to the reduced price. What does a customer pay in total for the bicycle?",
    "correct_answer": "A",
@@ -594,7 +624,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:discount_tax:3 (exact arithmetic)"
+    "check": "GRE-QR-02:discount_tax:3 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:discount_tax:3",
    "options": [
@@ -618,7 +650,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A furniture store tags a sofa at $550 and cuts the tag price by 20%. A sales tax of 5% is then added to the reduced price. What does a customer pay in total for the sofa?",
    "correct_answer": "B",
@@ -632,7 +664,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:discount_tax:4 (exact arithmetic)"
+    "check": "GRE-QR-02:discount_tax:4 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:discount_tax:4",
    "options": [
@@ -656,7 +690,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A furniture store tags a sofa at $525 and cuts the tag price by 10%. A sales tax of 5% is then added to the reduced price. What does a customer pay in total for the sofa?",
    "correct_answer": "C",
@@ -670,7 +704,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:discount_tax:4 (exact arithmetic)"
+    "check": "GRE-QR-02:discount_tax:4 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:discount_tax:4",
    "options": [
@@ -694,7 +730,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A furniture store tags a sofa at $975 and cuts the tag price by 30%. A sales tax of 5% is then added to the reduced price. What does a customer pay in total for the sofa?",
    "correct_answer": "C",
@@ -708,7 +744,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:discount_tax:4 (exact arithmetic)"
+    "check": "GRE-QR-02:discount_tax:4 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:discount_tax:4",
    "options": [
@@ -732,7 +770,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A furniture store tags a sofa at $150 and cuts the tag price by 40%. A sales tax of 10% is then added to the reduced price. What does a customer pay in total for the sofa?",
    "correct_answer": "C",
@@ -746,7 +784,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:discount_tax:4 (exact arithmetic)"
+    "check": "GRE-QR-02:discount_tax:4 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:discount_tax:4",
    "options": [
@@ -1530,7 +1570,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "numeric_entry",
    "stem": "Three friends, Ana, Ben and Cara, split a prize of $3,840 in the ratio 7:1:4. How much does Cara get?",
    "correct_answer": "1280",
@@ -1544,7 +1584,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:ratio_shares:0 (exact arithmetic)"
+    "check": "GRE-QR-02:ratio_shares:0 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:ratio_shares:0",
    "accepted_answers": [
@@ -1566,7 +1608,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Three friends, Ana, Ben and Cara, split a prize of $2,520 in the ratio 6:5:3. How much does Cara get?",
    "correct_answer": "E",
@@ -1580,7 +1622,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:ratio_shares:0 (exact arithmetic)"
+    "check": "GRE-QR-02:ratio_shares:0 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:ratio_shares:0",
    "options": [
@@ -1605,7 +1649,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Three friends, Ana, Ben and Cara, split a prize of $3,600 in the ratio 3:5:2. How much does Cara get?",
    "correct_answer": "D",
@@ -1619,7 +1663,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:ratio_shares:0 (exact arithmetic)"
+    "check": "GRE-QR-02:ratio_shares:0 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:ratio_shares:0",
    "options": [
@@ -1644,7 +1690,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Three friends, Ana, Ben and Cara, split a prize of $2,380 in the ratio 5:6:3. How much does Cara get?",
    "correct_answer": "B",
@@ -1658,7 +1704,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:ratio_shares:0 (exact arithmetic)"
+    "check": "GRE-QR-02:ratio_shares:0 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:ratio_shares:0",
    "options": [
@@ -1683,7 +1731,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "numeric_entry",
    "stem": "A charity divides a budget of $1,040 among its food, housing and education programmes in the ratio 2:1:5. How much goes to education?",
    "correct_answer": "650",
@@ -1697,7 +1745,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:ratio_shares:1 (exact arithmetic)"
+    "check": "GRE-QR-02:ratio_shares:1 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:ratio_shares:1",
    "accepted_answers": [
@@ -1719,7 +1769,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A charity divides a budget of $2,520 among its food, housing and education programmes in the ratio 2:3:4. How much goes to education?",
    "correct_answer": "A",
@@ -1733,7 +1783,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:ratio_shares:1 (exact arithmetic)"
+    "check": "GRE-QR-02:ratio_shares:1 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:ratio_shares:1",
    "options": [
@@ -1758,7 +1810,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A charity divides a budget of $1,350 among its food, housing and education programmes in the ratio 5:3:7. How much goes to education?",
    "correct_answer": "D",
@@ -1772,7 +1824,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:ratio_shares:1 (exact arithmetic)"
+    "check": "GRE-QR-02:ratio_shares:1 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:ratio_shares:1",
    "options": [
@@ -1797,7 +1851,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A charity divides a budget of $1,320 among its food, housing and education programmes in the ratio 1:2:8. How much goes to education?",
    "correct_answer": "C",
@@ -1811,7 +1865,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:ratio_shares:1 (exact arithmetic)"
+    "check": "GRE-QR-02:ratio_shares:1 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:ratio_shares:1",
    "options": [
@@ -1836,7 +1892,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "numeric_entry",
    "stem": "A gardener plants 640 seeds in three beds in the ratio 7:5:8. How many seeds go in the third bed?",
    "correct_answer": "256",
@@ -1850,7 +1906,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:ratio_shares:2 (exact arithmetic)"
+    "check": "GRE-QR-02:ratio_shares:2 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:ratio_shares:2",
    "accepted_answers": [
@@ -1872,7 +1930,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 3,
+   "difficulty_initial": 2,
    "answer_type": "multiple_choice",
    "stem": "A gardener plants 88 seeds in three beds in the ratio 3:1:4. How many seeds go in the third bed?",
    "correct_answer": "D",
@@ -1886,7 +1944,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:ratio_shares:2 (exact arithmetic)"
+    "check": "GRE-QR-02:ratio_shares:2 (exact arithmetic)",
+    "difficulty_before_audit": 3,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:ratio_shares:2",
    "options": [
@@ -1911,7 +1971,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A gardener plants 348 seeds in three beds in the ratio 1:6:5. How many seeds go in the third bed?",
    "correct_answer": "A",
@@ -1925,7 +1985,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:ratio_shares:2 (exact arithmetic)"
+    "check": "GRE-QR-02:ratio_shares:2 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:ratio_shares:2",
    "options": [
@@ -1950,7 +2012,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A gardener plants 481 seeds in three beds in the ratio 2:6:5. How many seeds go in the third bed?",
    "correct_answer": "D",
@@ -1964,7 +2026,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:ratio_shares:2 (exact arithmetic)"
+    "check": "GRE-QR-02:ratio_shares:2 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:ratio_shares:2",
    "options": [
@@ -1989,7 +2053,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "numeric_entry",
    "stem": "350 volunteers are assigned to morning, afternoon and evening shifts in the ratio 7:1:6. How many work the evening shift?",
    "correct_answer": "150",
@@ -2003,7 +2067,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:ratio_shares:3 (exact arithmetic)"
+    "check": "GRE-QR-02:ratio_shares:3 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:ratio_shares:3",
    "accepted_answers": [
@@ -2025,7 +2091,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "532 volunteers are assigned to morning, afternoon and evening shifts in the ratio 5:8:6. How many work the evening shift?",
    "correct_answer": "D",
@@ -2039,7 +2105,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:ratio_shares:3 (exact arithmetic)"
+    "check": "GRE-QR-02:ratio_shares:3 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:ratio_shares:3",
    "options": [
@@ -2064,7 +2132,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 3,
+   "difficulty_initial": 2,
    "answer_type": "multiple_choice",
    "stem": "169 volunteers are assigned to morning, afternoon and evening shifts in the ratio 2:7:4. How many work the evening shift?",
    "correct_answer": "A",
@@ -2078,7 +2146,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:ratio_shares:3 (exact arithmetic)"
+    "check": "GRE-QR-02:ratio_shares:3 (exact arithmetic)",
+    "difficulty_before_audit": 3,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:ratio_shares:3",
    "options": [
@@ -2103,7 +2173,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 3,
+   "difficulty_initial": 2,
    "answer_type": "multiple_choice",
    "stem": "56 volunteers are assigned to morning, afternoon and evening shifts in the ratio 6:1:7. How many work the evening shift?",
    "correct_answer": "E",
@@ -2117,7 +2187,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:ratio_shares:3 (exact arithmetic)"
+    "check": "GRE-QR-02:ratio_shares:3 (exact arithmetic)",
+    "difficulty_before_audit": 3,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:ratio_shares:3",
    "options": [
@@ -2142,7 +2214,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 3,
+   "difficulty_initial": 2,
    "answer_type": "numeric_entry",
    "stem": "A school orders 272 books for three year groups in the ratio 7:2:8. How many books does the third year group get?",
    "correct_answer": "128",
@@ -2156,7 +2228,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:ratio_shares:4 (exact arithmetic)"
+    "check": "GRE-QR-02:ratio_shares:4 (exact arithmetic)",
+    "difficulty_before_audit": 3,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:ratio_shares:4",
    "accepted_answers": [
@@ -2178,7 +2252,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A school orders 396 books for three year groups in the ratio 8:7:3. How many books does the third year group get?",
    "correct_answer": "E",
@@ -2192,7 +2266,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:ratio_shares:4 (exact arithmetic)"
+    "check": "GRE-QR-02:ratio_shares:4 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:ratio_shares:4",
    "options": [
@@ -2217,7 +2293,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A school orders 351 books for three year groups in the ratio 2:8:3. How many books does the third year group get?",
    "correct_answer": "E",
@@ -2231,7 +2307,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:ratio_shares:4 (exact arithmetic)"
+    "check": "GRE-QR-02:ratio_shares:4 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:ratio_shares:4",
    "options": [
@@ -2256,7 +2334,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 3,
+   "difficulty_initial": 2,
    "answer_type": "multiple_choice",
    "stem": "A school orders 121 books for three year groups in the ratio 4:6:1. How many books does the third year group get?",
    "correct_answer": "E",
@@ -2270,7 +2348,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:ratio_shares:4 (exact arithmetic)"
+    "check": "GRE-QR-02:ratio_shares:4 (exact arithmetic)",
+    "difficulty_before_audit": 3,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:ratio_shares:4",
    "options": [
@@ -3075,7 +3155,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "numeric_entry",
    "stem": "Of the 1,100 employees at a firm, 40% work remotely. Of those, 40% are managers. How many are remote managers?",
    "correct_answer": "176",
@@ -3089,7 +3169,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:nested_percent:0 (exact arithmetic)"
+    "check": "GRE-QR-02:nested_percent:0 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:nested_percent:0",
    "accepted_answers": [
@@ -3110,7 +3192,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Of the 1,900 employees at a firm, 60% work remotely. Of those, 50% are managers. How many are remote managers?",
    "correct_answer": "A",
@@ -3124,7 +3206,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:nested_percent:0 (exact arithmetic)"
+    "check": "GRE-QR-02:nested_percent:0 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:nested_percent:0",
    "options": [
@@ -3148,7 +3232,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Of the 2,600 employees at a firm, 25% work remotely. Of those, 20% are managers. How many are remote managers?",
    "correct_answer": "D",
@@ -3162,7 +3246,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:nested_percent:0 (exact arithmetic)"
+    "check": "GRE-QR-02:nested_percent:0 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:nested_percent:0",
    "options": [
@@ -3186,7 +3272,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Of the 900 employees at a firm, 40% work remotely. Of those, 25% are managers. How many are remote managers?",
    "correct_answer": "A",
@@ -3200,7 +3286,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:nested_percent:0 (exact arithmetic)"
+    "check": "GRE-QR-02:nested_percent:0 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:nested_percent:0",
    "options": [
@@ -3224,7 +3312,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "numeric_entry",
    "stem": "Of the 2,400 students at a college, 40% study a science. Of those, 20% are in their final year. How many are final-year science students?",
    "correct_answer": "192",
@@ -3238,7 +3326,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:nested_percent:1 (exact arithmetic)"
+    "check": "GRE-QR-02:nested_percent:1 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:nested_percent:1",
    "accepted_answers": [
@@ -3259,7 +3349,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Of the 1,600 students at a college, 75% study a science. Of those, 25% are in their final year. How many are final-year science students?",
    "correct_answer": "A",
@@ -3273,7 +3363,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:nested_percent:1 (exact arithmetic)"
+    "check": "GRE-QR-02:nested_percent:1 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:nested_percent:1",
    "options": [
@@ -3297,7 +3389,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Of the 1,900 students at a college, 45% study a science. Of those, 60% are in their final year. How many are final-year science students?",
    "correct_answer": "A",
@@ -3311,7 +3403,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:nested_percent:1 (exact arithmetic)"
+    "check": "GRE-QR-02:nested_percent:1 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:nested_percent:1",
    "options": [
@@ -3335,7 +3429,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Of the 400 students at a college, 75% study a science. Of those, 30% are in their final year. How many are final-year science students?",
    "correct_answer": "A",
@@ -3349,7 +3443,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:nested_percent:1 (exact arithmetic)"
+    "check": "GRE-QR-02:nested_percent:1 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:nested_percent:1",
    "options": [
@@ -3373,7 +3469,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "numeric_entry",
    "stem": "Of the 1,200 people who answered a survey, 75% own a car. Of those, 20% drive to work every day. How many are people who drive to work every day?",
    "correct_answer": "180",
@@ -3387,7 +3483,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:nested_percent:2 (exact arithmetic)"
+    "check": "GRE-QR-02:nested_percent:2 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:nested_percent:2",
    "accepted_answers": [
@@ -3408,7 +3506,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Of the 800 people who answered a survey, 30% own a car. Of those, 60% drive to work every day. How many are people who drive to work every day?",
    "correct_answer": "C",
@@ -3422,7 +3520,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:nested_percent:2 (exact arithmetic)"
+    "check": "GRE-QR-02:nested_percent:2 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:nested_percent:2",
    "options": [
@@ -3446,7 +3546,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Of the 2,700 people who answered a survey, 30% own a car. Of those, 60% drive to work every day. How many are people who drive to work every day?",
    "correct_answer": "D",
@@ -3460,7 +3560,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:nested_percent:2 (exact arithmetic)"
+    "check": "GRE-QR-02:nested_percent:2 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:nested_percent:2",
    "options": [
@@ -3484,7 +3586,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Of the 3,000 people who answered a survey, 60% own a car. Of those, 10% drive to work every day. How many are people who drive to work every day?",
    "correct_answer": "D",
@@ -3498,7 +3600,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:nested_percent:2 (exact arithmetic)"
+    "check": "GRE-QR-02:nested_percent:2 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:nested_percent:2",
    "options": [
@@ -3522,7 +3626,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "numeric_entry",
    "stem": "Of the 2,200 trees in an orchard, 75% are apple trees. Of those, 10% are certified organic. How many are organic apple trees?",
    "correct_answer": "165",
@@ -3536,7 +3640,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:nested_percent:3 (exact arithmetic)"
+    "check": "GRE-QR-02:nested_percent:3 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:nested_percent:3",
    "accepted_answers": [
@@ -3557,7 +3663,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Of the 800 trees in an orchard, 60% are apple trees. Of those, 50% are certified organic. How many are organic apple trees?",
    "correct_answer": "D",
@@ -3571,7 +3677,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:nested_percent:3 (exact arithmetic)"
+    "check": "GRE-QR-02:nested_percent:3 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:nested_percent:3",
    "options": [
@@ -3595,7 +3703,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Of the 1,600 trees in an orchard, 45% are apple trees. Of those, 30% are certified organic. How many are organic apple trees?",
    "correct_answer": "E",
@@ -3609,7 +3717,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:nested_percent:3 (exact arithmetic)"
+    "check": "GRE-QR-02:nested_percent:3 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:nested_percent:3",
    "options": [
@@ -3633,7 +3743,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Of the 1,400 trees in an orchard, 25% are apple trees. Of those, 30% are certified organic. How many are organic apple trees?",
    "correct_answer": "C",
@@ -3647,7 +3757,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:nested_percent:3 (exact arithmetic)"
+    "check": "GRE-QR-02:nested_percent:3 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:nested_percent:3",
    "options": [
@@ -3671,7 +3783,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "numeric_entry",
    "stem": "Of the 400 members of a gym, 45% take classes. Of those, 25% take more than two classes a week. How many are members who take more than two classes a week?",
    "correct_answer": "45",
@@ -3685,7 +3797,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:nested_percent:4 (exact arithmetic)"
+    "check": "GRE-QR-02:nested_percent:4 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:nested_percent:4",
    "accepted_answers": [
@@ -3706,7 +3820,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Of the 1,300 members of a gym, 30% take classes. Of those, 20% take more than two classes a week. How many are members who take more than two classes a week?",
    "correct_answer": "E",
@@ -3720,7 +3834,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:nested_percent:4 (exact arithmetic)"
+    "check": "GRE-QR-02:nested_percent:4 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:nested_percent:4",
    "options": [
@@ -3744,7 +3860,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Of the 1,400 members of a gym, 75% take classes. Of those, 30% take more than two classes a week. How many are members who take more than two classes a week?",
    "correct_answer": "B",
@@ -3758,7 +3874,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:nested_percent:4 (exact arithmetic)"
+    "check": "GRE-QR-02:nested_percent:4 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:nested_percent:4",
    "options": [
@@ -3782,7 +3900,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Of the 1,000 members of a gym, 45% take classes. Of those, 50% take more than two classes a week. How many are members who take more than two classes a week?",
    "correct_answer": "D",
@@ -3796,7 +3914,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-02:nested_percent:4 (exact arithmetic)"
+    "check": "GRE-QR-02:nested_percent:4 (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-02:nested_percent:4",
    "options": [
@@ -5204,7 +5324,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "numeric_entry",
    "stem": "How many litres of a juice that is 30% sugar must be mixed with a juice that is 50% sugar to make 20 litres of a blend that is 31% sugar?",
    "correct_answer": "19",
@@ -5218,7 +5338,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:mixture_story:0 (exact arithmetic)"
+    "check": "GRE-QR-08:mixture_story:0 (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:mixture_story:0",
    "accepted_answers": [
@@ -5240,7 +5362,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "How many litres of a juice that is 50% sugar must be mixed with a juice that is 60% sugar to make 40 litres of a blend that is 54% sugar?",
    "correct_answer": "C",
@@ -5254,7 +5376,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:mixture_story:0 (exact arithmetic)"
+    "check": "GRE-QR-08:mixture_story:0 (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:mixture_story:0",
    "options": [
@@ -5279,7 +5403,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "How many litres of a juice that is 5% sugar must be mixed with a juice that is 60% sugar to make 30 litres of a blend that is 16% sugar?",
    "correct_answer": "C",
@@ -5293,7 +5417,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:mixture_story:0 (exact arithmetic)"
+    "check": "GRE-QR-08:mixture_story:0 (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:mixture_story:0",
    "options": [
@@ -5318,7 +5444,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "How many litres of a juice that is 20% sugar must be mixed with a juice that is 50% sugar to make 20 litres of a blend that is 47% sugar?",
    "correct_answer": "A",
@@ -5332,7 +5458,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:mixture_story:0 (exact arithmetic)"
+    "check": "GRE-QR-08:mixture_story:0 (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:mixture_story:0",
    "options": [
@@ -5357,7 +5485,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "numeric_entry",
    "stem": "How many kilograms of an alloy that is 30% copper must be mixed with an alloy that is 50% copper to make 40 kilograms of an alloy that is 33% copper?",
    "correct_answer": "34",
@@ -5371,7 +5499,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:mixture_story:1 (exact arithmetic)"
+    "check": "GRE-QR-08:mixture_story:1 (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:mixture_story:1",
    "accepted_answers": [
@@ -5393,7 +5523,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "How many kilograms of an alloy that is 10% copper must be mixed with an alloy that is 25% copper to make 30 kilograms of an alloy that is 23% copper?",
    "correct_answer": "A",
@@ -5407,7 +5537,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:mixture_story:1 (exact arithmetic)"
+    "check": "GRE-QR-08:mixture_story:1 (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:mixture_story:1",
    "options": [
@@ -5432,7 +5564,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "How many kilograms of an alloy that is 15% copper must be mixed with an alloy that is 60% copper to make 80 kilograms of an alloy that is 51% copper?",
    "correct_answer": "D",
@@ -5446,7 +5578,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:mixture_story:1 (exact arithmetic)"
+    "check": "GRE-QR-08:mixture_story:1 (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:mixture_story:1",
    "options": [
@@ -5471,7 +5605,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "How many kilograms of an alloy that is 10% copper must be mixed with an alloy that is 30% copper to make 40 kilograms of an alloy that is 19% copper?",
    "correct_answer": "D",
@@ -5485,7 +5619,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:mixture_story:1 (exact arithmetic)"
+    "check": "GRE-QR-08:mixture_story:1 (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:mixture_story:1",
    "options": [
@@ -5510,7 +5646,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "numeric_entry",
    "stem": "How many litres of a salt solution of 10% strength must be mixed with a salt solution of 50% strength to make 60 litres of a solution of 22% strength?",
    "correct_answer": "42",
@@ -5524,7 +5660,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:mixture_story:2 (exact arithmetic)"
+    "check": "GRE-QR-08:mixture_story:2 (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:mixture_story:2",
    "accepted_answers": [
@@ -5546,7 +5684,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "How many litres of a salt solution of 40% strength must be mixed with a salt solution of 60% strength to make 30 litres of a solution of 54% strength?",
    "correct_answer": "D",
@@ -5560,7 +5698,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:mixture_story:2 (exact arithmetic)"
+    "check": "GRE-QR-08:mixture_story:2 (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:mixture_story:2",
    "options": [
@@ -5585,7 +5725,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "How many litres of a salt solution of 5% strength must be mixed with a salt solution of 50% strength to make 30 litres of a solution of 8% strength?",
    "correct_answer": "E",
@@ -5599,7 +5739,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:mixture_story:2 (exact arithmetic)"
+    "check": "GRE-QR-08:mixture_story:2 (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:mixture_story:2",
    "options": [
@@ -5624,7 +5766,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "How many litres of a salt solution of 40% strength must be mixed with a salt solution of 50% strength to make 60 litres of a solution of 44% strength?",
    "correct_answer": "E",
@@ -5638,7 +5780,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:mixture_story:2 (exact arithmetic)"
+    "check": "GRE-QR-08:mixture_story:2 (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:mixture_story:2",
    "options": [
@@ -5663,7 +5807,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "numeric_entry",
    "stem": "How many kilograms of a fertiliser that is 20% nitrogen must be mixed with a fertiliser that is 60% nitrogen to make 100 kilograms of a fertiliser that is 54% nitrogen?",
    "correct_answer": "15",
@@ -5677,7 +5821,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:mixture_story:3 (exact arithmetic)"
+    "check": "GRE-QR-08:mixture_story:3 (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:mixture_story:3",
    "accepted_answers": [
@@ -5699,7 +5845,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "How many kilograms of a fertiliser that is 10% nitrogen must be mixed with a fertiliser that is 30% nitrogen to make 70 kilograms of a fertiliser that is 20% nitrogen?",
    "correct_answer": "D",
@@ -5713,7 +5859,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:mixture_story:3 (exact arithmetic)"
+    "check": "GRE-QR-08:mixture_story:3 (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:mixture_story:3",
    "options": [
@@ -5738,7 +5886,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "How many kilograms of a fertiliser that is 40% nitrogen must be mixed with a fertiliser that is 60% nitrogen to make 20 kilograms of a fertiliser that is 46% nitrogen?",
    "correct_answer": "C",
@@ -5752,7 +5900,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:mixture_story:3 (exact arithmetic)"
+    "check": "GRE-QR-08:mixture_story:3 (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:mixture_story:3",
    "options": [
@@ -5777,7 +5927,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "How many kilograms of a fertiliser that is 30% nitrogen must be mixed with a fertiliser that is 60% nitrogen to make 20 kilograms of a fertiliser that is 45% nitrogen?",
    "correct_answer": "A",
@@ -5791,7 +5941,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:mixture_story:3 (exact arithmetic)"
+    "check": "GRE-QR-08:mixture_story:3 (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:mixture_story:3",
    "options": [
@@ -5816,7 +5968,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "One painter can paint a hall in 3 hours, and a second painter can do it in 12 hours. Both painting together at those rates, how many hours does the job take?",
    "correct_answer": "C",
@@ -5830,7 +5982,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:combined_work_story:0 (exact arithmetic)"
+    "check": "GRE-QR-08:combined_work_story:0 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:combined_work_story:0",
    "options": [
@@ -5854,7 +6008,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "One painter can paint a hall in 6 hours, and a second painter can do it in 8 hours. Both painting together at those rates, how many hours does the job take?",
    "correct_answer": "D",
@@ -5868,7 +6022,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:combined_work_story:0 (exact arithmetic)"
+    "check": "GRE-QR-08:combined_work_story:0 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:combined_work_story:0",
    "options": [
@@ -5892,7 +6048,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "One painter can paint a hall in 15 hours, and a second painter can do it in 18 hours. Both painting together at those rates, how many hours does the job take?",
    "correct_answer": "E",
@@ -5906,7 +6062,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:combined_work_story:0 (exact arithmetic)"
+    "check": "GRE-QR-08:combined_work_story:0 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:combined_work_story:0",
    "options": [
@@ -5930,7 +6088,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "One painter can paint a hall in 8 hours, and a second painter can do it in 14 hours. Both painting together at those rates, how many hours does the job take?",
    "correct_answer": "C",
@@ -5944,7 +6102,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:combined_work_story:0 (exact arithmetic)"
+    "check": "GRE-QR-08:combined_work_story:0 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:combined_work_story:0",
    "options": [
@@ -5968,7 +6128,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "An old printer can print a report run in 3 hours, and a new printer can do it in 5 hours. Both printing together at those rates, how many hours does the job take?",
    "correct_answer": "C",
@@ -5982,7 +6142,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:combined_work_story:1 (exact arithmetic)"
+    "check": "GRE-QR-08:combined_work_story:1 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:combined_work_story:1",
    "options": [
@@ -6006,7 +6168,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "An old printer can print a report run in 9 hours, and a new printer can do it in 12 hours. Both printing together at those rates, how many hours does the job take?",
    "correct_answer": "C",
@@ -6020,7 +6182,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:combined_work_story:1 (exact arithmetic)"
+    "check": "GRE-QR-08:combined_work_story:1 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:combined_work_story:1",
    "options": [
@@ -6044,7 +6208,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "An old printer can print a report run in 4 hours, and a new printer can do it in 8 hours. Both printing together at those rates, how many hours does the job take?",
    "correct_answer": "A",
@@ -6058,7 +6222,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:combined_work_story:1 (exact arithmetic)"
+    "check": "GRE-QR-08:combined_work_story:1 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:combined_work_story:1",
    "options": [
@@ -6082,7 +6248,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "An old printer can print a report run in 4 hours, and a new printer can do it in 10 hours. Both printing together at those rates, how many hours does the job take?",
    "correct_answer": "A",
@@ -6096,7 +6262,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:combined_work_story:1 (exact arithmetic)"
+    "check": "GRE-QR-08:combined_work_story:1 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:combined_work_story:1",
    "options": [
@@ -6120,7 +6288,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Pump A can empty a flooded basement in 6 hours, and pump B can do it in 16 hours. Both pumping together at those rates, how many hours does the job take?",
    "correct_answer": "D",
@@ -6134,7 +6302,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:combined_work_story:2 (exact arithmetic)"
+    "check": "GRE-QR-08:combined_work_story:2 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:combined_work_story:2",
    "options": [
@@ -6158,7 +6328,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Pump A can empty a flooded basement in 8 hours, and pump B can do it in 12 hours. Both pumping together at those rates, how many hours does the job take?",
    "correct_answer": "A",
@@ -6172,7 +6342,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:combined_work_story:2 (exact arithmetic)"
+    "check": "GRE-QR-08:combined_work_story:2 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:combined_work_story:2",
    "options": [
@@ -6196,7 +6368,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Pump A can empty a flooded basement in 5 hours, and pump B can do it in 10 hours. Both pumping together at those rates, how many hours does the job take?",
    "correct_answer": "D",
@@ -6210,7 +6382,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:combined_work_story:2 (exact arithmetic)"
+    "check": "GRE-QR-08:combined_work_story:2 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:combined_work_story:2",
    "options": [
@@ -6234,7 +6408,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Pump A can empty a flooded basement in 2 hours, and pump B can do it in 9 hours. Both pumping together at those rates, how many hours does the job take?",
    "correct_answer": "B",
@@ -6248,7 +6422,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:combined_work_story:2 (exact arithmetic)"
+    "check": "GRE-QR-08:combined_work_story:2 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:combined_work_story:2",
    "options": [
@@ -6272,7 +6448,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "One harvester can harvest a field in 6 hours, and a faster harvester can do it in 18 hours. Both working together at those rates, how many hours does the job take?",
    "correct_answer": "E",
@@ -6286,7 +6462,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:combined_work_story:3 (exact arithmetic)"
+    "check": "GRE-QR-08:combined_work_story:3 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:combined_work_story:3",
    "options": [
@@ -6310,7 +6488,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "One harvester can harvest a field in 15 hours, and a faster harvester can do it in 18 hours. Both working together at those rates, how many hours does the job take?",
    "correct_answer": "A",
@@ -6324,7 +6502,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:combined_work_story:3 (exact arithmetic)"
+    "check": "GRE-QR-08:combined_work_story:3 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:combined_work_story:3",
    "options": [
@@ -6348,7 +6528,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "One harvester can harvest a field in 6 hours, and a faster harvester can do it in 8 hours. Both working together at those rates, how many hours does the job take?",
    "correct_answer": "B",
@@ -6362,7 +6542,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:combined_work_story:3 (exact arithmetic)"
+    "check": "GRE-QR-08:combined_work_story:3 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:combined_work_story:3",
    "options": [
@@ -6386,7 +6568,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "One harvester can harvest a field in 2 hours, and a faster harvester can do it in 18 hours. Both working together at those rates, how many hours does the job take?",
    "correct_answer": "D",
@@ -6400,7 +6582,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:combined_work_story:3 (exact arithmetic)"
+    "check": "GRE-QR-08:combined_work_story:3 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:combined_work_story:3",
    "options": [
@@ -6424,7 +6608,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "One server can process a batch of files in 10 hours, and a second server can do it in 20 hours. Both running together at those rates, how many hours does the job take?",
    "correct_answer": "A",
@@ -6438,7 +6622,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:combined_work_story:4 (exact arithmetic)"
+    "check": "GRE-QR-08:combined_work_story:4 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:combined_work_story:4",
    "options": [
@@ -6462,7 +6648,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "One server can process a batch of files in 12 hours, and a second server can do it in 16 hours. Both running together at those rates, how many hours does the job take?",
    "correct_answer": "B",
@@ -6476,7 +6662,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:combined_work_story:4 (exact arithmetic)"
+    "check": "GRE-QR-08:combined_work_story:4 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:combined_work_story:4",
    "options": [
@@ -6500,7 +6688,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "One server can process a batch of files in 16 hours, and a second server can do it in 20 hours. Both running together at those rates, how many hours does the job take?",
    "correct_answer": "A",
@@ -6514,7 +6702,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:combined_work_story:4 (exact arithmetic)"
+    "check": "GRE-QR-08:combined_work_story:4 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:combined_work_story:4",
    "options": [
@@ -6538,7 +6728,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-08",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "One server can process a batch of files in 6 hours, and a second server can do it in 18 hours. Both running together at those rates, how many hours does the job take?",
    "correct_answer": "C",
@@ -6552,7 +6742,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-08:combined_work_story:4 (exact arithmetic)"
+    "check": "GRE-QR-08:combined_work_story:4 (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GRE-QR-08:combined_work_story:4",
    "options": [

@@ -319,7 +319,7 @@
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A line in the xy-plane passes through the points (-2, 7) and (4, -5). Which equation defines the line?",
    "correct_answer": "B",
@@ -338,7 +338,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) y = 2x + 11",
@@ -636,7 +638,7 @@
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "student_produced_response",
    "stem": "At a bake sale, muffins cost $2 each and pies cost $9 each. A total of 40 items were sold for $185. How many pies were sold?",
    "correct_answer": "15",
@@ -655,7 +657,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "15"
@@ -1576,7 +1580,7 @@
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "student_produced_response",
    "stem": "The function g is defined by g(x) = (x - 4)(x + 6). What is the x-coordinate of the vertex of the graph of y = g(x) in the xy-plane?",
    "correct_answer": "-1",
@@ -1595,7 +1599,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "-1"
@@ -1919,7 +1925,7 @@
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-02",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "student_produced_response",
    "stem": "The price of a stock rose by 20% on Monday and then fell by 20% on Tuesday. The final price was what percent of the original price?",
    "correct_answer": "96",
@@ -1938,7 +1944,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "96"
@@ -1993,7 +2001,7 @@
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Data set A is 10, 20, 30, 40, 50. Data set B is formed by replacing the value 50 in data set A with 90. Which statement is true?",
    "correct_answer": "D",
@@ -2012,7 +2020,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) The medians and means of A and B are equal.",
@@ -2154,7 +2164,7 @@
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-07",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A researcher randomly selected 300 adults from a city's voter list and found that people who drink coffee daily reported sleeping less than people who do not. Which conclusion is best supported?",
    "correct_answer": "A",
@@ -2174,7 +2184,9 @@
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
     "difficulty_author": 6,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) Among the city's voters, daily coffee drinkers tend to report less sleep than others.",
@@ -2429,7 +2441,7 @@
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "In right triangle PQR, angle R is a right angle, PR = 8 and QR = 15. What is the value of sin P?",
    "correct_answer": "D",
@@ -2448,7 +2460,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) 8/17",
@@ -2504,7 +2518,7 @@
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A circle has a circumference of 18π centimeters. What is the area of the circle, in square centimeters?",
    "correct_answer": "C",
@@ -2523,7 +2537,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) 18π",
@@ -2579,7 +2595,7 @@
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "student_produced_response",
    "stem": "x + 2y = 10\n3x - ky = 7\n\nIn the given system, k is a constant. The system has exactly one solution (x, y), and in that solution x = y. What is the value of k?",
    "correct_answer": ".9",
@@ -2598,7 +2614,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     ".9",
@@ -2647,7 +2665,7 @@
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "Line ℓ in the xy-plane passes through the points (2, 5) and (k, 11) and is perpendicular to the line 3x - 2y = 4. What is the value of k?",
    "correct_answer": "-7",
@@ -2666,7 +2684,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "-7"
@@ -2757,7 +2777,7 @@
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "A chemist mixes a 10% acid solution with a 40% acid solution to make 30 liters of a 20% acid solution. How many liters of the 40% solution does the chemist use?",
    "correct_answer": "10",
@@ -2776,7 +2796,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "10"
@@ -2790,7 +2812,7 @@
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "The cost of printing posters is a linear function of the number of posters. Printing 40 posters costs $96, and every additional 10 posters cost $18 more. How many posters can be printed for exactly $150?",
    "correct_answer": "70",
@@ -2809,7 +2831,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "70"
@@ -2823,7 +2847,7 @@
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "student_produced_response",
    "stem": "A school must transport at least 260 students using at most 7 vehicles. Each bus holds 48 students, and each van holds 10 students. What is the least number of buses the school can use?",
    "correct_answer": "5",
@@ -2842,7 +2866,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "5"
@@ -2856,7 +2882,7 @@
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "The expression (x^2 - 9)/(x^2 + x - 6) is equivalent to (x - 3)/(x + k) for x ≠ -3 and x ≠ 2, where k is a constant. What is the value of k?",
    "correct_answer": "-2",
@@ -2875,7 +2901,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "-2"
@@ -3007,7 +3035,7 @@
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-02",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "student_produced_response",
    "stem": "The equation x^2 + kx + 12 = 0, where k is a constant, has two positive solutions whose difference is 1. What is the value of k?",
    "correct_answer": "-7",
@@ -3026,7 +3054,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "-7"
@@ -3040,7 +3070,7 @@
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-02",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "student_produced_response",
    "stem": "y = x^2 - 2x + c\ny = 4x - 5\n\nIn the given system, c is a constant. The graphs of the two equations intersect at exactly one point. What is the value of c?",
    "correct_answer": "4",
@@ -3059,7 +3089,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "4"
@@ -3073,7 +3105,7 @@
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-02",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "√(2x + 9) = x + 3\n\nWhat is the solution set of the given equation?",
    "correct_answer": "D",
@@ -3092,7 +3124,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) {-4, 0}",
@@ -3181,7 +3215,7 @@
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-03",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "student_produced_response",
    "stem": "A quadratic function f has its vertex at (3, -8), and f(5) = 0. What is the value of f(-1)?",
    "correct_answer": "24",
@@ -3200,7 +3234,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "24"
@@ -3214,7 +3250,7 @@
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "The population of a town is modeled by P = 2,000(1.05)^y, where y is the number of years since the start of a study. Which expression gives the population in terms of t, the number of months since the start of the study?",
    "correct_answer": "C",
@@ -3233,7 +3269,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) 2,000(1.05)^(12t)",
@@ -3255,7 +3293,7 @@
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-03",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "student_produced_response",
    "stem": "The function f is defined by f(x) = x^2 - 6x + k, where k is a constant. The minimum value of f is 11. What is the value of f(1)?",
    "correct_answer": "15",
@@ -3274,7 +3312,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "15"
@@ -3322,7 +3362,7 @@
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "A data set of 8 numbers has a mean of 12. Two numbers, x and 2x, are added, and the mean of the 10 numbers is 15. What is the value of x?",
    "correct_answer": "18",
@@ -3341,7 +3381,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "18"
@@ -3355,7 +3397,7 @@
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-06",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "In a random sample of 400 voters in a city, 58% supported a new park, with a margin of error of 4 percentage points. Which conclusion is best supported?",
    "correct_answer": "A",
@@ -3375,7 +3417,9 @@
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
     "difficulty_author": 6,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) It is plausible that between 54% and 62% of all voters in the city support the new park.",
@@ -3439,7 +3483,7 @@
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "A pump moves water at 15 gallons per minute. How many hours will it take to fill a tank that holds 27,000 liters? (Use 1 gallon = 3.75 liters.)",
    "correct_answer": "8",
@@ -3458,7 +3502,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "8"
@@ -3514,7 +3560,7 @@
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "student_produced_response",
    "stem": "(x + 2)^2 + (y - 5)^2 = 25\n\nThe point (k, 9) lies on the circle defined by the given equation, and k > 0. What is the value of k?",
    "correct_answer": "1",
@@ -3533,7 +3579,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "1"
@@ -3547,7 +3595,7 @@
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "student_produced_response",
    "stem": "In the equation sin(x°) = cos((2x - 30)°), 0 < x < 90 and 0 < 2x - 30 < 90. What is the value of x?",
    "correct_answer": "40",
@@ -3566,7 +3614,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "40"
@@ -3648,7 +3698,7 @@
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-02",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "student_produced_response",
    "stem": "The equation x^2 - 10x + k = 0, where k is a constant, has two real solutions that differ by 4. What is the value of k?",
    "correct_answer": "21",
@@ -3667,7 +3717,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "21"
@@ -3681,7 +3733,7 @@
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-02",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "student_produced_response",
    "stem": "3/(x - 2) + 1 = 6/(x^2 - 4)\n\nWhat is the positive solution to the given equation?",
    "correct_answer": "1",
@@ -3700,7 +3752,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "1"
@@ -3714,7 +3768,7 @@
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "The function f is defined by f(x) = 2x^2 + bx + c, where b and c are constants. The graph of y = f(x) is symmetric about the line x = -3 and passes through (0, 5). What is the value of f(1)?",
    "correct_answer": "19",
@@ -3733,7 +3787,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "19"
@@ -3747,7 +3803,7 @@
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-03",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "A radioactive sample decays so that 1/8 of the original amount remains after 15 hours. What fraction of the original amount remains after 25 hours?",
    "correct_answer": "B",
@@ -3766,7 +3822,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) 1/40",
@@ -3822,7 +3880,7 @@
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-02",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "student_produced_response",
    "stem": "2^(3x) · 4^y = 2^12\nx - y = 1\n\nIf (x, y) is the solution to the given system, what is the value of x?",
    "correct_answer": "2.8",
@@ -3841,7 +3899,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "2.8",
@@ -3856,7 +3916,7 @@
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "student_produced_response",
    "stem": "3x + ky = 10\nkx + 3y = 10\n\nIn the given system, k is a constant. The system has infinitely many solutions. What is the value of k?",
    "correct_answer": "3",
@@ -3875,7 +3935,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "3"
@@ -3889,7 +3951,7 @@
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "For the linear function f, f(3) = k and f(k) = 3, where k is a constant and k ≠ 3. What is the slope of the graph of y = f(x)?",
    "correct_answer": "C",
@@ -3908,7 +3970,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) 1",
@@ -3930,7 +3994,7 @@
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "student_produced_response",
    "stem": "A line in the xy-plane passes through the points (a, 2a) and (3a, 8a), where a ≠ 0. What is the slope of the line?",
    "correct_answer": "3",
@@ -3950,7 +4014,9 @@
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
     "difficulty_author": 5,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "3"
@@ -3964,7 +4030,7 @@
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "student_produced_response",
    "stem": "x + y ≤ 12\ny ≥ 2x\ny ≤ 10\n\nFor the solution (x, y) to the given system of inequalities, what is the greatest possible value of x?",
    "correct_answer": "4",
@@ -3983,7 +4049,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "4"
@@ -4063,7 +4131,7 @@
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "Which data set has the greatest standard deviation?",
    "correct_answer": "A",
@@ -4082,7 +4150,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) 10, 10, 50, 50",
@@ -4104,7 +4174,7 @@
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-07",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "Researchers randomly assigned 200 adult volunteers to drink either tea or water each evening for a month. The tea group slept an average of 25 minutes less per night. Which conclusion is best supported?",
    "correct_answer": "B",
@@ -4123,7 +4193,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) Drinking tea in the evening causes less sleep for all adults.",
@@ -4179,7 +4251,7 @@
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-02",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "student_produced_response",
    "stem": "A coat was discounted by 30%, and then an 8% sales tax was added to the discounted price. The final cost was $75.60. What was the original price of the coat, in dollars?",
    "correct_answer": "100",
@@ -4198,7 +4270,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "100"
@@ -4212,7 +4286,7 @@
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-04",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "student_produced_response",
    "stem": "The number of visitors to a website is modeled by n(t) = 500(1.2)^t, where t is the number of weeks since launch. According to the model, how many visitors are there 3 weeks after launch?",
    "correct_answer": "864",
@@ -4231,7 +4305,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "864"
@@ -4245,7 +4321,7 @@
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "A sphere has a volume of 36π cubic centimeters. What is its surface area, in square centimeters?",
    "correct_answer": "B",
@@ -4264,7 +4340,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) 9π",
@@ -4286,7 +4364,7 @@
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "Two triangles are similar, and the ratio of their corresponding sides is 2 to 5. The area of the smaller triangle is 12 square units. What is the area of the larger triangle, in square units?",
    "correct_answer": "75",
@@ -4305,7 +4383,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "75"
@@ -4319,7 +4399,7 @@
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "In a right triangle, one acute angle θ has tan θ = 5/12. The hypotenuse has length 39. What is the length of the shorter leg?",
    "correct_answer": "15",
@@ -4338,7 +4418,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "15"
@@ -4352,7 +4434,7 @@
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A circle in the xy-plane has its center at (2, -1) and passes through the point (5, 3). What is the area of the circle?",
    "correct_answer": "C",
@@ -4372,7 +4454,9 @@
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
     "difficulty_author": 5,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) 5π",
@@ -4394,7 +4478,7 @@
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "student_produced_response",
    "stem": "In a circle, an inscribed angle intercepts an arc of 100°. What is the measure, in degrees, of the inscribed angle?",
    "correct_answer": "50",
@@ -4413,7 +4497,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "50"
@@ -4427,7 +4513,7 @@
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-03",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "student_produced_response",
    "stem": "The function g is defined by g(x) = |x - 3| + 2. For how many integer values of x is g(x) < 5?",
    "correct_answer": "5",
@@ -4446,7 +4532,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "5"
@@ -4460,7 +4548,7 @@
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-02",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "student_produced_response",
    "stem": "x^4 - 13x^2 + 36 = 0\n\nWhat is the sum of the positive solutions to the given equation?",
    "correct_answer": "5",
@@ -4479,7 +4567,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "5"
@@ -4526,7 +4616,7 @@
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "student_produced_response",
    "stem": "The function f is defined by f(x) = (x - 2)(x + 4)(x - k), where k is a constant. If f(0) = 24, what is the value of k?",
    "correct_answer": "3",
@@ -4546,7 +4636,9 @@
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
     "difficulty_author": 6,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "3"
@@ -4560,7 +4652,7 @@
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "For x > 0 and y > 0, which expression is equivalent to (x^(-2)y^3)^(-2) / (xy^(-1))?",
    "correct_answer": "B",
@@ -4579,7 +4671,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) x^5/y^7",
@@ -4643,7 +4737,7 @@
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-06",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A survey of a random sample produced an estimate with a margin of error of 6 percentage points. If a new random sample four times as large were surveyed in the same way, the margin of error would most likely be about",
    "correct_answer": "A",
@@ -4663,7 +4757,9 @@
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
     "difficulty_author": 6,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) 3 percentage points",
@@ -4685,7 +4781,7 @@
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "The cost, in dollars, of renting a kayak for h hours is given by C(h) = 18 + 12h. Which statement is the best interpretation of 18 in this context?",
    "correct_answer": "D",
@@ -4705,7 +4801,9 @@
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
     "difficulty_author": 5,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) The kayak costs $18 per hour.",
@@ -4768,7 +4866,7 @@
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "If 2(3x - 4) = 4x + 10, what is the value of x?",
    "correct_answer": "C",
@@ -4787,7 +4885,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) 7",
@@ -4809,7 +4909,7 @@
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "student_produced_response",
    "stem": "If x/4 + x/6 = 10, what is the value of x?",
    "correct_answer": "24",
@@ -4828,7 +4928,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "24"
@@ -4842,7 +4944,7 @@
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "student_produced_response",
    "stem": "3(x - 2) = 2(x + 5) - k\n\nIn the given equation, k is a constant. If x = 4 is a solution to the equation, what is the value of k?",
    "correct_answer": "12",
@@ -4862,7 +4964,9 @@
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
     "difficulty_author": 5,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "12"
@@ -4951,7 +5055,7 @@
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "In the xy-plane, line ℓ has a slope of -3 and passes through the point (2, 1). What is the y-coordinate of the y-intercept of ℓ?",
    "correct_answer": "C",
@@ -4970,7 +5074,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) -5",
@@ -5033,7 +5139,7 @@
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "student_produced_response",
    "stem": "The function f is defined by f(x) = 3x + b, where b is a constant. If f(4) = 17, what is the value of f(10)?",
    "correct_answer": "35",
@@ -5052,7 +5158,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "35"
@@ -5099,7 +5207,7 @@
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "student_produced_response",
    "stem": "The length of a rectangle is 3 more than twice its width. The perimeter of the rectangle is 66. What is the width of the rectangle?",
    "correct_answer": "10",
@@ -5118,7 +5226,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "10"
@@ -5173,7 +5283,7 @@
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "student_produced_response",
    "stem": "What is the greatest value of x that satisfies -2(x - 3) ≥ 10?",
    "correct_answer": "-2",
@@ -5192,7 +5302,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "-2"
@@ -5206,7 +5318,7 @@
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "student_produced_response",
    "stem": "Maya has $60 to spend. Notebooks cost $4 each and pens cost $1.50 each. She buys 6 notebooks. What is the greatest number of pens she can buy with the money that remains?",
    "correct_answer": "24",
@@ -5226,7 +5338,9 @@
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
     "difficulty_author": 5,
-    "difficulty_basis": "reviewed"
+    "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "24"
@@ -5281,7 +5395,7 @@
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which expression is equivalent to 2x^2 + 8x + 6?",
    "correct_answer": "B",
@@ -5300,7 +5414,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) (x + 1)(x + 3)",
@@ -5322,7 +5438,7 @@
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "student_produced_response",
    "stem": "For a > 0, (a^(2/3))^6 = a^m. What is the value of m?",
    "correct_answer": "4",
@@ -5341,7 +5457,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "4"
@@ -5800,7 +5918,7 @@
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "student_produced_response",
    "stem": "A train travels at 72 kilometers per hour. What is its speed, in meters per second?",
    "correct_answer": "20",
@@ -5819,7 +5937,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "20"
@@ -5866,7 +5986,7 @@
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "student_produced_response",
    "stem": "A town's population grew from 8,000 to 9,360. By what percent did the population increase?",
    "correct_answer": "17",
@@ -5885,7 +6005,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "17"
@@ -5932,7 +6054,7 @@
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A data set has several values and one very large outlier. Which measure of the data set is least affected by the outlier?",
    "correct_answer": "C",
@@ -5951,7 +6073,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) Mean",
@@ -6041,7 +6165,7 @@
    "section": "math",
    "domain": "Problem-Solving and Data Analysis",
    "skill_id": "MATH-PSD-06",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "student_produced_response",
    "stem": "In a random sample of 150 residents of a town of 4,000 people, 36 said they walk to work. Based on the sample, about how many residents of the town walk to work?",
    "correct_answer": "960",
@@ -6060,7 +6184,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "960"
@@ -6189,7 +6315,7 @@
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "student_produced_response",
    "stem": "A square has a diagonal of length 10√2. What is the perimeter of the square?",
    "correct_answer": "40",
@@ -6208,7 +6334,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "accepted_answers": [
     "40"
@@ -6255,7 +6383,7 @@
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Two sides of a triangle have lengths 7 and 10. Which could be the length of the third side?",
    "correct_answer": "B",
@@ -6274,7 +6402,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) 3",
@@ -6329,7 +6459,7 @@
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "In a right triangle, one acute angle measures 30° and the hypotenuse has length 18. What is the length of the longer leg?",
    "correct_answer": "D",
@@ -6348,7 +6478,9 @@
    ],
    "validation_results": {
     "key_verified_by": "code check in scripts/bank/math_exam.py; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) 9",
