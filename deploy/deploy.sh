@@ -5,7 +5,6 @@
 # Database migrations run automatically when the API starts. A backup is taken first.
 source "$(dirname "$0")/lib.sh"
 need_root; need_env
-grep -q . access/users.caddy 2>/dev/null || die "Nobody is allowed in yet. Run: sudo deploy/people.sh add"
 
 if [ "${1:-}" != "--no-pull" ]; then
   say "Fetching the latest code"

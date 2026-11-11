@@ -119,7 +119,7 @@ def test_a_known_formula_value_is_right() -> None:
 
 @pytest.mark.parametrize("level", LEVELS)
 def test_flashcards_are_well_formed(level: str) -> None:
-    decks = read(level, "flashcards/decks.json")
+    decks = read(level, "flashcard_source/decks.json")
     sk = skills(level)
     ids, fronts = [], []
     for deck in decks["decks"]:
@@ -135,7 +135,7 @@ def test_flashcards_are_well_formed(level: str) -> None:
 
 
 def test_every_level_one_topic_has_a_deck_of_concept_cards() -> None:
-    decks = {d["topic"]: d for d in read("cfa-l1", "flashcards/decks.json")["decks"]}
+    decks = {d["topic"]: d for d in read("cfa-l1", "flashcard_source/decks.json")["decks"]}
     assert len(decks) == 10
     for d in decks.values():
         assert any(c["kind"] == "concept" for c in d["cards"])
@@ -184,7 +184,7 @@ def test_level_three_mock_has_the_official_mix_for_every_pathway() -> None:
 def test_no_generated_text_names_prep_providers() -> None:
     banned = re.compile(r"\b(schweser|kaplan|wiley|analystprep|mark meldrum|bionic turtle)\b", re.I)
     for level in LEVELS:
-        for rel in ("formula_sheet.json", "flashcards/decks.json", "learning_path.json"):
+        for rel in ("formula_sheet.json", "flashcard_source/decks.json", "learning_path.json"):
             assert not banned.search((ROOT / "content" / level / rel).read_text())
         for p in (ROOT / "content" / level / "lessons").glob("*.json"):
             assert not banned.search(p.read_text())

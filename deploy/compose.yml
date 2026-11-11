@@ -18,7 +18,6 @@ services:
       ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL in deploy/.env}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - ./access:/etc/caddy/access:ro
       - ${EXAMUTOR_VIDEO_HOST_DIR:-/srv/examutor/videos}:/srv/videos:ro
       - caddy_data:/data
       - caddy_config:/config

@@ -6,7 +6,7 @@ Writes per level (content/<level>/):
   learning_path.json            subjects (topics) -> units -> skills, with the suggested study order
   lessons/<SKILL>.json          lesson outlines; worked examples come from the code-checked families
   formula_sheet.json            formulas with a worked numeric example that code evaluates
-  flashcards/decks.json         one deck per topic (concept cards plus formula cards)
+  flashcard_source/decks.json         one deck per topic (concept cards plus formula cards)
   blueprint/mock_forms.json     how a typical mock is put together from the official weights
 Everything is generated, so rerun after changing the data files; --check fails if a file is stale.
 """
@@ -300,7 +300,7 @@ def outputs() -> dict[Path, str]:
         base = ROOT / "content" / level
         out[base / "learning_path.json"] = dump(learning_path(level))
         out[base / "formula_sheet.json"] = dump(formula_sheet(level))
-        out[base / "flashcards" / "decks.json"] = dump(flashcards(level))
+        out[base / "flashcard_source" / "decks.json"] = dump(flashcards(level))
         out[base / "blueprint" / "mock_forms.json"] = dump(mock_forms(level))
         for skill_id, lesson in lessons(level).items():
             out[base / "lessons" / f"{skill_id}.json"] = dump(lesson)
