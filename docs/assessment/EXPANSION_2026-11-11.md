@@ -61,3 +61,23 @@ Plan in `docs/product/CFA_L1_PLAN.md`; blueprint files in `content/cfa-l1/bluepr
 - Approving: nothing new is approved. The 120 hard SAT R&W items passed three blind solves; approving them (delegated review as on 2026-10-31) would raise approved SAT mocks from 2 to about 7.
 - The 723 held SAT re-tags: decision card in the thread; recommended to wait for real learner data.
 - Review notes from solvers: GRE-VR-02-X021 has a mild wording cue ("this flexibility"); GRE-VR-01-W029 is close to GRE-VR-01-V005; GRE-VR-07-W001 uses "table" in the US sense (postpone).
+
+## 7. Round 2: GMAT runner and more distinct mocks (2026-11-11, later)
+
+Atif asked for more tests for SAT, GRE and GMAT, and for the GMAT section runner.
+
+**GMAT runner (branch only).** GMAT mocks now run question by question: `assessment/adaptive.py`, pool forms in `forms.py`, `POST /exams/{id}/next`, `ExamAttempt.flow` (migration 0019), policy `gmat-route-v1`, the web screens `gmat-module.tsx` and `gmat-start.tsx`. Rules and checks are in `docs/product/GRE_GMAT.md`. A full 64-question mock ran in a browser at phone width, all five Data Insights answer types included. Backend 488 tests pass, web typecheck, tests and build pass.
+
+**Mocks the bank can fill (drafts counted):**
+
+| Exam | Before round 2 | After | Limit now |
+|---|---|---|---|
+| SAT | 14 | 19 | R&W hard |
+| GRE | 8 | 19 | GRE easy quant |
+| GMAT | 8 | 11 (pool sizes now as the engine builds them) | DI easy, quant hard |
+
+Approved-only counts are unchanged (SAT 2, GRE 0, GMAT 0): nothing new is approved.
+
+**958 new drafts:** GRE verbal 410 (`verbal_gre4a/b/h.py`), GRE hard quant 120 (`quant_hard_tpl.py`), GMAT hard DI 90 (`di_hard2.py`), GMAT verbal 138 (`verbal_gmat4.py`), SAT R&W easy 130 (`rw_topup_b13.py`) and hard 130 (`rw_topup_b14.py`).
+
+**Blind solves** (`/mnt/project-files/review/expansion-2026-11-11/round3/`): Fable 808 of 808, Sonnet 942 of 958, Haiku 937 of 958. Seven faults fixed: GM-VR-05-P005 (two options were entailed), GM-DI-05-U003 (wording), GRE-VR-03-K015 and GRE-VR-01-K023 (second defensible answer), EX-RW-IAI1-0709 (a stray place name), plus two length floors. Items where only Sonnet dissented and Fable and Haiku matched the key were left.
