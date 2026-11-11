@@ -196,8 +196,10 @@ def balanced_values(ans: Fraction, wrong: Iterable[Any], n: int, rng: random.Ran
 class Bank:
     """Collects items for one exam and one output file."""
 
-    def __init__(self, exam: str, seed: int):
+    def __init__(self, exam: str, seed: int, gen_tag: str = "G", written_tag: str = "W"):
         self.exam = exam
+        self.written_tag = written_tag
+        self.gen_tag = gen_tag  # id letter for generated items, unique per bank file
         self.skills = skills(exam)
         self.rng = random.Random(seed)
         self.items: list[dict[str, Any]] = []
@@ -222,7 +224,7 @@ class Bank:
             author, tier = "Claude (AI-assisted, machine-verified)", "drill"
             checked = "computed in scripts/bank/gre_gmat"
         item: dict[str, Any] = dict(
-            question_id=self._id(skill_id, "W" if written else "G"), version=1, status="draft",
+            question_id=self._id(skill_id, self.written_tag if written else self.gen_tag), version=1, status="draft",
             section=sk["section"], domain=sk["domain"], skill_id=skill_id,
             difficulty_initial=diff, answer_type=answer_type, stem=stem, correct_answer=key,
             explanation=explanation, provenance="original_ai_assisted",
@@ -297,12 +299,15 @@ class Bank:
         return item
 
     def run(self, skill_id: str, group: str, make: Callable[[random.Random], Q], fmt: str,
-            variants: int = 3, n_options: int = 5) -> None:
-        """Emit `variants` distinct versions of one template (distinct stems)."""
+            variants: int = 3, n_options: int = 5, at_most: bool = False) -> int:
+        """Emit `variants` distinct versions of one template (distinct stems). With `at_most`,
+        a template with fewer distinct versions emits what it has instead of failing."""
         seen = self.seen.setdefault(group, set())
         made, tries = 0, 0
         while made < variants:
             tries += 1
+            if at_most and tries >= 400:
+                return made
             assert tries < 400, f"template {group} cannot make {variants} distinct variants"
             q = make(self.rng)
             sig = (q.stimulus or "") + q.stem + repr(q.options) + repr(q.answer) + repr(q.extra)
@@ -311,6 +316,7 @@ class Bank:
             seen.add(sig)
             self.emit(skill_id, q, fmt, group, n_options)
             made += 1
+        return made
 
     # ---- written items ---------------------------------------------------------------------
     def written(self, skill_id: str, diff: int, answer_type: str, stem: str, key: str,

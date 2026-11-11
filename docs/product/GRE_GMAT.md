@@ -35,7 +35,7 @@ Not confirmed, listed under `unverified` in each `test_structure.json`: for the 
 2. **Engine.** Migration adding `exam_code` to the bank and learner tables (default `sat`); content readers take the exam; importer reads `items/` per exam; new answer types in the answer checker. Small PRs, each with tests.
 3. **Mocks and scoring.** Form builders for section-adaptive (GRE) and question-adaptive (GMAT) tests, server clock per part, GMAT section order and three edits, versioned estimate methods stored on results.
 4. **Web.** `/courses/[exam]`, catalogue, public pages, cross-links, SEO, calculator per section.
-5. **Content scale-up.** Item volume per skill, more lessons, videos, traps. Every item goes through `docs/assessment/REVIEW_WORKFLOW.md`. Stage 5a (draft banks, 2026-11-10): 590 GRE and 417 GMAT draft items, form blueprints and 20 Issue prompts; coverage and review needs in `docs/product/GRE_GMAT_BANK.md`.
+5. **Content scale-up.** Item volume per skill, more lessons, videos, traps. Every item goes through `docs/assessment/REVIEW_WORKFLOW.md`. Stage 5a (draft banks, 2026-11-10, expanded 2026-11-11): 1,394 GRE and 1,719 GMAT draft items, form blueprints and 20 Issue prompts; coverage and review needs in `docs/product/GRE_GMAT_BANK.md`.
 
 ## Open decisions for Atif
 
