@@ -1,0 +1,70 @@
+{
+ "id": "cfa3-pc",
+ "exam": "cfa-l3",
+ "kind": "formula",
+ "title": "Portfolio Construction",
+ "blurb": "Key ideas and formulas for Portfolio Construction.",
+ "skills": [
+  "CFA3-PC-01",
+  "CFA3-PC-02",
+  "CFA3-PC-03",
+  "CFA3-PC-06"
+ ],
+ "version": 1,
+ "status": "draft",
+ "source": "original",
+ "review": {
+  "reviewed_by": null,
+  "reviewed_at": null
+ },
+ "cards": [
+  {
+   "id": "CFA3-PC-C001",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA3-PC-01",
+   "front": "Passive, active or enhanced indexing?",
+   "back": "Passive tracks the index; enhanced indexing adds small tilts; active makes large bets away from the benchmark."
+  },
+  {
+   "id": "CFA3-PC-C002",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA3-PC-02",
+   "front": "What is immunisation?",
+   "back": "Matching portfolio duration to the liability horizon so interest rate changes offset between price and reinvestment."
+  },
+  {
+   "id": "CFA3-PC-C003",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA3-PC-06",
+   "front": "What is implementation shortfall?",
+   "back": "The difference between the paper portfolio return at the decision price and the actual return after all trading costs."
+  },
+  {
+   "id": "CFA3-PC-C004",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA3-PC-03",
+   "front": "Formula: Mean-variance utility",
+   "back": "U = E(R) - 0.5 A sigma^2. Compare allocations for a given risk aversion."
+  },
+  {
+   "id": "CFA3-PC-C005",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA3-PC-01",
+   "front": "Formula: Active share",
+   "back": "active share = 1/2 sum |w_p - w_b|. How different the holdings are from the benchmark."
+  },
+  {
+   "id": "CFA3-PC-C006",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA3-PC-02",
+   "front": "Formula: Duration of a portfolio",
+   "back": "D_p = sum w_i D_i. Weighted average duration."
+  }
+ ]
+}

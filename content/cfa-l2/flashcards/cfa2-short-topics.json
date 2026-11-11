@@ -1,0 +1,88 @@
+{
+ "id": "cfa2-short-topics",
+ "exam": "cfa-l2",
+ "kind": "formula",
+ "title": "Short topics",
+ "blurb": "Cards for topics with only a few of their own.",
+ "skills": [
+  "CFA2-DER-01",
+  "CFA2-DER-02",
+  "CFA2-ECO-01",
+  "CFA2-ECO-02",
+  "CFA2-ETH-02",
+  "CFA2-ETH-04"
+ ],
+ "version": 1,
+ "status": "draft",
+ "source": "original",
+ "review": {
+  "reviewed_by": null,
+  "reviewed_at": null
+ },
+ "cards": [
+  {
+   "id": "CFA2-ETH-C001",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-ETH-04",
+   "front": "What does suitability require?",
+   "back": "Know the client's objectives, constraints and risk tolerance, and recommend only what fits, reviewing regularly."
+  },
+  {
+   "id": "CFA2-ETH-C002",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-ETH-02",
+   "front": "What is the rule on misrepresentation?",
+   "back": "Do not misrepresent the services, qualifications, performance or the CFA designation, and do not plagiarise."
+  },
+  {
+   "id": "CFA2-DER-C001",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-DER-02",
+   "front": "What is delta?",
+   "back": "The change in option value for a small change in the underlying price; between 0 and 1 for a call."
+  },
+  {
+   "id": "CFA2-DER-C002",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-DER-02",
+   "front": "Formula: Black-Scholes-Merton call",
+   "back": "c = S N(d1) - X e^(-rT) N(d2). European call value."
+  },
+  {
+   "id": "CFA2-DER-C003",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-DER-01",
+   "front": "Formula: Forward rate agreement settlement",
+   "back": "payment = notional x (L - FRA rate) x days/360 / (1 + L x days/360). Settled at the start of the loan period."
+  },
+  {
+   "id": "CFA2-ECO-C001",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-ECO-01",
+   "front": "State uncovered interest rate parity.",
+   "back": "Expected currency depreciation offsets the interest rate difference, so expected returns are equal."
+  },
+  {
+   "id": "CFA2-ECO-C002",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-ECO-01",
+   "front": "Formula: Relative purchasing power parity",
+   "back": "%dS ~ inflation (domestic) - inflation (foreign). Currency of the higher-inflation country tends to depreciate."
+  },
+  {
+   "id": "CFA2-ECO-C003",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-ECO-02",
+   "front": "Formula: Solow growth accounting",
+   "back": "g Y = g A + a g K + (1 - a) g L. Split growth into technology, capital and labour."
+  }
+ ]
+}

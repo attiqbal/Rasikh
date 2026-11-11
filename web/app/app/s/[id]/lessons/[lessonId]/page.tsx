@@ -3,7 +3,7 @@
 import { use, useCallback, useEffect, useState } from "react";
 import { CheckCircle2, XCircle } from "lucide-react";
 import { ApiError, get, newKey, post, put, type Lesson, type LessonBlock, type PracticeItem, type PracticeSet } from "@/lib/api";
-import { Choices, QuestionBody, SprInput } from "@/components/question-view";
+import { AnswerEntry, QuestionBody } from "@/components/question-view";
 import { Bar } from "@/components/progress";
 import { Button, Card, ErrorNote } from "@/components/ui";
 import { VideoStage } from "@/components/video";
@@ -291,18 +291,14 @@ function Checkpoint({ block, skillId, studentId, onReady }: { block: LessonBlock
       {item && (
         <>
           <QuestionBody q={item.question} />
-          {item.question.answer_type === "multiple_choice" ? (
-            <Choices
-              options={item.question.options ?? []}
-              math={item.question.section === "math"}
-              value={item.answered ? (item.your_answer ?? null) : draft || null}
-              disabled={item.answered}
-              correct={item.answered ? item.feedback?.correct_answer : undefined}
-              onPick={setDraft}
-            />
-          ) : (
-            <SprInput value={item.answered ? (item.your_answer ?? "") : draft} disabled={item.answered} onChange={setDraft} />
-          )}
+          <AnswerEntry
+            key={item.position}
+            q={item.question}
+            value={item.answered ? (item.your_answer ?? null) : draft || null}
+            disabled={item.answered}
+            correct={item.answered ? item.feedback?.correct_answer : undefined}
+            onChange={(v) => setDraft(v ?? "")}
+          />
           {!item.answered && (
             <Button onClick={check} disabled={!draft || busy}>{busy ? "Checking…" : "Check answer"}</Button>
           )}

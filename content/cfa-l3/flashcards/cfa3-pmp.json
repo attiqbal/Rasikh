@@ -1,0 +1,63 @@
+{
+ "id": "cfa3-pmp",
+ "exam": "cfa-l3",
+ "kind": "rule",
+ "title": "Portfolio Management pathway",
+ "blurb": "Key ideas and formulas for Portfolio Management pathway.",
+ "skills": [
+  "CFA3-PMP-01",
+  "CFA3-PMP-02",
+  "CFA3-PMP-04",
+  "CFA3-PMP-05",
+  "CFA3-PMP-07"
+ ],
+ "version": 1,
+ "status": "draft",
+ "source": "original",
+ "review": {
+  "reviewed_by": null,
+  "reviewed_at": null
+ },
+ "cards": [
+  {
+   "id": "CFA3-PMP-C001",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA3-PMP-01",
+   "front": "Name two ways to track an equity index.",
+   "back": "Full replication, or sampling (stratified or optimised) when the index is large or illiquid; derivatives and ETFs are other routes."
+  },
+  {
+   "id": "CFA3-PMP-C002",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA3-PMP-02",
+   "front": "What is the difference between value and growth styles?",
+   "back": "Value buys cheap relative to fundamentals; growth buys companies expected to grow earnings faster than the market, usually at higher multiples."
+  },
+  {
+   "id": "CFA3-PMP-C003",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA3-PMP-04",
+   "front": "How does cash flow matching differ from duration matching?",
+   "back": "Cash flow matching buys bonds whose payments equal each liability; duration matching only equates sensitivity to rates and needs rebalancing."
+  },
+  {
+   "id": "CFA3-PMP-C004",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA3-PMP-05",
+   "front": "What is a barbell versus a bullet?",
+   "back": "A bullet clusters maturities at one point; a barbell holds short and long maturities, with different convexity and curve exposure for similar duration."
+  },
+  {
+   "id": "CFA3-PMP-C005",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA3-PMP-07",
+   "front": "Why might a large order be split over time?",
+   "back": "To reduce market impact, trading off against the risk that the price moves while waiting."
+  }
+ ]
+}

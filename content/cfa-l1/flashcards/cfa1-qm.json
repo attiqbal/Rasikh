@@ -1,0 +1,299 @@
+{
+ "id": "cfa1-qm",
+ "exam": "cfa-l1",
+ "kind": "formula",
+ "title": "Quantitative Methods",
+ "blurb": "Key ideas and formulas for Quantitative Methods.",
+ "skills": [
+  "CFA1-QM-01",
+  "CFA1-QM-02",
+  "CFA1-QM-03",
+  "CFA1-QM-04",
+  "CFA1-QM-05",
+  "CFA1-QM-06",
+  "CFA1-QM-07",
+  "CFA1-QM-08",
+  "CFA1-QM-10"
+ ],
+ "version": 1,
+ "status": "draft",
+ "source": "original",
+ "review": {
+  "reviewed_by": null,
+  "reviewed_at": null
+ },
+ "cards": [
+  {
+   "id": "CFA1-QM-C001",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-QM-01",
+   "front": "What is the difference between a nominal and a real return?",
+   "back": "A real return removes inflation. Real is about nominal minus inflation; exactly (1 + nominal) / (1 + inflation) - 1."
+  },
+  {
+   "id": "CFA1-QM-C002",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-QM-02",
+   "front": "When is the geometric mean return better than the arithmetic mean?",
+   "back": "To describe growth over several periods. It is never higher than the arithmetic mean, and the gap widens as returns get more volatile."
+  },
+  {
+   "id": "CFA1-QM-C003",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-QM-04",
+   "front": "On a BA II Plus, what must you check before every time value problem?",
+   "back": "That P/Y is set to the payments a year, END or BGN mode is right, and cash inflow and outflow signs are opposite."
+  },
+  {
+   "id": "CFA1-QM-C004",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-QM-04",
+   "front": "What does an annuity due change compared with an ordinary annuity?",
+   "back": "Payments come at the start of each period, so the present value is the ordinary annuity value times (1 + r)."
+  },
+  {
+   "id": "CFA1-QM-C005",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-QM-05",
+   "front": "What does positive skewness imply about the mean and median?",
+   "back": "A long right tail: the mean is above the median."
+  },
+  {
+   "id": "CFA1-QM-C006",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-QM-05",
+   "front": "What does excess kurtosis above zero mean?",
+   "back": "Fatter tails than a normal distribution, so extreme outcomes are more likely than a normal model says."
+  },
+  {
+   "id": "CFA1-QM-C007",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-QM-06",
+   "front": "Why are asset prices often modelled as lognormal?",
+   "back": "Continuously compounded returns are normal, and prices computed from them cannot go below zero."
+  },
+  {
+   "id": "CFA1-QM-C008",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-QM-07",
+   "front": "What is a Type I error?",
+   "back": "Rejecting a true null hypothesis. Its probability is the significance level."
+  },
+  {
+   "id": "CFA1-QM-C009",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-QM-07",
+   "front": "What does a p-value tell you?",
+   "back": "The smallest significance level at which you could reject the null. Reject if p is below your chosen level."
+  },
+  {
+   "id": "CFA1-QM-C010",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-QM-10",
+   "front": "What does a regression slope of 1.2 mean?",
+   "back": "A one-unit rise in X goes with a 1.2-unit rise in Y on average."
+  },
+  {
+   "id": "CFA1-QM-C011",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-QM-02",
+   "front": "Formula: Holding period return",
+   "back": "HPR = (P1 - P0 + D1) / P0. One period, any asset."
+  },
+  {
+   "id": "CFA1-QM-C012",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-QM-02",
+   "front": "Formula: Effective annual rate",
+   "back": "EAR = (1 + r / m)^m - 1. Compare rates that compound differently."
+  },
+  {
+   "id": "CFA1-QM-C013",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-QM-02",
+   "front": "Formula: Continuously compounded rate",
+   "back": "EAR = e^r - 1. Continuous compounding."
+  },
+  {
+   "id": "CFA1-QM-C014",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-QM-02",
+   "front": "Formula: Geometric mean return",
+   "back": "RG = [(1+R1)(1+R2)...(1+Rn)]^(1/n) - 1. Average growth over several periods."
+  },
+  {
+   "id": "CFA1-QM-C015",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-QM-05",
+   "front": "Formula: Sample mean",
+   "back": "x-bar = sum(x) / n. Centre of a data set."
+  },
+  {
+   "id": "CFA1-QM-C016",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-QM-05",
+   "front": "Formula: Sample variance and standard deviation",
+   "back": "s^2 = sum (x - x-bar)^2 / (n - 1);  s = sqrt(s^2). Spread of a sample."
+  },
+  {
+   "id": "CFA1-QM-C017",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-QM-05",
+   "front": "Formula: Coefficient of variation",
+   "back": "CV = s / x-bar. Risk per unit of return, comparing assets of different scale."
+  },
+  {
+   "id": "CFA1-QM-C018",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-QM-04",
+   "front": "Formula: Future value of a lump sum",
+   "back": "FV = PV (1 + r)^N. Grow an amount forward."
+  },
+  {
+   "id": "CFA1-QM-C019",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-QM-04",
+   "front": "Formula: Present value of a lump sum",
+   "back": "PV = FV / (1 + r)^N. Discount a future amount."
+  },
+  {
+   "id": "CFA1-QM-C020",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-QM-04",
+   "front": "Formula: Present value of an ordinary annuity",
+   "back": "PV = PMT [1 - (1 + r)^-N] / r. Level payments, first one a period from now."
+  },
+  {
+   "id": "CFA1-QM-C021",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-QM-04",
+   "front": "Formula: Future value of an ordinary annuity",
+   "back": "FV = PMT [(1 + r)^N - 1] / r. Savings plan: value at the last payment."
+  },
+  {
+   "id": "CFA1-QM-C022",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-QM-04",
+   "front": "Formula: Perpetuity",
+   "back": "PV = PMT / r. Preferred shares, endowments."
+  },
+  {
+   "id": "CFA1-QM-C023",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-QM-04",
+   "front": "Formula: Loan payment",
+   "back": "PMT = PV r / [1 - (1 + r)^-N]. Amortising loans; use the periodic rate."
+  },
+  {
+   "id": "CFA1-QM-C024",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-QM-03",
+   "front": "Formula: Active return",
+   "back": "Active return = Rp - Rb. How far a portfolio beat or trailed its benchmark."
+  },
+  {
+   "id": "CFA1-QM-C025",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-QM-07",
+   "front": "Formula: z-score",
+   "back": "z = (x - mu) / sigma. Distance from the mean in standard deviations."
+  },
+  {
+   "id": "CFA1-QM-C026",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-QM-07",
+   "front": "Formula: Standard error of the sample mean",
+   "back": "SE = s / sqrt(n). Precision of a sample mean."
+  },
+  {
+   "id": "CFA1-QM-C027",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-QM-07",
+   "front": "Formula: Confidence interval for a mean",
+   "back": "x-bar +/- z (s / sqrt(n)). Range likely to contain the population mean."
+  },
+  {
+   "id": "CFA1-QM-C028",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-QM-07",
+   "front": "Formula: t-statistic for a mean",
+   "back": "t = (x-bar - mu0) / (s / sqrt(n)). Test a mean when sigma is unknown."
+  },
+  {
+   "id": "CFA1-QM-C029",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-QM-08",
+   "front": "Formula: Portfolio expected return",
+   "back": "E(Rp) = sum wi E(Ri). Weighted average of expected returns."
+  },
+  {
+   "id": "CFA1-QM-C030",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-QM-08",
+   "front": "Formula: Covariance from correlation",
+   "back": "Cov(1,2) = rho sigma1 sigma2. Convert a correlation to a covariance."
+  },
+  {
+   "id": "CFA1-QM-C031",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-QM-08",
+   "front": "Formula: Two-asset portfolio variance",
+   "back": "Var = w1^2 s1^2 + w2^2 s2^2 + 2 w1 w2 rho s1 s2. Risk of a two-asset portfolio; falls as rho falls."
+  },
+  {
+   "id": "CFA1-QM-C032",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-QM-10",
+   "front": "Formula: Regression slope",
+   "back": "b1 = Cov(X,Y) / Var(X). Sensitivity of Y to X."
+  },
+  {
+   "id": "CFA1-QM-C033",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-QM-10",
+   "front": "Formula: Regression intercept",
+   "back": "b0 = y-bar - b1 x-bar. The line passes through the point of means."
+  },
+  {
+   "id": "CFA1-QM-C034",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-QM-10",
+   "front": "Formula: Coefficient of determination",
+   "back": "R^2 = 1 - SSE / SST. Share of variation the model explains."
+  }
+ ]
+}

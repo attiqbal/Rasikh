@@ -1,0 +1,122 @@
+{
+ "id": "cfa1-der",
+ "exam": "cfa-l1",
+ "kind": "formula",
+ "title": "Derivatives and Risk Management",
+ "blurb": "Key ideas and formulas for Derivatives and Risk Management.",
+ "skills": [
+  "CFA1-DER-01",
+  "CFA1-DER-02",
+  "CFA1-DER-04",
+  "CFA1-DER-05",
+  "CFA1-DER-07",
+  "CFA1-DER-08",
+  "CFA1-DER-09",
+  "CFA1-DER-10"
+ ],
+ "version": 1,
+ "status": "draft",
+ "source": "original",
+ "review": {
+  "reviewed_by": null,
+  "reviewed_at": null
+ },
+ "cards": [
+  {
+   "id": "CFA1-DER-C001",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-DER-01",
+   "front": "How does a forward differ from a futures contract?",
+   "back": "A forward is a private, customised agreement with credit risk; a futures contract is standardised, exchange-traded and marked to market daily."
+  },
+  {
+   "id": "CFA1-DER-C002",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-DER-02",
+   "front": "Which derivatives give a right and which an obligation?",
+   "back": "Options give the buyer a right (contingent claims); forwards, futures and swaps are obligations."
+  },
+  {
+   "id": "CFA1-DER-C003",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-DER-04",
+   "front": "State the no-arbitrage principle.",
+   "back": "Two assets or portfolios with identical payoffs must have the same price, or a riskless profit exists."
+  },
+  {
+   "id": "CFA1-DER-C004",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-DER-09",
+   "front": "How do you replicate a long call using other instruments?",
+   "back": "Long put + long stock + borrow the present value of the strike."
+  },
+  {
+   "id": "CFA1-DER-C005",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-DER-10",
+   "front": "What probabilities does the binomial option model use for pricing?",
+   "back": "Risk-neutral probabilities, not real-world ones."
+  },
+  {
+   "id": "CFA1-DER-C006",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-DER-05",
+   "front": "Formula: Forward price (no income)",
+   "back": "F0 = S0 (1 + r)^T. No-arbitrage forward on an asset with no cash flows."
+  },
+  {
+   "id": "CFA1-DER-C007",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-DER-05",
+   "front": "Formula: Forward price with income",
+   "back": "F0 = (S0 - PV(income)) (1 + r)^T. Subtract the present value of dividends or coupons."
+  },
+  {
+   "id": "CFA1-DER-C008",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-DER-05",
+   "front": "Formula: Value of a long forward",
+   "back": "V_t = S_t - F0 / (1 + r)^(T - t). Mark-to-market of an existing forward."
+  },
+  {
+   "id": "CFA1-DER-C009",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-DER-08",
+   "front": "Formula: Option payoffs",
+   "back": "call = max(S - X, 0);  put = max(X - S, 0). Value at expiry; profit subtracts the premium."
+  },
+  {
+   "id": "CFA1-DER-C010",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-DER-09",
+   "front": "Formula: Put-call parity",
+   "back": "c + X/(1+r)^T = p + S0. Find a missing option price."
+  },
+  {
+   "id": "CFA1-DER-C011",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-DER-10",
+   "front": "Formula: Binomial option value",
+   "back": "c0 = [pi c_u + (1 - pi) c_d] / (1 + r);  pi = (1 + r - d) / (u - d). Risk-neutral value in one step."
+  },
+  {
+   "id": "CFA1-DER-C012",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-DER-07",
+   "front": "Formula: Par swap fixed rate",
+   "back": "fixed rate = (1 - Z_N) / sum Z_i. Annual-pay fixed rate that gives the swap zero value."
+  }
+ ]
+}

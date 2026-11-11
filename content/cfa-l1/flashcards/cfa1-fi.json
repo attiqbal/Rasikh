@@ -1,0 +1,154 @@
+{
+ "id": "cfa1-fi",
+ "exam": "cfa-l1",
+ "kind": "formula",
+ "title": "Fixed Income",
+ "blurb": "Key ideas and formulas for Fixed Income.",
+ "skills": [
+  "CFA1-FI-01",
+  "CFA1-FI-06",
+  "CFA1-FI-07",
+  "CFA1-FI-09",
+  "CFA1-FI-11",
+  "CFA1-FI-12",
+  "CFA1-FI-14",
+  "CFA1-FI-19"
+ ],
+ "version": 1,
+ "status": "draft",
+ "source": "original",
+ "review": {
+  "reviewed_by": null,
+  "reviewed_at": null
+ },
+ "cards": [
+  {
+   "id": "CFA1-FI-C001",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FI-01",
+   "front": "What is a bond's yield to maturity?",
+   "back": "The single discount rate that makes the present value of promised cash flows equal to the price."
+  },
+  {
+   "id": "CFA1-FI-C002",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FI-06",
+   "front": "What happens to a bond's price when yield rises?",
+   "back": "It falls. Price and yield move in opposite directions, and the relationship is convex."
+  },
+  {
+   "id": "CFA1-FI-C003",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FI-06",
+   "front": "When is a bond priced at a premium?",
+   "back": "When its coupon rate is above its yield to maturity."
+  },
+  {
+   "id": "CFA1-FI-C004",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FI-11",
+   "front": "Which bond has the higher duration: low coupon or high coupon, same maturity?",
+   "back": "The low-coupon bond, because more of its value comes late."
+  },
+  {
+   "id": "CFA1-FI-C005",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FI-12",
+   "front": "Why do investors like positive convexity?",
+   "back": "Prices rise more when yields fall than they fall when yields rise by the same amount."
+  },
+  {
+   "id": "CFA1-FI-C006",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FI-14",
+   "front": "Define credit spread.",
+   "back": "Yield on a risky bond minus yield on a comparable default-free bond; it pays for default and liquidity risk."
+  },
+  {
+   "id": "CFA1-FI-C007",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FI-19",
+   "front": "What is prepayment risk?",
+   "back": "Borrowers repay early, usually when rates fall, so investors get principal back when reinvestment is worst for them."
+  },
+  {
+   "id": "CFA1-FI-C008",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FI-06",
+   "front": "Formula: Bond price",
+   "back": "P = sum C/(1+y)^t + FV/(1+y)^N. Price from yield; premium when coupon > yield."
+  },
+  {
+   "id": "CFA1-FI-C009",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FI-06",
+   "front": "Formula: Current yield",
+   "back": "annual coupon / price. Income yield only."
+  },
+  {
+   "id": "CFA1-FI-C010",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FI-09",
+   "front": "Formula: Implied forward rate",
+   "back": "(1 + z_B)^B = (1 + z_A)^A (1 + f_A,B-A)^(B-A). The rate for the period between A and B that makes the two routes equal."
+  },
+  {
+   "id": "CFA1-FI-C011",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FI-11",
+   "front": "Formula: Modified duration",
+   "back": "ModDur = MacDur / (1 + y/m). Approximate % price change per 1 unit of yield change."
+  },
+  {
+   "id": "CFA1-FI-C012",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FI-11",
+   "front": "Formula: Price change from duration",
+   "back": "%dP = -ModDur x dy. First-order estimate of price change."
+  },
+  {
+   "id": "CFA1-FI-C013",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FI-12",
+   "front": "Formula: Duration plus convexity",
+   "back": "%dP = -ModDur dy + 1/2 Convexity dy^2. Second-order estimate: better for large yield moves."
+  },
+  {
+   "id": "CFA1-FI-C014",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FI-11",
+   "front": "Formula: Money duration and PVBP",
+   "back": "money duration = ModDur x price;  PVBP = money duration x 0.0001. Currency change in value for a 1 basis point move."
+  },
+  {
+   "id": "CFA1-FI-C015",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FI-14",
+   "front": "Formula: Expected loss",
+   "back": "EL = PD x LGD x exposure. Credit loss estimate."
+  },
+  {
+   "id": "CFA1-FI-C016",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FI-07",
+   "front": "Formula: Bond-equivalent yield",
+   "back": "BEY = 2 x semiannual yield. Convention for semiannual-pay bonds."
+  }
+ ]
+}

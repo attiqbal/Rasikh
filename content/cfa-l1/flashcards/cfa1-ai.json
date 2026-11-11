@@ -1,0 +1,87 @@
+{
+ "id": "cfa1-ai",
+ "exam": "cfa-l1",
+ "kind": "formula",
+ "title": "Alternative Investments",
+ "blurb": "Key ideas and formulas for Alternative Investments.",
+ "skills": [
+  "CFA1-AI-02",
+  "CFA1-AI-03",
+  "CFA1-AI-04",
+  "CFA1-AI-06",
+  "CFA1-AI-07"
+ ],
+ "version": 1,
+ "status": "draft",
+ "source": "original",
+ "review": {
+  "reviewed_by": null,
+  "reviewed_at": null
+ },
+ "cards": [
+  {
+   "id": "CFA1-AI-C001",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-AI-06",
+   "front": "What is a hurdle rate in a hedge fund fee?",
+   "back": "A return the fund must beat before an incentive fee is charged."
+  },
+  {
+   "id": "CFA1-AI-C002",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-AI-03",
+   "front": "What is the J-curve?",
+   "back": "Early returns are negative because of fees and costs, then turn positive as investments mature."
+  },
+  {
+   "id": "CFA1-AI-C003",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-AI-04",
+   "front": "Why do appraisals understate real estate volatility?",
+   "back": "Appraised values are smoothed and lag the market, so reported returns look less risky."
+  },
+  {
+   "id": "CFA1-AI-C004",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-AI-07",
+   "front": "Name one risk specific to digital assets.",
+   "back": "Custody and key loss, regulatory change, or extreme price volatility without cash flows to anchor value."
+  },
+  {
+   "id": "CFA1-AI-C005",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-AI-04",
+   "front": "Formula: Capitalisation rate",
+   "back": "cap rate = NOI / value. Value income property: value = NOI / cap rate."
+  },
+  {
+   "id": "CFA1-AI-C006",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-AI-04",
+   "front": "Formula: Debt service coverage",
+   "back": "DSCR = NOI / debt service. Lender's cushion."
+  },
+  {
+   "id": "CFA1-AI-C007",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-AI-03",
+   "front": "Formula: Private fund multiples",
+   "back": "DPI = distributions / paid-in;  RVPI = NAV / paid-in;  TVPI = DPI + RVPI. Realised, unrealised and total value to paid-in."
+  },
+  {
+   "id": "CFA1-AI-C008",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-AI-02",
+   "front": "Formula: Net return after fees",
+   "back": "net = gross - management fee - incentive fee. Check how fees reduce returns."
+  }
+ ]
+}

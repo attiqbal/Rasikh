@@ -213,25 +213,31 @@ const CHOICE_TYPES = ["multiple_choice", "quantitative_comparison", "data_suffic
  * choices ("A,D"), one pick per part ("B|A"), Yes/No per statement ("Y|N|N") or a typed number.
  * A multi-part answer is reported only once every part has a pick; until then it is null.
  */
-export function AnswerEntry({ q, value, onChange, eliminated, onEliminate }: {
+export function AnswerEntry({ q, value, onChange, eliminated, onEliminate, disabled, correct }: {
   q: Question;
   value: string | null;
   onChange: (v: string | null) => void;
   eliminated?: string[];
   onEliminate?: (letter: string) => void;
+  /** Locked after the answer is checked (practice). */
+  disabled?: boolean;
+  /** Marks the right choice once checked; only single-choice types show it. */
+  correct?: string;
 }) {
   const math = q.section === "math" || q.section === "quantitative_reasoning";
   if (CHOICE_TYPES.includes(q.answer_type)) {
     return (
       <Choices options={q.options ?? []} math={math} value={value} eliminated={eliminated}
-        onPick={onChange} onEliminate={onEliminate} />
+        disabled={disabled} correct={correct} onPick={onChange} onEliminate={onEliminate} />
     );
   }
-  if (q.answer_type === "multi_select") return <MultiSelect q={q} value={value} onChange={onChange} />;
+  // A disabled fieldset locks every button and box inside it.
+  const wrap = (node: React.ReactNode) => (disabled ? <fieldset disabled className="contents">{node}</fieldset> : node);
+  if (q.answer_type === "multi_select") return wrap(<MultiSelect q={q} value={value} onChange={onChange} />);
   if (q.answer_type === "table_analysis" || q.blanks || q.columns) {
-    return <Parts q={q} value={value} onChange={onChange} />;
+    return wrap(<Parts q={q} value={value} onChange={onChange} />);
   }
-  return <SprInput value={value ?? ""} onChange={(v) => onChange(v || null)} />;
+  return <SprInput value={value ?? ""} disabled={disabled} onChange={(v) => onChange(v || null)} />;
 }
 
 function MultiSelect({ q, value, onChange }: { q: Question; value: string | null; onChange: (v: string | null) => void }) {

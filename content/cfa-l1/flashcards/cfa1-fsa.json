@@ -1,0 +1,203 @@
+{
+ "id": "cfa1-fsa",
+ "exam": "cfa-l1",
+ "kind": "formula",
+ "title": "Financial Statement Analysis",
+ "blurb": "Key ideas and formulas for Financial Statement Analysis.",
+ "skills": [
+  "CFA1-FSA-02",
+  "CFA1-FSA-03",
+  "CFA1-FSA-04",
+  "CFA1-FSA-05",
+  "CFA1-FSA-06",
+  "CFA1-FSA-07",
+  "CFA1-FSA-09",
+  "CFA1-FSA-10",
+  "CFA1-FSA-11"
+ ],
+ "version": 1,
+ "status": "draft",
+ "source": "original",
+ "review": {
+  "reviewed_by": null,
+  "reviewed_at": null
+ },
+ "cards": [
+  {
+   "id": "CFA1-FSA-C001",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FSA-02",
+   "front": "What separates operating income from net income?",
+   "back": "Interest, taxes and non-operating items."
+  },
+  {
+   "id": "CFA1-FSA-C002",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FSA-03",
+   "front": "State the accounting equation.",
+   "back": "Assets = liabilities + equity."
+  },
+  {
+   "id": "CFA1-FSA-C003",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FSA-04",
+   "front": "Where does interest paid appear under IFRS?",
+   "back": "In operating or financing activities, at the firm's choice (US GAAP: operating)."
+  },
+  {
+   "id": "CFA1-FSA-C004",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FSA-06",
+   "front": "When prices are rising, which method gives the higher COGS: FIFO or LIFO?",
+   "back": "LIFO. FIFO leaves the cheaper old costs in COGS, so FIFO shows higher profit and higher inventory."
+  },
+  {
+   "id": "CFA1-FSA-C005",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FSA-07",
+   "front": "Why can capitalising a cost instead of expensing it flatter profit?",
+   "back": "Profit is higher now and lower later, and operating cash flow looks higher because the outflow moves to investing."
+  },
+  {
+   "id": "CFA1-FSA-C006",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FSA-09",
+   "front": "What creates a deferred tax liability?",
+   "back": "Taxable income lower than accounting income now (for example, faster tax depreciation), which reverses later."
+  },
+  {
+   "id": "CFA1-FSA-C007",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FSA-10",
+   "front": "What is the difference between reporting quality and earnings quality?",
+   "back": "Reporting quality is how well the statements describe the economics; earnings quality is whether profit is sustainable and high-quality."
+  },
+  {
+   "id": "CFA1-FSA-C008",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FSA-11",
+   "front": "Formula: Profit margin",
+   "back": "margin = profit / revenue. Profitability per unit of sales."
+  },
+  {
+   "id": "CFA1-FSA-C009",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FSA-11",
+   "front": "Formula: DuPont ROE",
+   "back": "ROE = net margin x asset turnover x leverage. Decompose return on equity."
+  },
+  {
+   "id": "CFA1-FSA-C010",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FSA-11",
+   "front": "Formula: Current ratio",
+   "back": "current assets / current liabilities. Short-term liquidity."
+  },
+  {
+   "id": "CFA1-FSA-C011",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FSA-11",
+   "front": "Formula: Quick ratio",
+   "back": "(cash + marketable securities + receivables) / current liabilities. Liquidity without inventory."
+  },
+  {
+   "id": "CFA1-FSA-C012",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FSA-11",
+   "front": "Formula: Interest coverage",
+   "back": "EBIT / interest expense. Ability to service debt."
+  },
+  {
+   "id": "CFA1-FSA-C013",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FSA-11",
+   "front": "Formula: Debt-to-equity",
+   "back": "total debt / total equity. Financial leverage."
+  },
+  {
+   "id": "CFA1-FSA-C014",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FSA-06",
+   "front": "Formula: Inventory identity",
+   "back": "ending inventory = beginning + purchases - COGS. Find a missing figure."
+  },
+  {
+   "id": "CFA1-FSA-C015",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FSA-06",
+   "front": "Formula: LIFO to FIFO conversion",
+   "back": "COGS(FIFO) = COGS(LIFO) - increase in LIFO reserve. Compare firms on the same basis when prices rise."
+  },
+  {
+   "id": "CFA1-FSA-C016",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FSA-06",
+   "front": "Formula: Inventory turnover and days",
+   "back": "turnover = COGS / average inventory;  days = 365 / turnover. Efficiency of inventory use."
+  },
+  {
+   "id": "CFA1-FSA-C017",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FSA-07",
+   "front": "Formula: Straight-line depreciation",
+   "back": "(cost - salvage) / life. Equal charge each year."
+  },
+  {
+   "id": "CFA1-FSA-C018",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FSA-07",
+   "front": "Formula: Double-declining-balance depreciation",
+   "back": "rate = 2 / life;  charge = rate x opening book value. Accelerated; ignore salvage until the floor."
+  },
+  {
+   "id": "CFA1-FSA-C019",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FSA-02",
+   "front": "Formula: Basic EPS",
+   "back": "EPS = (net income - preferred dividends) / weighted average shares. Earnings attributable to common shares."
+  },
+  {
+   "id": "CFA1-FSA-C020",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FSA-09",
+   "front": "Formula: Effective tax rate",
+   "back": "tax expense / pre-tax income. Compare with the statutory rate."
+  },
+  {
+   "id": "CFA1-FSA-C021",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FSA-05",
+   "front": "Formula: Free cash flow to the firm",
+   "back": "FCFF = CFO + interest (1 - t) - capex. Cash available to all capital providers."
+  },
+  {
+   "id": "CFA1-FSA-C022",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-FSA-05",
+   "front": "Formula: Free cash flow to equity",
+   "back": "FCFE = CFO - capex + net borrowing. Cash available to shareholders."
+  }
+ ]
+}

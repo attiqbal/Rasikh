@@ -127,10 +127,10 @@ export function RatingBar({ next, onRate, disabled }: { next: Record<Rating, str
     easy: "bg-primary text-primary-foreground hover:brightness-105",
   };
   return (
-    <div className="grid grid-cols-4 gap-2" role="group" aria-label="How well did you know it?">
+    <div className="grid grid-cols-4 gap-1.5 sm:gap-2 [&>button]:min-w-0" role="group" aria-label="How well did you know it?">
       {RATINGS.map((r) => (
         <button key={r.id} type="button" disabled={disabled} onClick={() => onRate(r.id)}
-          aria-keyshortcuts={r.key} className={`flex min-h-14 flex-col items-center justify-center rounded-[var(--radius-md)] px-1 text-sm font-semibold disabled:opacity-50 ${look[r.id]}`}>
+          aria-keyshortcuts={r.key} className={`flex min-h-14 flex-col items-center justify-center rounded-[var(--radius-md)] px-1 text-xs font-semibold disabled:opacity-50 min-[400px]:text-sm ${look[r.id]}`}>
           {r.label}
           <span className="text-[11px] font-normal opacity-80">{next[r.id]}</span>
         </button>

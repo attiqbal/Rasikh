@@ -1,0 +1,94 @@
+{
+ "id": "cfa1-cf",
+ "exam": "cfa-l1",
+ "kind": "formula",
+ "title": "Corporate Finance",
+ "blurb": "Key ideas and formulas for Corporate Finance.",
+ "skills": [
+  "CFA1-CF-03",
+  "CFA1-CF-04",
+  "CFA1-CF-05",
+  "CFA1-CF-06"
+ ],
+ "version": 1,
+ "status": "draft",
+ "source": "original",
+ "review": {
+  "reviewed_by": null,
+  "reviewed_at": null
+ },
+ "cards": [
+  {
+   "id": "CFA1-CF-C001",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-CF-05",
+   "front": "Which wins when NPV and IRR disagree on mutually exclusive projects?",
+   "back": "NPV, because it measures value added and does not assume reinvestment at the IRR."
+  },
+  {
+   "id": "CFA1-CF-C002",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-CF-06",
+   "front": "Why does debt lower WACC at first?",
+   "back": "Interest is tax-deductible and debt costs less than equity, until distress costs outweigh the tax shield."
+  },
+  {
+   "id": "CFA1-CF-C003",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-CF-03",
+   "front": "What is an agency problem?",
+   "back": "Managers (agents) act in their own interest instead of the owners'. Governance mechanisms such as boards and pay rules try to align them."
+  },
+  {
+   "id": "CFA1-CF-C004",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-CF-04",
+   "front": "What does a long cash conversion cycle mean?",
+   "back": "Cash is tied up for longer between paying suppliers and collecting from customers."
+  },
+  {
+   "id": "CFA1-CF-C005",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-CF-04",
+   "front": "Formula: Cash conversion cycle",
+   "back": "CCC = DSO + DIO - DPO. How long cash is tied up."
+  },
+  {
+   "id": "CFA1-CF-C006",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-CF-05",
+   "front": "Formula: Net present value",
+   "back": "NPV = sum CFt / (1 + r)^t - CF0. Accept if positive."
+  },
+  {
+   "id": "CFA1-CF-C007",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-CF-05",
+   "front": "Formula: Profitability index",
+   "back": "PI = PV of future cash flows / initial outlay = 1 + NPV / outlay. Rank projects when capital is limited."
+  },
+  {
+   "id": "CFA1-CF-C008",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-CF-06",
+   "front": "Formula: Weighted average cost of capital",
+   "back": "WACC = wd rd (1 - t) + wp rp + we re. Discount rate for average-risk projects."
+  },
+  {
+   "id": "CFA1-CF-C009",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-CF-06",
+   "front": "Formula: Degree of financial leverage",
+   "back": "DFL = EBIT / (EBIT - interest). Sensitivity of EPS to EBIT."
+  }
+ ]
+}

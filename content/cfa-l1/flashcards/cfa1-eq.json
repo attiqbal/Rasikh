@@ -1,0 +1,111 @@
+{
+ "id": "cfa1-eq",
+ "exam": "cfa-l1",
+ "kind": "formula",
+ "title": "Equities",
+ "blurb": "Key ideas and formulas for Equities.",
+ "skills": [
+  "CFA1-EQ-02",
+  "CFA1-EQ-05",
+  "CFA1-EQ-06",
+  "CFA1-EQ-07",
+  "CFA1-EQ-12"
+ ],
+ "version": 1,
+ "status": "draft",
+ "source": "original",
+ "review": {
+  "reviewed_by": null,
+  "reviewed_at": null
+ },
+ "cards": [
+  {
+   "id": "CFA1-EQ-C001",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-EQ-02",
+   "front": "What is a dual-class share structure?",
+   "back": "Share classes with different votes, so insiders can hold control with less capital."
+  },
+  {
+   "id": "CFA1-EQ-C002",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-EQ-06",
+   "front": "What condition does the Gordon growth model need?",
+   "back": "Required return above the growth rate, and growth that can continue forever."
+  },
+  {
+   "id": "CFA1-EQ-C003",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-EQ-07",
+   "front": "Why compare EV/EBITDA across firms with different debt?",
+   "back": "Enterprise value and EBITDA both ignore capital structure, so the multiple compares operations."
+  },
+  {
+   "id": "CFA1-EQ-C004",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-EQ-12",
+   "front": "What does beta measure in CAPM?",
+   "back": "Sensitivity to market (systematic) risk. Only systematic risk earns a premium."
+  },
+  {
+   "id": "CFA1-EQ-C005",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-EQ-12",
+   "front": "Formula: Capital asset pricing model",
+   "back": "E(Ri) = Rf + beta (E(Rm) - Rf). Required return for an asset's market risk."
+  },
+  {
+   "id": "CFA1-EQ-C006",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-EQ-06",
+   "front": "Formula: Gordon growth model",
+   "back": "V0 = D1 / (r - g) = D0 (1 + g) / (r - g). Value of a constant-growth dividend stream."
+  },
+  {
+   "id": "CFA1-EQ-C007",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-EQ-06",
+   "front": "Formula: Sustainable growth rate",
+   "back": "g = retention x ROE. Growth funded without new equity."
+  },
+  {
+   "id": "CFA1-EQ-C008",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-EQ-06",
+   "front": "Formula: Two-stage dividend value",
+   "back": "V0 = D1/(1+r) + (D2 + P2)/(1+r)^2;  P2 = D3/(r - g). Growth changes after year 2."
+  },
+  {
+   "id": "CFA1-EQ-C009",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-EQ-07",
+   "front": "Formula: Price from a multiple",
+   "back": "P = EPS x P/E. Value a share from a peer multiple."
+  },
+  {
+   "id": "CFA1-EQ-C010",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-EQ-07",
+   "front": "Formula: Enterprise value",
+   "back": "EV = market cap + debt + preferred - cash. Value of the operating business to all capital providers."
+  },
+  {
+   "id": "CFA1-EQ-C011",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA1-EQ-05",
+   "front": "Formula: Preferred share value",
+   "back": "V = D / r. Non-callable, non-growing preferred."
+  }
+ ]
+}

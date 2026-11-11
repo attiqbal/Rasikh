@@ -1,0 +1,71 @@
+{
+ "id": "cfa3-pwp",
+ "exam": "cfa-l3",
+ "kind": "formula",
+ "title": "Private Wealth pathway",
+ "blurb": "Key ideas and formulas for Private Wealth pathway.",
+ "skills": [
+  "CFA3-PWP-03",
+  "CFA3-PWP-04",
+  "CFA3-PWP-05",
+  "CFA3-PWP-06",
+  "CFA3-PWP-07"
+ ],
+ "version": 1,
+ "status": "draft",
+ "source": "original",
+ "review": {
+  "reviewed_by": null,
+  "reviewed_at": null
+ },
+ "cards": [
+  {
+   "id": "CFA3-PWP-C001",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA3-PWP-03",
+   "front": "What is the first step of working with a private wealth client?",
+   "back": "Understand their goals, family, tax and legal situation, and risk capacity before proposing investments."
+  },
+  {
+   "id": "CFA3-PWP-C002",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA3-PWP-05",
+   "front": "Name a way to reduce estate tax exposure.",
+   "back": "Gifting during life, trusts, and charitable giving, subject to the rules of the jurisdiction."
+  },
+  {
+   "id": "CFA3-PWP-C003",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA3-PWP-06",
+   "front": "Why does behaviour matter more with wealthy clients?",
+   "back": "Concentrated holdings, family dynamics and emotional attachment to assets can drive poor decisions even when the numbers are clear."
+  },
+  {
+   "id": "CFA3-PWP-C004",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA3-PWP-07",
+   "front": "Name two vehicles for passing on wealth.",
+   "back": "Gifts and trusts, with wills, foundations or family entities depending on the jurisdiction."
+  },
+  {
+   "id": "CFA3-PWP-C005",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA3-PWP-04",
+   "front": "Formula: After-tax return",
+   "back": "r_after = r (1 - t). Taxable account return."
+  },
+  {
+   "id": "CFA3-PWP-C006",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA3-PWP-04",
+   "front": "Formula: After-tax future value",
+   "back": "FV = PV [1 + r (1 - t)]^N. Taxable account growth."
+  }
+ ]
+}

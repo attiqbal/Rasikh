@@ -3,7 +3,7 @@
 import { use, useCallback, useEffect, useMemo, useState } from "react";
 import { CheckCircle2, XCircle } from "lucide-react";
 import { ApiError, get, post, put, type PracticeItem, type PracticeSet, type TrapCard } from "@/lib/api";
-import { Choices, QuestionBody, SprInput } from "@/components/question-view";
+import { AnswerEntry, QuestionBody } from "@/components/question-view";
 import { RichText } from "@/components/rich-text";
 import { Bar, Ring } from "@/components/progress";
 import { TutorPanel } from "@/components/tutor-panel";
@@ -57,6 +57,7 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
 
   const item: PracticeItem | undefined = set?.items[index];
   const last = !!set && index === set.items.length - 1;
+  // Letter keys pick an answer only for plain one-of-four choice questions.
   const isMc = item?.question.answer_type === "multiple_choice";
 
   // After a miss, the server names the trap the chosen option set (or the safe-answer routine).
@@ -151,6 +152,24 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
     setRevealed(1);
     setShownAt(Date.now());
   };
+  // Before checking, the button stays in reach at the bottom; once the answer is shown it sits
+  // in the page right under the explanation, so it never covers it.
+  const actionBar = (
+  <div className={item.answered ? "py-1" : "sticky bottom-[4.75rem] z-10 -mx-4 bg-background/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6"}>
+    {item.answered && frontier > index + 1 ? (
+      <Button className="w-full" onClick={() => go(frontier)}>Back to question {frontier + 1}</Button>
+    ) : item.answered ? (
+      <Button className="w-full" onClick={next}>{last ? "Finish" : "Next question"}</Button>
+    ) : (
+      <Button className="w-full" onClick={check} disabled={!draft || busy}>
+        {busy ? "Checking…" : "Check answer"}
+      </Button>
+    )}
+    <p className="mt-1 hidden text-center text-xs text-muted-foreground sm:block">
+      Tip: press A to D to choose and Enter to continue.
+    </p>
+  </div>
+  );
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-3 rounded-[var(--radius-lg)] bg-card p-4">
@@ -173,18 +192,14 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
         </p>
       )}
       <QuestionBody q={q} tools={{ key: `practice:${id}` }} />
-      {isMc ? (
-        <Choices
-          options={q.options ?? []}
-          math={q.section === "math"}
-          value={item.answered ? (item.your_answer ?? null) : draft || null}
-          disabled={item.answered}
-          correct={item.answered ? item.feedback?.correct_answer : undefined}
-          onPick={(l) => setDraft(l)}
-        />
-      ) : (
-        <SprInput value={item.answered ? (item.your_answer ?? "") : draft} disabled={item.answered} onChange={setDraft} />
-      )}
+      <AnswerEntry
+        key={item.position}
+        q={q}
+        value={item.answered ? (item.your_answer ?? null) : draft || null}
+        disabled={item.answered}
+        correct={item.answered ? item.feedback?.correct_answer : undefined}
+        onChange={(v) => setDraft(v ?? "")}
+      />
       {!item.answered && draft && <ConfidencePicker value={confidence} onPick={setConfidence} />}
       <ErrorNote message={error} />
       {item.answered && (
@@ -225,21 +240,9 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
           )}
         </Card>
       )}
+      {item.answered && actionBar}
       <TutorPanel key={`${item.position}-${item.answered}`} setId={id} position={item.position} answered={item.answered} />
-      <div className="sticky bottom-[4.75rem] z-10 -mx-4 bg-background/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6">
-        {item.answered && frontier > index + 1 ? (
-          <Button className="w-full" onClick={() => go(frontier)}>Back to question {frontier + 1}</Button>
-        ) : item.answered ? (
-          <Button className="w-full" onClick={next}>{last ? "Finish" : "Next question"}</Button>
-        ) : (
-          <Button className="w-full" onClick={check} disabled={!draft || busy}>
-            {busy ? "Checking…" : "Check answer"}
-          </Button>
-        )}
-        <p className="mt-1 hidden text-center text-xs text-muted-foreground sm:block">
-          Tip: press A to D to choose and Enter to continue.
-        </p>
-      </div>
+      {!item.answered && actionBar}
     </div>
   );
 }

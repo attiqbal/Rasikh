@@ -1,0 +1,78 @@
+{
+ "id": "cfa2-fsa",
+ "exam": "cfa-l2",
+ "kind": "formula",
+ "title": "Financial Statement Analysis",
+ "blurb": "Key ideas and formulas for Financial Statement Analysis.",
+ "skills": [
+  "CFA2-FSA-01",
+  "CFA2-FSA-02",
+  "CFA2-FSA-03",
+  "CFA2-FSA-04"
+ ],
+ "version": 1,
+ "status": "draft",
+ "source": "original",
+ "review": {
+  "reviewed_by": null,
+  "reviewed_at": null
+ },
+ "cards": [
+  {
+   "id": "CFA2-FSA-C001",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-FSA-01",
+   "front": "Equity method versus acquisition method?",
+   "back": "Equity method for significant influence (about 20-50%): one line. Acquisition (full consolidation) for control: line-by-line."
+  },
+  {
+   "id": "CFA2-FSA-C002",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-FSA-02",
+   "front": "Which pension figure is underfunded when assets are below it?",
+   "back": "The projected benefit obligation (PBO)."
+  },
+  {
+   "id": "CFA2-FSA-C003",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-FSA-03",
+   "front": "Under the current rate method, where do translation gains or losses go?",
+   "back": "To other comprehensive income (OCI), not profit."
+  },
+  {
+   "id": "CFA2-FSA-C004",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-FSA-01",
+   "front": "Formula: Equity method income",
+   "back": "income = share of investee NI; dividends reduce the carrying amount. Significant influence (typically 20-50%)."
+  },
+  {
+   "id": "CFA2-FSA-C005",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-FSA-01",
+   "front": "Formula: Goodwill (full method)",
+   "back": "goodwill = consideration + NCI fair value - fair value of net identifiable assets. Acquisition accounting."
+  },
+  {
+   "id": "CFA2-FSA-C006",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-FSA-02",
+   "front": "Formula: Funded status",
+   "back": "funded status = plan assets - PBO. Defined benefit plan health."
+  },
+  {
+   "id": "CFA2-FSA-C007",
+   "v": 1,
+   "level": "medium",
+   "skill": "CFA2-FSA-04",
+   "front": "Formula: Net interest margin",
+   "back": "NIM = net interest income / average earning assets. Core bank profitability."
+  }
+ ]
+}

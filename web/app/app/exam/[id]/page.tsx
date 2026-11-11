@@ -6,12 +6,11 @@ import { ApiError, get, post, type ExamQuestion, type ExamState } from "@/lib/ap
 import { enqueue, flush, readQueue } from "@/lib/outbox";
 import { AskExaminer } from "@/components/exam/ask-examiner";
 import { Calculator } from "@/components/exam/calculator";
-import { Choices, QuestionBody, SprInput } from "@/components/question-view";
+import { AnswerEntry, QuestionBody } from "@/components/question-view";
 import { Button, ErrorNote } from "@/components/ui";
 import { GmatModule } from "@/components/exam/gmat-module";
-import { CALCULATOR_SECTIONS, SECTION_NAMES, sectionName } from "@/lib/sections";
+import { CALCULATOR_SECTIONS, sectionName } from "@/lib/sections";
 
-const NAMES = SECTION_NAMES;
 const pad = (n: number) => String(n).padStart(2, "0");
 function clock(ms: number) {
   const s = Math.max(0, Math.ceil(ms / 1000));
@@ -303,7 +302,7 @@ function Module({ id, state, serverNow, online, pending, onState, onQueued }: {
       {/* Wraps to two rows on a narrow phone so the title never sits under the buttons. */}
       <header className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-b border-border bg-card px-3 py-2">
         <div className="min-w-0 flex-1 basis-48">
-          <p className="text-sm font-semibold">{NAMES[mod.section]}, Module {mod.module_no}</p>
+          <p className="text-sm font-semibold">{sectionName(mod.section)}{mod.section.startsWith("session_") ? "" : `, Module ${mod.module_no}`}</p>
           <p className="text-xs text-muted-foreground">{state.label}</p>
         </div>
         <div className="ml-auto flex shrink-0 items-center gap-1">
@@ -343,20 +342,16 @@ function Module({ id, state, serverNow, online, pending, onState, onQueued }: {
               </button>
             </div>
             <QuestionBody q={q.question} tools={{ key: `exam:${id}` }} />
-            {q.question.answer_type === "multiple_choice" ? (
-              <Choices
-                options={q.question.options ?? []}
-                math={q.question.section === "math"}
-                value={q.answer}
-                eliminated={q.eliminated}
-                onPick={(l) => change({ answer: l })}
-                onEliminate={(l) =>
-                  change({ eliminated: q.eliminated.includes(l) ? q.eliminated.filter((e) => e !== l) : [...q.eliminated, l] })
-                }
-              />
-            ) : (
-              <SprInput value={q.answer ?? ""} onChange={(v) => change({ answer: v || null })} />
-            )}
+            <AnswerEntry
+              key={q.position}
+              q={q.question}
+              value={q.answer}
+              eliminated={q.eliminated}
+              onChange={(v) => change({ answer: v })}
+              onEliminate={(l) =>
+                change({ eliminated: q.eliminated.includes(l) ? q.eliminated.filter((e) => e !== l) : [...q.eliminated, l] })
+              }
+            />
           </div>
         )}
         {view === "menu" && (
