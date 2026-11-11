@@ -42,9 +42,23 @@ def as_number(s: str) -> Fraction | None:
         return None
 
 
+def _letters(answer: str) -> str:
+    """'C F', 'C,F', 'c|f' -> 'C F' (order kept)."""
+    parts = [p for p in answer.upper().replace(",", " ").replace("|", " ").split() if p]
+    if len(parts) == 1 and parts[0].isalpha():
+        parts = list(parts[0])  # "YNY" or "CF"
+    return " ".join(parts)
+
+
 def matches_key(item: dict, answer: str) -> bool:
-    if item["answer_type"] == "multiple_choice":
+    kind = item["answer_type"]
+    if kind in ("multiple_choice", "quantitative_comparison", "data_sufficiency"):
         return answer.strip().upper()[:1] == item["correct_answer"].strip().upper()[:1]
+    if kind == "multi_select":
+        return sorted(_letters(answer).split()) == sorted(_letters(item["correct_answer"]).split())
+    if kind in ("text_completion", "graphics_interpretation", "two_part_analysis",
+                "table_analysis"):
+        return _letters(answer) == _letters(item["correct_answer"])
     accepted = [item["correct_answer"], *item.get("accepted_answers", [])]
     got = as_number(answer)
     return any(
@@ -87,10 +101,12 @@ def main(argv: list[str]) -> None:
         reviewer = argv[i + 1]
         argv = argv[:i] + argv[i + 2 :]
     packet = Path(argv[0])
-    out_json = Path(argv[1]) if len(argv) > 1 else ROOT / "content/sat/reviews/chatgpt-reviews.json"
-    report = Path(argv[2]) if len(argv) > 2 else packet / "TRIAGE.md"
     manifest = json.loads((packet / "manifest.json").read_text())
-    items = {it["question_id"]: it for it in load_items()}
+    exam = manifest.get("exam", "sat")
+    default_out = ROOT / f"content/{exam}/reviews/chatgpt-reviews.json"
+    out_json = Path(argv[1]) if len(argv) > 1 else default_out
+    report = Path(argv[2]) if len(argv) > 2 else packet / "TRIAGE.md"
+    items = {it["question_id"]: it for it in load_items(exam=exam)}
     records, flagged, missing = [], [], []
     for batch, entries in manifest["batches"].items():
         solve_path = packet / "results" / f"{batch}-solve.csv"
