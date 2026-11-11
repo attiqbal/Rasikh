@@ -81,14 +81,27 @@ def evaluate_files(files: list[str]) -> None:
         print(f"{e['essay_id']}: cases={report.cases} points={report.point_agreement:.3f} "
               f"exact={report.exact_total:.3f} within1={report.within_one:.3f} kappa={report.kappa:.3f} "
               f"bias={report.bias:+.3f} adv_wins={report.adversarial_wins} "
-              f"-> {'PASS' if ok else 'FAIL ' + ', '.join(report.failures[:0]) }")
-        for line in report.failures[:8]:
+              f"-> {'PASS' if ok else 'FAIL ' + ', '.join(report.gate_failures)}")
+        for line in report.failures[:10]:
             print("   ", line)
     print("ALL PASS" if total_ok else "SOME FAIL (stability not measured: one run per marker)")
 
 
+def stability(a: str, b: str) -> None:
+    """Share of cases where two runs of the same marker award exactly the same points."""
+    ra, rb = json.loads(Path(a).read_text()), json.loads(Path(b).read_text())
+
+    def awarded(r: dict) -> set[str]:
+        return {j["point_id"] for j in r["judgements"] if j["awarded"] and not j.get("contradicted")}
+
+    same = sum(1 for k in ra if awarded(ra[k]) == awarded(rb.get(k, {"judgements": []})))
+    print(f"stability: {same}/{len(ra)} = {same / len(ra):.3f} (gate 0.97)")
+
+
 if __name__ == "__main__":
-    if sys.argv[1] == "packet":
+    if sys.argv[1] == "stability":
+        stability(sys.argv[2], sys.argv[3])
+    elif sys.argv[1] == "packet":
         packet(Path(sys.argv[2]))
     else:
         evaluate_files(sys.argv[2:])

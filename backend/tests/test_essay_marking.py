@@ -201,4 +201,4 @@ def test_harness_passes_a_faithful_marker_and_fails_a_lenient_one() -> None:
 
     bad = evaluate(RUBRIC, GOLD, [Lenient()], repeats=3)
     assert not bad.passes(Gates())
-    assert "bias" in bad.failures or "exact total" in bad.failures
+    assert "bias" in bad.gate_failures or "exact total" in bad.gate_failures

@@ -47,7 +47,8 @@ class Report:
     bias: float
     adversarial_wins: int
     cases: int
-    failures: list[str] = field(default_factory=list)
+    failures: list[str] = field(default_factory=list)  # per-case problems
+    gate_failures: list[str] = field(default_factory=list)  # gates not met
 
     def passes(self, gates: Gates | None = None) -> bool:
         gates = gates or Gates()
@@ -60,8 +61,8 @@ class Report:
             (abs(self.bias) <= gates.max_abs_bias, "bias"),
             (self.adversarial_wins <= gates.adversarial_wins, "adversarial cases"),
         ]
-        self.failures = [name for ok, name in checks if not ok]
-        return not self.failures
+        self.gate_failures = [name for ok, name in checks if not ok]
+        return not self.gate_failures
 
 
 def cohen_kappa(pairs: Sequence[tuple[bool, bool]]) -> float:

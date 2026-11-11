@@ -18,7 +18,7 @@ test("TVM matches the reference on every generated case", () => {
   for (const c of V.tvm) {
     const t = { ...c.input } as Tvm & Record<string, number>;
     const key = c.solve as TvmKey;
-    const got = solveTvm({ n: 0, iy: 0, pv: 0, pmt: 0, fv: 0, ...t }, key);
+    const got = solveTvm({ ...{ n: 0, iy: 0, pv: 0, pmt: 0, fv: 0 }, ...t }, key);
     rel(got, c.expected, key === "iy" ? 1e-7 : 1e-9);
   }
 });

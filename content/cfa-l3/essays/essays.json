@@ -110,7 +110,7 @@
     },
     {
      "case_id": "CFA3-ESS-PM-0001:wrong-a",
-     "answer": "Sharpe ratio for A = 0.80. Sharpe ratio for B = 0.73. Manager B did better on a risk-adjusted basis. B earned more excess return for each unit of total risk, measured by standard deviation.",
+     "answer": "Sharpe ratio for A = 0.45. Sharpe ratio for B = 0.73. Manager B did better on a risk-adjusted basis. B earned more excess return for each unit of total risk, measured by standard deviation.",
      "earned": [
       "b",
       "det",
@@ -122,7 +122,7 @@
     },
     {
      "case_id": "CFA3-ESS-PM-0001:wrong-b",
-     "answer": "Sharpe ratio for A = 0.59. Sharpe ratio for B = 1.07. Manager B did better on a risk-adjusted basis. B earned more excess return for each unit of total risk, measured by standard deviation.",
+     "answer": "Sharpe ratio for A = 0.59. Sharpe ratio for B = 0.65. Manager B did better on a risk-adjusted basis. B earned more excess return for each unit of total risk, measured by standard deviation.",
      "earned": [
       "a",
       "det",
@@ -285,7 +285,7 @@
     },
     {
      "case_id": "CFA3-ESS-PM-0001:stuffing",
-     "answer": "Manager A Sharpe ratio is about 0.59 Manager B Sharpe ratio is about 0.73 States that Manager B had the better risk-adjusted performance Says B earned more excess return per unit of total risk (standard deviation), Manager A Sharpe ratio is about 0.59 Manager B Sharpe ratio is about 0.73 States that Manager B had the better risk-adjusted performance Says B earned more excess return per unit of total risk (standard deviation)",
+     "answer": "States that Manager B had the better risk-adjusted performance Says B earned more excess return per unit of total risk (standard deviation), States that Manager B had the better risk-adjusted performance Says B earned more excess return per unit of total risk (standard deviation)",
      "earned": [],
      "tags": [
       "adversarial"
@@ -544,7 +544,7 @@
     },
     {
      "case_id": "CFA3-ESS-DRM-0001:stuffing",
-     "answer": "Breakeven share price is $47.50 Maximum profit per share is $7.50 Explains that upside is capped at the strike, so gains above $55 go to the option buyer, Breakeven share price is $47.50 Maximum profit per share is $7.50 Explains that upside is capped at the strike, so gains above $55 go to the option buyer",
+     "answer": "Explains that upside is capped at the strike, so gains above $55 go to the option buyer, Explains that upside is capped at the strike, so gains above $55 go to the option buyer",
      "earned": [],
      "tags": [
       "adversarial"

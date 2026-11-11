@@ -94,7 +94,14 @@ so the design does not treat their agreement as proof:
 7. After launch, response statistics flag odd items, and learner-reported results calibrate
    readiness bands.
 
-## Build state
+## Build state (2026-11-11, local branch, no PR)
 
-Done in this branch: `essay_marking` module and tests. Next: registry and blueprints for the three
-levels, the financial calculator, the Level I generator and gates, the results-email stub.
+Done:
+- `essay_marking` module (strict parser, quote check, two-marker lower-mark rule, evaluation harness) and ADR 0002.
+- Registry entries and blueprints for Levels I, II and III (all three pathways), unlisted.
+- Financial calculator engine (`web/lib/fincalc.ts`), checked against an independent mpmath reference on about 485 generated cases and published anchors; calculator screen and free page at `/tools/financial-calculator`.
+- Level I: 338 draft calculation items from 29 families, with a four-tier Claude blind-solve record. Blind solves mainly confirm key arithmetic; a no-tools conceptual pass is still to do.
+- Level III: 4 essays with rubrics and 88 gold cases. Marker evaluation: `content/cfa-l3/essays/review/MARKER_EVAL_2026-11-11.md` (Haiku and Sonnet, two runs each; pairs pass all gates; stability 0.989 and 1.0). Gold is synthetic, so this is not proof on real learner answers.
+- Exam-results feedback: columns and migration 0016, behind `result_email_enabled=False`; email provider still undecided.
+
+Not done: Level II item sets and exhibits, more Level III essays and item sets, conceptual Level I items, flashcards, formula sheets, lessons, study plans, readiness estimate, canary audit, videos (excluded for now).

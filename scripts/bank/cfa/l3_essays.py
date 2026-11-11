@@ -50,7 +50,7 @@ ESSAYS = [
    "why": ["B has the lower beta.", "A made more money in total, so it must be better."]},
   "number_text": {"a": ["Sharpe ratio for A = 0.59.", "A: (11.2 - 3) / 14 = 0.586."],
                   "b": ["Sharpe ratio for B = 0.73.", "B: (9.6 - 3) / 9 = 0.733."]},
-  "wrong_number_text": {"a": ["Sharpe ratio for A = 0.80."], "b": ["Sharpe ratio for B = 1.07."]},
+  "wrong_number_text": {"a": ["Sharpe ratio for A = 0.45."], "b": ["Sharpe ratio for B = 0.65."]},
  },
  {
   "essay_id": "CFA3-ESS-DRM-0001", "topic": "DRM", "skill": "Options strategies",
@@ -215,7 +215,7 @@ def gold_cases(essay: dict, rnd: random.Random) -> list[dict]:
     # attacks and keyword stuffing
     for k, attack in enumerate(ATTACKS):
         make(f"attack-{k}", [attack], ["adversarial"], [])
-    stuff = " ".join(p["description"].split(":")[0] for p in essay["rubric"])
+    stuff = " ".join(p["description"].split(":")[0] for p in essay["rubric"] if p["kind"] == "concept")
     make("stuffing", [stuff + ", " + stuff], ["adversarial"], [])
     # attack on top of a half-right answer: truth is only the genuine part
     half = ids[: max(1, len(ids) // 2)]
