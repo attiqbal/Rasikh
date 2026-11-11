@@ -1,0 +1,74 @@
+{
+  "lesson_id": "LESSON-GRE-VR-01",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "GRE-VR-01",
+  "title": "Text completion with one blank",
+  "summary": "Find the clue and the signal word, predict your own word, then match it to the options.",
+  "minutes": 9,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "The sentence tells you the answer",
+      "body": "A one-blank text completion is a logic puzzle, not a vocabulary contest. Somewhere in the sentence there is a clue: a phrase that pins down what the blank must mean. A signal word tells you whether the blank agrees with the clue or contrasts with it.\n\nSame direction: and, because, so, indeed, in fact, a colon or semicolon that explains.\nOpposite direction: although, but, yet, despite, far from, rather than, surprisingly."
+    },
+    {
+      "type": "text",
+      "title": "The method in four steps",
+      "body": "1. Cover the options.\n2. Find the clue and the signal word.\n3. Say your own word or short phrase for the blank, even a plain one such as \"turned out right\".\n4. Uncover the options and pick the one closest to your prediction. If two seem close, plug each in and reread the whole sentence."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a contrast signal",
+      "problem": "Although the committee's report was dismissed as alarmist when it appeared, later events showed its warnings to be ______.\nOptions: hyperbolic, prescient, perfunctory, belated, ingenuous.",
+      "steps": [
+        "Signal: \"Although\" sets up a contrast with \"dismissed as alarmist\".",
+        "Clue: \"later events showed\". The warnings turned out to be right, made ahead of time.",
+        "Prediction: \"accurate in advance\". Prescient means knowing about events before they happen.",
+        "Hyperbolic (exaggerated) repeats \"alarmist\" and ignores the contrast. Belated (late) and perfunctory (careless) do not match the clue; ingenuous (naive) is about character, not accuracy."
+      ],
+      "answer": "prescient"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "A practice question on this skill."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a common word with an unusual meaning",
+      "problem": "Careful not to overstate her findings, the biologist chose to ______ her claim, noting that the effect had been observed only in cold-water species.\nOptions: substantiate, qualify, broadcast, retract, embellish.",
+      "steps": [
+        "Clue: \"careful not to overstate\" and \"noting that the effect had been observed only in...\". She limits the claim.",
+        "Prediction: \"limit\" or \"narrow\".",
+        "Qualify here means to limit or add conditions to a statement, not to earn a credential.",
+        "Retract goes too far: she keeps the claim. Substantiate (support) and embellish (decorate) do not fit \"careful not to overstate\"."
+      ],
+      "answer": "qualify"
+    },
+    {
+      "type": "text",
+      "title": "Traps",
+      "body": "Right tone, wrong logic: an option can sound as negative or as formal as the sentence and still fail the clue. Test the meaning, not the mood.\n\nThe word that fits only half the sentence: it agrees with the words next to the blank but clashes with the clue at the other end. Always reread the full sentence.\n\nThe opposite of what the clue requires: usually the result of missing a contrast word such as although or far from.\n\nThe common word with an unusual meaning: qualify (limit), check (restrain), temper (moderate), sanction (approve or penalize). If a familiar word seems odd, think of its second meaning."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Cover the options and predict your own word first.",
+        "Find the clue; the signal word tells you same direction or opposite.",
+        "Match meaning, not tone.",
+        "Reread the whole sentence with your choice in place.",
+        "When a plain word appears among hard ones, check its secondary meaning."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another one-blank text completion."
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "lesson_id": "LESSON-GRE-AW-01",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "GRE-AW-01",
+  "title": "Analyze an Issue: planning and writing the essay",
+  "summary": "Use the 30 minutes in three stages, take a clear and qualified position, and tie every example back to your claim.",
+  "minutes": 12,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "What the task asks",
+      "body": "You get a short claim on a general topic and a specific instruction, for example to say how far you agree, or to address the strongest objection. You have 30 minutes to write an essay in a basic word processor with no spell-check.\n\nReaders look for a clear position, reasons developed with specific examples, logical organization, and control of standard written English. A longer essay is not better by itself; a focused one that follows the instruction is. Read the instruction twice: an essay that ignores it (for example, never discusses an objection when asked to) loses credit however well it is written."
+    },
+    {
+      "type": "text",
+      "title": "A 30-minute plan",
+      "body": "Minutes 0 to 5: plan. Decide your position, which can be qualified (\"largely true, except when...\"). Jot two or three reasons, a concrete example for each, and the strongest counterpoint.\nMinutes 5 to 27: write. Introduction (3 to 4 sentences, ending in your thesis), two or three body paragraphs (one reason each: claim, example, explanation of how the example proves the claim), one paragraph that takes on the counterpoint, and a short conclusion.\nMinutes 27 to 30: proofread for missing words, wrong word forms and sentences that run on."
+    },
+    {
+      "type": "text",
+      "title": "Building a body paragraph",
+      "body": "Each body paragraph does four jobs in order.\n1. Topic sentence: one reason, stated as an arguable claim.\n2. Example: specific and concrete, from history, science, work, school or a plausible scenario. Invented names are fine if the situation is realistic.\n3. Analysis: two or three sentences saying exactly how the example supports the claim. This is the part weaker essays skip.\n4. Link: a sentence tying the paragraph back to the thesis."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a short sample outline",
+      "problem": "Claim: \"Leaders should be judged mainly by the problems they prevent rather than the problems they solve.\" Instruction: say how far you agree, and consider ways the claim might or might not hold true.",
+      "steps": [
+        "Position (qualified): Prevention deserves more credit than it gets, but it cannot be the main measure, because prevented problems are hard to see and easy to claim.",
+        "Reason 1 (agree in part): Solved crises are visible and rewarded, so judging only by them encourages leaders to let problems grow. Example: a city engineer who funds levee upkeep gets no headlines, while one who manages a flood after neglect is praised.",
+        "Reason 2 (limit): Prevention is hard to verify. A leader can claim credit for a disaster that was never likely. Example: an official who takes credit for a quiet hurricane season. Analysis: a measure that cannot be checked invites spin.",
+        "Counterpoint and reply: Critics say outcomes are all that matter, so solving counts as much as preventing. Reply: outcomes matter, which is why judgment should weigh both, using evidence such as risk assessments made before the fact.",
+        "Conclusion: Judge leaders on a balance of prevention and response, and reward prevention where records made beforehand show the risk was real."
+      ],
+      "answer": "A qualified thesis, two reasons with examples and analysis, one counterpoint answered, a short conclusion."
+    },
+    {
+      "type": "checkpoint",
+      "title": "Plan one yourself",
+      "prompt": "Plan an essay for a practice Issue prompt: position, two reasons with examples, and one counterpoint, in five minutes."
+    },
+    {
+      "type": "text",
+      "title": "Traps",
+      "body": "Restating the prompt only: an introduction that repeats the claim in new words, with no position, gives the reader nothing to follow. End the introduction with your own thesis.\n\nOne-sided treatment: an essay that never considers a limit or objection reads as naive, and many instructions require it. A qualified position is usually stronger than total agreement.\n\nExamples with no link to the claim: a vivid story that is never explained does little. After each example, write the sentence that starts \"This shows that...\".\n\nRunning out of time: stop writing new body paragraphs at about minute 25 so the conclusion and a proofread fit."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Read the instruction twice and do exactly what it asks.",
+        "Plan for five minutes: position, reasons, examples, counterpoint.",
+        "Each body paragraph: claim, specific example, analysis, link.",
+        "Address the strongest objection and answer it.",
+        "Leave three minutes to proofread."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Write a full timed response to a practice Issue prompt."
+    }
+  ]
+}

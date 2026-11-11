@@ -1,0 +1,340 @@
+{
+  "id": "gre-quant-formulas",
+  "exam": "gre",
+  "kind": "formula",
+  "title": "Quant formula sheet",
+  "blurb": "A one-deck study sheet: arithmetic, algebra, geometry, statistics, counting and probability formulas with a worked number for each.",
+  "skills": [
+    "GRE-QR-01",
+    "GRE-QR-02",
+    "GRE-QR-03",
+    "GRE-QR-04",
+    "GRE-QR-05",
+    "GRE-QR-06",
+    "GRE-QR-07",
+    "GRE-QR-08",
+    "GRE-QR-11"
+  ],
+  "version": 1,
+  "status": "draft",
+  "source": "original",
+  "review": {
+    "reviewed_by": null,
+    "reviewed_at": null
+  },
+  "cards": [
+    {
+      "id": "GRE-QFM-001",
+      "v": 1,
+      "level": "easy",
+      "skill": "GRE-QR-01",
+      "front": "Divisibility by 3 and by 9",
+      "back": "Add the digits. The number is divisible by 3 if the digit sum is, and by 9 if the digit sum is.",
+      "example": "5,814: 5 + 8 + 1 + 4 = 18, so divisible by 3 and by 9."
+    },
+    {
+      "id": "GRE-QFM-002",
+      "v": 1,
+      "level": "medium",
+      "skill": "GRE-QR-01",
+      "front": "Divisibility by 4 and by 8",
+      "back": "By 4: check the last two digits. By 8: check the last three digits.",
+      "example": "7,136: 136 = 8 × 17, so 7,136 is divisible by 8."
+    },
+    {
+      "id": "GRE-QFM-003",
+      "v": 1,
+      "level": "medium",
+      "skill": "GRE-QR-01",
+      "front": "GCF and LCM of two positive integers",
+      "back": "GCF × LCM = the product of the two numbers. GCF uses the lowest prime powers, LCM the highest.",
+      "example": "12 and 18: GCF 6, LCM 36, and 6 × 36 = 216 = 12 × 18."
+    },
+    {
+      "id": "GRE-QFM-004",
+      "v": 1,
+      "level": "hard",
+      "skill": "GRE-QR-07",
+      "front": "When does a fraction give a terminating decimal?",
+      "back": "In lowest terms, when the denominator has no prime factors other than 2 and 5.",
+      "example": "7/40 terminates (40 = 2³ × 5): 0.175. 1/12 does not (factor 3)."
+    },
+    {
+      "id": "GRE-QFM-005",
+      "v": 1,
+      "level": "medium",
+      "skill": "GRE-QR-07",
+      "front": "Sum of consecutive integers from a to b",
+      "back": "Number of terms × average of first and last: (b - a + 1) × (a + b) / 2.",
+      "example": "15 to 45: 31 terms × 30 = 930."
+    },
+    {
+      "id": "GRE-QFM-006",
+      "v": 1,
+      "level": "easy",
+      "skill": "GRE-QR-02",
+      "front": "Percent change",
+      "back": "(new - old) ÷ old × 100. The base is always the original value.",
+      "example": "48 to 60: 12 ÷ 48 = 25% increase."
+    },
+    {
+      "id": "GRE-QFM-007",
+      "v": 1,
+      "level": "medium",
+      "skill": "GRE-QR-02",
+      "front": "Two percent changes in a row",
+      "back": "Multiply the multipliers: (1 + p₁)(1 + p₂). Never add the percents.",
+      "example": "+30% then -20%: 1.3 × 0.8 = 1.04, a 4% rise."
+    },
+    {
+      "id": "GRE-QFM-008",
+      "v": 1,
+      "level": "medium",
+      "skill": "GRE-QR-02",
+      "front": "Simple versus compound interest",
+      "back": "Simple: P × r × t. Compound (yearly): P × (1 + r)ᵗ, the final amount.",
+      "example": "$2,000 at 5% for 2 years: simple interest $200; compound total $2,205."
+    },
+    {
+      "id": "GRE-QFM-009",
+      "v": 1,
+      "level": "medium",
+      "skill": "GRE-QR-04",
+      "front": "Multiplying and adding square roots",
+      "back": "√a × √b = √(ab), but √(a + b) is not √a + √b.",
+      "example": "√8 × √2 = √16 = 4, while √(9 + 16) = 5, not 7."
+    },
+    {
+      "id": "GRE-QFM-010",
+      "v": 1,
+      "level": "easy",
+      "skill": "GRE-QR-03",
+      "front": "(a + b)² and (a - b)²",
+      "back": "a² + 2ab + b² and a² - 2ab + b². The middle term is the one people forget.",
+      "example": "47² = (50 - 3)² = 2,500 - 300 + 9 = 2,209."
+    },
+    {
+      "id": "GRE-QFM-011",
+      "v": 1,
+      "level": "easy",
+      "skill": "GRE-QR-03",
+      "front": "Difference of squares",
+      "back": "a² - b² = (a + b)(a - b).",
+      "example": "20² - 3² = 23 × 17 = 391."
+    },
+    {
+      "id": "GRE-QFM-012",
+      "v": 1,
+      "level": "medium",
+      "skill": "GRE-QR-03",
+      "front": "Quadratic formula for ax² + bx + c = 0",
+      "back": "x = (-b ± √(b² - 4ac)) / (2a). If b² - 4ac < 0 there is no real solution.",
+      "example": "x² - 5x + 6 = 0: x = (5 ± 1) / 2, so x = 2 or 3."
+    },
+    {
+      "id": "GRE-QFM-013",
+      "v": 1,
+      "level": "hard",
+      "skill": "GRE-QR-03",
+      "front": "Sum and product of the roots of x² + bx + c = 0",
+      "back": "Sum of roots = -b. Product of roots = c.",
+      "example": "x² - 5x + 6 = 0: roots 2 and 3, sum 5, product 6."
+    },
+    {
+      "id": "GRE-QFM-014",
+      "v": 1,
+      "level": "medium",
+      "skill": "GRE-QR-04",
+      "front": "Fractional and negative exponents",
+      "back": "a^(m/n) is the nth root of a, raised to the m. a⁻ⁿ = 1/aⁿ.",
+      "example": "8^(2/3) = (cube root of 8)² = 4; 27^(-1/3) = 1/3."
+    },
+    {
+      "id": "GRE-QFM-015",
+      "v": 1,
+      "level": "medium",
+      "skill": "GRE-QR-02",
+      "front": "Direct and inverse variation",
+      "back": "Direct: y = kx, so y/x stays constant. Inverse: y = k/x, so xy stays constant.",
+      "example": "If y varies inversely with x and y = 10 when x = 6, then y = 15 when x = 4."
+    },
+    {
+      "id": "GRE-QFM-016",
+      "v": 1,
+      "level": "medium",
+      "skill": "GRE-QR-08",
+      "front": "Two movers heading toward each other",
+      "back": "Add their speeds to get the closing speed, then time = gap ÷ closing speed.",
+      "example": "210 km apart at 40 and 30 km/h: 210 ÷ 70 = 3 hours."
+    },
+    {
+      "id": "GRE-QFM-017",
+      "v": 1,
+      "level": "easy",
+      "skill": "GRE-QR-05",
+      "front": "Circle: circumference and area",
+      "back": "Circumference = 2πr = πd. Area = πr².",
+      "example": "r = 6: circumference 12π, area 36π."
+    },
+    {
+      "id": "GRE-QFM-018",
+      "v": 1,
+      "level": "medium",
+      "skill": "GRE-QR-05",
+      "front": "Arc length and sector area",
+      "back": "Arc = (θ/360) × 2πr. Sector = (θ/360) × πr².",
+      "example": "r = 8, θ = 45°: arc = (1/8) × 16π = 2π."
+    },
+    {
+      "id": "GRE-QFM-019",
+      "v": 1,
+      "level": "medium",
+      "skill": "GRE-QR-05",
+      "front": "30-60-90 triangle sides",
+      "back": "1 : √3 : 2. Shortest side opposite 30°, hypotenuse twice it.",
+      "example": "Short side 5: long leg 5√3, hypotenuse 10."
+    },
+    {
+      "id": "GRE-QFM-020",
+      "v": 1,
+      "level": "medium",
+      "skill": "GRE-QR-05",
+      "front": "45-45-90 triangle sides",
+      "back": "1 : 1 : √2. Hypotenuse = leg × √2; leg = hypotenuse ÷ √2.",
+      "example": "Legs of 5: hypotenuse 5√2. A square's diagonal is side × √2."
+    },
+    {
+      "id": "GRE-QFM-021",
+      "v": 1,
+      "level": "easy",
+      "skill": "GRE-QR-05",
+      "front": "Pythagorean triples to know",
+      "back": "3-4-5, 5-12-13, 8-15-17, 7-24-25 and their multiples (6-8-10, 9-12-15)."
+    },
+    {
+      "id": "GRE-QFM-022",
+      "v": 1,
+      "level": "medium",
+      "skill": "GRE-QR-05",
+      "front": "Area of an equilateral triangle",
+      "back": "(√3 / 4) × side².",
+      "example": "Side 6: (√3 / 4) × 36 = 9√3."
+    },
+    {
+      "id": "GRE-QFM-023",
+      "v": 1,
+      "level": "medium",
+      "skill": "GRE-QR-05",
+      "front": "Rectangular box: volume and surface area",
+      "back": "Volume = lwh. Surface area = 2(lw + wh + lh).",
+      "example": "3 × 4 × 5 box: volume 60, surface area 94."
+    },
+    {
+      "id": "GRE-QFM-024",
+      "v": 1,
+      "level": "medium",
+      "skill": "GRE-QR-05",
+      "front": "Cylinder volume",
+      "back": "πr²h: area of the circular base times the height.",
+      "example": "r = 3, h = 10: 90π."
+    },
+    {
+      "id": "GRE-QFM-025",
+      "v": 1,
+      "level": "hard",
+      "skill": "GRE-QR-05",
+      "front": "Longest diagonal of a rectangular box",
+      "back": "√(l² + w² + h²).",
+      "example": "2 × 3 × 6 box: √(4 + 9 + 36) = √49 = 7."
+    },
+    {
+      "id": "GRE-QFM-026",
+      "v": 1,
+      "level": "easy",
+      "skill": "GRE-QR-11",
+      "front": "Midpoint of two points",
+      "back": "Average the x-values and average the y-values.",
+      "example": "(-1, 2) and (5, 8): midpoint (2, 5)."
+    },
+    {
+      "id": "GRE-QFM-027",
+      "v": 1,
+      "level": "medium",
+      "skill": "GRE-QR-11",
+      "front": "Slopes of parallel and perpendicular lines",
+      "back": "Parallel: equal slopes. Perpendicular: slopes are negative reciprocals (product -1).",
+      "example": "Slope 2/3 is perpendicular to slope -3/2."
+    },
+    {
+      "id": "GRE-QFM-028",
+      "v": 1,
+      "level": "medium",
+      "skill": "GRE-QR-05",
+      "front": "Exterior angles of a polygon",
+      "back": "They always add to 360°. In a regular n-gon each is 360°/n.",
+      "example": "Regular 12-gon: exterior 30°, interior 150°."
+    },
+    {
+      "id": "GRE-QFM-029",
+      "v": 1,
+      "level": "hard",
+      "skill": "GRE-QR-05",
+      "front": "Similar figures: lengths, areas, volumes",
+      "back": "If lengths scale by k, areas scale by k² and volumes by k³.",
+      "example": "Sides 3/2 as long: area 2.25 times as large."
+    },
+    {
+      "id": "GRE-QFM-030",
+      "v": 1,
+      "level": "easy",
+      "skill": "GRE-QR-06",
+      "front": "Mean, sum and count",
+      "back": "Mean = sum ÷ count, so sum = mean × count. Work with sums when values are added or removed.",
+      "example": "6 scores average 80; a 7th makes the average 82: the 7th is 7 × 82 - 6 × 80 = 94."
+    },
+    {
+      "id": "GRE-QFM-031",
+      "v": 1,
+      "level": "hard",
+      "skill": "GRE-QR-06",
+      "front": "How standard deviation reacts to changes",
+      "back": "Adding the same number to every value leaves it unchanged. Multiplying every value by k multiplies it by |k|."
+    },
+    {
+      "id": "GRE-QFM-032",
+      "v": 1,
+      "level": "medium",
+      "skill": "GRE-QR-06",
+      "front": "Arrangements with repeated items",
+      "back": "n! ÷ (a! × b! × ...) for groups of identical items.",
+      "example": "Letters of LEVEL: 5! ÷ (2! × 2!) = 30."
+    },
+    {
+      "id": "GRE-QFM-033",
+      "v": 1,
+      "level": "easy",
+      "skill": "GRE-QR-06",
+      "front": "Fundamental counting principle",
+      "back": "For a sequence of independent choices, multiply the number of options at each step.",
+      "example": "4 shirts, 3 trousers, 2 hats: 4 × 3 × 2 = 24 outfits."
+    },
+    {
+      "id": "GRE-QFM-034",
+      "v": 1,
+      "level": "medium",
+      "skill": "GRE-QR-06",
+      "front": "Probability of at least one",
+      "back": "1 - P(none). For independent tries, P(none) is the product of the single misses.",
+      "example": "Three tries at 10% each: 1 - 0.9³ = 0.271."
+    },
+    {
+      "id": "GRE-QFM-035",
+      "v": 1,
+      "level": "medium",
+      "skill": "GRE-QR-06",
+      "front": "Two overlapping groups",
+      "back": "Total = A + B - both + neither.",
+      "example": "60 people: 35 tea, 28 coffee, 12 both, so 60 - 51 = 9 drink neither."
+    }
+  ]
+}

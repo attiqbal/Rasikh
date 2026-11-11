@@ -1,0 +1,74 @@
+{
+  "lesson_id": "LESSON-GRE-VR-06",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "GRE-VR-06",
+  "title": "Argument evaluation: strengthen, weaken, assumption",
+  "summary": "Split the argument into evidence and conclusion, find the gap between them, and choose the option that acts on that gap.",
+  "minutes": 11,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Find the gap",
+      "body": "Every short argument has evidence and a conclusion. Find the conclusion first (often after so, therefore, thus, or in the last sentence), then the evidence that supports it. Then ask: what does the author take for granted to get from one to the other? That unstated link is the gap.\n\nCommon gaps: a correlation treated as a cause; a result in one place assumed to hold everywhere; a sample that may not be typical; a plan that assumes nothing else will change."
+    },
+    {
+      "type": "text",
+      "title": "What each question type does to the gap",
+      "body": "Weaken: an option that widens the gap, for example another cause that explains the evidence.\nStrengthen: an option that narrows the gap, for example ruling out that other cause.\nAssumption: the link the argument needs. Use the negation test: turn the option into its opposite; if the argument then falls apart, the option is a required assumption."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: weaken",
+      "problem": "After the town of Delby installed brighter streetlights on its main road last year, reported nighttime collisions on that road fell by 30 percent. The council concludes that brighter lighting reduces collisions and plans to install it on every road in town.\nWhich of the following, if true, most seriously weakens the council's conclusion?\nA. The new lights use less electricity than the old ones.\nB. In a nearby town that changed nothing, nighttime collisions stayed level.\nC. Last year Delby also lowered the nighttime speed limit on the main road.\nD. Brighter lighting is popular with residents of the main road.\nE. Collisions are more common at night than during the day.",
+      "steps": [
+        "Conclusion: brighter lighting reduces collisions. Evidence: collisions fell after the lights went in. Gap: nothing else caused the fall.",
+        "C gives another cause for the same fall, so the lights may not be responsible. It weakens.",
+        "B rules out a general regional trend, so it actually strengthens the argument: the classic reversed trap.",
+        "A and D are true-but-irrelevant: cost and popularity say nothing about collisions. E is background that does not touch the gap."
+      ],
+      "answer": "C"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "A practice question on this skill."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: assumption with the negation test",
+      "problem": "Customers who buy our sourdough loaf visit the bakery twice as often as other customers. So if we give every customer a free sourdough sample, visits will increase.\nWhich is an assumption the argument requires?",
+      "steps": [
+        "Conclusion: free samples will increase visits. Evidence: sourdough buyers visit more. Gap: buying sourdough causes the frequent visits, rather than frequent visitors simply being more likely to try it.",
+        "Candidate assumption: \"Trying the sourdough makes at least some customers more likely to return.\"",
+        "Negate it: \"Trying the sourdough makes no customer more likely to return.\" Then the plan has no reason to work, so the argument collapses. The candidate is required.",
+        "Compare \"Sourdough is the bakery's most profitable product\": negating it changes nothing about visits, so it is not required."
+      ],
+      "answer": "Trying the sourdough makes at least some customers more likely to return."
+    },
+    {
+      "type": "text",
+      "title": "Traps",
+      "body": "Irrelevant detail: an option about cost, popularity or background may be true and still not touch the gap.\n\nStrengthens when asked to weaken (and the reverse): before choosing, say which way the option pushes the conclusion.\n\nRestating the conclusion: an option that repeats the claim adds no support and is never a required assumption.\n\nExtreme wording: an assumption only needs to be as strong as the argument. \"All customers\" or \"always\" usually goes beyond what is required; \"at least some\" is often enough."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Name the conclusion, then the evidence, then the gap between them.",
+        "Weaken widens the gap; strengthen narrows it.",
+        "For assumptions, negate the option: if the argument breaks, it is required.",
+        "Check the direction of each option before choosing it.",
+        "Prefer modest wording for assumptions; avoid always, all and never."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another argument question."
+    }
+  ]
+}

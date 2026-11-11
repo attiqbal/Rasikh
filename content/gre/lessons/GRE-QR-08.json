@@ -1,0 +1,91 @@
+{
+  "lesson_id": "LESSON-GRE-QR-08",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "GRE-QR-08",
+  "title": "Rates, work and word problems",
+  "summary": "Turn a story into rate × time = amount, add rates rather than times, and track totals for mixtures and averages.",
+  "minutes": 11,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "One equation runs most word problems",
+      "body": "Distance = rate × time. Work done = work rate × time. Amount of salt = concentration × volume. Interest = principal × rate × time. They are the same equation with different labels.\n\nSet up a small table with a row for each mover, worker or solution and columns for rate, time and amount. Fill in what you know, put a variable in one gap, and write the equation that links the rows (same distance, same total job, combined volume)."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: average speed",
+      "problem": "A cyclist rides 60 km to a village at 40 km/h and returns along the same road at 60 km/h. What is the average speed for the round trip?",
+      "steps": [
+        "Average speed = total distance ÷ total time.",
+        "Out: 60 / 40 = 1.5 hours. Back: 60 / 60 = 1 hour. Total time 2.5 hours.",
+        "Total distance = 120 km, so the average is 120 / 2.5 = 48 km/h.",
+        "50 km/h, the mean of 40 and 60, is wrong: more time was spent at the slower speed."
+      ],
+      "answer": "48 km/h"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "A practice question on this skill."
+    },
+    {
+      "type": "text",
+      "title": "Work problems: add the rates",
+      "body": "If a job takes a worker t hours, the worker's rate is 1/t of the job per hour. Workers who work together add their rates, never their times. Time together = 1 ÷ (sum of rates). A quick sense check: the team must be faster than its fastest member."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: two pipes",
+      "problem": "Pipe A fills a tank in 6 hours and pipe B fills it in 12 hours. How long do they take together?",
+      "steps": [
+        "Rates: A fills 1/6 of the tank per hour, B fills 1/12.",
+        "Together: 1/6 + 1/12 = 2/12 + 1/12 = 3/12 = 1/4 of the tank per hour.",
+        "Time = 1 ÷ (1/4) = 4 hours.",
+        "Sense check: 4 hours is less than A's 6 hours alone. Answers like 9 or 18 hours fail this test."
+      ],
+      "answer": "4 hours"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a mixture",
+      "problem": "How many liters of a 40% acid solution must be added to 20 liters of a 10% acid solution to make a 20% solution?",
+      "steps": [
+        "Track the pure acid. Start: 0.10 × 20 = 2 liters. Added: 0.40x liters.",
+        "Final mixture: 20 + x liters at 20%, so it holds 0.20(20 + x) liters of acid.",
+        "2 + 0.4x = 4 + 0.2x, so 0.2x = 2 and x = 10.",
+        "Check: 2 + 4 = 6 liters of acid in 30 liters is 20%."
+      ],
+      "answer": "10 liters"
+    },
+    {
+      "type": "text",
+      "title": "Interest in one line",
+      "body": "Simple interest grows by the same amount each year: P × r × t. Compound interest multiplies each year: P × (1 + r)ᵗ. $5,000 at 4% for 2 years earns $400 simple interest but $408 compounded annually, because the second year's interest is also earned on the first year's $200."
+    },
+    {
+      "type": "text",
+      "title": "Traps",
+      "body": "Adding times instead of rates: for joint work, add 1/t values, then flip.\n\nAverage speed as the mean of speeds: only correct when equal times are spent at each speed. With equal distances, use total distance ÷ total time.\n\nWrong unit: convert minutes to hours (or the reverse) before you put numbers in the table. 20 minutes is 1/3 of an hour, not 0.2.\n\nAnswering the wrong quantity: the question may want the extra liters added, not the final volume."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Amount = rate × time; build a table with one row per mover or worker.",
+        "Average speed = total distance ÷ total time.",
+        "Workers together: add rates (1/t), then time = 1 ÷ total rate.",
+        "Mixtures: track the pure ingredient before and after.",
+        "Convert units first, and reread what the question asks for."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on rates and word problems."
+    }
+  ]
+}

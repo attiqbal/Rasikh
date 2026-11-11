@@ -1,0 +1,86 @@
+{
+  "lesson_id": "LESSON-GRE-QR-10",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "GRE-QR-10",
+  "title": "Data interpretation sets",
+  "summary": "Read the title, units and legend before any number, then pick the right base for each percent or ratio.",
+  "minutes": 10,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Read the display before the question",
+      "body": "A data set gives you one or more tables or graphs and several questions. Spend 20 seconds on the display first: the title, what each axis or column measures, the units (thousands? percent?), and the legend. Most data errors come from reading the right number off the wrong series.\n\nThen, for each question, write the calculation in words before you write numbers: \"change ÷ 2023 value\", \"North ÷ total for 2024\". Estimate when the answer choices are far apart."
+    },
+    {
+      "type": "text",
+      "title": "The display used below",
+      "body": "Library visits in Harlow County, in thousands:\nNorth branch: 40 in 2023, 50 in 2024.\nRiver branch: 25 in 2023, 32 in 2024.\nEast branch: 35 in 2023, 28 in 2024.\nAll figures are invented for this lesson."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: percent change versus count change",
+      "problem": "Using the library table, which branch had the greatest percent increase in visits from 2023 to 2024?",
+      "steps": [
+        "Percent change = (new - old) ÷ old, with the earlier year as the base.",
+        "North: 10 / 40 = 25%. River: 7 / 25 = 28%. East fell: -7 / 35 = -20%.",
+        "River has the greatest percent increase.",
+        "North gained the most visits (10,000), which is the trap if you compare counts when percents are asked."
+      ],
+      "answer": "River"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "A practice question on this skill."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: share of a total",
+      "problem": "To the nearest percent, what share of the county's 2024 library visits were at the North branch?",
+      "steps": [
+        "Use the 2024 column only: 50 + 32 + 28 = 110 thousand visits.",
+        "North's share = 50 / 110.",
+        "50 / 110 ≈ 0.4545, which is about 45%.",
+        "Using the 2023 total of 100 would give 50%, mixing two years."
+      ],
+      "answer": "45%"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a percent of a percent",
+      "problem": "In a survey of 2,400 commuters, 35% said they use public transit. Of those, 40% said they use rail. How many commuters in the survey use rail?",
+      "steps": [
+        "Transit users: 35% of 2,400 = 840.",
+        "Rail users are 40% of the transit users, not of everyone: 40% of 840 = 336.",
+        "In one step: 2,400 × 0.35 × 0.40 = 336.",
+        "40% of 2,400 = 960 uses the wrong base."
+      ],
+      "answer": "336"
+    },
+    {
+      "type": "text",
+      "title": "Traps",
+      "body": "Misreading axis units: a value of 50 on an axis labeled \"thousands\" is 50,000. Answer choices often include both.\n\nComparing counts when percents are asked, or percents when counts are asked: a big percent of a small group can be fewer people than a small percent of a big one.\n\nUsing the wrong series: with two lines or two bar colors, check the legend for every number you read. Put your finger (or cursor) on the row before you read across.\n\nThe wrong base for a percent change: always divide by the earlier value."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Read the title, units and legend first.",
+        "Say the calculation in words before you compute.",
+        "Percent change = change ÷ original value.",
+        "\"Of those\" means the base is the smaller group.",
+        "Estimate when choices are spread out; it saves time and catches slips."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another data interpretation question."
+    }
+  ]
+}

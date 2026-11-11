@@ -1,0 +1,74 @@
+{
+  "lesson_id": "LESSON-GRE-VR-02",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "GRE-VR-02",
+  "title": "Text completion with two or three blanks",
+  "summary": "Start with the blank that has the strongest clue, then let each answer constrain the next, and reread the whole passage.",
+  "minutes": 10,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "No partial credit, so build from certainty",
+      "body": "A multi-blank completion has a separate column of three options for each blank, and you score only if every blank is right. The blanks depend on each other, so the order you solve them in matters.\n\nDo not start with blank (i) just because it comes first. Start with the blank whose clue is clearest, often the last one. Once one blank is fixed, it becomes a clue for the others."
+    },
+    {
+      "type": "text",
+      "title": "The method",
+      "body": "1. Read the whole passage once without looking at the options.\n2. Mark the signal words (but, yet, by contrast, indeed, so) and decide which blank has the firmest clue.\n3. Predict that blank, choose its option, and write it into your mental copy of the passage.\n4. Use it to predict the next blank.\n5. Reread the full passage with all your choices in place. If it does not read as one consistent idea, revisit the blank you were least sure of."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: two blanks",
+      "problem": "Having campaigned for years against what she called wasteful spending, the new mayor startled her supporters when her first budget (i)______ money on a stadium she had once mocked; even sympathetic commentators found the reversal hard to (ii)______.\nBlank (i): lavished, withheld, rationed. Blank (ii): defend, condemn, publicize.",
+      "steps": [
+        "Firmest clue: \"startled her supporters\" and \"reversal\". After campaigning against waste, she did the opposite, so blank (i) means spent freely: lavished.",
+        "Withheld and rationed match her campaign, so there would be no reversal to startle anyone.",
+        "Blank (ii): \"even sympathetic commentators\" means people who would usually support her. The surprise is that even they could not justify it: defend.",
+        "Condemn reverses the logic (\"even\" critics would not be a surprise), and publicize has no link to the clue. Reread: lavished ... hard to defend. Consistent."
+      ],
+      "answer": "(i) lavished, (ii) defend"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "A practice question on this skill."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: three blanks",
+      "problem": "The historian's early work was (i)______, drawing sweeping conclusions from a handful of letters. Her later books, by contrast, are models of (ii)______: each claim rests on dozens of sources, and she is quick to note where the evidence (iii)______.\nBlank (i): speculative, meticulous, derivative. Blank (ii): rigor, brevity, flair. Blank (iii): falls short, abounds, was forged.",
+      "steps": [
+        "Blank (i) has a direct definition after the comma: sweeping conclusions from little evidence is speculative.",
+        "\"By contrast\" flips the description for the later books, and the colon explains it: dozens of sources per claim is rigor. Brevity and flair do not match \"dozens of sources\".",
+        "Blank (iii): a rigorous, cautious scholar is quick to admit where the support is thin, so the evidence falls short.",
+        "Was forged is far too strong, and abounds turns a sign of caution into a boast. Reread all three: speculative, rigor, falls short."
+      ],
+      "answer": "(i) speculative, (ii) rigor, (iii) falls short"
+    },
+    {
+      "type": "text",
+      "title": "Traps",
+      "body": "Blank one right, blank two clashes with it: a tempting option in one column often pairs well with the wrong option in another. That is why you reread the whole passage at the end.\n\nOptions that repeat the same idea in a different tone: if two options in a column mean nearly the same thing with different force (frugal versus miserly), let the passage decide how strong the word must be.\n\nSolving in strict order: the first blank is often the vaguest. Starting there invites a guess that then misleads every later blank."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Read the full passage before looking at any column.",
+        "Start with the blank that has the firmest clue.",
+        "Each answer you fix becomes a clue for the others.",
+        "Watch contrast markers between sentences (by contrast, yet, however).",
+        "Reread the complete passage; every blank must agree with every other."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another multi-blank text completion."
+    }
+  ]
+}

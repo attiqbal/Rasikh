@@ -1,0 +1,73 @@
+{
+  "lesson_id": "LESSON-GM-DI-05",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "GM-DI-05",
+  "title": "Multi-source reasoning: map the tabs, then combine",
+  "summary": "Note what each tab holds, find the rule that changes the answer, and pull facts from every tab the question needs.",
+  "minutes": 11,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAT material.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "What you are given",
+      "body": "Multi-source reasoning gives two or three tabs: some text (an email, a memo, a report), some tables or charts. Several questions use the same tabs. Some are multiple choice; others ask you to judge statements as yes or no."
+    },
+    {
+      "type": "text",
+      "title": "Map before you answer",
+      "body": "Spend the first minute writing one line per tab: what it holds and any rule or exception it states. Rules hidden in text tabs are what most questions turn on, and they are easy to miss if you only scan the tables.\n\nThen for each question, ask which tabs it needs. Most need at least two."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a rule in another tab",
+      "problem": "Tab 1, Memo: 'From our Lisbridge plant, orders of more than 500 units ship by rail at $1.20 per unit and take 6 days. Orders of 500 units or fewer ship by road at $2.00 per unit and take 2 days.'\nTab 2, Orders: Client P, 400 units, deadline 9 days. Client Q, 750 units, deadline 4 days. Client R, 520 units, deadline 10 days.\nTab 3, Policy note: 'Any order with a deadline of fewer than 5 days ships by road, whatever its size.'\n\nWhat is the total shipping cost for Clients Q and R?",
+      "steps": [
+        "Tab 1 alone suggests rail for both, since both orders are over 500 units.",
+        "Tab 3 overrides that for Q: its deadline is 4 days, fewer than 5, so it ships by road at $2.00: 750 × 2 = $1,500.",
+        "R's deadline is 10 days, so Tab 1 applies: 520 units by rail at $1.20 = $624.",
+        "Total: 1,500 + 624 = $2,124. Using Tab 1 only gives $1,524, the trap answer."
+      ],
+      "answer": "$2,124"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a practice multi-source question. Map the tabs first."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: judging statements",
+      "problem": "Tab 1, Memo: 'From our Lisbridge plant, orders of more than 500 units ship by rail at $1.20 per unit and take 6 days. Orders of 500 units or fewer ship by road at $2.00 per unit and take 2 days.'\nTab 2, Orders: Client P, 400 units, deadline 9 days. Client Q, 750 units, deadline 4 days. Client R, 520 units, deadline 10 days.\nTab 3, Policy note: 'Any order with a deadline of fewer than 5 days ships by road, whatever its size.'\n\nYes or no: (1) Client P's order will arrive before its deadline. (2) Every order in Tab 2 ships by rail.",
+      "steps": [
+        "(1) P has 400 units, 500 or fewer, so road: 2 days. The deadline is 9 days. Yes.",
+        "(2) P ships by road (size) and Q ships by road (Tab 3 rule). No.",
+        "Both answers needed facts from more than one tab."
+      ],
+      "answer": "Yes, No"
+    },
+    {
+      "type": "text",
+      "title": "Common traps",
+      "body": "Using one tab only: the table looks complete, but a text tab adds an exception.\n\nIgnoring a rule stated in another tab: re-read your one-line map of the text tabs before you commit.\n\nBoundary wording: 'more than 500' and '500 or fewer' split exactly at 500. 'Fewer than 5 days' excludes 5."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Write one line per tab before the first question.",
+        "Look for rules and exceptions in the text tabs.",
+        "For each question, name the tabs it needs.",
+        "Check boundary words: more than, at least, fewer than.",
+        "Use the calculator for the arithmetic, not for the reading."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

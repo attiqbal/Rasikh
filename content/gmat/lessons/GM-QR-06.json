@@ -1,0 +1,73 @@
+{
+  "lesson_id": "LESSON-GM-QR-06",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "GM-QR-06",
+  "title": "Mental maths: simplify, then estimate",
+  "summary": "Cancel before you multiply, round to friendly numbers when the options are far apart, and split awkward percents.",
+  "minutes": 9,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAT material.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "No calculator in Quant",
+      "body": "The Quantitative Reasoning section has no calculator, so the numbers are chosen to be handled by hand. If you face a long multiplication, look for a factor to cancel or a friendly number to round to first."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: cancel first",
+      "problem": "What is (48 × 25) ÷ (16 × 15)?",
+      "steps": [
+        "Do not multiply out. 48 ÷ 16 = 3.",
+        "25 ÷ 15 = 5/3.",
+        "3 × 5/3 = 5."
+      ],
+      "answer": "5"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: estimate when options are spread out",
+      "problem": "Which is closest to (0.249 × 81.6) ÷ 0.0198? Options: 10, 100, 1,000, 10,000, 100,000.",
+      "steps": [
+        "0.249 is about 1/4, 81.6 is about 80, 0.0198 is about 0.02.",
+        "1/4 × 80 = 20.",
+        "20 ÷ 0.02 = 2,000 ÷ 2 = 1,000.",
+        "The options differ by factors of 10, so the estimate is safe. The exact value is about 1,026."
+      ],
+      "answer": "1,000"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a practice question. Look at how far apart the options are before you calculate."
+    },
+    {
+      "type": "text",
+      "title": "Percent and square shortcuts",
+      "body": "Split percents into easy pieces: 35% of 240 = 30% (72) + 5% (12) = 84. Or swap: x% of y equals y% of x, so 18% of 50 is 50% of 18, which is 9.\n\nNumbers either side of a round number: 49 × 51 = (50 - 1)(50 + 1) = 2,500 - 1 = 2,499."
+    },
+    {
+      "type": "text",
+      "title": "Common traps",
+      "body": "Rounding too early, or all in one direction: if you round both numbers up in a product, the estimate drifts high. When options are close together, round one up and one down, or compute exactly.\n\nDecimal place slips: dividing by 0.02 makes a number bigger. Write it as multiplying by 50, or move both decimal points the same number of places."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Cancel common factors before multiplying.",
+        "Estimate only as finely as the gaps between options demand.",
+        "Split awkward percents into 10%, 5% and 1% pieces.",
+        "x% of y = y% of x.",
+        "(a - b)(a + b) = a^2 - b^2 turns near-round products into easy ones."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

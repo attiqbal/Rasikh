@@ -1,0 +1,73 @@
+{
+  "lesson_id": "LESSON-GM-DI-04",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "GM-DI-04",
+  "title": "Two-part analysis: find the link",
+  "summary": "Write down the relationship that ties the two parts together and test candidates as pairs.",
+  "minutes": 9,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAT material.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "One list, two columns",
+      "body": "A two-part analysis question gives a scenario and a table of options with two answer columns. You choose one option for each column. Both must be right. The two parts are usually linked by a relationship in the scenario, and the same option may be the right answer for both columns."
+    },
+    {
+      "type": "text",
+      "title": "Method",
+      "body": "1. Read what each column asks for.\n2. Write the relationship that links them: an equation, a rule, or a logical condition.\n3. If one part can be found alone, find it first, then use the link for the other.\n4. If not, test the options as pairs against every condition, not just one."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: fixed fee and rate",
+      "problem": "A caterer charges a fixed booking fee plus a charge per guest. An event with 40 guests cost $1,300 and an event with 70 guests cost $2,050. Options: 25, 30, 100, 250, 300, 1,000. Select the fixed fee (column 1) and the charge per guest (column 2).",
+      "steps": [
+        "The 30 extra guests added 2,050 - 1,300 = $750, so the charge per guest is 750 ÷ 30 = $25.",
+        "Fixed fee: 1,300 - 40 × 25 = 1,300 - 1,000 = $300.",
+        "Check against the other event: 300 + 70 × 25 = 300 + 1,750 = 2,050.",
+        "Trap: a fee of 100 with 30 per guest fits the 40-guest event (100 + 1,200 = 1,300) but gives 2,200 for 70 guests. One part right, the link broken."
+      ],
+      "answer": "Fixed fee 300; per guest 25"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a practice two-part question. Write the link first."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: the same answer twice",
+      "problem": "Options: 3, 4, 6, 8, 9, 12. Column 1: the positive value of a for which a^2 = 6a. Column 2: the value of b for which 2b - 3 = 9.",
+      "steps": [
+        "a^2 = 6a gives a(a - 6) = 0, so a = 0 or 6. The positive value is 6.",
+        "2b - 3 = 9 gives 2b = 12, so b = 6.",
+        "Both columns take 6. Nothing forbids that. Do not change a correct answer just because it repeats."
+      ],
+      "answer": "6 and 6"
+    },
+    {
+      "type": "text",
+      "title": "Common traps",
+      "body": "One part right, the other breaks the link: always check your pair against every fact in the scenario.\n\nAvoiding the same value twice: it is allowed. Change it only if a condition in the scenario actually forbids it.\n\nSwapped columns: read the column headings again before you click. The fee and the rate are easy to put in each other's place."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Read both column headings before working.",
+        "Write the relationship that ties the parts together.",
+        "Solve the easier part first, then use the link.",
+        "Test the final pair against every condition.",
+        "The same option can answer both columns."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

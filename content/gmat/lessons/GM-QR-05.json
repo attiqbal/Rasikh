@@ -1,0 +1,89 @@
+{
+  "lesson_id": "LESSON-GM-QR-05",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "GM-QR-05",
+  "title": "Counting, probability and statistics",
+  "summary": "Decide whether order matters, count the complement for 'at least', and sort before taking a median.",
+  "minutes": 12,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAT material.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "First question: does order matter?",
+      "body": "If swapping two chosen items gives a different outcome (first and second place, a password), order matters: use arrangements, n × (n - 1) × ... for as many places as you fill. If it does not (a committee, a hand of cards), use combinations: C(n, k) = n! ÷ (k! (n - k)!).\n\nChoosing 3 people from 8 for a committee: C(8, 3) = 56. Filling a chair, deputy and secretary from 8: 8 × 7 × 6 = 336, which is 56 × 3! because each committee can be ordered 6 ways."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: at least one",
+      "problem": "A project team of 3 is chosen from 5 analysts and 4 engineers. How many teams include at least one engineer?",
+      "steps": [
+        "All teams: C(9, 3) = 84.",
+        "Teams with no engineer, so all analysts: C(5, 3) = 10.",
+        "At least one engineer = all - none = 84 - 10 = 74.",
+        "Counting 'exactly one, exactly two, exactly three' also works but takes three calculations."
+      ],
+      "answer": "74"
+    },
+    {
+      "type": "text",
+      "title": "Probability",
+      "body": "Probability = favourable outcomes ÷ equally likely outcomes. For 'and' with events in sequence, multiply, and update the counts when items are not replaced. For 'at least one', use 1 - P(none)."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: without replacement",
+      "problem": "A box holds 4 red and 6 blue tokens. Two are drawn without replacement. What is the probability both are red? That at least one is blue?",
+      "steps": [
+        "First red: 4/10. After one red is gone, second red: 3/9.",
+        "Both red: 4/10 × 3/9 = 12/90 = 2/15.",
+        "At least one blue is everything except both red: 1 - 2/15 = 13/15."
+      ],
+      "answer": "2/15 and 13/15"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a practice counting or probability question. Decide first whether order matters."
+    },
+    {
+      "type": "text",
+      "title": "Mean, median and range",
+      "body": "Mean = sum ÷ count, so sum = mean × count. Many questions are fastest through the sum.\nMedian: sort first, then take the middle value, or the mean of the two middle values when the count is even.\nRange: largest minus smallest."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: sort before the median",
+      "problem": "For the list 21, 7, 15, 9, 13, find the mean, median and range. Then 30 is added to the list. What is the new median?",
+      "steps": [
+        "Sum 65, count 5, mean 13.",
+        "Sorted: 7, 9, 13, 15, 21. Median 13 (the middle of the sorted list, not the middle of the given list, which is 15). Range 21 - 7 = 14.",
+        "Add 30: 7, 9, 13, 15, 21, 30. Six values, so the median is (13 + 15) ÷ 2 = 14."
+      ],
+      "answer": "Mean 13, median 13, range 14; new median 14"
+    },
+    {
+      "type": "text",
+      "title": "Common traps",
+      "body": "Order counted when it should not be: a committee counted as 336 instead of 56.\n\nMedian of unsorted data: always sort first.\n\nForgetting to update after a draw: without replacement, the second fraction has a smaller total.\n\nAdding probabilities for 'and': two events in sequence multiply."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Order matters: arrangements. Order does not: combinations.",
+        "At least one = total - none.",
+        "Without replacement, update both the favourable count and the total.",
+        "Sum = mean × count.",
+        "Sort before finding the median; even count means average the middle pair."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

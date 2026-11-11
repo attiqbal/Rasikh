@@ -1,0 +1,79 @@
+{
+  "lesson_id": "LESSON-GRE-VR-04",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "GRE-VR-04",
+  "title": "Reading comprehension: main idea and detail",
+  "summary": "Map each paragraph's job, state the main point in your own sentence, and answer detail questions by going back to the exact lines.",
+  "minutes": 10,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Read for structure, not for every fact",
+      "body": "On your first read, do not try to memorize details. Ask what each sentence is doing: stating a view, challenging it, giving evidence, conceding a point, drawing a consequence. GRE passages usually turn on a shift: an old view and a new one, a claim and a qualification.\n\nAfter reading, say the main point in one sentence of your own before you look at the options. The right answer to a main-idea question covers the whole passage at the same scope as your sentence."
+    },
+    {
+      "type": "text",
+      "title": "Detail questions: go back and find it",
+      "body": "\"According to the passage\" means the answer is stated in the text, perhaps in different words. Find the line, reread a sentence before and after it, and choose the option that paraphrases it. Do not answer from memory, and do not answer from what seems true in the real world."
+    },
+    {
+      "type": "text",
+      "title": "Practice passage",
+      "body": "For decades, ecologists assumed that the cordgrass of the Velmar Estuary was declining because the water was growing saltier. Field surveys by the hydrologist Ines Carrow suggest a different cause. Carrow found that the grass disappeared first not from the saltiest plots but from those where burrowing crabs were most abundant, and that fencing crabs out of test plots let the grass recover even where salinity stayed high. Salinity may still stress the plants, Carrow concedes, but her data point to grazing as the decisive factor. If she is right, plans to restore the marsh by diverting fresh water into it may be aimed at the wrong problem.\n(The estuary, the researcher and the findings are invented for this lesson.)"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: main idea",
+      "problem": "The passage is primarily concerned with:\nA. surveying the main causes of wetland loss worldwide\nB. presenting evidence that challenges an accepted explanation for a plant's decline\nC. arguing that salinity has no effect on cordgrass\nD. describing how fences were used to keep crabs out of test plots\nE. recommending that fresh water be diverted into the estuary",
+      "steps": [
+        "Structure: an old explanation (salinity), new evidence (crabs and fenced plots), a concession, a consequence. My sentence: new field evidence points to crabs, not salt, as the main cause.",
+        "B matches that scope exactly.",
+        "A is too broad (one estuary, not the world). D is too narrow: a true detail, but only one piece of the evidence.",
+        "C is a claim the passage never makes: Carrow concedes salinity may still stress the plants. E reverses the last sentence, which doubts that plan."
+      ],
+      "answer": "B"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "A practice question on this skill."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: detail",
+      "problem": "According to the passage, what happened in the test plots from which crabs were fenced out?",
+      "steps": [
+        "Go back to the line: \"fencing crabs out of test plots let the grass recover even where salinity stayed high\".",
+        "The answer must say the grass recovered and that this happened without a fall in salinity.",
+        "An option saying salinity fell in those plots contradicts the text. One saying crab numbers rose elsewhere is never stated.",
+        "Paraphrase to look for: the grass grew back despite continued high salinity."
+      ],
+      "answer": "The grass recovered although salinity remained high."
+    },
+    {
+      "type": "text",
+      "title": "Traps",
+      "body": "True detail that is not the main point: an option can be accurate and still fail a main-idea question because it covers only one sentence.\n\nToo broad or too narrow: compare each option's scope with your one-sentence summary. \"Worldwide\", \"all\" or \"in general\" often signal too broad.\n\nA claim the passage never makes: check every part of an option against the text. Concessions such as \"salinity may still stress the plants\" are where extreme options (\"no effect\") fail.\n\nOutside knowledge: answer only from the passage."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Read for what each sentence does: view, challenge, evidence, concession, consequence.",
+        "Write a one-sentence main idea before reading the options.",
+        "Match the scope: not one detail, not the whole field.",
+        "For detail questions, return to the line and paraphrase it.",
+        "Reject any option with a part the passage does not support."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another reading question on main idea or detail."
+    }
+  ]
+}

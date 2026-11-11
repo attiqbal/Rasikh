@@ -1,0 +1,72 @@
+{
+  "lesson_id": "LESSON-GM-VR-05",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "GM-VR-05",
+  "title": "Flaws and evaluation: name the error",
+  "summary": "Learn the handful of common reasoning errors so you can name the one an argument commits, and pick the question that would test it.",
+  "minutes": 10,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAT material.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "A short list of flaws",
+      "body": "Most flawed arguments make one of a few mistakes:\nSample: the evidence comes from a group that does not represent the group in the conclusion.\nCause: two things happen together, so one is said to cause the other.\nScope or shift: the conclusion talks about something slightly different from the evidence (percent versus number, some versus all).\nNecessary versus sufficient: 'A is needed for B' is treated as 'A guarantees B'.\nAlternatives ignored: the argument assumes the only option is the one it names."
+    },
+    {
+      "type": "text",
+      "title": "Flaw and evaluate questions",
+      "body": "A flaw question asks you to describe the error. The right answer describes what this argument actually does, in general words.\n\nAn evaluate question asks what would be most useful to know. The right answer is a question whose answer, one way, would strengthen the argument and, the other way, would weaken it."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a sample flaw",
+      "problem": "An online poll of the readers of a cycling magazine found that 82 percent want more bike lanes in the city of Harrowgate. A columnist concludes that most Harrowgate residents want more bike lanes. Which flaw does the argument commit? (A) It assumes that what is true of a group must be true of each member. (B) It draws a conclusion about all residents from a group likely to differ from them on this question. (C) It confuses a cause with an effect. (D) It relies on a poll with too few readers.",
+      "steps": [
+        "Evidence: readers of a cycling magazine. Conclusion: city residents. Different groups.",
+        "Cycling magazine readers probably favour bike lanes more than residents in general. That is a sample flaw: (B).",
+        "(A) describes a different flaw (part from whole). (C) is not about causes. (D) is a flaw the argument does not clearly commit: no sample size is given, and size is not the issue."
+      ],
+      "answer": "(B)"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a practice flaw question. Name the flaw in your own words first."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: evaluate the argument",
+      "problem": "The share of Corvel's sales made online rose from 20 percent to 35 percent last year. A manager concludes that Corvel sold more goods online last year than the year before. Which would be most useful to know in evaluating the conclusion?",
+      "steps": [
+        "Flaw type: percent versus number. A larger share of a smaller total can be fewer goods.",
+        "Useful question: did Corvel's total sales fall by enough to offset the rise in share?",
+        "If total sales held steady or rose, the conclusion holds. If total sales fell sharply (say from 1,000 to 500 units, so online went from 200 to 175), it fails. Either answer moves the argument."
+      ],
+      "answer": "Whether Corvel's total sales changed, and by how much."
+    },
+    {
+      "type": "text",
+      "title": "Common traps",
+      "body": "Describes a flaw the argument does not commit: options often name real flaws in the abstract. Check each against this argument.\n\nToo vague: 'it relies on questionable evidence' fits everything and explains nothing. The right answer is specific enough to match.\n\nIn evaluate questions, an option is useful only if both answers to it would matter."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Know the main flaw types: sample, cause, scope shift, necessary versus sufficient, ignored alternatives.",
+        "Name the flaw in your own words before reading the options.",
+        "A correct flaw answer describes what this argument actually does.",
+        "Evaluate: pick the question whose two possible answers pull in opposite directions.",
+        "A rising share does not mean a rising number."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

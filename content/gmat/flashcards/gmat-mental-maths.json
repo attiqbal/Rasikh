@@ -1,0 +1,358 @@
+{
+ "id": "gmat-mental-maths",
+ "exam": "gmat",
+ "kind": "formula",
+ "title": "Mental maths for a no-calculator section",
+ "blurb": "Quantitative Reasoning has no calculator. Equivalents, squares, primes and shortcuts to know without thinking.",
+ "skills": [
+  "GM-QR-06",
+  "GM-QR-01",
+  "GM-QR-02"
+ ],
+ "version": 1,
+ "status": "draft",
+ "source": "original",
+ "review": {
+  "reviewed_by": null,
+  "reviewed_at": null
+ },
+ "cards": [
+  {
+   "id": "GM-MMS-001",
+   "v": 1,
+   "level": "easy",
+   "skill": "GM-QR-06",
+   "front": "1/8, 3/8, 5/8, 7/8 as percents",
+   "back": "12.5%, 37.5%, 62.5%, 87.5%. Each eighth is 12.5%."
+  },
+  {
+   "id": "GM-MMS-002",
+   "v": 1,
+   "level": "easy",
+   "skill": "GM-QR-06",
+   "front": "1/6 and 5/6 as percents",
+   "back": "About 16.7% and 83.3%. As decimals, 0.1666... and 0.8333..."
+  },
+  {
+   "id": "GM-MMS-003",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-QR-06",
+   "front": "1/7, 1/9 and 1/12 as percents",
+   "back": "About 14.3%, 11.1% and 8.3%."
+  },
+  {
+   "id": "GM-MMS-004",
+   "v": 1,
+   "level": "easy",
+   "skill": "GM-QR-06",
+   "front": "1/16, 1/20, 1/25 and 1/40 as percents",
+   "back": "6.25%, 5%, 4% and 2.5%."
+  },
+  {
+   "id": "GM-MMS-005",
+   "v": 1,
+   "level": "easy",
+   "skill": "GM-QR-06",
+   "front": "Dividing by 0.25, 0.2 and 0.125",
+   "back": "Multiply by 4, by 5 and by 8.",
+   "example": "42 ÷ 0.125 = 42 × 8 = 336."
+  },
+  {
+   "id": "GM-MMS-006",
+   "v": 1,
+   "level": "easy",
+   "skill": "GM-QR-06",
+   "front": "Squares from 11 to 15",
+   "back": "121, 144, 169, 196, 225."
+  },
+  {
+   "id": "GM-MMS-007",
+   "v": 1,
+   "level": "easy",
+   "skill": "GM-QR-06",
+   "front": "Squares from 16 to 20",
+   "back": "256, 289, 324, 361, 400."
+  },
+  {
+   "id": "GM-MMS-008",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-QR-06",
+   "front": "Squaring a number ending in 5",
+   "back": "Multiply the tens digit by one more than itself, then write 25 after it.",
+   "example": "65^2: 6 × 7 = 42, so 4,225. 85^2: 8 × 9 = 72, so 7,225."
+  },
+  {
+   "id": "GM-MMS-009",
+   "v": 1,
+   "level": "easy",
+   "skill": "GM-QR-06",
+   "front": "Powers of 2 up to 2^10",
+   "back": "2, 4, 8, 16, 32, 64, 128, 256, 512, 1,024."
+  },
+  {
+   "id": "GM-MMS-010",
+   "v": 1,
+   "level": "easy",
+   "skill": "GM-QR-06",
+   "front": "Powers of 3 and of 5",
+   "back": "3, 9, 27, 81, 243. 5, 25, 125, 625."
+  },
+  {
+   "id": "GM-MMS-011",
+   "v": 1,
+   "level": "easy",
+   "skill": "GM-QR-06",
+   "front": "Cubes from 1 to 6",
+   "back": "1, 8, 27, 64, 125, 216."
+  },
+  {
+   "id": "GM-MMS-012",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-QR-06",
+   "front": "Square roots of 2, 3 and 5",
+   "back": "About 1.41, 1.73 and 2.24."
+  },
+  {
+   "id": "GM-MMS-013",
+   "v": 1,
+   "level": "easy",
+   "skill": "GM-QR-01",
+   "front": "The primes below 30",
+   "back": "2, 3, 5, 7, 11, 13, 17, 19, 23, 29: ten of them."
+  },
+  {
+   "id": "GM-MMS-014",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-QR-01",
+   "front": "The primes from 30 to 100",
+   "back": "31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97: fifteen of them."
+  },
+  {
+   "id": "GM-MMS-015",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-QR-01",
+   "front": "Odd numbers below 100 that look prime but are not",
+   "back": "51 = 3 × 17, 57 = 3 × 19, 87 = 3 × 29, 91 = 7 × 13."
+  },
+  {
+   "id": "GM-MMS-016",
+   "v": 1,
+   "level": "easy",
+   "skill": "GM-QR-01",
+   "front": "Is 2 prime? Is 1?",
+   "back": "2 is the only even prime. 1 is not prime."
+  },
+  {
+   "id": "GM-MMS-017",
+   "v": 1,
+   "level": "easy",
+   "skill": "GM-QR-01",
+   "front": "Divisibility by 6",
+   "back": "Even and the digit sum is a multiple of 3.",
+   "example": "7,392: even, 7 + 3 + 9 + 2 = 21. Divisible by 6."
+  },
+  {
+   "id": "GM-MMS-018",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-QR-01",
+   "front": "Divisibility by 11",
+   "back": "Alternately add and subtract the digits. If the result is a multiple of 11 (including 0), so is the number.",
+   "example": "8,371: 8 - 3 + 7 - 1 = 11. Divisible by 11."
+  },
+  {
+   "id": "GM-MMS-019",
+   "v": 1,
+   "level": "easy",
+   "skill": "GM-QR-01",
+   "front": "Divisibility by 5 and by 10",
+   "back": "5: last digit 0 or 5. 10: last digit 0."
+  },
+  {
+   "id": "GM-MMS-020",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-QR-01",
+   "front": "Divisibility by 12",
+   "back": "Divisible by both 3 and 4, since 12 = 3 × 4 and they share no factor.",
+   "example": "2,124: digit sum 9, last two digits 24. Divisible by 12."
+  },
+  {
+   "id": "GM-MMS-021",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-QR-01",
+   "front": "Testing whether n is prime",
+   "back": "Try primes up to the square root of n only.",
+   "example": "For 113, try 2, 3, 5 and 7 (since 11^2 = 121 > 113). None divides it, so 113 is prime."
+  },
+  {
+   "id": "GM-MMS-022",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-QR-02",
+   "front": "Up 10% twice",
+   "back": "Multiply by 1.1 twice: 1.21, so up 21%, not 20%."
+  },
+  {
+   "id": "GM-MMS-023",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-QR-02",
+   "front": "Up 20% then down 20%",
+   "back": "1.2 × 0.8 = 0.96: a 4% fall overall."
+  },
+  {
+   "id": "GM-MMS-024",
+   "v": 1,
+   "level": "hard",
+   "skill": "GM-QR-02",
+   "front": "Undoing a 20% cut",
+   "back": "Raise by 25%: 0.8 × 1.25 = 1.",
+   "example": "A price cut from 100 to 80 needs 20 more, which is 25% of 80."
+  },
+  {
+   "id": "GM-MMS-025",
+   "v": 1,
+   "level": "hard",
+   "skill": "GM-QR-02",
+   "front": "Undoing a 25% rise",
+   "back": "Cut by 20%, since 1 ÷ 1.25 = 0.8."
+  },
+  {
+   "id": "GM-MMS-026",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-QR-02",
+   "front": "Percent change from 75 to 100 versus 100 to 75",
+   "back": "75 to 100 is up 33.3%. 100 to 75 is down 25%. The base is the starting value."
+  },
+  {
+   "id": "GM-MMS-027",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-QR-06",
+   "front": "x% of y",
+   "back": "Equals y% of x. Swap when one is easier.",
+   "example": "16% of 25 = 25% of 16 = 4."
+  },
+  {
+   "id": "GM-MMS-028",
+   "v": 1,
+   "level": "easy",
+   "skill": "GM-QR-06",
+   "front": "Finding 15% in your head",
+   "back": "10% plus half of that again.",
+   "example": "15% of 80: 8 + 4 = 12."
+  },
+  {
+   "id": "GM-MMS-029",
+   "v": 1,
+   "level": "hard",
+   "skill": "GM-QR-02",
+   "front": "Two workers who take a and b hours alone",
+   "back": "Together they take ab ÷ (a + b) hours.",
+   "example": "4 and 6 hours: 24 ÷ 10 = 2.4 hours, which is 2 hours 24 minutes."
+  },
+  {
+   "id": "GM-MMS-030",
+   "v": 1,
+   "level": "hard",
+   "skill": "GM-QR-02",
+   "front": "Average speed over equal distances at speeds a and b",
+   "back": "2ab ÷ (a + b), the harmonic mean, not (a + b) ÷ 2.",
+   "example": "30 and 60 km/h: 3,600 ÷ 90 = 40 km/h."
+  },
+  {
+   "id": "GM-MMS-031",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-QR-02",
+   "front": "Converting metres per second to km per hour",
+   "back": "Multiply by 3.6.",
+   "example": "18 m/s = 64.8 km/h."
+  },
+  {
+   "id": "GM-MMS-032",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-QR-02",
+   "front": "Rates in opposite directions or the same direction",
+   "back": "Moving apart or towards each other: add speeds. One chasing the other: subtract."
+  },
+  {
+   "id": "GM-MMS-033",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-QR-06",
+   "front": "Near-round products: 103 × 97",
+   "back": "Use (a + b)(a - b) = a^2 - b^2: 10,000 - 9 = 9,991."
+  },
+  {
+   "id": "GM-MMS-034",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-QR-06",
+   "front": "Multiplying by 25",
+   "back": "Multiply by 100, then divide by 4.",
+   "example": "32 × 25 = 3,200 ÷ 4 = 800."
+  },
+  {
+   "id": "GM-MMS-035",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-QR-06",
+   "front": "Multiplying by 999 or 99",
+   "back": "Multiply by 1,000 (or 100), then subtract one copy.",
+   "example": "7 × 999 = 7,000 - 7 = 6,993."
+  },
+  {
+   "id": "GM-MMS-036",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-QR-06",
+   "front": "Comparing two fractions quickly",
+   "back": "Cross-multiply: a/b < c/d when ad < bc (for positive numbers).",
+   "example": "3/7 vs 4/9: 27 < 28, so 3/7 is smaller."
+  },
+  {
+   "id": "GM-MMS-037",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-QR-06",
+   "front": "Dividing by a decimal",
+   "back": "Move both decimal points the same number of places until the divisor is whole.",
+   "example": "4.2 ÷ 0.06 = 420 ÷ 6 = 70."
+  },
+  {
+   "id": "GM-MMS-038",
+   "v": 1,
+   "level": "easy",
+   "skill": "GM-QR-06",
+   "front": "Multiplying decimals",
+   "back": "Multiply as whole numbers, then count the decimal places in both factors.",
+   "example": "0.03 × 0.2: 3 × 2 = 6, three places, 0.006."
+  },
+  {
+   "id": "GM-MMS-039",
+   "v": 1,
+   "level": "hard",
+   "skill": "GM-QR-06",
+   "front": "When to estimate and when to compute",
+   "back": "Estimate when the options are far apart. Compute exactly when two options are within about 10% of each other."
+  },
+  {
+   "id": "GM-MMS-040",
+   "v": 1,
+   "level": "hard",
+   "skill": "GM-QR-06",
+   "front": "No-calculator study sheet: the daily drill",
+   "back": "Each day: ten squares, ten fraction-percent pairs and five divisibility checks, timed, by hand. Aim for no hesitation, not just accuracy."
+  }
+ ]
+}
