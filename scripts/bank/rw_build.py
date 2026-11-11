@@ -73,3 +73,36 @@ class Entries:
 WIC = "Which choice completes the text with the most logical and precise word or phrase?"
 TRN = "Which choice completes the text with the most logical transition?"
 CONV = "Which choice completes the text so that it conforms to the conventions of Standard English?"
+
+
+# ---- transition rationales that name the relationship (instead of the generic "rel") ----------
+_CATS = {
+    "contrast": ("however", "nevertheless", "nonetheless", "by contrast", "in contrast", "on the other hand", "instead", "still",
+                 "even so", "in reality", "in practice", "conversely", "yet", "rather"),
+    "result": ("therefore", "thus", "consequently", "unsurprisingly", "as a result", "for this reason", "hence", "accordingly"),
+    "example": ("for example", "for instance", "in particular", "specifically"),
+    "addition": ("in addition", "additionally", "moreover", "furthermore", "also", "besides"),
+    "similarity": ("similarly", "likewise", "in comparison", "equally"),
+    "sequence": ("then", "next", "finally", "afterward", "afterwards", "later", "first", "previously", "subsequently", "in the end", "ultimately"),
+    "simultaneity": ("meanwhile", "at the same time", "simultaneously"),
+    "restatement": ("in other words", "that is", "put differently", "in short", "in fact", "indeed"),
+}
+_NAME = {"contrast": "a contrast", "result": "a result or consequence", "example": "an example", "addition": "an added point",
+         "similarity": "a similarity", "sequence": "a sequence in time or steps", "restatement": "a restatement", "simultaneity": "something happening at the same time"}
+
+
+def _cat(word: str) -> str | None:
+    w = word.strip().rstrip(",").lower()
+    return next((c for c, ws in _CATS.items() if w in ws), None)
+
+
+def trn_trap(wrong: str, correct: str) -> str:
+    """A trap code whose rationale says which relationship the wrong connector signals and which one
+    the text needs. Falls back to the generic "rel" when a connector is not in the table."""
+    a, b = _cat(wrong), _cat(correct)
+    if not a or not b or a == b:
+        return "rel"
+    code = f"rel:{a}>{b}"
+    TRAPS[code] = (f"'{wrong.strip().rstrip(',').capitalize()}' signals {_NAME[a]}, but the second part of the text "
+                   f"relates to the first as {_NAME[b]}.")
+    return code

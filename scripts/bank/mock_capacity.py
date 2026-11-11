@@ -9,14 +9,17 @@ per difficulty band and divides by what one full form takes from that band:
 * SAT and GRE (stage-adaptive): a form holds module/part 1 (standard mix) plus BOTH an easier and a
   harder module/part 2, with the engine's own mix (assessment/forms.py MIX). Need per band =
   sum over the three modules.
-* GMAT (question-adaptive, gmat-route-v0): band stepping means a test can wander anywhere, so we
-  assume one third of each section from each band (a rough planning figure, not engine logic).
+* GMAT (question-adaptive, gmat-route-v1): a form holds one pool per section across the bands, with
+  the pool size per band the engine's own (assessment/forms.py POOL_SHARE: 40% easy, 60% medium,
+  50% hard of the section's question count, rounded up), so any answer path can be served.
 
 Two counts are reported: approved items only (what a scored mock may use today) and approved plus
 draft (what the bank could support once drafts are reviewed). The section with the smallest count
 limits the whole exam; the band that limits it is named. Bands: easy 1-3, medium 4-5, hard 6-7.
 """
 from __future__ import annotations
+
+POOL_SHARE = {"easy": 0.4, "medium": 0.6, "hard": 0.5}  # keep equal to assessment/forms.py
 
 import json
 import math
@@ -57,7 +60,7 @@ def needs(exam: str) -> dict[str, dict[str, int]]:
             need.update(split(n2, MIX["harder"]))
         elif "questions" in sec:
             q = sec["questions"]
-            need.update({b: math.ceil(q / 3) for b in BANDS})
+            need.update({b: math.ceil(q * share) for b, share in POOL_SHARE.items()})
         else:
             continue
         out[sec["section"]] = dict(need)

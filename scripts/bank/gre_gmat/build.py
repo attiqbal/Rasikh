@@ -16,16 +16,22 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import di  # noqa: E402
 import di_hard  # noqa: E402
+import di_hard2  # noqa: E402
 import ds_frames  # noqa: E402
 import quant  # noqa: E402
 import quant_frames  # noqa: E402
 import quant_hard2  # noqa: E402
 import quant_hard_gre  # noqa: E402
+import quant_hard_tpl  # noqa: E402
 import verbal_gmat  # noqa: E402
 import verbal_gmat3  # noqa: E402
+import verbal_gmat4  # noqa: E402
 import verbal_gmat_rc3  # noqa: E402
 import verbal_gre  # noqa: E402
 import verbal_gre3  # noqa: E402
+import verbal_gre4a  # noqa: E402
+import verbal_gre4b  # noqa: E402
+import verbal_gre4h  # noqa: E402
 import verbal_more  # noqa: E402
 from common import ROOT, Bank, write_batch  # noqa: E402
 
@@ -181,6 +187,24 @@ def outputs() -> dict[Path, tuple[str, str, list]]:
             "GM-VW3", "Third batch of hand-written GMAT Verbal drafts: 130 critical reasoning and 84 reading items "
             "on 24 passages, weighted to hard. Author keys: each needs an independent blind solve and review.",
             verbal_gmat3.build().items + verbal_gmat_rc3.build().items),
+        # 2026-11-11 expansion round 2 (band gaps for more distinct mocks)
+        ROOT / "content/gre/items/verbal-written-4.json": (
+            "GRE-VW4", "Fourth batch of hand-written GRE Verbal drafts: easy (difficulty 2-3), medium (4-5) and hard "
+            "(6-7) completions, sentence equivalence, reading on 34 passages and argument evaluation. Author keys: "
+            "each needs an independent blind solve.",
+            verbal_gre4a.build().items + verbal_gre4b.build().items + verbal_gre4h.build().items),
+        ROOT / "content/gre/items/quant-hard-3.json": (
+            "GRE-QH3", "Third batch of hard GRE Quantitative drafts from 30 templates (difficulty 6-7). Keys are "
+            "computed and checked in quant_hard_tpl.py at build time. Needs subject review.",
+            quant_hard_tpl.build().items),
+        ROOT / "content/gmat/items/data-insights-hard-2.json": (
+            "GM-DIH2", "Second batch of hard GMAT Data Insights drafts: hand-written data sufficiency checked by "
+            "enumeration, table, graph, two-part and multi-source answers computed from the data.",
+            di_hard2.build().items),
+        ROOT / "content/gmat/items/verbal-written-4.json": (
+            "GM-VW4", "Fourth batch of hand-written GMAT Verbal drafts: easy and hard critical reasoning and reading. "
+            "Author keys: each needs an independent blind solve and review.",
+            verbal_gmat4.build().items),
     }
 
 

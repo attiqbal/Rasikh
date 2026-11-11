@@ -47,6 +47,8 @@ import rw_topup_b9  # noqa: E402
 import rw_topup_b10  # noqa: E402
 import rw_topup_b11  # noqa: E402
 import rw_topup_b12  # noqa: E402
+import rw_topup_b13  # noqa: E402
+import rw_topup_b14  # noqa: E402
 import rw_topup_sec  # noqa: E402
 import rw_topup_speech  # noqa: E402
 import rw_transitions  # noqa: E402
@@ -105,6 +107,8 @@ def build() -> dict[str, list[dict]]:
         rw_topup_b11.central(), rw_topup_b11.inferences(), rw_topup_b11.cross(),
         # batch 12 (2026-11-11): hard items for the harder Module 2 (mock capacity)
         *[f() for f in rw_topup_b12.ALL],
+        *[f() for f in rw_topup_b13.ALL],
+        *[f() for f in rw_topup_b14.ALL],
     ]
     out: dict[str, list[dict]] = {d: [] for d in FILES}
     for items in parts:

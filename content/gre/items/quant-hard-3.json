@@ -1,0 +1,4647 @@
+{
+ "batch": "GRE-QH3",
+ "status": "draft_ai_assisted",
+ "note": "Third batch of hard GRE Quantitative drafts from 30 templates (difficulty 6-7). Keys are computed and checked in quant_hard_tpl.py at build time. Needs subject review.",
+ "items": [
+  {
+   "question_id": "GRE-QR-01-T001",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-01",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "How many ordered pairs (a, b) of positive integers have greatest common divisor 6 and least common multiple 660?",
+   "correct_answer": "C",
+   "explanation": "Write a = 6x and b = 6y, where x and y have no common factor. Then the least common multiple is 6xy, so xy = 660/6 = 110 = 2 × 5 × 11. Because x and y share no prime, each of the 3 prime powers goes wholly to x or wholly to y: 2^3 = 8 ordered pairs.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-01:hard_gcd_lcm_pairs (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-01:hard_gcd_lcm_pairs",
+   "options": [
+    "A) 4",
+    "B) 6",
+    "C) 8",
+    "D) 9",
+    "E) 24"
+   ],
+   "solution_steps": [
+    "a = 6x, b = 6y with gcd(x, y) = 1.",
+    "xy = 110 = 2 × 5 × 11.",
+    "Each of 3 prime powers goes to x or y: 8 ordered pairs."
+   ],
+   "estimated_time_seconds": 165,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-01-T002",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-01",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "How many ordered pairs (a, b) of positive integers have greatest common divisor 2 and least common multiple 504?",
+   "correct_answer": "E",
+   "explanation": "Write a = 2x and b = 2y, where x and y have no common factor. Then the least common multiple is 2xy, so xy = 504/2 = 252 = 2^2 × 3^2 × 7. Because x and y share no prime, each of the 3 prime powers goes wholly to x or wholly to y: 2^3 = 8 ordered pairs.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-01:hard_gcd_lcm_pairs (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-01:hard_gcd_lcm_pairs",
+   "options": [
+    "A) 3",
+    "B) 4",
+    "C) 6",
+    "D) 7",
+    "E) 8"
+   ],
+   "solution_steps": [
+    "a = 2x, b = 2y with gcd(x, y) = 1.",
+    "xy = 252 = 2^2 × 3^2 × 7.",
+    "Each of 3 prime powers goes to x or y: 8 ordered pairs."
+   ],
+   "estimated_time_seconds": 165,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-01-T003",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-01",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "How many ordered pairs (a, b) of positive integers have greatest common divisor 2 and least common multiple 200?",
+   "correct_answer": "C",
+   "explanation": "Write a = 2x and b = 2y, where x and y have no common factor. Then the least common multiple is 2xy, so xy = 200/2 = 100 = 2^2 × 5^2. Because x and y share no prime, each of the 2 prime powers goes wholly to x or wholly to y: 2^2 = 4 ordered pairs.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-01:hard_gcd_lcm_pairs (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-01:hard_gcd_lcm_pairs",
+   "options": [
+    "A) 2",
+    "B) 3",
+    "C) 4",
+    "D) 9",
+    "E) 12"
+   ],
+   "solution_steps": [
+    "a = 2x, b = 2y with gcd(x, y) = 1.",
+    "xy = 100 = 2^2 × 5^2.",
+    "Each of 2 prime powers goes to x or y: 4 ordered pairs."
+   ],
+   "estimated_time_seconds": 165,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-01-T004",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-01",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "How many ordered pairs (a, b) of positive integers have greatest common divisor 5 and least common multiple 60?",
+   "correct_answer": "C",
+   "explanation": "Write a = 5x and b = 5y, where x and y have no common factor. Then the least common multiple is 5xy, so xy = 60/5 = 12 = 2^2 × 3. Because x and y share no prime, each of the 2 prime powers goes wholly to x or wholly to y: 2^2 = 4 ordered pairs.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-01:hard_gcd_lcm_pairs (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-01:hard_gcd_lcm_pairs",
+   "options": [
+    "A) 2",
+    "B) 3",
+    "C) 4",
+    "D) 6",
+    "E) 12"
+   ],
+   "solution_steps": [
+    "a = 5x, b = 5y with gcd(x, y) = 1.",
+    "xy = 12 = 2^2 × 3.",
+    "Each of 2 prime powers goes to x or y: 4 ordered pairs."
+   ],
+   "estimated_time_seconds": 165,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-01-T005",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-01",
+   "difficulty_initial": 6,
+   "answer_type": "quantitative_comparison",
+   "stem": "n = 294\n\nQuantity A: The number of positive divisors of n that are even\nQuantity B: The number of positive divisors of n that are odd",
+   "correct_answer": "C",
+   "explanation": "294 = 2 × 3 × 7^2. Odd divisors use no factor of 2: 6. Even divisors use 2 to 2: 1 × 6 = 6. So Quantity A is 6 and Quantity B is 6.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-01:hard_qc_odd_even_divisors (divisors counted by brute force)"
+   },
+   "clone_group": "GRE-QR-01:hard_qc_odd_even_divisors",
+   "options": [
+    "A) Quantity A is greater.",
+    "B) Quantity B is greater.",
+    "C) The two quantities are equal.",
+    "D) The relationship cannot be determined from the information given."
+   ],
+   "solution_steps": [
+    "Factor: 294 = 2 × 3 × 7^2.",
+    "Odd divisors: 6.",
+    "Compare 6 with 6."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-01-T006",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-01",
+   "difficulty_initial": 6,
+   "answer_type": "quantitative_comparison",
+   "stem": "n = 150\n\nQuantity A: The number of positive divisors of n that are even\nQuantity B: The number of positive divisors of n that are odd",
+   "correct_answer": "C",
+   "explanation": "150 = 2 × 3 × 5^2. Odd divisors use no factor of 2: 6. Even divisors use 2 to 2: 1 × 6 = 6. So Quantity A is 6 and Quantity B is 6.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-01:hard_qc_odd_even_divisors (divisors counted by brute force)"
+   },
+   "clone_group": "GRE-QR-01:hard_qc_odd_even_divisors",
+   "options": [
+    "A) Quantity A is greater.",
+    "B) Quantity B is greater.",
+    "C) The two quantities are equal.",
+    "D) The relationship cannot be determined from the information given."
+   ],
+   "solution_steps": [
+    "Factor: 150 = 2 × 3 × 5^2.",
+    "Odd divisors: 6.",
+    "Compare 6 with 6."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-01-T007",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-01",
+   "difficulty_initial": 6,
+   "answer_type": "quantitative_comparison",
+   "stem": "n = 1176\n\nQuantity A: The number of positive divisors of n that are even\nQuantity B: The number of positive divisors of n that are odd",
+   "correct_answer": "A",
+   "explanation": "1176 = 2^3 × 3 × 7^2. Odd divisors use no factor of 2: 6. Even divisors use 2 to 2^3: 3 × 6 = 18. So Quantity A is 18 and Quantity B is 6.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-01:hard_qc_odd_even_divisors (divisors counted by brute force)"
+   },
+   "clone_group": "GRE-QR-01:hard_qc_odd_even_divisors",
+   "options": [
+    "A) Quantity A is greater.",
+    "B) Quantity B is greater.",
+    "C) The two quantities are equal.",
+    "D) The relationship cannot be determined from the information given."
+   ],
+   "solution_steps": [
+    "Factor: 1176 = 2^3 × 3 × 7^2.",
+    "Odd divisors: 6.",
+    "Compare 18 with 6."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-01-T008",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-01",
+   "difficulty_initial": 6,
+   "answer_type": "quantitative_comparison",
+   "stem": "n = 600\n\nQuantity A: The number of positive divisors of n that are multiples of 4\nQuantity B: The number of positive divisors of n that are odd",
+   "correct_answer": "A",
+   "explanation": "600 = 2^3 × 3 × 5^2. Odd divisors use no factor of 2: 6. Multiples of 4 use 2^2 up to 2^3: 2 × 6 = 12. So Quantity A is 12 and Quantity B is 6.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-01:hard_qc_odd_even_divisors (divisors counted by brute force)"
+   },
+   "clone_group": "GRE-QR-01:hard_qc_odd_even_divisors",
+   "options": [
+    "A) Quantity A is greater.",
+    "B) Quantity B is greater.",
+    "C) The two quantities are equal.",
+    "D) The relationship cannot be determined from the information given."
+   ],
+   "solution_steps": [
+    "Factor: 600 = 2^3 × 3 × 5^2.",
+    "Odd divisors: 6.",
+    "Compare 12 with 6."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-01-T009",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "How many positive divisors of 1,500 are perfect squares?",
+   "correct_answer": "C",
+   "explanation": "1,500 = 2^2 × 3 × 5^3. For a square divisor, each exponent must be even and at most the exponent in n: 2 has 2 choices (even exponents 0 to 2), 3 has 1 choice (exponent 0), 5 has 2 choices (even exponents 0 to 2). Total 2 × 1 × 2 = 4, counting 1 as a perfect square.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-01:hard_square_divisors (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-01:hard_square_divisors",
+   "options": [
+    "A) 1",
+    "B) 3",
+    "C) 4",
+    "D) 6",
+    "E) 12"
+   ],
+   "solution_steps": [
+    "n = 2^2 × 3 × 5^3.",
+    "Square divisor: every exponent even.",
+    "Choices multiply: 2 × 1 × 2 = 4."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-01-T010",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "How many positive divisors of 2^2 × 3^4 × 5^6 are perfect squares?",
+   "correct_answer": "E",
+   "explanation": "A divisor is a perfect square exactly when every prime exponent in it is even. For a square divisor, each exponent must be even and at most the exponent in n: 2 has 2 choices (even exponents 0 to 2), 3 has 3 choices (even exponents 0 to 4), 5 has 4 choices (even exponents 0 to 6). Total 2 × 3 × 4 = 24, counting 1 as a perfect square.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-01:hard_square_divisors (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-01:hard_square_divisors",
+   "options": [
+    "A) 6",
+    "B) 7",
+    "C) 22",
+    "D) 23",
+    "E) 24"
+   ],
+   "solution_steps": [
+    "n = 2^2 × 3^4 × 5^6.",
+    "Square divisor: every exponent even.",
+    "Choices multiply: 2 × 3 × 4 = 24."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-01-T011",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "How many positive divisors of 3^2 × 5^6 × 7 are perfect squares?",
+   "correct_answer": "E",
+   "explanation": "A divisor is a perfect square exactly when every prime exponent in it is even. For a square divisor, each exponent must be even and at most the exponent in n: 3 has 2 choices (even exponents 0 to 2), 5 has 4 choices (even exponents 0 to 6), 7 has 1 choice (exponent 0). Total 2 × 4 × 1 = 8, counting 1 as a perfect square.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-01:hard_square_divisors (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-01:hard_square_divisors",
+   "options": [
+    "A) 1",
+    "B) 3",
+    "C) 6",
+    "D) 7",
+    "E) 8"
+   ],
+   "solution_steps": [
+    "n = 3^2 × 5^6 × 7.",
+    "Square divisor: every exponent even.",
+    "Choices multiply: 2 × 4 × 1 = 8."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-01-T012",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "How many positive divisors of 2 × 5^2 × 7^6 are perfect squares?",
+   "correct_answer": "B",
+   "explanation": "A divisor is a perfect square exactly when every prime exponent in it is even. For a square divisor, each exponent must be even and at most the exponent in n: 2 has 1 choice (exponent 0), 5 has 2 choices (even exponents 0 to 2), 7 has 4 choices (even exponents 0 to 6). Total 1 × 2 × 4 = 8, counting 1 as a perfect square.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-01:hard_square_divisors (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-01:hard_square_divisors",
+   "options": [
+    "A) 7",
+    "B) 8",
+    "C) 9",
+    "D) 10",
+    "E) 21"
+   ],
+   "solution_steps": [
+    "n = 2 × 5^2 × 7^6.",
+    "Square divisor: every exponent even.",
+    "Choices multiply: 1 × 2 × 4 = 8."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-01-T013",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-01",
+   "difficulty_initial": 6,
+   "answer_type": "multi_select",
+   "stem": "The positive integer n is divisible by both 6 and 14. Which of the following must be a factor of n? Indicate all such integers.",
+   "correct_answer": "B,D,F",
+   "explanation": "n must be a multiple of the least common multiple of 6 and 14, which is 42, and n = 42 itself is possible. So a number must be a factor of n exactly when it is a factor of 42. 4 does not divide 42; 7 divides 42; 12 does not divide 42; 21 divides 42; 28 does not divide 42; 42 divides 42. Note that 6 × 14 = 84 need not divide n.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-01:hard_must_divide_ms (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-01:hard_must_divide_ms",
+   "options": [
+    "A) 4",
+    "B) 7",
+    "C) 12",
+    "D) 21",
+    "E) 28",
+    "F) 42"
+   ],
+   "select_count": "any",
+   "solution_steps": [
+    "lcm(6, 14) = 42.",
+    "n could equal 42.",
+    "Must-factors are the factors of 42."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-01-T014",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-01",
+   "difficulty_initial": 6,
+   "answer_type": "multi_select",
+   "stem": "The positive integer n is divisible by both 12 and 18. Which of the following must be a factor of n? Indicate all such integers.",
+   "correct_answer": "A,B",
+   "explanation": "n must be a multiple of the least common multiple of 12 and 18, which is 36, and n = 36 itself is possible. So a number must be a factor of n exactly when it is a factor of 36. 4 divides 36; 12 divides 36; 54 does not divide 36; 72 does not divide 36; 108 does not divide 36; 216 does not divide 36. Note that 12 × 18 = 216 need not divide n.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-01:hard_must_divide_ms (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-01:hard_must_divide_ms",
+   "options": [
+    "A) 4",
+    "B) 12",
+    "C) 54",
+    "D) 72",
+    "E) 108",
+    "F) 216"
+   ],
+   "select_count": "any",
+   "solution_steps": [
+    "lcm(12, 18) = 36.",
+    "n could equal 36.",
+    "Must-factors are the factors of 36."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-01-T015",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-01",
+   "difficulty_initial": 6,
+   "answer_type": "multi_select",
+   "stem": "The positive integer n is divisible by both 20 and 30. Which of the following must be a factor of n? Indicate all such integers.",
+   "correct_answer": "A,C",
+   "explanation": "n must be a multiple of the least common multiple of 20 and 30, which is 60, and n = 60 itself is possible. So a number must be a factor of n exactly when it is a factor of 60. 12 divides 60; 25 does not divide 60; 30 divides 60; 50 does not divide 60; 75 does not divide 60; 200 does not divide 60. Note that 20 × 30 = 600 need not divide n.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-01:hard_must_divide_ms (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-01:hard_must_divide_ms",
+   "options": [
+    "A) 12",
+    "B) 25",
+    "C) 30",
+    "D) 50",
+    "E) 75",
+    "F) 200"
+   ],
+   "select_count": "any",
+   "solution_steps": [
+    "lcm(20, 30) = 60.",
+    "n could equal 60.",
+    "Must-factors are the factors of 60."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-01-T016",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-01",
+   "difficulty_initial": 6,
+   "answer_type": "multi_select",
+   "stem": "The positive integer n is divisible by both 15 and 18. Which of the following must be a factor of n? Indicate all such integers.",
+   "correct_answer": "A,B",
+   "explanation": "n must be a multiple of the least common multiple of 15 and 18, which is 90, and n = 90 itself is possible. So a number must be a factor of n exactly when it is a factor of 90. 6 divides 90; 18 divides 90; 27 does not divide 90; 54 does not divide 90; 135 does not divide 90; 270 does not divide 90. Note that 15 × 18 = 270 need not divide n.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-01:hard_must_divide_ms (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-01:hard_must_divide_ms",
+   "options": [
+    "A) 6",
+    "B) 18",
+    "C) 27",
+    "D) 54",
+    "E) 135",
+    "F) 270"
+   ],
+   "select_count": "any",
+   "solution_steps": [
+    "lcm(15, 18) = 90.",
+    "n could equal 90.",
+    "Must-factors are the factors of 90."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-02-T001",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A dealer sold two used bicycles for $210 each. On one she made a profit of 20 percent of its cost, and on the other she made a loss of 40 percent of its cost. Taken together, what was her gain or loss as a percent of the total cost of the two bicycles?",
+   "correct_answer": "C",
+   "explanation": "Cost of the first: 210 / 1.2 = 175. Cost of the second: 210 / 0.6 = 350. Total cost 525, total revenue 420, so the result is (420 - 525) / 525 = a loss of 20%. The percents cannot simply be combined because they are taken on different costs.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-02:hard_two_sale_profit (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-02:hard_two_sale_profit",
+   "options": [
+    "A) A loss of 24%",
+    "B) A loss of 22%",
+    "C) A loss of 20%",
+    "D) A loss of 10%",
+    "E) A loss of 8%"
+   ],
+   "solution_steps": [
+    "Costs: 175 and 350.",
+    "Revenue 420.",
+    "A loss of 20%."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-02-T002",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A dealer sold two used bicycles for $1,260 each. On one she made a profit of 40 percent of its cost, and on the other she made a loss of 40 percent of its cost. Taken together, what was her gain or loss as a percent of the total cost of the two bicycles?",
+   "correct_answer": "B",
+   "explanation": "Cost of the first: 1260 / 1.4 = 900. Cost of the second: 1260 / 0.6 = 2100. Total cost 3000, total revenue 2520, so the result is (2520 - 3000) / 3000 = a loss of 16%. The percents cannot simply be combined because they are taken on different costs.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-02:hard_two_sale_profit (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-02:hard_two_sale_profit",
+   "options": [
+    "A) A loss of 17%",
+    "B) A loss of 16%",
+    "C) A loss of 15%",
+    "D) No gain or loss",
+    "E) A gain of 16%"
+   ],
+   "solution_steps": [
+    "Costs: 900 and 2100.",
+    "Revenue 2520.",
+    "A loss of 16%."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-02-T003",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A dealer sold two used bicycles for $946 each. On one she made a profit of 100 percent of its cost, and on the other she made a loss of 50 percent of its cost. Taken together, what was her gain or loss as a percent of the total cost of the two bicycles?",
+   "correct_answer": "E",
+   "explanation": "Cost of the first: 946 / 2 = 473. Cost of the second: 946 / 0.5 = 1892. Total cost 2365, total revenue 1892, so the result is (1892 - 2365) / 2365 = a loss of 20%. The percents cannot simply be combined because they are taken on different costs.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-02:hard_two_sale_profit (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-02:hard_two_sale_profit",
+   "options": [
+    "A) A loss of 50%",
+    "B) A loss of 26%",
+    "C) A loss of 24%",
+    "D) A loss of 22%",
+    "E) A loss of 20%"
+   ],
+   "solution_steps": [
+    "Costs: 473 and 1892.",
+    "Revenue 1892.",
+    "A loss of 20%."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-02-T004",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A dealer sold two used bicycles for $1,110 each. On one she made a profit of 25 percent of its cost, and on the other she made a loss of 25 percent of its cost. Taken together, what was her gain or loss as a percent of the total cost of the two bicycles?",
+   "correct_answer": "E",
+   "explanation": "Cost of the first: 1110 / 1.25 = 888. Cost of the second: 1110 / 0.75 = 1480. Total cost 2368, total revenue 2220, so the result is (2220 - 2368) / 2368 = a loss of 6.25%. The percents cannot simply be combined because they are taken on different costs.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-02:hard_two_sale_profit (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-02:hard_two_sale_profit",
+   "options": [
+    "A) A loss of 7.25%",
+    "B) A loss of 7%",
+    "C) A loss of 6.75%",
+    "D) A loss of 6.5%",
+    "E) A loss of 6.25%"
+   ],
+   "solution_steps": [
+    "Costs: 888 and 1480.",
+    "Revenue 2220.",
+    "A loss of 6.25%."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-02-T005",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-02",
+   "difficulty_initial": 7,
+   "answer_type": "numeric_entry",
+   "stem": "A tank holds a mixture of juice concentrate and water in the ratio 3 : 5 by volume. 35 litres of the mixture are drained off and replaced with 35 litres of water, after which the ratio of concentrate to water is 9 : 29. How many litres does the tank hold?",
+   "correct_answer": "95",
+   "explanation": "Let the tank hold T litres. Draining 35 litres of mixture leaves 3/8 of the remaining T - 35 litres as concentrate, and adding water does not change that amount. Concentrate 3(T - 35)/8, water T - 3(T - 35)/8. Setting the ratio to 9 : 29 gives T(87 - 45) = 3990, so T = 95. Treating the drained liquid as pure concentrate is the usual mistake.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-02:hard_replace_mixture_ratio (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-02:hard_replace_mixture_ratio",
+   "accepted_answers": [
+    "95",
+    "95.0"
+   ],
+   "solution_steps": [
+    "Concentrate left: 3(T - 35)/8.",
+    "Ratio 9 : 29 with water T minus that.",
+    "T = 95."
+   ],
+   "estimated_time_seconds": 165,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-02-T006",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-02",
+   "difficulty_initial": 7,
+   "answer_type": "numeric_entry",
+   "stem": "A tank holds a mixture of juice concentrate and water in the ratio 5 : 1 by volume. 30 litres of the mixture are drained off and replaced with 30 litres of water, after which the ratio of concentrate to water is 25 : 23. How many litres does the tank hold?",
+   "correct_answer": "80",
+   "explanation": "Let the tank hold T litres. Draining 30 litres of mixture leaves 5/6 of the remaining T - 30 litres as concentrate, and adding water does not change that amount. Concentrate 5(T - 30)/6, water T - 5(T - 30)/6. Setting the ratio to 25 : 23 gives T(115 - 25) = 7200, so T = 80. Treating the drained liquid as pure concentrate is the usual mistake.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-02:hard_replace_mixture_ratio (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-02:hard_replace_mixture_ratio",
+   "accepted_answers": [
+    "80",
+    "80.0"
+   ],
+   "solution_steps": [
+    "Concentrate left: 5(T - 30)/6.",
+    "Ratio 25 : 23 with water T minus that.",
+    "T = 80."
+   ],
+   "estimated_time_seconds": 165,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-02-T007",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-02",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "A tank holds a mixture of juice concentrate and water in the ratio 4 : 3 by volume. 10 litres of the mixture are drained off and replaced with 10 litres of water, after which the ratio of concentrate to water is 11 : 10. How many litres does the tank hold?",
+   "correct_answer": "A",
+   "explanation": "Let the tank hold T litres. Draining 10 litres of mixture leaves 4/7 of the remaining T - 10 litres as concentrate, and adding water does not change that amount. Concentrate 4(T - 10)/7, water T - 4(T - 10)/7. Setting the ratio to 11 : 10 gives T(40 - 33) = 840, so T = 120. Treating the drained liquid as pure concentrate is the usual mistake.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-02:hard_replace_mixture_ratio (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-02:hard_replace_mixture_ratio",
+   "options": [
+    "A) 120",
+    "B) 130",
+    "C) 132",
+    "D) 144",
+    "E) 210"
+   ],
+   "solution_steps": [
+    "Concentrate left: 4(T - 10)/7.",
+    "Ratio 11 : 10 with water T minus that.",
+    "T = 120."
+   ],
+   "estimated_time_seconds": 165,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-02-T008",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-02",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "A tank holds a mixture of juice concentrate and water in the ratio 5 : 2 by volume. 10 litres of the mixture are drained off and replaced with 10 litres of water, after which the ratio of concentrate to water is 15 : 13. How many litres does the tank hold?",
+   "correct_answer": "B",
+   "explanation": "Let the tank hold T litres. Draining 10 litres of mixture leaves 5/7 of the remaining T - 10 litres as concentrate, and adding water does not change that amount. Concentrate 5(T - 10)/7, water T - 5(T - 10)/7. Setting the ratio to 15 : 13 gives T(65 - 30) = 1400, so T = 40. Treating the drained liquid as pure concentrate is the usual mistake.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-02:hard_replace_mixture_ratio (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-02:hard_replace_mixture_ratio",
+   "options": [
+    "A) 30",
+    "B) 40",
+    "C) 50",
+    "D) 56",
+    "E) 280"
+   ],
+   "solution_steps": [
+    "Concentrate left: 5(T - 10)/7.",
+    "Ratio 15 : 13 with water T minus that.",
+    "T = 40."
+   ],
+   "estimated_time_seconds": 165,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-02-T009",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-02",
+   "difficulty_initial": 6,
+   "answer_type": "numeric_entry",
+   "stem": "At a conference, 55 percent of the attendees were students. After 455 students left and no one else left, students made up 16 percent of the remaining attendees. How many attendees were there before the students left?",
+   "correct_answer": "980",
+   "explanation": "Let N be the original number. Students: 55N/100 - 455 = (16/100)(N - 455). Multiply by 100: 55N - 45500 = 16N - 7280, so 39N = 38220 and N = 980.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-02:hard_leave_percent (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-02:hard_leave_percent",
+   "accepted_answers": [
+    "980",
+    "980.0"
+   ],
+   "solution_steps": [
+    "55N/100 - 455 = 16(N - 455)/100.",
+    "39N = 38220.",
+    "N = 980."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-02-T010",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-02",
+   "difficulty_initial": 6,
+   "answer_type": "numeric_entry",
+   "stem": "At a conference, 70 percent of the attendees were students. After 435 students left and no one else left, students made up 52 percent of the remaining attendees. How many attendees were there before the students left?",
+   "correct_answer": "1160",
+   "explanation": "Let N be the original number. Students: 70N/100 - 435 = (52/100)(N - 435). Multiply by 100: 70N - 43500 = 52N - 22620, so 18N = 20880 and N = 1160.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-02:hard_leave_percent (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-02:hard_leave_percent",
+   "accepted_answers": [
+    "1160",
+    "1160.0"
+   ],
+   "solution_steps": [
+    "70N/100 - 435 = 52(N - 435)/100.",
+    "18N = 20880.",
+    "N = 1160."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-02-T011",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "At a conference, 55 percent of the attendees were students. After 330 students left and no one else left, students made up 10 percent of the remaining attendees. How many attendees were there before the students left?",
+   "correct_answer": "D",
+   "explanation": "Let N be the original number. Students: 55N/100 - 330 = (10/100)(N - 330). Multiply by 100: 55N - 33000 = 10N - 3300, so 45N = 29700 and N = 660.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-02:hard_leave_percent (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-02:hard_leave_percent",
+   "options": [
+    "A) 330",
+    "B) 594",
+    "C) 600",
+    "D) 660",
+    "E) 2200/3"
+   ],
+   "solution_steps": [
+    "55N/100 - 330 = 10(N - 330)/100.",
+    "45N = 29700.",
+    "N = 660."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-02-T012",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "At a conference, 65 percent of the attendees were students. After 180 students left and no one else left, students made up 20 percent of the remaining attendees. How many attendees were there before the students left?",
+   "correct_answer": "A",
+   "explanation": "Let N be the original number. Students: 65N/100 - 180 = (20/100)(N - 180). Multiply by 100: 65N - 18000 = 20N - 3600, so 45N = 14400 and N = 320.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-02:hard_leave_percent (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-02:hard_leave_percent",
+   "options": [
+    "A) 320",
+    "B) 352",
+    "C) 384",
+    "D) 400",
+    "E) 416"
+   ],
+   "solution_steps": [
+    "65N/100 - 180 = 20(N - 180)/100.",
+    "45N = 14400.",
+    "N = 320."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-02-T013",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The price of a ticket to a regional theatre rose by 60 percent, and the theatre's total ticket revenue rose by 50 percent. Which of the following describes the change in the number of tickets sold?",
+   "correct_answer": "C",
+   "explanation": "Revenue = price × number sold, so the number sold changed by the factor 1.5 / 1.6 = 0.9375. That is a decrease of 6.25%. Subtracting 60 from 50 ignores that the factors multiply.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-02:hard_price_revenue (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-02:hard_price_revenue",
+   "options": [
+    "A) A decrease of 10%",
+    "B) A decrease of 6.5%",
+    "C) A decrease of 6.25%",
+    "D) A decrease of 5%",
+    "E) An increase of 10%"
+   ],
+   "solution_steps": [
+    "Factor for revenue 1.5, for price 1.6.",
+    "Quantity factor 0.9375.",
+    "A decrease of 6.25%."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-02-T014",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The price of a ticket to a regional theatre rose by 75 percent, and the theatre's total ticket revenue rose by 26 percent. Which of the following describes the change in the number of tickets sold?",
+   "correct_answer": "D",
+   "explanation": "Revenue = price × number sold, so the number sold changed by the factor 1.26 / 1.75 = 0.72. That is a decrease of 28%. Subtracting 75 from 26 ignores that the factors multiply.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-02:hard_price_revenue (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-02:hard_price_revenue",
+   "options": [
+    "A) A decrease of 49%",
+    "B) A decrease of 32%",
+    "C) A decrease of 30%",
+    "D) A decrease of 28%",
+    "E) A decrease of 24.5%"
+   ],
+   "solution_steps": [
+    "Factor for revenue 1.26, for price 1.75.",
+    "Quantity factor 0.72.",
+    "A decrease of 28%."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-02-T015",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The price of a ticket to a regional theatre rose by 75 percent, and the theatre's total ticket revenue rose by 12 percent. Which of the following describes the change in the number of tickets sold?",
+   "correct_answer": "A",
+   "explanation": "Revenue = price × number sold, so the number sold changed by the factor 1.12 / 1.75 = 0.64. That is a decrease of 36%. Subtracting 75 from 12 ignores that the factors multiply.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-02:hard_price_revenue (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-02:hard_price_revenue",
+   "options": [
+    "A) A decrease of 36%",
+    "B) A decrease of 33%",
+    "C) A decrease of 31.5%",
+    "D) An increase of 63%",
+    "E) An increase of 87%"
+   ],
+   "solution_steps": [
+    "Factor for revenue 1.12, for price 1.75.",
+    "Quantity factor 0.64.",
+    "A decrease of 36%."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-02-T016",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The price of a ticket to a regional theatre rose by 20 percent, and the theatre's total ticket revenue fell by 28 percent. Which of the following describes the change in the number of tickets sold?",
+   "correct_answer": "B",
+   "explanation": "Revenue = price × number sold, so the number sold changed by the factor 0.72 / 1.2 = 0.6. That is a decrease of 40%. Subtracting 20 from -28 ignores that the factors multiply.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-02:hard_price_revenue (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-02:hard_price_revenue",
+   "options": [
+    "A) A decrease of 48%",
+    "B) A decrease of 40%",
+    "C) A decrease of 24%",
+    "D) A decrease of 8%",
+    "E) An increase of 48%"
+   ],
+   "solution_steps": [
+    "Factor for revenue 0.72, for price 1.2.",
+    "Quantity factor 0.6.",
+    "A decrease of 40%."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-03-T001",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-03",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "If x + y = 4 and xy = -21, what is the value of x^4 + y^4?",
+   "correct_answer": "C",
+   "explanation": "x^2 + y^2 = (x + y)^2 - 2xy = 16 + 42 = 58. Then x^4 + y^4 = (x^2 + y^2)^2 - 2(xy)^2 = 3364 - 882 = 2482.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-03:hard_sum_product_power (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-03:hard_sum_product_power",
+   "options": [
+    "A) 1986",
+    "B) 2234",
+    "C) 2482",
+    "D) 2923",
+    "E) 3364"
+   ],
+   "solution_steps": [
+    "Use the identity for (x + y)^n or (x - y)^n.",
+    "Substitute the known sum or difference and product.",
+    "Value 2482."
+   ],
+   "estimated_time_seconds": 165,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-03-T002",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-03",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "If x + y = 13 and xy = 30, what is the value of x^4 + y^4?",
+   "correct_answer": "D",
+   "explanation": "x^2 + y^2 = (x + y)^2 - 2xy = 169 - 60 = 109. Then x^4 + y^4 = (x^2 + y^2)^2 - 2(xy)^2 = 11881 - 1800 = 10081.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-03:hard_sum_product_power (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-03:hard_sum_product_power",
+   "options": [
+    "A) 7057",
+    "B) 8065",
+    "C) 9073",
+    "D) 10081",
+    "E) 10981"
+   ],
+   "solution_steps": [
+    "Use the identity for (x + y)^n or (x - y)^n.",
+    "Substitute the known sum or difference and product.",
+    "Value 10081."
+   ],
+   "estimated_time_seconds": 165,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-03-T003",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-03",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "If x + y = 8 and xy = 7, what is the value of x^4 + y^4?",
+   "correct_answer": "C",
+   "explanation": "x^2 + y^2 = (x + y)^2 - 2xy = 64 - 14 = 50. Then x^4 + y^4 = (x^2 + y^2)^2 - 2(xy)^2 = 2500 - 98 = 2402.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-03:hard_sum_product_power (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-03:hard_sum_product_power",
+   "options": [
+    "A) 1922",
+    "B) 2162",
+    "C) 2402",
+    "D) 2451",
+    "E) 2486"
+   ],
+   "solution_steps": [
+    "Use the identity for (x + y)^n or (x - y)^n.",
+    "Substitute the known sum or difference and product.",
+    "Value 2402."
+   ],
+   "estimated_time_seconds": 165,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-03-T004",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "If x + y = 13 and xy = 36, what is the value of x^3 + y^3?",
+   "correct_answer": "C",
+   "explanation": "(x + y)^3 = x^3 + y^3 + 3xy(x + y), so x^3 + y^3 = 13^3 - 3(36)(13) = 2197 - 1404 = 793.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-03:hard_sum_product_power (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-03:hard_sum_product_power",
+   "options": [
+    "A) 635",
+    "B) 714",
+    "C) 793",
+    "D) 1729",
+    "E) 2089"
+   ],
+   "solution_steps": [
+    "Use the identity for (x + y)^n or (x - y)^n.",
+    "Substitute the known sum or difference and product.",
+    "Value 793."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-03-T005",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-03",
+   "difficulty_initial": 6,
+   "answer_type": "quantitative_comparison",
+   "stem": "|x + 5| < 6 and |y - 3| < 4\n\nQuantity A: x + y\nQuantity B: 7",
+   "correct_answer": "D",
+   "explanation": "-11 < x < 1 and -1 < y < 7. x + y ranges between the sums of the endpoints, so -12 < x + y < 8. The widths add (6 + 4), they never subtract. Compared with 7, the answer is D.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-03:hard_qc_abs_bounds (checked on a 31 × 31 grid of allowed values)"
+   },
+   "clone_group": "GRE-QR-03:hard_qc_abs_bounds",
+   "options": [
+    "A) Quantity A is greater.",
+    "B) Quantity B is greater.",
+    "C) The two quantities are equal.",
+    "D) The relationship cannot be determined from the information given."
+   ],
+   "solution_steps": [
+    "-11 < x < 1; -1 < y < 7.",
+    "-12 < x + y < 8.",
+    "Compare with 7."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-03-T006",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-03",
+   "difficulty_initial": 6,
+   "answer_type": "quantitative_comparison",
+   "stem": "|x - 4| < 6 and |y + 2| < 4\n\nQuantity A: x - y\nQuantity B: 13",
+   "correct_answer": "D",
+   "explanation": "-2 < x < 10 and -6 < y < 2. x - y is largest when x is near 10 and y near -6, and smallest when x is near -2 and y near 2, so -4 < x - y < 16. The widths add (6 + 4), they never subtract. Compared with 13, the answer is D.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-03:hard_qc_abs_bounds (checked on a 31 × 31 grid of allowed values)"
+   },
+   "clone_group": "GRE-QR-03:hard_qc_abs_bounds",
+   "options": [
+    "A) Quantity A is greater.",
+    "B) Quantity B is greater.",
+    "C) The two quantities are equal.",
+    "D) The relationship cannot be determined from the information given."
+   ],
+   "solution_steps": [
+    "-2 < x < 10; -6 < y < 2.",
+    "-4 < x - y < 16.",
+    "Compare with 13."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-03-T007",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-03",
+   "difficulty_initial": 6,
+   "answer_type": "quantitative_comparison",
+   "stem": "|x - 6| < 5 and |y - 7| < 3\n\nQuantity A: x + y\nQuantity B: 16",
+   "correct_answer": "D",
+   "explanation": "1 < x < 11 and 4 < y < 10. x + y ranges between the sums of the endpoints, so 5 < x + y < 21. The widths add (5 + 3), they never subtract. Compared with 16, the answer is D.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-03:hard_qc_abs_bounds (checked on a 31 × 31 grid of allowed values)"
+   },
+   "clone_group": "GRE-QR-03:hard_qc_abs_bounds",
+   "options": [
+    "A) Quantity A is greater.",
+    "B) Quantity B is greater.",
+    "C) The two quantities are equal.",
+    "D) The relationship cannot be determined from the information given."
+   ],
+   "solution_steps": [
+    "1 < x < 11; 4 < y < 10.",
+    "5 < x + y < 21.",
+    "Compare with 16."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-03-T008",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-03",
+   "difficulty_initial": 6,
+   "answer_type": "quantitative_comparison",
+   "stem": "|x + 2| < 7 and |y - 4| < 2\n\nQuantity A: x - y\nQuantity B: 4",
+   "correct_answer": "B",
+   "explanation": "-9 < x < 5 and 2 < y < 6. x - y is largest when x is near 5 and y near 2, and smallest when x is near -9 and y near 6, so -15 < x - y < 3. The widths add (7 + 2), they never subtract. Compared with 4, the answer is that Quantity B is greater.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-03:hard_qc_abs_bounds (checked on a 31 × 31 grid of allowed values)"
+   },
+   "clone_group": "GRE-QR-03:hard_qc_abs_bounds",
+   "options": [
+    "A) Quantity A is greater.",
+    "B) Quantity B is greater.",
+    "C) The two quantities are equal.",
+    "D) The relationship cannot be determined from the information given."
+   ],
+   "solution_steps": [
+    "-9 < x < 5; 2 < y < 6.",
+    "-15 < x - y < 3.",
+    "Compare with 4."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-03-T009",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-03",
+   "difficulty_initial": 6,
+   "answer_type": "numeric_entry",
+   "stem": "How many ordered pairs (x, y) of positive integers satisfy 7x + 11y = 175?",
+   "correct_answer": "2",
+   "explanation": "Find one solution, then step x by 11 and y by 7. The positive solutions are (3, 14), (14, 7): 2 pairs. A value of 0 for x or y is not positive.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-03:hard_positive_solutions (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-03:hard_positive_solutions",
+   "accepted_answers": [
+    "2",
+    "2.0"
+   ],
+   "solution_steps": [
+    "One solution: (3, 14).",
+    "Others differ by (11, -7).",
+    "Count 2."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-03-T010",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-03",
+   "difficulty_initial": 6,
+   "answer_type": "numeric_entry",
+   "stem": "How many ordered pairs (x, y) of positive integers satisfy 5x + 8y = 200?",
+   "correct_answer": "4",
+   "explanation": "Find one solution, then step x by 8 and y by 5. The positive solutions are (8, 20), (16, 15), (24, 10), (32, 5): 4 pairs. A value of 0 for x or y is not positive.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-03:hard_positive_solutions (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-03:hard_positive_solutions",
+   "accepted_answers": [
+    "4",
+    "4.0"
+   ],
+   "solution_steps": [
+    "One solution: (8, 20).",
+    "Others differ by (8, -5).",
+    "Count 4."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-03-T011",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "How many ordered pairs (x, y) of positive integers satisfy 5x + 12y = 315?",
+   "correct_answer": "A",
+   "explanation": "Find one solution, then step x by 12 and y by 5. The positive solutions are (3, 25), (15, 20), (27, 15), (39, 10), (51, 5): 5 pairs. A value of 0 for x or y is not positive.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-03:hard_positive_solutions (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-03:hard_positive_solutions",
+   "options": [
+    "A) 5",
+    "B) 6",
+    "C) 7",
+    "D) 8",
+    "E) 9"
+   ],
+   "solution_steps": [
+    "One solution: (3, 25).",
+    "Others differ by (12, -5).",
+    "Count 5."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-03-T012",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "How many ordered pairs (x, y) of positive integers satisfy 6x + 7y = 330?",
+   "correct_answer": "D",
+   "explanation": "Find one solution, then step x by 7 and y by 6. The positive solutions are (6, 42), (13, 36), (20, 30), (27, 24), (34, 18), (41, 12), (48, 6): 7 pairs. A value of 0 for x or y is not positive.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-03:hard_positive_solutions (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-03:hard_positive_solutions",
+   "options": [
+    "A) 4",
+    "B) 5",
+    "C) 6",
+    "D) 7",
+    "E) 8"
+   ],
+   "solution_steps": [
+    "One solution: (6, 42).",
+    "Others differ by (7, -6).",
+    "Count 7."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-04-T001",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "If 2^x = 7 and 4^y = 25, what is the value of 8^(x + y)?",
+   "correct_answer": "A",
+   "explanation": "4^y = 2^(2y) = 25, so 2^y = 5. Then 8^(x + y) = (2^x)^3 × (2^y)^3 = 7^3 × 5^3 = 42875. Using 25 for 2^y is the trap.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-04:hard_exp_change_base (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-04:hard_exp_change_base",
+   "options": [
+    "A) 42875",
+    "B) 47162",
+    "C) 51449",
+    "D) 55736",
+    "E) 5359375"
+   ],
+   "solution_steps": [
+    "4^y = 2^(2y).",
+    "Rewrite the target as a product or quotient of powers.",
+    "Value 42875."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-04-T002",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "If 3^x = 5 and 9^y = 4, what is the value of 3^(3x - 2y)?",
+   "correct_answer": "D",
+   "explanation": "3^(2y) = (9)^y = 4. Then 3^(3x - 2y) = (3^x)^3 / 3^(2y) = 125/4. Subtracting exponents means dividing powers, not subtracting them.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-04:hard_exp_change_base (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-04:hard_exp_change_base",
+   "options": [
+    "A) 125/16",
+    "B) 11",
+    "C) 125/8",
+    "D) 125/4",
+    "E) 125/2"
+   ],
+   "solution_steps": [
+    "9^y = 3^(2y).",
+    "Rewrite the target as a product or quotient of powers.",
+    "Value 125/4."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-04-T003",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "If 2^x = 7 and 4^y = 9, what is the value of 2^(3x - 2y)?",
+   "correct_answer": "E",
+   "explanation": "2^(2y) = (4)^y = 9. Then 2^(3x - 2y) = (2^x)^3 / 2^(2y) = 343/9. Subtracting exponents means dividing powers, not subtracting them.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-04:hard_exp_change_base (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-04:hard_exp_change_base",
+   "options": [
+    "A) 343/81",
+    "B) 15",
+    "C) 343/18",
+    "D) 38",
+    "E) 343/9"
+   ],
+   "solution_steps": [
+    "4^y = 2^(2y).",
+    "Rewrite the target as a product or quotient of powers.",
+    "Value 343/9."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-04-T004",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "If 2^x = 6 and 4^y = 25, what is the value of 8^(x + y)?",
+   "correct_answer": "A",
+   "explanation": "4^y = 2^(2y) = 25, so 2^y = 5. Then 8^(x + y) = (2^x)^3 × (2^y)^3 = 6^3 × 5^3 = 27000. Using 25 for 2^y is the trap.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-04:hard_exp_change_base (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-04:hard_exp_change_base",
+   "options": [
+    "A) 27000",
+    "B) 29700",
+    "C) 32400",
+    "D) 35100",
+    "E) 3375000"
+   ],
+   "solution_steps": [
+    "4^y = 2^(2y).",
+    "Rewrite the target as a product or quotient of powers.",
+    "Value 27000."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-05-T001",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Geometry",
+   "skill_id": "GRE-QR-05",
+   "difficulty_initial": 6,
+   "answer_type": "numeric_entry",
+   "stem": "An isosceles trapezoid has parallel sides of lengths 16 and 28 and a perimeter of 64. What is the area of the trapezoid?",
+   "correct_answer": "176",
+   "explanation": "The two equal legs total 64 - 16 - 28 = 20, so each leg is 10. Dropping heights from the shorter base leaves 12/2 = 6 on each side, so the height is √(10^2 - 6^2) = 8. Area = (1/2)(16 + 28)(8) = 176.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-05:hard_trapezoid_perimeter (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-05:hard_trapezoid_perimeter",
+   "accepted_answers": [
+    "176",
+    "176.0"
+   ],
+   "solution_steps": [
+    "Leg = 10.",
+    "Offset 6, height 8.",
+    "Area 176."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-05-T002",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Geometry",
+   "skill_id": "GRE-QR-05",
+   "difficulty_initial": 6,
+   "answer_type": "numeric_entry",
+   "stem": "An isosceles trapezoid has parallel sides of lengths 8 and 18 and a perimeter of 52. What is the area of the trapezoid?",
+   "correct_answer": "156",
+   "explanation": "The two equal legs total 52 - 8 - 18 = 26, so each leg is 13. Dropping heights from the shorter base leaves 10/2 = 5 on each side, so the height is √(13^2 - 5^2) = 12. Area = (1/2)(8 + 18)(12) = 156.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-05:hard_trapezoid_perimeter (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-05:hard_trapezoid_perimeter",
+   "accepted_answers": [
+    "156",
+    "156.0"
+   ],
+   "solution_steps": [
+    "Leg = 13.",
+    "Offset 5, height 12.",
+    "Area 156."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-05-T003",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Geometry",
+   "skill_id": "GRE-QR-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "An isosceles trapezoid has parallel sides of lengths 7 and 19 and a perimeter of 46. What is the area of the trapezoid?",
+   "correct_answer": "C",
+   "explanation": "The two equal legs total 46 - 7 - 19 = 20, so each leg is 10. Dropping heights from the shorter base leaves 12/2 = 6 on each side, so the height is √(10^2 - 6^2) = 8. Area = (1/2)(7 + 19)(8) = 104.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-05:hard_trapezoid_perimeter (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-05:hard_trapezoid_perimeter",
+   "options": [
+    "A) 56",
+    "B) 94",
+    "C) 104",
+    "D) 130",
+    "E) 152"
+   ],
+   "solution_steps": [
+    "Leg = 10.",
+    "Offset 6, height 8.",
+    "Area 104."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-05-T004",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Geometry",
+   "skill_id": "GRE-QR-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "An isosceles trapezoid has parallel sides of lengths 19 and 43 and a perimeter of 88. What is the area of the trapezoid?",
+   "correct_answer": "C",
+   "explanation": "The two equal legs total 88 - 19 - 43 = 26, so each leg is 13. Dropping heights from the shorter base leaves 24/2 = 12 on each side, so the height is √(13^2 - 12^2) = 5. Area = (1/2)(19 + 43)(5) = 155.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-05:hard_trapezoid_perimeter (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-05:hard_trapezoid_perimeter",
+   "options": [
+    "A) 95",
+    "B) 140",
+    "C) 155",
+    "D) 215",
+    "E) 310"
+   ],
+   "solution_steps": [
+    "Leg = 13.",
+    "Offset 12, height 5.",
+    "Area 155."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-05-T005",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Geometry",
+   "skill_id": "GRE-QR-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A right triangle has a hypotenuse of length 50 and one leg of length 14. A circle is drawn inside the triangle tangent to all three sides. What is the area of the circle?",
+   "correct_answer": "A",
+   "explanation": "The other leg is √(50^2 - 14^2) = 48. The area is (1/2)(14)(48) = 336, and it also equals r × s, where s = (14 + 48 + 50)/2 = 56. So r = 6 (for a right triangle r = (a + b - c)/2 as well), and the area is π(6)^2 = 36π.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-05:hard_incircle_area (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-05:hard_incircle_area",
+   "options": [
+    "A) 36π",
+    "B) 39π",
+    "C) 72π",
+    "D) 144π",
+    "E) 625π"
+   ],
+   "solution_steps": [
+    "Other leg 48.",
+    "r = area / semi-perimeter = 6.",
+    "Area 36π."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-05-T006",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Geometry",
+   "skill_id": "GRE-QR-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A right triangle has a hypotenuse of length 15 and one leg of length 9. A circle is drawn inside the triangle tangent to all three sides. What is the area of the circle?",
+   "correct_answer": "E",
+   "explanation": "The other leg is √(15^2 - 9^2) = 12. The area is (1/2)(9)(12) = 54, and it also equals r × s, where s = (9 + 12 + 15)/2 = 18. So r = 3 (for a right triangle r = (a + b - c)/2 as well), and the area is π(3)^2 = 9π.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-05:hard_incircle_area (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-05:hard_incircle_area",
+   "options": [
+    "A) (9/4)π",
+    "B) 3π",
+    "C) 7π",
+    "D) 8π",
+    "E) 9π"
+   ],
+   "solution_steps": [
+    "Other leg 12.",
+    "r = area / semi-perimeter = 3.",
+    "Area 9π."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-05-T007",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Geometry",
+   "skill_id": "GRE-QR-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A right triangle has a hypotenuse of length 87 and one leg of length 60. A circle is drawn inside the triangle tangent to all three sides. What is the area of the circle?",
+   "correct_answer": "C",
+   "explanation": "The other leg is √(87^2 - 60^2) = 63. The area is (1/2)(60)(63) = 1890, and it also equals r × s, where s = (60 + 63 + 87)/2 = 105. So r = 18 (for a right triangle r = (a + b - c)/2 as well), and the area is π(18)^2 = 324π.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-05:hard_incircle_area (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-05:hard_incircle_area",
+   "options": [
+    "A) 18π",
+    "B) 81π",
+    "C) 324π",
+    "D) 648π",
+    "E) 1296π"
+   ],
+   "solution_steps": [
+    "Other leg 63.",
+    "r = area / semi-perimeter = 18.",
+    "Area 324π."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-05-T008",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Geometry",
+   "skill_id": "GRE-QR-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A right triangle has a hypotenuse of length 25 and one leg of length 24. A circle is drawn inside the triangle tangent to all three sides. What is the area of the circle?",
+   "correct_answer": "B",
+   "explanation": "The other leg is √(25^2 - 24^2) = 7. The area is (1/2)(24)(7) = 84, and it also equals r × s, where s = (24 + 7 + 25)/2 = 28. So r = 3 (for a right triangle r = (a + b - c)/2 as well), and the area is π(3)^2 = 9π.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-05:hard_incircle_area (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-05:hard_incircle_area",
+   "options": [
+    "A) 3π",
+    "B) 9π",
+    "C) 18π",
+    "D) 36π",
+    "E) (625/4)π"
+   ],
+   "solution_steps": [
+    "Other leg 7.",
+    "r = area / semi-perimeter = 3.",
+    "Area 9π."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-05-T009",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Geometry",
+   "skill_id": "GRE-QR-05",
+   "difficulty_initial": 6,
+   "answer_type": "numeric_entry",
+   "stem": "A cylindrical jar with an inside diameter of 16 centimetres holds water to a depth of 11 centimetres. 9 solid metal balls, each of radius 2 centimetres, are dropped in and sink completely. By how many centimetres does the water level rise?",
+   "correct_answer": "3/2",
+   "explanation": "The balls displace 9 × (4/3)π(2)^3 = 96π cubic centimetres. The jar's radius is 8, so its cross-section is 64π. Rise = 96π / 64π = 3/2. The depth 11 is more than the ball diameter, so the balls are covered.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-05:hard_spheres_rise (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-05:hard_spheres_rise",
+   "accepted_answers": [
+    "3/2",
+    "1.5"
+   ],
+   "solution_steps": [
+    "Ball volume total 96π.",
+    "Base area 64π.",
+    "Rise 3/2."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-05-T010",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Geometry",
+   "skill_id": "GRE-QR-05",
+   "difficulty_initial": 6,
+   "answer_type": "numeric_entry",
+   "stem": "A cylindrical jar with an inside diameter of 8 centimetres holds water to a depth of 10 centimetres. 6 solid metal balls, each of radius 1 centimetres, are dropped in and sink completely. By how many centimetres does the water level rise?",
+   "correct_answer": "1/2",
+   "explanation": "The balls displace 6 × (4/3)π(1)^3 = 8π cubic centimetres. The jar's radius is 4, so its cross-section is 16π. Rise = 8π / 16π = 1/2. The depth 10 is more than the ball diameter, so the balls are covered.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-05:hard_spheres_rise (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-05:hard_spheres_rise",
+   "accepted_answers": [
+    "1/2",
+    "0.5"
+   ],
+   "solution_steps": [
+    "Ball volume total 8π.",
+    "Base area 16π.",
+    "Rise 1/2."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-05-T011",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Geometry",
+   "skill_id": "GRE-QR-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A cylindrical jar with an inside diameter of 16 centimetres holds water to a depth of 10 centimetres. 4 solid metal balls, each of radius 2 centimetres, are dropped in and sink completely. By how many centimetres does the water level rise?",
+   "correct_answer": "D",
+   "explanation": "The balls displace 4 × (4/3)π(2)^3 = 128/3π cubic centimetres. The jar's radius is 8, so its cross-section is 64π. Rise = 128/3π / 64π = 2/3. The depth 10 is more than the ball diameter, so the balls are covered.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-05:hard_spheres_rise (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-05:hard_spheres_rise",
+   "options": [
+    "A) 1/6",
+    "B) 1/3",
+    "C) 1/2",
+    "D) 2/3",
+    "E) 1"
+   ],
+   "solution_steps": [
+    "Ball volume total 128/3π.",
+    "Base area 64π.",
+    "Rise 2/3."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-05-T012",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Geometry",
+   "skill_id": "GRE-QR-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A cylindrical jar with an inside diameter of 16 centimetres holds water to a depth of 13 centimetres. 2 solid metal balls, each of radius 3 centimetres, are dropped in and sink completely. By how many centimetres does the water level rise?",
+   "correct_answer": "E",
+   "explanation": "The balls displace 2 × (4/3)π(3)^3 = 72π cubic centimetres. The jar's radius is 8, so its cross-section is 64π. Rise = 72π / 64π = 9/8. The depth 13 is more than the ball diameter, so the balls are covered.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-05:hard_spheres_rise (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-05:hard_spheres_rise",
+   "options": [
+    "A) 9/32",
+    "B) 27/32",
+    "C) 7/8",
+    "D) 1",
+    "E) 9/8"
+   ],
+   "solution_steps": [
+    "Ball volume total 72π.",
+    "Base area 64π.",
+    "Rise 9/8."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-05-T013",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Geometry",
+   "skill_id": "GRE-QR-05",
+   "difficulty_initial": 7,
+   "answer_type": "multi_select",
+   "stem": "In a circle of radius 26, two parallel chords have lengths 48 and 20. Which of the following could be the distance between the two chords? Indicate all such distances.",
+   "correct_answer": "B,E",
+   "explanation": "The perpendicular from the centre bisects each chord. The chord of length 48 is √(26^2 - 24^2) = 10 from the centre, and the chord of length 20 is 24 from it. On the same side of the centre the chords are 14 apart; on opposite sides they are 34 apart. Both are possible.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-05:hard_chords_ms (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-05:hard_chords_ms",
+   "options": [
+    "A) 12",
+    "B) 14",
+    "C) 24",
+    "D) 26",
+    "E) 34"
+   ],
+   "select_count": "any",
+   "solution_steps": [
+    "Distances from centre: 10 and 24.",
+    "Same side: 14.",
+    "Opposite sides: 34."
+   ],
+   "estimated_time_seconds": 165,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-05-T014",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Geometry",
+   "skill_id": "GRE-QR-05",
+   "difficulty_initial": 7,
+   "answer_type": "multi_select",
+   "stem": "In a circle of radius 20, two parallel chords have lengths 32 and 24. Which of the following could be the distance between the two chords? Indicate all such distances.",
+   "correct_answer": "A,E",
+   "explanation": "The perpendicular from the centre bisects each chord. The chord of length 32 is √(20^2 - 16^2) = 12 from the centre, and the chord of length 24 is 16 from it. On the same side of the centre the chords are 4 apart; on opposite sides they are 28 apart. Both are possible.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-05:hard_chords_ms (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-05:hard_chords_ms",
+   "options": [
+    "A) 4",
+    "B) 12",
+    "C) 16",
+    "D) 20",
+    "E) 28"
+   ],
+   "select_count": "any",
+   "solution_steps": [
+    "Distances from centre: 12 and 16.",
+    "Same side: 4.",
+    "Opposite sides: 28."
+   ],
+   "estimated_time_seconds": 165,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-05-T015",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Geometry",
+   "skill_id": "GRE-QR-05",
+   "difficulty_initial": 7,
+   "answer_type": "multi_select",
+   "stem": "In a circle of radius 17, two parallel chords have lengths 30 and 16. Which of the following could be the distance between the two chords? Indicate all such distances.",
+   "correct_answer": "A,E",
+   "explanation": "The perpendicular from the centre bisects each chord. The chord of length 30 is √(17^2 - 15^2) = 8 from the centre, and the chord of length 16 is 15 from it. On the same side of the centre the chords are 7 apart; on opposite sides they are 23 apart. Both are possible.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-05:hard_chords_ms (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-05:hard_chords_ms",
+   "options": [
+    "A) 7",
+    "B) 10",
+    "C) 11",
+    "D) 15",
+    "E) 23"
+   ],
+   "select_count": "any",
+   "solution_steps": [
+    "Distances from centre: 8 and 15.",
+    "Same side: 7.",
+    "Opposite sides: 23."
+   ],
+   "estimated_time_seconds": 165,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-05-T016",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Geometry",
+   "skill_id": "GRE-QR-05",
+   "difficulty_initial": 7,
+   "answer_type": "multi_select",
+   "stem": "In a circle of radius 13, two parallel chords have lengths 24 and 10. Which of the following could be the distance between the two chords? Indicate all such distances.",
+   "correct_answer": "B,E",
+   "explanation": "The perpendicular from the centre bisects each chord. The chord of length 24 is √(13^2 - 12^2) = 5 from the centre, and the chord of length 10 is 12 from it. On the same side of the centre the chords are 7 apart; on opposite sides they are 17 apart. Both are possible.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-05:hard_chords_ms (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-05:hard_chords_ms",
+   "options": [
+    "A) 6",
+    "B) 7",
+    "C) 12",
+    "D) 13",
+    "E) 17"
+   ],
+   "select_count": "any",
+   "solution_steps": [
+    "Distances from centre: 5 and 12.",
+    "Same side: 7.",
+    "Opposite sides: 17."
+   ],
+   "estimated_time_seconds": 165,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-06-T001",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-06",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Two fair six-sided dice are rolled. Given that the two dice show different numbers, what is the probability that the sum is exactly 10?",
+   "correct_answer": "E",
+   "explanation": "Of the 36 equally likely ordered outcomes, 30 satisfy the condition. Of those, 2 are favourable (the sum is exactly 10). The probability is 2/30 = 1/15.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-06:hard_dice_conditional (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-06:hard_dice_conditional",
+   "options": [
+    "A) 7/150",
+    "B) 4/75",
+    "C) 1/18",
+    "D) 3/50",
+    "E) 1/15"
+   ],
+   "solution_steps": [
+    "Outcomes meeting the condition: 30.",
+    "Of these, favourable: 2.",
+    "Probability 1/15."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-06-T002",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-06",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Two fair six-sided dice are rolled. Given that the sum of the two numbers is even, what is the probability that the product of the two numbers is a multiple of 4?",
+   "correct_answer": "C",
+   "explanation": "Of the 36 equally likely ordered outcomes, 18 satisfy the condition. Of those, 9 are favourable (the product of the two numbers is a multiple of 4). The probability is 9/18 = 1/2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-06:hard_dice_conditional (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-06:hard_dice_conditional",
+   "options": [
+    "A) 1/4",
+    "B) 5/12",
+    "C) 1/2",
+    "D) 3/4",
+    "E) 1"
+   ],
+   "solution_steps": [
+    "Outcomes meeting the condition: 18.",
+    "Of these, favourable: 9.",
+    "Probability 1/2."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-06-T003",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-06",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Two fair six-sided dice are rolled. Given that the sum of the two numbers is even, what is the probability that the sum is exactly 6?",
+   "correct_answer": "B",
+   "explanation": "Of the 36 equally likely ordered outcomes, 18 satisfy the condition. Of those, 5 are favourable (the sum is exactly 6). The probability is 5/18.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-06:hard_dice_conditional (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-06:hard_dice_conditional",
+   "options": [
+    "A) 5/36",
+    "B) 5/18",
+    "C) 11/36",
+    "D) 1/3",
+    "E) 5/12"
+   ],
+   "solution_steps": [
+    "Outcomes meeting the condition: 18.",
+    "Of these, favourable: 5.",
+    "Probability 5/18."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-06-T004",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-06",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Two fair six-sided dice are rolled. Given that at least one of the dice shows a 3, what is the probability that the sum is at least 5?",
+   "correct_answer": "B",
+   "explanation": "Of the 36 equally likely ordered outcomes, 11 satisfy the condition (11, not 12: the outcome with both dice showing 3 is counted once). Of those, 9 are favourable (the sum is at least 5). The probability is 9/11.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-06:hard_dice_conditional (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-06:hard_dice_conditional",
+   "options": [
+    "A) 3/4",
+    "B) 9/11",
+    "C) 5/6",
+    "D) 10/11",
+    "E) 1"
+   ],
+   "solution_steps": [
+    "Outcomes meeting the condition: 11.",
+    "Of these, favourable: 9.",
+    "Probability 9/11."
+   ],
+   "estimated_time_seconds": 165,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-06-T005",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-06",
+   "difficulty_initial": 6,
+   "answer_type": "numeric_entry",
+   "stem": "2 red, 2 blue and 3 green tiles are placed in a row. Tiles of the same colour are identical. How many different rows are there in which the tiles at the two ends are different colours?",
+   "correct_answer": "160",
+   "explanation": "There are 7!/(2! 2! 3!) = 210 different rows in all. Same colour at both ends: red at both ends: 10; blue at both ends: 10; green at both ends: 30, a total of 50. Different colours at the ends: 210 - 50 = 160.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-06:hard_tiles_ends (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-06:hard_tiles_ends",
+   "accepted_answers": [
+    "160",
+    "160.0"
+   ],
+   "solution_steps": [
+    "All rows: 210.",
+    "Same-colour ends: 50.",
+    "Answer 160."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-06-T006",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-06",
+   "difficulty_initial": 6,
+   "answer_type": "numeric_entry",
+   "stem": "2 red, 4 blue and 1 green tiles are placed in a row. Tiles of the same colour are identical. How many different rows are there in which the tiles at the two ends are the same colour?",
+   "correct_answer": "35",
+   "explanation": "There are 7!/(2! 4! 1!) = 105 different rows in all. Same colour at both ends: red at both ends: 5; blue at both ends: 30, a total of 35. So the answer is 35.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-06:hard_tiles_ends (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-06:hard_tiles_ends",
+   "accepted_answers": [
+    "35",
+    "35.0"
+   ],
+   "solution_steps": [
+    "All rows: 105.",
+    "Same-colour ends: 35.",
+    "Answer 35."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-06-T007",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-06",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "4 red, 3 blue and 1 green tiles are placed in a row. Tiles of the same colour are identical. How many different rows are there in which the tiles at the two ends are different colours?",
+   "correct_answer": "D",
+   "explanation": "There are 8!/(4! 3! 1!) = 280 different rows in all. Same colour at both ends: red at both ends: 60; blue at both ends: 30, a total of 90. Different colours at the ends: 280 - 90 = 190.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-06:hard_tiles_ends (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-06:hard_tiles_ends",
+   "options": [
+    "A) 90",
+    "B) 152",
+    "C) 171",
+    "D) 190",
+    "E) 191"
+   ],
+   "solution_steps": [
+    "All rows: 280.",
+    "Same-colour ends: 90.",
+    "Answer 190."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-06-T008",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-06",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "3 red, 3 blue and 2 green tiles are placed in a row. Tiles of the same colour are identical. How many different rows are there in which the tiles at the two ends are different colours?",
+   "correct_answer": "C",
+   "explanation": "There are 8!/(3! 3! 2!) = 560 different rows in all. Same colour at both ends: red at both ends: 60; blue at both ends: 60; green at both ends: 20, a total of 140. Different colours at the ends: 560 - 140 = 420.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-06:hard_tiles_ends (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-06:hard_tiles_ends",
+   "options": [
+    "A) 140",
+    "B) 378",
+    "C) 420",
+    "D) 421",
+    "E) 560"
+   ],
+   "solution_steps": [
+    "All rows: 560.",
+    "Same-colour ends: 140.",
+    "Answer 420."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-06-T009",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-06",
+   "difficulty_initial": 6,
+   "answer_type": "quantitative_comparison",
+   "stem": "A bag holds 8 red and 3 blue marbles. Two marbles are drawn at random.\n\nQuantity A: The probability that the marbles are different colours if the first is not replaced\nQuantity B: The probability that the marbles are different colours if the first is replaced before the second draw",
+   "correct_answer": "A",
+   "explanation": "With replacement, same colour: (8^2 + 3^2)/11^2 = 73/121. Without replacement: (8×7 + 3×2)/(11×10) = 31/55. So Quantity A is 24/55 and Quantity B is 48/121.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-06:hard_qc_replacement (exact fractions)"
+   },
+   "clone_group": "GRE-QR-06:hard_qc_replacement",
+   "options": [
+    "A) Quantity A is greater.",
+    "B) Quantity B is greater.",
+    "C) The two quantities are equal.",
+    "D) The relationship cannot be determined from the information given."
+   ],
+   "solution_steps": [
+    "With replacement same colour 73/121.",
+    "Without replacement same colour 31/55.",
+    "Compare 24/55 and 48/121."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-06-T010",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-06",
+   "difficulty_initial": 6,
+   "answer_type": "quantitative_comparison",
+   "stem": "A bag holds 10 red and 6 blue marbles. Two marbles are drawn at random without replacement.\n\nQuantity A: The probability that the two marbles are different colours\nQuantity B: 1/2",
+   "correct_answer": "C",
+   "explanation": "With replacement, same colour: (10^2 + 6^2)/16^2 = 17/32. Without replacement: (10×9 + 6×5)/(16×15) = 1/2. So Quantity A is 1/2 and Quantity B is 1/2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-06:hard_qc_replacement (exact fractions)"
+   },
+   "clone_group": "GRE-QR-06:hard_qc_replacement",
+   "options": [
+    "A) Quantity A is greater.",
+    "B) Quantity B is greater.",
+    "C) The two quantities are equal.",
+    "D) The relationship cannot be determined from the information given."
+   ],
+   "solution_steps": [
+    "With replacement same colour 17/32.",
+    "Without replacement same colour 1/2.",
+    "Compare 1/2 and 1/2."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-06-T011",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-06",
+   "difficulty_initial": 6,
+   "answer_type": "quantitative_comparison",
+   "stem": "A bag holds 15 red and 10 blue marbles. Two marbles are drawn at random without replacement.\n\nQuantity A: The probability that the two marbles are different colours\nQuantity B: 1/2",
+   "correct_answer": "C",
+   "explanation": "With replacement, same colour: (15^2 + 10^2)/25^2 = 13/25. Without replacement: (15×14 + 10×9)/(25×24) = 1/2. So Quantity A is 1/2 and Quantity B is 1/2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-06:hard_qc_replacement (exact fractions)"
+   },
+   "clone_group": "GRE-QR-06:hard_qc_replacement",
+   "options": [
+    "A) Quantity A is greater.",
+    "B) Quantity B is greater.",
+    "C) The two quantities are equal.",
+    "D) The relationship cannot be determined from the information given."
+   ],
+   "solution_steps": [
+    "With replacement same colour 13/25.",
+    "Without replacement same colour 1/2.",
+    "Compare 1/2 and 1/2."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-06-T012",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-06",
+   "difficulty_initial": 6,
+   "answer_type": "quantitative_comparison",
+   "stem": "A bag holds 4 red and 4 blue marbles. Two marbles are drawn at random.\n\nQuantity A: The probability that the marbles are different colours if the first is not replaced\nQuantity B: The probability that the marbles are different colours if the first is replaced before the second draw",
+   "correct_answer": "A",
+   "explanation": "With replacement, same colour: (4^2 + 4^2)/8^2 = 1/2. Without replacement: (4×3 + 4×3)/(8×7) = 3/7. So Quantity A is 4/7 and Quantity B is 1/2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-06:hard_qc_replacement (exact fractions)"
+   },
+   "clone_group": "GRE-QR-06:hard_qc_replacement",
+   "options": [
+    "A) Quantity A is greater.",
+    "B) Quantity B is greater.",
+    "C) The two quantities are equal.",
+    "D) The relationship cannot be determined from the information given."
+   ],
+   "solution_steps": [
+    "With replacement same colour 1/2.",
+    "Without replacement same colour 3/7.",
+    "Compare 4/7 and 1/2."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-07-T001",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-07",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "If 1/(2 + 1/(3 + 1/x)) = 7/16, what is the value of x?",
+   "correct_answer": "A",
+   "explanation": "Take reciprocals one layer at a time. 2 + 1/(3 + 1/x) = 16/7, so 1/(3 + 1/x) = 2/7 and 3 + 1/x = 7/2. Then 1/x = 1/2 and x = 2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-07:hard_contfrac_solve (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-07:hard_contfrac_solve",
+   "options": [
+    "A) 2",
+    "B) 3",
+    "C) 7/2",
+    "D) 4",
+    "E) 5"
+   ],
+   "solution_steps": [
+    "2 + 1/(3 + 1/x) = 16/7.",
+    "3 + 1/x = 7/2.",
+    "1/x = 1/2, x = 2."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-07-T002",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-07",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "If 1/(2 + 1/(5 + 1/x)) = 21/46, what is the value of x?",
+   "correct_answer": "B",
+   "explanation": "Take reciprocals one layer at a time. 2 + 1/(5 + 1/x) = 46/21, so 1/(5 + 1/x) = 4/21 and 5 + 1/x = 21/4. Then 1/x = 1/4 and x = 4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-07:hard_contfrac_solve (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-07:hard_contfrac_solve",
+   "options": [
+    "A) 1/4",
+    "B) 4",
+    "C) 5",
+    "D) 21/4",
+    "E) 6"
+   ],
+   "solution_steps": [
+    "2 + 1/(5 + 1/x) = 46/21.",
+    "5 + 1/x = 21/4.",
+    "1/x = 1/4, x = 4."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-07-T003",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-07",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "If 1/(1 + 1/(2 + 1/x)) = 16/23, what is the value of x?",
+   "correct_answer": "C",
+   "explanation": "Take reciprocals one layer at a time. 1 + 1/(2 + 1/x) = 23/16, so 1/(2 + 1/x) = 7/16 and 2 + 1/x = 16/7. Then 1/x = 2/7 and x = 7/2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-07:hard_contfrac_solve (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-07:hard_contfrac_solve",
+   "options": [
+    "A) 7/16",
+    "B) 16/7",
+    "C) 7/2",
+    "D) 4",
+    "E) 9/2"
+   ],
+   "solution_steps": [
+    "1 + 1/(2 + 1/x) = 23/16.",
+    "2 + 1/x = 16/7.",
+    "1/x = 2/7, x = 7/2."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-07-T004",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-07",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "If 1/(1 + 1/(3 + 1/x)) = 16/21, what is the value of x?",
+   "correct_answer": "E",
+   "explanation": "Take reciprocals one layer at a time. 1 + 1/(3 + 1/x) = 21/16, so 1/(3 + 1/x) = 5/16 and 3 + 1/x = 16/5. Then 1/x = 1/5 and x = 5.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-07:hard_contfrac_solve (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-07:hard_contfrac_solve",
+   "options": [
+    "A) 1/5",
+    "B) 5/16",
+    "C) 16/5",
+    "D) 4",
+    "E) 5"
+   ],
+   "solution_steps": [
+    "1 + 1/(3 + 1/x) = 21/16.",
+    "3 + 1/x = 16/5.",
+    "1/x = 1/5, x = 5."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-08-T001",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-08",
+   "difficulty_initial": 7,
+   "answer_type": "numeric_entry",
+   "stem": "Working together at their constant rates, Tamsin and Moro can sort a delivery in 8 hours. One day Tamsin worked alone for 11 hours, and then Moro, working alone, finished the job in 2 more hours. How many hours would Tamsin take to sort the delivery working alone?",
+   "correct_answer": "12",
+   "explanation": "Let Tamsin's rate be u and Moro's v (jobs per hour). Then u + v = 1/8 and 11u + 2v = 1. Substituting v = 1/8 - u: 11u + 2/8 - 2u = 1, so 9u = 3/4 and u = 1/12. Tamsin alone takes 12 hours (Moro alone takes 24).",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-08:hard_work_split (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-08:hard_work_split",
+   "accepted_answers": [
+    "12",
+    "12.0"
+   ],
+   "solution_steps": [
+    "u + v = 1/T and t1·u + t2·v = 1.",
+    "Solve: u = 1/12.",
+    "Tamsin alone: 12 hours."
+   ],
+   "estimated_time_seconds": 165,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-08-T002",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-08",
+   "difficulty_initial": 7,
+   "answer_type": "numeric_entry",
+   "stem": "Working together at their constant rates, Tamsin and Moro can sort a delivery in 14 hours. One day Tamsin worked alone for 3 hours, and then Moro, working alone, finished the job in 36 more hours. How many hours would Tamsin take to sort the delivery working alone?",
+   "correct_answer": "21",
+   "explanation": "Let Tamsin's rate be u and Moro's v (jobs per hour). Then u + v = 1/14 and 3u + 36v = 1. Substituting v = 1/14 - u: 3u + 36/14 - 36u = 1, so -33u = -11/7 and u = 1/21. Tamsin alone takes 21 hours (Moro alone takes 42).",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-08:hard_work_split (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-08:hard_work_split",
+   "accepted_answers": [
+    "21",
+    "21.0"
+   ],
+   "solution_steps": [
+    "u + v = 1/T and t1·u + t2·v = 1.",
+    "Solve: u = 1/21.",
+    "Tamsin alone: 21 hours."
+   ],
+   "estimated_time_seconds": 165,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-08-T003",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-08",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Working together at their constant rates, Tamsin and Moro can sort a delivery in 20 hours. One day Tamsin worked alone for 15 hours, and then Moro, working alone, finished the job in 30 more hours. How many hours would Tamsin take to sort the delivery working alone?",
+   "correct_answer": "C",
+   "explanation": "Let Tamsin's rate be u and Moro's v (jobs per hour). Then u + v = 1/20 and 15u + 30v = 1. Substituting v = 1/20 - u: 15u + 30/20 - 30u = 1, so -15u = -1/2 and u = 1/30. Tamsin alone takes 30 hours (Moro alone takes 60).",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-08:hard_work_split (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-08:hard_work_split",
+   "options": [
+    "A) 24",
+    "B) 27",
+    "C) 30",
+    "D) 40",
+    "E) 45"
+   ],
+   "solution_steps": [
+    "u + v = 1/T and t1·u + t2·v = 1.",
+    "Solve: u = 1/30.",
+    "Tamsin alone: 30 hours."
+   ],
+   "estimated_time_seconds": 165,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-08-T004",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-08",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Working together at their constant rates, Tamsin and Moro can sort a delivery in 15 hours. One day Tamsin worked alone for 10 hours, and then Moro, working alone, finished the job in 30 more hours. How many hours would Tamsin take to sort the delivery working alone?",
+   "correct_answer": "E",
+   "explanation": "Let Tamsin's rate be u and Moro's v (jobs per hour). Then u + v = 1/15 and 10u + 30v = 1. Substituting v = 1/15 - u: 10u + 30/15 - 30u = 1, so -20u = -1 and u = 1/20. Tamsin alone takes 20 hours (Moro alone takes 60).",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-08:hard_work_split (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-08:hard_work_split",
+   "options": [
+    "A) 12",
+    "B) 14",
+    "C) 16",
+    "D) 18",
+    "E) 20"
+   ],
+   "solution_steps": [
+    "u + v = 1/T and t1·u + t2·v = 1.",
+    "Solve: u = 1/20.",
+    "Tamsin alone: 20 hours."
+   ],
+   "estimated_time_seconds": 165,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-08-T005",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-08",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Towns P and Q are 140 kilometres apart. A van leaves P for Q at 40 kilometres per hour. 45 minutes later a car leaves Q for P on the same road at 70 kilometres per hour. When they meet, how many kilometres are they from Q?",
+   "correct_answer": "B",
+   "explanation": "In 45 minutes the van covers 40 × 3/4 = 30 km, leaving 110 km between them. They close that gap at 110 km per hour, taking 1 hour. The van has then gone 30 + 40 × 1 = 70 km from P, which is 70 km from Q.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-08:hard_delayed_meet (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-08:hard_delayed_meet",
+   "options": [
+    "A) 40",
+    "B) 70",
+    "C) 77",
+    "D) 84",
+    "E) 100"
+   ],
+   "solution_steps": [
+    "Head start 30 km.",
+    "Closing time 1 h.",
+    "Distance from Q: 70 km."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-08-T006",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-08",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Towns P and Q are 160 kilometres apart. A van leaves P for Q at 90 kilometres per hour. 40 minutes later a car leaves Q for P on the same road at 60 kilometres per hour. When they meet, how many kilometres are they from P?",
+   "correct_answer": "B",
+   "explanation": "In 40 minutes the van covers 90 × 2/3 = 60 km, leaving 100 km between them. They close that gap at 150 km per hour, taking 2/3 hours. The van has then gone 60 + 90 × 2/3 = 120 km from P, which is 40 km from Q.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-08:hard_delayed_meet (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-08:hard_delayed_meet",
+   "options": [
+    "A) 96",
+    "B) 120",
+    "C) 132",
+    "D) 144",
+    "E) 180"
+   ],
+   "solution_steps": [
+    "Head start 60 km.",
+    "Closing time 2/3 h.",
+    "Distance from P: 120 km."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-08-T007",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-08",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Towns P and Q are 170 kilometres apart. A van leaves P for Q at 50 kilometres per hour. 30 minutes later a car leaves Q for P on the same road at 95 kilometres per hour. When they meet, how many kilometres are they from P?",
+   "correct_answer": "B",
+   "explanation": "In 30 minutes the van covers 50 × 1/2 = 25 km, leaving 145 km between them. They close that gap at 145 km per hour, taking 1 hour. The van has then gone 25 + 50 × 1 = 75 km from P, which is 95 km from Q.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-08:hard_delayed_meet (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-08:hard_delayed_meet",
+   "options": [
+    "A) 50",
+    "B) 75",
+    "C) 82",
+    "D) 95",
+    "E) 100"
+   ],
+   "solution_steps": [
+    "Head start 25 km.",
+    "Closing time 1 h.",
+    "Distance from P: 75 km."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-08-T008",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-08",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Towns P and Q are 550 kilometres apart. A van leaves P for Q at 45 kilometres per hour. 40 minutes later a car leaves Q for P on the same road at 75 kilometres per hour. When they meet, how many kilometres are they from Q?",
+   "correct_answer": "B",
+   "explanation": "In 40 minutes the van covers 45 × 2/3 = 30 km, leaving 520 km between them. They close that gap at 120 km per hour, taking 13/3 hours. The van has then gone 30 + 45 × 13/3 = 225 km from P, which is 325 km from Q.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-08:hard_delayed_meet (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-08:hard_delayed_meet",
+   "options": [
+    "A) 295",
+    "B) 325",
+    "C) 355",
+    "D) 357",
+    "E) 389"
+   ],
+   "solution_steps": [
+    "Head start 30 km.",
+    "Closing time 13/3 h.",
+    "Distance from Q: 325 km."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-08-T009",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-08",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "A cyclist plans a 320-kilometre ride. She rides the first 160 kilometres at an average speed of 30 kilometres per hour. At what average speed must she ride the remaining 160 kilometres so that her average speed for the whole ride is 50 kilometres per hour?",
+   "correct_answer": "E",
+   "explanation": "The whole ride must take 320/50 = 32/5 hours. The first part took 160/30 = 16/3 hours, leaving 16/15 hours for 160 km, so the speed must be 160 ÷ (16/15) = 150 km per hour. Averaging speeds by distance gives the wrong 70.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-08:hard_needed_speed (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-08:hard_needed_speed",
+   "options": [
+    "A) 25",
+    "B) 70",
+    "C) 100",
+    "D) 135",
+    "E) 150"
+   ],
+   "solution_steps": [
+    "Total time 32/5 h.",
+    "Time used 16/3 h.",
+    "Speed 150 km/h."
+   ],
+   "estimated_time_seconds": 165,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-08-T010",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-08",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "A cyclist plans a 380-kilometre ride. She rides the first 190 kilometres at an average speed of 60 kilometres per hour. At what average speed must she ride the remaining 190 kilometres so that her average speed for the whole ride is 80 kilometres per hour?",
+   "correct_answer": "D",
+   "explanation": "The whole ride must take 380/80 = 19/4 hours. The first part took 190/60 = 19/6 hours, leaving 19/12 hours for 190 km, so the speed must be 190 ÷ (19/12) = 120 km per hour. Averaging speeds by distance gives the wrong 100.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-08:hard_needed_speed (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-08:hard_needed_speed",
+   "options": [
+    "A) 40",
+    "B) 100",
+    "C) 108",
+    "D) 120",
+    "E) 125"
+   ],
+   "solution_steps": [
+    "Total time 19/4 h.",
+    "Time used 19/6 h.",
+    "Speed 120 km/h."
+   ],
+   "estimated_time_seconds": 165,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-08-T011",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-08",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "A cyclist plans a 170-kilometre ride. She rides the first 90 kilometres at an average speed of 45 kilometres per hour. At what average speed must she ride the remaining 80 kilometres so that her average speed for the whole ride is 65 kilometres per hour?",
+   "correct_answer": "D",
+   "explanation": "The whole ride must take 170/65 = 34/13 hours. The first part took 90/45 = 2 hours, leaving 8/13 hours for 80 km, so the speed must be 80 ÷ (8/13) = 130 km per hour. Averaging speeds by distance gives the wrong 175/2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-08:hard_needed_speed (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-08:hard_needed_speed",
+   "options": [
+    "A) 520/17",
+    "B) 85",
+    "C) 175/2",
+    "D) 130",
+    "E) 135"
+   ],
+   "solution_steps": [
+    "Total time 34/13 h.",
+    "Time used 2 h.",
+    "Speed 130 km/h."
+   ],
+   "estimated_time_seconds": 165,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-08-T012",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-08",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "A cyclist plans a 90-kilometre ride. She rides the first 30 kilometres at an average speed of 50 kilometres per hour. At what average speed must she ride the remaining 60 kilometres so that her average speed for the whole ride is 75 kilometres per hour?",
+   "correct_answer": "E",
+   "explanation": "The whole ride must take 90/75 = 6/5 hours. The first part took 30/50 = 3/5 hours, leaving 3/5 hours for 60 km, so the speed must be 60 ÷ (3/5) = 100 km per hour. Averaging speeds by distance gives the wrong 175/2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-08:hard_needed_speed (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-08:hard_needed_speed",
+   "options": [
+    "A) 50",
+    "B) 80",
+    "C) 175/2",
+    "D) 90",
+    "E) 100"
+   ],
+   "solution_steps": [
+    "Total time 6/5 h.",
+    "Time used 3/5 h.",
+    "Speed 100 km/h."
+   ],
+   "estimated_time_seconds": 165,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-09-T001",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-09",
+   "difficulty_initial": 6,
+   "answer_type": "quantitative_comparison",
+   "stem": "x^3 > x^2\n\nQuantity A: x^4\nQuantity B: x^2",
+   "correct_answer": "A",
+   "explanation": "First decode the condition: it holds exactly when x > 1. Then compare x^4 and x^2 over that whole range, including values near the ends and, where allowed, on both sides of 0. Quantity A is greater for every allowed x.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-09:hard_qc_powers_interval (checked on a fine grid of allowed values)"
+   },
+   "clone_group": "GRE-QR-09:hard_qc_powers_interval",
+   "options": [
+    "A) Quantity A is greater.",
+    "B) Quantity B is greater.",
+    "C) The two quantities are equal.",
+    "D) The relationship cannot be determined from the information given."
+   ],
+   "solution_steps": [
+    "Turn the condition into an interval for x.",
+    "Compare x^4 with x^2 across the interval.",
+    "Key A."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-09-T002",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-09",
+   "difficulty_initial": 6,
+   "answer_type": "quantitative_comparison",
+   "stem": "x < x^3 < 0\n\nQuantity A: 2x\nQuantity B: x^3",
+   "correct_answer": "B",
+   "explanation": "First decode the condition: it holds exactly when -1 < x < 0. Then compare 2x and x^3 over that whole range, including values near the ends and, where allowed, on both sides of 0. Quantity B is greater for every allowed x.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-09:hard_qc_powers_interval (checked on a fine grid of allowed values)"
+   },
+   "clone_group": "GRE-QR-09:hard_qc_powers_interval",
+   "options": [
+    "A) Quantity A is greater.",
+    "B) Quantity B is greater.",
+    "C) The two quantities are equal.",
+    "D) The relationship cannot be determined from the information given."
+   ],
+   "solution_steps": [
+    "Turn the condition into an interval for x.",
+    "Compare 2x with x^3 across the interval.",
+    "Key B."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-09-T003",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-09",
+   "difficulty_initial": 6,
+   "answer_type": "quantitative_comparison",
+   "stem": "x < x^3 < 0\n\nQuantity A: x^3\nQuantity B: 1/x",
+   "correct_answer": "A",
+   "explanation": "First decode the condition: it holds exactly when -1 < x < 0. Then compare x^3 and 1/x over that whole range, including values near the ends and, where allowed, on both sides of 0. Quantity A is greater for every allowed x.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-09:hard_qc_powers_interval (checked on a fine grid of allowed values)"
+   },
+   "clone_group": "GRE-QR-09:hard_qc_powers_interval",
+   "options": [
+    "A) Quantity A is greater.",
+    "B) Quantity B is greater.",
+    "C) The two quantities are equal.",
+    "D) The relationship cannot be determined from the information given."
+   ],
+   "solution_steps": [
+    "Turn the condition into an interval for x.",
+    "Compare x^3 with 1/x across the interval.",
+    "Key A."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-09-T004",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-09",
+   "difficulty_initial": 6,
+   "answer_type": "quantitative_comparison",
+   "stem": "x^3 > x^2\n\nQuantity A: x^2\nQuantity B: 1/x^2",
+   "correct_answer": "A",
+   "explanation": "First decode the condition: it holds exactly when x > 1. Then compare x^2 and 1/x^2 over that whole range, including values near the ends and, where allowed, on both sides of 0. Quantity A is greater for every allowed x.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-09:hard_qc_powers_interval (checked on a fine grid of allowed values)"
+   },
+   "clone_group": "GRE-QR-09:hard_qc_powers_interval",
+   "options": [
+    "A) Quantity A is greater.",
+    "B) Quantity B is greater.",
+    "C) The two quantities are equal.",
+    "D) The relationship cannot be determined from the information given."
+   ],
+   "solution_steps": [
+    "Turn the condition into an interval for x.",
+    "Compare x^2 with 1/x^2 across the interval.",
+    "Key A."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-10-T001",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-10",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "From 2023 to 2024, by how many percentage points did Forestry's share of total enrolment at Kestwick College decrease?",
+   "correct_answer": "D",
+   "explanation": "Forestry's share was 200/1,000 = 20% in 2023 and 210/1,250 = 16.8% in 2024, a drop of 3.2 percentage points, even though its enrolment rose by 10.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-10:hard_di_share_points (exact fractions from the table)"
+   },
+   "clone_group": "GRE-QR-10:hard_di_share_points",
+   "stimulus": "Enrolment at Kestwick College, by programme\n\n| Programme | 2023 | 2024 |\n| --- | --- | --- |\n| Design | 420 | 650 |\n| Forestry | 200 | 210 |\n| Nursing | 290 | 160 |\n| Law | 90 | 230 |\n| Total | 1,000 | 1,250 |",
+   "options": [
+    "A) 1",
+    "B) 2.8",
+    "C) 3",
+    "D) 3.2",
+    "E) 5"
+   ],
+   "solution_steps": [
+    "2023 share 20%.",
+    "2024 share 16.8%.",
+    "Drop 3.2 points."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-10-T002",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-10",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "From 2023 to 2024, by how many percentage points did Nursing's share of total enrolment at Kestwick College decrease?",
+   "correct_answer": "A",
+   "explanation": "Nursing's share was 360/1,000 = 36% in 2023 and 420/1,600 = 26.25% in 2024, a drop of 9.75 percentage points, even though its enrolment rose by 60.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-10:hard_di_share_points (exact fractions from the table)"
+   },
+   "clone_group": "GRE-QR-10:hard_di_share_points",
+   "stimulus": "Enrolment at Kestwick College, by programme\n\n| Programme | 2023 | 2024 |\n| --- | --- | --- |\n| Law | 190 | 390 |\n| Forestry | 180 | 520 |\n| Nursing | 360 | 420 |\n| Surveying | 270 | 270 |\n| Total | 1,000 | 1,600 |",
+   "options": [
+    "A) 9.75",
+    "B) 10",
+    "C) 10.25",
+    "D) 26.25",
+    "E) 36"
+   ],
+   "solution_steps": [
+    "2023 share 36%.",
+    "2024 share 26.25%.",
+    "Drop 9.75 points."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-10-T003",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-10",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "From 2023 to 2024, by how many percentage points did Surveying's share of total enrolment at Kestwick College decrease?",
+   "correct_answer": "B",
+   "explanation": "Surveying's share was 240/1,000 = 24% in 2023 and 340/2,000 = 17% in 2024, a drop of 7 percentage points, even though its enrolment rose by 100.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-10:hard_di_share_points (exact fractions from the table)"
+   },
+   "clone_group": "GRE-QR-10:hard_di_share_points",
+   "stimulus": "Enrolment at Kestwick College, by programme\n\n| Programme | 2023 | 2024 |\n| --- | --- | --- |\n| Nursing | 440 | 150 |\n| Surveying | 240 | 340 |\n| Forestry | 190 | 770 |\n| Law | 130 | 740 |\n| Total | 1,000 | 2,000 |",
+   "options": [
+    "A) 6",
+    "B) 7",
+    "C) 10",
+    "D) 17",
+    "E) 24"
+   ],
+   "solution_steps": [
+    "2023 share 24%.",
+    "2024 share 17%.",
+    "Drop 7 points."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-10-T004",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-10",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "From 2023 to 2024, by how many percentage points did Design's share of total enrolment at Kestwick College decrease?",
+   "correct_answer": "C",
+   "explanation": "Design's share was 430/1,000 = 43% in 2023 and 520/2,000 = 26% in 2024, a drop of 17 percentage points, even though its enrolment rose by 90.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-10:hard_di_share_points (exact fractions from the table)"
+   },
+   "clone_group": "GRE-QR-10:hard_di_share_points",
+   "stimulus": "Enrolment at Kestwick College, by programme\n\n| Programme | 2023 | 2024 |\n| --- | --- | --- |\n| Surveying | 180 | 150 |\n| Law | 270 | 350 |\n| Design | 430 | 520 |\n| Nursing | 120 | 980 |\n| Total | 1,000 | 2,000 |",
+   "options": [
+    "A) 9",
+    "B) 16",
+    "C) 17",
+    "D) 26",
+    "E) 43"
+   ],
+   "solution_steps": [
+    "2023 share 43%.",
+    "2024 share 26%.",
+    "Drop 17 points."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-10-T005",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-10",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "In 2024, the price per kilogram of Coffee was what percent greater than the price per kilogram of Olive oil?",
+   "correct_answer": "D",
+   "explanation": "Actual price = 2020 price × index / 100. Coffee: 14 × 135/100 = $18.9. Olive oil: 12 × 140/100 = $16.8. (18.9 - 16.8) / 16.8 = 12.5 percent. Index numbers alone compare each product only with its own 2020 price.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-10:hard_di_index_compare (exact fractions from the table)"
+   },
+   "clone_group": "GRE-QR-10:hard_di_index_compare",
+   "stimulus": "Price index by product (2020 = 100) for the Calder Valley market\n\n| Year | Olive oil | Lentils | Barley | Coffee |\n| --- | --- | --- | --- | --- |\n| 2022 | 140 | 120 | 95 | 110 |\n| 2023 | 120 | 155 | 125 | 155 |\n| 2024 | 140 | 155 | 125 | 135 |\n\nPrice per kilogram in 2020: Olive oil $12; Lentils $12; Barley $13; Coffee $14.",
+   "options": [
+    "A) 11%",
+    "B) 11.5%",
+    "C) 12%",
+    "D) 12.5%",
+    "E) 13%"
+   ],
+   "solution_steps": [
+    "Coffee price $18.9.",
+    "Olive oil price $16.8.",
+    "Percent greater 12.5%."
+   ],
+   "estimated_time_seconds": 165,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-10-T006",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-10",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "In 2023, the price per kilogram of Barley was what percent greater than the price per kilogram of Lentils?",
+   "correct_answer": "D",
+   "explanation": "Actual price = 2020 price × index / 100. Barley: 9 × 140/100 = $12.6. Lentils: 7 × 90/100 = $6.3. (12.6 - 6.3) / 6.3 = 100 percent. Index numbers alone compare each product only with its own 2020 price.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-10:hard_di_index_compare (exact fractions from the table)"
+   },
+   "clone_group": "GRE-QR-10:hard_di_index_compare",
+   "stimulus": "Price index by product (2020 = 100) for the Calder Valley market\n\n| Year | Lentils | Barley | Salt | Coffee |\n| --- | --- | --- | --- | --- |\n| 2022 | 105 | 145 | 150 | 160 |\n| 2023 | 90 | 140 | 120 | 140 |\n| 2024 | 120 | 155 | 145 | 155 |\n\nPrice per kilogram in 2020: Lentils $7; Barley $9; Salt $19; Coffee $14.",
+   "options": [
+    "A) 50%",
+    "B) 80%",
+    "C) 90%",
+    "D) 100%",
+    "E) 110%"
+   ],
+   "solution_steps": [
+    "Barley price $12.6.",
+    "Lentils price $6.3.",
+    "Percent greater 100%."
+   ],
+   "estimated_time_seconds": 165,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-10-T007",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-10",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "In 2023, the price per kilogram of Olive oil was what percent greater than the price per kilogram of Lentils?",
+   "correct_answer": "E",
+   "explanation": "Actual price = 2020 price × index / 100. Olive oil: 26 × 120/100 = $31.2. Lentils: 15 × 125/100 = $18.75. (31.2 - 18.75) / 18.75 = 66.4 percent. Index numbers alone compare each product only with its own 2020 price.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-10:hard_di_index_compare (exact fractions from the table)"
+   },
+   "clone_group": "GRE-QR-10:hard_di_index_compare",
+   "stimulus": "Price index by product (2020 = 100) for the Calder Valley market\n\n| Year | Barley | Olive oil | Lentils | Salt |\n| --- | --- | --- | --- | --- |\n| 2022 | 90 | 150 | 90 | 145 |\n| 2023 | 145 | 120 | 125 | 150 |\n| 2024 | 110 | 130 | 130 | 150 |\n\nPrice per kilogram in 2020: Barley $16; Olive oil $26; Lentils $15; Salt $17.",
+   "options": [
+    "A) 65.6%",
+    "B) 65.8%",
+    "C) 66%",
+    "D) 66.2%",
+    "E) 66.4%"
+   ],
+   "solution_steps": [
+    "Olive oil price $31.2.",
+    "Lentils price $18.75.",
+    "Percent greater 66.4%."
+   ],
+   "estimated_time_seconds": 165,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-10-T008",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-10",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "In 2023, the price per kilogram of Lentils was what percent greater than the price per kilogram of Olive oil?",
+   "correct_answer": "A",
+   "explanation": "Actual price = 2020 price × index / 100. Lentils: 30 × 110/100 = $33. Olive oil: 20 × 150/100 = $30. (33 - 30) / 30 = 10 percent. Index numbers alone compare each product only with its own 2020 price.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-10:hard_di_index_compare (exact fractions from the table)"
+   },
+   "clone_group": "GRE-QR-10:hard_di_index_compare",
+   "stimulus": "Price index by product (2020 = 100) for the Calder Valley market\n\n| Year | Olive oil | Salt | Lentils | Barley |\n| --- | --- | --- | --- | --- |\n| 2022 | 115 | 95 | 135 | 115 |\n| 2023 | 150 | 150 | 110 | 145 |\n| 2024 | 160 | 140 | 160 | 90 |\n\nPrice per kilogram in 2020: Olive oil $20; Salt $9; Lentils $30; Barley $14.",
+   "options": [
+    "A) 10%",
+    "B) 11%",
+    "C) 12%",
+    "D) 13%",
+    "E) 50%"
+   ],
+   "solution_steps": [
+    "Lentils price $33.",
+    "Olive oil price $30.",
+    "Percent greater 10%."
+   ],
+   "estimated_time_seconds": 165,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-10-T009",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-10",
+   "difficulty_initial": 6,
+   "answer_type": "multi_select",
+   "stem": "Profit is revenue minus cost. For which of the shops was profit greater than 30 percent of revenue? Indicate all such shops.",
+   "correct_answer": "B,C",
+   "explanation": "Profit as a percent of revenue: Arden (400 - 308)/400 = 23%; Calloway (500 - 325)/500 = 35%; Dunmore (500 - 300)/500 = 40%; Fenwick (1000 - 720)/1000 = 28%; Garrow (1100 - 814)/1100 = 26%. Dividing profit by cost instead would wrongly add Fenwick, Garrow.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-10:hard_di_margin_ms (computed from the table)"
+   },
+   "clone_group": "GRE-QR-10:hard_di_margin_ms",
+   "stimulus": "Revenue and cost by shop, in thousands of dollars\n\n| Shop | Revenue | Cost |\n| --- | --- | --- |\n| Arden | 400 | 308 |\n| Calloway | 500 | 325 |\n| Dunmore | 500 | 300 |\n| Fenwick | 1000 | 720 |\n| Garrow | 1100 | 814 |",
+   "options": [
+    "A) Arden",
+    "B) Calloway",
+    "C) Dunmore",
+    "D) Fenwick",
+    "E) Garrow"
+   ],
+   "select_count": "any",
+   "solution_steps": [
+    "Profit = revenue - cost.",
+    "Divide by revenue, not cost.",
+    "Above 30%: Calloway, Dunmore."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-10-T010",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-10",
+   "difficulty_initial": 6,
+   "answer_type": "multi_select",
+   "stem": "Profit is revenue minus cost. For which of the shops was profit greater than 30 percent of revenue? Indicate all such shops.",
+   "correct_answer": "B,D",
+   "explanation": "Profit as a percent of revenue: Brisco (1100 - 902)/1100 = 18%; Calloway (600 - 390)/600 = 35%; Dunmore (1000 - 750)/1000 = 25%; Fenwick (500 - 310)/500 = 38%; Garrow (1000 - 790)/1000 = 21%. Dividing profit by cost instead would wrongly add Dunmore.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-10:hard_di_margin_ms (computed from the table)"
+   },
+   "clone_group": "GRE-QR-10:hard_di_margin_ms",
+   "stimulus": "Revenue and cost by shop, in thousands of dollars\n\n| Shop | Revenue | Cost |\n| --- | --- | --- |\n| Brisco | 1100 | 902 |\n| Calloway | 600 | 390 |\n| Dunmore | 1000 | 750 |\n| Fenwick | 500 | 310 |\n| Garrow | 1000 | 790 |",
+   "options": [
+    "A) Brisco",
+    "B) Calloway",
+    "C) Dunmore",
+    "D) Fenwick",
+    "E) Garrow"
+   ],
+   "select_count": "any",
+   "solution_steps": [
+    "Profit = revenue - cost.",
+    "Divide by revenue, not cost.",
+    "Above 30%: Calloway, Fenwick."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-10-T011",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-10",
+   "difficulty_initial": 6,
+   "answer_type": "multi_select",
+   "stem": "Profit is revenue minus cost. For which of the shops was profit greater than 25 percent of revenue? Indicate all such shops.",
+   "correct_answer": "D,E",
+   "explanation": "Profit as a percent of revenue: Brisco (1100 - 847)/1100 = 23%; Calloway (1000 - 800)/1000 = 20%; Dunmore (1100 - 935)/1100 = 15%; Elstree (300 - 216)/300 = 28%; Fenwick (500 - 330)/500 = 34%. Dividing profit by cost instead would wrongly add Brisco.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-10:hard_di_margin_ms (computed from the table)"
+   },
+   "clone_group": "GRE-QR-10:hard_di_margin_ms",
+   "stimulus": "Revenue and cost by shop, in thousands of dollars\n\n| Shop | Revenue | Cost |\n| --- | --- | --- |\n| Brisco | 1100 | 847 |\n| Calloway | 1000 | 800 |\n| Dunmore | 1100 | 935 |\n| Elstree | 300 | 216 |\n| Fenwick | 500 | 330 |",
+   "options": [
+    "A) Brisco",
+    "B) Calloway",
+    "C) Dunmore",
+    "D) Elstree",
+    "E) Fenwick"
+   ],
+   "select_count": "any",
+   "solution_steps": [
+    "Profit = revenue - cost.",
+    "Divide by revenue, not cost.",
+    "Above 25%: Elstree, Fenwick."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-10-T012",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-10",
+   "difficulty_initial": 6,
+   "answer_type": "multi_select",
+   "stem": "Profit is revenue minus cost. For which of the shops was profit greater than 20 percent of revenue? Indicate all such shops.",
+   "correct_answer": "B,D",
+   "explanation": "Profit as a percent of revenue: Arden (300 - 261)/300 = 13%; Calloway (400 - 304)/400 = 24%; Elstree (1200 - 984)/1200 = 18%; Fenwick (1000 - 740)/1000 = 26%; Garrow (900 - 828)/900 = 8%. Dividing profit by cost instead would wrongly add Elstree.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-10:hard_di_margin_ms (computed from the table)"
+   },
+   "clone_group": "GRE-QR-10:hard_di_margin_ms",
+   "stimulus": "Revenue and cost by shop, in thousands of dollars\n\n| Shop | Revenue | Cost |\n| --- | --- | --- |\n| Arden | 300 | 261 |\n| Calloway | 400 | 304 |\n| Elstree | 1200 | 984 |\n| Fenwick | 1000 | 740 |\n| Garrow | 900 | 828 |",
+   "options": [
+    "A) Arden",
+    "B) Calloway",
+    "C) Elstree",
+    "D) Fenwick",
+    "E) Garrow"
+   ],
+   "select_count": "any",
+   "solution_steps": [
+    "Profit = revenue - cost.",
+    "Divide by revenue, not cost.",
+    "Above 20%: Calloway, Fenwick."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-11-T001",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-11",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the xy-plane, A = (-6, 7) and B = (6, 9). Point P lies on the x-axis. What is the least possible value of AP + PB?",
+   "correct_answer": "E",
+   "explanation": "Reflect A in the x-axis to A' = (-6, -7). For any P on the axis, AP = A'P, so AP + PB is least when P lies on segment A'B. A'B = √(12^2 + (7 + 9)^2) = √400 = 20. (P is 21/4 units horizontally from A.)",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-11:hard_reflection_path (minimum by reflection, confirmed on a grid of points P)"
+   },
+   "clone_group": "GRE-QR-11:hard_reflection_path",
+   "options": [
+    "A) 22",
+    "B) 28",
+    "C) √274",
+    "D) 2√37",
+    "E) 20"
+   ],
+   "solution_steps": [
+    "Reflect A: (-6, -7).",
+    "Distance to B: √(12^2 + 16^2).",
+    "Least value 20."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-11-T002",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-11",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the xy-plane, A = (0, 10) and B = (-12, 6). Point P lies on the x-axis. What is the least possible value of AP + PB?",
+   "correct_answer": "A",
+   "explanation": "Reflect A in the x-axis to A' = (0, -10). For any P on the axis, AP = A'P, so AP + PB is least when P lies on segment A'B. A'B = √(12^2 + (10 + 6)^2) = √400 = 20. (P is 15/2 units horizontally from A.)",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-11:hard_reflection_path (minimum by reflection, confirmed on a grid of points P)"
+   },
+   "clone_group": "GRE-QR-11:hard_reflection_path",
+   "options": [
+    "A) 20",
+    "B) 10 + 6√5",
+    "C) 2√70",
+    "D) 4√10",
+    "E) 28"
+   ],
+   "solution_steps": [
+    "Reflect A: (0, -10).",
+    "Distance to B: √(12^2 + 16^2).",
+    "Least value 20."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-11-T003",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-11",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the xy-plane, A = (3, 1) and B = (0, 3). Point P lies on the x-axis. What is the least possible value of AP + PB?",
+   "correct_answer": "B",
+   "explanation": "Reflect A in the x-axis to A' = (3, -1). For any P on the axis, AP = A'P, so AP + PB is least when P lies on segment A'B. A'B = √(3^2 + (1 + 3)^2) = √25 = 5. (P is 3/4 units horizontally from A.)",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-11:hard_reflection_path (minimum by reflection, confirmed on a grid of points P)"
+   },
+   "clone_group": "GRE-QR-11:hard_reflection_path",
+   "options": [
+    "A) 1 + 3√2",
+    "B) 5",
+    "C) 7",
+    "D) √19",
+    "E) √13"
+   ],
+   "solution_steps": [
+    "Reflect A: (3, -1).",
+    "Distance to B: √(3^2 + 4^2).",
+    "Least value 5."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-11-T004",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-11",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the xy-plane, A = (-3, 11) and B = (-19, 1). Point P lies on the x-axis. What is the least possible value of AP + PB?",
+   "correct_answer": "B",
+   "explanation": "Reflect A in the x-axis to A' = (-3, -11). For any P on the axis, AP = A'P, so AP + PB is least when P lies on segment A'B. A'B = √(16^2 + (11 + 1)^2) = √400 = 20. (P is 44/3 units horizontally from A.)",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-11:hard_reflection_path (minimum by reflection, confirmed on a grid of points P)"
+   },
+   "clone_group": "GRE-QR-11:hard_reflection_path",
+   "options": [
+    "A) 28",
+    "B) 20",
+    "C) 11 + √257",
+    "D) 3√42",
+    "E) 2√89"
+   ],
+   "solution_steps": [
+    "Reflect A: (-3, -11).",
+    "Distance to B: √(16^2 + 12^2).",
+    "Least value 20."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-11-T005",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-11",
+   "difficulty_initial": 6,
+   "answer_type": "numeric_entry",
+   "stem": "In the xy-plane, what is the area of the triangle bounded by the x-axis and the lines y = (-1/2)x - 4 and y = -x + 4?",
+   "correct_answer": "72",
+   "explanation": "x-intercepts: -8 and 4, so the base on the x-axis is 12. The lines meet where (-1/2)x - 4 = -x + 4, at x = 16, y = -12, so the height is 12. Area = (1/2)(12)(12) = 72.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-11:hard_lines_triangle_area (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-11:hard_lines_triangle_area",
+   "accepted_answers": [
+    "72",
+    "72.0"
+   ],
+   "solution_steps": [
+    "Base 12.",
+    "Vertex (16, -12).",
+    "Area 72."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-11-T006",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-11",
+   "difficulty_initial": 6,
+   "answer_type": "numeric_entry",
+   "stem": "In the xy-plane, what is the area of the triangle bounded by the x-axis and the lines y = 2x - 7 and y = -2x - 5?",
+   "correct_answer": "18",
+   "explanation": "x-intercepts: 7/2 and -5/2, so the base on the x-axis is 6. The lines meet where 2x - 7 = -2x - 5, at x = 1/2, y = -6, so the height is 6. Area = (1/2)(6)(6) = 18.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-11:hard_lines_triangle_area (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-11:hard_lines_triangle_area",
+   "accepted_answers": [
+    "18",
+    "18.0"
+   ],
+   "solution_steps": [
+    "Base 6.",
+    "Vertex (1/2, -6).",
+    "Area 18."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-11-T007",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-11",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the xy-plane, what is the area of the triangle bounded by the x-axis and the lines y = -x + 1 and y = (-1/2)x - 7?",
+   "correct_answer": "E",
+   "explanation": "x-intercepts: 1 and -14, so the base on the x-axis is 15. The lines meet where -x + 1 = (-1/2)x - 7, at x = 16, y = -15, so the height is 15. Area = (1/2)(15)(15) = 225/2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-11:hard_lines_triangle_area (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-11:hard_lines_triangle_area",
+   "options": [
+    "A) 15/2",
+    "B) 105/2",
+    "C) 64",
+    "D) 112",
+    "E) 225/2"
+   ],
+   "solution_steps": [
+    "Base 15.",
+    "Vertex (16, -15).",
+    "Area 225/2."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-11-T008",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-11",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the xy-plane, what is the area of the triangle bounded by the x-axis and the lines y = -2x + 2 and y = (1/2)x - 5?",
+   "correct_answer": "D",
+   "explanation": "x-intercepts: 1 and 10, so the base on the x-axis is 9. The lines meet where -2x + 2 = (1/2)x - 5, at x = 14/5, y = -18/5, so the height is 18/5. Area = (1/2)(9)(18/5) = 81/5.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-11:hard_lines_triangle_area (exact arithmetic)"
+   },
+   "clone_group": "GRE-QR-11:hard_lines_triangle_area",
+   "options": [
+    "A) 9",
+    "B) 49/5",
+    "C) 16",
+    "D) 81/5",
+    "E) 45/2"
+   ],
+   "solution_steps": [
+    "Base 9.",
+    "Vertex (14/5, -18/5).",
+    "Area 81/5."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-11-T009",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-11",
+   "difficulty_initial": 6,
+   "answer_type": "quantitative_comparison",
+   "stem": "A lattice point is a point whose coordinates are both integers.\n\nQuantity A: The number of lattice points on the line segment from (-8, 5) to (2, 10), including its endpoints\nQuantity B: The number of lattice points on the line segment from (5, 2) to (20, -7), including its endpoints",
+   "correct_answer": "A",
+   "explanation": "A segment with integer endpoints and horizontal and vertical changes h and v contains gcd(h, v) + 1 lattice points. Segment A: changes 10 and 5, gcd 5, so 6 points. Segment B: changes 15 and 9, gcd 3, so 4 points. Length does not decide it.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-11:hard_qc_lattice (lattice points counted by brute force)"
+   },
+   "clone_group": "GRE-QR-11:hard_qc_lattice",
+   "options": [
+    "A) Quantity A is greater.",
+    "B) Quantity B is greater.",
+    "C) The two quantities are equal.",
+    "D) The relationship cannot be determined from the information given."
+   ],
+   "solution_steps": [
+    "Lattice points = gcd(h, v) + 1.",
+    "A: 6.",
+    "B: 4."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-11-T010",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-11",
+   "difficulty_initial": 6,
+   "answer_type": "quantitative_comparison",
+   "stem": "A lattice point is a point whose coordinates are both integers.\n\nQuantity A: The number of lattice points on the line segment from (-3, 5) to (4, -9), including its endpoints\nQuantity B: The number of lattice points on the line segment from (-8, 7) to (2, -8), including its endpoints",
+   "correct_answer": "A",
+   "explanation": "A segment with integer endpoints and horizontal and vertical changes h and v contains gcd(h, v) + 1 lattice points. Segment A: changes 7 and 14, gcd 7, so 8 points. Segment B: changes 10 and 15, gcd 5, so 6 points. Length does not decide it.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-11:hard_qc_lattice (lattice points counted by brute force)"
+   },
+   "clone_group": "GRE-QR-11:hard_qc_lattice",
+   "options": [
+    "A) Quantity A is greater.",
+    "B) Quantity B is greater.",
+    "C) The two quantities are equal.",
+    "D) The relationship cannot be determined from the information given."
+   ],
+   "solution_steps": [
+    "Lattice points = gcd(h, v) + 1.",
+    "A: 8.",
+    "B: 6."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-11-T011",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-11",
+   "difficulty_initial": 6,
+   "answer_type": "quantitative_comparison",
+   "stem": "A lattice point is a point whose coordinates are both integers.\n\nQuantity A: The number of lattice points on the line segment from (5, -2) to (40, -23), including its endpoints\nQuantity B: The number of lattice points on the line segment from (-4, -6) to (31, 15), including its endpoints",
+   "correct_answer": "C",
+   "explanation": "A segment with integer endpoints and horizontal and vertical changes h and v contains gcd(h, v) + 1 lattice points. Segment A: changes 35 and 21, gcd 7, so 8 points. Segment B: changes 35 and 21, gcd 7, so 8 points. Length does not decide it.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-11:hard_qc_lattice (lattice points counted by brute force)"
+   },
+   "clone_group": "GRE-QR-11:hard_qc_lattice",
+   "options": [
+    "A) Quantity A is greater.",
+    "B) Quantity B is greater.",
+    "C) The two quantities are equal.",
+    "D) The relationship cannot be determined from the information given."
+   ],
+   "solution_steps": [
+    "Lattice points = gcd(h, v) + 1.",
+    "A: 8.",
+    "B: 8."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GRE-QR-11-T012",
+   "version": 1,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-11",
+   "difficulty_initial": 6,
+   "answer_type": "quantitative_comparison",
+   "stem": "A lattice point is a point whose coordinates are both integers.\n\nQuantity A: The number of lattice points on the line segment from (4, 5) to (10, 23), including its endpoints\nQuantity B: The number of lattice points on the line segment from (-8, 5) to (12, -19), including its endpoints",
+   "correct_answer": "A",
+   "explanation": "A segment with integer endpoints and horizontal and vertical changes h and v contains gcd(h, v) + 1 lattice points. Segment A: changes 6 and 18, gcd 6, so 7 points. Segment B: changes 20 and 24, gcd 4, so 5 points. Length does not decide it.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GRE-QR-11:hard_qc_lattice (lattice points counted by brute force)"
+   },
+   "clone_group": "GRE-QR-11:hard_qc_lattice",
+   "options": [
+    "A) Quantity A is greater.",
+    "B) Quantity B is greater.",
+    "C) The two quantities are equal.",
+    "D) The relationship cannot be determined from the information given."
+   ],
+   "solution_steps": [
+    "Lattice points = gcd(h, v) + 1.",
+    "A: 7.",
+    "B: 5."
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  }
+ ]
+}
