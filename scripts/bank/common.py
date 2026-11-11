@@ -239,15 +239,22 @@ def load_approvals() -> dict:
     return json.loads(APPROVALS_FILE.read_text()) if APPROVALS_FILE.exists() else {"items": {}}
 
 
-def apply_approvals(items: list[dict]) -> list[dict]:
-    """Stamp `approved` on every item whose current version appears in content/sat/review/approvals.json.
+def load_approval_records() -> list[dict]:
+    """Every approval record in content/sat/review (approvals.json, then approvals-<date>.json)."""
+    files = sorted(APPROVALS_FILE.parent.glob("approvals*.json"), key=lambda f: (f.name != APPROVALS_FILE.name, f.name))
+    return [json.loads(f.read_text()) for f in files]
 
-    The record names the exact version a reviewer approved. An edit moves the item to a new version (bump_versions.py),
+
+def apply_approvals(items: list[dict]) -> list[dict]:
+    """Stamp `approved` on every item whose current version appears in an approval record in content/sat/review.
+
+    A record names the exact version a reviewer approved. An edit moves the item to a new version (bump_versions.py),
     so the record no longer matches and the item goes back to draft until it is reviewed again (invariant 4).
     """
-    rec = load_approvals()
+    records = load_approval_records()
     for it in items:
-        if rec["items"].get(it["question_id"]) != it["version"]:
+        rec = next((r for r in records if r["items"].get(it["question_id"]) == it["version"]), None)
+        if rec is None:
             continue
         it["status"] = "approved"
         it["reviewer"] = rec["reviewer"]
