@@ -55,3 +55,15 @@ def test_correct_option_is_not_always_in_the_same_slot() -> None:
 def test_every_calculation_topic_has_items() -> None:
     have = {i["section"] for i in ITEMS}
     assert {"QM", "CF", "FSA", "EQ", "FI", "DER", "ECO", "AI", "PC"} <= have
+
+
+def _money(text: str) -> float:
+    return float(text.replace("$", "").replace(",", "").replace("+", ""))
+
+
+def test_put_call_items_respect_no_arbitrage_bounds() -> None:
+    """Found by a blind solve: some early items implied a negative put price."""
+    for it in ITEMS:
+        if it["generator"].endswith("put_call_parity"):
+            correct = next(o for o in it["options"] if o["letter"] == it["correct_answer"])
+            assert _money(correct["text"]) >= 0.5, it["question_id"]

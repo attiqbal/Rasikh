@@ -8,6 +8,7 @@ wrong option traceable to a named wrong method. Status stays `draft` until blind
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import random
 import sys
@@ -66,7 +67,7 @@ def build_item(family, rnd: random.Random, serial: int):
         rnd.shuffle(options)
         letter = LETTERS[[i for i, (_, m) in enumerate(options) if m == "correct"][0]]
         skill = SKILLS[spec["skill"]]
-        qid = f"CFA1-{skill['section']}-G{serial:04d}"
+        qid = f"CFA1-{skill['section']}-G{hashlib.sha1(spec['stem'].encode()).hexdigest()[:8]}"
         return {
             "question_id": qid, "version": 1, "status": "draft",
             "section": skill["section"], "domain": skill["domain"], "skill_id": skill["skill_id"],

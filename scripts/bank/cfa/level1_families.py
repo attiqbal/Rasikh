@@ -401,6 +401,8 @@ def put_call_parity(rnd):
     s, x, r, c = rnd.randrange(40, 100, 5), 0, rnd.choice([3, 4, 5]), rnd.choice([3.5, 4.2, 5.0, 6.1])
     x = s + rnd.choice([-5, 0, 5])
     correct = c + x / (1 + r / 100) - s
+    if correct < 0.5 or c >= s or c < max(s - x / (1 + r / 100), 0) + 0.2:
+        return None  # data must respect no-arbitrage bounds
     return dict(
         stem=f"A share trades at ${s}. A one-year European call with a strike of ${x} costs ${c:.2f}. The "
              f"risk-free rate is {r}% a year. According to put-call parity, what should a one-year European put "
