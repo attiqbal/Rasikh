@@ -9,6 +9,9 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 RECORD = json.loads((REPO / "content/sat/review/approvals.json").read_text())
+LATER = sorted((REPO / "content/sat/review").glob("approvals-*.json"))
+EXTRA = [json.loads(f.read_text()) for f in LATER]
+RECORDS = [RECORD, *EXTRA]
 ITEMS = {
     it["question_id"]: it
     for f in sorted((REPO / "content/sat/items").glob("*.json"))
@@ -24,29 +27,42 @@ def test_record_is_complete() -> None:
     assert not set(RECORD["items"]) & set(RECORD["held"])
 
 
+def test_later_records_are_complete_and_do_not_overlap() -> None:
+    seen: set[str] = set(RECORD["items"])
+    for rec in EXTRA:
+        assert rec["reviewer"] and rec["date"] and rec["method"] and rec["method_id"]
+        assert rec["approved_count"] == len(rec["items"]) and rec["held_count"] == len(rec["held"])
+        assert not set(rec["items"]) & set(rec["held"])
+        assert not set(rec["items"]) & seen
+        seen |= set(rec["items"])
+
+
 def test_an_item_is_approved_exactly_when_its_version_is_recorded() -> None:
     for qid, it in ITEMS.items():
-        recorded = RECORD["items"].get(qid) == it["version"]
+        owner = next((r for r in RECORDS if r["items"].get(qid) == it["version"]), None)
+        recorded = owner is not None
         if it["status"] == "approved":
-            assert recorded, f"{qid} v{it['version']} is approved but not recorded"
-            assert it["reviewer"] == RECORD["reviewer"]
+            assert owner is not None, f"{qid} v{it['version']} is approved but not recorded"
+            assert it["reviewer"] == owner["reviewer"]
             stamp = it["validation_results"]["approval"]
-            assert stamp["approval_id"] == RECORD["approval_id"]
-            assert stamp["method"] == RECORD["method_id"]
-            assert stamp["date"] == RECORD["date"] and stamp["provisional"] is True
+            assert stamp["approval_id"] == owner["approval_id"]
+            assert stamp["method"] == owner["method_id"]
+            assert stamp["date"] == owner["date"] and stamp["provisional"] is True
         elif recorded:
             raise AssertionError(f"{qid} v{it['version']} is recorded but is {it['status']}")
 
 
 def test_every_record_entry_names_a_real_item_version() -> None:
-    for qid, version in RECORD["items"].items():
-        assert qid in ITEMS and ITEMS[qid]["version"] == version, qid
+    for rec in RECORDS:
+        for qid, version in rec["items"].items():
+            assert qid in ITEMS and ITEMS[qid]["version"] == version, qid
 
 
 def test_held_items_are_not_approved_and_say_why() -> None:
-    for qid, reason in RECORD["held"].items():
-        assert ITEMS[qid]["status"] != "approved", qid
-        assert reason.strip()
+    for rec in RECORDS:
+        for qid, reason in rec["held"].items():
+            assert ITEMS[qid]["status"] != "approved", qid
+            assert reason.strip()
 
 
 def test_only_individually_written_items_become_exam_grade() -> None:

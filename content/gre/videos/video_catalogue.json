@@ -1,0 +1,316 @@
+{
+ "catalogue_version": "series-4",
+ "note": "GRE lecture videos (rendered 2026-11). Files are on the video host but the app does not list them yet: backend/app/modules/curriculum/videos.py reads SAT files only. All are drafts.",
+ "videos": [
+  {
+   "label": "GRE-AW-01_concept-01",
+   "skill_id": "GRE-AW-01",
+   "kind": "concept",
+   "group": "skill",
+   "title": "The Issue essay in 30 minutes",
+   "seconds": 252,
+   "vertical": false,
+   "draft": true
+  },
+  {
+   "label": "GRE-ORIENT_intro-01",
+   "skill_id": null,
+   "kind": "intro",
+   "group": "start",
+   "title": "How the GRE General Test works",
+   "seconds": 194,
+   "vertical": false,
+   "draft": true
+  },
+  {
+   "label": "GRE-QR-01_concept-01",
+   "skill_id": "GRE-QR-01",
+   "kind": "concept",
+   "group": "skill",
+   "title": "Number properties: factors, remainders, odd and even",
+   "seconds": 314,
+   "vertical": false,
+   "draft": true
+  },
+  {
+   "label": "GRE-QR-01_hard-01",
+   "skill_id": "GRE-QR-01",
+   "kind": "hard",
+   "group": "skill",
+   "title": "Hard GRE number questions",
+   "seconds": 304,
+   "vertical": false,
+   "draft": true
+  },
+  {
+   "label": "GRE-QR-02_concept-01",
+   "skill_id": "GRE-QR-02",
+   "kind": "concept",
+   "group": "skill",
+   "title": "Ratios and percents",
+   "seconds": 264,
+   "vertical": false,
+   "draft": true
+  },
+  {
+   "label": "GRE-QR-02_traps-01",
+   "skill_id": "GRE-QR-02",
+   "kind": "traps",
+   "group": "skill",
+   "title": "Percent and rate traps",
+   "seconds": 224,
+   "vertical": false,
+   "draft": true
+  },
+  {
+   "label": "GRE-QR-03_concept-01",
+   "skill_id": "GRE-QR-03",
+   "kind": "concept",
+   "group": "skill",
+   "title": "Equations, inequalities and absolute value",
+   "seconds": 266,
+   "vertical": false,
+   "draft": true
+  },
+  {
+   "label": "GRE-QR-04_concept-01",
+   "skill_id": "GRE-QR-04",
+   "kind": "concept",
+   "group": "skill",
+   "title": "Exponents and functions",
+   "seconds": 281,
+   "vertical": false,
+   "draft": true
+  },
+  {
+   "label": "GRE-QR-05_concept-01",
+   "skill_id": "GRE-QR-05",
+   "kind": "concept",
+   "group": "skill",
+   "title": "Geometry: angles, triangles, circles",
+   "seconds": 324,
+   "vertical": false,
+   "draft": true
+  },
+  {
+   "label": "GRE-QR-06_concept-01",
+   "skill_id": "GRE-QR-06",
+   "kind": "concept",
+   "group": "skill",
+   "title": "Counting and probability",
+   "seconds": 329,
+   "vertical": false,
+   "draft": true
+  },
+  {
+   "label": "GRE-QR-06_concept-02",
+   "skill_id": "GRE-QR-06",
+   "kind": "concept",
+   "group": "skill",
+   "title": "Statistics: mean, median and standard deviation",
+   "seconds": 277,
+   "vertical": false,
+   "draft": true
+  },
+  {
+   "label": "GRE-QR-07_concept-01",
+   "skill_id": "GRE-QR-07",
+   "kind": "concept",
+   "group": "skill",
+   "title": "Fractions, decimals, estimation and sequences",
+   "seconds": 284,
+   "vertical": false,
+   "draft": true
+  },
+  {
+   "label": "GRE-QR-08_concept-01",
+   "skill_id": "GRE-QR-08",
+   "kind": "concept",
+   "group": "skill",
+   "title": "Rates, work and mixtures",
+   "seconds": 323,
+   "vertical": false,
+   "draft": true
+  },
+  {
+   "label": "GRE-QR-08_hard-01",
+   "skill_id": "GRE-QR-08",
+   "kind": "hard",
+   "group": "skill",
+   "title": "Hard GRE word problems",
+   "seconds": 300,
+   "vertical": false,
+   "draft": true
+  },
+  {
+   "label": "GRE-QR-09_concept-01",
+   "skill_id": "GRE-QR-09",
+   "kind": "concept",
+   "group": "skill",
+   "title": "Quantitative comparison: test more than one number",
+   "seconds": 285,
+   "vertical": false,
+   "draft": true
+  },
+  {
+   "label": "GRE-QR-09_traps-01",
+   "skill_id": "GRE-QR-09",
+   "kind": "traps",
+   "group": "skill",
+   "title": "Traps in quantitative comparison",
+   "seconds": 220,
+   "vertical": false,
+   "draft": true
+  },
+  {
+   "label": "GRE-QR-10_concept-01",
+   "skill_id": "GRE-QR-10",
+   "kind": "concept",
+   "group": "skill",
+   "title": "Data interpretation sets: one chart, many questions",
+   "seconds": 266,
+   "vertical": false,
+   "draft": true
+  },
+  {
+   "label": "GRE-QR-11_concept-01",
+   "skill_id": "GRE-QR-11",
+   "kind": "concept",
+   "group": "skill",
+   "title": "Coordinate geometry: slope, distance, intercepts",
+   "seconds": 277,
+   "vertical": false,
+   "draft": true
+  },
+  {
+   "label": "GRE-STRAT_intro-01",
+   "skill_id": null,
+   "kind": "intro",
+   "group": "test_day",
+   "title": "GRE pacing: time per question and Mark and Review",
+   "seconds": 207,
+   "vertical": false,
+   "draft": true
+  },
+  {
+   "label": "GRE-STRAT_intro-02",
+   "skill_id": null,
+   "kind": "intro",
+   "group": "test_day",
+   "title": "Typed answers and \"select all\" questions",
+   "seconds": 225,
+   "vertical": false,
+   "draft": true
+  },
+  {
+   "label": "GRE-STRAT_intro-03",
+   "skill_id": null,
+   "kind": "intro",
+   "group": "test_day",
+   "title": "The GRE calculator: when to use it, when not to",
+   "seconds": 168,
+   "vertical": false,
+   "draft": true
+  },
+  {
+   "label": "GRE-VR-01_concept-01",
+   "skill_id": "GRE-VR-01",
+   "kind": "concept",
+   "group": "skill",
+   "title": "Text completion: find the clue, fill the hardest blank first",
+   "seconds": 243,
+   "vertical": false,
+   "draft": true
+  },
+  {
+   "label": "GRE-VR-02_concept-01",
+   "skill_id": "GRE-VR-02",
+   "kind": "concept",
+   "group": "skill",
+   "title": "Two and three blanks: make the whole passage agree",
+   "seconds": 253,
+   "vertical": false,
+   "draft": true
+  },
+  {
+   "label": "GRE-VR-02_traps-01",
+   "skill_id": "GRE-VR-02",
+   "kind": "traps",
+   "group": "skill",
+   "title": "Traps in completion and equivalence questions",
+   "seconds": 226,
+   "vertical": false,
+   "draft": true
+  },
+  {
+   "label": "GRE-VR-03_concept-01",
+   "skill_id": "GRE-VR-03",
+   "kind": "concept",
+   "group": "skill",
+   "title": "Sentence equivalence: two words, one meaning",
+   "seconds": 197,
+   "vertical": false,
+   "draft": true
+  },
+  {
+   "label": "GRE-VR-04_concept-01",
+   "skill_id": "GRE-VR-04",
+   "kind": "concept",
+   "group": "skill",
+   "title": "Reading: main idea and detail",
+   "seconds": 262,
+   "vertical": false,
+   "draft": true
+  },
+  {
+   "label": "GRE-VR-04_hard-01",
+   "skill_id": "GRE-VR-04",
+   "kind": "hard",
+   "group": "skill",
+   "title": "A hard GRE passage, three questions",
+   "seconds": 305,
+   "vertical": false,
+   "draft": true
+  },
+  {
+   "label": "GRE-VR-05_concept-01",
+   "skill_id": "GRE-VR-05",
+   "kind": "concept",
+   "group": "skill",
+   "title": "Reading: inference and the author's purpose",
+   "seconds": 260,
+   "vertical": false,
+   "draft": true
+  },
+  {
+   "label": "GRE-VR-05_traps-01",
+   "skill_id": "GRE-VR-05",
+   "kind": "traps",
+   "group": "skill",
+   "title": "Traps in GRE reading questions",
+   "seconds": 204,
+   "vertical": false,
+   "draft": true
+  },
+  {
+   "label": "GRE-VR-06_concept-01",
+   "skill_id": "GRE-VR-06",
+   "kind": "concept",
+   "group": "skill",
+   "title": "Short arguments: strengthen, weaken, assume",
+   "seconds": 240,
+   "vertical": false,
+   "draft": true
+  },
+  {
+   "label": "GRE-VR-07_concept-01",
+   "skill_id": "GRE-VR-07",
+   "kind": "concept",
+   "group": "skill",
+   "title": "Building vocabulary that sticks",
+   "seconds": 249,
+   "vertical": false,
+   "draft": true
+  }
+ ]
+}

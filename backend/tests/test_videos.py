@@ -23,8 +23,8 @@ from tests.test_practice import bank, consented_student, new_set  # noqa: F401
 def test_every_video_is_in_the_exercise_file_and_every_skill_has_videos() -> None:
     known = {s.skill_id for s in skills.catalogue()}
     found = videos.catalogue()
-    assert len(found) == 204  # series 1 (102) + series 2 and 3 (102)
-    assert len({v.label for v in found}) == 204
+    assert len(found) == 216  # series 1 (102) + series 2 and 3 (102) + 12 series 4 hard
+    assert len({v.label for v in found}) == 216
     raw = json.loads(videos.EXERCISES.read_text())["exercises"]
     assert {r["video"] for r in raw} == {v.label for v in found}
     for v in found:

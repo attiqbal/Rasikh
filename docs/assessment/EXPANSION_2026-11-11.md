@@ -76,8 +76,12 @@ Atif asked for more tests for SAT, GRE and GMAT, and for the GMAT section runner
 | GRE | 8 | 19 | GRE easy quant |
 | GMAT | 8 | 11 (pool sizes now as the engine builds them) | DI easy, quant hard |
 
-Approved-only counts are unchanged (SAT 2, GRE 0, GMAT 0): nothing new is approved.
+Approved-only: SAT 2 then, now 6 (see below), GRE 0, GMAT 0.
 
 **958 new drafts:** GRE verbal 410 (`verbal_gre4a/b/h.py`), GRE hard quant 120 (`quant_hard_tpl.py`), GMAT hard DI 90 (`di_hard2.py`), GMAT verbal 138 (`verbal_gmat4.py`), SAT R&W easy 130 (`rw_topup_b13.py`) and hard 130 (`rw_topup_b14.py`).
 
 **Blind solves** (`/mnt/project-files/review/expansion-2026-11-11/round3/`): Fable 808 of 808, Sonnet 942 of 958, Haiku 937 of 958. Seven faults fixed: GM-VR-05-P005 (two options were entailed), GM-DI-05-U003 (wording), GRE-VR-03-K015 and GRE-VR-01-K023 (second defensible answer), EX-RW-IAI1-0709 (a stray place name), plus two length floors. Items where only Sonnet dissented and Fable and Haiku matched the key were left.
+
+## 8. Approval of the hard SAT Reading and Writing items (2026-11-11, Atif's OK)
+
+Atif approved the 120 hard Reading and Writing items of batch 12. 117 are approved in `content/sat/review/approvals-2026-11-11.json` (a second record next to the 2026-10-31 one; `apply_approvals` reads every `approvals*.json`). Three stay draft because Sonnet chose a different answer than the key in the blind solve and a person has not read them yet: EX-RW-EOI1-0504, EX-RW-EOI1-0510, EX-RW-IAI4-0507. The other items passed the automated gates and three blind solves. Approved-only SAT mocks go from 2 to 6 (R&W hard approved items 50 to 159). Approval is provisional until response data exist.
