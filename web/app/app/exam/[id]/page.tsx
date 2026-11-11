@@ -8,8 +8,10 @@ import { AskExaminer } from "@/components/exam/ask-examiner";
 import { Calculator } from "@/components/exam/calculator";
 import { Choices, QuestionBody, SprInput } from "@/components/question-view";
 import { Button, ErrorNote } from "@/components/ui";
+import { GmatModule } from "@/components/exam/gmat-module";
+import { CALCULATOR_SECTIONS, SECTION_NAMES, sectionName } from "@/lib/sections";
 
-const NAMES = { reading_writing: "Reading and Writing", math: "Math" } as const;
+const NAMES = SECTION_NAMES;
 const pad = (n: number) => String(n).padStart(2, "0");
 function clock(ms: number) {
   const s = Math.max(0, Math.ceil(ms / 1000));
@@ -89,6 +91,21 @@ export default function ExamRun({ params }: { params: Promise<{ id: string }> })
     return <p className="p-6">This exam was restarted. <a className="underline" href="/app/exam">Back to mocks</a></p>;
   }
   if (!state.module) return <p className="p-6">Loading…</p>;
+  if (state.module.adaptive) {
+    const ad = state.module.adaptive;
+    const left = new Date(state.module.deadline_at).getTime() - serverNow;
+    return (
+      <GmatModule
+        key={`${state.module.section}-${ad.phase}-${ad.served}`}
+        id={id}
+        state={state}
+        left={left}
+        clock={clock(left)}
+        onState={setState}
+        header={<GmatHeader id={id} state={state} left={left} online={online} pending={pending} onState={setState} />}
+      />
+    );
+  }
   return (
     <Module
       key={`${state.module.section}-${state.module.module_no}`}
@@ -108,6 +125,7 @@ function Break({ state, serverNow, onChange, id }: { state: ExamState; serverNow
   const left = end - serverNow;
   const [error, setError] = useState<string | null>(null);
   const mock = state.mode === "mock";
+  if (state.break_optional) return <OptionalBreak state={state} serverNow={serverNow} onChange={onChange} id={id} />;
   async function begin() {
     try {
       onChange(await post<ExamState>(`/exams/${id}/math/begin`));
@@ -136,6 +154,68 @@ function Break({ state, serverNow, onChange, id }: { state: ExamState; serverNow
       <LeaveButton id={id} onState={onChange} />
       <AskExaminer examId={id} mock={mock} />
     </main>
+  );
+}
+
+/** GMAT: the break is optional. Skipping it keeps the offer open after the next section. */
+function OptionalBreak({ state, serverNow, onChange, id }: { state: ExamState; serverNow: number; onChange: (s: ExamState) => void; id: string }) {
+  const left = new Date(state.break_deadline_at!).getTime() - serverNow;
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const done = state.sections_done ?? [];
+  const upcoming = (state.section_order ?? []).find((s) => !done.includes(s));
+  async function begin() {
+    setBusy(true);
+    try {
+      onChange(await post<ExamState>(`/exams/${id}/sections/begin`));
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message : "Could not start the next section.");
+      setBusy(false);
+    }
+  }
+  return (
+    <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-5 px-4 text-center">
+      <h1 className="text-2xl font-bold">Optional break</h1>
+      <p className="text-5xl font-bold tabular-nums" aria-live="off">{left > 0 ? clock(left) : "0:00"}</p>
+      <p>
+        You may take one 10-minute break during the exam. Take it now, or skip it and keep the option
+        for after the next section.{upcoming ? ` Next: ${sectionName(upcoming)}.` : ""}
+      </p>
+      <ErrorNote message={error} />
+      <Button onClick={begin} disabled={busy}>{left > 0 ? "Skip or end the break and continue" : "Continue"}</Button>
+      <p className="text-sm text-muted-foreground">
+        If you do nothing, the next section starts by itself a few minutes after the break ends.
+      </p>
+      <LeaveButton id={id} onState={onChange} />
+    </main>
+  );
+}
+
+/** The top bar of a GMAT section: section name, the label, the server clock and Leave. */
+function GmatHeader({ id, state, left, online, pending, onState }: {
+  id: string; state: ExamState; left: number; online: boolean; pending: number; onState: (s: ExamState) => void;
+}) {
+  const [hide, setHide] = useState(false);
+  const alert5 = left <= 5 * 60 * 1000 && left > 0;
+  const order = state.section_order ?? [];
+  const at = order.indexOf(state.module!.section) + 1;
+  return (
+    <header className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-b border-border bg-card px-3 py-2">
+      <div className="min-w-0 flex-1 basis-48">
+        <p className="text-sm font-semibold">{sectionName(state.module!.section)}{at ? ` (section ${at} of ${order.length})` : ""}</p>
+        <p className="text-xs text-muted-foreground">{state.label}</p>
+      </div>
+      <div className="ml-auto flex shrink-0 items-center gap-1">
+        {!online && <span className="flex items-center gap-1 text-sm text-warning"><WifiOff aria-hidden className="size-4" />Offline{pending ? `: ${pending} saved here` : ""}</span>}
+        <button onClick={() => setHide(!hide)} aria-label={hide ? "Show timer" : "Hide timer"} className="grid min-h-11 min-w-11 place-items-center">
+          {hide && !alert5 ? <Eye aria-hidden /> : <EyeOff aria-hidden />}
+        </button>
+        {(!hide || alert5) && (
+          <span className={`min-w-14 text-lg font-bold tabular-nums ${alert5 ? "text-warning" : ""}`} role="timer" aria-live="off">{clock(left)}</span>
+        )}
+        <LeaveButton id={id} onState={onState} compact />
+      </div>
+    </header>
   );
 }
 
@@ -230,7 +310,7 @@ function Module({ id, state, serverNow, online, pending, onState, onQueued }: {
             </span>
           )}
           <LeaveButton id={id} onState={onState} compact />
-          {mod.section === "math" && (
+          {CALCULATOR_SECTIONS.includes(mod.section) && (
             <button onClick={() => setCalc(!calc)} aria-label="Calculator" aria-pressed={calc} className="grid min-h-11 min-w-11 place-items-center">
               <CalculatorIcon aria-hidden />
             </button>

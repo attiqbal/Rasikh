@@ -97,7 +97,17 @@ export type Me = { id: string; email: string; role: string; account_type: Accoun
 
 export type Question = {
   question_id: string;
-  answer_type: "multiple_choice" | "student_produced_response";
+  answer_type:
+    | "multiple_choice" | "student_produced_response" | "quantitative_comparison" | "numeric_entry"
+    | "multi_select" | "text_completion" | "data_sufficiency" | "two_part_analysis"
+    | "table_analysis" | "graphics_interpretation";
+  /** Display fields of GRE/GMAT formats (never the key). */
+  table?: string[][];
+  statements?: string[];
+  statement_options?: string[];
+  columns?: string[];
+  blanks?: { label?: string; options: string[] }[];
+  select_count?: number;
   stem: string;
   stimulus?: string;
   figure?: { asset: string; svg?: string; alt_text: string };
@@ -126,6 +136,8 @@ export type PracticeSet = { id: string; status: string; items: PracticeItem[]; s
 
 export type ExamQuestion = {
   position: number;
+  /** Order served (GMAT); for staged exams it equals the position. */
+  number?: number;
   question: Question;
   answer: string | null;
   flagged: boolean;
@@ -133,11 +145,13 @@ export type ExamQuestion = {
   revision: number;
 };
 export type ExamModule = {
-  section: "reading_writing" | "math";
+  section: string;
   module_no: number;
   started_at: string;
   deadline_at: string;
   questions: ExamQuestion[];
+  /** GMAT: one question at a time, then review and edit. The server decides what comes next. */
+  adaptive?: { phase: "answering" | "review"; total: number; served: number; current: number | null; edits_left: number; policy: string };
 };
 export type ExamState = {
   id: string;
@@ -147,6 +161,11 @@ export type ExamState = {
   label: string;
   break_deadline_at?: string;
   can_end_break_early?: boolean;
+  /** GMAT: the break may be skipped; it is offered after section 1 and, if skipped, section 2. */
+  break_optional?: boolean;
+  exam?: string;
+  section_order?: string[];
+  sections_done?: string[];
   answered?: number;
   /** What the server says this student may use. The built-in calculator is always free. */
   features?: { desmos?: boolean };
@@ -159,7 +178,7 @@ export type CurrentExam = {
   status: string;
   server_now: string;
   break_deadline_at?: string;
-  module?: { section: "reading_writing" | "math"; module_no: number; deadline_at: string };
+  module?: { section: string; module_no: number; deadline_at: string };
 };
 export type Report = {
   id: string;
@@ -172,7 +191,7 @@ export type Report = {
       {
         correct: number;
         scored: number;
-        modules: Record<string, { correct: number; scored: number; route: string | null }>;
+        modules: Record<string, { correct: number; scored: number; route: string | null; unreached?: number }>;
       }
     >;
     domains: Record<string, { correct: number; scored: number }>;
@@ -182,6 +201,8 @@ export type Report = {
     section: string;
     module_no: number;
     position: number;
+    /** GMAT: the order the question was served in. */
+    number?: number;
     counted: boolean;
     your_answer: string | null;
     correct: boolean;

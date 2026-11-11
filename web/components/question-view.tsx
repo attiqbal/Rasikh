@@ -29,6 +29,7 @@ export function QuestionBody({ q, tools }: { q: Question; tools?: { key: string 
         />
       )}
       {figure}
+      {q.table && <DataTable rows={q.table} />}
       <RichText text={q.stem} math={math} className="text-lg leading-relaxed" />
     </div>
   );
@@ -74,6 +75,7 @@ function ToolsBody({ q, storeKey, figure }: { q: Question; storeKey: string; fig
             />
           )}
           {figure}
+          {q.table && <DataTable rows={q.table} />}
           <RichText
             id={ids.stem} field="stem" text={q.stem} math={math}
             ranges={marks.stem ?? []} onRemove={(at) => remove("stem", at)}
@@ -84,6 +86,8 @@ function ToolsBody({ q, storeKey, figure }: { q: Question; storeKey: string; fig
     </div>
   );
 }
+
+const LETTERS = "ABCDEF";
 
 export function Choices({
   options,
@@ -107,7 +111,7 @@ export function Choices({
   return (
     <div className="flex flex-col gap-2" role="radiogroup" aria-label="Answer choices">
       {options.map((text, i) => {
-        const letter = "ABCD"[i];
+        const letter = LETTERS[i];
         const picked = value === letter;
         const crossed = eliminated.includes(letter);
         const isRight = correct === letter;
@@ -126,7 +130,7 @@ export function Choices({
               <span className="grid size-8 shrink-0 place-items-center rounded-full border border-border font-semibold">
                 {letter}
               </span>
-              <RichText text={text.replace(/^[A-D]\)\s*/, "")} math={math} inline className="flex-1" />
+              <RichText text={text.replace(/^[A-F]\)\s*/, "")} math={math} inline className="flex-1" />
               {marker && <span className="text-sm font-semibold">{marker}</span>}
             </button>
             {onEliminate && (
@@ -178,5 +182,123 @@ export function SprInput({
         Digits, one . or /, up to {max} characters. Fractions like 3/4 are fine.
       </span>
     </label>
+  );
+}
+
+/** A data table given with the question (GMAT Table Analysis); the first row is the header. */
+function DataTable({ rows }: { rows: string[][] }) {
+  const [head, ...body] = rows;
+  return (
+    <div className="overflow-x-auto rounded-md border border-border">
+      <table className="w-full text-left text-sm tabular-nums">
+        <thead className="bg-muted">
+          <tr>{head.map((h) => <th key={h} scope="col" className="px-3 py-2 font-semibold">{h}</th>)}</tr>
+        </thead>
+        <tbody>
+          {body.map((r, i) => (
+            <tr key={i} className="border-t border-border">
+              {r.map((c, j) => (j === 0 ? <th key={j} scope="row" className="px-3 py-2 font-medium">{c}</th> : <td key={j} className="px-3 py-2">{c}</td>))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+const CHOICE_TYPES = ["multiple_choice", "quantitative_comparison", "data_sufficiency"];
+
+/**
+ * Answer entry for every answer type the server marks (scoring/marking.py): one choice, several
+ * choices ("A,D"), one pick per part ("B|A"), Yes/No per statement ("Y|N|N") or a typed number.
+ * A multi-part answer is reported only once every part has a pick; until then it is null.
+ */
+export function AnswerEntry({ q, value, onChange, eliminated, onEliminate }: {
+  q: Question;
+  value: string | null;
+  onChange: (v: string | null) => void;
+  eliminated?: string[];
+  onEliminate?: (letter: string) => void;
+}) {
+  const math = q.section === "math" || q.section === "quantitative_reasoning";
+  if (CHOICE_TYPES.includes(q.answer_type)) {
+    return (
+      <Choices options={q.options ?? []} math={math} value={value} eliminated={eliminated}
+        onPick={onChange} onEliminate={onEliminate} />
+    );
+  }
+  if (q.answer_type === "multi_select") return <MultiSelect q={q} value={value} onChange={onChange} />;
+  if (q.answer_type === "table_analysis" || q.blanks || q.columns) {
+    return <Parts q={q} value={value} onChange={onChange} />;
+  }
+  return <SprInput value={value ?? ""} onChange={(v) => onChange(v || null)} />;
+}
+
+function MultiSelect({ q, value, onChange }: { q: Question; value: string | null; onChange: (v: string | null) => void }) {
+  const picked = new Set((value ?? "").split(",").filter(Boolean));
+  const toggle = (l: string) => {
+    const next = new Set(picked);
+    if (next.has(l)) next.delete(l);
+    else next.add(l);
+    onChange(next.size ? [...next].sort().join(",") : null);
+  };
+  return (
+    <fieldset className="flex flex-col gap-2">
+      <legend className="mb-1 text-sm font-medium">
+        {q.select_count ? `Select ${q.select_count}.` : "Select all that apply."}
+      </legend>
+      {(q.options ?? []).map((text, i) => {
+        const l = LETTERS[i];
+        return (
+          <label key={l} className={`flex min-h-14 items-center gap-3 rounded-md border-2 px-4 py-3 ${picked.has(l) ? "border-primary bg-muted" : "border-border bg-card"}`}>
+            <input type="checkbox" checked={picked.has(l)} onChange={() => toggle(l)} className="size-5" />
+            <span className="font-semibold">{l}</span>
+            <RichText text={text.replace(/^[A-F]\)\s*/, "")} inline className="flex-1" />
+          </label>
+        );
+      })}
+    </fieldset>
+  );
+}
+
+/** One pick per part: blanks, two-part columns, or Yes/No statements. */
+function Parts({ q, value, onChange }: { q: Question; value: string | null; onChange: (v: string | null) => void }) {
+  const yesNo = q.answer_type === "table_analysis";
+  const parts: { label: string; options: string[] }[] = yesNo
+    ? (q.statements ?? []).map((st) => ({ label: st, options: q.statement_options ?? ["Yes", "No"] }))
+    : q.blanks
+      ? q.blanks.map((b, i) => ({ label: `Blank (${b.label ?? i + 1})`, options: b.options }))
+      : (q.columns ?? []).map((c) => ({ label: c, options: q.options ?? [] }));
+  const [draft, setDraft] = useState<string[]>(() => {
+    const cur = (value ?? "").split("|");
+    return parts.map((_, i) => cur[i] ?? "");
+  });
+  const codeOf = (i: number) => (yesNo ? (i === 0 ? "Y" : "N") : LETTERS[i]);
+  const pick = (part: number, code: string) => {
+    const next = draft.map((d, i) => (i === part ? code : d));
+    setDraft(next);
+    onChange(next.every(Boolean) ? next.join("|") : null);
+  };
+  return (
+    <div className="flex flex-col gap-4">
+      {parts.map((p, pi) => (
+        <fieldset key={pi} className="flex flex-col gap-2 rounded-md border border-border p-3">
+          <legend className="px-1 font-medium">{p.label}</legend>
+          <div className={`flex gap-2 ${yesNo ? "flex-row" : "flex-col"}`} role="radiogroup" aria-label={p.label}>
+            {p.options.map((opt, oi) => {
+              const code = codeOf(oi);
+              const on = draft[pi] === code;
+              return (
+                <button key={oi} role="radio" aria-checked={on} onClick={() => pick(pi, code)}
+                  className={`flex min-h-11 items-center gap-2 rounded-md border-2 px-3 py-2 text-left ${on ? "border-primary bg-muted" : "border-border bg-card"}`}>
+                  <RichText text={opt.replace(/^[A-F]\)\s*/, "")} inline />
+                </button>
+              );
+            })}
+          </div>
+        </fieldset>
+      ))}
+      {!draft.every(Boolean) && <p className="text-sm text-muted-foreground">Make one selection for each part.</p>}
+    </div>
   );
 }
