@@ -1,0 +1,106 @@
+{
+  "spec_version": "cfai-2027-2026-11-11",
+  "exam": "cfa-l2",
+  "verified": true,
+  "sources": [
+    "https://cfainstitute.org/programs/cfa/exam/level-ii",
+    "https://www.cfainstitute.org/sites/default/files/docs/programs/cfa-program/2027-cfa_l2_topic_outline.pdf"
+  ],
+  "scoring": "pass_or_fail",
+  "adaptive": false,
+  "sessions": [
+    {
+      "session": 1,
+      "item_sets": 11,
+      "minutes": 132
+    },
+    {
+      "session": 2,
+      "item_sets": 11,
+      "minutes": 132
+    }
+  ],
+  "item_sets": 22,
+  "questions_per_item_set": 4,
+  "total_questions": 88,
+  "scored_item_sets": 20,
+  "unscored_trial_item_sets": 2,
+  "total_minutes": 264,
+  "optional_break_between_sessions": true,
+  "topics_random_across_sessions": true,
+  "financial_statement_standard": "IFRS unless a question says US GAAP",
+  "calculators": [
+    "Texas Instruments BA II Plus (including Professional)",
+    "Hewlett Packard 12C family (12C, Platinum, 25th and 30th anniversary, Prestige)"
+  ],
+  "topic_weights": [
+    {
+      "topic": "ETH",
+      "name": "Ethical and Professional Standards",
+      "weight": "10-15%",
+      "midpoint": 12.5
+    },
+    {
+      "topic": "QM",
+      "name": "Quantitative Methods",
+      "weight": "5-10%",
+      "midpoint": 7.5
+    },
+    {
+      "topic": "ECO",
+      "name": "Economics",
+      "weight": "5-10%",
+      "midpoint": 7.5
+    },
+    {
+      "topic": "FSA",
+      "name": "Financial Statement Analysis",
+      "weight": "10-15%",
+      "midpoint": 12.5
+    },
+    {
+      "topic": "CF",
+      "name": "Corporate Finance",
+      "weight": "5-10%",
+      "midpoint": 7.5
+    },
+    {
+      "topic": "EQ",
+      "name": "Equities",
+      "weight": "10-15%",
+      "midpoint": 12.5
+    },
+    {
+      "topic": "FI",
+      "name": "Fixed Income",
+      "weight": "10-15%",
+      "midpoint": 12.5
+    },
+    {
+      "topic": "DER",
+      "name": "Derivatives and Risk Management",
+      "weight": "5-10%",
+      "midpoint": 7.5
+    },
+    {
+      "topic": "AI",
+      "name": "Alternative Investments",
+      "weight": "5-10%",
+      "midpoint": 7.5
+    },
+    {
+      "topic": "PC",
+      "name": "Portfolio Construction",
+      "weight": "10-15%",
+      "midpoint": 12.5
+    }
+  ],
+  "unverified": [
+    "exam window dates and fees for 2027",
+    "results release timing",
+    "minimum passing score (CFA Institute does not publish it)",
+    "whether Level I has unscored trial questions",
+    "points per essay item at Level III",
+    "whether errors carried forward earn credit in essays"
+  ]
+}

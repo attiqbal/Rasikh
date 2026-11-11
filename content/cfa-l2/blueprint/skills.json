@@ -1,0 +1,516 @@
+{
+  "spec_version": "cfai-2027-2026-11-11",
+  "note": "Skill names are Examutor's own wording. official_module_ref is a mapping key to CFA Institute's public 2027 topic outline; no curriculum text is stored.",
+  "skills": [
+    {
+      "skill_id": "CFA2-ETH-01",
+      "section": "ETH",
+      "domain": "Ethical and Professional Standards",
+      "name": "Overview of the Code and Standards",
+      "description": "Examutor skill for the Ethical and Professional Standards module 'Overview of the Code and Standards'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Code of Ethics and Standards of Professional Conduct"
+    },
+    {
+      "skill_id": "CFA2-ETH-02",
+      "section": "ETH",
+      "domain": "Ethical and Professional Standards",
+      "name": "Standard I: professionalism",
+      "description": "Examutor skill for the Ethical and Professional Standards module 'Standard I: professionalism'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Guidance for Standard I: Professionalism"
+    },
+    {
+      "skill_id": "CFA2-ETH-03",
+      "section": "ETH",
+      "domain": "Ethical and Professional Standards",
+      "name": "Standard II: integrity of capital markets",
+      "description": "Examutor skill for the Ethical and Professional Standards module 'Standard II: integrity of capital markets'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Guidance for Standard II: Integrity of Capital Markets"
+    },
+    {
+      "skill_id": "CFA2-ETH-04",
+      "section": "ETH",
+      "domain": "Ethical and Professional Standards",
+      "name": "Standard III: duties to clients",
+      "description": "Examutor skill for the Ethical and Professional Standards module 'Standard III: duties to clients'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Guidance for Standard III: Duties to Clients"
+    },
+    {
+      "skill_id": "CFA2-ETH-05",
+      "section": "ETH",
+      "domain": "Ethical and Professional Standards",
+      "name": "Standard IV: duties to employers",
+      "description": "Examutor skill for the Ethical and Professional Standards module 'Standard IV: duties to employers'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Guidance for Standard IV: Duties to Employers"
+    },
+    {
+      "skill_id": "CFA2-ETH-06",
+      "section": "ETH",
+      "domain": "Ethical and Professional Standards",
+      "name": "Standard V: analysis, recommendations and actions",
+      "description": "Examutor skill for the Ethical and Professional Standards module 'Standard V: analysis, recommendations and actions'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Guidance for Standard V: Investment Analysis, Recommendations, and Actions"
+    },
+    {
+      "skill_id": "CFA2-ETH-07",
+      "section": "ETH",
+      "domain": "Ethical and Professional Standards",
+      "name": "Standard VI: conflicts of interest",
+      "description": "Examutor skill for the Ethical and Professional Standards module 'Standard VI: conflicts of interest'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Guidance for Standard VI: Conflicts of Interest"
+    },
+    {
+      "skill_id": "CFA2-ETH-08",
+      "section": "ETH",
+      "domain": "Ethical and Professional Standards",
+      "name": "Standard VII: member and candidate responsibilities",
+      "description": "Examutor skill for the Ethical and Professional Standards module 'Standard VII: member and candidate responsibilities'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Guidance for Standard VII: Responsibilities as a CFA Institute Member or CFA Candidate"
+    },
+    {
+      "skill_id": "CFA2-ETH-09",
+      "section": "ETH",
+      "domain": "Ethical and Professional Standards",
+      "name": "Applying the Code and Standards to cases",
+      "description": "Examutor skill for the Ethical and Professional Standards module 'Applying the Code and Standards to cases'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Application of the Code and Standards: Level II"
+    },
+    {
+      "skill_id": "CFA2-QM-01",
+      "section": "QM",
+      "domain": "Quantitative Methods",
+      "name": "Multiple regression basics and assumptions",
+      "description": "Examutor skill for the Quantitative Methods module 'Multiple regression basics and assumptions'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Basics of Multiple Regression and Underlying Assumptions"
+    },
+    {
+      "skill_id": "CFA2-QM-02",
+      "section": "QM",
+      "domain": "Quantitative Methods",
+      "name": "Judging regression fit and results",
+      "description": "Examutor skill for the Quantitative Methods module 'Judging regression fit and results'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Evaluating Regression Model Fit and Interpreting Model Results"
+    },
+    {
+      "skill_id": "CFA2-QM-03",
+      "section": "QM",
+      "domain": "Quantitative Methods",
+      "name": "Model misspecification",
+      "description": "Examutor skill for the Quantitative Methods module 'Model misspecification'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Model Misspecification"
+    },
+    {
+      "skill_id": "CFA2-QM-04",
+      "section": "QM",
+      "domain": "Quantitative Methods",
+      "name": "Extensions of multiple regression",
+      "description": "Examutor skill for the Quantitative Methods module 'Extensions of multiple regression'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Extensions of Multiple Regression"
+    },
+    {
+      "skill_id": "CFA2-QM-05",
+      "section": "QM",
+      "domain": "Quantitative Methods",
+      "name": "Time-series analysis",
+      "description": "Examutor skill for the Quantitative Methods module 'Time-series analysis'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Time-Series Analysis"
+    },
+    {
+      "skill_id": "CFA2-QM-06",
+      "section": "QM",
+      "domain": "Quantitative Methods",
+      "name": "Machine learning",
+      "description": "Examutor skill for the Quantitative Methods module 'Machine learning'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Machine Learning"
+    },
+    {
+      "skill_id": "CFA2-QM-07",
+      "section": "QM",
+      "domain": "Quantitative Methods",
+      "name": "Big data projects",
+      "description": "Examutor skill for the Quantitative Methods module 'Big data projects'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Big Data Projects"
+    },
+    {
+      "skill_id": "CFA2-ECO-01",
+      "section": "ECO",
+      "domain": "Economics",
+      "name": "Equilibrium exchange rates",
+      "description": "Examutor skill for the Economics module 'Equilibrium exchange rates'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Currency Exchange Rates: Understanding Equilibrium Value"
+    },
+    {
+      "skill_id": "CFA2-ECO-02",
+      "section": "ECO",
+      "domain": "Economics",
+      "name": "Economic growth",
+      "description": "Examutor skill for the Economics module 'Economic growth'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Economic Growth"
+    },
+    {
+      "skill_id": "CFA2-FSA-01",
+      "section": "FSA",
+      "domain": "Financial Statement Analysis",
+      "name": "Intercorporate investments",
+      "description": "Examutor skill for the Financial Statement Analysis module 'Intercorporate investments'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Intercorporate Investments"
+    },
+    {
+      "skill_id": "CFA2-FSA-02",
+      "section": "FSA",
+      "domain": "Financial Statement Analysis",
+      "name": "Post-employment and share-based pay",
+      "description": "Examutor skill for the Financial Statement Analysis module 'Post-employment and share-based pay'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Employee Compensation: Post-Employment and Share-Based"
+    },
+    {
+      "skill_id": "CFA2-FSA-03",
+      "section": "FSA",
+      "domain": "Financial Statement Analysis",
+      "name": "Multinational operations",
+      "description": "Examutor skill for the Financial Statement Analysis module 'Multinational operations'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Multinational Operations"
+    },
+    {
+      "skill_id": "CFA2-FSA-04",
+      "section": "FSA",
+      "domain": "Financial Statement Analysis",
+      "name": "Analysing financial institutions",
+      "description": "Examutor skill for the Financial Statement Analysis module 'Analysing financial institutions'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Analysis of Financial Institutions"
+    },
+    {
+      "skill_id": "CFA2-FSA-05",
+      "section": "FSA",
+      "domain": "Financial Statement Analysis",
+      "name": "Quality of financial reports",
+      "description": "Examutor skill for the Financial Statement Analysis module 'Quality of financial reports'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Evaluating Quality of Financial Reports"
+    },
+    {
+      "skill_id": "CFA2-FSA-06",
+      "section": "FSA",
+      "domain": "Financial Statement Analysis",
+      "name": "Integrating statement analysis techniques",
+      "description": "Examutor skill for the Financial Statement Analysis module 'Integrating statement analysis techniques'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Integration of Financial Statement Analysis Techniques"
+    },
+    {
+      "skill_id": "CFA2-CF-01",
+      "section": "CF",
+      "domain": "Corporate Finance",
+      "name": "Dividends and share repurchases",
+      "description": "Examutor skill for the Corporate Finance module 'Dividends and share repurchases'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Analysis of Dividends and Share Repurchases"
+    },
+    {
+      "skill_id": "CFA2-CF-02",
+      "section": "CF",
+      "domain": "Corporate Finance",
+      "name": "ESG in investment analysis",
+      "description": "Examutor skill for the Corporate Finance module 'ESG in investment analysis'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Environmental, Social, and Governance (ESG) Considerations in Investment Analysis"
+    },
+    {
+      "skill_id": "CFA2-CF-03",
+      "section": "CF",
+      "domain": "Corporate Finance",
+      "name": "Cost of capital, advanced",
+      "description": "Examutor skill for the Corporate Finance module 'Cost of capital, advanced'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Cost of Capital: Advanced Topics"
+    },
+    {
+      "skill_id": "CFA2-CF-04",
+      "section": "CF",
+      "domain": "Corporate Finance",
+      "name": "Corporate restructuring",
+      "description": "Examutor skill for the Corporate Finance module 'Corporate restructuring'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Corporate Restructuring"
+    },
+    {
+      "skill_id": "CFA2-EQ-01",
+      "section": "EQ",
+      "domain": "Equities",
+      "name": "Equity valuation: applications and process",
+      "description": "Examutor skill for the Equities module 'Equity valuation: applications and process'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Equity Valuation: Applications and Processes"
+    },
+    {
+      "skill_id": "CFA2-EQ-02",
+      "section": "EQ",
+      "domain": "Equities",
+      "name": "Discounted dividend valuation",
+      "description": "Examutor skill for the Equities module 'Discounted dividend valuation'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Discounted Dividend Valuation"
+    },
+    {
+      "skill_id": "CFA2-EQ-03",
+      "section": "EQ",
+      "domain": "Equities",
+      "name": "Free cash flow valuation",
+      "description": "Examutor skill for the Equities module 'Free cash flow valuation'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Free Cash Flow Valuation"
+    },
+    {
+      "skill_id": "CFA2-EQ-04",
+      "section": "EQ",
+      "domain": "Equities",
+      "name": "Price and enterprise value multiples",
+      "description": "Examutor skill for the Equities module 'Price and enterprise value multiples'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Market-Based Valuation: Price and Enterprise Value Multiples"
+    },
+    {
+      "skill_id": "CFA2-EQ-05",
+      "section": "EQ",
+      "domain": "Equities",
+      "name": "Residual income valuation",
+      "description": "Examutor skill for the Equities module 'Residual income valuation'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Residual Income Valuation"
+    },
+    {
+      "skill_id": "CFA2-EQ-06",
+      "section": "EQ",
+      "domain": "Equities",
+      "name": "Private company valuation",
+      "description": "Examutor skill for the Equities module 'Private company valuation'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Private Company Valuation"
+    },
+    {
+      "skill_id": "CFA2-FI-01",
+      "section": "FI",
+      "domain": "Fixed Income",
+      "name": "Term structure and rate dynamics",
+      "description": "Examutor skill for the Fixed Income module 'Term structure and rate dynamics'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "The Term Structure and Interest Rate Dynamics"
+    },
+    {
+      "skill_id": "CFA2-FI-02",
+      "section": "FI",
+      "domain": "Fixed Income",
+      "name": "Arbitrage-free valuation framework",
+      "description": "Examutor skill for the Fixed Income module 'Arbitrage-free valuation framework'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "The Arbitrage-Free Valuation Framework"
+    },
+    {
+      "skill_id": "CFA2-FI-03",
+      "section": "FI",
+      "domain": "Fixed Income",
+      "name": "Bonds with embedded options",
+      "description": "Examutor skill for the Fixed Income module 'Bonds with embedded options'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Valuation and Analysis of Bonds with Embedded Options"
+    },
+    {
+      "skill_id": "CFA2-FI-04",
+      "section": "FI",
+      "domain": "Fixed Income",
+      "name": "Credit analysis models",
+      "description": "Examutor skill for the Fixed Income module 'Credit analysis models'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Credit Analysis Models"
+    },
+    {
+      "skill_id": "CFA2-FI-05",
+      "section": "FI",
+      "domain": "Fixed Income",
+      "name": "Credit default swaps",
+      "description": "Examutor skill for the Fixed Income module 'Credit default swaps'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Credit Default Swaps"
+    },
+    {
+      "skill_id": "CFA2-DER-01",
+      "section": "DER",
+      "domain": "Derivatives and Risk Management",
+      "name": "Pricing and valuing forward commitments",
+      "description": "Examutor skill for the Derivatives and Risk Management module 'Pricing and valuing forward commitments'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Pricing and Valuation of Forward Commitments"
+    },
+    {
+      "skill_id": "CFA2-DER-02",
+      "section": "DER",
+      "domain": "Derivatives and Risk Management",
+      "name": "Valuing contingent claims",
+      "description": "Examutor skill for the Derivatives and Risk Management module 'Valuing contingent claims'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Valuation of Contingent Claims"
+    },
+    {
+      "skill_id": "CFA2-AI-01",
+      "section": "AI",
+      "domain": "Alternative Investments",
+      "name": "Commodities and commodity derivatives",
+      "description": "Examutor skill for the Alternative Investments module 'Commodities and commodity derivatives'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Introduction to Commodities and Commodity Derivatives"
+    },
+    {
+      "skill_id": "CFA2-AI-02",
+      "section": "AI",
+      "domain": "Alternative Investments",
+      "name": "Types of real estate investment",
+      "description": "Examutor skill for the Alternative Investments module 'Types of real estate investment'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Overview of Types of Real Estate Investment"
+    },
+    {
+      "skill_id": "CFA2-AI-03",
+      "section": "AI",
+      "domain": "Alternative Investments",
+      "name": "Real estate through listed securities",
+      "description": "Examutor skill for the Alternative Investments module 'Real estate through listed securities'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Investments in Real Estate through Publicly Traded Securities"
+    },
+    {
+      "skill_id": "CFA2-AI-04",
+      "section": "AI",
+      "domain": "Alternative Investments",
+      "name": "Hedge fund strategies",
+      "description": "Examutor skill for the Alternative Investments module 'Hedge fund strategies'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Hedge Fund Strategies"
+    },
+    {
+      "skill_id": "CFA2-PC-01",
+      "section": "PC",
+      "domain": "Portfolio Construction",
+      "name": "Economics and investment markets",
+      "description": "Examutor skill for the Portfolio Construction module 'Economics and investment markets'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Economics and Investment Markets"
+    },
+    {
+      "skill_id": "CFA2-PC-02",
+      "section": "PC",
+      "domain": "Portfolio Construction",
+      "name": "Active portfolio management",
+      "description": "Examutor skill for the Portfolio Construction module 'Active portfolio management'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Analysis of Active Portfolio Management"
+    },
+    {
+      "skill_id": "CFA2-PC-03",
+      "section": "PC",
+      "domain": "Portfolio Construction",
+      "name": "Exchange-traded funds",
+      "description": "Examutor skill for the Portfolio Construction module 'Exchange-traded funds'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Exchange-Traded Funds: Mechanics and Applications"
+    },
+    {
+      "skill_id": "CFA2-PC-04",
+      "section": "PC",
+      "domain": "Portfolio Construction",
+      "name": "Multifactor models",
+      "description": "Examutor skill for the Portfolio Construction module 'Multifactor models'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Using Multifactor Models"
+    },
+    {
+      "skill_id": "CFA2-PC-05",
+      "section": "PC",
+      "domain": "Portfolio Construction",
+      "name": "Measuring and managing market risk",
+      "description": "Examutor skill for the Portfolio Construction module 'Measuring and managing market risk'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Measuring and Managing Market Risk"
+    },
+    {
+      "skill_id": "CFA2-PC-06",
+      "section": "PC",
+      "domain": "Portfolio Construction",
+      "name": "Backtesting and simulation",
+      "description": "Examutor skill for the Portfolio Construction module 'Backtesting and simulation'.",
+      "prerequisites": [],
+      "question_format": "item_set",
+      "official_module_ref": "Backtesting and Simulation"
+    }
+  ]
+}
