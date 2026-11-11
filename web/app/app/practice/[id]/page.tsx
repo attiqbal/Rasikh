@@ -409,7 +409,7 @@ function Done({ summary }: { summary: Summary; studentSet: PracticeSet }) {
             <a href={`${area}/lessons`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">Your learning path</a>
             <a href={`${area}/cards`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">Review flashcards</a>
             <a href={`${area}/skills`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">Skill map</a>
-            <a href={area} className="inline-flex min-h-11 items-center font-semibold text-primary underline">Today</a>
+            <a href={area} className="inline-flex min-h-11 items-center font-semibold text-primary underline">Home</a>
           </div>
         )}
       </div>

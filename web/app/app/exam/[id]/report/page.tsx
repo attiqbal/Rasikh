@@ -116,7 +116,7 @@ export default function ReportPage({ params }: { params: Promise<{ id: string }>
       <div className="flex flex-wrap gap-x-5 gap-y-1">
         <a href={area ? `${area}/skills` : "/app/practice"} className="inline-flex min-h-11 items-center font-semibold text-primary underline">Skill map</a>
         <a href={area ? `${area}/mock` : "/app/exam"} className="inline-flex min-h-11 items-center font-semibold text-primary underline">Mock exams</a>
-        <a href={area ?? "/app"} className="inline-flex min-h-11 items-center font-semibold text-primary underline">Today</a>
+        <a href={area ?? "/app"} className="inline-flex min-h-11 items-center font-semibold text-primary underline">Home</a>
       </div>
     </div>
   );

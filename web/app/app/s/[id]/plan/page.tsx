@@ -120,7 +120,7 @@ export default function StudyPlan({ params }: { params: Promise<{ id: string }> 
   if (!state.enrolled) {
     return (
       <div className="flex flex-col gap-5">
-        <PageTitle eyebrow="Plan" title="Study plans">
+        <PageTitle back={{ label: "Home", href: `/app/s/${id}` }} title="Study plans">
           A day-by-day course built from our lessons, practice, flashcards and full mocks. Every resource stays free; a
           plan puts them in the right order and keeps you on track.
         </PageTitle>
@@ -152,7 +152,7 @@ export default function StudyPlan({ params }: { params: Promise<{ id: string }> 
 
   return (
     <div className="flex flex-col gap-5">
-      <PageTitle eyebrow="Plan" title={state.title} />
+      <PageTitle back={{ label: "Home", href: `/app/s/${id}` }} title={state.title} />
       <ErrorNote message={error ?? state.error ?? null} />
       {!state.error && (
         <>

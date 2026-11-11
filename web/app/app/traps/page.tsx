@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ApiError, get, type TrapSummary } from "@/lib/api";
 import { PageTitle } from "@/components/app-nav";
+import { studentHref, useCurrentStudent } from "@/lib/current-student";
 import { Card, ErrorNote } from "@/components/ui";
 
 const SECTIONS = [
@@ -12,6 +13,7 @@ const SECTIONS = [
 
 // The trap library: every trap a wrong answer can set, grouped so students can browse by kind.
 export default function TrapLibrary() {
+  const student = useCurrentStudent();
   const [list, setList] = useState<TrapSummary[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [section, setSection] = useState<"reading_writing" | "math">("reading_writing");
@@ -29,7 +31,7 @@ export default function TrapLibrary() {
   const families = Array.from(new Set(shown.filter((t) => t.kind === "trap").map((t) => t.family_name)));
   return (
     <div className="flex flex-col gap-5">
-      <PageTitle eyebrow="Learn" title="Trap guide">
+      <PageTitle back={{ label: "Learn", href: studentHref(student, "/lessons", "/app/learn") }} title="Trap guide">
         Every wrong answer on the SAT is built to catch a particular mistake. Learn the traps, and you can see them
         coming.
       </PageTitle>

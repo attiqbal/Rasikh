@@ -19,9 +19,10 @@ a drop-down (hamburger) on phones, plus a "Start free" bar in the thumb zone.
 | Log in, Start free, Reset password | `/sign-in`, `/sign-up`, `/reset-password` | Account. Sign-up asks "I want to study" or "I'm a parent" (`?as=learner` / `?as=parent` skip the question); under-18s get a link to send a parent |
 
 Header menu (laid out like Mock Test Room's, 2026-11-05): logo as Home, Digital SAT, Try free,
-Packages, How it works, About, then Sign in, Sign up and Start free. Phones and tablets keep every
-link in a bottom tab bar (no hidden menu). Footer: Courses, Free, Account, Examutor columns, the
-giant EXAMUTOR wordmark and the small print. Logo: `web/components/logo.tsx` (also `app/icon.svg`).
+Packages, How it works, About, then Sign in and Start free (2026-11-10: the separate "Sign up" link
+went, it was the same page as Start free). Phones and tablets keep every link in a bottom tab bar
+(no hidden menu). Footer: Courses, Free, Account, Examutor columns with one link per destination
+(2026-11-10: duplicates removed), the giant EXAMUTOR wordmark and the small print. Logo: `web/components/logo.tsx` (also `app/icon.svg`).
 
 Search engines and AI agents: every public page sets its own title, description, canonical link
 and share card; `/robots.txt`, `/sitemap.xml` and `/llms.txt` are built from `web/lib/site.ts`. A new
@@ -37,9 +38,13 @@ overview, voucher codes, packages and prices, students, codes used). See docs/pr
 
 ## Signed in
 
-Shell: `web/components/app-nav.tsx`. Five tabs, as a bottom bar on phones and in the top header
-from tablet width up. The account button (top right) switches student and holds "Students and
-settings", "How Examutor works" and "Sign out". Everything hides during a mock (focus mode).
+Shell: `web/components/app-nav.tsx`. One level of menus only (simplified 2026-11-10): four tabs
+(Home, Learn, Practice, Mock), as a bottom bar on phones and in the top header from tablet width up.
+There are no sub-menus: a page one level down (Skill map, Flashcards, My traps, Spot the trap, Trap
+guide, Study plan) shows a "← Practice" style back link in its title. The account button (top
+right) switches student and holds Study plan, "Your family" or "Account and settings", Packages and
+codes, Admin (owner), Help and Sign out. Everything hides during a mock (focus mode). The Tutor chat
+button is a small round button on phones so it never covers a page's buttons.
 
 Tabs always point into the current student's area: the student in the address, else the one last
 opened on this device, else the only student (`web/lib/current-student.ts`). With several students
@@ -47,27 +52,26 @@ and none chosen yet, a tab opens a "which student?" page.
 
 | Tab | Path | Sub-menu and pages |
 | --- | --- | --- |
-| Today | `/app/s/<id>` | Running mock (resume or end), Daily 10 and streak, today's plan tasks, "work on this next" skill, doors to everything |
-| Learn | `/app/s/<id>/lessons` | Sub-menu: Lessons and videos, Trap guide (`/app/traps`). Lesson `/lessons/LESSON-<skill>` (Lesson and Videos tabs, `#video-<label>` opens one video); watch page `/watch/<label>` for basics videos and trap shorts; trap page `/app/traps/<code>`. Learn, lesson and watch pages carry the topics tracker; Practice and Skill map carry the speed tracker; Mock carries the exam-guide tracker, with its videos at `/mock/watch/<label>` (docs/product/LEARNING_PATH.md) |
-| Practice | `/app/s/<id>/practice` | Sub-menu: Start (quick set + next skill), Skill map, Flashcards, My traps, Spot the trap. Running set `/app/practice/<set>` |
-| Mock | `/app/s/<id>/mock` | Running mock, start mock or practice mode, test layout, before-you-start tips. Exam `/app/exam/<id>`, results `/app/exam/<id>/report` |
-| Plan | `/app/s/<id>/plan` | Choose a plan, or today's tasks and catch-up |
+| Home | `/app/s/<id>` | Only what to do now: running mock (resume or end), Daily 10 and streak, "work on this next" skill, today's plan tasks (or "Choose a plan"). Study plan `/plan` sits under Home |
+| Learn | `/app/s/<id>/lessons` | The path itself (no side tracker on the hub): units per subject, then a Traps section with the Trap guide (`/app/traps`) and trap shorts. Lesson `/lessons/LESSON-<skill>` (Lesson and Videos tabs, `#video-<label>` opens one video); watch page `/watch/<label>` for basics videos and trap shorts; trap page `/app/traps/<code>`. Learn, lesson and watch pages carry the topics tracker; Practice and Skill map carry the speed tracker; Mock carries the exam-guide tracker, with its videos at `/mock/watch/<label>` (docs/product/LEARNING_PATH.md) |
+| Practice | `/app/s/<id>/practice` | Four tool doors at the top (Skill map, Flashcards with due count, My traps, Spot the trap), then quick set, speed, practise next, unit checks. Running set `/app/practice/<set>` |
+| Mock | `/app/s/<id>/mock` | Running mock, then the full mock (start, or practice mode) first, before-you-start tips, then the exam guide videos. Exam `/app/exam/<id>`, results `/app/exam/<id>/report` |
 
 `/app` is the family dashboard for parent accounts ("Your family": each child's streak and week, skills,
 study plan, a door into their area and their AI tutor setting; add a child; add your own study
-profile) and "Account and settings" for learner accounts, who land on their own Today page after
+profile) and "Account and settings" for learner accounts, who land on their own Home page after
 sign-in. The account menu also has a Course switcher (the student's enrolled exams).
 
 ## Cross-links
 
-- Today: next skill to its lesson and to a practice set; plan tasks to the plan; doors to every hub.
+- Home: next skill to its lesson, to a practice set and to the skill map; plan tasks to the plan.
 - Lesson: breadcrumb to Learn; Videos tab with a practice set per video; "Keep going" card with the
   next lesson in the same section, the traps that show up on this skill, skill map and flashcards.
 - Skill map: each skill to a practice set and to its lesson.
 - Practice set done: per-skill results by name, "Read the lesson" for the weakest skill, another
-  set, flashcards, skill map, Today.
+  set, flashcards, skill map, Home.
 - Mock results: breadcrumb to Mock; "What to work on next" (three weakest skills to their lessons);
-  skill bars by name; links to skill map, Mock and Today.
+  skill bars by name; links to skill map, Mock and Home.
 - Trap page: breadcrumb to the trap guide; "Where it shows up" to each skill's lesson.
 - Plan tasks: practice to the Practice hub, focus to the skill map, videos to the lesson's Videos
   tab, flashcards, Spot the trap, mocks to the Mock hub.

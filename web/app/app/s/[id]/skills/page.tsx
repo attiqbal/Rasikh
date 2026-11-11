@@ -49,7 +49,7 @@ export default function Skills({ params }: { params: Promise<{ id: string }> }) 
   return (
     <PracticeFrame studentId={id}>
     <div className="flex flex-col gap-6">
-      <PageTitle eyebrow="Practice" title="Skill map" />
+      <PageTitle back={{ label: "Practice", href: `/app/s/${id}/practice` }} title="Skill map" />
       <ErrorNote message={error} />
       {focus && (
         <Card className="flex items-center justify-between gap-3 border-primary">

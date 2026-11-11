@@ -66,8 +66,22 @@ export default function PracticeHub({ params }: { params: Promise<{ id: string }
     <PracticeFrame studentId={id}>
       <div className="flex flex-col gap-6">
         <PageTitle title="Practice">
-          Build speed and accuracy. Timed sets run at test pace, every answer is explained, and every miss becomes a flashcard.
+          Timed sets at test pace. Every answer is explained and every miss becomes a flashcard.
         </PageTitle>
+        <nav aria-label="Practice tools">
+          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <Tool href={`/app/s/${id}/skills`} icon={<Layers />} title="Skill map" body="Level and pace" />
+            <Tool
+              href={`/app/s/${id}/cards`}
+              icon={<Check />}
+              title="Flashcards"
+              body={due ? `${due} due now` : "Your misses"}
+              badge={due ?? 0}
+            />
+            <Tool href={`/app/s/${id}/traps`} icon={<ShieldAlert />} title="My traps" body="Your trip-ups" />
+            <Tool href={`/app/s/${id}/spot`} icon={<Crosshair />} title="Spot the trap" body="Quick game" />
+          </ul>
+        </nav>
         <ErrorNote message={error ?? drill.error ?? unitCheck.error} />
 
         <Card className="flex flex-col gap-4">
@@ -184,30 +198,23 @@ export default function PracticeHub({ params }: { params: Promise<{ id: string }
           ))}
         </section>
 
-        <ul className="grid gap-3 sm:grid-cols-2">
-          <Door href={`/app/s/${id}/skills`} icon={<Layers />} title="Skill map" body="Every skill with its level and pace. Tap one to practise it." />
-          <Door
-            href={`/app/s/${id}/cards`}
-            icon={<Check />}
-            title="Flashcards"
-            body={due === null ? "Questions you missed, spaced out so they stick." : due === 0 ? "No cards due right now." : `${due} card${due === 1 ? "" : "s"} due now.`}
-          />
-          <Door href={`/app/s/${id}/traps`} icon={<ShieldAlert />} title="My traps" body="The tricky answers that catch you most, and the check for each." />
-          <Door href={`/app/s/${id}/spot`} icon={<Crosshair />} title="Spot the trap" body="A quick game: find the answer built to fool you." />
-        </ul>
       </div>
     </PracticeFrame>
   );
 }
 
-function Door({ href, icon, title, body }: { href: string; icon: ReactNode; title: string; body: string }) {
+/** A compact door to one practice tool: one tap from the top of the hub. */
+function Tool({ href, icon, title, body, badge = 0 }: { href: string; icon: ReactNode; title: string; body: string; badge?: number }) {
   return (
     <li>
-      <a href={href} className="flex h-full items-start gap-4 rounded-lg border-2 border-transparent bg-card p-5 hover:border-primary">
-        <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground [&>svg]:size-5">{icon}</span>
-        <span>
-          <span className="block font-display text-2xl leading-[0.95] text-heading">{title}</span>
-          <span className="mt-1 block text-sm text-muted-foreground">{body}</span>
+      <a href={href} className="flex h-full min-h-16 items-center gap-3 rounded-[var(--radius-md)] bg-card px-3 py-2 ring-2 ring-transparent hover:ring-primary">
+        <span aria-hidden className="relative grid size-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground [&>svg]:size-5">
+          {icon}
+          {badge > 0 && <span className="absolute -right-1 -top-1 grid min-w-5 place-items-center rounded-full bg-heading px-1 text-[10px] font-bold text-background">{badge}</span>}
+        </span>
+        <span className="min-w-0">
+          <span className="block font-semibold leading-tight text-heading">{title}</span>
+          <span className="block truncate text-xs text-muted-foreground">{body}</span>
         </span>
       </a>
     </li>
