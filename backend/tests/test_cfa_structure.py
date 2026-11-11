@@ -188,3 +188,14 @@ def test_no_generated_text_names_prep_providers() -> None:
             assert not banned.search((ROOT / "content" / level / rel).read_text())
         for p in (ROOT / "content" / level / "lessons").glob("*.json"):
             assert not banned.search(p.read_text())
+
+
+def test_registry_places_every_cfa_level_in_the_catalogue_grid_and_keeps_it_unlisted() -> None:
+    from app.modules.curriculum import exams
+
+    for code in LEVELS:
+        e = exams.get(code)
+        assert e.stage == "profession" and e.subject == "finance"
+        assert e.stage in exams.STAGES
+        assert e.status == "planned" and not e.listed  # stays hidden until the content is proper
+    assert all(e.stage in exams.STAGES for e in exams.all_exams())
