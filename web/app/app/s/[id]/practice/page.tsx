@@ -31,9 +31,11 @@ export default function PracticeHub({ params }: { params: Promise<{ id: string }
   const unitCheck = useUnitCheck(id);
 
   useEffect(() => {
-    get<{ cards: unknown[] }>(`/students/${id}/flashcards/due`)
-      .then((r) => setDue(r.cards.length))
-      .catch(() => setDue(null));
+    // Due now: misses (from practice and mocks) plus cards due in the study decks.
+    Promise.all([
+      get<{ cards: unknown[] }>(`/students/${id}/flashcards/due`).then((r) => r.cards.length).catch(() => 0),
+      get<{ totals: { due: number } }>(`/students/${id}/decks`).then((r) => r.totals.due).catch(() => 0),
+    ]).then(([misses, decks]) => setDue(misses + decks));
   }, [id]);
 
   async function start(body: Record<string, unknown>, scope: string) {
@@ -75,7 +77,7 @@ export default function PracticeHub({ params }: { params: Promise<{ id: string }
               href={`/app/s/${id}/cards`}
               icon={<Check />}
               title="Flashcards"
-              body={due ? `${due} due now` : "Your misses"}
+              body={due ? `${due} due now` : "Words, formulas, traps"}
               badge={due ?? 0}
             />
             <Tool href={`/app/s/${id}/traps`} icon={<ShieldAlert />} title="My traps" body="Your trip-ups" />

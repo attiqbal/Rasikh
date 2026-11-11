@@ -11,6 +11,7 @@ from sqlalchemy import (
     Boolean,
     CheckConstraint,
     DateTime,
+    Float,
     ForeignKey,
     Integer,
     SmallInteger,
@@ -114,4 +115,61 @@ class TrapRound(Base):
     method_version: Mapped[str] = mapped_column(
         String(24), default="spot-trap-v1", server_default="spot-trap-v1"
     )
+    created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
+
+
+class DeckCardState(Base):
+    """Where one student is with one card of a study deck (content/<exam>/flashcards).
+
+    Card text lives in the deck file; this row holds only the schedule. `card_version` is the
+    card's `v` when it was last reviewed, and `schedule_version` the method that set `due_at`
+    (invariant 3).
+    """
+
+    __tablename__ = "learn_deck_card_state"
+    __table_args__ = (
+        UniqueConstraint("student_profile_id", "card_id"),
+        CheckConstraint("last_rating in ('again','hard','good','easy')", name="rating"),
+    )
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    student_profile_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("identity_student_profiles.id", ondelete="CASCADE"), index=True
+    )
+    exam_code: Mapped[str] = mapped_column(String(16))
+    deck_id: Mapped[str] = mapped_column(String(64))
+    card_id: Mapped[str] = mapped_column(String(32))
+    card_version: Mapped[int] = mapped_column(Integer)
+    interval_days: Mapped[float] = mapped_column(Float)
+    ease: Mapped[float] = mapped_column(Float)
+    due_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    reviews: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    lapses: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    last_rating: Mapped[str] = mapped_column(String(8))
+    last_reviewed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    schedule_version: Mapped[str] = mapped_column(String(24))
+    created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
+
+
+class DeckQuiz(Base):
+    """A multiple-choice quiz built from one deck. The questions (with their keys) are fixed when
+    the quiz starts and the keys are sent only after each answer. Answers are final once given;
+    the score is marked by `deck-quiz-v1`, stored on the row (invariant 3). A study aid only:
+    it never reaches scoring or the score estimate.
+    """
+
+    __tablename__ = "learn_deck_quizzes"
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    student_profile_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("identity_student_profiles.id", ondelete="CASCADE"), index=True
+    )
+    exam_code: Mapped[str] = mapped_column(String(16))
+    deck_id: Mapped[str] = mapped_column(String(64))
+    deck_version: Mapped[int] = mapped_column(Integer)
+    questions: Mapped[list[Any]] = mapped_column(JSONB)
+    answers: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict, server_default="{}")
+    correct: Mapped[int] = mapped_column(SmallInteger, default=0, server_default="0")
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    method_version: Mapped[str] = mapped_column(String(24))
     created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]

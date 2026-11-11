@@ -33,6 +33,9 @@ class Settings(BaseSettings):
     # A private test may set this to true to also serve drafts whose difficulty was reviewed;
     # such items are labelled "unreviewed" in the API and must never be used for public launch.
     serve_unreviewed_items: bool = False
+    # Study decks (content/<exam>/flashcards) start as drafts. Only approved decks are shown,
+    # unless a private review sets this to true; drafts are then labelled "Draft" in the app.
+    show_draft_decks: bool = False
 
     # Tutor. Every student with guardian consent gets the built-in tutor, which answers from the
     # written explanations, steps, choice rationales and lesson notes (no AI, no network).

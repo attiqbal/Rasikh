@@ -1,0 +1,201 @@
+{
+ "id": "gre-quant-facts",
+ "exam": "gre",
+ "kind": "formula",
+ "title": "Quant facts and formulas",
+ "blurb": "The number properties, rates and geometry facts the GRE expects you to know without a formula sheet.",
+ "skills": [
+  "GRE-QR-01"
+ ],
+ "version": 1,
+ "status": "draft",
+ "source": "original",
+ "review": {
+  "reviewed_by": null,
+  "reviewed_at": null
+ },
+ "cards": [
+  {
+   "id": "GRE-QNT-001",
+   "v": 1,
+   "level": "easy",
+   "skill": "GRE-QR-01",
+   "front": "Is 0 even, odd, positive or negative?",
+   "back": "0 is even, and it is neither positive nor negative."
+  },
+  {
+   "id": "GRE-QNT-002",
+   "v": 1,
+   "level": "easy",
+   "skill": "GRE-QR-01",
+   "front": "Is 1 a prime number?",
+   "back": "No. A prime has exactly two positive factors. The smallest prime is 2, the only even prime."
+  },
+  {
+   "id": "GRE-QNT-003",
+   "v": 1,
+   "level": "medium",
+   "skill": "GRE-QR-01",
+   "front": "Number of factors of n = p^a × q^b",
+   "back": "(a + 1)(b + 1).",
+   "example": "72 = 2³ × 3²: (3 + 1)(2 + 1) = 12 factors."
+  },
+  {
+   "id": "GRE-QNT-004",
+   "v": 1,
+   "level": "medium",
+   "skill": "GRE-QR-01",
+   "front": "Even and odd rules",
+   "back": "even ± even = even; odd ± odd = even; even ± odd = odd. Odd × odd = odd; anything × even = even."
+  },
+  {
+   "id": "GRE-QNT-005",
+   "v": 1,
+   "level": "hard",
+   "skill": "GRE-QR-01",
+   "front": "Remainder when dividing",
+   "back": "If n = dq + r, then 0 ≤ r < d. The remainder is always less than the divisor.",
+   "example": "17 ÷ 5: 17 = 5 × 3 + 2, remainder 2."
+  },
+  {
+   "id": "GRE-QNT-006",
+   "v": 1,
+   "level": "medium",
+   "skill": "GRE-QR-02",
+   "front": "Percent of a percent",
+   "back": "Multiply the decimals. 20% of 30% = 0.2 × 0.3 = 6%."
+  },
+  {
+   "id": "GRE-QNT-007",
+   "v": 1,
+   "level": "medium",
+   "skill": "GRE-QR-02",
+   "front": "Ratio parts",
+   "back": "In a ratio a:b, the whole is a + b parts.",
+   "example": "Boys:girls = 3:5 in a class of 40 means 15 boys."
+  },
+  {
+   "id": "GRE-QNT-008",
+   "v": 1,
+   "level": "medium",
+   "skill": "GRE-QR-08",
+   "front": "Combined work rate",
+   "back": "Add the rates (jobs per hour). Time together = 1 / (1/a + 1/b).",
+   "example": "3 h and 6 h alone: together 1/(1/3 + 1/6) = 2 h."
+  },
+  {
+   "id": "GRE-QNT-009",
+   "v": 1,
+   "level": "hard",
+   "skill": "GRE-QR-08",
+   "front": "Average speed for a round trip",
+   "back": "Total distance ÷ total time; not the average of the two speeds.",
+   "example": "60 there and 40 back gives 48, not 50."
+  },
+  {
+   "id": "GRE-QNT-010",
+   "v": 1,
+   "level": "medium",
+   "skill": "GRE-QR-04",
+   "front": "(x^a)(y^a)",
+   "back": "(xy)^a: multiply the bases when the exponents match."
+  },
+  {
+   "id": "GRE-QNT-011",
+   "v": 1,
+   "level": "medium",
+   "skill": "GRE-QR-04",
+   "front": "Any nonzero number to the power 0",
+   "back": "1."
+  },
+  {
+   "id": "GRE-QNT-012",
+   "v": 1,
+   "level": "hard",
+   "skill": "GRE-QR-04",
+   "front": "Comparing powers of a fraction between 0 and 1",
+   "back": "Higher powers are smaller: (1/2)² < (1/2). Roots are larger: √(1/4) = 1/2."
+  },
+  {
+   "id": "GRE-QNT-013",
+   "v": 1,
+   "level": "medium",
+   "skill": "GRE-QR-03",
+   "front": "|x| < a (a > 0)",
+   "back": "-a < x < a."
+  },
+  {
+   "id": "GRE-QNT-014",
+   "v": 1,
+   "level": "medium",
+   "skill": "GRE-QR-03",
+   "front": "Flipping an inequality",
+   "back": "Multiply or divide both sides by a negative number and the sign flips."
+  },
+  {
+   "id": "GRE-QNT-015",
+   "v": 1,
+   "level": "medium",
+   "skill": "GRE-QR-05",
+   "front": "Triangle inequality",
+   "back": "Any side is less than the sum and more than the difference of the other two sides."
+  },
+  {
+   "id": "GRE-QNT-016",
+   "v": 1,
+   "level": "medium",
+   "skill": "GRE-QR-05",
+   "front": "Interior angles of a polygon with n sides",
+   "back": "(n - 2) × 180°.",
+   "example": "A hexagon: 4 × 180° = 720°."
+  },
+  {
+   "id": "GRE-QNT-017",
+   "v": 1,
+   "level": "easy",
+   "skill": "GRE-QR-05",
+   "front": "Area of a triangle and a trapezoid",
+   "back": "Triangle: ½ × base × height. Trapezoid: ½ × (sum of parallel sides) × height."
+  },
+  {
+   "id": "GRE-QNT-018",
+   "v": 1,
+   "level": "medium",
+   "skill": "GRE-QR-06",
+   "front": "Permutations versus combinations",
+   "back": "Order matters: nPr = n!/(n - r)!. Order does not matter: nCr = n!/(r!(n - r)!)."
+  },
+  {
+   "id": "GRE-QNT-019",
+   "v": 1,
+   "level": "medium",
+   "skill": "GRE-QR-06",
+   "front": "P(A or B)",
+   "back": "P(A) + P(B) - P(A and B). Subtract the overlap once."
+  },
+  {
+   "id": "GRE-QNT-020",
+   "v": 1,
+   "level": "hard",
+   "skill": "GRE-QR-06",
+   "front": "Normal distribution rule of thumb",
+   "back": "About 68% of values lie within 1 standard deviation of the mean, 95% within 2, 99.7% within 3."
+  },
+  {
+   "id": "GRE-QNT-021",
+   "v": 1,
+   "level": "medium",
+   "skill": "GRE-QR-06",
+   "front": "Median of an even number of values",
+   "back": "The mean of the two middle values once sorted."
+  },
+  {
+   "id": "GRE-QNT-022",
+   "v": 1,
+   "level": "medium",
+   "skill": "GRE-QR-11",
+   "front": "Distance between two points",
+   "back": "√((x2 - x1)² + (y2 - y1)²)."
+  }
+ ]
+}

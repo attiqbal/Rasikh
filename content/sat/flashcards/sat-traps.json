@@ -1,0 +1,115 @@
+{
+ "id": "sat-traps",
+ "exam": "sat",
+ "kind": "trap",
+ "title": "Answer traps",
+ "blurb": "Name the trap and you will stop falling for it. Each card is one way a wrong choice tempts you.",
+ "skills": [
+  "RW-IAI-01"
+ ],
+ "version": 1,
+ "status": "draft",
+ "source": "original",
+ "review": {
+  "reviewed_by": null,
+  "reviewed_at": null
+ },
+ "cards": [
+  {
+   "id": "SAT-TRP-001",
+   "v": 1,
+   "level": "medium",
+   "skill": "RW-IAI-01",
+   "front": "True but not the point",
+   "back": "A real detail from the text that does not answer this question. Ask: does it answer what is asked?"
+  },
+  {
+   "id": "SAT-TRP-002",
+   "v": 1,
+   "level": "medium",
+   "skill": "RW-IAI-01",
+   "front": "Goes too far",
+   "back": "The choice claims more than the text supports, often with words like always, all or proves."
+  },
+  {
+   "id": "SAT-TRP-003",
+   "v": 1,
+   "level": "medium",
+   "skill": "RW-IAI-01",
+   "front": "Only half the story",
+   "back": "The choice covers one part of the text and leaves out the rest the question asks about."
+  },
+  {
+   "id": "SAT-TRP-004",
+   "v": 1,
+   "level": "medium",
+   "skill": "RW-IAI-01",
+   "front": "Sounds smart, never said",
+   "back": "A reasonable-sounding idea the text never states or implies."
+  },
+  {
+   "id": "SAT-TRP-005",
+   "v": 1,
+   "level": "medium",
+   "skill": "RW-IAI-01",
+   "front": "Backwards",
+   "back": "Swaps cause and effect, or who did what to whom."
+  },
+  {
+   "id": "SAT-TRP-006",
+   "v": 1,
+   "level": "medium",
+   "skill": "RW-CAS-01",
+   "front": "Near miss word",
+   "back": "A word that looks or sounds right but has the wrong meaning or tone in this sentence."
+  },
+  {
+   "id": "SAT-TRP-007",
+   "v": 1,
+   "level": "hard",
+   "skill": "RW-IAI-03",
+   "front": "Right number, wrong claim",
+   "back": "The choice reads the graph correctly but does not support the claim the text makes."
+  },
+  {
+   "id": "SAT-TRP-008",
+   "v": 1,
+   "level": "medium",
+   "skill": "MATH-PSD-02",
+   "front": "Percent trap",
+   "back": "A percent taken of the wrong base, or two percent changes simply added together."
+  },
+  {
+   "id": "SAT-TRP-009",
+   "v": 1,
+   "level": "medium",
+   "skill": "MATH-ALG-01",
+   "front": "Stopped one step early",
+   "back": "You found x, but the question asked for 2x + 1. Reread the last line before you choose."
+  },
+  {
+   "id": "SAT-TRP-010",
+   "v": 1,
+   "level": "medium",
+   "skill": "MATH-ALG-01",
+   "front": "Sign slip",
+   "back": "The right size of answer with the wrong sign, often from distributing a minus."
+  },
+  {
+   "id": "SAT-TRP-011",
+   "v": 1,
+   "level": "medium",
+   "skill": "MATH-PSD-01",
+   "front": "Unit mix-up",
+   "back": "The answer is in minutes when the question asked for hours, or units were mixed in the working."
+  },
+  {
+   "id": "SAT-TRP-012",
+   "v": 1,
+   "level": "hard",
+   "skill": "MATH-ADV-01",
+   "front": "Misused a rule",
+   "back": "(a + b)² is not a² + b². √(a + b) is not √a + √b."
+  }
+ ]
+}

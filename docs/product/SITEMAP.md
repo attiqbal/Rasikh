@@ -46,6 +46,10 @@ right) switches student and holds Study plan, "Your family" or "Account and sett
 codes, Admin (owner), Help and Sign out. Everything hides during a mock (focus mode). The Tutor chat
 button is a small round button on phones so it never covers a page's buttons.
 
+Flashcards (`/app/s/<id>/cards`) go one level further, each with a back link: a deck
+(`/cards/<deck>`), a study session (`/cards/study`), a deck quiz (`/cards/quiz/<id>`) and Your
+misses (`/cards/misses`). See docs/product/FLASHCARDS.md.
+
 Tabs always point into the current student's area: the student in the address, else the one last
 opened on this device, else the only student (`web/lib/current-student.ts`). With several students
 and none chosen yet, a tab opens a "which student?" page.

@@ -1,0 +1,280 @@
+{
+ "id": "sat-math-facts",
+ "exam": "sat",
+ "kind": "formula",
+ "title": "Math formulas and facts",
+ "blurb": "The formulas and facts worth knowing by heart, so the reference sheet is a backup, not a crutch.",
+ "skills": [
+  "MATH-ALG-02"
+ ],
+ "version": 1,
+ "status": "draft",
+ "source": "original",
+ "review": {
+  "reviewed_by": null,
+  "reviewed_at": null
+ },
+ "cards": [
+  {
+   "id": "SAT-MTH-001",
+   "v": 1,
+   "level": "easy",
+   "skill": "MATH-ALG-02",
+   "front": "Slope from two points (x1, y1) and (x2, y2)",
+   "back": "m = (y2 - y1) / (x2 - x1): rise over run.",
+   "example": "(1, 2) and (3, 8): m = 6/2 = 3."
+  },
+  {
+   "id": "SAT-MTH-002",
+   "v": 1,
+   "level": "easy",
+   "skill": "MATH-ALG-02",
+   "front": "Slope-intercept form",
+   "back": "y = mx + b, where m is the slope and b is the y-intercept.",
+   "example": "y = -2x + 5 crosses the y-axis at 5 and falls 2 for each step right."
+  },
+  {
+   "id": "SAT-MTH-003",
+   "v": 1,
+   "level": "medium",
+   "skill": "MATH-ALG-02",
+   "front": "Parallel and perpendicular slopes",
+   "back": "Parallel lines have equal slopes. Perpendicular slopes multiply to -1 (negative reciprocals).",
+   "example": "Perpendicular to slope 2/3 is slope -3/2."
+  },
+  {
+   "id": "SAT-MTH-004",
+   "v": 1,
+   "level": "medium",
+   "skill": "MATH-ALG-04",
+   "front": "When does a system of two linear equations have no solution?",
+   "back": "When the lines are parallel: same slope, different intercepts.",
+   "example": "y = 2x + 1 and y = 2x - 4 never meet."
+  },
+  {
+   "id": "SAT-MTH-005",
+   "v": 1,
+   "level": "medium",
+   "skill": "MATH-ALG-04",
+   "front": "When does a system have infinitely many solutions?",
+   "back": "When both equations describe the same line: one is a multiple of the other.",
+   "example": "2x + 4y = 6 and x + 2y = 3."
+  },
+  {
+   "id": "SAT-MTH-006",
+   "v": 1,
+   "level": "easy",
+   "skill": "MATH-ADV-02",
+   "front": "Quadratic formula for ax² + bx + c = 0",
+   "back": "x = (-b ± √(b² - 4ac)) / (2a)."
+  },
+  {
+   "id": "SAT-MTH-007",
+   "v": 1,
+   "level": "medium",
+   "skill": "MATH-ADV-02",
+   "front": "The discriminant and what it tells you",
+   "back": "D = b² - 4ac. D > 0: two real roots. D = 0: one repeated root. D < 0: no real roots."
+  },
+  {
+   "id": "SAT-MTH-008",
+   "v": 1,
+   "level": "medium",
+   "skill": "MATH-ADV-02",
+   "front": "Sum and product of the roots of ax² + bx + c = 0",
+   "back": "Sum = -b/a. Product = c/a.",
+   "example": "x² - 5x + 6 = 0: roots add to 5 and multiply to 6 (they are 2 and 3)."
+  },
+  {
+   "id": "SAT-MTH-009",
+   "v": 1,
+   "level": "medium",
+   "skill": "MATH-ADV-03",
+   "front": "Vertex of y = ax² + bx + c",
+   "back": "x = -b/(2a); put that x back in to get y.",
+   "example": "y = x² - 6x + 1: vertex at x = 3, y = -8."
+  },
+  {
+   "id": "SAT-MTH-010",
+   "v": 1,
+   "level": "medium",
+   "skill": "MATH-ADV-03",
+   "front": "Vertex form of a parabola",
+   "back": "y = a(x - h)² + k has its vertex at (h, k). a > 0 opens up, a < 0 opens down."
+  },
+  {
+   "id": "SAT-MTH-011",
+   "v": 1,
+   "level": "medium",
+   "skill": "MATH-ADV-03",
+   "front": "Exponential growth model",
+   "back": "y = a(1 + r)^t: a is the start value, r the growth rate per period, t the number of periods.",
+   "example": "500 growing 4% a year: 500(1.04)^t."
+  },
+  {
+   "id": "SAT-MTH-012",
+   "v": 1,
+   "level": "hard",
+   "skill": "MATH-ADV-03",
+   "front": "Linear versus exponential change",
+   "back": "Linear adds the same amount each step. Exponential multiplies by the same factor each step."
+  },
+  {
+   "id": "SAT-MTH-013",
+   "v": 1,
+   "level": "easy",
+   "skill": "MATH-ADV-01",
+   "front": "Difference of squares",
+   "back": "a² - b² = (a + b)(a - b).",
+   "example": "x² - 49 = (x + 7)(x - 7)."
+  },
+  {
+   "id": "SAT-MTH-014",
+   "v": 1,
+   "level": "medium",
+   "skill": "MATH-ADV-01",
+   "front": "Exponent rules for x^a · x^b and (x^a)^b",
+   "back": "Multiply same base: add exponents (x^(a+b)). Power of a power: multiply exponents (x^(ab))."
+  },
+  {
+   "id": "SAT-MTH-015",
+   "v": 1,
+   "level": "medium",
+   "skill": "MATH-ADV-01",
+   "front": "Negative and fractional exponents",
+   "back": "x^(-n) = 1/x^n, and x^(1/n) is the nth root of x.",
+   "example": "8^(1/3) = 2 and 2^(-3) = 1/8."
+  },
+  {
+   "id": "SAT-MTH-016",
+   "v": 1,
+   "level": "easy",
+   "skill": "MATH-PSD-02",
+   "front": "Percent change",
+   "back": "(new - old) / old × 100%. Always divide by the original value.",
+   "example": "40 to 50 is a 25% increase; 50 to 40 is a 20% decrease."
+  },
+  {
+   "id": "SAT-MTH-017",
+   "v": 1,
+   "level": "medium",
+   "skill": "MATH-PSD-02",
+   "front": "Two percent changes in a row",
+   "back": "Multiply the factors; do not add the percents. Up 10% then down 10% is 1.1 × 0.9 = 0.99, a 1% drop."
+  },
+  {
+   "id": "SAT-MTH-018",
+   "v": 1,
+   "level": "medium",
+   "skill": "MATH-PSD-03",
+   "front": "Mean versus median when there is an outlier",
+   "back": "An outlier pulls the mean toward it; the median barely moves.",
+   "example": "Put 100 into the set {2, 3, 4}: the mean jumps from 3 to 27.25, the median moves only from 3 to 3.5."
+  },
+  {
+   "id": "SAT-MTH-019",
+   "v": 1,
+   "level": "medium",
+   "skill": "MATH-PSD-03",
+   "front": "What standard deviation measures",
+   "back": "How spread out the values are around the mean. More bunched values give a smaller standard deviation."
+  },
+  {
+   "id": "SAT-MTH-020",
+   "v": 1,
+   "level": "easy",
+   "skill": "MATH-PSD-05",
+   "front": "Probability of an event",
+   "back": "Favourable outcomes ÷ total equally likely outcomes."
+  },
+  {
+   "id": "SAT-MTH-021",
+   "v": 1,
+   "level": "medium",
+   "skill": "MATH-PSD-05",
+   "front": "Conditional probability from a two-way table",
+   "back": "Use only the row or column you are told about as the total. \"Given it is a cat\" means divide by the number of cats."
+  },
+  {
+   "id": "SAT-MTH-022",
+   "v": 1,
+   "level": "easy",
+   "skill": "MATH-GEO-03",
+   "front": "Pythagorean theorem",
+   "back": "In a right triangle, a² + b² = c², where c is the side opposite the right angle (the hypotenuse)."
+  },
+  {
+   "id": "SAT-MTH-023",
+   "v": 1,
+   "level": "medium",
+   "skill": "MATH-GEO-03",
+   "front": "Special right triangles",
+   "back": "45-45-90 sides: x, x, x√2. 30-60-90 sides: x, x√3, 2x (short side opposite 30°)."
+  },
+  {
+   "id": "SAT-MTH-024",
+   "v": 1,
+   "level": "medium",
+   "skill": "MATH-GEO-03",
+   "front": "SOH CAH TOA",
+   "back": "sin = opposite/hypotenuse, cos = adjacent/hypotenuse, tan = opposite/adjacent."
+  },
+  {
+   "id": "SAT-MTH-025",
+   "v": 1,
+   "level": "hard",
+   "skill": "MATH-GEO-03",
+   "front": "sin and cos of complementary angles",
+   "back": "sin(x°) = cos(90° - x°).",
+   "example": "If sin A = 0.6 in a right triangle, the cosine of the other acute angle is also 0.6."
+  },
+  {
+   "id": "SAT-MTH-026",
+   "v": 1,
+   "level": "medium",
+   "skill": "MATH-GEO-04",
+   "front": "Equation of a circle",
+   "back": "(x - h)² + (y - k)² = r², with centre (h, k) and radius r."
+  },
+  {
+   "id": "SAT-MTH-027",
+   "v": 1,
+   "level": "medium",
+   "skill": "MATH-GEO-04",
+   "front": "Arc length and sector area",
+   "back": "Arc = (angle/360) × 2πr. Sector = (angle/360) × πr². With radians: arc = rθ."
+  },
+  {
+   "id": "SAT-MTH-028",
+   "v": 1,
+   "level": "easy",
+   "skill": "MATH-GEO-04",
+   "front": "Degrees to radians",
+   "back": "Multiply by π/180. 180° = π radians, 90° = π/2."
+  },
+  {
+   "id": "SAT-MTH-029",
+   "v": 1,
+   "level": "easy",
+   "skill": "MATH-GEO-02",
+   "front": "Angles in a triangle; angles on a straight line",
+   "back": "Triangle angles add to 180°. Angles on a straight line add to 180°."
+  },
+  {
+   "id": "SAT-MTH-030",
+   "v": 1,
+   "level": "medium",
+   "skill": "MATH-GEO-02",
+   "front": "Similar triangles",
+   "back": "Matching angles are equal and matching sides are in the same ratio. Areas scale by the ratio squared."
+  },
+  {
+   "id": "SAT-MTH-031",
+   "v": 1,
+   "level": "medium",
+   "skill": "MATH-GEO-01",
+   "front": "Volume of a cylinder, cone and sphere",
+   "back": "Cylinder πr²h. Cone (1/3)πr²h. Sphere (4/3)πr³."
+  }
+ ]
+}

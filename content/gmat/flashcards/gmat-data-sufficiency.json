@@ -1,0 +1,99 @@
+{
+ "id": "gmat-data-sufficiency",
+ "exam": "gmat",
+ "kind": "strategy",
+ "title": "Data sufficiency rules",
+ "blurb": "Data sufficiency is a logic game. These rules stop you solving when you only need to know you could.",
+ "skills": [
+  "GM-DI-01"
+ ],
+ "version": 1,
+ "status": "draft",
+ "source": "original",
+ "review": {
+  "reviewed_by": null,
+  "reviewed_at": null
+ },
+ "cards": [
+  {
+   "id": "GM-DS-001",
+   "v": 1,
+   "level": "easy",
+   "skill": "GM-DI-01",
+   "front": "The five data sufficiency answers",
+   "back": "A: (1) alone. B: (2) alone. C: both together, neither alone. D: each alone. E: not enough even together."
+  },
+  {
+   "id": "GM-DS-002",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-DI-01",
+   "front": "Sufficient means...",
+   "back": "The statement leads to exactly one answer. For a yes/no question, a definite yes or a definite no are both sufficient."
+  },
+  {
+   "id": "GM-DS-003",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-DI-01",
+   "front": "Evaluate each statement on its own first",
+   "back": "Forget statement (1) when you test statement (2). Only combine them if neither works alone."
+  },
+  {
+   "id": "GM-DS-004",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-DI-01",
+   "front": "You do not need the value",
+   "back": "Stop as soon as you know a single value can be found. Do not finish the arithmetic."
+  },
+  {
+   "id": "GM-DS-005",
+   "v": 1,
+   "level": "hard",
+   "skill": "GM-DI-01",
+   "front": "Two linear equations, two unknowns",
+   "back": "Usually sufficient, unless the equations are the same line or parallel lines."
+  },
+  {
+   "id": "GM-DS-006",
+   "v": 1,
+   "level": "hard",
+   "skill": "GM-DI-01",
+   "front": "Testing numbers in data sufficiency",
+   "back": "Pick values that satisfy the statement and see if the answer changes. Try 0, negatives and fractions."
+  },
+  {
+   "id": "GM-DS-007",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-DI-01",
+   "front": "Hidden constraints",
+   "back": "Counts of people or objects are whole numbers and not negative. Those limits can make a statement sufficient."
+  },
+  {
+   "id": "GM-DS-008",
+   "v": 1,
+   "level": "hard",
+   "skill": "GM-DI-01",
+   "front": "Yes/no question with \"always no\"",
+   "back": "If a statement gives a definite \"no\", it is sufficient. Many people wrongly mark it insufficient."
+  },
+  {
+   "id": "GM-DS-009",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-DI-01",
+   "front": "Rephrase the question first",
+   "back": "Turn \"Is x/y > 1?\" into what you need. If y > 0 it means \"is x > y?\"; the sign of y matters."
+  },
+  {
+   "id": "GM-DS-010",
+   "v": 1,
+   "level": "hard",
+   "skill": "GM-DI-01",
+   "front": "Statements never contradict",
+   "back": "The two statements are both true. If they seem to clash, you have made an error."
+  }
+ ]
+}

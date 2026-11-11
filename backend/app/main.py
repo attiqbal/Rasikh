@@ -8,6 +8,7 @@ from app.modules.assessment.exam_help_api import router as exam_help_router
 from app.modules.billing.api import router as billing_router
 from app.modules.identity.api import router as identity_router
 from app.modules.learn.api import router as learn_router
+from app.modules.learn.deck_api import router as decks_router
 from app.modules.learn.traps_api import router as traps_router
 from app.modules.study_planner.api import router as study_plan_router
 
@@ -19,6 +20,7 @@ app.include_router(exam_router)
 app.include_router(exam_help_router)
 app.include_router(learn_router)
 app.include_router(traps_router)
+app.include_router(decks_router)
 app.include_router(tutor_router)
 app.include_router(study_plan_router)
 app.include_router(billing_router)

@@ -1,0 +1,177 @@
+{
+ "id": "gmat-quant-facts",
+ "exam": "gmat",
+ "kind": "formula",
+ "title": "Quant facts and shortcuts",
+ "blurb": "No calculator in Quant: these facts and shortcuts save the minutes you need.",
+ "skills": [
+  "GM-QR-01"
+ ],
+ "version": 1,
+ "status": "draft",
+ "source": "original",
+ "review": {
+  "reviewed_by": null,
+  "reviewed_at": null
+ },
+ "cards": [
+  {
+   "id": "GM-QNT-001",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-QR-01",
+   "front": "Divisibility by 3 and by 9",
+   "back": "Add the digits. If the sum is divisible by 3 (or 9), so is the number.",
+   "example": "4,518: 4 + 5 + 1 + 8 = 18, divisible by 9."
+  },
+  {
+   "id": "GM-QNT-002",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-QR-01",
+   "front": "Divisibility by 4 and by 8",
+   "back": "4: the last two digits form a multiple of 4. 8: the last three digits form a multiple of 8."
+  },
+  {
+   "id": "GM-QNT-003",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-QR-01",
+   "front": "Least common multiple and greatest common factor",
+   "back": "GCF × LCM = the product of the two numbers.",
+   "example": "12 and 18: GCF 6, LCM 36, and 6 × 36 = 12 × 18."
+  },
+  {
+   "id": "GM-QNT-004",
+   "v": 1,
+   "level": "hard",
+   "skill": "GM-QR-01",
+   "front": "Units digit cycles",
+   "back": "Powers repeat their last digit in cycles of at most 4.",
+   "example": "7: 7, 9, 3, 1, 7... so 7^22 ends in 9."
+  },
+  {
+   "id": "GM-QNT-005",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-QR-01",
+   "front": "Consecutive integers",
+   "back": "The product of n consecutive integers is divisible by n!. Any 3 in a row include a multiple of 3."
+  },
+  {
+   "id": "GM-QNT-006",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-QR-02",
+   "front": "Successive percent changes",
+   "back": "Multiply the factors. Up 20% then down 25%: 1.2 × 0.75 = 0.9, a 10% drop."
+  },
+  {
+   "id": "GM-QNT-007",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-QR-02",
+   "front": "Net change from x% and then y%",
+   "back": "x + y + xy/100 percent, exactly. Use a negative number for a fall.",
+   "example": "Up 10% then up 20%: 10 + 20 + 2 = 32% in total."
+  },
+  {
+   "id": "GM-QNT-008",
+   "v": 1,
+   "level": "hard",
+   "skill": "GM-QR-02",
+   "front": "Weighted average",
+   "back": "Total of (value × weight) ÷ total weight. The result sits closer to the heavier group."
+  },
+  {
+   "id": "GM-QNT-009",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-QR-04",
+   "front": "Simple versus compound interest",
+   "back": "Simple: P × r × t. Compound: P(1 + r/n)^(nt) - P. Compound beats simple after the first period."
+  },
+  {
+   "id": "GM-QNT-010",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-QR-04",
+   "front": "Rate × time = work (or distance)",
+   "back": "Set up a table of rate, time and amount for each person or vehicle."
+  },
+  {
+   "id": "GM-QNT-011",
+   "v": 1,
+   "level": "hard",
+   "skill": "GM-QR-04",
+   "front": "Mixture problems",
+   "back": "Track the pure ingredient only. Amount of pure = concentration × total."
+  },
+  {
+   "id": "GM-QNT-012",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-QR-03",
+   "front": "Squaring both sides of an equation",
+   "back": "Can add a false solution. Always check the answer in the original equation."
+  },
+  {
+   "id": "GM-QNT-013",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-QR-03",
+   "front": "x² = 9 versus √9",
+   "back": "x² = 9 has two solutions, 3 and -3. √9 means only the positive root, 3."
+  },
+  {
+   "id": "GM-QNT-014",
+   "v": 1,
+   "level": "hard",
+   "skill": "GM-QR-03",
+   "front": "Inequalities with x²",
+   "back": "x² < 9 means -3 < x < 3. x² > 9 means x < -3 or x > 3."
+  },
+  {
+   "id": "GM-QNT-015",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-QR-05",
+   "front": "Overlapping sets",
+   "back": "Total = Group A + Group B - Both + Neither."
+  },
+  {
+   "id": "GM-QNT-016",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-QR-05",
+   "front": "Arrangements with a repeated item",
+   "back": "n! divided by the factorial of each repeat count.",
+   "example": "Letters of LEVEL: 5!/(2! × 2!) = 30."
+  },
+  {
+   "id": "GM-QNT-017",
+   "v": 1,
+   "level": "hard",
+   "skill": "GM-QR-05",
+   "front": "Probability of at least one",
+   "back": "1 - P(none).",
+   "example": "At least one head in 3 flips: 1 - 1/8 = 7/8."
+  },
+  {
+   "id": "GM-QNT-018",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-QR-06",
+   "front": "Fraction to percent you should know",
+   "back": "1/8 = 12.5%, 1/6 ≈ 16.7%, 1/3 ≈ 33.3%, 3/8 = 37.5%, 5/8 = 62.5%."
+  },
+  {
+   "id": "GM-QNT-019",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-QR-06",
+   "front": "Estimating with benchmark numbers",
+   "back": "Round to friendly numbers, then check whether the answers are far enough apart to allow it."
+  }
+ ]
+}

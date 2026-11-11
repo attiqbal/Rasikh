@@ -1,0 +1,115 @@
+{
+ "id": "gre-strategy",
+ "exam": "gre",
+ "kind": "strategy",
+ "title": "Question-type moves",
+ "blurb": "How to attack quantitative comparison, text completion and sentence equivalence.",
+ "skills": [
+  "GRE-QR-09"
+ ],
+ "version": 1,
+ "status": "draft",
+ "source": "original",
+ "review": {
+  "reviewed_by": null,
+  "reviewed_at": null
+ },
+ "cards": [
+  {
+   "id": "GRE-STR-001",
+   "v": 1,
+   "level": "easy",
+   "skill": "GRE-QR-09",
+   "front": "The four quantitative comparison answers",
+   "back": "A: Quantity A is greater. B: Quantity B is greater. C: they are equal. D: the relationship cannot be determined."
+  },
+  {
+   "id": "GRE-STR-002",
+   "v": 1,
+   "level": "medium",
+   "skill": "GRE-QR-09",
+   "front": "When can a QC answer never be D?",
+   "back": "When both quantities are fixed numbers with no variables. Then it must be A, B or C."
+  },
+  {
+   "id": "GRE-STR-003",
+   "v": 1,
+   "level": "medium",
+   "skill": "GRE-QR-09",
+   "front": "Testing cases in QC",
+   "back": "Try a positive integer, a fraction between 0 and 1, a negative, and 0. Two different outcomes means D."
+  },
+  {
+   "id": "GRE-STR-004",
+   "v": 1,
+   "level": "hard",
+   "skill": "GRE-QR-09",
+   "front": "Doing the same thing to both QC columns",
+   "back": "You may add, subtract or multiply by a positive amount on both sides. Never multiply by a negative or an unknown sign."
+  },
+  {
+   "id": "GRE-STR-005",
+   "v": 1,
+   "level": "medium",
+   "skill": "GRE-VR-01",
+   "front": "Text completion: predict before you look",
+   "back": "Cover the choices, find the clue words in the sentence, and fill the blank with your own word first."
+  },
+  {
+   "id": "GRE-STR-006",
+   "v": 1,
+   "level": "medium",
+   "skill": "GRE-VR-01",
+   "front": "Signal words that flip direction",
+   "back": "although, but, despite, yet, however: the blank goes against the clue."
+  },
+  {
+   "id": "GRE-STR-007",
+   "v": 1,
+   "level": "medium",
+   "skill": "GRE-VR-01",
+   "front": "Signal words that keep direction",
+   "back": "and, because, so, indeed, moreover: the blank agrees with the clue."
+  },
+  {
+   "id": "GRE-STR-008",
+   "v": 1,
+   "level": "hard",
+   "skill": "GRE-VR-02",
+   "front": "Two- and three-blank completions",
+   "back": "Start with the blank that has the strongest clue, not the first blank. No partial credit: every blank must be right."
+  },
+  {
+   "id": "GRE-STR-009",
+   "v": 1,
+   "level": "medium",
+   "skill": "GRE-VR-03",
+   "front": "Sentence equivalence: what makes a correct pair?",
+   "back": "Two words that both fit and produce sentences with the same meaning. A single pair of near-synonyms is a hint, not proof."
+  },
+  {
+   "id": "GRE-STR-010",
+   "v": 1,
+   "level": "hard",
+   "skill": "GRE-VR-03",
+   "front": "Sentence equivalence trap pair",
+   "back": "Two synonyms that do not fit the sentence. Check the meaning first, then find two words that fit."
+  },
+  {
+   "id": "GRE-STR-011",
+   "v": 1,
+   "level": "medium",
+   "skill": "GRE-VR-06",
+   "front": "Argument questions: find the conclusion",
+   "back": "Look for the claim the rest supports. Words like so, thus and therefore often point to it."
+  },
+  {
+   "id": "GRE-STR-012",
+   "v": 1,
+   "level": "medium",
+   "skill": "GRE-AW-01",
+   "front": "Analyze an Issue: a strong plan",
+   "back": "Take a clear position, give two or three reasons with specific examples, and address one counterpoint."
+  }
+ ]
+}

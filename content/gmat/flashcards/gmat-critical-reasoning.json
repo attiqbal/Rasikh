@@ -1,0 +1,147 @@
+{
+ "id": "gmat-critical-reasoning",
+ "exam": "gmat",
+ "kind": "strategy",
+ "title": "Critical reasoning moves",
+ "blurb": "Arguments, gaps and the answers that fill or widen them.",
+ "skills": [
+  "GM-VR-03"
+ ],
+ "version": 1,
+ "status": "draft",
+ "source": "original",
+ "review": {
+  "reviewed_by": null,
+  "reviewed_at": null
+ },
+ "cards": [
+  {
+   "id": "GM-CR-001",
+   "v": 1,
+   "level": "easy",
+   "skill": "GM-VR-03",
+   "front": "Parts of an argument",
+   "back": "Premises (evidence), a conclusion (the main claim) and assumptions (unstated links the conclusion needs)."
+  },
+  {
+   "id": "GM-CR-002",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-VR-03",
+   "front": "Assumption question: the negation test",
+   "back": "Negate the answer choice. If the argument falls apart, it is a required assumption."
+  },
+  {
+   "id": "GM-CR-003",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-VR-03",
+   "front": "Common hidden assumption in a plan argument",
+   "back": "That the plan is practical and that nothing else stops it from working."
+  },
+  {
+   "id": "GM-CR-004",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-VR-04",
+   "front": "Strengthen versus weaken",
+   "back": "Strengthen: makes the conclusion more likely. Weaken: makes it less likely. Neither needs to prove or disprove it."
+  },
+  {
+   "id": "GM-CR-005",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-VR-04",
+   "front": "Cause-and-effect arguments: how to weaken",
+   "back": "Show another cause, show the effect without the cause, or show the cause came after the effect."
+  },
+  {
+   "id": "GM-CR-006",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-VR-04",
+   "front": "Cause-and-effect arguments: how to strengthen",
+   "back": "Rule out another cause, or show that where the cause is missing, so is the effect."
+  },
+  {
+   "id": "GM-CR-007",
+   "v": 1,
+   "level": "hard",
+   "skill": "GM-VR-04",
+   "front": "Survey and sample arguments",
+   "back": "Weaken by showing the sample does not represent the group the conclusion is about."
+  },
+  {
+   "id": "GM-CR-008",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-VR-05",
+   "front": "Flaw: confusing correlation with cause",
+   "back": "Two things happen together, so the argument claims one causes the other."
+  },
+  {
+   "id": "GM-CR-009",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-VR-05",
+   "front": "Flaw: percent versus number",
+   "back": "A rising share does not mean a rising count, and the other way round, if the total changes."
+  },
+  {
+   "id": "GM-CR-010",
+   "v": 1,
+   "level": "hard",
+   "skill": "GM-VR-05",
+   "front": "Evaluate the argument",
+   "back": "Pick the question whose answer, one way or the other, would change how strong the argument is."
+  },
+  {
+   "id": "GM-CR-011",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-VR-05",
+   "front": "Flaw: necessary versus sufficient",
+   "back": "\"A is needed for B\" does not mean \"A guarantees B\"."
+  },
+  {
+   "id": "GM-CR-012",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-VR-02",
+   "front": "Inference questions",
+   "back": "The right answer must be true from the passage. Avoid choices that only might be true."
+  },
+  {
+   "id": "GM-CR-013",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-VR-02",
+   "front": "Resolve the paradox",
+   "back": "Find a fact that lets both surprising statements be true at once."
+  },
+  {
+   "id": "GM-CR-014",
+   "v": 1,
+   "level": "hard",
+   "skill": "GM-VR-02",
+   "front": "Boldface questions",
+   "back": "Label each bold part as evidence, conclusion, or opposing point before reading the choices."
+  },
+  {
+   "id": "GM-CR-015",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-VR-01",
+   "front": "Reading comprehension: the passage map",
+   "back": "Write one line per paragraph about its job (introduces, contrasts, gives an example). Answer main-idea questions from the map."
+  },
+  {
+   "id": "GM-CR-016",
+   "v": 1,
+   "level": "hard",
+   "skill": "GM-VR-01",
+   "front": "Extreme words in reading answers",
+   "back": "always, never, only, all: these are often wrong unless the passage is just as strong."
+  }
+ ]
+}
