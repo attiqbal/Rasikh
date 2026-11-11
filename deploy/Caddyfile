@@ -24,7 +24,11 @@
 
 	import security_headers
 
-	basic_auth {
+	# The installable app's manifest and icons stay outside the lock: browsers fetch the manifest
+	# without the password (so Android could never offer "Install"), and they hold nothing private,
+	# just the name, colours and logo (docs/product/PWA.md).
+	@locked not path /manifest.webmanifest /icons/* /apple-icon.png
+	basic_auth @locked {
 		import /etc/caddy/access/users.caddy
 	}
 

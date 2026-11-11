@@ -143,6 +143,16 @@
 
 .pb-safe { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
 
+/* Installed app (docs/product/PWA.md): full screen, so keep clear of the notch and rounded
+   corners when a phone is turned sideways. The status bar is solid black (app/layout.tsx), so
+   nothing sits under it at the top. */
+@media (display-mode: standalone) {
+  body {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
 /* Practice feedback: short and earned. Reduced-motion users get none (rule above). */
 @keyframes pop {
   0% { transform: scale(0.6); opacity: 0; }

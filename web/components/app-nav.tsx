@@ -7,6 +7,8 @@ import { useMe } from "@/lib/session";
 import { studentHref, useCurrentStudent } from "@/lib/current-student";
 import { examName, exams } from "@/lib/catalogue";
 import { Logo } from "@/components/logo";
+import { InstallMenuItem } from "@/components/pwa";
+import { forgetDevice } from "@/lib/offline-sync";
 
 // Signed-in navigation (docs/product/SITEMAP.md): one level only. Four tabs (Home, Learn, Practice,
 // Mock), a bottom bar on phones and in the top header on wider screens. Pages one level down carry
@@ -41,6 +43,7 @@ async function signOut() {
     if (!(e instanceof ApiError)) throw e;
   }
   csrf.clear();
+  forgetDevice(); // offline flashcards and cached files belong to this account only
   window.location.href = "/";
 }
 
@@ -125,6 +128,7 @@ function AccountMenu({ student }: { student: Student | null }) {
           <li>
             <a href="/how-it-works" className="flex min-h-11 items-center rounded-full px-4 hover:bg-[#333]">Help: how Examutor works</a>
           </li>
+          <InstallMenuItem />
           <li>
             <button onClick={signOut} className="flex min-h-11 w-full items-center rounded-full px-4 text-left hover:bg-[#333]">
               Sign out
@@ -256,7 +260,7 @@ export function AppMain({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const wide = WIDE.test(path);
   return (
-    <div className={`mx-auto min-h-dvh px-4 pb-28 pt-4 sm:px-6 md:pb-16 ${wide ? "max-w-3xl lg:max-w-6xl" : "max-w-3xl"}`}>
+    <div className={`mx-auto min-h-dvh px-4 pb-[calc(7rem+env(safe-area-inset-bottom))] pt-4 sm:px-6 md:pb-16 ${wide ? "max-w-3xl lg:max-w-6xl" : "max-w-3xl"}`}>
       {children}
     </div>
   );
