@@ -1,0 +1,329 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Examutor GRE question item",
+  "type": "object",
+  "required": [
+    "question_id",
+    "version",
+    "status",
+    "section",
+    "domain",
+    "skill_id",
+    "difficulty_initial",
+    "answer_type",
+    "stem",
+    "correct_answer",
+    "explanation",
+    "provenance",
+    "copyright_declaration",
+    "author"
+  ],
+  "properties": {
+    "question_id": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "review",
+        "approved",
+        "retired"
+      ]
+    },
+    "section": {
+      "enum": [
+        "verbal_reasoning",
+        "quantitative_reasoning"
+      ]
+    },
+    "domain": {
+      "type": "string"
+    },
+    "skill_id": {
+      "type": "string"
+    },
+    "difficulty_initial": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 7,
+      "description": "author's estimate on the same 1-7 band scale as the blueprint; not calibrated"
+    },
+    "answer_type": {
+      "enum": [
+        "multiple_choice",
+        "multi_select",
+        "text_completion",
+        "quantitative_comparison",
+        "numeric_entry"
+      ]
+    },
+    "stimulus": {
+      "type": "string"
+    },
+    "stem": {
+      "type": "string"
+    },
+    "options": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 6,
+      "items": {
+        "type": "string"
+      }
+    },
+    "correct_answer": {
+      "type": "string"
+    },
+    "accepted_answers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "equivalent forms for student_produced_response"
+    },
+    "explanation": {
+      "type": "string"
+    },
+    "distractor_rationales": {
+      "type": "object"
+    },
+    "figure": {
+      "type": "object",
+      "properties": {
+        "asset": {
+          "type": "string"
+        },
+        "svg": {
+          "type": "string",
+          "maxLength": 12000
+        },
+        "alt_text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "asset",
+        "alt_text"
+      ]
+    },
+    "evidence_span": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "start",
+          "end"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "distractor_traps": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      "additionalProperties": {
+        "enum": [
+          "opp",
+          "tone",
+          "ovr",
+          "und",
+          "irr",
+          "det",
+          "scope",
+          "rev",
+          "unsup",
+          "rel",
+          "agr",
+          "tense",
+          "punct",
+          "par",
+          "mod",
+          "word",
+          "goal",
+          "data",
+          "misread",
+          "part",
+          "fig",
+          "m-sign",
+          "m-stop",
+          "m-extra",
+          "m-factor",
+          "m-rule",
+          "m-formula",
+          "m-setup",
+          "m-asked",
+          "m-percent",
+          "m-unit",
+          "m-read",
+          "m-round",
+          "m-slip"
+        ]
+      }
+    },
+    "calculator_allowed": {
+      "type": "boolean"
+    },
+    "estimated_time_seconds": {
+      "type": "integer"
+    },
+    "prerequisites": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "passage_id": {
+      "type": "string"
+    },
+    "hints": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "string"
+      },
+      "description": "Hint ladder, level 1 first: a question pointing at the idea, the method, then the first move. Never states the key. Served one level at a time on request."
+    },
+    "solution_steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      },
+      "description": "The worked solution, one line per step, last line reaching the answer. Released only after the student has answered."
+    },
+    "clone_group": {
+      "type": "string",
+      "description": "Template that produced a drill item. Items sharing a clone_group are near-clones: a form or a short set must not contain two of them."
+    },
+    "author": {
+      "type": "string"
+    },
+    "reviewer": {
+      "type": "string"
+    },
+    "second_reviewer": {
+      "type": "string"
+    },
+    "provenance": {
+      "enum": [
+        "original_human",
+        "original_ai_assisted",
+        "licensed_open"
+      ]
+    },
+    "license_source": {
+      "type": "string",
+      "description": "required id in source_register.json when provenance is licensed_open"
+    },
+    "copyright_declaration": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "updated_at": {
+      "type": "string"
+    },
+    "validation_results": {
+      "type": "object"
+    },
+    "tier": {
+      "enum": [
+        "drill",
+        "exam_grade_candidate",
+        "exam_grade"
+      ],
+      "description": "drill = parametric, machine-verified, repetitive; exam_grade_candidate = individually written draft awaiting human review and independent solve; exam_grade = passed human review"
+    },
+    "blanks": {
+      "type": "array",
+      "description": "text_completion: one entry per blank with its options and correct word"
+    },
+    "select_count": {
+      "description": "multi_select: how many options to choose, or 'any'"
+    },
+    "table": {
+      "type": "array",
+      "description": "table_analysis: rows of cells, first row is the header"
+    },
+    "statements": {
+      "type": "array"
+    },
+    "statement_options": {
+      "type": "array"
+    },
+    "columns": {
+      "type": "array",
+      "description": "two_part_analysis: column labels"
+    },
+    "tabs": {
+      "type": "integer",
+      "description": "multi-source reasoning: number of tabs in the stimulus"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "answer_type": {
+            "const": "multiple_choice"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "options"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "answer_type": {
+            "const": "student_produced_response"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "accepted_answers"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "provenance": {
+            "const": "licensed_open"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "license_source"
+        ]
+      }
+    }
+  ]
+}

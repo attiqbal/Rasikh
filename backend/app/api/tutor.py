@@ -113,11 +113,8 @@ def _context(qv: Any, answer: str | None, *, skill: SkillHelp | None = None,
     accepted = qb.accepted_answers(qv)
 
     def matches(stated: str) -> bool:
-        if qv.answer_type == "multiple_choice":
-            return marking.mark_multiple_choice(marking.normalise_answer(qv.answer_type, stated)
-                                                or "", key)
-        return marking.mark_student_produced(
-            marking.normalise_answer(qv.answer_type, stated) or "", accepted)
+        return marking.mark_typed(
+            qv.answer_type, marking.normalise_answer(qv.answer_type, stated) or "", key, accepted)
 
     return GroundedContext(
         stem=str(content.get("stem", "")), stimulus=content.get("stimulus"),

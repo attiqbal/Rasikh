@@ -61,12 +61,26 @@ def validate(raw: dict[str, Any]) -> Lesson:
 
 
 def load_all(directory: Path = LESSON_DIR) -> list[Lesson]:
+    """The SAT's lessons, or those of any folder."""
     return [validate(json.loads(p.read_text())) for p in sorted(directory.glob("*.json"))]
 
 
-def visible(settings: Settings) -> list[Lesson]:
-    return [lesson for lesson in load_all()
-            if not lesson.unreviewed or settings.serve_unreviewed_items]
+def visible(settings: Settings, exam: str | None = None) -> list[Lesson]:
+    """Lessons a student may open: one exam's, or every exam's when no exam is given.
+
+    Lesson and skill ids are unique across exams, so a lookup by id searches all of them while
+    lists shown to a student ask for their course.
+    """
+    chosen = [exam] if exam else [e.id for e in exams.all_exams()]
+    found: list[Lesson] = []
+    for code in chosen:
+        if code == exams.DEFAULT_EXAM:
+            found += load_all()
+            continue
+        folder = exams.content_dir(code) / "lessons"
+        if folder.is_dir():
+            found += load_all(folder)
+    return [lesson for lesson in found if not lesson.unreviewed or settings.serve_unreviewed_items]
 
 
 def public(lesson: Lesson, detail: bool = False) -> dict[str, Any]:

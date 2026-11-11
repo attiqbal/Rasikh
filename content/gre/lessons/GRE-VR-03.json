@@ -1,0 +1,59 @@
+{
+  "lesson_id": "LESSON-GRE-VR-03",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "GRE-VR-03",
+  "title": "Sentence equivalence",
+  "summary": "Find the pair of words that make two sentences mean the same thing.",
+  "minutes": 8,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "What the question wants",
+      "body": "You see one sentence with one blank and six words. Choose the two words that each complete the sentence and leave the two sentences with nearly the same meaning.\n\nThat gives a strong method: look for the pair of synonyms first, then check that the pair fits."
+    },
+    {
+      "type": "text",
+      "title": "Step 1: predict from the clue",
+      "body": "Cover the options and read the sentence for a clue: a contrast word (although, yet, far from), a definition after a comma, or an example. Say in your own words what the blank must mean."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example",
+      "problem": "The archivist was known for her ______ attention to detail; no misfiled page ever escaped her notice.",
+      "steps": [
+        "The clue is after the semicolon: nothing escaped her notice, so her attention was extremely careful.",
+        "Look for two words that mean extremely careful: scrupulous and meticulous.",
+        "Careless and perfunctory mean the opposite. Fleeting and sporadic are about timing, not care."
+      ],
+      "answer": "scrupulous and meticulous"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "A practice question on sentence equivalence."
+    },
+    {
+      "type": "text",
+      "title": "Traps",
+      "body": "A single word may fit the sentence but have no partner; that is a decoy. Two words may be synonyms but not fit the sentence; that is another decoy. You need both: a synonym pair and a fit."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Predict the meaning from the clue before you read the options.",
+        "Look for the synonym pair, then test both in the sentence.",
+        "A lone word that fits, or a pair that does not fit, is wrong."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another question on the same skill."
+    }
+  ]
+}

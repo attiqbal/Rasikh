@@ -18,7 +18,9 @@ SERVABLE = ("approved", "published")
 # written that releases it on purpose. The key, accepted answers, explanation and rationales are
 # released only after the answer is in (invariant 1).
 SHOWN_FIELDS = ("stimulus", "stem", "options", "figure", "section", "domain", "skill_id",
-                "calculator_allowed", "estimated_time_seconds", "passage_id")
+                "calculator_allowed", "estimated_time_seconds", "passage_id",
+                # Display fields of other exams' formats (never the key).
+                "table", "statements", "statement_options", "columns", "select_count", "tabs")
 
 
 @dataclass(frozen=True)
@@ -30,6 +32,7 @@ class Selection:
     # the set is topped up from the rest of the selection, so a set is never empty for it.
     difficulty_min: int | None = None
     difficulty_max: int | None = None
+    exam: str = "sat"  # questions are served per exam; the SAT unless a course says otherwise
 
 
 def is_unreviewed(qv: QuestionVersion) -> bool:
@@ -51,6 +54,7 @@ def _eligible(db: Session, settings: Settings,
         .join(Question, Question.id == QuestionVersion.question_id)
         .order_by(QuestionVersion.question_id, QuestionVersion.version.desc())
     )
+    stmt = stmt.where(Question.exam_code == sel.exam)
     if sel.section:
         stmt = stmt.where(Question.section == sel.section)
     if sel.domain:
@@ -69,16 +73,17 @@ def _eligible(db: Session, settings: Settings,
     return out
 
 
-def count_by_skill(db: Session, settings: Settings) -> dict[str, int]:
-    """How many questions a student could be served for each skill."""
+def count_by_skill(db: Session, settings: Settings, exam: str = "sat") -> dict[str, int]:
+    """How many questions a student could be served for each skill of an exam."""
     counts: dict[str, int] = {}
-    for _vid, _qid, _d, skill in _eligible(db, settings, Selection()):
+    for _vid, _qid, _d, skill in _eligible(db, settings, Selection(exam=exam)):
         counts[skill] = counts.get(skill, 0) + 1
     return counts
 
 
 def pick_for_form(db: Session, settings: Settings, section: str, bands: dict[str, int],
-                  taken: set[str], rng: random.Random) -> list[QuestionVersion]:
+                  taken: set[str], rng: random.Random,
+                  exam: str = "sat") -> list[QuestionVersion]:
     """Questions for one exam module: `bands` maps "easy"/"medium"/"hard" to how many are wanted.
 
     Easy is difficulty 1-3, medium 4-5, hard 6-7. Within a band the domain with most questions
@@ -89,7 +94,7 @@ def pick_for_form(db: Session, settings: Settings, section: str, bands: dict[str
     ranges = {"easy": (1, 3), "medium": (4, 5), "hard": (6, 7)}
     order = ["easy", "medium", "hard"]
     pool: dict[str, dict[str, list[QuestionVersion]]] = {b: {} for b in order}
-    for vid, qid in _eligible_rows(db, settings, Selection(section=section)):
+    for vid, qid in _eligible_rows(db, settings, Selection(section=section, exam=exam)):
         if qid in taken:
             continue
         qv = db.get(QuestionVersion, vid)
@@ -176,6 +181,9 @@ def get_version(db: Session, version_id: UUID) -> QuestionVersion | None:
 def public_view(qv: QuestionVersion) -> dict[str, Any]:
     """What the student sees while answering."""
     shown = {k: qv.content[k] for k in SHOWN_FIELDS if k in qv.content}
+    if blanks := qv.content.get("blanks"):  # text completion: options per blank, never the key
+        shown["blanks"] = [{"label": b.get("label"), "options": b.get("options", [])}
+                           for b in blanks]
     out = {"question_id": qv.question_id, "answer_type": qv.answer_type,
            "unreviewed": is_unreviewed(qv), **shown}
     # The section lives on the question row; views built without it (tests, previews) omit it.
@@ -183,6 +191,19 @@ def public_view(qv: QuestionVersion) -> dict[str, Any]:
     if section and "section" not in out:
         out["section"] = section
     return out
+
+
+def answer_shape(qv: QuestionVersion) -> tuple[int, int]:
+    """(number of options, number of parts) an entry for this question must fit."""
+    content = qv.content
+    options = len(content.get("options") or [])
+    if blanks := content.get("blanks"):
+        return max(len(b.get("options", [])) for b in blanks), len(blanks)
+    if statements := content.get("statements"):
+        return 2, len(statements)
+    if columns := content.get("columns"):
+        return options, len(columns)
+    return options or 4, 1
 
 
 def answer_key(qv: QuestionVersion) -> str:
