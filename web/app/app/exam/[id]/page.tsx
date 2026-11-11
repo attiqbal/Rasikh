@@ -51,13 +51,21 @@ export default function ExamRun({ params }: { params: Promise<{ id: string }> })
     const tick = setInterval(() => setNow(Date.now()), 500);
     const poll = setInterval(() => void sync(), 15000);
     const back = () => void sync();
+    // An installed app (or a phone's browser) put in the background is paused, and on return
+    // fires visibilitychange rather than focus: ask the server for the time and state again,
+    // so the clock shown is the server's (it kept running while the app was away).
+    const shown = () => {
+      if (document.visibilityState === "visible") void sync();
+    };
     window.addEventListener("online", back);
     window.addEventListener("focus", back);
+    document.addEventListener("visibilitychange", shown);
     return () => {
       clearInterval(tick);
       clearInterval(poll);
       window.removeEventListener("online", back);
       window.removeEventListener("focus", back);
+      document.removeEventListener("visibilitychange", shown);
     };
   }, [sync]);
 

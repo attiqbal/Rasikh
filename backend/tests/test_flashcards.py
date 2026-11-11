@@ -102,3 +102,26 @@ def test_a_card_added_by_a_concurrent_sync_is_not_inserted_twice(
     monkeypatch.setattr(flashcards, "missed_versions", missed_then_raced)
     r = client.post(f"/api/v1/students/{sid}/flashcards/sync", headers=csrf)
     assert r.status_code == 200 and r.json() == {"added": 0, "total": 1}
+
+
+@pytest.mark.usefixtures("session")
+def test_offline_review_resent_with_the_same_key_counts_once(
+    client: TestClient, mail: FakeEmailSender, session: Session
+) -> None:
+    """The installed app replays reviews made offline; a resend must not move the card twice."""
+    sid, csrf = _miss_one(client, session, mail)
+    client.post(f"/api/v1/students/{sid}/flashcards/sync", headers=csrf)
+    card = client.get(f"/api/v1/students/{sid}/flashcards/due").json()["cards"][0]
+    url = f"/api/v1/flashcards/{card['id']}/review"
+    keyed = {**csrf, "Idempotency-Key": "offline-review-1"}
+    first = client.post(url, json={"recalled": True}, headers=keyed).json()
+    again = client.post(url, json={"recalled": True}, headers=keyed).json()
+    assert first == again and first["box"] == 2
+    # The same key for a different rating is a conflict, not a second review.
+    assert client.post(url, json={"recalled": False}, headers=keyed).status_code == 409
+    # Another student's card id with a key is still refused by ownership.
+    client.cookies.clear()
+    signup(client, mail, "c@example.com")
+    csrf_c = sign_in(client, "c@example.com")
+    assert client.post(url, json={"recalled": True},
+                       headers={**csrf_c, "Idempotency-Key": "offline-review-2"}).status_code == 404

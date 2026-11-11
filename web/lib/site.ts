@@ -37,7 +37,7 @@ export const PUBLIC_PAGES: PublicPage[] = [
 ];
 
 /** Paths crawlers must not index: the signed-in app, the API and one-time email links. */
-export const PRIVATE_PATHS = ["/app/", "/api/", "/consent/", "/reset-password", "/verify-email", "/sign-in", "/join", "/auth/", "/videos/"];
+export const PRIVATE_PATHS = ["/app/", "/api/", "/consent/", "/reset-password", "/verify-email", "/sign-in", "/join", "/auth/", "/videos/", "/offline"];
 
 /**
  * Per-page title, description, canonical link and share card. `title` is the page's own name;

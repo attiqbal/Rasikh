@@ -5,7 +5,7 @@ from typing import Annotated, Any
 from uuid import UUID
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, Header, HTTPException, Query
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session
 from app.api.deps import Principal, check_origin, current_principal, get_db, get_identity
 from app.api.tutor_access import ai_provider_for, block_reason
 from app.config import Settings, get_settings
+from app.core import idempotency
 from app.modules.assessment.service import answers_per_day
 from app.modules.curriculum import exams, videos
 from app.modules.identity.service import IdentityService, NotFound
@@ -55,9 +56,27 @@ def due_cards(student_id: UUID, who: Me, cards: Cards,
 
 
 @router.post("/flashcards/{card_id}/review")
-def review_card(card_id: UUID, body: ReviewIn, who: Me, cards: Cards) -> dict[str, Any]:
+def review_card(
+    card_id: UUID, body: ReviewIn, who: Me, cards: Cards,
+    db: Annotated[Session, Depends(get_db)],
+    idempotency_key: Annotated[str | None, Header(min_length=8, max_length=128)] = None,
+) -> dict[str, Any]:
+    """Rate one card. The installed app queues reviews made offline and sends them later, each
+    with its own Idempotency-Key, so a resend after a lost answer cannot move the card twice
+    (invariant 6). Calls without a key (older pages) still work and simply run."""
+
+    def action() -> tuple[int, dict[str, Any]]:
+        return 200, cards.review(who.user, card_id, body.recalled)
+
     try:
-        return cards.review(who.user, card_id, body.recalled)
+        if idempotency_key is None:
+            return action()[1]
+        _, payload = idempotency.run_once(db, who.user.id, idempotency_key, "POST",
+                                          f"/flashcards/{card_id}/review",
+                                          body.model_dump(mode="json"), action)
+        return payload
+    except idempotency.IdempotencyConflict as exc:
+        raise HTTPException(409, "This Idempotency-Key was used for a different request.") from exc
     except NotFound as exc:
         raise HTTPException(404, "Not found") from exc
 
