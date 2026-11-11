@@ -10,7 +10,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "When the positive integer n is divided by 7, the remainder is 3. What is the remainder when 6n is divided by 7?",
    "correct_answer": "C",
@@ -24,7 +24,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-01:remainder_multiple (exact arithmetic)"
+    "check": "GM-QR-01:remainder_multiple (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-01:remainder_multiple",
    "options": [
@@ -49,7 +51,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "When the positive integer n is divided by 7, the remainder is 3. What is the remainder when 4n is divided by 7?",
    "correct_answer": "D",
@@ -63,7 +65,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-01:remainder_multiple (exact arithmetic)"
+    "check": "GM-QR-01:remainder_multiple (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-01:remainder_multiple",
    "options": [
@@ -88,7 +92,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "When the positive integer n is divided by 10, the remainder is 9. What is the remainder when 5n is divided by 10?",
    "correct_answer": "E",
@@ -102,7 +106,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-01:remainder_multiple (exact arithmetic)"
+    "check": "GM-QR-01:remainder_multiple (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-01:remainder_multiple",
    "options": [
@@ -244,7 +250,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "What is the units digit of 7^39?",
    "correct_answer": "C",
@@ -258,7 +264,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-01:units_digit (exact arithmetic)"
+    "check": "GM-QR-01:units_digit (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-01:units_digit",
    "options": [
@@ -283,7 +291,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "What is the units digit of 3^30?",
    "correct_answer": "E",
@@ -297,7 +305,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-01:units_digit (exact arithmetic)"
+    "check": "GM-QR-01:units_digit (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-01:units_digit",
    "options": [
@@ -322,7 +332,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "What is the units digit of 2^61?",
    "correct_answer": "B",
@@ -336,7 +346,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-01:units_digit (exact arithmetic)"
+    "check": "GM-QR-01:units_digit (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-01:units_digit",
    "options": [
@@ -595,7 +607,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "The sum of 8 consecutive integers is 268. What is the greatest of these integers?",
    "correct_answer": "E",
@@ -609,7 +621,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-01:consecutive_sum (exact arithmetic)"
+    "check": "GM-QR-01:consecutive_sum (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-01:consecutive_sum",
    "options": [
@@ -634,7 +648,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "The sum of 5 consecutive integers is 100. What is the greatest of these integers?",
    "correct_answer": "A",
@@ -648,7 +662,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-01:consecutive_sum (exact arithmetic)"
+    "check": "GM-QR-01:consecutive_sum (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-01:consecutive_sum",
    "options": [
@@ -673,7 +689,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "The sum of 5 consecutive integers is 125. What is the greatest of these integers?",
    "correct_answer": "C",
@@ -687,7 +703,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-01:consecutive_sum (exact arithmetic)"
+    "check": "GM-QR-01:consecutive_sum (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-01:consecutive_sum",
    "options": [
@@ -829,7 +847,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "What is the greatest integer m for which 5^m is a factor of the product of the integers from 1 to 25, inclusive?",
    "correct_answer": "B",
@@ -843,7 +861,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-01:legendre_two (exact arithmetic)"
+    "check": "GM-QR-01:legendre_two (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-01:legendre_two",
    "options": [
@@ -868,7 +888,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "What is the greatest integer m for which 5^m is a factor of the product of the integers from 1 to 21, inclusive?",
    "correct_answer": "D",
@@ -882,7 +902,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-01:legendre_two (exact arithmetic)"
+    "check": "GM-QR-01:legendre_two (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-01:legendre_two",
    "options": [
@@ -907,7 +929,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "What is the greatest integer m for which 2^m is a factor of the product of the integers from 1 to 22, inclusive?",
    "correct_answer": "B",
@@ -921,7 +943,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-01:legendre_two (exact arithmetic)"
+    "check": "GM-QR-01:legendre_two (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-01:legendre_two",
    "options": [
@@ -1063,7 +1087,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "After an increase of 12 percent, the population of a town was 2,268. What was the population before the increase?",
    "correct_answer": "D",
@@ -1077,7 +1101,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-02:reverse_percent (exact arithmetic)"
+    "check": "GM-QR-02:reverse_percent (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-02:reverse_percent",
    "options": [
@@ -1102,7 +1128,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "After an increase of 20 percent, the population of a town was 4,920. What was the population before the increase?",
    "correct_answer": "B",
@@ -1116,7 +1142,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-02:reverse_percent (exact arithmetic)"
+    "check": "GM-QR-02:reverse_percent (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-02:reverse_percent",
    "options": [
@@ -1141,7 +1169,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "After an increase of 8 percent, the population of a town was 1,053. What was the population before the increase?",
    "correct_answer": "D",
@@ -1155,7 +1183,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-02:reverse_percent (exact arithmetic)"
+    "check": "GM-QR-02:reverse_percent (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-02:reverse_percent",
    "options": [
@@ -1414,7 +1444,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "If x is 140 percent of y, and y is 135 percent of z, then x is what percent of z?",
    "correct_answer": "A",
@@ -1428,7 +1458,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-02:percent_of_percent (exact arithmetic)"
+    "check": "GM-QR-02:percent_of_percent (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-02:percent_of_percent",
    "options": [
@@ -1453,7 +1485,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "If x is 40 percent of y, and y is 140 percent of z, then x is what percent of z?",
    "correct_answer": "D",
@@ -1467,7 +1499,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-02:percent_of_percent (exact arithmetic)"
+    "check": "GM-QR-02:percent_of_percent (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-02:percent_of_percent",
    "options": [
@@ -1492,7 +1526,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "If x is 140 percent of y, and y is 35 percent of z, then x is what percent of z?",
    "correct_answer": "D",
@@ -1506,7 +1540,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-02:percent_of_percent (exact arithmetic)"
+    "check": "GM-QR-02:percent_of_percent (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-02:percent_of_percent",
    "options": [
@@ -1765,7 +1801,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-02",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "A store prices an item at 50 percent above its cost. During a sale the item is sold at 10 percent off that price, and the store's profit on the sale is $21. What was the cost of the item, in dollars?",
    "correct_answer": "D",
@@ -1779,7 +1815,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-02:markup_discount (exact arithmetic)"
+    "check": "GM-QR-02:markup_discount (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-02:markup_discount",
    "options": [
@@ -1804,7 +1842,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-02",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "A store prices an item at 50 percent above its cost. During a sale the item is sold at 25 percent off that price, and the store's profit on the sale is $10. What was the cost of the item, in dollars?",
    "correct_answer": "B",
@@ -1818,7 +1856,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-02:markup_discount (exact arithmetic)"
+    "check": "GM-QR-02:markup_discount (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-02:markup_discount",
    "options": [
@@ -1843,7 +1883,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-02",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "A store prices an item at 50 percent above its cost. During a sale the item is sold at 20 percent off that price, and the store's profit on the sale is $18. What was the cost of the item, in dollars?",
    "correct_answer": "D",
@@ -1857,7 +1897,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-02:markup_discount (exact arithmetic)"
+    "check": "GM-QR-02:markup_discount (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-02:markup_discount",
    "options": [
@@ -1999,7 +2041,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "How many integers x satisfy |x - 12| < 5?",
    "correct_answer": "B",
@@ -2013,7 +2055,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:abs_count (exact arithmetic)"
+    "check": "GM-QR-03:abs_count (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-03:abs_count",
    "options": [
@@ -2038,7 +2082,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "How many integers x satisfy |x - 1| < 12?",
    "correct_answer": "C",
@@ -2052,7 +2096,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:abs_count (exact arithmetic)"
+    "check": "GM-QR-03:abs_count (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-03:abs_count",
    "options": [
@@ -2077,7 +2123,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "How many integers x satisfy |x - 0| < 8?",
    "correct_answer": "C",
@@ -2091,7 +2137,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:abs_count (exact arithmetic)"
+    "check": "GM-QR-03:abs_count (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-03:abs_count",
    "options": [
@@ -2116,7 +2164,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "If 8x + 7y = 104 and 7x + 8y = 106, what is the value of x + y?",
    "correct_answer": "B",
@@ -2130,7 +2178,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:system_sum (exact arithmetic)"
+    "check": "GM-QR-03:system_sum (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-03:system_sum",
    "options": [
@@ -2155,7 +2205,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "If x + 2y = 33 and 2x + y = 30, what is the value of x + y?",
    "correct_answer": "C",
@@ -2169,7 +2219,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:system_sum (exact arithmetic)"
+    "check": "GM-QR-03:system_sum (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-03:system_sum",
    "options": [
@@ -2194,7 +2246,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "If x + 5y = 41 and 5x + y = 61, what is the value of x + y?",
    "correct_answer": "B",
@@ -2208,7 +2260,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:system_sum (exact arithmetic)"
+    "check": "GM-QR-03:system_sum (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-03:system_sum",
    "options": [
@@ -2350,7 +2404,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "What is the greatest integer x for which 29 - 3x > -23?",
    "correct_answer": "A",
@@ -2364,7 +2418,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:greatest_integer_neg (exact arithmetic)"
+    "check": "GM-QR-03:greatest_integer_neg (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-03:greatest_integer_neg",
    "options": [
@@ -2389,7 +2445,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "What is the greatest integer x for which 29 - 4x > -21?",
    "correct_answer": "B",
@@ -2403,7 +2459,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:greatest_integer_neg (exact arithmetic)"
+    "check": "GM-QR-03:greatest_integer_neg (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-03:greatest_integer_neg",
    "options": [
@@ -2428,7 +2486,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "What is the greatest integer x for which 21 - 7x > -19?",
    "correct_answer": "E",
@@ -2442,7 +2500,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:greatest_integer_neg (exact arithmetic)"
+    "check": "GM-QR-03:greatest_integer_neg (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-03:greatest_integer_neg",
    "options": [
@@ -2467,7 +2527,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "If r and s are the two roots of x^2 - 5x - 6 = 0, what is the value of r^2 + s^2?",
    "correct_answer": "B",
@@ -2481,7 +2541,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:roots_square_sum (exact arithmetic)"
+    "check": "GM-QR-03:roots_square_sum (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-03:roots_square_sum",
    "options": [
@@ -2506,7 +2568,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "If r and s are the two roots of x^2 - 13x + 36 = 0, what is the value of r^2 + s^2?",
    "correct_answer": "B",
@@ -2520,7 +2582,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:roots_square_sum (exact arithmetic)"
+    "check": "GM-QR-03:roots_square_sum (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-03:roots_square_sum",
    "options": [
@@ -2545,7 +2609,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "If r and s are the two roots of x^2 - 3x + 2 = 0, what is the value of r^2 + s^2?",
    "correct_answer": "E",
@@ -2559,7 +2623,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:roots_square_sum (exact arithmetic)"
+    "check": "GM-QR-03:roots_square_sum (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-03:roots_square_sum",
    "options": [
@@ -3052,7 +3118,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "If 2^(x + 1) - 2^x = 2, what is the value of x?",
    "correct_answer": "B",
@@ -3066,7 +3132,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:exp_equation (exact arithmetic)"
+    "check": "GM-QR-03:exp_equation (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-03:exp_equation",
    "options": [
@@ -3091,7 +3159,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "If 2^(x + 2) - 2^x = 96, what is the value of x?",
    "correct_answer": "B",
@@ -3105,7 +3173,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:exp_equation (exact arithmetic)"
+    "check": "GM-QR-03:exp_equation (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-03:exp_equation",
    "options": [
@@ -3130,7 +3200,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "If 3^(x + 2) - 3^x = 24, what is the value of x?",
    "correct_answer": "B",
@@ -3144,7 +3214,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:exp_equation (exact arithmetic)"
+    "check": "GM-QR-03:exp_equation (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-03:exp_equation",
    "options": [
@@ -3169,7 +3241,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "What is the value of 125^(-2/3)?",
    "correct_answer": "D",
@@ -3183,7 +3255,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-06:frac_exponent (exact arithmetic)"
+    "check": "GM-QR-06:frac_exponent (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-06:frac_exponent",
    "options": [
@@ -3208,7 +3282,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "What is the value of 125^(-1/3)?",
    "correct_answer": "E",
@@ -3222,7 +3296,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-06:frac_exponent (exact arithmetic)"
+    "check": "GM-QR-06:frac_exponent (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-06:frac_exponent",
    "options": [
@@ -3247,7 +3323,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "What is the value of 32^(-3/5)?",
    "correct_answer": "C",
@@ -3261,7 +3337,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-06:frac_exponent (exact arithmetic)"
+    "check": "GM-QR-06:frac_exponent (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-06:frac_exponent",
    "options": [
@@ -3403,7 +3481,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "If 3^k = m, which of the following is equal to 9^(k + 3)?",
    "correct_answer": "A",
@@ -3417,7 +3495,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:sub_exponent (exact arithmetic)"
+    "check": "GM-QR-03:sub_exponent (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-03:sub_exponent",
    "options": [
@@ -3442,7 +3522,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "If 3^k = m, which of the following is equal to 9^(k + 2)?",
    "correct_answer": "D",
@@ -3456,7 +3536,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:sub_exponent (exact arithmetic)"
+    "check": "GM-QR-03:sub_exponent (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-03:sub_exponent",
    "options": [
@@ -3481,7 +3563,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "If 2^k = m, which of the following is equal to 4^(k + 1)?",
    "correct_answer": "A",
@@ -3495,7 +3577,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:sub_exponent (exact arithmetic)"
+    "check": "GM-QR-03:sub_exponent (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-03:sub_exponent",
    "options": [
@@ -3985,7 +4069,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A bag contains 3 red marbles and 8 blue marbles. Two marbles are drawn at random without replacement. What is the probability that both are red?",
    "correct_answer": "A",
@@ -3999,7 +4083,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-05:both_red (exact arithmetic)"
+    "check": "GM-QR-05:both_red (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-05:both_red",
    "options": [
@@ -4024,7 +4110,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A bag contains 9 red marbles and 7 blue marbles. Two marbles are drawn at random without replacement. What is the probability that both are red?",
    "correct_answer": "D",
@@ -4038,7 +4124,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-05:both_red (exact arithmetic)"
+    "check": "GM-QR-05:both_red (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-05:both_red",
    "options": [
@@ -4063,7 +4151,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A bag contains 9 red marbles and 4 blue marbles. Two marbles are drawn at random without replacement. What is the probability that both are red?",
    "correct_answer": "E",
@@ -4077,7 +4165,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-05:both_red (exact arithmetic)"
+    "check": "GM-QR-05:both_red (exact arithmetic)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-05:both_red",
    "options": [
@@ -4219,7 +4309,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A fair coin is tossed 4 times. What is the probability that at least one toss lands heads?",
    "correct_answer": "E",
@@ -4233,7 +4323,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-05:at_least_one (exact arithmetic)"
+    "check": "GM-QR-05:at_least_one (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-05:at_least_one",
    "options": [
@@ -4257,7 +4349,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A fair coin is tossed 3 times. What is the probability that at least one toss lands heads?",
    "correct_answer": "E",
@@ -4271,7 +4363,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-05:at_least_one (exact arithmetic)"
+    "check": "GM-QR-05:at_least_one (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-05:at_least_one",
    "options": [
@@ -4295,7 +4389,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A fair coin is tossed 6 times. What is the probability that at least one toss lands heads?",
    "correct_answer": "E",
@@ -4309,7 +4403,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-05:at_least_one (exact arithmetic)"
+    "check": "GM-QR-05:at_least_one (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-05:at_least_one",
    "options": [
@@ -4450,7 +4546,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "How many 4-digit codes can be made from the digits 0 to 9 if no digit is repeated and the first digit cannot be 0?",
    "correct_answer": "E",
@@ -4464,7 +4560,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-05:codes (checked by listing every code)"
+    "check": "GM-QR-05:codes (checked by listing every code)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-05:codes",
    "options": [
@@ -4489,7 +4587,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "How many 5-digit codes can be made from the digits 0 to 9 if no digit is repeated and the first digit cannot be 0?",
    "correct_answer": "A",
@@ -4503,7 +4601,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-05:codes (checked by listing every code)"
+    "check": "GM-QR-05:codes (checked by listing every code)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-05:codes",
    "options": [
@@ -4528,7 +4628,7 @@
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "How many 3-digit codes can be made from the digits 0 to 9 if no digit is repeated and the first digit cannot be 0?",
    "correct_answer": "D",
@@ -4542,7 +4642,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-05:codes (checked by listing every code)"
+    "check": "GM-QR-05:codes (checked by listing every code)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-05:codes",
    "options": [
@@ -5452,7 +5554,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Machine X can complete a job in 15 hours, and machine Y can complete the same job in 2 hours. Working together at these rates, how many hours will the two machines take to complete the job?",
    "correct_answer": "C",
@@ -5466,7 +5568,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-04:work_together (exact arithmetic)"
+    "check": "GM-QR-04:work_together (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-04:work_together",
    "options": [
@@ -5490,7 +5594,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Machine X can complete a job in 15 hours, and machine Y can complete the same job in 8 hours. Working together at these rates, how many hours will the two machines take to complete the job?",
    "correct_answer": "D",
@@ -5504,7 +5608,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-04:work_together (exact arithmetic)"
+    "check": "GM-QR-04:work_together (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-04:work_together",
    "options": [
@@ -5528,7 +5634,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Machine X can complete a job in 14 hours, and machine Y can complete the same job in 12 hours. Working together at these rates, how many hours will the two machines take to complete the job?",
    "correct_answer": "D",
@@ -5542,7 +5648,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-04:work_together (exact arithmetic)"
+    "check": "GM-QR-04:work_together (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-04:work_together",
    "options": [
@@ -5566,7 +5674,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "Pipe P can fill an empty tank in 8 hours, and drain D can empty the full tank in 10 hours. If the tank is empty and both are opened at the same time, how many hours will it take to fill the tank?",
    "correct_answer": "E",
@@ -5580,7 +5688,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-04:fill_drain (exact arithmetic)"
+    "check": "GM-QR-04:fill_drain (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-04:fill_drain",
    "options": [
@@ -5604,7 +5714,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "Pipe P can fill an empty tank in 2 hours, and drain D can empty the full tank in 18 hours. If the tank is empty and both are opened at the same time, how many hours will it take to fill the tank?",
    "correct_answer": "A",
@@ -5618,7 +5728,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-04:fill_drain (exact arithmetic)"
+    "check": "GM-QR-04:fill_drain (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-04:fill_drain",
    "options": [
@@ -5642,7 +5754,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "Pipe P can fill an empty tank in 2 hours, and drain D can empty the full tank in 5 hours. If the tank is empty and both are opened at the same time, how many hours will it take to fill the tank?",
    "correct_answer": "B",
@@ -5656,7 +5768,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-04:fill_drain (exact arithmetic)"
+    "check": "GM-QR-04:fill_drain (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-04:fill_drain",
    "options": [
@@ -5797,7 +5911,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "14 liters of a 40 percent salt solution are mixed with 6 liters of a 30 percent salt solution. What percent of the mixture is salt?",
    "correct_answer": "E",
@@ -5811,7 +5925,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-04:mixture (exact arithmetic)"
+    "check": "GM-QR-04:mixture (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-04:mixture",
    "options": [
@@ -5836,7 +5952,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "12 liters of a 30 percent salt solution are mixed with 3 liters of a 55 percent salt solution. What percent of the mixture is salt?",
    "correct_answer": "A",
@@ -5850,7 +5966,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-04:mixture (exact arithmetic)"
+    "check": "GM-QR-04:mixture (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-04:mixture",
    "options": [
@@ -5875,7 +5993,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "2 liters of a 5 percent salt solution are mixed with 14 liters of a 45 percent salt solution. What percent of the mixture is salt?",
    "correct_answer": "C",
@@ -5889,7 +6007,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-04:mixture (exact arithmetic)"
+    "check": "GM-QR-04:mixture (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-04:mixture",
    "options": [
@@ -6145,7 +6265,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "A runner starts along a trail at 6 kilometers per hour. 10 minutes later, a second runner starts from the same point along the same trail at 9 kilometers per hour. How many minutes after the second runner starts will the second runner catch up?",
    "correct_answer": "B",
@@ -6159,7 +6279,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-04:catch_up (exact arithmetic)"
+    "check": "GM-QR-04:catch_up (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-04:catch_up",
    "options": [
@@ -6184,7 +6306,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "A runner starts along a trail at 6 kilometers per hour. 15 minutes later, a second runner starts from the same point along the same trail at 8 kilometers per hour. How many minutes after the second runner starts will the second runner catch up?",
    "correct_answer": "B",
@@ -6198,7 +6320,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-04:catch_up (exact arithmetic)"
+    "check": "GM-QR-04:catch_up (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-04:catch_up",
    "options": [
@@ -6223,7 +6347,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "A runner starts along a trail at 8 kilometers per hour. 30 minutes later, a second runner starts from the same point along the same trail at 10 kilometers per hour. How many minutes after the second runner starts will the second runner catch up?",
    "correct_answer": "E",
@@ -6237,7 +6361,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-04:catch_up (exact arithmetic)"
+    "check": "GM-QR-04:catch_up (exact arithmetic)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-04:catch_up",
    "options": [
@@ -6262,7 +6388,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "Working alone, Ana takes 3 hours longer than Ben to paint a fence. Working together, they take 18/5 hours. How many hours does Ben take working alone?",
    "correct_answer": "D",
@@ -6276,7 +6402,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-04:slower_worker (checked every whole number of hours)"
+    "check": "GM-QR-04:slower_worker (checked every whole number of hours)",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-04:slower_worker",
    "options": [
@@ -6301,7 +6429,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "Working alone, Ana takes 4 hours longer than Ben to paint a fence. Working together, they take 8/3 hours. How many hours does Ben take working alone?",
    "correct_answer": "D",
@@ -6315,7 +6443,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-04:slower_worker (checked every whole number of hours)"
+    "check": "GM-QR-04:slower_worker (checked every whole number of hours)",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-04:slower_worker",
    "options": [
@@ -6340,7 +6470,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "Working alone, Ana takes 10 hours longer than Ben to paint a fence. Working together, they take 20/3 hours. How many hours does Ben take working alone?",
    "correct_answer": "B",
@@ -6354,7 +6484,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-04:slower_worker (checked every whole number of hours)"
+    "check": "GM-QR-04:slower_worker (checked every whole number of hours)",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-04:slower_worker",
    "options": [
@@ -6379,7 +6511,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "The lines y = 2x - 1 and y = 3x + 5 intersect at the point (p, q). What is the value of q?",
    "correct_answer": "E",
@@ -6393,7 +6525,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:intersection (exact arithmetic)"
+    "check": "GM-QR-03:intersection (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-03:intersection",
    "options": [
@@ -6418,7 +6552,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "The lines y = -2x + 4 and y = -5x + 19 intersect at the point (p, q). What is the value of q?",
    "correct_answer": "C",
@@ -6432,7 +6566,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:intersection (exact arithmetic)"
+    "check": "GM-QR-03:intersection (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-03:intersection",
    "options": [
@@ -6457,7 +6593,7 @@
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "The lines y = 2x - 7 and y = -x - 13 intersect at the point (p, q). What is the value of q?",
    "correct_answer": "C",
@@ -6471,7 +6607,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:intersection (exact arithmetic)"
+    "check": "GM-QR-03:intersection (exact arithmetic)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-QR-03:intersection",
    "options": [

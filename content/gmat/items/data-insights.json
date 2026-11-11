@@ -214,7 +214,7 @@
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "data_sufficiency",
    "stem": "What is the value of x + y?\n\n(1) 5x + 2y = 36\n(2) 2x + 5y = 6",
    "correct_answer": "C",
@@ -228,7 +228,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_sum (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_sum (enumerated every case the statements allow)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-DI-01:ds_sum",
    "options": [
@@ -248,7 +250,7 @@
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "data_sufficiency",
    "stem": "What is the value of x + y?\n\n(1) 2x + 2y = 0\n(2) 2x + 3y = -6",
    "correct_answer": "A",
@@ -262,7 +264,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_sum (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_sum (enumerated every case the statements allow)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-DI-01:ds_sum",
    "options": [
@@ -282,7 +286,7 @@
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "data_sufficiency",
    "stem": "What is the value of x + y?\n\n(1) 4x + 5y = 8\n(2) 5x + 5y = 10",
    "correct_answer": "B",
@@ -296,7 +300,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_sum (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_sum (enumerated every case the statements allow)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-DI-01:ds_sum",
    "options": [
@@ -316,7 +322,7 @@
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "data_sufficiency",
    "stem": "If n is a positive integer, is n even?\n\n(1) n^2 + n is even\n(2) n is a multiple of 3",
    "correct_answer": "E",
@@ -330,7 +336,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_parity (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_parity (enumerated every case the statements allow)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-DI-01:ds_parity",
    "options": [
@@ -350,7 +358,7 @@
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "data_sufficiency",
    "stem": "If n is a positive integer, is n even?\n\n(1) 3n is even\n(2) 2n is even",
    "correct_answer": "A",
@@ -364,7 +372,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_parity (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_parity (enumerated every case the statements allow)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-DI-01:ds_parity",
    "options": [
@@ -384,7 +394,7 @@
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "data_sufficiency",
    "stem": "If n is a positive integer, is n even?\n\n(1) 2n is even\n(2) 5n is a multiple of 10",
    "correct_answer": "B",
@@ -398,7 +408,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_parity (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_parity (enumerated every case the statements allow)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-DI-01:ds_parity",
    "options": [
@@ -622,7 +634,7 @@
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "data_sufficiency",
    "stem": "A shop sold only pens, at 50 cents each, and pencils, at 70 cents each. How many pens did it sell?\n\n(1) The shop sold 28 items in all.\n(2) The shop's total sales were 1660 cents.",
    "correct_answer": "C",
@@ -636,7 +648,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_coins (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_coins (enumerated every case the statements allow)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-DI-01:ds_coins",
    "options": [
@@ -656,7 +670,7 @@
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "data_sufficiency",
    "stem": "A shop sold only pens, at 80 cents each, and pencils, at 45 cents each. How many pens did it sell?\n\n(1) The shop sold 17 items in all.\n(2) The shop's total sales were 1010 cents.",
    "correct_answer": "B",
@@ -670,7 +684,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_coins (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_coins (enumerated every case the statements allow)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-DI-01:ds_coins",
    "options": [
@@ -690,7 +706,7 @@
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "data_sufficiency",
    "stem": "A shop sold only pens, at 70 cents each, and pencils, at 25 cents each. How many pens did it sell?\n\n(1) The shop sold 9 items in all.\n(2) The shop's total sales were 495 cents.",
    "correct_answer": "C",
@@ -704,7 +720,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_coins (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_coins (enumerated every case the statements allow)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-DI-01:ds_coins",
    "options": [
@@ -724,7 +742,7 @@
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "data_sufficiency",
    "stem": "What is the average (arithmetic mean) of a, b and c?\n\n(1) a + b + 2c = 105\n(2) a - b = 1",
    "correct_answer": "E",
@@ -738,7 +756,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_average (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_average (enumerated every case the statements allow)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-DI-01:ds_average",
    "options": [
@@ -758,7 +778,7 @@
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "data_sufficiency",
    "stem": "What is the average (arithmetic mean) of a, b and c?\n\n(1) a + b + c = 18\n(2) a + b = 10",
    "correct_answer": "A",
@@ -772,7 +792,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_average (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_average (enumerated every case the statements allow)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-DI-01:ds_average",
    "options": [
@@ -792,7 +814,7 @@
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "data_sufficiency",
    "stem": "What is the average (arithmetic mean) of a, b and c?\n\n(1) a + b + c = 48\n(2) a - b = 5",
    "correct_answer": "A",
@@ -806,7 +828,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_average (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_average (enumerated every case the statements allow)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-DI-01:ds_average",
    "options": [
@@ -826,7 +850,7 @@
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "data_sufficiency",
    "stem": "If x is a nonzero number, is x > 0?\n\n(1) x < 1\n(2) x^2 > 1",
    "correct_answer": "C",
@@ -840,7 +864,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_real_sign (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_real_sign (enumerated every case the statements allow)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-DI-01:ds_real_sign",
    "options": [
@@ -860,7 +886,7 @@
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "data_sufficiency",
    "stem": "If x is a nonzero number, is x > 0?\n\n(1) x > -1\n(2) x^2 > x",
    "correct_answer": "E",
@@ -874,7 +900,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_real_sign (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_real_sign (enumerated every case the statements allow)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-DI-01:ds_real_sign",
    "options": [
@@ -894,7 +922,7 @@
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "data_sufficiency",
    "stem": "If x is a nonzero number, is x > 0?\n\n(1) x^2 > x\n(2) |x| > x",
    "correct_answer": "B",
@@ -908,7 +936,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_real_sign (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_real_sign (enumerated every case the statements allow)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-DI-01:ds_real_sign",
    "options": [
@@ -2356,7 +2386,7 @@
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "table_analysis",
    "stem": "The table shows the number of employees and the average annual salary, in thousands of dollars, in five departments of a firm.\n\nFor each statement, select Yes if it is true based on the information in the table. Otherwise select No.",
    "correct_answer": "N|N|N",
@@ -2370,7 +2400,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-02:ta_payroll (statements evaluated in code)"
+    "check": "GM-DI-02:ta_payroll (statements evaluated in code)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-DI-02:ta_payroll",
    "table": [
@@ -2424,7 +2456,7 @@
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "table_analysis",
    "stem": "The table shows the number of employees and the average annual salary, in thousands of dollars, in five departments of a firm.\n\nFor each statement, select Yes if it is true based on the information in the table. Otherwise select No.",
    "correct_answer": "Y|Y|N",
@@ -2438,7 +2470,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-02:ta_payroll (statements evaluated in code)"
+    "check": "GM-DI-02:ta_payroll (statements evaluated in code)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-DI-02:ta_payroll",
    "table": [
@@ -2492,7 +2526,7 @@
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "table_analysis",
    "stem": "The table shows the number of employees and the average annual salary, in thousands of dollars, in five departments of a firm.\n\nFor each statement, select Yes if it is true based on the information in the table. Otherwise select No.",
    "correct_answer": "Y|N|Y",
@@ -2506,7 +2540,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-02:ta_payroll (statements evaluated in code)"
+    "check": "GM-DI-02:ta_payroll (statements evaluated in code)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-DI-02:ta_payroll",
    "table": [
@@ -2779,7 +2815,7 @@
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "graphics_interpretation",
    "stem": "The bar graph shows the number of units of a product sold in each quarter of last year.\n\nThe highest quarterly figure was (i)______ the lowest. Q4 accounted for (ii)______ of the year's units.",
    "correct_answer": "D|C",
@@ -2793,7 +2829,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-03:gi_bars_ratio (drop-downs computed from the plotted data)"
+    "check": "GM-DI-03:gi_bars_ratio (drop-downs computed from the plotted data)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-DI-03:gi_bars_ratio",
    "blanks": [
@@ -2835,7 +2873,7 @@
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "graphics_interpretation",
    "stem": "The bar graph shows the number of units of a product sold in each quarter of last year.\n\nThe highest quarterly figure was (i)______ the lowest. Q4 accounted for (ii)______ of the year's units.",
    "correct_answer": "D|B",
@@ -2849,7 +2887,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-03:gi_bars_ratio (drop-downs computed from the plotted data)"
+    "check": "GM-DI-03:gi_bars_ratio (drop-downs computed from the plotted data)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-DI-03:gi_bars_ratio",
    "blanks": [
@@ -2891,7 +2931,7 @@
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "graphics_interpretation",
    "stem": "The bar graph shows the number of units of a product sold in each quarter of last year.\n\nThe highest quarterly figure was (i)______ the lowest. Q4 accounted for (ii)______ of the year's units.",
    "correct_answer": "D|C",
@@ -2905,7 +2945,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-03:gi_bars_ratio (drop-downs computed from the plotted data)"
+    "check": "GM-DI-03:gi_bars_ratio (drop-downs computed from the plotted data)",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-DI-03:gi_bars_ratio",
    "blanks": [
@@ -3118,7 +3160,7 @@
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "graphics_interpretation",
    "stem": "The bar graph shows the number of online orders a small business received on each weekday of one week.\n\nOn (i)______ of the five days, the number of orders was above the average for the week. The average number of orders per day was (ii)______ the median.",
    "correct_answer": "D|C",
@@ -3132,7 +3174,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-03:gi_bars_mean (drop-downs computed from the plotted data)"
+    "check": "GM-DI-03:gi_bars_mean (drop-downs computed from the plotted data)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-DI-03:gi_bars_mean",
    "blanks": [
@@ -3173,7 +3217,7 @@
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "graphics_interpretation",
    "stem": "The bar graph shows the number of online orders a small business received on each weekday of one week.\n\nOn (i)______ of the five days, the number of orders was above the average for the week. The average number of orders per day was (ii)______ the median.",
    "correct_answer": "A|A",
@@ -3187,7 +3231,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-03:gi_bars_mean (drop-downs computed from the plotted data)"
+    "check": "GM-DI-03:gi_bars_mean (drop-downs computed from the plotted data)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-DI-03:gi_bars_mean",
    "blanks": [
@@ -3228,7 +3274,7 @@
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "graphics_interpretation",
    "stem": "The bar graph shows the number of online orders a small business received on each weekday of one week.\n\nOn (i)______ of the five days, the number of orders was above the average for the week. The average number of orders per day was (ii)______ the median.",
    "correct_answer": "B|A",
@@ -3242,7 +3288,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-03:gi_bars_mean (drop-downs computed from the plotted data)"
+    "check": "GM-DI-03:gi_bars_mean (drop-downs computed from the plotted data)",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-DI-03:gi_bars_mean",
    "blanks": [
@@ -3460,7 +3508,7 @@
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "graphics_interpretation",
    "stem": "The line graph shows the number of subscribers to a newsletter at the start of each year from 2020 to 2023.\n\nThe greatest percent increase from one year to the next was from (i)______. Over the whole period, the number of subscribers grew by (ii)______.",
    "correct_answer": "A|C",
@@ -3474,7 +3522,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-03:gi_growth (drop-downs computed from the plotted data)"
+    "check": "GM-DI-03:gi_growth (drop-downs computed from the plotted data)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-DI-03:gi_growth",
    "blanks": [
@@ -3515,7 +3565,7 @@
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "graphics_interpretation",
    "stem": "The line graph shows the number of subscribers to a newsletter at the start of each year from 2020 to 2023.\n\nThe greatest percent increase from one year to the next was from (i)______. Over the whole period, the number of subscribers grew by (ii)______.",
    "correct_answer": "C|C",
@@ -3529,7 +3579,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-03:gi_growth (drop-downs computed from the plotted data)"
+    "check": "GM-DI-03:gi_growth (drop-downs computed from the plotted data)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-DI-03:gi_growth",
    "blanks": [
@@ -3570,7 +3622,7 @@
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "graphics_interpretation",
    "stem": "The line graph shows the number of subscribers to a newsletter at the start of each year from 2020 to 2023.\n\nThe greatest percent increase from one year to the next was from (i)______. Over the whole period, the number of subscribers grew by (ii)______.",
    "correct_answer": "C|B",
@@ -3584,7 +3636,9 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-03:gi_growth (drop-downs computed from the plotted data)"
+    "check": "GM-DI-03:gi_growth (drop-downs computed from the plotted data)",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "GM-DI-03:gi_growth",
    "blanks": [
@@ -4432,7 +4486,7 @@
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "two_part_analysis",
    "stem": "Some economists argue that raising a city's minimum wage reduces employment among young workers. However, a three-year comparison of two neighbouring counties, only one of which raised its minimum wage, found no difference in teenage employment between them.\n\nSelect the claim that the passage presents as disputed and the evidence the passage offers against it. Make only one selection in each column.",
    "correct_answer": "A|B",
@@ -4445,7 +4499,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) Raising the minimum wage reduces employment among young workers.",
@@ -4468,7 +4524,7 @@
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "two_part_analysis",
    "stem": "A busy café plans to cut customers' waiting times by adding a second cashier at the counter.\n\nSelect the fact that would most support the plan's chance of success and the fact that would most suggest the plan will fail. Make only one selection in each column.",
    "correct_answer": "A|B",
@@ -4481,7 +4537,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) Most of the waiting happens while customers queue to order and pay.",
@@ -4504,7 +4562,7 @@
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "two_part_analysis",
    "stem": "A city will fund a community project only if the project (1) serves at least 500 residents, (2) costs no more than $40,000, and (3) is supported by a neighbourhood association. Project J serves 650 residents, costs $38,000 and has association support. Project K serves 480 residents, costs $25,000 and has association support. Project L serves 900 residents, costs $45,000 and has no association support.\n\nSelect a project that meets all three conditions and a project that fails exactly one condition. Make only one selection in each column.",
    "correct_answer": "A|B",
@@ -4517,7 +4575,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) Project J",
@@ -4715,7 +4775,7 @@
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "If the South route's parcels rose to 70 per day, which of the following would be true?",
    "correct_answer": "E",
@@ -4728,13 +4788,15 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
-    "A) Van Y would serve the South route.",
-    "B) The total daily cost would rise by $20.",
-    "C) Van Z would serve the East route.",
-    "D) Van X would serve the North route.",
+    "A) Van Y would have to serve the South route, and Van X would take over the North route.",
+    "B) The total daily cost of serving all three routes would rise by $20 compared with now.",
+    "C) Van Z would have to serve the East route, since no other van could carry its parcels.",
+    "D) Van X would serve the North route, and the company's total daily cost would fall.",
     "E) The company could not serve all three routes under its policy."
    ],
    "stimulus": "Tab 1 (Fleet): The company owns one of each van. Van X carries up to 40 parcels and costs $0.60 per km to run. Van Y carries up to 65 parcels and costs $0.85 per km. Van Z carries up to 90 parcels and costs $1.10 per km.\n\nTab 2 (Routes): North route: 120 km, 75 parcels per day. South route: 80 km, 50 parcels per day. East route: 150 km, 35 parcels per day.\n\nTab 3 (Policy): Each route is served by exactly one van each day, and that van must carry all of the route's parcels in a single trip. A van may serve only one route per day.",
@@ -4925,7 +4987,7 @@
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "Before discounts, what is the smallest number of users for which Enterprise costs less per month than Team?",
    "correct_answer": "C",
@@ -4938,7 +5000,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) 48",
@@ -5011,11 +5075,11 @@
     "difficulty_basis": "author"
    },
    "options": [
-    "A) Most of the museum's visitors find the signage poor.",
-    "B) Visitors spend more time in the exhibits than in the café.",
-    "C) The shop is more popular on weekends than on weekdays.",
+    "A) Most of the museum's visitors, on weekdays and weekends alike, think the signage is poor.",
+    "B) Weekend visitors spend more of their time in the exhibits than they do in the café.",
+    "C) The museum's shop is more popular with weekend visitors than it is with weekday visitors.",
     "D) Fewer than half of the surveyed weekend visitors rated the signage good or excellent.",
-    "E) School groups rate the café lower than the exhibits."
+    "E) School groups who visit on weekdays rate the café lower than they rate the exhibits."
    ],
    "stimulus": "Tab 1 (Survey method): Researchers surveyed 600 visitors as they left the museum on four weekends in spring. Weekday visitors were not surveyed.\n\nTab 2 (Results): Percent of surveyed visitors rating each area good or excellent: exhibits 78 percent; café 52 percent; signage 41 percent; shop 66 percent.\n\nTab 3 (Director's note): Next year's improvement budget will go to whichever area visitors rate lowest. Most of our weekday visitors are school groups.",
    "tabs": 3,
@@ -5030,7 +5094,7 @@
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "Which of the following, if true, would most call into question the director's plan to rely on this survey?",
    "correct_answer": "B",
@@ -5043,14 +5107,16 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
-    "A) Visitors who rated the signage poorly also rated the café poorly.",
-    "B) School groups make up most of the museum's yearly visitors, and in a separate poll they rated the café far below the signage.",
-    "C) Weekend visitors spend more in the shop than weekday visitors.",
-    "D) The survey was carried out by an outside firm.",
-    "E) The exhibits were renovated two years ago."
+    "A) Visitors who rated the signage poorly in the survey also tended to rate the café poorly.",
+    "B) Most yearly visitors are school groups, who in a separate poll rated the café far below the signage.",
+    "C) Weekend visitors spend more in the museum shop, on average, than weekday visitors do.",
+    "D) The survey was designed and carried out by an outside firm rather than by museum staff.",
+    "E) The exhibits were renovated two years ago, and visitors' ratings of them rose after that."
    ],
    "stimulus": "Tab 1 (Survey method): Researchers surveyed 600 visitors as they left the museum on four weekends in spring. Weekday visitors were not surveyed.\n\nTab 2 (Results): Percent of surveyed visitors rating each area good or excellent: exhibits 78 percent; café 52 percent; signage 41 percent; shop 66 percent.\n\nTab 3 (Director's note): Next year's improvement budget will go to whichever area visitors rate lowest. Most of our weekday visitors are school groups.",
    "tabs": 3,
@@ -5345,7 +5411,7 @@
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "What is the least whole number of kWh the household must move each month for the battery to lower its bill?",
    "correct_answer": "E",
@@ -5358,7 +5424,9 @@
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "options": [
     "A) 27",

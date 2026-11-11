@@ -23486,12 +23486,12 @@
   },
   {
    "question_id": "EX-M-ALG05H3-0001",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "A bike rental company charges a membership fee of $18 plus $25 for each hour of rental. A customer can spend at most $515. What is the greatest number of hours of rental the customer can buy?",
    "correct_answer": "19",
@@ -23510,7 +23510,9 @@
    ],
    "validation_results": {
     "key_verified_by": "brute force",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-05:t5_budget",
    "hints": [
@@ -23525,12 +23527,12 @@
   },
   {
    "question_id": "EX-M-ALG05H3-0002",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "How many integers x satisfy -14 <= 7x - 1 < 45?",
    "correct_answer": "C",
@@ -23557,7 +23559,9 @@
    "validation_results": {
     "key_verified_by": "brute force",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-05:t5_count_integers",
    "hints": [
@@ -23629,12 +23633,12 @@
   },
   {
    "question_id": "EX-M-ALG05H3-0004",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "A caterer charges a delivery charge of $33 plus $12 for each boxed lunch. A customer can spend at most $172. What is the greatest number of boxed lunches the customer can buy?",
    "correct_answer": "11",
@@ -23653,7 +23657,9 @@
    ],
    "validation_results": {
     "key_verified_by": "brute force",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-05:t5_budget",
    "hints": [
@@ -23668,12 +23674,12 @@
   },
   {
    "question_id": "EX-M-ALG05H3-0005",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "How many integers x satisfy -2 <= 7x + 2 < 50?",
    "correct_answer": "D",
@@ -23700,7 +23706,9 @@
    "validation_results": {
     "key_verified_by": "brute force",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-05:t5_count_integers",
    "hints": [
@@ -23720,12 +23728,12 @@
   },
   {
    "question_id": "EX-M-ALG05H3-0006",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "A bike rental company charges a membership fee of $31 plus $23 for each hour of rental. A customer can spend at most $315. What is the greatest number of hours of rental the customer can buy?",
    "correct_answer": "B",
@@ -23752,7 +23760,9 @@
    "validation_results": {
     "key_verified_by": "brute force",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-05:t5_budget",
    "hints": [
@@ -23772,12 +23782,12 @@
   },
   {
    "question_id": "EX-M-ALG05H3-0007",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "How many integers x satisfy 6 <= 3x - 9 < 43?",
    "correct_answer": "A",
@@ -23804,7 +23814,9 @@
    "validation_results": {
     "key_verified_by": "brute force",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-05:t5_count_integers",
    "hints": [
@@ -23824,12 +23836,12 @@
   },
   {
    "question_id": "EX-M-ALG05H3-0008",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "A bike rental company charges a membership fee of $20 plus $11 for each hour of rental. A customer can spend at most $368. What is the greatest number of hours of rental the customer can buy?",
    "correct_answer": "D",
@@ -23856,7 +23868,9 @@
    "validation_results": {
     "key_verified_by": "brute force",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-05:t5_budget",
    "hints": [
@@ -23876,12 +23890,12 @@
   },
   {
    "question_id": "EX-M-ALG05H3-0009",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "How many integers x satisfy -3 <= 3x + 9 < 18?",
    "correct_answer": "7",
@@ -23900,7 +23914,9 @@
    ],
    "validation_results": {
     "key_verified_by": "brute force",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-05:t5_count_integers",
    "hints": [
@@ -23915,12 +23931,12 @@
   },
   {
    "question_id": "EX-M-ALG05H3-0010",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "A bike rental company charges a membership fee of $26 plus $10 for each hour of rental. A customer can spend at most $244. What is the greatest number of hours of rental the customer can buy?",
    "correct_answer": "C",
@@ -23947,7 +23963,9 @@
    "validation_results": {
     "key_verified_by": "brute force",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-05:t5_budget",
    "hints": [
@@ -23967,12 +23985,12 @@
   },
   {
    "question_id": "EX-M-ALG05H3-0011",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "How many integers x satisfy -9 <= 3x + 11 < 19?",
    "correct_answer": "9",
@@ -23991,7 +24009,9 @@
    ],
    "validation_results": {
     "key_verified_by": "brute force",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-05:t5_count_integers",
    "hints": [
@@ -24045,12 +24065,12 @@
   },
   {
    "question_id": "EX-M-ALG05H3-0013",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "A caterer charges a delivery charge of $76 plus $6 for each boxed lunch. A customer can spend at most $224. What is the greatest number of boxed lunches the customer can buy?",
    "correct_answer": "C",
@@ -24077,7 +24097,9 @@
    "validation_results": {
     "key_verified_by": "brute force",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-05:t5_budget",
    "hints": [
@@ -24097,12 +24119,12 @@
   },
   {
    "question_id": "EX-M-ALG05H3-0014",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "How many integers x satisfy -12 <= 2x - 11 < 30?",
    "correct_answer": "A",
@@ -24129,7 +24151,9 @@
    "validation_results": {
     "key_verified_by": "brute force",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-05:t5_count_integers",
    "hints": [
@@ -24201,12 +24225,12 @@
   },
   {
    "question_id": "EX-M-ALG05H3-0016",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "A printing shop charges a setup fee of $22 plus $6 for each poster. A customer can spend at most $485. What is the greatest number of posters the customer can buy?",
    "correct_answer": "B",
@@ -24233,7 +24257,9 @@
    "validation_results": {
     "key_verified_by": "brute force",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-05:t5_budget",
    "hints": [
@@ -24253,12 +24279,12 @@
   },
   {
    "question_id": "EX-M-ALG05H3-0017",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "How many integers x satisfy -3 <= 5x - 4 < 23?",
    "correct_answer": "D",
@@ -24285,7 +24311,9 @@
    "validation_results": {
     "key_verified_by": "brute force",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-05:t5_count_integers",
    "hints": [
@@ -24357,12 +24385,12 @@
   },
   {
    "question_id": "EX-M-ALG05H3-0019",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "A bike rental company charges a membership fee of $62 plus $11 for each hour of rental. A customer can spend at most $438. What is the greatest number of hours of rental the customer can buy?",
    "correct_answer": "C",
@@ -24389,7 +24417,9 @@
    "validation_results": {
     "key_verified_by": "brute force",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-05:t5_budget",
    "hints": [
@@ -24409,12 +24439,12 @@
   },
   {
    "question_id": "EX-M-ALG05H3-0020",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "How many integers x satisfy -5 <= 3x - 8 < 54?",
    "correct_answer": "A",
@@ -24441,7 +24471,9 @@
    "validation_results": {
     "key_verified_by": "brute force",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-05:t5_count_integers",
    "hints": [
@@ -24461,12 +24493,12 @@
   },
   {
    "question_id": "EX-M-ALG05H3-0021",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "A printing shop charges a setup fee of $31 plus $19 for each poster. A customer can spend at most $499. What is the greatest number of posters the customer can buy?",
    "correct_answer": "24",
@@ -24485,7 +24517,9 @@
    ],
    "validation_results": {
     "key_verified_by": "brute force",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-05:t5_budget",
    "hints": [
@@ -24500,12 +24534,12 @@
   },
   {
    "question_id": "EX-M-ALG05H3-0022",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "How many integers x satisfy -1 <= 7x - 14 < 36?",
    "correct_answer": "6",
@@ -24524,7 +24558,9 @@
    ],
    "validation_results": {
     "key_verified_by": "brute force",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-05:t5_count_integers",
    "hints": [
@@ -24539,12 +24575,12 @@
   },
   {
    "question_id": "EX-M-ALG05H3-0023",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "A bike rental company charges a membership fee of $76 plus $25 for each hour of rental. A customer can spend at most $307. What is the greatest number of hours of rental the customer can buy?",
    "correct_answer": "A",
@@ -24571,7 +24607,9 @@
    "validation_results": {
     "key_verified_by": "brute force",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-05:t5_budget",
    "hints": [
@@ -24591,12 +24629,12 @@
   },
   {
    "question_id": "EX-M-ALG05H3-0024",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "A bike rental company charges a membership fee of $82 plus $27 for each hour of rental. A customer can spend at most $428. What is the greatest number of hours of rental the customer can buy?",
    "correct_answer": "12",
@@ -24615,7 +24653,9 @@
    ],
    "validation_results": {
     "key_verified_by": "brute force",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-05:t5_budget",
    "hints": [
@@ -24630,12 +24670,12 @@
   },
   {
    "question_id": "EX-M-ALG05H3-0025",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "How many integers x satisfy -15 <= 3x - 4 < 52?",
    "correct_answer": "A",
@@ -24662,7 +24702,9 @@
    "validation_results": {
     "key_verified_by": "brute force",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-05:t5_count_integers",
    "hints": [
@@ -24682,12 +24724,12 @@
   },
   {
    "question_id": "EX-M-ALG04H3-0001",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "In the system of equations 2x + 4y = 8 and 4x + ky = 15, k is a constant. If the system has no solution, what is the value of k?",
    "correct_answer": "8",
@@ -24706,7 +24748,9 @@
    ],
    "validation_results": {
     "key_verified_by": "sympy",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-04:t4_no_solution",
    "hints": [
@@ -24721,12 +24765,12 @@
   },
   {
    "question_id": "EX-M-ALG04H3-0002",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "At a school play, student tickets cost $6 each and adult tickets cost $14 each. A total of 316 were sold for $3080. How many student tickets were sold?",
    "correct_answer": "A",
@@ -24753,7 +24797,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-04:t4_tickets",
    "hints": [
@@ -24773,12 +24819,12 @@
   },
   {
    "question_id": "EX-M-ALG04H3-0003",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "In the system of equations 7x + 8y = 15 and 14x + 16y = d, d is a constant. If the system has infinitely many solutions, what is the value of d?",
    "correct_answer": "30",
@@ -24797,7 +24843,9 @@
    ],
    "validation_results": {
     "key_verified_by": "sympy",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-04:t4_infinite",
    "hints": [
@@ -24812,12 +24860,12 @@
   },
   {
    "question_id": "EX-M-ALG04H3-0004",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "In the system of equations 2x + 8y = 12 and 4x + ky = 15, k is a constant. If the system has no solution, what is the value of k?",
    "correct_answer": "16",
@@ -24836,7 +24884,9 @@
    ],
    "validation_results": {
     "key_verified_by": "sympy",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-04:t4_no_solution",
    "hints": [
@@ -24852,12 +24902,12 @@
   },
   {
    "question_id": "EX-M-ALG04H3-0005",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "At a plant sale, small plants cost $5 each and large plants cost $20 each. A total of 107 were sold for $1525. How many small plants were sold?",
    "correct_answer": "B",
@@ -24884,7 +24934,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-04:t4_tickets",
    "hints": [
@@ -24904,12 +24956,12 @@
   },
   {
    "question_id": "EX-M-ALG04H3-0006",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "In the system of equations 6x + 7y = 6 and 24x + 28y = d, d is a constant. If the system has infinitely many solutions, what is the value of d?",
    "correct_answer": "D",
@@ -24936,7 +24988,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-04:t4_infinite",
    "hints": [
@@ -24956,12 +25010,12 @@
   },
   {
    "question_id": "EX-M-ALG04H3-0007",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "In the system of equations 7x + 7y = 18 and 28x + ky = 16, k is a constant. If the system has no solution, what is the value of k?",
    "correct_answer": "B",
@@ -24988,7 +25042,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-04:t4_no_solution",
    "hints": [
@@ -25009,12 +25065,12 @@
   },
   {
    "question_id": "EX-M-ALG04H3-0008",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "At a book fair, paperback books cost $4 each and hardcover books cost $17 each. A total of 119 were sold for $944. How many paperback books were sold?",
    "correct_answer": "83",
@@ -25033,7 +25089,9 @@
    ],
    "validation_results": {
     "key_verified_by": "sympy",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-04:t4_tickets",
    "hints": [
@@ -25048,12 +25106,12 @@
   },
   {
    "question_id": "EX-M-ALG04H3-0009",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "In the system of equations 7x + 6y = 16 and 35x + 30y = d, d is a constant. If the system has infinitely many solutions, what is the value of d?",
    "correct_answer": "C",
@@ -25080,7 +25138,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-04:t4_infinite",
    "hints": [
@@ -25100,12 +25160,12 @@
   },
   {
    "question_id": "EX-M-ALG04H3-0010",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "In the system of equations 6x + 9y = 16 and 18x + ky = 7, k is a constant. If the system has no solution, what is the value of k?",
    "correct_answer": "27",
@@ -25124,7 +25184,9 @@
    ],
    "validation_results": {
     "key_verified_by": "sympy",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-04:t4_no_solution",
    "hints": [
@@ -25140,12 +25202,12 @@
   },
   {
    "question_id": "EX-M-ALG04H3-0011",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "At a school play, student tickets cost $5 each and adult tickets cost $21 each. A total of 216 were sold for $2056. How many student tickets were sold?",
    "correct_answer": "B",
@@ -25172,7 +25234,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-04:t4_tickets",
    "hints": [
@@ -25192,12 +25256,12 @@
   },
   {
    "question_id": "EX-M-ALG04H3-0012",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "In the system of equations 2x + 2y = 8 and 8x + ky = 3, k is a constant. If the system has no solution, what is the value of k?",
    "correct_answer": "8",
@@ -25216,7 +25280,9 @@
    ],
    "validation_results": {
     "key_verified_by": "sympy",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-04:t4_no_solution",
    "hints": [
@@ -25231,12 +25297,12 @@
   },
   {
    "question_id": "EX-M-ALG04H3-0013",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "At a book fair, paperback books cost $8 each and hardcover books cost $21 each. A total of 199 were sold for $3412. How many paperback books were sold?",
    "correct_answer": "59",
@@ -25255,7 +25321,9 @@
    ],
    "validation_results": {
     "key_verified_by": "sympy",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-04:t4_tickets",
    "hints": [
@@ -25270,12 +25338,12 @@
   },
   {
    "question_id": "EX-M-ALG04H3-0014",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "In the system of equations 2x + 7y = 5 and 10x + 35y = d, d is a constant. If the system has infinitely many solutions, what is the value of d?",
    "correct_answer": "25",
@@ -25294,7 +25362,9 @@
    ],
    "validation_results": {
     "key_verified_by": "sympy",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-04:t4_infinite",
    "hints": [
@@ -25309,12 +25379,12 @@
   },
   {
    "question_id": "EX-M-ALG04H3-0015",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "In the system of equations 5x + 5y = 14 and 20x + ky = 13, k is a constant. If the system has no solution, what is the value of k?",
    "correct_answer": "20",
@@ -25333,7 +25403,9 @@
    ],
    "validation_results": {
     "key_verified_by": "sympy",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-04:t4_no_solution",
    "hints": [
@@ -25349,12 +25421,12 @@
   },
   {
    "question_id": "EX-M-ALG01H4-0001",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "In the equation 3(x - 5) - 6x = kx + 20, k is a constant. The equation has no solution. What is the value of k?",
    "correct_answer": "-3",
@@ -25373,7 +25445,9 @@
    ],
    "validation_results": {
     "key_verified_by": "sympy",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-01:h4_no_solution",
    "hints": [
@@ -25388,12 +25462,12 @@
   },
   {
    "question_id": "EX-M-ALG01H4-0002",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "In the equation 6(6x + 5) - 3 = px + q, p and q are constants. The equation has infinitely many solutions. What is the value of p + q?",
    "correct_answer": "D",
@@ -25420,7 +25494,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-01:h4_infinite",
    "hints": [
@@ -25440,12 +25516,12 @@
   },
   {
    "question_id": "EX-M-ALG01H4-0003",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "Tank A holds 556 liters of water and is drained at a constant rate of 9 liters per minute. At the same time, tank B, which holds 116 liters, is filled at a constant rate of 11 liters per minute. After how many minutes will the two tanks hold the same amount of water?",
    "correct_answer": "D",
@@ -25472,7 +25548,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-01:h4_tanks",
    "hints": [
@@ -25493,12 +25571,12 @@
   },
   {
    "question_id": "EX-M-ALG01H4-0004",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "In the equation 2(x - 4) + 3x = kx - 3, k is a constant. The equation has no solution. What is the value of k?",
    "correct_answer": "C",
@@ -25525,7 +25603,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-01:h4_no_solution",
    "hints": [
@@ -25545,12 +25625,12 @@
   },
   {
    "question_id": "EX-M-ALG01H4-0005",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "In the equation 5(2x + 7) - 3 = px + q, p and q are constants. The equation has infinitely many solutions. What is the value of p + q?",
    "correct_answer": "D",
@@ -25577,7 +25657,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-01:h4_infinite",
    "hints": [
@@ -25597,12 +25679,12 @@
   },
   {
    "question_id": "EX-M-ALG01H4-0006",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "Tank A holds 761 liters of water and is drained at a constant rate of 15 liters per minute. At the same time, tank B, which holds 20 liters, is filled at a constant rate of 4 liters per minute. After how many minutes will the two tanks hold the same amount of water?",
    "correct_answer": "39",
@@ -25621,7 +25703,9 @@
    ],
    "validation_results": {
     "key_verified_by": "sympy",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-01:h4_tanks",
    "hints": [
@@ -25637,12 +25721,12 @@
   },
   {
    "question_id": "EX-M-ALG01H4-0007",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "In the equation 9(x - 6) + 3x = kx + 16, k is a constant. The equation has no solution. What is the value of k?",
    "correct_answer": "12",
@@ -25661,7 +25745,9 @@
    ],
    "validation_results": {
     "key_verified_by": "sympy",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-01:h4_no_solution",
    "hints": [
@@ -25676,12 +25762,12 @@
   },
   {
    "question_id": "EX-M-ALG01H4-0008",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "In the equation 5(5x + 3) - 10 = px + q, p and q are constants. The equation has infinitely many solutions. What is the value of p + q?",
    "correct_answer": "A",
@@ -25708,7 +25794,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-01:h4_infinite",
    "hints": [
@@ -25728,12 +25816,12 @@
   },
   {
    "question_id": "EX-M-ALG01H4-0009",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "Tank A holds 269 liters of water and is drained at a constant rate of 9 liters per minute. At the same time, tank B, which holds 60 liters, is filled at a constant rate of 2 liters per minute. After how many minutes will the two tanks hold the same amount of water?",
    "correct_answer": "C",
@@ -25760,7 +25848,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-01:h4_tanks",
    "hints": [
@@ -25781,12 +25871,12 @@
   },
   {
    "question_id": "EX-M-ALG01H4-0010",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "In the equation 3(5x - 9) - 8 = px + q, p and q are constants. The equation has infinitely many solutions. What is the value of p + q?",
    "correct_answer": "-20",
@@ -25805,7 +25895,9 @@
    ],
    "validation_results": {
     "key_verified_by": "sympy",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-01:h4_infinite",
    "hints": [
@@ -25820,12 +25912,12 @@
   },
   {
    "question_id": "EX-M-ALG01H4-0011",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "Tank A holds 621 liters of water and is drained at a constant rate of 11 liters per minute. At the same time, tank B, which holds 49 liters, is filled at a constant rate of 11 liters per minute. After how many minutes will the two tanks hold the same amount of water?",
    "correct_answer": "C",
@@ -25852,7 +25944,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-01:h4_tanks",
    "hints": [
@@ -25873,12 +25967,12 @@
   },
   {
    "question_id": "EX-M-ALG01H4-0012",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "In the equation 9(x - 9) - 6x = kx - 17, k is a constant. The equation has no solution. What is the value of k?",
    "correct_answer": "A",
@@ -25905,7 +25999,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-01:h4_no_solution",
    "hints": [
@@ -25925,12 +26021,12 @@
   },
   {
    "question_id": "EX-M-ALG01H4-0013",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "In the equation 6(2x - 4) - 30 = px + q, p and q are constants. The equation has infinitely many solutions. What is the value of p + q?",
    "correct_answer": "B",
@@ -25957,7 +26053,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-01:h4_infinite",
    "hints": [
@@ -25977,12 +26075,12 @@
   },
   {
    "question_id": "EX-M-ALG01H4-0014",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "Tank A holds 522 liters of water and is drained at a constant rate of 13 liters per minute. At the same time, tank B, which holds 90 liters, is filled at a constant rate of 3 liters per minute. After how many minutes will the two tanks hold the same amount of water?",
    "correct_answer": "C",
@@ -26009,7 +26107,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-01:h4_tanks",
    "hints": [
@@ -26030,12 +26130,12 @@
   },
   {
    "question_id": "EX-M-ALG01H4-0015",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "In the equation 7(x - 6) - 2x = kx - 12, k is a constant. The equation has no solution. What is the value of k?",
    "correct_answer": "C",
@@ -26062,7 +26162,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-01:h4_no_solution",
    "hints": [
@@ -26082,12 +26184,12 @@
   },
   {
    "question_id": "EX-M-ALG01H4-0016",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "In the equation 6(6x - 3) - 9 = px + q, p and q are constants. The equation has infinitely many solutions. What is the value of p + q?",
    "correct_answer": "9",
@@ -26106,7 +26208,9 @@
    ],
    "validation_results": {
     "key_verified_by": "sympy",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-01:h4_infinite",
    "hints": [
@@ -26121,12 +26225,12 @@
   },
   {
    "question_id": "EX-M-ALG01H4-0017",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "Tank A holds 719 liters of water and is drained at a constant rate of 12 liters per minute. At the same time, tank B, which holds 89 liters, is filled at a constant rate of 6 liters per minute. After how many minutes will the two tanks hold the same amount of water?",
    "correct_answer": "B",
@@ -26153,7 +26257,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-01:h4_tanks",
    "hints": [
@@ -26174,12 +26280,12 @@
   },
   {
    "question_id": "EX-M-ALG01H4-0018",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "In the equation 3(x - 7) - 2x = kx - 9, k is a constant. The equation has no solution. What is the value of k?",
    "correct_answer": "C",
@@ -26206,7 +26312,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-01:h4_no_solution",
    "hints": [
@@ -26226,12 +26334,12 @@
   },
   {
    "question_id": "EX-M-ALG01H4-0019",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "In the equation 4(2x + 2) - 5 = px + q, p and q are constants. The equation has infinitely many solutions. What is the value of p + q?",
    "correct_answer": "11",
@@ -26250,7 +26358,9 @@
    ],
    "validation_results": {
     "key_verified_by": "sympy",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-01:h4_infinite",
    "hints": [
@@ -26265,12 +26375,12 @@
   },
   {
    "question_id": "EX-M-ALG01H4-0020",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "Tank A holds 955 liters of water and is drained at a constant rate of 15 liters per minute. At the same time, tank B, which holds 43 liters, is filled at a constant rate of 9 liters per minute. After how many minutes will the two tanks hold the same amount of water?",
    "correct_answer": "B",
@@ -26297,7 +26407,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-01:h4_tanks",
    "hints": [
@@ -26318,12 +26430,12 @@
   },
   {
    "question_id": "EX-M-ALG02H4-0001",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "student_produced_response",
    "stem": "The equation 12x + 8y = W gives the total kilograms, W, of a truck's load, where x is the number of small crates and y is the number of large crates. If x increases by 8 and W stays the same, by how much must y decrease?",
    "correct_answer": "12",
@@ -26342,7 +26454,9 @@
    ],
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-02:h4_trade_off",
    "hints": [
@@ -26357,12 +26471,12 @@
   },
   {
    "question_id": "EX-M-ALG02H4-0002",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "The point (c, d) lies on the graph of 5x + 5y = -105 in the xy-plane, and d is 9 less than c. What is the value of c?",
    "correct_answer": "-6",
@@ -26381,7 +26495,9 @@
    ],
    "validation_results": {
     "key_verified_by": "sympy",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-02:h4_point_on_line",
    "hints": [
@@ -26397,12 +26513,12 @@
   },
   {
    "question_id": "EX-M-ALG02H4-0003",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "In the xy-plane, line ℓ has equation 3x - 2y = 3. Line m is parallel to line ℓ and passes through the point (-8, 8). The equation of line m can be written as 3x - 2y = w, where w is a constant. What is the value of w?",
    "correct_answer": "C",
@@ -26429,7 +26545,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-02:h4_parallel_constant",
    "hints": [
@@ -26449,12 +26567,12 @@
   },
   {
    "question_id": "EX-M-ALG02H4-0004",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "The equation 10x + 4y = W gives the total seconds, W, of a playlist, where x is the number of short songs and y is the number of long songs. If x increases by 8 and W stays the same, by how much must y decrease?",
    "correct_answer": "C",
@@ -26481,7 +26599,9 @@
    "validation_results": {
     "key_verified_by": "computed",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-02:h4_trade_off",
    "hints": [
@@ -26501,12 +26621,12 @@
   },
   {
    "question_id": "EX-M-ALG02H4-0005",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "The point (c, d) lies on the graph of 7x - 3y = 7 in the xy-plane, and d is 1 less than c. What is the value of c?",
    "correct_answer": "D",
@@ -26533,7 +26653,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-02:h4_point_on_line",
    "hints": [
@@ -26554,12 +26676,12 @@
   },
   {
    "question_id": "EX-M-ALG02H4-0006",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "In the xy-plane, line ℓ has equation 4x + 2y = 6. Line m is parallel to line ℓ and passes through the point (8, 2). The equation of line m can be written as 4x + 2y = w, where w is a constant. What is the value of w?",
    "correct_answer": "D",
@@ -26586,7 +26708,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-02:h4_parallel_constant",
    "hints": [
@@ -26606,12 +26730,12 @@
   },
   {
    "question_id": "EX-M-ALG02H4-0007",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "student_produced_response",
    "stem": "The equation 12x + 8y = W gives the total dollars, W, of the night's sales, where x is the number of adult tickets and y is the number of child tickets. If x increases by 40 and W stays the same, by how much must y decrease?",
    "correct_answer": "60",
@@ -26630,7 +26754,9 @@
    ],
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-02:h4_trade_off",
    "hints": [
@@ -26645,12 +26771,12 @@
   },
   {
    "question_id": "EX-M-ALG02H4-0008",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "The point (c, d) lies on the graph of 4x - 3y = 18 in the xy-plane, and d is 7 less than c. What is the value of c?",
    "correct_answer": "-3",
@@ -26669,7 +26795,9 @@
    ],
    "validation_results": {
     "key_verified_by": "sympy",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-02:h4_point_on_line",
    "hints": [
@@ -26685,12 +26813,12 @@
   },
   {
    "question_id": "EX-M-ALG02H4-0009",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "In the xy-plane, line ℓ has equation 8x - 4y = 14. Line m is parallel to line ℓ and passes through the point (-3, 2). The equation of line m can be written as 8x - 4y = w, where w is a constant. What is the value of w?",
    "correct_answer": "B",
@@ -26717,7 +26845,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-02:h4_parallel_constant",
    "hints": [
@@ -26737,12 +26867,12 @@
   },
   {
    "question_id": "EX-M-ALG02H4-0010",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "The equation 10x + 4y = W gives the total kilograms, W, of a truck's load, where x is the number of small crates and y is the number of large crates. If x increases by 20 and W stays the same, by how much must y decrease?",
    "correct_answer": "C",
@@ -26769,7 +26899,9 @@
    "validation_results": {
     "key_verified_by": "computed",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-02:h4_trade_off",
    "hints": [
@@ -26789,12 +26921,12 @@
   },
   {
    "question_id": "EX-M-ALG02H4-0011",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "The point (c, d) lies on the graph of 4x - 3y = -28 in the xy-plane, and d is 8 more than c. What is the value of c?",
    "correct_answer": "D",
@@ -26821,7 +26953,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-02:h4_point_on_line",
    "hints": [
@@ -26842,12 +26976,12 @@
   },
   {
    "question_id": "EX-M-ALG02H4-0012",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "In the xy-plane, line ℓ has equation 6x - 4y = 36. Line m is parallel to line ℓ and passes through the point (8, -2). The equation of line m can be written as 6x - 4y = w, where w is a constant. What is the value of w?",
    "correct_answer": "D",
@@ -26874,7 +27008,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-02:h4_parallel_constant",
    "hints": [
@@ -26894,12 +27030,12 @@
   },
   {
    "question_id": "EX-M-ALG02H4-0013",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "The equation 18x + 12y = W gives the total seconds, W, of a playlist, where x is the number of short songs and y is the number of long songs. If x increases by 24 and W stays the same, by how much must y decrease?",
    "correct_answer": "A",
@@ -26926,7 +27062,9 @@
    "validation_results": {
     "key_verified_by": "computed",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-02:h4_trade_off",
    "hints": [
@@ -26946,12 +27084,12 @@
   },
   {
    "question_id": "EX-M-ALG02H4-0014",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "The point (c, d) lies on the graph of 6x - 3y = 39 in the xy-plane, and d is 8 less than c. What is the value of c?",
    "correct_answer": "A",
@@ -26978,7 +27116,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-02:h4_point_on_line",
    "hints": [
@@ -26999,12 +27139,12 @@
   },
   {
    "question_id": "EX-M-ALG02H4-0015",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "In the xy-plane, line ℓ has equation 3x + 3y = 36. Line m is parallel to line ℓ and passes through the point (1, -3). The equation of line m can be written as 3x + 3y = w, where w is a constant. What is the value of w?",
    "correct_answer": "C",
@@ -27031,7 +27171,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-02:h4_parallel_constant",
    "hints": [
@@ -27051,12 +27193,12 @@
   },
   {
    "question_id": "EX-M-ALG02H4-0016",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "student_produced_response",
    "stem": "The equation 18x + 12y = W gives the total dollars, W, of the night's sales, where x is the number of adult tickets and y is the number of child tickets. If x increases by 60 and W stays the same, by how much must y decrease?",
    "correct_answer": "90",
@@ -27075,7 +27217,9 @@
    ],
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-02:h4_trade_off",
    "hints": [
@@ -27090,12 +27234,12 @@
   },
   {
    "question_id": "EX-M-ALG02H4-0017",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "The point (c, d) lies on the graph of 8x + 3y = 106 in the xy-plane, and d is 6 more than c. What is the value of c?",
    "correct_answer": "A",
@@ -27122,7 +27266,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-02:h4_point_on_line",
    "hints": [
@@ -27143,12 +27289,12 @@
   },
   {
    "question_id": "EX-M-ALG02H4-0018",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "In the xy-plane, line ℓ has equation 8x + 5y = 31. Line m is parallel to line ℓ and passes through the point (-2, -2). The equation of line m can be written as 8x + 5y = w, where w is a constant. What is the value of w?",
    "correct_answer": "-26",
@@ -27167,7 +27313,9 @@
    ],
    "validation_results": {
     "key_verified_by": "sympy",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-02:h4_parallel_constant",
    "hints": [
@@ -27182,12 +27330,12 @@
   },
   {
    "question_id": "EX-M-ALG02H4-0019",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "student_produced_response",
    "stem": "The equation 9x + 6y = W gives the total dollars, W, of the night's sales, where x is the number of adult tickets and y is the number of child tickets. If x increases by 18 and W stays the same, by how much must y decrease?",
    "correct_answer": "27",
@@ -27206,7 +27354,9 @@
    ],
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-02:h4_trade_off",
    "hints": [
@@ -27221,12 +27371,12 @@
   },
   {
    "question_id": "EX-M-ALG02H4-0020",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "The point (c, d) lies on the graph of 8x - 4y = -32 in the xy-plane, and d is 6 more than c. What is the value of c?",
    "correct_answer": "C",
@@ -27253,7 +27403,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-02:h4_point_on_line",
    "hints": [
@@ -27274,12 +27426,12 @@
   },
   {
    "question_id": "EX-M-ALG03H4-0001",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "The total cost, in dollars, of a gym membership is a linear function of the number of months, m, a person has been a member, and includes a one-time joining fee. After 3 months, the total cost is $196. After 9 months, the total cost is $520. What is the joining fee, in dollars?",
    "correct_answer": "34",
@@ -27298,7 +27450,9 @@
    ],
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-03:h4_plan_fee",
    "hints": [
@@ -27313,12 +27467,12 @@
   },
   {
    "question_id": "EX-M-ALG03H4-0002",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "For the linear function h, h(-2) = -32; h(-1) = -26; h(1) = -14. For what value of x does h(x) = 124?",
    "correct_answer": "A",
@@ -27345,7 +27499,9 @@
    "validation_results": {
     "key_verified_by": "computed",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-03:h4_input_for_output",
    "hints": [
@@ -27365,12 +27521,12 @@
   },
   {
    "question_id": "EX-M-ALG03H4-0003",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "student_produced_response",
    "stem": "For the linear function f, f(0) = 7 and f(6) = 25. The function g is defined by g(x) = f(2x) - 7. What is the value of g(-5)?",
    "correct_answer": "-30",
@@ -27389,7 +27545,9 @@
    ],
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-03:h4_scaled_input",
    "hints": [
@@ -27404,12 +27562,12 @@
   },
   {
    "question_id": "EX-M-ALG03H4-0004",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "The total cost, in dollars, of a gym membership is a linear function of the number of months, m, a person has been a member, and includes a one-time joining fee. After 4 months, the total cost is $183. After 14 months, the total cost is $343. What is the joining fee, in dollars?",
    "correct_answer": "119",
@@ -27428,7 +27586,9 @@
    ],
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-03:h4_plan_fee",
    "hints": [
@@ -27443,12 +27603,12 @@
   },
   {
    "question_id": "EX-M-ALG03H4-0005",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "For the linear function h, h(-2) = 7; h(0) = 19; h(5) = 49. For what value of x does h(x) = 79?",
    "correct_answer": "B",
@@ -27475,7 +27635,9 @@
    "validation_results": {
     "key_verified_by": "computed",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-03:h4_input_for_output",
    "hints": [
@@ -27495,12 +27657,12 @@
   },
   {
    "question_id": "EX-M-ALG03H4-0006",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "For the linear function f, f(2) = -2 and f(9) = 12. The function g is defined by g(x) = f(2x) - 6. What is the value of g(-4)?",
    "correct_answer": "D",
@@ -27527,7 +27689,9 @@
    "validation_results": {
     "key_verified_by": "computed",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-03:h4_scaled_input",
    "hints": [
@@ -27547,12 +27711,12 @@
   },
   {
    "question_id": "EX-M-ALG03H4-0007",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "The total cost, in dollars, of a gym membership is a linear function of the number of months, m, a person has been a member, and includes a one-time joining fee. After 4 months, the total cost is $237. After 12 months, the total cost is $501. What is the joining fee, in dollars?",
    "correct_answer": "B",
@@ -27579,7 +27743,9 @@
    "validation_results": {
     "key_verified_by": "computed",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-03:h4_plan_fee",
    "hints": [
@@ -27599,12 +27765,12 @@
   },
   {
    "question_id": "EX-M-ALG03H4-0008",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "For the linear function h, h(-3) = -19; h(1) = 5; h(2) = 11. For what value of x does h(x) = 89?",
    "correct_answer": "15",
@@ -27623,7 +27789,9 @@
    ],
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-03:h4_input_for_output",
    "hints": [
@@ -27638,12 +27806,12 @@
   },
   {
    "question_id": "EX-M-ALG03H4-0009",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "For the linear function f, f(-1) = -10 and f(8) = 17. The function g is defined by g(x) = f(2x) - 7. What is the value of g(-1)?",
    "correct_answer": "C",
@@ -27670,7 +27838,9 @@
    "validation_results": {
     "key_verified_by": "computed",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-03:h4_scaled_input",
    "hints": [
@@ -27690,12 +27860,12 @@
   },
   {
    "question_id": "EX-M-ALG03H4-0010",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "The total cost, in dollars, of a gym membership is a linear function of the number of months, m, a person has been a member, and includes a one-time joining fee. After 3 months, the total cost is $284. After 9 months, the total cost is $560. What is the joining fee, in dollars?",
    "correct_answer": "146",
@@ -27714,7 +27884,9 @@
    ],
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-03:h4_plan_fee",
    "hints": [
@@ -27729,12 +27901,12 @@
   },
   {
    "question_id": "EX-M-ALG03H4-0011",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "For the linear function h, h(-2) = 21; h(-1) = 17; h(5) = -7. For what value of x does h(x) = 61?",
    "correct_answer": "D",
@@ -27761,7 +27933,9 @@
    "validation_results": {
     "key_verified_by": "computed",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-03:h4_input_for_output",
    "hints": [
@@ -27781,12 +27955,12 @@
   },
   {
    "question_id": "EX-M-ALG03H4-0012",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "student_produced_response",
    "stem": "For the linear function f, f(0) = -13 and f(8) = -53. The function g is defined by g(x) = f(2x) - 1. What is the value of g(3)?",
    "correct_answer": "-44",
@@ -27805,7 +27979,9 @@
    ],
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-03:h4_scaled_input",
    "hints": [
@@ -27820,12 +27996,12 @@
   },
   {
    "question_id": "EX-M-ALG03H4-0013",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "The total cost, in dollars, of a gym membership is a linear function of the number of months, m, a person has been a member, and includes a one-time joining fee. After 3 months, the total cost is $197. After 8 months, the total cost is $492. What is the joining fee, in dollars?",
    "correct_answer": "20",
@@ -27844,7 +28020,9 @@
    ],
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-03:h4_plan_fee",
    "hints": [
@@ -27859,12 +28037,12 @@
   },
   {
    "question_id": "EX-M-ALG03H4-0014",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "For the linear function h, h(-1) = -6; h(0) = -3; h(5) = 12. For what value of x does h(x) = -30?",
    "correct_answer": "-9",
@@ -27883,7 +28061,9 @@
    ],
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-03:h4_input_for_output",
    "hints": [
@@ -27898,12 +28078,12 @@
   },
   {
    "question_id": "EX-M-ALG03H4-0015",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "student_produced_response",
    "stem": "For the linear function f, f(-3) = 10 and f(4) = -18. The function g is defined by g(x) = f(2x) - 7. What is the value of g(1)?",
    "correct_answer": "-17",
@@ -27922,7 +28102,9 @@
    ],
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-03:h4_scaled_input",
    "hints": [
@@ -27937,12 +28119,12 @@
   },
   {
    "question_id": "EX-M-ALG03H4-0016",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "The total cost, in dollars, of a gym membership is a linear function of the number of months, m, a person has been a member, and includes a one-time joining fee. After 6 months, the total cost is $454. After 11 months, the total cost is $749. What is the joining fee, in dollars?",
    "correct_answer": "100",
@@ -27961,7 +28143,9 @@
    ],
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-03:h4_plan_fee",
    "hints": [
@@ -27976,12 +28160,12 @@
   },
   {
    "question_id": "EX-M-ALG03H4-0017",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "For the linear function h, h(-3) = -36; h(-2) = -30; h(1) = -12. For what value of x does h(x) = 36?",
    "correct_answer": "C",
@@ -28008,7 +28192,9 @@
    "validation_results": {
     "key_verified_by": "computed",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-03:h4_input_for_output",
    "hints": [
@@ -28028,12 +28214,12 @@
   },
   {
    "question_id": "EX-M-ALG03H4-0018",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "student_produced_response",
    "stem": "For the linear function f, f(-3) = -15 and f(4) = 13. The function g is defined by g(x) = f(2x) - 11. What is the value of g(1)?",
    "correct_answer": "-6",
@@ -28052,7 +28238,9 @@
    ],
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-03:h4_scaled_input",
    "hints": [
@@ -28067,12 +28255,12 @@
   },
   {
    "question_id": "EX-M-ALG03H4-0019",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "The total cost, in dollars, of a gym membership is a linear function of the number of months, m, a person has been a member, and includes a one-time joining fee. After 3 months, the total cost is $179. After 13 months, the total cost is $609. What is the joining fee, in dollars?",
    "correct_answer": "D",
@@ -28099,7 +28287,9 @@
    "validation_results": {
     "key_verified_by": "computed",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-03:h4_plan_fee",
    "hints": [
@@ -28119,12 +28309,12 @@
   },
   {
    "question_id": "EX-M-ALG03H4-0020",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "For the linear function h, h(-3) = -10; h(0) = -16; h(4) = -24. For what value of x does h(x) = -34?",
    "correct_answer": "B",
@@ -28151,7 +28341,9 @@
    "validation_results": {
     "key_verified_by": "computed",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ALG-03:h4_input_for_output",
    "hints": [

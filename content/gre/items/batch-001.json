@@ -307,7 +307,7 @@
       "section": "verbal_reasoning",
       "domain": "Reading Comprehension",
       "skill_id": "GRE-VR-06",
-      "difficulty_initial": 4,
+      "difficulty_initial": 3,
       "answer_type": "multiple_choice",
       "stem": "After a school moved its start time 30 minutes later, average first-period test scores rose. A researcher argues that the later start gave students more sleep. Which of the following, if true, most strengthens the researcher's argument?",
       "correct_answer": "E",
@@ -324,7 +324,11 @@
         "C) Some students arrive at school by bus.",
         "D) Test scores at the school have been rising slowly for a decade.",
         "E) Surveys show students at the school slept on average 40 minutes more each night after the change."
-      ]
+      ],
+      "validation_results": {
+        "difficulty_before_audit": 4,
+        "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+      }
     },
     {
       "question_id": "GRE-B001-012",

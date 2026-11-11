@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PACKET_VERSION = "chatgpt-packet-v3"
+PACKET_VERSION = "chatgpt-packet-v4"
 EXAM_NAMES = {"sat": "Digital SAT", "gre": "GRE General Test", "gmat": "GMAT Focus Edition"}
 CHECKLIST_VERSION = "review-checklist-v1"
 
@@ -43,8 +43,10 @@ Rules:
 - note: up to 20 words. Write "AMBIGUOUS" if more than one choice could be defended,
   "NO ANSWER" if no choice is correct, otherwise anything a reviewer should know.
 
-Reply with ONE csv code block and nothing else, one row per question, in this order,
-with this header exactly:
+Reply with this first line exactly, then ONE csv code block and nothing else,
+one row per question, in this order, with this header exactly:
+
+EXAMUTOR {{exam_code}} {{batch}} solve
 
 ```
 {SOLVE_COLUMNS}
@@ -80,34 +82,42 @@ For each question fill these columns (Y or N unless stated):
 - suggested_fix: the exact rewrite, if verdict is fix (empty otherwise).
 Never use commas inside a field; use semicolons instead.
 
-Reply with ONE csv code block and nothing else, one row per question, with this header exactly:
+Reply with this first line exactly, then ONE csv code block and nothing else,
+one row per question, with this header exactly:
+
+EXAMUTOR {{exam_code}} {{batch}} check
 
 ```
 {CHECK_COLUMNS}
 ```
 """
 
-HOW_TO = """# Reviewing Examutor questions with ChatGPT
+HOW_TO = """# Checking {exam_name} questions with ChatGPT
 
-{n_batches} batches of up to {size} questions ({n_items} in total). Each batch has two files.
+{n_batches} batches of up to {size} questions ({n_items} in total). Each batch is two files:
+`batch-NNN-1-solve.md` (questions only) and `batch-NNN-2-check.md` (the same questions with keys).
 
-For each batch, in a NEW ChatGPT chat:
-1. Upload `batch-NNN-1-solve.md` and send: "Follow the instructions in the file."
-2. Save ChatGPT's csv reply as `results/batch-NNN-solve.csv` (paste it into a text file).
-3. In the SAME chat, upload `batch-NNN-2-check.md` and send:
-   "Follow the instructions in the file."
-4. Save that csv reply as `results/batch-NNN-check.csv`.
+For each batch, open a NEW ChatGPT chat and:
+1. Upload `batch-NNN-1-solve.md` and send: Follow the instructions in the file.
+2. When it answers, upload `batch-NNN-2-check.md` in the same chat and send the same words.
+3. Copy both replies (the copy button under each reply) and paste them, one after the other,
+   into ONE text file, for example `results/replies.txt`. Keep adding later batches to the
+   same file; order and extra text do not matter.
 
-Then tell Claude the results are in. Claude imports them with
-`scripts/review/chatgpt_import.py`, which lists every disagreement for you.
+Each reply starts with a line such as `EXAMUTOR {exam_code} batch-001 solve`, so Claude can tell
+which batch and step it is. To hand results back, do any one of these:
+- leave the file in this folder's `results/` (any file name), or
+- upload the file in the Examutor project chat, or
+- paste the replies straight into the project chat.
+Then say "ChatGPT results are in". Claude imports them with `scripts/review/chatgpt_import.py`
+and sends back the short list of questions a person must look at.
 
-Why two steps: ChatGPT must answer before it sees the key, otherwise it tends to agree
-with whatever key it is shown. Use a new chat per batch so batches do not influence each other.
+Tips: if ChatGPT stops halfway, send "continue" and copy that reply too. Use a new chat per
+batch so batches do not influence each other. Do the solve step before the check step:
+ChatGPT tends to agree with any key it is shown.
 
-What ChatGPT's review means: it is a strong second check, not an approval. Questions
-where ChatGPT disagrees with the key, calls a question ambiguous or recommends
-fix/reject come to you (or your reviewer) to decide. Clean questions can be approved
-in bulk after a person spot-checks a sample.
+What ChatGPT's review means: it is a strong second check, not an approval. Nothing is
+approved automatically; questions it flags come to you (or your reviewer) to decide.
 
 Packet version: {packet}. Checklist version: {checklist}. Bank hash: {bank_hash}.
 """
@@ -184,14 +194,14 @@ def shown_key(it: dict) -> str:
 
 
 def solve_md(batch: str, items: list[dict], exam: str = "sat") -> str:
-    lines = [SOLVE_PROMPT.format(batch=batch, exam=EXAM_NAMES[exam])]
+    lines = [SOLVE_PROMPT.format(batch=batch, exam=EXAM_NAMES[exam], exam_code=exam)]
     for n, it in enumerate(items, 1):
         lines += [header(it, n)] + body(it) + [""]
     return "\n".join(lines)
 
 
 def check_md(batch: str, items: list[dict], exam: str = "sat") -> str:
-    lines = [CHECK_PROMPT.format(batch=batch, exam=EXAM_NAMES[exam])]
+    lines = [CHECK_PROMPT.format(batch=batch, exam=EXAM_NAMES[exam], exam_code=exam)]
     for n, it in enumerate(items, 1):
         lines += [header(it, n)] + body(it)
         key = shown_key(it)
@@ -239,6 +249,8 @@ def main(argv: list[str]) -> None:
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1))
     (out / "HOW_TO.md").write_text(
         HOW_TO.format(
+            exam_name=EXAM_NAMES[exam],
+            exam_code=exam,
             n_batches=len(batches),
             size=size,
             n_items=len(items),

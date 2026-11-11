@@ -8,6 +8,7 @@ generators produce now (the test suite runs this).
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -157,10 +158,27 @@ def outputs() -> dict[Path, tuple[str, str, list]]:
     }
 
 
+AUDIT = json.loads((Path(__file__).resolve().parent / "audit_bands.json").read_text())
+
+
+def apply_audit_bands(items: list[dict]) -> list[dict]:
+    """One band lower where the 2026-11-11 blind solve found an item easier than tagged
+    (scripts/review/audit_bands.py). difficulty_basis stays "author"."""
+    for it in items:
+        band = AUDIT["bands"].get(it["question_id"])
+        if band is not None and band != it["difficulty_initial"]:
+            vr = it.setdefault("validation_results", {})
+            vr["difficulty_before_audit"] = it["difficulty_initial"]
+            vr["difficulty_review"] = AUDIT["method"]
+            it["difficulty_initial"] = band
+    return items
+
+
 def main(argv: list[str]) -> int:
     check = "--check" in argv
     bad = 0
     for path, (batch, note, items) in outputs().items():
+        apply_audit_bands(items)
         if check:
             import json
             want = json.dumps({"batch": batch, "status": "draft_ai_assisted", "note": note,
