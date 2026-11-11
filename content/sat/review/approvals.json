@@ -4,7 +4,7 @@
  "date": "2026-10-31",
  "method_id": "delegated-ai-review-v1",
  "method": "Delegated by Atif on 2026-10-31 (no human reviewer): an AI review that checked each item against the review workflow. (1) Automated gates on every item: schema, option shape, formatting artefacts, rationale coverage, typable answers, Math hints and worked steps. (2) Keys: Math keys are computed and asserted by the generators (SymPy); Reading and Writing keys were blind-solved without the key by two to four independent AI solvers (ChatGPT, Fable 5, Sonnet 5.5, and this reviewer) with no disagreement on the final text. (3) Every Math template family (120) was read in rendered form for wording, distractors, hints and steps, and every figure type was rendered and checked. (4) Originality scan against the reference texts, and fact checks of real-world claims. Approval is provisional until pilot response statistics exist; difficulty bands are estimates.",
- "approved_count": 2495,
+ "approved_count": 2488,
  "held_count": 13,
  "held": {
   "EX-B001-009": "retired",
@@ -817,7 +817,6 @@
   "EX-M-ALG01-0088": 3,
   "EX-M-ALG01-0089": 3,
   "EX-M-ALG01-0090": 2,
-  "EX-M-ALG02-0001": 4,
   "EX-M-ALG02-0002": 3,
   "EX-M-ALG02-0003": 4,
   "EX-M-ALG02-0004": 3,
@@ -833,7 +832,6 @@
   "EX-M-ALG02-0014": 3,
   "EX-M-ALG02-0015": 4,
   "EX-M-ALG02-0016": 3,
-  "EX-M-ALG02-0017": 2,
   "EX-M-ALG02-0018": 3,
   "EX-M-ALG02-0019": 4,
   "EX-M-ALG02-0020": 3,
@@ -853,7 +851,6 @@
   "EX-M-ALG02-0034": 3,
   "EX-M-ALG02-0035": 4,
   "EX-M-ALG02-0036": 1,
-  "EX-M-ALG02-0037": 4,
   "EX-M-ALG02-0038": 3,
   "EX-M-ALG02-0039": 4,
   "EX-M-ALG02-0040": 3,
@@ -869,11 +866,9 @@
   "EX-M-ALG02-0050": 3,
   "EX-M-ALG02-0051": 4,
   "EX-M-ALG02-0052": 3,
-  "EX-M-ALG02-0053": 4,
   "EX-M-ALG02-0054": 3,
   "EX-M-ALG02-0055": 4,
   "EX-M-ALG02-0056": 3,
-  "EX-M-ALG02-0057": 4,
   "EX-M-ALG02-0058": 4,
   "EX-M-ALG02-0059": 3,
   "EX-M-ALG02-0060": 4,
@@ -896,7 +891,6 @@
   "EX-M-ALG02-0077": 3,
   "EX-M-ALG02-0078": 4,
   "EX-M-ALG02-0079": 3,
-  "EX-M-ALG02-0080": 2,
   "EX-M-ALG02F-0001": 2,
   "EX-M-ALG02F-0002": 2,
   "EX-M-ALG02F-0003": 2,
@@ -2415,7 +2409,6 @@
   "EX-RW-SEC1-0060": 1,
   "EX-RW-SEC1-0061": 1,
   "EX-RW-SEC1-0062": 1,
-  "EX-RW-SEC1-0064": 1,
   "EX-RW-SEC1-0065": 1,
   "EX-RW-SEC1-0066": 1,
   "EX-RW-SEC1-0067": 1,
@@ -2517,5 +2510,6 @@
   "EX-RW-SEC2-0086": 1,
   "EX-RW-SEC2-0087": 1,
   "EX-RW-SEC2-0088": 1
- }
+ },
+ "note_2026_11_11": "Removed from this record: EX-M-ALG02-0001, EX-M-ALG02-0017, EX-M-ALG02-0037, EX-M-ALG02-0053, EX-M-ALG02-0057, EX-M-ALG02-0080, EX-RW-SEC1-0064. They were edited after the 2026-11-11 audit (wording fixes) and are draft again until reviewed."
 }
