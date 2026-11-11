@@ -29,7 +29,7 @@ test("offline: pages fall back to the offline page, flashcards still work and sy
   }
 
   // Online visit: saves the due cards on the device; the service worker takes control.
-  await page.goto(`${studentPath}/cards`);
+  await page.goto(`${studentPath}/cards/misses`);
   await expect(page.getByRole("button", { name: "Show answer" })).toBeVisible();
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.reload();

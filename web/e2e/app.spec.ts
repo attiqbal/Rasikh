@@ -243,7 +243,7 @@ test("flashcards page", async ({ page }) => {
   const student = await openStudent(page);
   await page.goto(`${student}/cards`);
   await expect(page.getByRole("heading", { name: "Flashcards" })).toBeVisible();
-  await expect(page.getByText(/\d+ due|No cards due yet/).first()).toBeVisible();
+  await expect(page.getByText(/due for review|No decks yet|All caught up/).first()).toBeVisible();
   await accessible(page, "flashcards");
 });
 
