@@ -24,7 +24,7 @@ export default function MyTrapsPage({ params }: { params: Promise<{ id: string }
   const top = data.traps.filter((t) => data.top.includes(t.code));
   return (
     <div className="flex flex-col gap-5">
-      <PageTitle eyebrow="Practice" title="My traps">The kinds of wrong answer that catch you most, from your practice and mocks.</PageTitle>
+      <PageTitle back={{ label: "Practice", href: `/app/s/${id}/practice` }} title="My traps">The kinds of wrong answer that catch you most, from your practice and mocks.</PageTitle>
       <Card className="flex flex-col gap-3 border-primary">
         <h2 className="font-display text-2xl leading-[0.95]">Spot the trap</h2>
         <p className="text-sm text-muted-foreground">

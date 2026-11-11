@@ -124,3 +124,16 @@ export function VideoShelf({ name, blurb, videos, href }: { name: string; blurb:
     </details>
   );
 }
+
+/** A one-line door in the same look as a video shelf, for a page rather than a list of videos. */
+export function LinkRow({ href, name, blurb }: { href: string; name: string; blurb: string }) {
+  return (
+    <a href={href} className="group flex min-h-14 items-center justify-between gap-3 rounded-[var(--radius-lg)] bg-card px-5 py-3 ring-2 ring-transparent hover:ring-primary">
+      <span>
+        <span className="block font-semibold text-heading">{name}</span>
+        <span className="block text-sm text-muted-foreground">{blurb}</span>
+      </span>
+      <ArrowRight aria-hidden className="size-5 shrink-0 transition-transform group-hover:translate-x-1" />
+    </a>
+  );
+}

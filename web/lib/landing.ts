@@ -2,7 +2,7 @@
 // sign-in page and the public pages that send a returning visitor straight back into the app.
 import type { Me } from "./api.ts";
 
-/** Where to land after sign-in: a learner's (or invited child's) own Today page, otherwise the
+/** Where to land after sign-in: a learner's (or invited child's) own Home page, otherwise the
  * family dashboard. */
 export function homeFor(me: Me | null): string {
   const own = me?.students.find((s) => (s.is_self || s.signs_in_here) && s.consents.guardian_consent);

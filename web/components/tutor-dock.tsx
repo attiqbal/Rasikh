@@ -48,7 +48,7 @@ export function TutorDock() {
   // Never during a mock exam: the tutor is off there.
   if (/\/(mock|exam)(\/|$)/.test(pathname)) return null;
   return (
-    <div className="fixed bottom-40 right-4 z-40 flex flex-col items-end gap-3 md:bottom-20 md:right-6">
+    <div className="fixed bottom-24 right-4 z-40 flex flex-col items-end gap-3 md:bottom-20 md:right-6">
       {open && (
         <div role="dialog" aria-label="Ask tutor" className="flex max-h-[70vh] w-[min(22rem,calc(100vw-2rem))] flex-col gap-3 overflow-y-auto rounded-[var(--radius-lg)] border border-border bg-background p-4 shadow-xl">
           <div className="flex items-center justify-between gap-2">
@@ -82,10 +82,13 @@ export function TutorDock() {
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-5 font-semibold text-primary-foreground shadow-lg"
+        aria-label="Tutor chat"
+        title="Tutor chat"
+        // A small round button on phones so it never covers a page's buttons; labelled from md up.
+        className="inline-flex size-12 items-center justify-center gap-2 rounded-full bg-primary font-semibold text-primary-foreground shadow-lg ring-4 ring-background md:size-auto md:min-h-12 md:px-5"
       >
         <MessageCircle aria-hidden className="size-5" />
-        Tutor chat
+        <span className="hidden md:inline">Tutor chat</span>
       </button>
     </div>
   );

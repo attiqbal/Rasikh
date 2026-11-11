@@ -55,11 +55,10 @@ const loop: { icon: ReactNode; title: string; body: string; tools: string[] }[] 
 
 // The signed-in menu, explained. Keep in step with components/app-nav.tsx.
 const menu: { icon: ReactNode; title: string; body: string }[] = [
-  { icon: <Home />, title: "Today", body: "Your daily set, what your plan asks for today and the one skill to work on next." },
-  { icon: <PlayCircle />, title: "Learn", body: "Every lesson with its videos, the getting-started videos and the trap guide." },
+  { icon: <Home />, title: "Home", body: "Only what to do now: your daily set, the one skill to work on next and today's study plan tasks." },
+  { icon: <PlayCircle />, title: "Learn", body: "Every topic in order, each lesson with its videos, and the trap guide." },
   { icon: <Target />, title: "Practice", body: "Quick sets, the skill map, flashcards, your common traps and the Spot the trap game." },
-  { icon: <Timer />, title: "Mock", body: "Full timed mocks or a relaxed practice mode, then a results breakdown with every question explained." },
-  { icon: <CalendarCheck />, title: "Plan", body: "Your day-by-day course, with a catch-up list when you miss a day." },
+  { icon: <Timer />, title: "Mock", body: "Full timed mocks or a relaxed practice mode, a results breakdown, and short videos on how the digital SAT works." },
 ];
 
 const promises: { icon: ReactNode; title: string; body: string }[] = [
@@ -102,11 +101,11 @@ export default function HowItWorks() {
 
       <section className="band-cream px-4 py-20 sm:px-6 md:py-28" aria-labelledby="menu-title">
         <div className="mx-auto max-w-6xl">
-          <SectionTitle id="menu-title" eyebrow="Inside the app">Five tabs, everything in reach</SectionTitle>
+          <SectionTitle id="menu-title" eyebrow="Inside the app">Four tabs, everything in reach</SectionTitle>
           <p className="mx-auto mt-6 max-w-xl text-center text-heading">
-            After you sign in, the same five tabs sit at the bottom of your phone or the top of your laptop.
+            After you sign in, the same four tabs sit at the bottom of your phone or the top of your laptop.
           </p>
-          <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {menu.map((m) => (
               <li key={m.title} className="band-dark rounded-[var(--radius-lg)] p-6">
                 <span aria-hidden className="grid size-12 place-items-center rounded-full bg-primary text-primary-foreground [&>svg]:size-6">{m.icon}</span>

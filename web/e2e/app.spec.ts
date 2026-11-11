@@ -3,29 +3,32 @@ import { accessible, answerQuestion, openStudent } from "./helpers";
 
 test("student page and skill map", async ({ page }) => {
   await openStudent(page);
-  await expect(page.getByRole("heading", { name: "Everything" })).toBeVisible();
+  await expect(page.getByText("Work on this next")).toBeVisible();
   await accessible(page, "student page");
   await page.getByRole("link", { name: "Open skill map" }).click();
   await expect(page.getByText("Practise this next")).toBeVisible();
   await accessible(page, "skill map");
 });
 
-test("the tab bar and sub-menus reach every part of a student's area", async ({ page }) => {
+test("four tabs and one-tap doors reach every part of a student's area", async ({ page }) => {
   const student = await openStudent(page);
   const tabs = page.getByRole("navigation", { name: "Tabs" });
-  await expect(tabs.getByRole("link", { name: "Today" })).toHaveAttribute("aria-current", "page");
+  await expect(tabs.getByRole("link")).toHaveCount(4);
+  await expect(tabs.getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
 
   await tabs.getByRole("link", { name: "Practice" }).click();
   await page.waitForURL(`**${student}/practice`);
   await expect(page.getByRole("heading", { name: "Quick set" })).toBeVisible();
   await accessible(page, "practice hub");
-  const sub = page.getByRole("navigation", { name: "Practice" });
-  await sub.getByRole("link", { name: "Flashcards" }).click();
+  await page.getByRole("navigation", { name: "Practice tools" }).getByRole("link", { name: /Flashcards/ }).click();
   await expect(page.getByRole("heading", { name: "Flashcards" })).toBeVisible();
+  // One level down, the title carries the way back.
+  await page.getByRole("link", { name: "Back to Practice" }).click();
+  await page.waitForURL(`**${student}/practice`);
 
   await tabs.getByRole("link", { name: "Learn" }).click();
   await page.waitForURL(`**${student}/lessons`);
-  await page.getByRole("navigation", { name: "Learn" }).getByRole("link", { name: "Trap guide" }).click();
+  await page.getByRole("link", { name: /Trap guide/ }).click();
   await expect(page.getByRole("heading", { name: "Trap guide" })).toBeVisible();
   // The trap guide has no student in its address, but the tabs still lead back to theirs.
   await expect(tabs.getByRole("link", { name: "Mock" })).toHaveAttribute("href", `${student}/mock`);
@@ -34,8 +37,11 @@ test("the tab bar and sub-menus reach every part of a student's area", async ({ 
   await expect(page.getByRole("button", { name: "Start a mock exam" })).toBeVisible();
   await accessible(page, "mock hub");
 
-  await tabs.getByRole("link", { name: "Plan" }).click();
+  // The study plan opens from the account menu (and from Home), under the Home tab.
+  await page.locator("summary", { hasText: "Sam" }).click();
+  await page.getByRole("link", { name: "Study plan" }).click();
   await page.waitForURL(`**${student}/plan`);
+  await expect(tabs.getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
   await accessible(page, "plan");
 });
 
@@ -310,7 +316,7 @@ test("the family dashboard shows each child's week, skills and plan", async ({ p
   await page.goto("/app");
   await expect(page.getByRole("heading", { name: "Your family" })).toBeVisible();
   await expect(page.getByText("This week").first()).toBeVisible();
-  await expect(page.getByText("Study plan").first()).toBeVisible();
+  await expect(page.getByText("Study plan").filter({ visible: true }).first()).toBeVisible();
   await accessible(page, "family dashboard");
 });
 

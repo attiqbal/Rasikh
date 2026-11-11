@@ -6,6 +6,7 @@ import { ApiError, get, newKey, post, put, type SpotRound } from "@/lib/api";
 import { Choices, QuestionBody } from "@/components/question-view";
 import { Button, Card, ErrorNote } from "@/components/ui";
 import { DraftNote, SafetyCard } from "@/components/traps";
+import { BackLink } from "@/components/app-nav";
 
 // Spot the trap: answer the question, then name the trap behind each wrong choice. The server
 // marks both steps; the key and trap codes arrive only after each step is answered.
@@ -88,6 +89,7 @@ export default function SpotTheTrap({ params }: { params: Promise<{ id: string }
   const allNamed = Object.keys(menus).every((l) => guesses[l]);
   return (
     <div className="flex flex-col gap-5">
+      <BackLink label="Practice" href={`/app/s/${id}/practice`} />
       <div className="flex items-baseline justify-between">
         <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">Spot the trap</h1>
         {score.rounds > 0 && (

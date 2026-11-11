@@ -83,7 +83,7 @@ export default function Cards({ params }: { params: Promise<{ id: string }> }) {
   const card = cards[0];
   return (
     <div className="flex flex-col gap-5">
-      <PageTitle eyebrow="Practice" title="Flashcards">
+      <PageTitle back={{ label: "Practice", href: `/app/s/${id}/practice` }} title="Flashcards">
         Made from questions you missed. Cards you know come back later; cards you miss come back sooner.
       </PageTitle>
       {!card ? (
