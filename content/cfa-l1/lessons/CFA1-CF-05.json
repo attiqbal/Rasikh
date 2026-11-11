@@ -1,0 +1,48 @@
+{
+ "lesson_id": "LESSON-CFA1-CF-05",
+ "version": 1,
+ "status": "draft",
+ "skill_id": "CFA1-CF-05",
+ "title": "Capital investment decisions",
+ "summary": "Corporate Finance: Capital investment decisions.",
+ "minutes": 10,
+ "provenance": "original_ai_assisted",
+ "author": "Claude (AI-assisted outline)",
+ "copyright_declaration": "Original text written for Examutor. No CFA Institute or prep-provider text.",
+ "blocks": [
+  {
+   "type": "text",
+   "title": "Where this fits",
+   "body": "This lesson is about \"Capital investment decisions\" in Corporate Finance, which carries 6-9% of CFA Level I."
+  },
+  {
+   "type": "key_points",
+   "title": "Formulas to know",
+   "items": [
+    "Net present value: NPV = sum CFt / (1 + r)^t - CF0",
+    "Profitability index: PI = PV of future cash flows / initial outlay = 1 + NPV / outlay"
+   ]
+  },
+  {
+   "type": "worked_example",
+   "title": "Worked example: npv project",
+   "problem": "A project costs $120,000 today and returns $43,000, $59,000, $52,000 and $55,000 at the end of years 1 to 4. The required return is 10%. What is the project's NPV?",
+   "steps": [
+    "NPV = sum of discounted inflows minus the initial outlay.",
+    "A positive NPV adds value.",
+    "Computed in code and checked a second way: $44,485.35."
+   ],
+   "answer": "$44,485.35"
+  },
+  {
+   "type": "text",
+   "title": "Status",
+   "body": "Outline only. The full explanation, more worked examples and a unit check are still being written, and every lesson is reviewed before students see it."
+  },
+  {
+   "type": "checkpoint",
+   "title": "Try one yourself",
+   "prompt": "Here is a practice question on this skill."
+  }
+ ]
+}

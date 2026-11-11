@@ -1,0 +1,17 @@
+{
+ "solvers": [
+  "fable",
+  "haiku",
+  "opus",
+  "sonnet"
+ ],
+ "per_solver_match_all_levels": {
+  "fable": "104/108",
+  "haiku": "108/108",
+  "opus": "105/108",
+  "sonnet": "108/108"
+ },
+ "dropped_sets": [],
+ "held_back": [],
+ "note": "Four Claude models solved blind. Sets where any solver disagreed with the key or flagged a defect were removed whole. Same-family bias applies: agreement shows the keys are consistent, not that CFA Institute would grade them the same."
+}

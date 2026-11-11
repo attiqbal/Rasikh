@@ -32,7 +32,9 @@ class Question(Base):
     __table_args__ = (
         CheckConstraint(
             "section in ('reading_writing','math','verbal_reasoning',"
-            "'quantitative_reasoning','data_insights')", name="section"),
+            "'quantitative_reasoning','data_insights',"
+            "'ETH','QM','ECO','FSA','CF','EQ','FI','DER','AI','PC','AA','PM','DRM',"
+            "'PMP','PMK','PWP')", name="section"),
     )
 
     id: Mapped[str] = mapped_column(String(40), primary_key=True)  # for example EX-M-ALG01-0001

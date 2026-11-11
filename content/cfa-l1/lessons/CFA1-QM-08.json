@@ -1,0 +1,59 @@
+{
+ "lesson_id": "LESSON-CFA1-QM-08",
+ "version": 1,
+ "status": "draft",
+ "skill_id": "CFA1-QM-08",
+ "title": "Portfolio return and risk",
+ "summary": "Quantitative Methods: Portfolio return and risk.",
+ "minutes": 10,
+ "provenance": "original_ai_assisted",
+ "author": "Claude (AI-assisted outline)",
+ "copyright_declaration": "Original text written for Examutor. No CFA Institute or prep-provider text.",
+ "blocks": [
+  {
+   "type": "text",
+   "title": "Where this fits",
+   "body": "This lesson is about \"Portfolio return and risk\" in Quantitative Methods, which carries 11-14% of CFA Level I."
+  },
+  {
+   "type": "key_points",
+   "title": "Formulas to know",
+   "items": [
+    "Portfolio expected return: E(Rp) = sum wi E(Ri)",
+    "Covariance from correlation: Cov(1,2) = rho sigma1 sigma2",
+    "Two-asset portfolio variance: Var = w1^2 s1^2 + w2^2 s2^2 + 2 w1 w2 rho s1 s2"
+   ]
+  },
+  {
+   "type": "worked_example",
+   "title": "Worked example: portfolio return",
+   "problem": "A portfolio holds 70% in Fund A (expected return 9%) and the rest in Fund B (expected return 5%). What is the portfolio's expected return?",
+   "steps": [
+    "Expected portfolio return is the weighted average of the asset returns.",
+    "Computed in code and checked a second way: 7.80%."
+   ],
+   "answer": "7.80%"
+  },
+  {
+   "type": "worked_example",
+   "title": "Worked example: portfolio sd",
+   "problem": "Asset X has a standard deviation of 10% and asset Y 8%; their correlation is -0.2. A portfolio has 50% in X and 50% in Y. What is the portfolio standard deviation?",
+   "steps": [
+    "sigma_p^2 = w1^2 s1^2 + w2^2 s2^2 + 2 w1 w2 rho s1 s2.",
+    "Diversification makes it less than the weighted average.",
+    "Computed in code and checked a second way: 5.74%."
+   ],
+   "answer": "5.74%"
+  },
+  {
+   "type": "text",
+   "title": "Status",
+   "body": "Outline only. The full explanation, more worked examples and a unit check are still being written, and every lesson is reviewed before students see it."
+  },
+  {
+   "type": "checkpoint",
+   "title": "Try one yourself",
+   "prompt": "Here is a practice question on this skill."
+  }
+ ]
+}

@@ -5,7 +5,7 @@
 //
 //   node scripts/build-catalogue.mjs          write lib/catalogue.json
 //   node scripts/build-catalogue.mjs --check  exit 1 if lib/catalogue.json is stale
-import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -34,12 +34,24 @@ export function buildExamOutline(examId) {
       .map((l) => [l.skill_id, { title: l.title, summary: l.summary, minutes: l.minutes }]),
   );
   const pretty = (id) => id.split("_").map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : w)).join(" ");
-  const sections = structure.sections.map((s) => {
+  // Non-adaptive professional exams (CFA) have sessions, not sections: their outline is one entry
+  // per topic area, in the study order of the learning path, with the official weight range.
+  let sectionList = structure.sections;
+  if (!sectionList) {
+    const path = existsSync(join(dir, "learning_path.json")) ? rd("learning_path.json") : null;
+    const order = path ? path.study_order : [...new Set(skills.map((k) => k.section))];
+    const weights = Object.fromEntries([...(structure.topic_weights ?? []).map((w) => [w.topic, w.weight]),
+      ...(structure.pathways ?? []).map((p) => [p.code, p.weight])]);
+    const pathways = new Set((path?.subjects ?? []).filter((s) => s.pathway).map((s) => s.id));
+    sectionList = order.map((t) => ({ section: t, weight: weights[t] ?? null, pathway: pathways.has(t) }));
+  }
+  const sections = sectionList.map((s) => {
     const domains = s.domains ?? [...new Set(skills.filter((k) => k.section === s.section).map((k) => k.domain))];
     return {
       id: s.section,
-      name: pretty(s.section),
-      minutes: s.minutes,
+      name: s.weight !== undefined ? domains[0] : pretty(s.section),
+      ...(s.weight !== undefined ? { weight: s.weight, pathway: s.pathway } : {}),
+      minutes: s.minutes ?? null,
       questions: s.questions ?? null,
       domains: domains.map((d) => ({
         name: d,
@@ -105,8 +117,8 @@ export function buildCatalogue() {
   // Planned exams that are not listed stay out of the web bundle entirely.
   const exams = JSON.parse(readFileSync(join(content, "exams.json"), "utf8"))
     .exams.filter((e) => e.status === "live" || e.listed)
-    .map(({ id, name, short, status, audience, tagline, score_label, disclaimer }) => ({
-      id, name, short, status, audience, tagline, score_label, disclaimer,
+    .map(({ id, name, short, status, audience, tagline, score_label, disclaimer, stage, subject }) => ({
+      id, name, short, status, audience, tagline, score_label, disclaimer, stage, subject,
     }));
   // The learning path (content/sat/learning_path.json): subjects, units in teaching order, the
   // basics videos of each unit (with titles from both video catalogues) and its skills, plus the

@@ -1,0 +1,276 @@
+{
+ "sheet_version": "formulas-v1",
+ "exam": "cfa-l3",
+ "note": "A revision aid in Examutor's own wording. It is not the exam's own formula list, and the real exam may give or withhold any formula. Each example is evaluated by code (see backend/tests/test_cfa_structure.py).",
+ "formulas": [
+  {
+   "formula_id": "CFA3-F001",
+   "topic": "PM",
+   "skill_id": "CFA3-PM-01",
+   "name": "Treynor ratio",
+   "expression": "(Rp - Rf) / beta_p",
+   "symbols": "",
+   "use": "Excess return per unit of systematic risk.",
+   "example": {
+    "given": {
+     "rp": 0.1,
+     "rf": 0.03,
+     "b": 1.2
+    },
+    "compute": "(rp - rf) / b",
+    "result": 0.058333333
+   }
+  },
+  {
+   "formula_id": "CFA3-F002",
+   "topic": "PM",
+   "skill_id": "CFA3-PM-01",
+   "name": "Jensen's alpha",
+   "expression": "alpha = Rp - [Rf + beta (Rm - Rf)]",
+   "symbols": "",
+   "use": "Return above what CAPM requires.",
+   "example": {
+    "given": {
+     "rp": 0.1,
+     "rf": 0.03,
+     "b": 1.2,
+     "rm": 0.08
+    },
+    "compute": "rp - (rf + b * (rm - rf))",
+    "result": 0.01
+   }
+  },
+  {
+   "formula_id": "CFA3-F003",
+   "topic": "PM",
+   "skill_id": "CFA3-PM-01",
+   "name": "M-squared",
+   "expression": "M^2 = Rf + Sharpe_p x sigma_m - Rm",
+   "symbols": "",
+   "use": "Risk-adjusted excess return in percentage points.",
+   "example": {
+    "given": {
+     "rf": 0.03,
+     "sp": 0.55,
+     "sm": 0.16,
+     "rm": 0.08
+    },
+    "compute": "rf + sp * sm - rm",
+    "result": 0.038
+   }
+  },
+  {
+   "formula_id": "CFA3-F004",
+   "topic": "PM",
+   "skill_id": "CFA3-PM-01",
+   "name": "Sortino ratio",
+   "expression": "(Rp - MAR) / downside deviation",
+   "symbols": "MAR minimum acceptable return",
+   "use": "Only downside risk counts.",
+   "example": {
+    "given": {
+     "rp": 0.09,
+     "mar": 0.04,
+     "dd": 0.07
+    },
+    "compute": "(rp - mar) / dd",
+    "result": 0.71428571
+   }
+  },
+  {
+   "formula_id": "CFA3-F005",
+   "topic": "AA",
+   "skill_id": "CFA3-AA-05",
+   "name": "Surplus",
+   "expression": "surplus = assets - liabilities",
+   "symbols": "",
+   "use": "Liability-relative framing for institutions.",
+   "example": {
+    "given": {
+     "a": 1200,
+     "l": 1000
+    },
+    "compute": "a - l",
+    "result": 200.0
+   }
+  },
+  {
+   "formula_id": "CFA3-F006",
+   "topic": "PC",
+   "skill_id": "CFA3-PC-03",
+   "name": "Mean-variance utility",
+   "expression": "U = E(R) - 0.5 A sigma^2",
+   "symbols": "",
+   "use": "Compare allocations for a given risk aversion.",
+   "example": {
+    "given": {
+     "er": 0.07,
+     "a": 3,
+     "s": 0.1
+    },
+    "compute": "er - 0.5 * a * s ** 2",
+    "result": 0.055
+   }
+  },
+  {
+   "formula_id": "CFA3-F007",
+   "topic": "PC",
+   "skill_id": "CFA3-PC-01",
+   "name": "Active share",
+   "expression": "active share = 1/2 sum |w_p - w_b|",
+   "symbols": "",
+   "use": "How different the holdings are from the benchmark.",
+   "example": {
+    "given": {
+     "wp": [
+      0.4,
+      0.3,
+      0.3,
+      0.0
+     ],
+     "wb": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    },
+    "compute": "0.5 * sum([abs(a - b) for a, b in zip(wp, wb)])",
+    "result": 0.25
+   }
+  },
+  {
+   "formula_id": "CFA3-F008",
+   "topic": "PC",
+   "skill_id": "CFA3-PC-02",
+   "name": "Duration of a portfolio",
+   "expression": "D_p = sum w_i D_i",
+   "symbols": "",
+   "use": "Weighted average duration.",
+   "example": {
+    "given": {
+     "w": [
+      0.5,
+      0.3,
+      0.2
+     ],
+     "d": [
+      3.0,
+      6.0,
+      9.0
+     ]
+    },
+    "compute": "sum([a * b for a, b in zip(w, d)])",
+    "result": 5.1
+   }
+  },
+  {
+   "formula_id": "CFA3-F009",
+   "topic": "DRM",
+   "skill_id": "CFA3-DRM-01",
+   "name": "Covered call breakeven and maximum profit",
+   "expression": "breakeven = S0 - premium;  max profit = X - S0 + premium",
+   "symbols": "",
+   "use": "Long stock, short call.",
+   "example": {
+    "given": {
+     "s0": 100,
+     "x": 105,
+     "p": 3
+    },
+    "compute": "x - s0 + p",
+    "result": 8.0
+   }
+  },
+  {
+   "formula_id": "CFA3-F010",
+   "topic": "DRM",
+   "skill_id": "CFA3-DRM-01",
+   "name": "Protective put floor",
+   "expression": "minimum value = X - premium",
+   "symbols": "per share, at expiry",
+   "use": "Long stock, long put.",
+   "example": {
+    "given": {
+     "x": 95,
+     "p": 2.5
+    },
+    "compute": "x - p",
+    "result": 92.5
+   }
+  },
+  {
+   "formula_id": "CFA3-F011",
+   "topic": "DRM",
+   "skill_id": "CFA3-DRM-03",
+   "name": "Hedge cost from forward points",
+   "expression": "forward premium or discount = (F - S) / S",
+   "symbols": "",
+   "use": "Cost of hedging with a forward.",
+   "example": {
+    "given": {
+     "f": 1.085,
+     "s": 1.08
+    },
+    "compute": "(f - s) / s",
+    "result": 0.0046296296
+   }
+  },
+  {
+   "formula_id": "CFA3-F012",
+   "topic": "DRM",
+   "skill_id": "CFA3-DRM-02",
+   "name": "Futures needed to change duration",
+   "expression": "N = (D_target - D_current) / D_futures x (portfolio value / futures price)",
+   "symbols": "",
+   "use": "Adjust interest rate exposure with futures.",
+   "example": {
+    "given": {
+     "dt": 7,
+     "dc": 5,
+     "df": 6,
+     "v": 100000000,
+     "p": 120000
+    },
+    "compute": "(dt - dc) / df * (v / p)",
+    "result": 277.77778
+   }
+  },
+  {
+   "formula_id": "CFA3-F013",
+   "topic": "PWP",
+   "skill_id": "CFA3-PWP-04",
+   "name": "After-tax return",
+   "expression": "r_after = r (1 - t)",
+   "symbols": "t tax rate on income",
+   "use": "Taxable account return.",
+   "example": {
+    "given": {
+     "r": 0.06,
+     "t": 0.3
+    },
+    "compute": "r * (1 - t)",
+    "result": 0.042
+   }
+  },
+  {
+   "formula_id": "CFA3-F014",
+   "topic": "PWP",
+   "skill_id": "CFA3-PWP-04",
+   "name": "After-tax future value",
+   "expression": "FV = PV [1 + r (1 - t)]^N",
+   "symbols": "",
+   "use": "Taxable account growth.",
+   "example": {
+    "given": {
+     "pv": 100000,
+     "r": 0.06,
+     "t": 0.3,
+     "n": 10
+    },
+    "compute": "pv * (1 + r * (1 - t)) ** n",
+    "result": 150895.81
+   }
+  }
+ ]
+}

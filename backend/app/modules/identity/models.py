@@ -95,12 +95,26 @@ class Enrolment(Base):
     this row says which courses the profile has open, so new exams need no new accounts."""
 
     __tablename__ = "identity_enrolments"
+    __table_args__ = (
+        CheckConstraint(
+            "outcome is null or outcome in ('passed','not_passed','declined')", name="outcome"
+        ),
+    )
 
     student_profile_id: Mapped[uuid.UUID] = mapped_column(
         Uuid, ForeignKey("identity_student_profiles.id", ondelete="CASCADE"), primary_key=True
     )
     exam_code: Mapped[str] = mapped_column(String(16), primary_key=True)
     created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
+    # The day the learner sits the real exam, if they told us. Used only to time the feedback email.
+    exam_date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    result_email_sent_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True)
+    # How the real exam went, reported by the learner: passed / not_passed / declined
+    # (prefer not to say).
+    outcome: Mapped[str | None] = mapped_column(String(12), nullable=True)
+    outcome_reported_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True)
 
 
 class AuthSession(Base):

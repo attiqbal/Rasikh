@@ -1,94 +1,22 @@
 {
- "spec_version": "cfai-2026-11-11",
- "accessed": "2026-11-11",
- "source": "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam",
- "note": "Topic weights as published by CFA Institute (ranges, percent of the exam). Examutor builds for the 2027 curriculum year because a learner starting in late 2026 sits in 2027.",
- "topics": [
-  {
-   "code": "ETH",
-   "session": 1,
-   "name_2027": "Ethical and Professional Standards",
-   "name_2026": "Ethical and Professional Standards",
-   "weight_2026_pct": "15-20",
-   "weight_2027_pct": "10-15"
-  },
-  {
-   "code": "QM",
-   "session": 1,
-   "name_2027": "Quantitative Methods",
-   "name_2026": "Quantitative Methods",
-   "weight_2026_pct": "6-9",
-   "weight_2027_pct": "11-14"
-  },
-  {
-   "code": "ECON",
-   "session": 1,
-   "name_2027": "Economics",
-   "name_2026": "Economics",
-   "weight_2026_pct": "6-9",
-   "weight_2027_pct": "6-9"
-  },
-  {
-   "code": "FSA",
-   "session": 1,
-   "name_2027": "Financial Statement Analysis",
-   "name_2026": "Financial Statement Analysis",
-   "weight_2026_pct": "11-14",
-   "weight_2027_pct": "11-14"
-  },
-  {
-   "code": "CF",
-   "session": 1,
-   "name_2027": "Corporate Finance",
-   "name_2026": "Corporate Issuers",
-   "weight_2026_pct": "6-9",
-   "weight_2027_pct": "6-9"
-  },
-  {
-   "code": "EQ",
-   "session": 2,
-   "name_2027": "Equities",
-   "name_2026": "Equity Investments",
-   "weight_2026_pct": "11-14",
-   "weight_2027_pct": "11-14"
-  },
-  {
-   "code": "FI",
-   "session": 2,
-   "name_2027": "Fixed Income",
-   "name_2026": "Fixed Income",
-   "weight_2026_pct": "11-14",
-   "weight_2027_pct": "11-14"
-  },
-  {
-   "code": "DER",
-   "session": 2,
-   "name_2027": "Derivatives and Risk Management",
-   "name_2026": "Derivatives",
-   "weight_2026_pct": "5-8",
-   "weight_2027_pct": "6-9"
-  },
-  {
-   "code": "ALT",
-   "session": 2,
-   "name_2027": "Alternative Investments",
-   "name_2026": "Alternative Investments",
-   "weight_2026_pct": "7-10",
-   "weight_2027_pct": "6-9"
-  },
-  {
-   "code": "PC",
-   "session": 2,
-   "name_2027": "Portfolio Construction",
-   "name_2026": "Portfolio Management",
-   "weight_2026_pct": "8-12",
-   "weight_2027_pct": "8-12"
-  }
- ],
- "prep_provider_rules": [
-  "Examutor is not a CFA Institute Prep Provider, so it may not use Learning Outcome Statements (LOS) text in its materials.",
-  "Never use the CFA Institute logo. Use CFA\u00ae and Chartered Financial Analyst\u00ae only as trademarks of CFA Institute, with the registry disclaimer.",
-  "Question and mock counts may include only questions Examutor wrote.",
-  "No pass-rate claims."
- ]
+  "exam": "cfa-l1",
+  "spec_version": "cfai-2027-2026-11-11",
+  "accessed": "2026-11-11",
+  "verified_facts": [
+    "session count and timing",
+    "question or set counts",
+    "topic weights (2027)",
+    "approved calculators",
+    "grading is pass or fail",
+    "topic results are banded at 50% and 70%"
+  ],
+  "unverified_facts": [
+    "exam window dates and fees for 2027",
+    "results release timing",
+    "minimum passing score (CFA Institute does not publish it)",
+    "whether Level I has unscored trial questions",
+    "points per essay item at Level III",
+    "whether errors carried forward earn credit in essays"
+  ],
+  "rule": "Anything in unverified_facts must be confirmed with CFA Institute before it is shown to students as fact."
 }

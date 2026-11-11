@@ -51,7 +51,7 @@ class FormModule(Base):
         UniqueConstraint("form_id", "section", "module_no", "variant"),
         CheckConstraint(
             "section in ('reading_writing','math','verbal_reasoning',"
-            "'quantitative_reasoning','data_insights')", name="section"),
+            "'quantitative_reasoning','data_insights','session_1','session_2')", name="section"),
         CheckConstraint("module_no in (1,2)", name="module_no"),
         CheckConstraint("variant in ('standard','easier','harder')", name="variant"),
     )

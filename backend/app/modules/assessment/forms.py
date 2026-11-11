@@ -40,6 +40,15 @@ class UnsupportedFormat(Exception):
     """The exam's adaptivity is not supported by the form builder."""
 
 
+def is_linear(spec: dict[str, Any]) -> bool:
+    """A non-adaptive exam made of timed sessions (CFA): no Module 2, no routing."""
+    return spec.get("adaptive") is False and "sessions" in spec
+
+
+def session_sections(spec: dict[str, Any]) -> list[str]:
+    return [f"session_{s['session']}" for s in spec["sessions"]]
+
+
 def structure(exam: str = exams.DEFAULT_EXAM) -> dict[str, Any]:
     path = exams.content_dir(exam) / "blueprint/test_structure.json"
     return json.loads(path.read_text())  # type: ignore[no-any-return]
@@ -66,7 +75,8 @@ def _split(total: int, shares: tuple[float, float, float]) -> dict[str, int]:
 
 
 def is_question_adaptive(exam: str) -> bool:
-    return bool(structure(exam).get("adaptive", {}).get("type") == "question_level")
+    adaptive = structure(exam).get("adaptive")
+    return isinstance(adaptive, dict) and adaptive.get("type") == "question_level"
 
 
 def pool_sizes(questions: int) -> dict[str, int]:
@@ -79,6 +89,8 @@ def assemble_form(db: Session, settings: Settings, key: str, rng: random.Random,
     """A form for `exam`: Module (or part) 1 and an easier and a harder part 2 per section, or
     one adaptive pool per section for a question-adaptive exam."""
     spec = structure(exam)
+    if is_linear(spec):
+        return assemble_linear_form(db, settings, key, rng, spec, exclude_questions, exam)
     adaptive = is_question_adaptive(exam)
     if adaptive and exam != "gmat":
         raise UnsupportedFormat(exam)  # only the GMAT policy (gmat-route-v1) exists
@@ -117,6 +129,56 @@ def assemble_form(db: Session, settings: Settings, key: str, rng: random.Random,
                 form_id=form.id, section=section, routing_policy_version=policy,
                 cut_raw=routing.cut_for(scored),
                 inputs={"scored_items": scored, "fraction": routing.CUT_FRACTION}))
+    db.flush()
+    return form
+
+
+def assemble_linear_form(db: Session, settings: Settings, key: str, rng: random.Random,
+                         spec: dict[str, Any], exclude_questions: set[str] | None,
+                         exam: str) -> ExamForm:
+    """A form for a non-adaptive exam: one module per session, topic counts from mock_forms.json.
+
+    The counts are Examutor's own typical blueprint (the midpoint of each official weight range).
+    Level I picks single questions; Level II picks whole item sets (a vignette plus four
+    questions that stay together). Every session is one timed module with free navigation.
+    """
+    plan = json.loads((exams.content_dir(exam) / "blueprint/mock_forms.json").read_text())
+    blueprint = plan["forms"][0]
+    taken = set(exclude_questions or ())
+    built: list[tuple[str, int, list[QuestionVersion]]] = []
+    for sess in blueprint["sessions"]:
+        section = f"session_{sess['session']}"
+        picked: list[list[QuestionVersion]] = []
+        if "topic_counts" in sess:  # single questions
+            for topic, count in sess["topic_counts"].items():
+                got = qb.pick_for_form(db, settings, topic, {"medium": count}, taken, rng,
+                                       exam=exam)
+                if len(got) < count:
+                    raise NotEnoughQuestions(f"{exam} {topic}: {len(got)} of {count}")
+                picked += [[q] for q in got]
+        else:  # item sets
+            for topic, count in sess["topic_sets"].items():
+                sets = qb.pick_sets_for_form(db, settings, topic, count, taken, rng, exam=exam)
+                if len(sets) < count:
+                    raise NotEnoughQuestions(f"{exam} {topic}: {len(sets)} of {count} sets")
+                picked += sets
+        rng.shuffle(picked)  # topics are mixed inside a session; item sets stay whole
+        built.append((section, sess["minutes"] * 60, [q for group in picked for q in group]))
+    form = ExamForm(key=key, exam_code=exam, spec_version=spec["spec_version"], status="draft",
+                    fully_reviewed=all(not qb.is_unreviewed(v) for _, _, vs in built for v in vs))
+    db.add(form)
+    db.flush()
+    policy = f"{exam}-linear-v0"
+    for section, seconds, versions in built:
+        module = FormModule(form_id=form.id, section=section, module_no=1, variant="standard",
+                            allowed_seconds=seconds)
+        db.add(module)
+        db.flush()
+        for pos, qv in enumerate(versions, start=1):
+            db.add(FormItem(form_module_id=module.id, position=pos, question_version_id=qv.id,
+                            is_pretest=False))
+        db.add(FormRouting(form_id=form.id, section=section, routing_policy_version=policy,
+                           cut_raw=0, inputs={"adaptive": False}))
     db.flush()
     return form
 

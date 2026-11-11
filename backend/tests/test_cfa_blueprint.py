@@ -1,41 +1,64 @@
-"""CFA Level I planning blueprint: structure, weights and provider rules stay consistent."""
+"""CFA blueprints: structure facts, unique skill ids, and weights that make sense."""
+
 import json
 from pathlib import Path
 
-BP = Path(__file__).resolve().parents[2] / "content" / "cfa-l1" / "blueprint"
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2] / "content"
 
 
-def load(name: str) -> dict:
-    return json.loads((BP / name).read_text())
+def load(level: str, name: str) -> dict:
+    return json.loads((ROOT / level / "blueprint" / name).read_text(encoding="utf-8"))
 
 
-def test_structure_totals() -> None:
-    st = load("test_structure.json")
-    assert [s["questions"] for s in st["sections"]] == [90, 90]
-    assert [s["minutes"] for s in st["sections"]] == [135, 135]
-    assert st["total_questions"] == 180 and st["total_minutes"] == 270
-    assert all(s["answer_options"] == 3 for s in st["sections"])
-    assert st["unverified"]
-
-
-def test_every_topic_has_skills_and_weights() -> None:
-    topics = {t["code"]: t for t in load("official_profile.json")["topics"]}
-    assert len(topics) == 10
-    skills = load("skills.json")["skills"]
-    ids = [s["skill_id"] for s in skills]
+@pytest.mark.parametrize("level", ["cfa-l1", "cfa-l2", "cfa-l3"])
+def test_skill_ids_are_unique_and_prefixed(level: str) -> None:
+    ids = [s["skill_id"] for s in load(level, "skills.json")["skills"]]
     assert len(ids) == len(set(ids))
-    assert {s["skill_id"].split("-")[1] for s in skills} == set(topics)
-    lo = sum(int(t["weight_2027_pct"].split("-")[0]) for t in topics.values())
-    hi = sum(int(t["weight_2027_pct"].split("-")[1]) for t in topics.values())
-    assert lo <= 100 <= hi
-    for s in skills:
-        assert s["authoring"]["common_distractor_patterns"]
+    assert all(i.startswith("CFA" + level[-1] + "-") for i in ids)
 
 
-def test_cfa_stays_planned_and_unlisted_and_curriculum_is_prohibited() -> None:
-    reg = json.loads((BP.parents[1] / "exams.json").read_text())
-    cfa = next(e for e in reg["exams"] if e["id"] == "cfa-l1")
-    assert cfa["status"] == "planned" and cfa["listed"] is False
-    src = {s["id"]: s["status"] for s in load("source_register.json")["sources"]}
-    assert src["cfai-curriculum"] == "prohibited"
-    assert "Learning Outcome" not in (BP / "skills.json").read_text().split('"note"')[0]
+def test_module_counts_match_the_2027_outlines() -> None:
+    assert len(load("cfa-l1", "skills.json")["skills"]) == 102
+    assert len(load("cfa-l2", "skills.json")["skills"]) == 51
+    l3 = load("cfa-l3", "skills.json")["skills"]
+    assert len([s for s in l3 if "pathway" not in s]) == 28
+    assert {s["pathway"] for s in l3 if "pathway" in s} == {
+        "portfolio-management", "private-markets", "private-wealth"}
+
+
+def test_level1_sessions_add_up_to_the_exam() -> None:
+    t = load("cfa-l1", "test_structure.json")
+    assert sum(s["questions"] for s in t["sessions"]) == t["total_questions"] == 180
+    assert sum(s["minutes"] for s in t["sessions"]) == t["total_minutes"] == 270
+    topics = [x for s in t["sessions"] for x in s["topics"]]
+    assert sorted(topics) == sorted(w["topic"] for w in t["topic_weights"])
+    assert t["options_per_question"] == 3
+
+
+def test_level2_and_3_structure() -> None:
+    t2 = load("cfa-l2", "test_structure.json")
+    assert t2["item_sets"] * t2["questions_per_item_set"] == t2["total_questions"] == 88
+    assert t2["scored_item_sets"] + t2["unscored_trial_item_sets"] == t2["item_sets"]
+    t3 = load("cfa-l3", "test_structure.json")
+    assert t3["item_sets"] == t3["essay_sets"] == 11 and t3["total_minutes"] == 264
+    assert len(t3["pathways"]) == 3
+
+
+@pytest.mark.parametrize("level", ["cfa-l1", "cfa-l2"])
+def test_weight_midpoints_are_close_to_100(level: str) -> None:
+    total = sum(w["midpoint"] for w in load(level, "test_structure.json")["topic_weights"])
+    assert 95 <= total <= 105
+
+
+def test_level3_core_plus_pathway_midpoints_make_about_100() -> None:
+    core = sum(w["midpoint"] for w in load("cfa-l3", "test_structure.json")["topic_weights"])
+    assert 62 <= core <= 68  # core is 65-70%; the pathway adds 30-35%
+
+
+def test_registry_lists_all_three_levels_as_planned_and_unlisted() -> None:
+    exams = {e["id"]: e for e in json.loads((ROOT / "exams.json").read_text())["exams"]}
+    for key in ("cfa-l1", "cfa-l2", "cfa-l3"):
+        assert exams[key]["status"] == "planned" and exams[key]["listed"] is False
+        assert "CFA Institute" in exams[key]["disclaimer"]

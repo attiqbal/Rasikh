@@ -1,0 +1,177 @@
+{
+ "mock_version": "cfa-mock-v1",
+ "exam": "cfa-l3",
+ "note": "A typical mock built from the midpoint of each official weight range. Real forms vary inside the ranges; this is Examutor's own blueprint, not an official one.",
+ "rules": [
+  "A candidate sits core topics plus one chosen pathway.",
+  "Each set is worth 12 points: an item set has four questions of three points; an essay set has constructed-response questions.",
+  "Constructed responses get a labelled practice mark (ADR 0002); item sets are marked by code."
+ ],
+ "topic_ranges": {
+  "AA": "15-20%",
+  "PC": "15-20%",
+  "PM": "5-10%",
+  "DRM": "10-15%",
+  "ETH": "10-15%"
+ },
+ "forms": [
+  {
+   "form_id": "typical-PMP",
+   "pathway": "PMP",
+   "sessions": [
+    {
+     "session": 1,
+     "minutes": 132,
+     "item_sets": 6,
+     "essay_sets": 5,
+     "points": 132,
+     "item_set_topics": [
+      "AA",
+      "PC",
+      "DRM",
+      "ETH",
+      "PMP",
+      "PMP"
+     ],
+     "essay_set_topics": [
+      "AA",
+      "PC",
+      "DRM",
+      "ETH",
+      "PMP"
+     ]
+    },
+    {
+     "session": 2,
+     "minutes": 132,
+     "item_sets": 5,
+     "essay_sets": 6,
+     "points": 132,
+     "item_set_topics": [
+      "AA",
+      "PC",
+      "DRM",
+      "PMP",
+      "PMP"
+     ],
+     "essay_set_topics": [
+      "AA",
+      "PC",
+      "PM",
+      "ETH",
+      "PMP",
+      "PMP"
+     ]
+    }
+   ],
+   "topic_sets": {
+    "AA": 4,
+    "PC": 4,
+    "PM": 1,
+    "DRM": 3,
+    "ETH": 3,
+    "pathway": 7
+   }
+  },
+  {
+   "form_id": "typical-PMK",
+   "pathway": "PMK",
+   "sessions": [
+    {
+     "session": 1,
+     "minutes": 132,
+     "item_sets": 6,
+     "essay_sets": 5,
+     "points": 132,
+     "item_set_topics": [
+      "AA",
+      "PC",
+      "DRM",
+      "ETH",
+      "PMK",
+      "PMK"
+     ],
+     "essay_set_topics": [
+      "AA",
+      "PC",
+      "DRM",
+      "ETH",
+      "PMK"
+     ]
+    },
+    {
+     "session": 2,
+     "minutes": 132,
+     "item_sets": 5,
+     "essay_sets": 6,
+     "points": 132,
+     "item_set_topics": [
+      "AA",
+      "PC",
+      "DRM",
+      "PMK",
+      "PMK"
+     ],
+     "essay_set_topics": [
+      "AA",
+      "PC",
+      "PM",
+      "ETH",
+      "PMK",
+      "PMK"
+     ]
+    }
+   ]
+  },
+  {
+   "form_id": "typical-PWP",
+   "pathway": "PWP",
+   "sessions": [
+    {
+     "session": 1,
+     "minutes": 132,
+     "item_sets": 6,
+     "essay_sets": 5,
+     "points": 132,
+     "item_set_topics": [
+      "AA",
+      "PC",
+      "DRM",
+      "ETH",
+      "PWP",
+      "PWP"
+     ],
+     "essay_set_topics": [
+      "AA",
+      "PC",
+      "DRM",
+      "ETH",
+      "PWP"
+     ]
+    },
+    {
+     "session": 2,
+     "minutes": 132,
+     "item_sets": 5,
+     "essay_sets": 6,
+     "points": 132,
+     "item_set_topics": [
+      "AA",
+      "PC",
+      "DRM",
+      "PWP",
+      "PWP"
+     ],
+     "essay_set_topics": [
+      "AA",
+      "PC",
+      "PM",
+      "ETH",
+      "PWP",
+      "PWP"
+     ]
+    }
+   ]
+  }
+ ]
+}

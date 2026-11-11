@@ -1,33 +1,23 @@
 {
- "rule": "A source is usable only when its licence text, publisher and provenance are recorded here and permit commercial reuse.",
- "sources": [
-  {
-   "id": "cfai-official",
-   "source": "CFA Institute public Level I pages",
-   "url": "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam",
-   "status": "reference_only",
-   "detail": "Exam format and topic weights paraphrased. No curriculum text, no LOS text, no logo, no endorsement claim."
-  },
-  {
-   "id": "cfai-curriculum",
-   "source": "CFA Program curriculum, Learning Ecosystem practice questions and mock exams",
-   "url": "https://www.cfainstitute.org/programs/cfa-program",
-   "status": "prohibited",
-   "detail": "Copyrighted. Never copy, closely paraphrase or store. LOS text may only be used by CFA Institute Prep Providers."
-  },
-  {
-   "id": "third-party-cfa",
-   "source": "Commercial CFA prep notes and question banks",
-   "url": "https://www.cfainstitute.org/programs/cfa/prep-providers",
-   "status": "prohibited",
-   "detail": "Copyrighted. Not used."
-  },
-  {
-   "id": "gips-standards",
-   "source": "GIPS standards text",
-   "url": "https://www.gipsstandards.org/",
-   "status": "reference_only",
-   "detail": "Facts about scope and compliance claims paraphrased only."
-  }
- ]
+  "rule": "A source is usable only when its licence text, publisher and provenance are recorded here and permit commercial reuse.",
+  "sources": [
+    {
+      "source": "CFA Institute exam and topic outline pages",
+      "url": "https://www.cfainstitute.org/programs/cfa/exam/level-i",
+      "status": "reference_only",
+      "detail": "Used for exam structure facts and topic titles, paraphrased. No CFA Institute question, curriculum reading, mock exam or guideline answer is stored. No logos; use only the disclaimer in content/exams.json."
+    },
+    {
+      "source": "CFA Institute exam and topic outline pages",
+      "url": "https://www.cfainstitute.org/sites/default/files/2027levelitopicoutline_online.pdf",
+      "status": "reference_only",
+      "detail": "Used for exam structure facts and topic titles, paraphrased. No CFA Institute question, curriculum reading, mock exam or guideline answer is stored. No logos; use only the disclaimer in content/exams.json."
+    },
+    {
+      "source": "Prep providers (Kaplan Schweser, UWorld, Bloomberg, AnalystPrep, 300Hours, others)",
+      "url": "",
+      "status": "blocked",
+      "detail": "Their questions, notes and formula sheets are never used or paraphrased. Public articles are read for process facts only, labelled as non-official."
+    }
+  ]
 }

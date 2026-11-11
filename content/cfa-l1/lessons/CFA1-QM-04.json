@@ -1,0 +1,63 @@
+{
+ "lesson_id": "LESSON-CFA1-QM-04",
+ "version": 1,
+ "status": "draft",
+ "skill_id": "CFA1-QM-04",
+ "title": "Time value of money in finance",
+ "summary": "Quantitative Methods: Time value of money in finance.",
+ "minutes": 10,
+ "provenance": "original_ai_assisted",
+ "author": "Claude (AI-assisted outline)",
+ "copyright_declaration": "Original text written for Examutor. No CFA Institute or prep-provider text.",
+ "blocks": [
+  {
+   "type": "text",
+   "title": "Where this fits",
+   "body": "This lesson is about \"Time value of money in finance\" in Quantitative Methods, which carries 11-14% of CFA Level I."
+  },
+  {
+   "type": "key_points",
+   "title": "Formulas to know",
+   "items": [
+    "Future value of a lump sum: FV = PV (1 + r)^N",
+    "Present value of a lump sum: PV = FV / (1 + r)^N",
+    "Present value of an ordinary annuity: PV = PMT [1 - (1 + r)^-N] / r",
+    "Future value of an ordinary annuity: FV = PMT [(1 + r)^N - 1] / r",
+    "Perpetuity: PV = PMT / r",
+    "Loan payment: PMT = PV r / [1 - (1 + r)^-N]"
+   ]
+  },
+  {
+   "type": "worked_example",
+   "title": "Worked example: fv lump",
+   "problem": "A charity invests $13,500 in an account that pays 3.5% a year, compounded annually. What is the balance after 6 years, with no other deposits or withdrawals?",
+   "steps": [
+    "FV = PV x (1 + r)^n with r = 3.5% and n = 6.",
+    "Simple interest ignores interest on interest.",
+    "Computed in code and checked a second way: $16,594.95."
+   ],
+   "answer": "$16,594.95"
+  },
+  {
+   "type": "worked_example",
+   "title": "Worked example: pv lump",
+   "problem": "A company must pay a supplier $176,000 in 5 years. If funds earn 6% a year compounded annually, how much must it set aside today to meet the payment exactly?",
+   "steps": [
+    "PV = FV / (1 + r)^n.",
+    "The amount set aside grows to the payment.",
+    "Computed in code and checked a second way: $131,517.44."
+   ],
+   "answer": "$131,517.44"
+  },
+  {
+   "type": "text",
+   "title": "Status",
+   "body": "Outline only. The full explanation, more worked examples and a unit check are still being written, and every lesson is reviewed before students see it."
+  },
+  {
+   "type": "checkpoint",
+   "title": "Try one yourself",
+   "prompt": "Here is a practice question on this skill."
+  }
+ ]
+}

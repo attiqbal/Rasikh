@@ -1,0 +1,23 @@
+{
+  "rule": "A source is usable only when its licence text, publisher and provenance are recorded here and permit commercial reuse.",
+  "sources": [
+    {
+      "source": "CFA Institute exam and topic outline pages",
+      "url": "https://cfainstitute.org/programs/cfa/exam/level-ii",
+      "status": "reference_only",
+      "detail": "Used for exam structure facts and topic titles, paraphrased. No CFA Institute question, curriculum reading, mock exam or guideline answer is stored. No logos; use only the disclaimer in content/exams.json."
+    },
+    {
+      "source": "CFA Institute exam and topic outline pages",
+      "url": "https://www.cfainstitute.org/sites/default/files/docs/programs/cfa-program/2027-cfa_l2_topic_outline.pdf",
+      "status": "reference_only",
+      "detail": "Used for exam structure facts and topic titles, paraphrased. No CFA Institute question, curriculum reading, mock exam or guideline answer is stored. No logos; use only the disclaimer in content/exams.json."
+    },
+    {
+      "source": "Prep providers (Kaplan Schweser, UWorld, Bloomberg, AnalystPrep, 300Hours, others)",
+      "url": "",
+      "status": "blocked",
+      "detail": "Their questions, notes and formula sheets are never used or paraphrased. Public articles are read for process facts only, labelled as non-official."
+    }
+  ]
+}

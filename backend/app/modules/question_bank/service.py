@@ -146,6 +146,40 @@ def pick_for_form(db: Session, settings: Settings, section: str, bands: dict[str
     return chosen
 
 
+def pick_sets_for_form(db: Session, settings: Settings, section: str, count: int,
+                       taken: set[str], rng: random.Random,
+                       exam: str = "sat") -> list[list[QuestionVersion]]:
+    """Whole item sets for one topic: a set is questions sharing a `set_id` (and one vignette).
+
+    Questions of a set stay together, in `set_position` order. A set is used only when every one
+    of its questions is servable, and two sets that differ only in their numbers (the same
+    template) are not both used in one form. `taken` holds question ids already in the form.
+    """
+    groups: dict[str, list[QuestionVersion]] = {}
+    for vid, qid in _eligible_rows(db, settings, Selection(section=section, exam=exam)):
+        if qid in taken:
+            continue
+        qv = db.get(QuestionVersion, vid)
+        if qv is not None and qv.content.get("set_id"):
+            groups.setdefault(str(qv.content["set_id"]), []).append(qv)
+    complete = [sorted(g, key=lambda v: int(v.content.get("set_position", 0)))
+                for g in groups.values()
+                if len(g) == int(g[0].content.get("set_size", len(g))) == len(g)]
+    rng.shuffle(complete)
+    chosen: list[list[QuestionVersion]] = []
+    templates: set[str] = set()
+    for group in complete:
+        if len(chosen) == count:
+            break
+        template = _signature(group[0])
+        if template in templates:
+            continue
+        templates.add(template)
+        chosen.append(group)
+        taken.update(v.question_id for v in group)
+    return chosen
+
+
 def _signature(qv: QuestionVersion) -> str:
     """Stem plus passage with numbers masked: generated clones differ only by their numbers."""
     text = f'{qv.content.get("stimulus", "")} {qv.content.get("stem", "")}'

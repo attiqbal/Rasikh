@@ -54,6 +54,11 @@ class Settings(BaseSettings):
     # Switch it on for testing with EXAMUTOR_DESMOS_ACCESS=all.
     desmos_access: str = "off"
 
+    # Feedback emails that ask how an exam went (passed, not passed, prefer not to say). Off until
+    # an email provider is chosen; the job in identity.service only sends when this is true.
+    result_email_enabled: bool = False
+    result_email_days_after_exam: int = 14
+
     # Study plans (Sprint 30-day, Prep 3-month, Mastery 6-month) are sold as packages.
     # Until billing exists:
     # "off" (nobody can enrol; plans can still be previewed) or "all" (private testing only).

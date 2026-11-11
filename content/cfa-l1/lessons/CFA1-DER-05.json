@@ -1,0 +1,48 @@
+{
+ "lesson_id": "LESSON-CFA1-DER-05",
+ "version": 1,
+ "status": "draft",
+ "skill_id": "CFA1-DER-05",
+ "title": "Forward pricing and valuation",
+ "summary": "Derivatives and Risk Management: Forward pricing and valuation.",
+ "minutes": 10,
+ "provenance": "original_ai_assisted",
+ "author": "Claude (AI-assisted outline)",
+ "copyright_declaration": "Original text written for Examutor. No CFA Institute or prep-provider text.",
+ "blocks": [
+  {
+   "type": "text",
+   "title": "Where this fits",
+   "body": "This lesson is about \"Forward pricing and valuation\" in Derivatives and Risk Management, which carries 6-9% of CFA Level I."
+  },
+  {
+   "type": "key_points",
+   "title": "Formulas to know",
+   "items": [
+    "Forward price (no income): F0 = S0 (1 + r)^T",
+    "Forward price with income: F0 = (S0 - PV(income)) (1 + r)^T",
+    "Value of a long forward: V_t = S_t - F0 / (1 + r)^(T - t)"
+   ]
+  },
+  {
+   "type": "worked_example",
+   "title": "Worked example: forward price",
+   "problem": "A stock pays no dividends and trades at $45. The risk-free rate is 4% a year, compounded annually. What is the no-arbitrage price of a forward contract on the stock expiring in 2 years?",
+   "steps": [
+    "Forward price = spot x (1 + r)^T when there are no benefits or costs of holding the asset.",
+    "Computed in code and checked a second way: $48.67."
+   ],
+   "answer": "$48.67"
+  },
+  {
+   "type": "text",
+   "title": "Status",
+   "body": "Outline only. The full explanation, more worked examples and a unit check are still being written, and every lesson is reviewed before students see it."
+  },
+  {
+   "type": "checkpoint",
+   "title": "Try one yourself",
+   "prompt": "Here is a practice question on this skill."
+  }
+ ]
+}

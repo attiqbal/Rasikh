@@ -1,0 +1,48 @@
+{
+ "lesson_id": "LESSON-CFA1-QM-05",
+ "version": 1,
+ "status": "draft",
+ "skill_id": "CFA1-QM-05",
+ "title": "Statistical features of returns",
+ "summary": "Quantitative Methods: Statistical features of returns.",
+ "minutes": 10,
+ "provenance": "original_ai_assisted",
+ "author": "Claude (AI-assisted outline)",
+ "copyright_declaration": "Original text written for Examutor. No CFA Institute or prep-provider text.",
+ "blocks": [
+  {
+   "type": "text",
+   "title": "Where this fits",
+   "body": "This lesson is about \"Statistical features of returns\" in Quantitative Methods, which carries 11-14% of CFA Level I."
+  },
+  {
+   "type": "key_points",
+   "title": "Formulas to know",
+   "items": [
+    "Sample mean: x-bar = sum(x) / n",
+    "Sample variance and standard deviation: s^2 = sum (x - x-bar)^2 / (n - 1);  s = sqrt(s^2)",
+    "Coefficient of variation: CV = s / x-bar"
+   ]
+  },
+  {
+   "type": "worked_example",
+   "title": "Worked example: sample sd",
+   "problem": "The monthly returns (in %) of a small fund over six months were 14, 2, 6, 13, 10, 2. What is the sample standard deviation of the returns?",
+   "steps": [
+    "Sample SD divides the sum of squared deviations by n - 1, then takes the square root.",
+    "Computed in code and checked a second way: 5.31."
+   ],
+   "answer": "5.31"
+  },
+  {
+   "type": "text",
+   "title": "Status",
+   "body": "Outline only. The full explanation, more worked examples and a unit check are still being written, and every lesson is reviewed before students see it."
+  },
+  {
+   "type": "checkpoint",
+   "title": "Try one yourself",
+   "prompt": "Here is a practice question on this skill."
+  }
+ ]
+}
