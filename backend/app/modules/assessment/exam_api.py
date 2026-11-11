@@ -34,12 +34,18 @@ Exam = Annotated[ex.ExamService, Depends(get_exam)]
 class NewExam(BaseModel):
     mode: str = Field(pattern="^(mock|practice)$")
     exam: str = Field(default="sat", max_length=16)
+    # GMAT: the test taker picks the order of the three sections (optional; a default applies).
+    section_order: list[str] | None = Field(default=None, max_length=3)
 
 
 class ModuleRef(BaseModel):
     section: str = Field(
         pattern="^(reading_writing|math|verbal_reasoning|quantitative_reasoning|data_insights)$")
     module_no: int = Field(ge=1, le=2)
+
+
+class NextIn(ModuleRef):
+    after: int = Field(ge=0, le=1000)
 
 
 class SaveIn(ModuleRef):
@@ -61,7 +67,8 @@ def start_exam(
     idempotency_key: Annotated[str, Header(min_length=8, max_length=128)],
 ) -> dict[str, Any]:
     def action() -> tuple[int, dict[str, Any]]:
-        attempt = exam.start(who.user, student_id, body.mode, exam=body.exam)
+        attempt = exam.start(who.user, student_id, body.mode, exam=body.exam,
+                             section_order=body.section_order)
         return 201, exam.state(attempt)
 
     try:
@@ -117,6 +124,17 @@ def save_answer(attempt_id: UUID, position: int, body: SaveIn, who: Me,
         raise HTTPException(422, str(exc)) from exc
 
 
+@router.post("/exams/{attempt_id}/next")
+def next_question(attempt_id: UUID, body: NextIn, who: Me, exam: Exam) -> dict[str, Any]:
+    """GMAT: move on from the answered question. Idempotent through `after`."""
+    try:
+        return exam.next_question(who.user, attempt_id, body.section, body.module_no, body.after)
+    except NotFound as exc:
+        raise _not_found(exc) from exc
+    except ex.Conflict as exc:
+        raise HTTPException(409, {"error": str(exc)}) from exc
+
+
 @router.post("/exams/{attempt_id}/modules/finish")
 def finish_module(attempt_id: UUID, body: ModuleRef, who: Me, exam: Exam) -> dict[str, Any]:
     try:
@@ -126,6 +144,7 @@ def finish_module(attempt_id: UUID, body: ModuleRef, who: Me, exam: Exam) -> dic
 
 
 @router.post("/exams/{attempt_id}/math/begin")
+@router.post("/exams/{attempt_id}/sections/begin")
 def begin_math(attempt_id: UUID, who: Me, exam: Exam) -> dict[str, Any]:
     try:
         return exam.begin_math(who.user, attempt_id)

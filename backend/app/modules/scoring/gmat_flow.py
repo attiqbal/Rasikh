@@ -3,10 +3,12 @@
 GMAC does not publish its selection algorithm, so Examutor uses a transparent one and stores its
 version on every result (invariant 3):
 
-`gmat-route-v0`: a section starts at the middle difficulty band (4 on the 1-7 scale). After each
-scored answer the next question's band moves one step up if the answer was right and one step
-down if it was wrong, within bands 1 to 7. The same inputs always give the same next band, so a
-result can be explained from the stored answers.
+`gmat-route-v1` (v0 was never served to a learner): a section starts at the middle difficulty
+band (4 on the 1-7 scale). After each scored answer the next question's band moves one step up if
+the answer was right and one step down if it was wrong, within bands 1 to 7. The same inputs
+always give the same next band, so a result can be explained from the stored answers. Which
+question of the band is served is decided in `assessment/adaptive.py` (content balance by
+question type, then nearness).
 
 Question Review & Edit (GMAC exam-structure page): inside a section, after the last answer and
 only if time remains, a student may review any question and change up to three answers.
@@ -16,7 +18,7 @@ only if time remains, a student may review any question and change up to three a
 from collections.abc import Sequence
 from dataclasses import dataclass
 
-GMAT_ROUTING_VERSION = "gmat-route-v0"
+GMAT_ROUTING_VERSION = "gmat-route-v1"
 START_BAND = 4
 MIN_BAND, MAX_BAND = 1, 7
 MAX_EDITS = 3

@@ -23,7 +23,7 @@ from sqlalchemy.orm import Session
 
 from app.config import Settings
 from app.core import entitlements
-from app.modules.assessment import forms
+from app.modules.assessment import adaptive, forms
 from app.modules.assessment.models import (
     ExamAttempt,
     ExamForm,
@@ -40,11 +40,12 @@ from app.modules.identity.models import StudentProfile, User
 from app.modules.identity.service import IdentityService, NotFound
 from app.modules.question_bank import service as qb
 from app.modules.question_bank.models import QuestionVersion
-from app.modules.scoring import marking, routing
+from app.modules.scoring import gmat_flow, marking, routing
 from app.modules.scoring.models import ScoreReport
 
 SAVE_GRACE = timedelta(seconds=2)  # network allowance after a deadline (versioned below)
 BREAK = timedelta(minutes=10)
+SKIP_BREAK_WITHIN = timedelta(seconds=60)  # GMAT: continuing this soon counts as skipping it
 BEGIN_MATH_GRACE = timedelta(minutes=5)  # Math starts by itself this long after the break ends
 TIMING_PROFILE_VERSION = "timing-v1"
 COUNTS_METHOD_VERSION = "raw-counts-v1"
@@ -75,12 +76,19 @@ class ExamService:
 
     # ---- starting ---------------------------------------------------------------------
     def start(self, user: User, student_id: UUID, mode: str,
-              restarted_from: UUID | None = None, exam: str = exams.DEFAULT_EXAM) -> ExamAttempt:
+              restarted_from: UUID | None = None, exam: str = exams.DEFAULT_EXAM,
+              section_order: list[str] | None = None) -> ExamAttempt:
         profile = self.identity.owned_profile(user, student_id)
         if not self.identity.has_consent(profile.id, "guardian_consent"):
             raise ConsentRequired
         if mode not in ("mock", "practice"):
             raise BadAnswer("Unknown exam mode.")
+        flow = None
+        if forms.is_question_adaptive(exam):
+            order = section_order or list(gmat_flow.SECTION_ORDERS[0])
+            if not gmat_flow.valid_order(order):
+                raise BadAnswer("Choose each section exactly once.")
+            flow = {"order": list(order), "break_used": False}
         live = self.db.scalar(select(ExamAttempt).where(
             ExamAttempt.student_profile_id == profile.id, ExamAttempt.status.in_(LIVE)))
         if live is not None:
@@ -91,7 +99,7 @@ class ExamService:
             exams.live(exam)  # only live courses; a private test may try planned ones
         form = self._pick_form(profile.id, exam)
         attempt = ExamAttempt(student_profile_id=profile.id, form_id=form.id, mode=mode,
-                              exam_code=exam,
+                              exam_code=exam, flow=flow,
                               status="in_progress", restarted_from_id=restarted_from)
         self.db.add(attempt)
         self.db.flush()
@@ -101,6 +109,8 @@ class ExamService:
     @staticmethod
     def _flow(attempt: ExamAttempt | str) -> tuple[list[str], str | None]:
         """(sections in order, the section after which there is a break, if any)."""
+        if not isinstance(attempt, str) and attempt.flow and attempt.flow.get("order"):
+            return list(attempt.flow["order"]), None  # GMAT: chosen order, optional break
         code = attempt if isinstance(attempt, str) else attempt.exam_code
         spec = forms.structure(code)
         sections = [s["section"] for s in spec["sections"] if forms._modules_of(s)]
@@ -178,9 +188,76 @@ class ExamService:
             timing_profile_version=TIMING_PROFILE_VERSION)
         self.db.add(module)
         self.db.flush()
+        if attempt.flow is not None:  # question-adaptive section: serve the first question
+            questions = self.db.scalar(select(FormRouting.inputs).where(
+                FormRouting.form_id == attempt.form_id, FormRouting.section == section))
+            module.routing_policy_version = gmat_flow.GMAT_ROUTING_VERSION
+            module.routing_inputs = adaptive.start_state(
+                self._pool(module), int((questions or {}).get("questions", 0)))
+            self.db.flush()
         return module
 
+    # ---- question-adaptive sections (GMAT) -----------------------------------------------
+    @staticmethod
+    def _state(module: ModuleAttempt) -> dict[str, Any] | None:
+        inputs = module.routing_inputs
+        return inputs if inputs and "served" in inputs else None
+
+    def _pool(self, module: ModuleAttempt) -> list[adaptive.PoolItem]:
+        return [adaptive.PoolItem(i.position, qv.difficulty, qv.question.domain)
+                for i, qv in self._items(module)]
+
+    def _served_items(self, module: ModuleAttempt) -> list[tuple[FormItem, QuestionVersion]]:
+        """Items the student met, in the order served (all items for staged exams)."""
+        items = self._items(module)
+        state = self._state(module)
+        if state is None:
+            return items
+        by_pos = {i.position: (i, v) for i, v in items}
+        return [by_pos[p] for p in state["served"] if p in by_pos]
+
+    def _unreached(self, module: ModuleAttempt) -> int:
+        state = self._state(module)
+        return max(0, state["questions"] - len(state["served"])) if state else 0
+
+    def _answers(self, module: ModuleAttempt) -> dict[int, str | None]:
+        responses = {r.question_version_id: r for r in self.db.scalars(select(Response).where(
+            Response.module_attempt_id == module.id))}
+        return {i.position: (responses[v.id].answer if v.id in responses else None)
+                for i, v in self._served_items(module)}
+
+    def next_question(self, user: User, attempt_id: UUID, section: str, module_no: int,
+                      after: int) -> dict[str, Any]:
+        """GMAT: the current question is answered; serve the next one (or open the review).
+
+        `after` is the position the student just answered, so a repeated request does nothing
+        (idempotent): once the server has moved on, `after` is no longer the current question.
+        """
+        attempt = self.owned_attempt(user, attempt_id)
+        self.settle(attempt)
+        module = self._open(attempt) if attempt.status == "in_progress" else None
+        if module is None or (module.section, module.module_no) != (section, module_no):
+            return self._view(attempt)
+        state = self._state(module)
+        if state is None:
+            raise Conflict("not_adaptive")
+        if adaptive.current(state) != after:
+            return self._view(attempt)
+        answers = self._answers(module)
+        if not answers.get(after):
+            raise Conflict("answer_required")
+        qv = next(v for i, v in self._items(module) if i.position == after)
+        ok = self._is_correct(qv, answers[after] or "")
+        module.routing_inputs = adaptive.advance(state, self._pool(module), ok, answers)
+        self.db.flush()
+        return self._view(attempt)
+
     def _begin_next_section(self, attempt: ExamAttempt, at: datetime) -> None:
+        if attempt.flow is not None and attempt.status == "break" and attempt.break_deadline_at:
+            began = attempt.break_deadline_at - BREAK
+            finished = len({m.section for m in self._modules(attempt)})
+            skipped = at - began < SKIP_BREAK_WITHIN and finished == 1
+            attempt.flow = {**attempt.flow, "break_used": not skipped}
         sections, _ = self._flow(attempt)
         done = {m.section for m in self._modules(attempt)}
         upcoming = next(sec for sec in sections if sec not in done)
@@ -209,8 +286,8 @@ class ExamService:
         """Mark every saved answer of a module; returns (scored correct, scored total)."""
         responses = {r.question_version_id: r for r in self.db.scalars(select(Response).where(
             Response.module_attempt_id == module.id))}
-        correct = total = 0
-        for item, qv in self._items(module):
+        correct, total = 0, self._unreached(module)  # unreached GMAT questions count as wrong
+        for item, qv in self._served_items(module):
             resp = responses.get(qv.id)
             ok = False
             if resp is not None:
@@ -236,7 +313,7 @@ class ExamService:
         if reason in ("interrupted", "abandoned"):
             return  # never marked, routed or scored
         raw, scored = self._mark(module)
-        if module.module_no == 1:
+        if module.module_no == 1 and self._state(module) is None:
             cut = self.db.scalar(select(FormRouting.cut_raw).where(
                 FormRouting.form_id == attempt.form_id, FormRouting.section == module.section,
                 FormRouting.routing_policy_version == self._policy(attempt, module.section)))
@@ -249,6 +326,9 @@ class ExamService:
             self._open_module(attempt, self._profile(attempt), module.section, 2, variant, at)
         else:
             sections, break_after = self._flow(attempt)
+            if attempt.flow is not None and not attempt.flow.get("break_used") \
+                    and module.section in sections[:2]:
+                break_after = module.section  # GMAT: optional break after section 1 or 2
             if module.section != sections[-1]:
                 if module.section == break_after:
                     attempt.status, attempt.break_deadline_at = "break", at + BREAK
@@ -264,10 +344,10 @@ class ExamService:
         for module in self._modules(attempt):
             sec = counts["sections"].setdefault(
                 module.section, {"correct": 0, "scored": 0, "modules": {}})
-            correct = scored = 0
+            correct, scored = 0, self._unreached(module)
             responses = {r.question_version_id: r for r in self.db.scalars(select(Response).where(
                 Response.module_attempt_id == module.id))}
-            for item, qv in self._items(module):
+            for item, qv in self._served_items(module):
                 if item.is_pretest:
                     continue
                 ok = bool(responses.get(qv.id) and responses[qv.id].is_correct)
@@ -281,6 +361,8 @@ class ExamService:
             sec["modules"][str(module.module_no)] = {
                 "correct": correct, "scored": scored, "close_reason": module.close_reason,
                 "route": (module.routing_inputs or {}).get("variant")}
+            if self._state(module) is not None:
+                sec["modules"][str(module.module_no)]["unreached"] = self._unreached(module)
             sec["correct"] += correct
             sec["scored"] += scored
         # No score estimate yet: it needs the approved item parameter set (see BUILD_PLAN 3A).
@@ -313,10 +395,17 @@ class ExamService:
             # What the student may use; the app only shows it. The built-in calculator is free.
             "features": {"desmos": entitlements.has_desmos(
                 self.settings, attempt.student_profile_id, self.db)},
+            "exam": attempt.exam_code,
         }
+        if attempt.flow is not None:
+            done = [m.section for m in self._modules(attempt) if m.closed_at is not None]
+            out["section_order"] = attempt.flow["order"]
+            out["sections_done"] = done
         if attempt.status == "break" and attempt.break_deadline_at:
             out["break_deadline_at"] = attempt.break_deadline_at.isoformat()
-            out["can_end_break_early"] = attempt.mode == "practice"
+            out["can_end_break_early"] = attempt.mode == "practice" or attempt.flow is not None
+            if attempt.flow is not None:
+                out["break_optional"] = True
         if attempt.status == "abandoned":
             out["answered"] = self._answered(attempt)
         module = self._open(attempt) if attempt.status == "in_progress" else None
@@ -350,16 +439,24 @@ class ExamService:
         responses = {r.question_version_id: r for r in self.db.scalars(select(Response).where(
             Response.module_attempt_id == module.id))}
         questions = []
-        for item, qv in self._items(module):
+        for number, (item, qv) in enumerate(self._served_items(module), start=1):
             r = responses.get(qv.id)
             questions.append({
-                "position": item.position, "question": qb.public_view(qv),
+                "position": item.position, "number": number, "question": qb.public_view(qv),
                 "answer": r.answer if r else None, "flagged": bool(r and r.flagged),
                 "eliminated": (r.eliminated if r else None) or [],
                 "revision": r.revision if r else 0})
-        return {"section": module.section, "module_no": module.module_no,
-                "started_at": module.started_at.isoformat(),
-                "deadline_at": module.deadline_at.isoformat(), "questions": questions}
+        out = {"section": module.section, "module_no": module.module_no,
+               "started_at": module.started_at.isoformat(),
+               "deadline_at": module.deadline_at.isoformat(), "questions": questions}
+        state = self._state(module)
+        if state is not None:  # never the bands: they would reveal right and wrong answers
+            out["adaptive"] = {
+                "phase": state["phase"], "total": state["questions"],
+                "served": len(state["served"]), "current": adaptive.current(state),
+                "edits_left": gmat_flow.MAX_EDITS - state["edits_used"],
+                "policy": state["policy"]}
+        return out
 
     def save(self, user: User, attempt_id: UUID, section: str, module_no: int, position: int,
              answer: str | None, revision: int, flagged: bool, eliminated: list[str],
@@ -379,6 +476,22 @@ class ExamService:
         if module.closed_at is not None or attempt.status not in LIVE:
             self._event(module, qv, revision, clean, False, "module_closed")
             raise Conflict("module_closed")
+        state = self._state(module)
+        if state is not None:
+            if position not in state["served"]:
+                raise NotFound  # not served yet: the student cannot see it
+            before = self._answers(module).get(position)
+            if clean != before:
+                if state["phase"] == adaptive.ANSWERING and position != adaptive.current(state):
+                    self._event(module, qv, revision, clean, False, "locked")
+                    return {"accepted": False, "reason": "locked", "revision": revision}
+                if state["phase"] == adaptive.REVIEW:
+                    ok, why, new_state = adaptive.edit(state, self._answers(module), position,
+                                                       clean)
+                    if not ok:
+                        self._event(module, qv, revision, clean, False, why)
+                        return {"accepted": False, "reason": why, "revision": revision}
+                    module.routing_inputs = new_state
         row = self.db.scalar(select(Response).where(
             Response.module_attempt_id == module.id, Response.question_version_id == qv.id))
         now = self.now()
@@ -431,8 +544,8 @@ class ExamService:
         self.settle(attempt)
         if attempt.status == "break":
             over = attempt.break_deadline_at is not None and self.now() >= attempt.break_deadline_at
-            if attempt.mode == "mock" and not over:
-                raise Conflict("break_not_over")
+            if attempt.mode == "mock" and not over and attempt.flow is None:
+                raise Conflict("break_not_over")  # the GMAT break is optional: skip any time
             self._begin_next_section(attempt, self.now())
         return self._view(attempt)
 
@@ -450,8 +563,9 @@ class ExamService:
             self._close(old, module, "interrupted", self.now())
         old.status, old.counts_in_reports = "interrupted", False
         self.db.flush()
+        order = list(old.flow["order"]) if old.flow else None
         return self.start(user, old.student_profile_id, old.mode, restarted_from=old.id,
-                          exam=old.exam_code)
+                          exam=old.exam_code, section_order=order)
 
     def abandon(self, user: User, attempt_id: UUID) -> dict[str, Any]:
         """The student leaves for good: answers so far are kept, nothing is scored or counted.
@@ -484,11 +598,13 @@ class ExamService:
         for module in self._modules(attempt):
             responses = {r.question_version_id: r for r in self.db.scalars(select(Response).where(
                 Response.module_attempt_id == module.id))}
-            for item, qv in self._items(module):
+            adaptive_section = self._state(module) is not None
+            for number, (item, qv) in enumerate(self._served_items(module), start=1):
                 r = responses.get(qv.id)
                 review.append({
                     "section": module.section, "module_no": module.module_no,
                     "position": item.position, "counted": not item.is_pretest,
+                    **({"number": number} if adaptive_section else {}),
                     "your_answer": r.answer if r else None,
                     "correct": bool(r and r.is_correct),
                     "question": qb.public_view(qv), "feedback": qb.feedback_view(qv)})

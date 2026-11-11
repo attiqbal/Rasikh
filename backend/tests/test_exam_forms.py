@@ -55,7 +55,10 @@ def test_gre_form_has_the_real_part_sizes_and_only_gre_questions(session: Sessio
                    .filter(FormItem.form_module_id.in_([m.id for m in mods])))
 
 
-def test_gmat_forms_wait_for_question_level_routing(session: Session) -> None:
+def test_other_question_level_exams_are_not_assembled(
+        session: Session, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Only GMAT has a question-level runner; another such exam must not get a staged form."""
+    monkeypatch.setattr(forms, "is_question_adaptive", lambda exam: exam == "gre")
     with pytest.raises(forms.UnsupportedFormat):
-        forms.assemble_form(session, Settings(), "gmat-test-1", random.Random(1), exam="gmat")  # noqa: S311
+        forms.assemble_form(session, Settings(), "gre-q-1", random.Random(1), exam="gre")  # noqa: S311
 

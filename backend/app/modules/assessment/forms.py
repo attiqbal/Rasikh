@@ -3,11 +3,14 @@
 A form has, per section, a Module 1 (broad mix) and an easier and a harder Module 2. Question
 counts and minutes come from `content/sat/blueprint/test_structure.json` (spec cb-2026-10-30).
 Two unscored pretest slots per module are marked at random after the third question (the real
-placement is not public). A form is `fully_reviewed` only when every item is approved or
-published; until then its results are never turned into score estimates.
+placement is not public). A question-adaptive exam (GMAT) gets one module per section holding a
+pool of questions across the bands; the exam engine serves them one at a time (`adaptive.py`).
+A form is `fully_reviewed` only when every item is approved or published; until then its
+results are never turned into score estimates.
 """
 
 import json
+import math
 import random
 from typing import Any
 
@@ -18,11 +21,15 @@ from app.modules.assessment.models import ExamForm, FormItem, FormModule, FormRo
 from app.modules.curriculum import exams
 from app.modules.question_bank import service as qb
 from app.modules.question_bank.models import QuestionVersion
-from app.modules.scoring import routing
+from app.modules.scoring import gmat_flow, routing
 
 STRUCTURE = exams.content_dir("sat") / "blueprint/test_structure.json"
 # Share of easy / medium / hard questions in each kind of module.
 MIX = {"standard": (0.30, 0.40, 0.30), "easier": (0.55, 0.45, 0.0), "harder": (0.0, 0.45, 0.55)}
+# Question-adaptive pool per section, as a share of the section's question count per band. A run
+# of right answers climbs to band 7 within four questions, so the hard share is the largest that
+# the bank can feed; when a band runs out the engine serves the nearest band (adaptive.py).
+POOL_SHARE = {"easy": 0.4, "medium": 0.6, "hard": 0.5}
 
 
 class NotEnoughQuestions(Exception):
@@ -30,7 +37,7 @@ class NotEnoughQuestions(Exception):
 
 
 class UnsupportedFormat(Exception):
-    """The exam's adaptivity is not built yet (GMAT question-level routing)."""
+    """The exam's adaptivity is not supported by the form builder."""
 
 
 def structure(exam: str = exams.DEFAULT_EXAM) -> dict[str, Any]:
@@ -45,6 +52,8 @@ def _modules_of(sec: dict[str, Any]) -> list[tuple[int, int, int]]:
     if "questions_per_module" in sec:
         n, secs = sec["questions_per_module"], sec["minutes_per_module"] * 60
         return [(1, n, secs), (2, n, secs)]
+    if "questions" in sec and "minutes" in sec:  # one timed section (GMAT)
+        return [(1, sec["questions"], sec["minutes"] * 60)]
     return []  # a section with no questions, such as GRE Analytical Writing
 
 
@@ -56,13 +65,25 @@ def _split(total: int, shares: tuple[float, float, float]) -> dict[str, int]:
     return {"easy": easy, "medium": medium, "hard": hard}
 
 
+def is_question_adaptive(exam: str) -> bool:
+    return bool(structure(exam).get("adaptive", {}).get("type") == "question_level")
+
+
+def pool_sizes(questions: int) -> dict[str, int]:
+    return {b: math.ceil(questions * share) for b, share in POOL_SHARE.items()}
+
+
 def assemble_form(db: Session, settings: Settings, key: str, rng: random.Random,
                   exclude_questions: set[str] | None = None,
                   exam: str = exams.DEFAULT_EXAM) -> ExamForm:
-    """A form for `exam`: Module (or part) 1 and an easier and a harder part 2 per section."""
+    """A form for `exam`: Module (or part) 1 and an easier and a harder part 2 per section, or
+    one adaptive pool per section for a question-adaptive exam."""
     spec = structure(exam)
-    if spec.get("adaptive", {}).get("type") == "question_level":
-        raise UnsupportedFormat(exam)
+    adaptive = is_question_adaptive(exam)
+    if adaptive and exam != "gmat":
+        raise UnsupportedFormat(exam)  # only the GMAT policy (gmat-route-v1) exists
+    if adaptive:
+        return _assemble_pool_form(db, settings, key, rng, spec, set(exclude_questions or ()))
     taken = set(exclude_questions or ())
     plan: list[tuple[str, int, str, list[QuestionVersion], int]] = []
     for sec in spec["sections"]:
@@ -96,5 +117,40 @@ def assemble_form(db: Session, settings: Settings, key: str, rng: random.Random,
                 form_id=form.id, section=section, routing_policy_version=policy,
                 cut_raw=routing.cut_for(scored),
                 inputs={"scored_items": scored, "fraction": routing.CUT_FRACTION}))
+    db.flush()
+    return form
+
+
+def _assemble_pool_form(db: Session, settings: Settings, key: str, rng: random.Random,
+                        spec: dict[str, Any], taken: set[str]) -> ExamForm:
+    """GMAT: per section one module whose items are a pool across bands. Positions are a
+    shuffled order, which the engine uses to break ties deterministically."""
+    exam = "gmat"
+    plan: list[tuple[str, list[QuestionVersion], int, int]] = []
+    for sec in spec["sections"]:
+        for _no, count, seconds in _modules_of(sec):
+            wanted = pool_sizes(count)
+            versions = qb.pick_for_form(db, settings, sec["section"], wanted, taken, rng,
+                                        exam=exam, balance_domains=True)
+            if len(versions) < count:
+                raise NotEnoughQuestions(f"{sec['section']} pool")
+            plan.append((sec["section"], versions, seconds, count))
+    form = ExamForm(key=key, exam_code=exam, spec_version=spec["spec_version"], status="draft",
+                    fully_reviewed=all(not qb.is_unreviewed(v) for p in plan for v in p[1]))
+    db.add(form)
+    db.flush()
+    for section, versions, seconds, count in plan:
+        module = FormModule(form_id=form.id, section=section, module_no=1, variant="standard",
+                            allowed_seconds=seconds)
+        db.add(module)
+        db.flush()
+        for pos, qv in enumerate(versions, start=1):
+            db.add(FormItem(form_module_id=module.id, position=pos, question_version_id=qv.id,
+                            is_pretest=False))
+        db.add(FormRouting(
+            form_id=form.id, section=section,
+            routing_policy_version=gmat_flow.GMAT_ROUTING_VERSION, cut_raw=0,
+            inputs={"questions": count, "pool": len(versions),
+                    "start_band": gmat_flow.START_BAND, "pool_share": POOL_SHARE}))
     db.flush()
     return form

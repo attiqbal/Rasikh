@@ -2,6 +2,7 @@
 
 import random
 import re
+from collections import Counter
 from dataclasses import dataclass
 from typing import Any
 from uuid import UUID
@@ -83,8 +84,11 @@ def count_by_skill(db: Session, settings: Settings, exam: str = "sat") -> dict[s
 
 def pick_for_form(db: Session, settings: Settings, section: str, bands: dict[str, int],
                   taken: set[str], rng: random.Random,
-                  exam: str = "sat") -> list[QuestionVersion]:
+                  exam: str = "sat", balance_domains: bool = False) -> list[QuestionVersion]:
     """Questions for one exam module: `bands` maps "easy"/"medium"/"hard" to how many are wanted.
+
+    With `balance_domains` (GMAT pools) the domain with the fewest questions chosen so far goes
+    first, so small domains (e.g. Table Analysis next to Data Sufficiency) get an equal share.
 
     Easy is difficulty 1-3, medium 4-5, hard 6-7. Within a band the domain with most questions
     left goes first, so every domain is represented, and near-clones are skipped. `taken` holds
@@ -108,10 +112,15 @@ def pick_for_form(db: Session, settings: Settings, section: str, bands: dict[str
             rng.shuffle(items)
     chosen: list[QuestionVersion] = []
     signatures: set[str] = set()
+    used: Counter[str] = Counter()
 
     def take(band: str) -> bool:
         domains = pool[band]
-        for domain in sorted(domains, key=lambda d: (-len(domains[d]), rng.random())):
+        def order_key(d: str) -> tuple[int, int, float]:
+            share = used[d] if balance_domains else 0
+            return share, -len(domains[d]), rng.random()
+
+        for domain in sorted(domains, key=order_key):
             while domains[domain]:
                 qv = domains[domain].pop()
                 sig = _signature(qv)
@@ -119,6 +128,7 @@ def pick_for_form(db: Session, settings: Settings, section: str, bands: dict[str
                     signatures.add(sig)
                     taken.add(qv.question_id)
                     chosen.append(qv)
+                    used[domain] += 1
                     return True
         return False
 

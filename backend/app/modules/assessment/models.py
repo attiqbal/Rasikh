@@ -125,6 +125,8 @@ class ExamAttempt(Base):
     counts_in_reports: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")
     created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
     submitted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # GMAT: {"order": [sections], "break_used": bool}. None for exams with a fixed flow.
+    flow: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
 
 
 class ModuleAttempt(Base):
