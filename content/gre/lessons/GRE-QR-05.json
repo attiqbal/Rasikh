@@ -1,0 +1,86 @@
+{
+  "lesson_id": "LESSON-GRE-QR-05",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "GRE-QR-05",
+  "title": "Geometry: triangles, circles and angles",
+  "summary": "Draw and label your own figure, find the hidden right triangle, and match the formula to what is asked.",
+  "minutes": 11,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Your own sketch beats the given figure",
+      "body": "GRE figures are not necessarily drawn to scale unless the question says so. Trust the labels and the stated facts (right-angle marks, parallel lines, equal lengths), not how the picture looks.\n\nRedraw the figure on scratch paper, label every length and angle you know, and write the formula for the thing asked before you compute. Most multi-step geometry problems hide a right triangle: a diagonal, a height, or a radius drawn to a corner."
+    },
+    {
+      "type": "text",
+      "title": "Facts worth knowing cold",
+      "body": "Pythagorean triples: 3-4-5, 5-12-13, 8-15-17, and their multiples such as 6-8-10.\n45-45-90 triangle: sides in the ratio 1 : 1 : √2.\n30-60-90 triangle: sides in the ratio 1 : √3 : 2, with the shortest side opposite 30°.\nCircle: circumference 2πr, area πr². A sector with central angle θ is θ/360 of the whole circle.\nAngles in a triangle add to 180°; in an n-sided polygon, (n - 2) × 180°."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a rectangle inside a circle",
+      "problem": "A 6 by 8 rectangle has all four corners on a circle. What is the area of the circle?",
+      "steps": [
+        "Draw a diagonal of the rectangle. Its corners are on the circle and it passes through the center, so the diagonal is a diameter.",
+        "The diagonal splits the rectangle into right triangles with legs 6 and 8, so the diagonal is 10 (a 6-8-10 triple).",
+        "The diameter is 10, so the radius is 5.",
+        "Area = π × 5² = 25π. Using 10 as the radius would give 100π, a listed trap."
+      ],
+      "answer": "25π"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "A practice question on this skill."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: an equilateral triangle",
+      "problem": "An equilateral triangle has side 6. What is its area?",
+      "steps": [
+        "Drop a height from the top vertex. It cuts the base in half and makes two 30-60-90 triangles.",
+        "Each half has hypotenuse 6 and short side 3, so the height is 3√3 (the √3 side).",
+        "Area = ½ × base × height = ½ × 6 × 3√3 = 9√3.",
+        "Shortcut for later: equilateral area = (√3 / 4) × side²."
+      ],
+      "answer": "9√3"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a sector",
+      "problem": "A circle has radius 10. A sector has a central angle of 72°. Find the arc length and the sector area.",
+      "steps": [
+        "72° is 72/360 = 1/5 of the full circle.",
+        "Full circumference = 2π × 10 = 20π, so the arc is 20π / 5 = 4π.",
+        "Full area = π × 10² = 100π, so the sector is 100π / 5 = 20π.",
+        "Arc length is a length (uses circumference); sector area is an area (uses πr²)."
+      ],
+      "answer": "arc 4π, area 20π"
+    },
+    {
+      "type": "text",
+      "title": "Traps",
+      "body": "Area for perimeter: read the last line of the question again before choosing. Write \"area\" or \"perimeter\" at the top of your scratch work.\n\nAssuming the figure is to scale: an angle that looks like 90° or two sides that look equal prove nothing unless marked or stated.\n\nDiameter as radius: if the question gives a diameter (or a diagonal that acts as one), halve it before squaring.\n\nScaling: if every length is multiplied by k, the area is multiplied by k², not k."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Do not trust the picture; trust the labels and the stated facts.",
+        "Look for a hidden right triangle and the common triples.",
+        "45-45-90 is 1 : 1 : √2; 30-60-90 is 1 : √3 : 2.",
+        "A sector is (angle/360) of the circle's circumference or area.",
+        "Halve a diameter before using πr²; scale lengths by k and areas by k²."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on geometry."
+    }
+  ]
+}

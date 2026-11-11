@@ -1,0 +1,86 @@
+{
+  "lesson_id": "LESSON-GRE-QR-03",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "GRE-QR-03",
+  "title": "Equations, inequalities and absolute value",
+  "summary": "Solve linear equations cleanly, flip an inequality only when you must, and always split an absolute value into two cases.",
+  "minutes": 10,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "One rule for equations, one extra rule for inequalities",
+      "body": "A linear equation is solved by doing the same operation to both sides until the variable stands alone. An inequality works the same way with one extra rule: when you multiply or divide both sides by a negative number, the inequality sign reverses.\n\nAdding or subtracting never flips the sign, even when the number is negative. And never divide both sides by a variable unless you know its sign, and that it is not zero."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: an inequality with a negative coefficient",
+      "problem": "Solve -3x + 4 > 19.",
+      "steps": [
+        "Subtract 4 from both sides: -3x > 15.",
+        "Divide both sides by -3. Because -3 is negative, the sign flips: x < -5.",
+        "Check with a value that should work, x = -6: -3(-6) + 4 = 22, and 22 > 19. True.",
+        "Check with one that should fail, x = 0: 4 > 19 is false. Good."
+      ],
+      "answer": "x < -5"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "A practice question on this skill."
+    },
+    {
+      "type": "text",
+      "title": "Absolute value means two cases",
+      "body": "|A| = k (with k > 0) means A = k or A = -k. Write both equations and solve each. If k is negative there is no solution, because a distance is never negative.\n\nFor inequalities, |A| < k means -k < A < k (a band around zero), while |A| > k means A > k or A < -k (two outer pieces). A useful picture: |x - 3| is the distance from x to 3 on the number line."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: an absolute value equation",
+      "problem": "Find every value of x with |2x - 5| = 9.",
+      "steps": [
+        "Case 1: 2x - 5 = 9, so 2x = 14 and x = 7.",
+        "Case 2: 2x - 5 = -9, so 2x = -4 and x = -2.",
+        "Check both: |14 - 5| = 9 and |-4 - 5| = 9. Both work.",
+        "On a select-all question, choosing only 7 loses the point."
+      ],
+      "answer": "x = 7 or x = -2"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: counting integers in an absolute value band",
+      "problem": "How many integers x satisfy |x - 3| < 5?",
+      "steps": [
+        "Rewrite as a band: -5 < x - 3 < 5.",
+        "Add 3 to all three parts: -2 < x < 8.",
+        "The inequalities are strict, so -2 and 8 are excluded. The integers are -1, 0, 1, ..., 7.",
+        "Count: from -1 to 7 inclusive is 7 - (-1) + 1 = 9."
+      ],
+      "answer": "9"
+    },
+    {
+      "type": "text",
+      "title": "Traps",
+      "body": "Dropping the negative case: |A| = k almost always has two solutions. Write both cases before you do any arithmetic.\n\nFlipping wrongly: the sign flips only when you multiply or divide by a negative. Subtracting 7 from both sides, or dividing by a positive 3, leaves it alone.\n\nDividing by zero or by an unknown: from x² = 5x you cannot divide by x and conclude x = 5, because x = 0 also works. Move everything to one side and factor instead: x(x - 5) = 0.\n\nEndpoints: check whether the inequality is strict (<) or inclusive (≤) before counting integers."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Do the same operation to both sides; check by substituting your answer.",
+        "Multiply or divide by a negative and the inequality sign flips; nothing else flips it.",
+        "|A| = k gives A = k or A = -k; |A| < k is a band, |A| > k is two outer pieces.",
+        "Never divide by a variable whose value could be zero; factor instead.",
+        "Count integers with last - first + 1, after removing excluded endpoints."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on equations and inequalities."
+    }
+  ]
+}

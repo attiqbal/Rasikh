@@ -1,0 +1,33 @@
+{
+ "rule": "A source is usable only when its licence text, publisher and provenance are recorded here and permit commercial reuse.",
+ "sources": [
+  {
+   "id": "cfai-official",
+   "source": "CFA Institute public Level I pages",
+   "url": "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam",
+   "status": "reference_only",
+   "detail": "Exam format and topic weights paraphrased. No curriculum text, no LOS text, no logo, no endorsement claim."
+  },
+  {
+   "id": "cfai-curriculum",
+   "source": "CFA Program curriculum, Learning Ecosystem practice questions and mock exams",
+   "url": "https://www.cfainstitute.org/programs/cfa-program",
+   "status": "prohibited",
+   "detail": "Copyrighted. Never copy, closely paraphrase or store. LOS text may only be used by CFA Institute Prep Providers."
+  },
+  {
+   "id": "third-party-cfa",
+   "source": "Commercial CFA prep notes and question banks",
+   "url": "https://www.cfainstitute.org/programs/cfa/prep-providers",
+   "status": "prohibited",
+   "detail": "Copyrighted. Not used."
+  },
+  {
+   "id": "gips-standards",
+   "source": "GIPS standards text",
+   "url": "https://www.gipsstandards.org/",
+   "status": "reference_only",
+   "detail": "Facts about scope and compliance claims paraphrased only."
+  }
+ ]
+}

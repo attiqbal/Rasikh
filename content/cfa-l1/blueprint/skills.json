@@ -1,0 +1,738 @@
+{
+ "spec_version": "cfai-2026-11-11",
+ "status": "draft",
+ "note": "Examutor's own skill map for CFA Level I, grouped under CFA Institute's published topic areas. Skill names and descriptions are Examutor's words, not Learning Outcome Statements (non-approved providers may not use LOS text).",
+ "skills": [
+  {
+   "skill_id": "CFA1-ETH-01",
+   "section": "session_1",
+   "domain": "Ethical and Professional Standards",
+   "name": "Code of Ethics and Standards of Professional Conduct",
+   "description": "Apply the Code and the seven Standards to short case facts: what the member must, may and must not do.",
+   "prerequisites": [],
+   "question_format": "multiple_choice_3",
+   "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; CFA Institute publishes no difficulty bands.",
+   "authoring": {
+    "item_shape": "A short vignette or direct question with three options (A, B, C); calculations solvable on a BA II Plus or HP 12C.",
+    "common_distractor_patterns": [
+     "action that is common practice but still violates a Standard",
+     "over-reaction: a stricter step than the Standard requires",
+     "confusing disclosure with prohibition"
+    ],
+    "difficulty_levers": [
+     "number of steps",
+     "which formula variant applies",
+     "subtle case facts"
+    ]
+   },
+   "sources": [
+    "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam"
+   ],
+   "spec_version": "cfai-2026-11-11"
+  },
+  {
+   "skill_id": "CFA1-ETH-02",
+   "section": "session_1",
+   "domain": "Ethical and Professional Standards",
+   "name": "Ethical decision-making and the profession",
+   "description": "Use an ethical decision framework; know the role of professional bodies and trust in the industry.",
+   "prerequisites": [],
+   "question_format": "multiple_choice_3",
+   "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; CFA Institute publishes no difficulty bands.",
+   "authoring": {
+    "item_shape": "A short vignette or direct question with three options (A, B, C); calculations solvable on a BA II Plus or HP 12C.",
+    "common_distractor_patterns": [
+     "confusing legal with ethical",
+     "ignoring stakeholders other than the client"
+    ],
+    "difficulty_levers": [
+     "number of steps",
+     "which formula variant applies",
+     "subtle case facts"
+    ]
+   },
+   "sources": [
+    "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam"
+   ],
+   "spec_version": "cfai-2026-11-11"
+  },
+  {
+   "skill_id": "CFA1-ETH-03",
+   "section": "session_1",
+   "domain": "Ethical and Professional Standards",
+   "name": "Introduction to the Global Investment Performance Standards",
+   "description": "Purpose, scope and who can claim compliance with GIPS.",
+   "prerequisites": [],
+   "question_format": "multiple_choice_3",
+   "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; CFA Institute publishes no difficulty bands.",
+   "authoring": {
+    "item_shape": "A short vignette or direct question with three options (A, B, C); calculations solvable on a BA II Plus or HP 12C.",
+    "common_distractor_patterns": [
+     "firm vs individual claims",
+     "partial compliance claims"
+    ],
+    "difficulty_levers": [
+     "number of steps",
+     "which formula variant applies",
+     "subtle case facts"
+    ]
+   },
+   "sources": [
+    "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam"
+   ],
+   "spec_version": "cfai-2026-11-11"
+  },
+  {
+   "skill_id": "CFA1-QM-01",
+   "section": "session_1",
+   "domain": "Quantitative Methods",
+   "name": "Time value of money and rates of return",
+   "description": "Holding-period, money- and time-weighted returns, compounding, annuities, present and future values.",
+   "prerequisites": [],
+   "question_format": "multiple_choice_3",
+   "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; CFA Institute publishes no difficulty bands.",
+   "authoring": {
+    "item_shape": "A short vignette or direct question with three options (A, B, C); calculations solvable on a BA II Plus or HP 12C.",
+    "common_distractor_patterns": [
+     "annuity due vs ordinary annuity",
+     "money-weighted vs time-weighted",
+     "periodic vs annual rate"
+    ],
+    "difficulty_levers": [
+     "number of steps",
+     "which formula variant applies",
+     "subtle case facts"
+    ]
+   },
+   "sources": [
+    "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam"
+   ],
+   "spec_version": "cfai-2026-11-11"
+  },
+  {
+   "skill_id": "CFA1-QM-02",
+   "section": "session_1",
+   "domain": "Quantitative Methods",
+   "name": "Statistics and probability",
+   "description": "Central tendency, dispersion, skew and kurtosis, probability rules, expected value, Bayes, portfolio variance.",
+   "prerequisites": [],
+   "question_format": "multiple_choice_3",
+   "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; CFA Institute publishes no difficulty bands.",
+   "authoring": {
+    "item_shape": "A short vignette or direct question with three options (A, B, C); calculations solvable on a BA II Plus or HP 12C.",
+    "common_distractor_patterns": [
+     "population vs sample variance",
+     "adding standard deviations",
+     "ignoring correlation"
+    ],
+    "difficulty_levers": [
+     "number of steps",
+     "which formula variant applies",
+     "subtle case facts"
+    ]
+   },
+   "sources": [
+    "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam"
+   ],
+   "spec_version": "cfai-2026-11-11"
+  },
+  {
+   "skill_id": "CFA1-QM-03",
+   "section": "session_1",
+   "domain": "Quantitative Methods",
+   "name": "Distributions, sampling and hypothesis testing",
+   "description": "Normal and lognormal, simulation, central limit theorem, confidence intervals, tests and errors.",
+   "prerequisites": [],
+   "question_format": "multiple_choice_3",
+   "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; CFA Institute publishes no difficulty bands.",
+   "authoring": {
+    "item_shape": "A short vignette or direct question with three options (A, B, C); calculations solvable on a BA II Plus or HP 12C.",
+    "common_distractor_patterns": [
+     "type I vs type II",
+     "one- vs two-tailed critical values",
+     "standard deviation vs standard error"
+    ],
+    "difficulty_levers": [
+     "number of steps",
+     "which formula variant applies",
+     "subtle case facts"
+    ]
+   },
+   "sources": [
+    "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam"
+   ],
+   "spec_version": "cfai-2026-11-11"
+  },
+  {
+   "skill_id": "CFA1-QM-04",
+   "section": "session_1",
+   "domain": "Quantitative Methods",
+   "name": "Regression and data science basics",
+   "description": "Simple linear regression, ANOVA, R-squared, and introductions to machine learning, big data and AI tools (2027 curriculum expands this area).",
+   "prerequisites": [],
+   "question_format": "multiple_choice_3",
+   "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; CFA Institute publishes no difficulty bands.",
+   "authoring": {
+    "item_shape": "A short vignette or direct question with three options (A, B, C); calculations solvable on a BA II Plus or HP 12C.",
+    "common_distractor_patterns": [
+     "correlation as causation",
+     "R-squared as slope",
+     "overfitting"
+    ],
+    "difficulty_levers": [
+     "number of steps",
+     "which formula variant applies",
+     "subtle case facts"
+    ]
+   },
+   "sources": [
+    "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam"
+   ],
+   "spec_version": "cfai-2026-11-11"
+  },
+  {
+   "skill_id": "CFA1-ECON-01",
+   "section": "session_1",
+   "domain": "Economics",
+   "name": "Microeconomics: firms and markets",
+   "description": "Supply and demand, elasticity, cost curves, market structures and breakeven/shutdown points.",
+   "prerequisites": [],
+   "question_format": "multiple_choice_3",
+   "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; CFA Institute publishes no difficulty bands.",
+   "authoring": {
+    "item_shape": "A short vignette or direct question with three options (A, B, C); calculations solvable on a BA II Plus or HP 12C.",
+    "common_distractor_patterns": [
+     "average vs marginal cost",
+     "short-run vs long-run shutdown"
+    ],
+    "difficulty_levers": [
+     "number of steps",
+     "which formula variant applies",
+     "subtle case facts"
+    ]
+   },
+   "sources": [
+    "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam"
+   ],
+   "spec_version": "cfai-2026-11-11"
+  },
+  {
+   "skill_id": "CFA1-ECON-02",
+   "section": "session_1",
+   "domain": "Economics",
+   "name": "Macroeconomics and policy",
+   "description": "Business cycles, fiscal and monetary policy, inflation, policy tools and their limits.",
+   "prerequisites": [],
+   "question_format": "multiple_choice_3",
+   "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; CFA Institute publishes no difficulty bands.",
+   "authoring": {
+    "item_shape": "A short vignette or direct question with three options (A, B, C); calculations solvable on a BA II Plus or HP 12C.",
+    "common_distractor_patterns": [
+     "nominal vs real",
+     "direction of policy effect"
+    ],
+    "difficulty_levers": [
+     "number of steps",
+     "which formula variant applies",
+     "subtle case facts"
+    ]
+   },
+   "sources": [
+    "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam"
+   ],
+   "spec_version": "cfai-2026-11-11"
+  },
+  {
+   "skill_id": "CFA1-ECON-03",
+   "section": "session_1",
+   "domain": "Economics",
+   "name": "International trade and currency exchange",
+   "description": "Trade, capital flows, exchange-rate regimes, spot and forward rates, cross rates.",
+   "prerequisites": [],
+   "question_format": "multiple_choice_3",
+   "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; CFA Institute publishes no difficulty bands.",
+   "authoring": {
+    "item_shape": "A short vignette or direct question with three options (A, B, C); calculations solvable on a BA II Plus or HP 12C.",
+    "common_distractor_patterns": [
+     "quote direction (price vs base currency)",
+     "forward premium sign"
+    ],
+    "difficulty_levers": [
+     "number of steps",
+     "which formula variant applies",
+     "subtle case facts"
+    ]
+   },
+   "sources": [
+    "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam"
+   ],
+   "spec_version": "cfai-2026-11-11"
+  },
+  {
+   "skill_id": "CFA1-FSA-01",
+   "section": "session_1",
+   "domain": "Financial Statement Analysis",
+   "name": "Financial reporting and the three statements",
+   "description": "Income statement, balance sheet, cash flow statement; IFRS vs US GAAP differences.",
+   "prerequisites": [],
+   "question_format": "multiple_choice_3",
+   "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; CFA Institute publishes no difficulty bands.",
+   "authoring": {
+    "item_shape": "A short vignette or direct question with three options (A, B, C); calculations solvable on a BA II Plus or HP 12C.",
+    "common_distractor_patterns": [
+     "direct vs indirect cash flow",
+     "IFRS vs GAAP classification of interest and dividends"
+    ],
+    "difficulty_levers": [
+     "number of steps",
+     "which formula variant applies",
+     "subtle case facts"
+    ]
+   },
+   "sources": [
+    "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam"
+   ],
+   "spec_version": "cfai-2026-11-11"
+  },
+  {
+   "skill_id": "CFA1-FSA-02",
+   "section": "session_1",
+   "domain": "Financial Statement Analysis",
+   "name": "Inventories, long-lived assets and leases",
+   "description": "FIFO/LIFO/weighted average, depreciation, impairment, capitalising vs expensing, lease accounting.",
+   "prerequisites": [],
+   "question_format": "multiple_choice_3",
+   "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; CFA Institute publishes no difficulty bands.",
+   "authoring": {
+    "item_shape": "A short vignette or direct question with three options (A, B, C); calculations solvable on a BA II Plus or HP 12C.",
+    "common_distractor_patterns": [
+     "LIFO in a falling-price world",
+     "capitalising raises CFO but lowers CFI"
+    ],
+    "difficulty_levers": [
+     "number of steps",
+     "which formula variant applies",
+     "subtle case facts"
+    ]
+   },
+   "sources": [
+    "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam"
+   ],
+   "spec_version": "cfai-2026-11-11"
+  },
+  {
+   "skill_id": "CFA1-FSA-03",
+   "section": "session_1",
+   "domain": "Financial Statement Analysis",
+   "name": "Income taxes and non-current liabilities",
+   "description": "Deferred tax assets and liabilities, bonds payable, effective interest method.",
+   "prerequisites": [],
+   "question_format": "multiple_choice_3",
+   "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; CFA Institute publishes no difficulty bands.",
+   "authoring": {
+    "item_shape": "A short vignette or direct question with three options (A, B, C); calculations solvable on a BA II Plus or HP 12C.",
+    "common_distractor_patterns": [
+     "temporary vs permanent differences",
+     "coupon vs market rate"
+    ],
+    "difficulty_levers": [
+     "number of steps",
+     "which formula variant applies",
+     "subtle case facts"
+    ]
+   },
+   "sources": [
+    "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam"
+   ],
+   "spec_version": "cfai-2026-11-11"
+  },
+  {
+   "skill_id": "CFA1-FSA-04",
+   "section": "session_1",
+   "domain": "Financial Statement Analysis",
+   "name": "Financial analysis and quality",
+   "description": "Ratios, DuPont, quality of earnings, red flags, analysing a company with adjustments.",
+   "prerequisites": [],
+   "question_format": "multiple_choice_3",
+   "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; CFA Institute publishes no difficulty bands.",
+   "authoring": {
+    "item_shape": "A short vignette or direct question with three options (A, B, C); calculations solvable on a BA II Plus or HP 12C.",
+    "common_distractor_patterns": [
+     "ratio direction",
+     "average vs ending balances"
+    ],
+    "difficulty_levers": [
+     "number of steps",
+     "which formula variant applies",
+     "subtle case facts"
+    ]
+   },
+   "sources": [
+    "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam"
+   ],
+   "spec_version": "cfai-2026-11-11"
+  },
+  {
+   "skill_id": "CFA1-CF-01",
+   "section": "session_1",
+   "domain": "Corporate Finance",
+   "name": "Governance, stakeholders and ESG",
+   "description": "Corporate governance mechanisms, stakeholder conflicts, ESG considerations.",
+   "prerequisites": [],
+   "question_format": "multiple_choice_3",
+   "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; CFA Institute publishes no difficulty bands.",
+   "authoring": {
+    "item_shape": "A short vignette or direct question with three options (A, B, C); calculations solvable on a BA II Plus or HP 12C.",
+    "common_distractor_patterns": [
+     "shareholder vs stakeholder theory"
+    ],
+    "difficulty_levers": [
+     "number of steps",
+     "which formula variant applies",
+     "subtle case facts"
+    ]
+   },
+   "sources": [
+    "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam"
+   ],
+   "spec_version": "cfai-2026-11-11"
+  },
+  {
+   "skill_id": "CFA1-CF-02",
+   "section": "session_1",
+   "domain": "Corporate Finance",
+   "name": "Capital investment and capital structure",
+   "description": "NPV, IRR, cost of capital, capital structure and leverage, working capital.",
+   "prerequisites": [],
+   "question_format": "multiple_choice_3",
+   "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; CFA Institute publishes no difficulty bands.",
+   "authoring": {
+    "item_shape": "A short vignette or direct question with three options (A, B, C); calculations solvable on a BA II Plus or HP 12C.",
+    "common_distractor_patterns": [
+     "IRR vs NPV ranking conflict",
+     "pre-tax vs after-tax cost of debt"
+    ],
+    "difficulty_levers": [
+     "number of steps",
+     "which formula variant applies",
+     "subtle case facts"
+    ]
+   },
+   "sources": [
+    "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam"
+   ],
+   "spec_version": "cfai-2026-11-11"
+  },
+  {
+   "skill_id": "CFA1-EQ-01",
+   "section": "session_2",
+   "domain": "Equities",
+   "name": "Markets, indexes and efficiency",
+   "description": "Market organisation, orders, margin, index weighting, market efficiency forms.",
+   "prerequisites": [],
+   "question_format": "multiple_choice_3",
+   "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; CFA Institute publishes no difficulty bands.",
+   "authoring": {
+    "item_shape": "A short vignette or direct question with three options (A, B, C); calculations solvable on a BA II Plus or HP 12C.",
+    "common_distractor_patterns": [
+     "price-weighted vs value-weighted",
+     "margin call price"
+    ],
+    "difficulty_levers": [
+     "number of steps",
+     "which formula variant applies",
+     "subtle case facts"
+    ]
+   },
+   "sources": [
+    "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam"
+   ],
+   "spec_version": "cfai-2026-11-11"
+  },
+  {
+   "skill_id": "CFA1-EQ-02",
+   "section": "session_2",
+   "domain": "Equities",
+   "name": "Industry and company analysis",
+   "description": "Industry structure, competitive position, forecasting.",
+   "prerequisites": [],
+   "question_format": "multiple_choice_3",
+   "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; CFA Institute publishes no difficulty bands.",
+   "authoring": {
+    "item_shape": "A short vignette or direct question with three options (A, B, C); calculations solvable on a BA II Plus or HP 12C.",
+    "common_distractor_patterns": [
+     "cyclical vs defensive"
+    ],
+    "difficulty_levers": [
+     "number of steps",
+     "which formula variant applies",
+     "subtle case facts"
+    ]
+   },
+   "sources": [
+    "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam"
+   ],
+   "spec_version": "cfai-2026-11-11"
+  },
+  {
+   "skill_id": "CFA1-EQ-03",
+   "section": "session_2",
+   "domain": "Equities",
+   "name": "Equity valuation",
+   "description": "Dividend discount and free cash flow models, multiples, cost of equity (2027 adds cost-of-equity estimation and multi-factor approaches).",
+   "prerequisites": [],
+   "question_format": "multiple_choice_3",
+   "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; CFA Institute publishes no difficulty bands.",
+   "authoring": {
+    "item_shape": "A short vignette or direct question with three options (A, B, C); calculations solvable on a BA II Plus or HP 12C.",
+    "common_distractor_patterns": [
+     "using D0 instead of D1",
+     "nominal vs real growth"
+    ],
+    "difficulty_levers": [
+     "number of steps",
+     "which formula variant applies",
+     "subtle case facts"
+    ]
+   },
+   "sources": [
+    "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam"
+   ],
+   "spec_version": "cfai-2026-11-11"
+  },
+  {
+   "skill_id": "CFA1-FI-01",
+   "section": "session_2",
+   "domain": "Fixed Income",
+   "name": "Bond features, markets and cash flows",
+   "description": "Indentures, covenants, cash-flow structures, issuance and trading.",
+   "prerequisites": [],
+   "question_format": "multiple_choice_3",
+   "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; CFA Institute publishes no difficulty bands.",
+   "authoring": {
+    "item_shape": "A short vignette or direct question with three options (A, B, C); calculations solvable on a BA II Plus or HP 12C.",
+    "common_distractor_patterns": [
+     "secured vs unsecured",
+     "sinking fund vs call"
+    ],
+    "difficulty_levers": [
+     "number of steps",
+     "which formula variant applies",
+     "subtle case facts"
+    ]
+   },
+   "sources": [
+    "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam"
+   ],
+   "spec_version": "cfai-2026-11-11"
+  },
+  {
+   "skill_id": "CFA1-FI-02",
+   "section": "session_2",
+   "domain": "Fixed Income",
+   "name": "Bond pricing, yields and spreads",
+   "description": "Price from yield, accrued interest, yield measures, spot/forward rates, spreads.",
+   "prerequisites": [],
+   "question_format": "multiple_choice_3",
+   "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; CFA Institute publishes no difficulty bands.",
+   "authoring": {
+    "item_shape": "A short vignette or direct question with three options (A, B, C); calculations solvable on a BA II Plus or HP 12C.",
+    "common_distractor_patterns": [
+     "flat vs full price",
+     "periodicity of yields"
+    ],
+    "difficulty_levers": [
+     "number of steps",
+     "which formula variant applies",
+     "subtle case facts"
+    ]
+   },
+   "sources": [
+    "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam"
+   ],
+   "spec_version": "cfai-2026-11-11"
+  },
+  {
+   "skill_id": "CFA1-FI-03",
+   "section": "session_2",
+   "domain": "Fixed Income",
+   "name": "Interest-rate risk and duration",
+   "description": "Macaulay, modified and effective duration, convexity, price value of a basis point.",
+   "prerequisites": [],
+   "question_format": "multiple_choice_3",
+   "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; CFA Institute publishes no difficulty bands.",
+   "authoring": {
+    "item_shape": "A short vignette or direct question with three options (A, B, C); calculations solvable on a BA II Plus or HP 12C.",
+    "common_distractor_patterns": [
+     "Macaulay vs modified",
+     "sign of convexity adjustment"
+    ],
+    "difficulty_levers": [
+     "number of steps",
+     "which formula variant applies",
+     "subtle case facts"
+    ]
+   },
+   "sources": [
+    "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam"
+   ],
+   "spec_version": "cfai-2026-11-11"
+  },
+  {
+   "skill_id": "CFA1-FI-04",
+   "section": "session_2",
+   "domain": "Fixed Income",
+   "name": "Credit risk and securitisation",
+   "description": "Credit analysis, ratings, spreads, asset-backed and mortgage-backed securities.",
+   "prerequisites": [],
+   "question_format": "multiple_choice_3",
+   "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; CFA Institute publishes no difficulty bands.",
+   "authoring": {
+    "item_shape": "A short vignette or direct question with three options (A, B, C); calculations solvable on a BA II Plus or HP 12C.",
+    "common_distractor_patterns": [
+     "probability of default vs loss given default",
+     "prepayment risk direction"
+    ],
+    "difficulty_levers": [
+     "number of steps",
+     "which formula variant applies",
+     "subtle case facts"
+    ]
+   },
+   "sources": [
+    "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam"
+   ],
+   "spec_version": "cfai-2026-11-11"
+  },
+  {
+   "skill_id": "CFA1-DER-01",
+   "section": "session_2",
+   "domain": "Derivatives and Risk Management",
+   "name": "Derivative instruments and markets",
+   "description": "Forwards, futures, swaps, options; uses, benefits and risks.",
+   "prerequisites": [],
+   "question_format": "multiple_choice_3",
+   "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; CFA Institute publishes no difficulty bands.",
+   "authoring": {
+    "item_shape": "A short vignette or direct question with three options (A, B, C); calculations solvable on a BA II Plus or HP 12C.",
+    "common_distractor_patterns": [
+     "forward vs futures settlement",
+     "long vs short obligation"
+    ],
+    "difficulty_levers": [
+     "number of steps",
+     "which formula variant applies",
+     "subtle case facts"
+    ]
+   },
+   "sources": [
+    "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam"
+   ],
+   "spec_version": "cfai-2026-11-11"
+  },
+  {
+   "skill_id": "CFA1-DER-02",
+   "section": "session_2",
+   "domain": "Derivatives and Risk Management",
+   "name": "Pricing and valuation of derivatives",
+   "description": "No-arbitrage pricing, carry, put-call parity, binomial model basics.",
+   "prerequisites": [],
+   "question_format": "multiple_choice_3",
+   "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; CFA Institute publishes no difficulty bands.",
+   "authoring": {
+    "item_shape": "A short vignette or direct question with three options (A, B, C); calculations solvable on a BA II Plus or HP 12C.",
+    "common_distractor_patterns": [
+     "price vs value of a forward",
+     "parity sign errors"
+    ],
+    "difficulty_levers": [
+     "number of steps",
+     "which formula variant applies",
+     "subtle case facts"
+    ]
+   },
+   "sources": [
+    "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam"
+   ],
+   "spec_version": "cfai-2026-11-11"
+  },
+  {
+   "skill_id": "CFA1-ALT-01",
+   "section": "session_2",
+   "domain": "Alternative Investments",
+   "name": "Alternative investment features and fees",
+   "description": "Private equity, private debt, real estate, infrastructure, natural resources, hedge funds, digital assets; fee structures and returns.",
+   "prerequisites": [],
+   "question_format": "multiple_choice_3",
+   "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; CFA Institute publishes no difficulty bands.",
+   "authoring": {
+    "item_shape": "A short vignette or direct question with three options (A, B, C); calculations solvable on a BA II Plus or HP 12C.",
+    "common_distractor_patterns": [
+     "management vs incentive fee order",
+     "hurdle and high-water mark"
+    ],
+    "difficulty_levers": [
+     "number of steps",
+     "which formula variant applies",
+     "subtle case facts"
+    ]
+   },
+   "sources": [
+    "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam"
+   ],
+   "spec_version": "cfai-2026-11-11"
+  },
+  {
+   "skill_id": "CFA1-PC-01",
+   "section": "session_2",
+   "domain": "Portfolio Construction",
+   "name": "Portfolio risk and return",
+   "description": "Mean-variance, diversification, efficient frontier, CAPM, SML and performance measures.",
+   "prerequisites": [],
+   "question_format": "multiple_choice_3",
+   "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; CFA Institute publishes no difficulty bands.",
+   "authoring": {
+    "item_shape": "A short vignette or direct question with three options (A, B, C); calculations solvable on a BA II Plus or HP 12C.",
+    "common_distractor_patterns": [
+     "total vs systematic risk",
+     "Sharpe vs Treynor"
+    ],
+    "difficulty_levers": [
+     "number of steps",
+     "which formula variant applies",
+     "subtle case facts"
+    ]
+   },
+   "sources": [
+    "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam"
+   ],
+   "spec_version": "cfai-2026-11-11"
+  },
+  {
+   "skill_id": "CFA1-PC-02",
+   "section": "session_2",
+   "domain": "Portfolio Construction",
+   "name": "Portfolio planning, behavioural finance and risk management",
+   "description": "Investment policy statements, behavioural biases, risk management framework.",
+   "prerequisites": [],
+   "question_format": "multiple_choice_3",
+   "difficulty_notes": "Examutor authoring estimate on a 1-7 band scale; CFA Institute publishes no difficulty bands.",
+   "authoring": {
+    "item_shape": "A short vignette or direct question with three options (A, B, C); calculations solvable on a BA II Plus or HP 12C.",
+    "common_distractor_patterns": [
+     "willingness vs ability to take risk",
+     "cognitive vs emotional bias"
+    ],
+    "difficulty_levers": [
+     "number of steps",
+     "which formula variant applies",
+     "subtle case facts"
+    ]
+   },
+   "sources": [
+    "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam"
+   ],
+   "spec_version": "cfai-2026-11-11"
+  }
+ ]
+}
