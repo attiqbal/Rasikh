@@ -1,6 +1,6 @@
 # Lecture videos in the app
 
-204 videos are wired in: series 1 (102: 5 getting-started, 36 Reading and Writing, 61 Math) and
+216 videos are wired in: series 1 (102: 5 getting-started, 36 Reading and Writing, 61 Math) and
 series 2 and 3 (102 more: extra concept lessons, word banks, 11 hard walkthroughs, 12 basics,
 9 test-day and strategy, 34 trap shorts, 14 app guides, 3 promos).
 The video files are not in the repo; the app shows each video as **Video coming** until its file
