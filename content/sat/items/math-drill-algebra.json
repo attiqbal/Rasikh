@@ -28360,6 +28360,3862 @@
     "C": "m-slip",
     "D": "m-slip"
    }
+  },
+  {
+   "question_id": "EX-M-ALG01H5-0001",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the equation 4(kx - 8) = kx + 10(x - 7), k is a constant. For what value of k does the equation have no solution?",
+   "correct_answer": "C",
+   "explanation": "Expand: 4kx - 32 = kx + 10x - 70. Collect the x terms: (4k - k - 10)x = -38. The right side is not 0, so there is no solution exactly when 3k - 10 = 0, that is k = 10/3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 5/2",
+    "B) 2",
+    "C) 10/3",
+    "D) 3/10"
+   ],
+   "distractor_rationales": {
+    "A": "algebra slip when isolating the variable",
+    "B": "sign error",
+    "D": "flipped the ratio"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h5_k_no_solution",
+   "hints": [
+    "When can a linear equation in x have no solution at all?",
+    "Collect every x term on one side; there is no solution when the x coefficient is zero but the constants differ.",
+    "Write the coefficient of x as an expression in k and set it equal to zero."
+   ],
+   "solution_steps": [
+    "Expand: 4kx - 32 = kx + 10x - 70.",
+    "Collect the x terms: (4k - k - 10)x = -38.",
+    "The right side is not 0, so there is no solution exactly when 3k - 10 = 0, that is k = 10/3."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "B": "m-sign",
+    "D": "m-formula"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG01H5-0002",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "What value of x satisfies the equation (2x - 5)/12 - (x - 4)/8 = (x + 9)/9?",
+   "correct_answer": "-66/5",
+   "explanation": "Multiply every term by 72: 6(2x - 5) - 9(x - 4) = 8(x + 9). Expand and collect: -5x = 66, so x = -66/5.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-66/5",
+    "-13.2"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h5_three_fractions",
+   "hints": [
+    "What single number clears every denominator at once?",
+    "Multiply each term by the least common multiple of the denominators, then solve the linear equation.",
+    "Distribute carefully, especially the minus sign in front of the middle fraction."
+   ],
+   "solution_steps": [
+    "Multiply every term by 72: 6(2x - 5) - 9(x - 4) = 8(x + 9).",
+    "Expand and collect: -5x = 66, so x = -66/5."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG01H5-0003",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the equation 2(6x - k) - 5x = jx - 6, j and k are constants. The equation has infinitely many solutions. What is the value of j + k?",
+   "correct_answer": "C",
+   "explanation": "The left side is 7x - 2k. For infinitely many solutions both sides must match: j = 2*6 - 5 = 7 and -2k = -6, so k = 3. Then j + k = 7 + 3 = 10.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 4",
+    "B) 15",
+    "C) 10",
+    "D) 1"
+   ],
+   "distractor_rationales": {
+    "A": "sign error",
+    "B": "algebra slip when isolating the variable",
+    "D": "confused the coefficient with the variable"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h5_inf_two_constants",
+   "hints": [
+    "What must be true of the two sides if every x is a solution?",
+    "Infinitely many solutions means the x coefficients match and the constant terms match.",
+    "Expand the left side, then write one equation for the x terms and one for the constants."
+   ],
+   "solution_steps": [
+    "The left side is 7x - 2k.",
+    "For infinitely many solutions both sides must match: j = 2*6 - 5 = 7 and -2k = -6, so k = 3.",
+    "Then j + k = 7 + 3 = 10."
+   ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "B": "m-slip",
+    "D": "m-read"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG01H5-0004",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A repair shop charges a flat fee of $45 plus $15 for each 15 minutes of labor, and then adds a 6% sales tax to that amount. A customer's total bill was $270.30. How many hours of labor were charged?",
+   "correct_answer": "C",
+   "explanation": "Remove the tax first: 270.30/1.06 = 255. Subtract the fee: 255 - 45 = 210, which is 210/15 = 14 quarter hours. That is 14/4 = 3.5 hours.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 14",
+    "B) 56",
+    "C) 3.5",
+    "D) 5"
+   ],
+   "distractor_rationales": {
+    "A": "unit conversion error",
+    "B": "conversion factor inverted or wrong",
+    "D": "added instead of subtracting"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h5_repair_bill",
+   "hints": [
+    "Which part of the bill was added last, and how do you undo it?",
+    "Undo the operations in reverse order: remove the tax, remove the fee, then convert units.",
+    "Divide the bill by one plus the tax rate to find the amount before tax."
+   ],
+   "solution_steps": [
+    "Remove the tax first: 270.30/1.06 = 255.",
+    "Subtract the fee: 255 - 45 = 210, which is 210/15 = 14 quarter hours.",
+    "That is 14/4 = 3.5 hours."
+   ],
+   "distractor_traps": {
+    "A": "m-unit",
+    "B": "m-unit",
+    "D": "m-setup"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG01H5-0005",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "If (3x - 6)/6 + (3x - 6)/8 = 28, what is the value of 6x - 12?",
+   "correct_answer": "C",
+   "explanation": "Let u = 3x - 6. Then u/6 + u/8 = 28, so u*(7/24) = 28 and u = 96. The expression 6x - 12 is 2u = 192.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 96",
+    "B) 34",
+    "C) 192",
+    "D) 49/3"
+   ],
+   "distractor_rationales": {
+    "A": "Half the correct value: divided one time too many.",
+    "B": "confused the coefficient with the variable",
+    "D": "flipped the ratio"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h5_half_block",
+   "hints": [
+    "Do you see the same group of terms appearing more than once?",
+    "Treat the repeated group as one unknown and solve for the group, not for x.",
+    "Call the repeated group u, combine the fractions, then compare the expression asked for with u."
+   ],
+   "solution_steps": [
+    "Let u = 3x - 6.",
+    "Then u/6 + u/8 = 28, so u*(7/24) = 28 and u = 96.",
+    "The expression 6x - 12 is 2u = 192."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-read",
+    "D": "m-formula"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG01H5-0006",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "Bram starts cycling along a trail at a constant 12 kilometers per hour. 36 minutes later, Rhea starts from the same point and follows the same trail at a constant 20 kilometers per hour. How many minutes after Rhea starts does Rhea catch up with Bram?",
+   "correct_answer": "54",
+   "explanation": "Let t be Rhea's riding time in minutes. Distances match when 20(t/60) = 12((t + 36)/60), so 20t = 12t + 432, 8t = 432 and t = 54.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "54",
+    "54.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h5_catch_up",
+   "hints": [
+    "At the moment of catching up, what is equal for the two riders?",
+    "Set the two distances equal, measuring both riding times from the same moment.",
+    "If the second rider rides for t minutes, the first has ridden for t plus the delay; convert minutes to hours."
+   ],
+   "solution_steps": [
+    "Let t be Rhea's riding time in minutes.",
+    "Distances match when 20(t/60) = 12((t + 36)/60), so 20t = 12t + 432, 8t = 432 and t = 54."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG01H5-0007",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the equation 7x - 4(k - x) = 5(x + k), k is a positive constant. Which expression gives x in terms of k?",
+   "correct_answer": "B",
+   "explanation": "Distribute: 7x - 4k + 4x = 5x + 5k. Collect: 6x = 9k, so x = 3k/2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) k/6",
+    "B) 3k/2",
+    "C) -9k/2",
+    "D) 2k/3"
+   ],
+   "distractor_rationales": {
+    "A": "sign error",
+    "C": "flipped one sign",
+    "D": "flipped the ratio"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h5_x_in_terms_of_k",
+   "hints": [
+    "Which terms contain x, and which contain only k?",
+    "Treat k like a number: distribute, collect the x terms on one side, then divide.",
+    "Move every x term to the left and every k term to the right before dividing."
+   ],
+   "solution_steps": [
+    "Distribute: 7x - 4k + 4x = 5x + 5k.",
+    "Collect: 6x = 9k, so x = 3k/2."
+   ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "C": "m-sign",
+    "D": "m-formula"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG01H5-0008",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the equation 4(kx - 5) = kx + 7(x - 9), k is a constant. For what value of k does the equation have no solution?",
+   "correct_answer": "B",
+   "explanation": "Expand: 4kx - 20 = kx + 7x - 63. Collect the x terms: (4k - k - 7)x = -43. The right side is not 0, so there is no solution exactly when 3k - 7 = 0, that is k = 7/3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 7/4",
+    "B) 7/3",
+    "C) 7/5",
+    "D) 3/7"
+   ],
+   "distractor_rationales": {
+    "A": "algebra slip when isolating the variable",
+    "C": "sign error",
+    "D": "flipped the ratio"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h5_k_no_solution",
+   "hints": [
+    "When can a linear equation in x have no solution at all?",
+    "Collect every x term on one side; there is no solution when the x coefficient is zero but the constants differ.",
+    "Write the coefficient of x as an expression in k and set it equal to zero."
+   ],
+   "solution_steps": [
+    "Expand: 4kx - 20 = kx + 7x - 63.",
+    "Collect the x terms: (4k - k - 7)x = -43.",
+    "The right side is not 0, so there is no solution exactly when 3k - 7 = 0, that is k = 7/3."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-sign",
+    "D": "m-formula"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG01H5-0009",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "What value of x satisfies the equation (2x - 1)/4 - (x - 4)/5 = (x + 8)/10?",
+   "correct_answer": "5/4",
+   "explanation": "Multiply every term by 20: 5(2x - 1) - 4(x - 4) = 2(x + 8). Expand and collect: 4x = 5, so x = 5/4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "5/4",
+    "1.25"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h5_three_fractions",
+   "hints": [
+    "What single number clears every denominator at once?",
+    "Multiply each term by the least common multiple of the denominators, then solve the linear equation.",
+    "Distribute carefully, especially the minus sign in front of the middle fraction."
+   ],
+   "solution_steps": [
+    "Multiply every term by 20: 5(2x - 1) - 4(x - 4) = 2(x + 8).",
+    "Expand and collect: 4x = 5, so x = 5/4."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG01H5-0010",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the equation 2(2x - k) + 4x = jx - 10, j and k are constants. The equation has infinitely many solutions. What is the value of j + k?",
+   "correct_answer": "C",
+   "explanation": "The left side is 8x - 2k. For infinitely many solutions both sides must match: j = 2*2 + 4 = 8 and -2k = -10, so k = 5. Then j + k = 8 + 5 = 13.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 3",
+    "B) 9",
+    "C) 13",
+    "D) -2"
+   ],
+   "distractor_rationales": {
+    "A": "sign error",
+    "B": "algebra slip when isolating the variable",
+    "D": "confused the coefficient with the variable"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h5_inf_two_constants",
+   "hints": [
+    "What must be true of the two sides if every x is a solution?",
+    "Infinitely many solutions means the x coefficients match and the constant terms match.",
+    "Expand the left side, then write one equation for the x terms and one for the constants."
+   ],
+   "solution_steps": [
+    "The left side is 8x - 2k.",
+    "For infinitely many solutions both sides must match: j = 2*2 + 4 = 8 and -2k = -10, so k = 5.",
+    "Then j + k = 8 + 5 = 13."
+   ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "B": "m-slip",
+    "D": "m-read"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG01H5-0011",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A repair shop charges a flat fee of $60 plus $14 for each 15 minutes of labor, and then adds a 6% sales tax to that amount. A customer's total bill was $271.36. How many hours of labor were charged?",
+   "correct_answer": "C",
+   "explanation": "Remove the tax first: 271.36/1.06 = 256. Subtract the fee: 256 - 60 = 196, which is 196/14 = 14 quarter hours. That is 14/4 = 3.5 hours.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 14",
+    "B) 56",
+    "C) 3.5",
+    "D) 5.64"
+   ],
+   "distractor_rationales": {
+    "A": "unit conversion error",
+    "B": "conversion factor inverted or wrong",
+    "D": "added instead of subtracting"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h5_repair_bill",
+   "hints": [
+    "Which part of the bill was added last, and how do you undo it?",
+    "Undo the operations in reverse order: remove the tax, remove the fee, then convert units.",
+    "Divide the bill by one plus the tax rate to find the amount before tax."
+   ],
+   "solution_steps": [
+    "Remove the tax first: 271.36/1.06 = 256.",
+    "Subtract the fee: 256 - 60 = 196, which is 196/14 = 14 quarter hours.",
+    "That is 14/4 = 3.5 hours."
+   ],
+   "distractor_traps": {
+    "A": "m-unit",
+    "B": "m-unit",
+    "D": "m-setup"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG01H5-0012",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "If (5x - 7)/9 + (5x - 7)/6 = 40, what is the value of 10x - 14?",
+   "correct_answer": "D",
+   "explanation": "Let u = 5x - 7. Then u/9 + u/6 = 40, so u*(5/18) = 40 and u = 144. The expression 10x - 14 is 2u = 288.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 144",
+    "B) 151/5",
+    "C) 200/9",
+    "D) 288"
+   ],
+   "distractor_rationales": {
+    "A": "Half the correct value: divided one time too many.",
+    "B": "confused the coefficient with the variable",
+    "C": "flipped the ratio"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h5_half_block",
+   "hints": [
+    "Do you see the same group of terms appearing more than once?",
+    "Treat the repeated group as one unknown and solve for the group, not for x.",
+    "Call the repeated group u, combine the fractions, then compare the expression asked for with u."
+   ],
+   "solution_steps": [
+    "Let u = 5x - 7.",
+    "Then u/9 + u/6 = 40, so u*(5/18) = 40 and u = 144.",
+    "The expression 10x - 14 is 2u = 288."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-read",
+    "C": "m-formula"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG01H5-0013",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "Kofi starts cycling along a trail at a constant 16 kilometers per hour. 18 minutes later, Rhea starts from the same point and follows the same trail at a constant 19 kilometers per hour. How many minutes after Rhea starts does Rhea catch up with Kofi?",
+   "correct_answer": "96",
+   "explanation": "Let t be Rhea's riding time in minutes. Distances match when 19(t/60) = 16((t + 18)/60), so 19t = 16t + 288, 3t = 288 and t = 96.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "96",
+    "96.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h5_catch_up",
+   "hints": [
+    "At the moment of catching up, what is equal for the two riders?",
+    "Set the two distances equal, measuring both riding times from the same moment.",
+    "If the second rider rides for t minutes, the first has ridden for t plus the delay; convert minutes to hours."
+   ],
+   "solution_steps": [
+    "Let t be Rhea's riding time in minutes.",
+    "Distances match when 19(t/60) = 16((t + 18)/60), so 19t = 16t + 288, 3t = 288 and t = 96."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG01H5-0014",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the equation 7x - 8(k - x) = 4(x + k), k is a positive constant. Which expression gives x in terms of k?",
+   "correct_answer": "B",
+   "explanation": "Distribute: 7x - 8k + 8x = 4x + 4k. Collect: 11x = 12k, so x = 12k/11.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) -4k/11",
+    "B) 12k/11",
+    "C) -12k/5",
+    "D) 11k/12"
+   ],
+   "distractor_rationales": {
+    "A": "sign error",
+    "C": "flipped one sign",
+    "D": "flipped the ratio"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h5_x_in_terms_of_k",
+   "hints": [
+    "Which terms contain x, and which contain only k?",
+    "Treat k like a number: distribute, collect the x terms on one side, then divide.",
+    "Move every x term to the left and every k term to the right before dividing."
+   ],
+   "solution_steps": [
+    "Distribute: 7x - 8k + 8x = 4x + 4k.",
+    "Collect: 11x = 12k, so x = 12k/11."
+   ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "C": "m-sign",
+    "D": "m-formula"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG01H5-0015",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the equation 6(kx - 8) = kx + 2(x - 7), k is a constant. For what value of k does the equation have no solution?",
+   "correct_answer": "B",
+   "explanation": "Expand: 6kx - 48 = kx + 2x - 14. Collect the x terms: (6k - k - 2)x = 34. The right side is not 0, so there is no solution exactly when 5k - 2 = 0, that is k = 2/5.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 1/3",
+    "B) 2/5",
+    "C) 2/7",
+    "D) 5/2"
+   ],
+   "distractor_rationales": {
+    "A": "algebra slip when isolating the variable",
+    "C": "sign error",
+    "D": "flipped the ratio"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h5_k_no_solution",
+   "hints": [
+    "When can a linear equation in x have no solution at all?",
+    "Collect every x term on one side; there is no solution when the x coefficient is zero but the constants differ.",
+    "Write the coefficient of x as an expression in k and set it equal to zero."
+   ],
+   "solution_steps": [
+    "Expand: 6kx - 48 = kx + 2x - 14.",
+    "Collect the x terms: (6k - k - 2)x = 34.",
+    "The right side is not 0, so there is no solution exactly when 5k - 2 = 0, that is k = 2/5."
+   ],
+   "distractor_traps": {
+    "A": "m-slip",
+    "C": "m-sign",
+    "D": "m-formula"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG01H5-0016",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "What value of x satisfies the equation (2x + 6)/12 - (x - 3)/6 = (x + 8)/2?",
+   "correct_answer": "-6",
+   "explanation": "Multiply every term by 12: 1(2x + 6) - 2(x - 3) = 6(x + 8). Expand and collect: -6x = 36, so x = -6.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-6",
+    "-6.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h5_three_fractions",
+   "hints": [
+    "What single number clears every denominator at once?",
+    "Multiply each term by the least common multiple of the denominators, then solve the linear equation.",
+    "Distribute carefully, especially the minus sign in front of the middle fraction."
+   ],
+   "solution_steps": [
+    "Multiply every term by 12: 1(2x + 6) - 2(x - 3) = 6(x + 8).",
+    "Expand and collect: -6x = 36, so x = -6."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG01H5-0017",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the equation 7(5x - k) + 6x = jx - 21, j and k are constants. The equation has infinitely many solutions. What is the value of j + k?",
+   "correct_answer": "A",
+   "explanation": "The left side is 41x - 7k. For infinitely many solutions both sides must match: j = 7*5 + 6 = 41 and -7k = -21, so k = 3. Then j + k = 41 + 3 = 44.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 44",
+    "B) 38",
+    "C) 20",
+    "D) 46"
+   ],
+   "distractor_rationales": {
+    "B": "sign error",
+    "C": "confused the coefficient with the variable",
+    "D": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h5_inf_two_constants",
+   "hints": [
+    "What must be true of the two sides if every x is a solution?",
+    "Infinitely many solutions means the x coefficients match and the constant terms match.",
+    "Expand the left side, then write one equation for the x terms and one for the constants."
+   ],
+   "solution_steps": [
+    "The left side is 41x - 7k.",
+    "For infinitely many solutions both sides must match: j = 7*5 + 6 = 41 and -7k = -21, so k = 3.",
+    "Then j + k = 41 + 3 = 44."
+   ],
+   "distractor_traps": {
+    "B": "m-sign",
+    "C": "m-read",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG01H5-0018",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A repair shop charges a flat fee of $35 plus $12 for each 15 minutes of labor, and then adds a 6% sales tax to that amount. A customer's total bill was $215.18. How many hours of labor were charged?",
+   "correct_answer": "C",
+   "explanation": "Remove the tax first: 215.18/1.06 = 203. Subtract the fee: 203 - 35 = 168, which is 168/12 = 14 quarter hours. That is 14/4 = 3.5 hours.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 14",
+    "B) 56",
+    "C) 3.5",
+    "D) 4.96"
+   ],
+   "distractor_rationales": {
+    "A": "unit conversion error",
+    "B": "conversion factor inverted or wrong",
+    "D": "added instead of subtracting"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h5_repair_bill",
+   "hints": [
+    "Which part of the bill was added last, and how do you undo it?",
+    "Undo the operations in reverse order: remove the tax, remove the fee, then convert units.",
+    "Divide the bill by one plus the tax rate to find the amount before tax."
+   ],
+   "solution_steps": [
+    "Remove the tax first: 215.18/1.06 = 203.",
+    "Subtract the fee: 203 - 35 = 168, which is 168/12 = 14 quarter hours.",
+    "That is 14/4 = 3.5 hours."
+   ],
+   "distractor_traps": {
+    "A": "m-unit",
+    "B": "m-unit",
+    "D": "m-setup"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG01H5-0019",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "If (4x - 1)/8 + (4x - 1)/4 = 12, what is the value of 8x - 2?",
+   "correct_answer": "C",
+   "explanation": "Let u = 4x - 1. Then u/8 + u/4 = 12, so u*(3/8) = 12 and u = 32. The expression 8x - 2 is 2u = 64.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 32",
+    "B) 33/4",
+    "C) 64",
+    "D) 9"
+   ],
+   "distractor_rationales": {
+    "A": "Half the correct value: divided one time too many.",
+    "B": "confused the coefficient with the variable",
+    "D": "flipped the ratio"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h5_half_block",
+   "hints": [
+    "Do you see the same group of terms appearing more than once?",
+    "Treat the repeated group as one unknown and solve for the group, not for x.",
+    "Call the repeated group u, combine the fractions, then compare the expression asked for with u."
+   ],
+   "solution_steps": [
+    "Let u = 4x - 1.",
+    "Then u/8 + u/4 = 12, so u*(3/8) = 12 and u = 32.",
+    "The expression 8x - 2 is 2u = 64."
+   ],
+   "distractor_traps": {
+    "A": "m-factor",
+    "B": "m-read",
+    "D": "m-formula"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG01H5-0020",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-01",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "Arjun starts cycling along a trail at a constant 20 kilometers per hour. 45 minutes later, Tomas starts from the same point and follows the same trail at a constant 22 kilometers per hour. How many minutes after Tomas starts does Tomas catch up with Arjun?",
+   "correct_answer": "450",
+   "explanation": "Let t be Tomas's riding time in minutes. Distances match when 22(t/60) = 20((t + 45)/60), so 22t = 20t + 900, 2t = 900 and t = 450.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "450",
+    "450.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-01:h5_catch_up",
+   "hints": [
+    "At the moment of catching up, what is equal for the two riders?",
+    "Set the two distances equal, measuring both riding times from the same moment.",
+    "If the second rider rides for t minutes, the first has ridden for t plus the delay; convert minutes to hours."
+   ],
+   "solution_steps": [
+    "Let t be Tomas's riding time in minutes.",
+    "Distances match when 22(t/60) = 20((t + 45)/60), so 22t = 20t + 900, 2t = 900 and t = 450."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG04H5-0001",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the system of equations below, k is a constant.\n8x + ky = 2\n3x + 5y = 33\nFor what value of k does the system have no solution?",
+   "correct_answer": "A",
+   "explanation": "A system of two linear equations has no solution when the lines are parallel and distinct. Parallel needs the coefficients in proportion: 8/3 = k/5, so k = 8*5/3 = 40/3. The constants 2 and 33 are not in the ratio 8:3, so the lines are distinct and the system has no solution.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 40/3",
+    "B) 15/8",
+    "C) -40/3",
+    "D) 43/3"
+   ],
+   "distractor_rationales": {
+    "B": "flipped the ratio",
+    "C": "right size, wrong sign",
+    "D": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:h5_sys_k_no_solution",
+   "hints": [
+    "What do the graphs of a system with no solution look like?",
+    "No solution means parallel, distinct lines: the x and y coefficients are in the same ratio, the constants are not.",
+    "Set the ratio of the x coefficients equal to the ratio of the y coefficients and solve for k."
+   ],
+   "solution_steps": [
+    "A system of two linear equations has no solution when the lines are parallel and distinct.",
+    "Parallel needs the coefficients in proportion: 8/3 = k/5, so k = 8*5/3 = 40/3.",
+    "The constants 2 and 33 are not in the ratio 8:3, so the lines are distinct and the system has no solution.",
+    "So the answer is 40/3."
+   ],
+   "distractor_traps": {
+    "B": "m-formula",
+    "C": "m-sign",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG04H5-0002",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "7x + 4y = 1\n-2x + 5y = -26\nIf (x, y) is the solution to the system of equations above, what is the value of 11x - 6y?",
+   "correct_answer": "D",
+   "explanation": "There is no need to find x and y. Take the first equation minus 2 times the second: 11x - 6y = 1 + 52 = 53.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) -51",
+    "B) -28",
+    "C) -25",
+    "D) 53"
+   ],
+   "distractor_rationales": {
+    "A": "sign error",
+    "B": "swapped the factors",
+    "C": "arithmetic slip"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:h5_sys_combo",
+   "hints": [
+    "Can you get the requested expression straight from the two equations?",
+    "Add or subtract multiples of the equations so the left side becomes the requested expression.",
+    "Find how many of each equation you need by matching the x coefficient first, then check the y coefficient."
+   ],
+   "solution_steps": [
+    "There is no need to find x and y.",
+    "Take the first equation minus 2 times the second: 11x - 6y = 1 + 52 = 53."
+   ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "B": "m-rule",
+    "C": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG04H5-0003",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In the system of equations below, a and b are constants.\n9y = 10 - 7x\nax + by = 25\nIf the system has infinitely many solutions, what is the value of a + b?",
+   "correct_answer": "40",
+   "explanation": "Rewrite the first equation as 7x + 9y = 10. For infinitely many solutions the second equation must be a multiple of it. The constants give the multiple: 25/10 = 5/2. So a = 5/2*7 = 35/2 and b = 5/2*9 = 45/2, and a + b = 40.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "40",
+    "40.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:h5_sys_infinite_ab",
+   "hints": [
+    "What must be true of two equations whose graphs are the same line?",
+    "Infinitely many solutions means one equation is a constant multiple of the other.",
+    "Put both equations in the same form, then use the constants to find the multiple."
+   ],
+   "solution_steps": [
+    "Rewrite the first equation as 7x + 9y = 10.",
+    "For infinitely many solutions the second equation must be a multiple of it.",
+    "The constants give the multiple: 25/10 = 5/2.",
+    "So a = 5/2*7 = 35/2 and b = 5/2*9 = 45/2, and a + b = 40."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG04H5-0004",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "A rock-climbing gym charges $12 for a day pass. Last month it sold 105 passes, some day passes and the rest season passes, for a total of $2,180. If each season pass had cost $10 more, the total would have been $2,580. What is the price, in dollars, of one season pass?",
+   "correct_answer": "C",
+   "explanation": "Only the season passes change the total, so there were (2580 - 2180)/10 = 40 season passes and 105 - 40 = 65 day passes. The day passes brought in 12*65 = 780, so the season passes brought in 2180 - 780 = 1400, and one costs 1400/40 = 35.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 45",
+    "B) 40",
+    "C) 35",
+    "D) 21"
+   ],
+   "distractor_rationales": {
+    "A": "ignored the condition",
+    "B": "confused the coefficient with the variable",
+    "D": "treated every ticket as the same price"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:h5_sys_passes",
+   "hints": [
+    "What two facts does the story give you about the two kinds of passes?",
+    "Write one equation for the number of passes and one for the money, then solve the system.",
+    "Solve the count equation for one variable and substitute it into the money equation."
+   ],
+   "solution_steps": [
+    "Only the season passes change the total, so there were (2580 - 2180)/10 = 40 season passes and 105 - 40 = 65 day passes.",
+    "The day passes brought in 12*65 = 780, so the season passes brought in 2180 - 780 = 1400, and one costs 1400/40 = 35."
+   ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-read",
+    "D": "m-setup"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG04H5-0005",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A lab technician mixes a 5% saline solution with a 25% saline solution to make 90 liters of a 21% saline solution. How many liters of the 25% solution does the technician use?",
+   "correct_answer": "D",
+   "explanation": "Let w and s be the liters of the 5% and 25% solutions: w + s = 90 and 0.05w + 0.25s = 0.21(90). Substitute w = 90 - s: 5(90) + 20s = 21(90), so 20s = 1440 and s = 72.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 18",
+    "B) 75.6",
+    "C) 57.6",
+    "D) 72"
+   ],
+   "distractor_rationales": {
+    "A": "reversed x and y",
+    "B": "ignored the condition",
+    "C": "algebra slip when isolating the variable"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:h5_sys_mixture",
+   "hints": [
+    "What two quantities are conserved when the solutions are mixed?",
+    "Write one equation for the total volume and one for the amount of salt, then solve.",
+    "Substitute the volume equation into the salt equation so only one unknown is left."
+   ],
+   "solution_steps": [
+    "Let w and s be the liters of the 5% and 25% solutions: w + s = 90 and 0.05w + 0.25s = 0.21(90).",
+    "Substitute w = 90 - s: 5(90) + 20s = 21(90), so 20s = 1440 and s = 72."
+   ],
+   "distractor_traps": {
+    "A": "m-read",
+    "B": "m-asked",
+    "C": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG04H5-0006",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In the system of equations below, k is a constant.\ny = -4x + k\n2x - 8y = -110\nThe solution (x, y) of the system has y equal to three times x. What is the value of k?",
+   "correct_answer": "35",
+   "explanation": "Put y = 3x into the second equation: 2x - 8(3x) = -110, so -22x = -110 and x = 5. Then y = 15. From the first equation, k = y - (-4)x = 15 + 20 = 35.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "35",
+    "35.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:h5_sys_on_diagonal",
+   "hints": [
+    "How does the extra fact about the solution help you?",
+    "Use the stated relation between y and x to solve the equation with no unknown constant first.",
+    "Replace y in the second equation, find x and y, then substitute both into the first equation."
+   ],
+   "solution_steps": [
+    "Put y = 3x into the second equation: 2x - 8(3x) = -110, so -22x = -110 and x = 5.",
+    "Then y = 15.",
+    "From the first equation, k = y - (-4)x = 15 + 20 = 35."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG04H5-0007",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "x/4 + y/6 = 2\nx/4 - y/2 = -14\nIf (x, y) is the solution to the system of equations above, what is the value of x - y?",
+   "correct_answer": "B",
+   "explanation": "Clear the fractions: multiply the first equation by 12 and the second by 4 to get 3x + 2y = 24 and x - 2y = -56. Solving gives x = -8 and y = 24, so x - y = -32.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 32",
+    "B) -32",
+    "C) 16",
+    "D) -8"
+   ],
+   "distractor_rationales": {
+    "A": "right size, wrong sign",
+    "C": "sign error",
+    "D": "ignored the condition"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:h5_sys_fraction_coeffs",
+   "hints": [
+    "What would make these equations easier to work with?",
+    "Clear the fractions in each equation, then solve the system by elimination.",
+    "Multiply each equation by the least common multiple of its denominators."
+   ],
+   "solution_steps": [
+    "Clear the fractions: multiply the first equation by 12 and the second by 4 to get 3x + 2y = 24 and x - 2y = -56.",
+    "Solving gives x = -8 and y = 24, so x - y = -32."
+   ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "C": "m-sign",
+    "D": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG04H5-0008",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the system of equations below, k is a constant.\n8x + ky = 39\n6x + 7y = 35\nFor what value of k does the system have no solution?",
+   "correct_answer": "A",
+   "explanation": "A system of two linear equations has no solution when the lines are parallel and distinct. Parallel needs the coefficients in proportion: 8/6 = k/7, so k = 8*7/6 = 28/3. The constants 39 and 35 are not in the ratio 8:6, so the lines are distinct and the system has no solution.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 28/3",
+    "B) 21/4",
+    "C) -28/3",
+    "D) 31/3"
+   ],
+   "distractor_rationales": {
+    "B": "flipped the ratio",
+    "C": "right size, wrong sign",
+    "D": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:h5_sys_k_no_solution",
+   "hints": [
+    "What do the graphs of a system with no solution look like?",
+    "No solution means parallel, distinct lines: the x and y coefficients are in the same ratio, the constants are not.",
+    "Set the ratio of the x coefficients equal to the ratio of the y coefficients and solve for k."
+   ],
+   "solution_steps": [
+    "A system of two linear equations has no solution when the lines are parallel and distinct.",
+    "Parallel needs the coefficients in proportion: 8/6 = k/7, so k = 8*7/6 = 28/3.",
+    "The constants 39 and 35 are not in the ratio 8:6, so the lines are distinct and the system has no solution.",
+    "So the answer is 28/3."
+   ],
+   "distractor_traps": {
+    "B": "m-formula",
+    "C": "m-sign",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG04H5-0009",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "5x - 4y = 2\n-2x + 9y = 22\nIf (x, y) is the solution to the system of equations above, what is the value of 9x - 22y?",
+   "correct_answer": "A",
+   "explanation": "There is no need to find x and y. Take the first equation minus 2 times the second: 9x - 22y = 2 - 44 = -42.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) -42",
+    "B) 46",
+    "C) 18",
+    "D) 24"
+   ],
+   "distractor_rationales": {
+    "B": "sign error",
+    "C": "swapped the factors",
+    "D": "arithmetic slip"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:h5_sys_combo",
+   "hints": [
+    "Can you get the requested expression straight from the two equations?",
+    "Add or subtract multiples of the equations so the left side becomes the requested expression.",
+    "Find how many of each equation you need by matching the x coefficient first, then check the y coefficient."
+   ],
+   "solution_steps": [
+    "There is no need to find x and y.",
+    "Take the first equation minus 2 times the second: 9x - 22y = 2 - 44 = -42."
+   ],
+   "distractor_traps": {
+    "B": "m-sign",
+    "C": "m-rule",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG04H5-0010",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In the system of equations below, a and b are constants.\n9y = 22 - 2x\nax + by = 33\nIf the system has infinitely many solutions, what is the value of a + b?",
+   "correct_answer": "33/2",
+   "explanation": "Rewrite the first equation as 2x + 9y = 22. For infinitely many solutions the second equation must be a multiple of it. The constants give the multiple: 33/22 = 3/2. So a = 3/2*2 = 3 and b = 3/2*9 = 27/2, and a + b = 33/2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "33/2",
+    "16.5"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:h5_sys_infinite_ab",
+   "hints": [
+    "What must be true of two equations whose graphs are the same line?",
+    "Infinitely many solutions means one equation is a constant multiple of the other.",
+    "Put both equations in the same form, then use the constants to find the multiple."
+   ],
+   "solution_steps": [
+    "Rewrite the first equation as 2x + 9y = 22.",
+    "For infinitely many solutions the second equation must be a multiple of it.",
+    "The constants give the multiple: 33/22 = 3/2.",
+    "So a = 3/2*2 = 3 and b = 3/2*9 = 27/2, and a + b = 33/2."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG04H5-0011",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "A city aquarium charges $14 for a day pass. Last month it sold 139 passes, some day passes and the rest season passes, for a total of $3,119. If each season pass had cost $10 more, the total would have been $3,349. What is the price, in dollars, of one season pass?",
+   "correct_answer": "D",
+   "explanation": "Only the season passes change the total, so there were (3349 - 3119)/10 = 23 season passes and 139 - 23 = 116 day passes. The day passes brought in 14*116 = 1624, so the season passes brought in 3119 - 1624 = 1495, and one costs 1495/23 = 65.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 75",
+    "B) 23",
+    "C) 22",
+    "D) 65"
+   ],
+   "distractor_rationales": {
+    "A": "ignored the condition",
+    "B": "confused the coefficient with the variable",
+    "C": "treated every ticket as the same price"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:h5_sys_passes",
+   "hints": [
+    "What two facts does the story give you about the two kinds of passes?",
+    "Write one equation for the number of passes and one for the money, then solve the system.",
+    "Solve the count equation for one variable and substitute it into the money equation."
+   ],
+   "solution_steps": [
+    "Only the season passes change the total, so there were (3349 - 3119)/10 = 23 season passes and 139 - 23 = 116 day passes.",
+    "The day passes brought in 14*116 = 1624, so the season passes brought in 3119 - 1624 = 1495, and one costs 1495/23 = 65."
+   ],
+   "distractor_traps": {
+    "A": "m-asked",
+    "B": "m-read",
+    "C": "m-setup"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG04H5-0012",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A lab technician mixes a 5% saline solution with a 25% saline solution to make 48 liters of a 20% saline solution. How many liters of the 25% solution does the technician use?",
+   "correct_answer": "B",
+   "explanation": "Let w and s be the liters of the 5% and 25% solutions: w + s = 48 and 0.05w + 0.25s = 0.20(48). Substitute w = 48 - s: 5(48) + 20s = 20(48), so 20s = 720 and s = 36.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 12",
+    "B) 36",
+    "C) 38.4",
+    "D) 28.8"
+   ],
+   "distractor_rationales": {
+    "A": "reversed x and y",
+    "C": "ignored the condition",
+    "D": "algebra slip when isolating the variable"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:h5_sys_mixture",
+   "hints": [
+    "What two quantities are conserved when the solutions are mixed?",
+    "Write one equation for the total volume and one for the amount of salt, then solve.",
+    "Substitute the volume equation into the salt equation so only one unknown is left."
+   ],
+   "solution_steps": [
+    "Let w and s be the liters of the 5% and 25% solutions: w + s = 48 and 0.05w + 0.25s = 0.20(48).",
+    "Substitute w = 48 - s: 5(48) + 20s = 20(48), so 20s = 720 and s = 36."
+   ],
+   "distractor_traps": {
+    "A": "m-read",
+    "C": "m-asked",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG04H5-0013",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In the system of equations below, k is a constant.\ny = 2x + k\n4x - 5y = -66\nThe solution (x, y) of the system has y equal to three times x. What is the value of k?",
+   "correct_answer": "6",
+   "explanation": "Put y = 3x into the second equation: 4x - 5(3x) = -66, so -11x = -66 and x = 6. Then y = 18. From the first equation, k = y - 2x = 18 - 12 = 6.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "6",
+    "6.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:h5_sys_on_diagonal",
+   "hints": [
+    "How does the extra fact about the solution help you?",
+    "Use the stated relation between y and x to solve the equation with no unknown constant first.",
+    "Replace y in the second equation, find x and y, then substitute both into the first equation."
+   ],
+   "solution_steps": [
+    "Put y = 3x into the second equation: 4x - 5(3x) = -66, so -11x = -66 and x = 6.",
+    "Then y = 18.",
+    "From the first equation, k = y - 2x = 18 - 12 = 6."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG04H5-0014",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "x/3 + y/5 = 19\nx/5 - y/4 = 4\nIf (x, y) is the solution to the system of equations above, what is the value of x - y?",
+   "correct_answer": "C",
+   "explanation": "Clear the fractions: multiply the first equation by 15 and the second by 20 to get 5x + 3y = 285 and 4x - 5y = 80. Solving gives x = 45 and y = 20, so x - y = 25.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) -25",
+    "B) 65",
+    "C) 25",
+    "D) 45"
+   ],
+   "distractor_rationales": {
+    "A": "right size, wrong sign",
+    "B": "sign error",
+    "D": "ignored the condition"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:h5_sys_fraction_coeffs",
+   "hints": [
+    "What would make these equations easier to work with?",
+    "Clear the fractions in each equation, then solve the system by elimination.",
+    "Multiply each equation by the least common multiple of its denominators."
+   ],
+   "solution_steps": [
+    "Clear the fractions: multiply the first equation by 15 and the second by 20 to get 5x + 3y = 285 and 4x - 5y = 80.",
+    "Solving gives x = 45 and y = 20, so x - y = 25."
+   ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "B": "m-sign",
+    "D": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG04H5-0015",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the system of equations below, k is a constant.\n7x + ky = 34\n4x + 5y = 22\nFor what value of k does the system have no solution?",
+   "correct_answer": "C",
+   "explanation": "A system of two linear equations has no solution when the lines are parallel and distinct. Parallel needs the coefficients in proportion: 7/4 = k/5, so k = 7*5/4 = 35/4. The constants 34 and 22 are not in the ratio 7:4, so the lines are distinct and the system has no solution.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 20/7",
+    "B) -35/4",
+    "C) 35/4",
+    "D) 39/4"
+   ],
+   "distractor_rationales": {
+    "A": "flipped the ratio",
+    "B": "right size, wrong sign",
+    "D": "Off by one: a small arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:h5_sys_k_no_solution",
+   "hints": [
+    "What do the graphs of a system with no solution look like?",
+    "No solution means parallel, distinct lines: the x and y coefficients are in the same ratio, the constants are not.",
+    "Set the ratio of the x coefficients equal to the ratio of the y coefficients and solve for k."
+   ],
+   "solution_steps": [
+    "A system of two linear equations has no solution when the lines are parallel and distinct.",
+    "Parallel needs the coefficients in proportion: 7/4 = k/5, so k = 7*5/4 = 35/4.",
+    "The constants 34 and 22 are not in the ratio 7:4, so the lines are distinct and the system has no solution.",
+    "So the answer is 35/4."
+   ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "B": "m-sign",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG04H5-0016",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "4x + 3y = -12\n2x + 5y = 20\nIf (x, y) is the solution to the system of equations above, what is the value of 8x + 13y?",
+   "correct_answer": "B",
+   "explanation": "There is no need to find x and y. Take the first equation plus 2 times the second: 8x + 13y = -12 + 40 = 28.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) -52",
+    "B) 28",
+    "C) -4",
+    "D) 8"
+   ],
+   "distractor_rationales": {
+    "A": "sign error",
+    "C": "swapped the factors",
+    "D": "arithmetic slip"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:h5_sys_combo",
+   "hints": [
+    "Can you get the requested expression straight from the two equations?",
+    "Add or subtract multiples of the equations so the left side becomes the requested expression.",
+    "Find how many of each equation you need by matching the x coefficient first, then check the y coefficient."
+   ],
+   "solution_steps": [
+    "There is no need to find x and y.",
+    "Take the first equation plus 2 times the second: 8x + 13y = -12 + 40 = 28."
+   ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "C": "m-rule",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG04H5-0017",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In the system of equations below, a and b are constants.\n5y = 15 - 3x\nax + by = 20\nIf the system has infinitely many solutions, what is the value of a + b?",
+   "correct_answer": "32/3",
+   "explanation": "Rewrite the first equation as 3x + 5y = 15. For infinitely many solutions the second equation must be a multiple of it. The constants give the multiple: 20/15 = 4/3. So a = 4/3*3 = 4 and b = 4/3*5 = 20/3, and a + b = 32/3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "32/3",
+    "10.66",
+    "10.67"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:h5_sys_infinite_ab",
+   "hints": [
+    "What must be true of two equations whose graphs are the same line?",
+    "Infinitely many solutions means one equation is a constant multiple of the other.",
+    "Put both equations in the same form, then use the constants to find the multiple."
+   ],
+   "solution_steps": [
+    "Rewrite the first equation as 3x + 5y = 15.",
+    "For infinitely many solutions the second equation must be a multiple of it.",
+    "The constants give the multiple: 20/15 = 4/3.",
+    "So a = 4/3*3 = 4 and b = 4/3*5 = 20/3, and a + b = 32/3."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG04H5-0018",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "A science museum charges $16 for a day pass. Last month it sold 157 passes, some day passes and the rest season passes, for a total of $4,020. If each season pass had cost $10 more, the total would have been $4,540. What is the price, in dollars, of one season pass?",
+   "correct_answer": "A",
+   "explanation": "Only the season passes change the total, so there were (4540 - 4020)/10 = 52 season passes and 157 - 52 = 105 day passes. The day passes brought in 16*105 = 1680, so the season passes brought in 4020 - 1680 = 2340, and one costs 2340/52 = 45.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 45",
+    "B) 55",
+    "C) 52",
+    "D) 26"
+   ],
+   "distractor_rationales": {
+    "B": "ignored the condition",
+    "C": "confused the coefficient with the variable",
+    "D": "treated every ticket as the same price"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:h5_sys_passes",
+   "hints": [
+    "What two facts does the story give you about the two kinds of passes?",
+    "Write one equation for the number of passes and one for the money, then solve the system.",
+    "Solve the count equation for one variable and substitute it into the money equation."
+   ],
+   "solution_steps": [
+    "Only the season passes change the total, so there were (4540 - 4020)/10 = 52 season passes and 157 - 52 = 105 day passes.",
+    "The day passes brought in 16*105 = 1680, so the season passes brought in 4020 - 1680 = 2340, and one costs 2340/52 = 45."
+   ],
+   "distractor_traps": {
+    "B": "m-asked",
+    "C": "m-read",
+    "D": "m-setup"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG04H5-0019",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A lab technician mixes a 10% saline solution with a 40% saline solution to make 60 liters of a 17% saline solution. How many liters of the 40% solution does the technician use?",
+   "correct_answer": "D",
+   "explanation": "Let w and s be the liters of the 10% and 40% solutions: w + s = 60 and 0.10w + 0.40s = 0.17(60). Substitute w = 60 - s: 10(60) + 30s = 17(60), so 30s = 420 and s = 14.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 46",
+    "B) 25.5",
+    "C) 10.5",
+    "D) 14"
+   ],
+   "distractor_rationales": {
+    "A": "reversed x and y",
+    "B": "ignored the condition",
+    "C": "algebra slip when isolating the variable"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:h5_sys_mixture",
+   "hints": [
+    "What two quantities are conserved when the solutions are mixed?",
+    "Write one equation for the total volume and one for the amount of salt, then solve.",
+    "Substitute the volume equation into the salt equation so only one unknown is left."
+   ],
+   "solution_steps": [
+    "Let w and s be the liters of the 10% and 40% solutions: w + s = 60 and 0.10w + 0.40s = 0.17(60).",
+    "Substitute w = 60 - s: 10(60) + 30s = 17(60), so 30s = 420 and s = 14."
+   ],
+   "distractor_traps": {
+    "A": "m-read",
+    "B": "m-asked",
+    "C": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG04H5-0020",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "In the system of equations below, k is a constant.\ny = 3x + k\n4x - 3y = -10\nThe solution (x, y) of the system has y equal to twice x. What is the value of k?",
+   "correct_answer": "-5",
+   "explanation": "Put y = 2x into the second equation: 4x - 3(2x) = -10, so -2x = -10 and x = 5. Then y = 10. From the first equation, k = y - 3x = 10 - 15 = -5.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-5",
+    "-5.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-04:h5_sys_on_diagonal",
+   "hints": [
+    "How does the extra fact about the solution help you?",
+    "Use the stated relation between y and x to solve the equation with no unknown constant first.",
+    "Replace y in the second equation, find x and y, then substitute both into the first equation."
+   ],
+   "solution_steps": [
+    "Put y = 2x into the second equation: 4x - 3(2x) = -10, so -2x = -10 and x = 5.",
+    "Then y = 10.",
+    "From the first equation, k = y - 3x = 10 - 15 = -5."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG02H5-0001",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the xy-plane, line s has equation 4x - 5y = 11. Line t is perpendicular to line s and passes through the point (6, -8). What is the y-coordinate of the y-intercept of line t?",
+   "correct_answer": "B",
+   "explanation": "Line s is y = (4/5)x - 11/5, so its slope is 4/5. Line t has slope -5/4, the negative reciprocal. Its y-intercept is -8 - (-5/4)(6) = -1/2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) -31/2",
+    "B) -1/2",
+    "C) -16/5",
+    "D) -64/5"
+   ],
+   "distractor_rationales": {
+    "A": "reciprocal without the sign change",
+    "C": "negative without taking the reciprocal",
+    "D": "used the slope of line s"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h5_perp_yint",
+   "hints": [
+    "How are the slopes of two perpendicular lines related?",
+    "Find the slope of the given line, take its negative reciprocal, then use the point to find the intercept.",
+    "Solve the given equation for y to read its slope."
+   ],
+   "solution_steps": [
+    "Line s is y = (4/5)x - 11/5, so its slope is 4/5.",
+    "Line t has slope -5/4, the negative reciprocal.",
+    "Its y-intercept is -8 - (-5/4)(6) = -1/2."
+   ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "C": "m-rule",
+    "D": "m-rule"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG02H5-0002",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the xy-plane, the graph of ax + 5y = 25, where a is a positive constant, has an x-intercept whose x-coordinate is 1 more than the y-coordinate of its y-intercept. What is the value of a?",
+   "correct_answer": "B",
+   "explanation": "The y-intercept is at y = 25/5 = 5. The x-intercept is at x = 25/a, so 25/a = 5 + 1 = 6 and a = 25/6.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 25/4",
+    "B) 25/6",
+    "C) 6/25",
+    "D) 25/26"
+   ],
+   "distractor_rationales": {
+    "A": "sign error",
+    "C": "flipped the ratio",
+    "D": "algebra slip when isolating the variable"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h5_intercept_gap",
+   "hints": [
+    "Where does a line cross each axis?",
+    "Set y to zero for the x-intercept and x to zero for the y-intercept, then use the stated relationship.",
+    "Find the y-intercept first, since it does not depend on the unknown constant."
+   ],
+   "solution_steps": [
+    "The y-intercept is at y = 25/5 = 5.",
+    "The x-intercept is at x = 25/a, so 25/a = 5 + 1 = 6 and a = 25/6."
+   ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "C": "m-formula",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG02H5-0003",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "A line in the xy-plane passes through the points (2, 7) and (5, -11). What is the x-coordinate of the line's x-intercept?",
+   "correct_answer": "19/6",
+   "explanation": "The slope is (-11 - 7)/(5 - 2) = -6. Set y = 0 in y - 7 = -6(x - 2): x - 2 = -7/(-6) = 7/6, so x = 19/6.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "19/6",
+    "3.166",
+    "3.167"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h5_xint_two_points",
+   "hints": [
+    "At the x-intercept, what is the value of y?",
+    "Find the slope from the two points, then find where the line reaches a height of zero.",
+    "Write the line in point-slope form, set y equal to zero and solve for x."
+   ],
+   "solution_steps": [
+    "The slope is (-11 - 7)/(5 - 2) = -6.",
+    "Set y = 0 in y - 7 = -6(x - 2): x - 2 = -7/(-6) = 7/6, so x = 19/6."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG02H5-0004",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The equation 3d + 50g = 3,200 relates the distance d, in kilometers, that a camper van has traveled since its last refueling and the amount of fuel g, in liters, left in its tank. According to the equation, how many liters of fuel does the camper van use per 150 kilometers?",
+   "correct_answer": "A",
+   "explanation": "Solve for g: g = 64 - (3/50)d. Each kilometer uses 3/50 liter, so 150 kilometers use 150*3/50 = 9 liters.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 9",
+    "B) 2500",
+    "C) 0.06",
+    "D) 64"
+   ],
+   "distractor_rationales": {
+    "B": "flipped the ratio",
+    "C": "unit conversion error",
+    "D": "confused the slope with the intercept"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h5_fuel_rate",
+   "hints": [
+    "Which quantity changes when the other one increases by one unit?",
+    "Solve the equation for the fuel left; the coefficient of distance is the fuel used per kilometer.",
+    "Rearrange so the fuel variable is alone, then scale the rate to the distance asked about."
+   ],
+   "solution_steps": [
+    "Solve for g: g = 64 - (3/50)d.",
+    "Each kilometer uses 3/50 liter, so 150 kilometers use 150*3/50 = 9 liters."
+   ],
+   "distractor_traps": {
+    "B": "m-formula",
+    "C": "m-unit",
+    "D": "m-read"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG02H5-0005",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The point (3k, k + 3) lies on the line 4x - 2y = -36 in the xy-plane, where k is a constant. What is the value of k?",
+   "correct_answer": "C",
+   "explanation": "Substitute x = 3k and y = k + 3: 4(3k) - 2(k + 3) = -36, so 10k - 6 = -36. Then 10k = -30 and k = -3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) -21/5",
+    "B) -15",
+    "C) -3",
+    "D) -17/5"
+   ],
+   "distractor_rationales": {
+    "A": "sign error",
+    "B": "algebra slip when isolating the variable",
+    "D": "arithmetic slip"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h5_point_param",
+   "hints": [
+    "If a point lies on a line, what must its coordinates do?",
+    "Substitute both coordinates, written in terms of the constant, into the equation and solve.",
+    "Replace x and y with their expressions in k, distribute, and collect the k terms."
+   ],
+   "solution_steps": [
+    "Substitute x = 3k and y = k + 3: 4(3k) - 2(k + 3) = -36, so 10k - 6 = -36.",
+    "Then 10k = -30 and k = -3."
+   ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "B": "m-slip",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG02H5-0006",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The equation 5V + 90h = 3,115 gives the volume V, in liters, of water left in a tank h hours after it starts draining. According to the equation, how many liters of water drain from the tank every 45 minutes?",
+   "correct_answer": "13.5",
+   "explanation": "Solve for V: V = 623 - (18)h, so the tank loses 18 liters per hour. 45 minutes is 3/4 hour, so it loses 18*3/4 = 13.5 liters.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "13.5",
+    "27/2"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h5_drain_minutes",
+   "hints": [
+    "Which number in the equation tells you how fast the volume changes per hour?",
+    "Solve for the volume to find the hourly rate, then convert the time interval to hours.",
+    "Write the volume as a starting amount minus a rate times the hours."
+   ],
+   "solution_steps": [
+    "Solve for V.",
+    "V = 623 - (18)h.",
+    "The tank loses 18 liters per hour. 45 minutes is 3/4 hour.",
+    "It loses 18*3/4 = 13.5 liters."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG02H5-0007",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the xy-plane, line s has equation 4x - 5y = 25. Line t is perpendicular to line s and passes through the point (4, -3). What is the y-coordinate of the y-intercept of line t?",
+   "correct_answer": "B",
+   "explanation": "Line s is y = (4/5)x - 5, so its slope is 4/5. Line t has slope -5/4, the negative reciprocal. Its y-intercept is -3 - (-5/4)(4) = 2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) -8",
+    "B) 2",
+    "C) 1/5",
+    "D) -31/5"
+   ],
+   "distractor_rationales": {
+    "A": "reciprocal without the sign change",
+    "C": "negative without taking the reciprocal",
+    "D": "used the slope of line s"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h5_perp_yint",
+   "hints": [
+    "How are the slopes of two perpendicular lines related?",
+    "Find the slope of the given line, take its negative reciprocal, then use the point to find the intercept.",
+    "Solve the given equation for y to read its slope."
+   ],
+   "solution_steps": [
+    "Line s is y = (4/5)x - 5, so its slope is 4/5.",
+    "Line t has slope -5/4, the negative reciprocal.",
+    "Its y-intercept is -3 - (-5/4)(4) = 2."
+   ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "C": "m-rule",
+    "D": "m-rule"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG02H5-0008",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the xy-plane, the graph of ax + 3y = 18, where a is a positive constant, has an x-intercept whose x-coordinate is 9 more than the y-coordinate of its y-intercept. What is the value of a?",
+   "correct_answer": "B",
+   "explanation": "The y-intercept is at y = 18/3 = 6. The x-intercept is at x = 18/a, so 18/a = 6 + 9 = 15 and a = 18/15.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) -6",
+    "B) 6/5",
+    "C) 5/6",
+    "D) 2/3"
+   ],
+   "distractor_rationales": {
+    "A": "sign error",
+    "C": "flipped the ratio",
+    "D": "algebra slip when isolating the variable"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h5_intercept_gap",
+   "hints": [
+    "Where does a line cross each axis?",
+    "Set y to zero for the x-intercept and x to zero for the y-intercept, then use the stated relationship.",
+    "Find the y-intercept first, since it does not depend on the unknown constant."
+   ],
+   "solution_steps": [
+    "The y-intercept is at y = 18/3 = 6.",
+    "The x-intercept is at x = 18/a, so 18/a = 6 + 9 = 15 and a = 18/15.",
+    "So the answer is 6/5."
+   ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "C": "m-formula",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG02H5-0009",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "A line in the xy-plane passes through the points (-4, 9) and (-1, 5). What is the x-coordinate of the line's x-intercept?",
+   "correct_answer": "11/4",
+   "explanation": "The slope is (5 - 9)/(-1 - (-4)) = -4/3. Set y = 0 in y - 9 = -4/3(x - (-4)): x - (-4) = -9/(-4/3) = 27/4, so x = 11/4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "11/4",
+    "2.75"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h5_xint_two_points",
+   "hints": [
+    "At the x-intercept, what is the value of y?",
+    "Find the slope from the two points, then find where the line reaches a height of zero.",
+    "Write the line in point-slope form, set y equal to zero and solve for x."
+   ],
+   "solution_steps": [
+    "The slope is (5 - 9)/(-1 - (-4)) = -4/3.",
+    "Set y = 0 in y - 9 = -4/3(x - (-4)): x - (-4) = -9/(-4/3) = 27/4, so x = 11/4."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG02H5-0010",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The equation 3d + 25g = 1,075 relates the distance d, in kilometers, that a delivery van has traveled since its last refueling and the amount of fuel g, in liters, left in its tank. According to the equation, how many liters of fuel does the delivery van use per 100 kilometers?",
+   "correct_answer": "A",
+   "explanation": "Solve for g: g = 43 - (3/25)d. Each kilometer uses 3/25 liter, so 100 kilometers use 100*3/25 = 12 liters.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 12",
+    "B) 833.33",
+    "C) 0.12",
+    "D) 43"
+   ],
+   "distractor_rationales": {
+    "B": "flipped the ratio",
+    "C": "unit conversion error",
+    "D": "confused the slope with the intercept"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h5_fuel_rate",
+   "hints": [
+    "Which quantity changes when the other one increases by one unit?",
+    "Solve the equation for the fuel left; the coefficient of distance is the fuel used per kilometer.",
+    "Rearrange so the fuel variable is alone, then scale the rate to the distance asked about."
+   ],
+   "solution_steps": [
+    "Solve for g: g = 43 - (3/25)d.",
+    "Each kilometer uses 3/25 liter, so 100 kilometers use 100*3/25 = 12 liters."
+   ],
+   "distractor_traps": {
+    "B": "m-formula",
+    "C": "m-unit",
+    "D": "m-read"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG02H5-0011",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The point (-2k, k + 2) lies on the line 5x - 7y = -184 in the xy-plane, where k is a constant. What is the value of k?",
+   "correct_answer": "C",
+   "explanation": "Substitute x = -2k and y = k + 2: 5(-2k) - 7(k + 2) = -184, so -17k - 14 = -184. Then -17k = -170 and k = 10.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 198/17",
+    "B) 85",
+    "C) 10",
+    "D) 177/17"
+   ],
+   "distractor_rationales": {
+    "A": "sign error",
+    "B": "algebra slip when isolating the variable",
+    "D": "arithmetic slip"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h5_point_param",
+   "hints": [
+    "If a point lies on a line, what must its coordinates do?",
+    "Substitute both coordinates, written in terms of the constant, into the equation and solve.",
+    "Replace x and y with their expressions in k, distribute, and collect the k terms."
+   ],
+   "solution_steps": [
+    "Substitute x = -2k and y = k + 2: 5(-2k) - 7(k + 2) = -184, so -17k - 14 = -184.",
+    "Then -17k = -170 and k = 10."
+   ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "B": "m-slip",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG02H5-0012",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The equation 2V + 90h = 806 gives the volume V, in liters, of water left in a tank h hours after it starts draining. According to the equation, how many liters of water drain from the tank every 15 minutes?",
+   "correct_answer": "11.25",
+   "explanation": "Solve for V: V = 403 - (45)h, so the tank loses 45 liters per hour. 15 minutes is 1/4 hour, so it loses 45*1/4 = 11.25 liters.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "11.25",
+    "45/4"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h5_drain_minutes",
+   "hints": [
+    "Which number in the equation tells you how fast the volume changes per hour?",
+    "Solve for the volume to find the hourly rate, then convert the time interval to hours.",
+    "Write the volume as a starting amount minus a rate times the hours."
+   ],
+   "solution_steps": [
+    "Solve for V.",
+    "V = 403 - (45)h.",
+    "The tank loses 45 liters per hour. 15 minutes is 1/4 hour.",
+    "It loses 45*1/4 = 11.25 liters."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG02H5-0013",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the xy-plane, line s has equation 5x - 7y = 23. Line t is perpendicular to line s and passes through the point (2, 8). What is the y-coordinate of the y-intercept of line t?",
+   "correct_answer": "D",
+   "explanation": "Line s is y = (5/7)x - 23/7, so its slope is 5/7. Line t has slope -7/5, the negative reciprocal. Its y-intercept is 8 - (-7/5)(2) = 54/5.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 26/5",
+    "B) 66/7",
+    "C) 46/7",
+    "D) 54/5"
+   ],
+   "distractor_rationales": {
+    "A": "reciprocal without the sign change",
+    "B": "negative without taking the reciprocal",
+    "C": "used the slope of line s"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h5_perp_yint",
+   "hints": [
+    "How are the slopes of two perpendicular lines related?",
+    "Find the slope of the given line, take its negative reciprocal, then use the point to find the intercept.",
+    "Solve the given equation for y to read its slope."
+   ],
+   "solution_steps": [
+    "Line s is y = (5/7)x - 23/7, so its slope is 5/7.",
+    "Line t has slope -7/5, the negative reciprocal.",
+    "Its y-intercept is 8 - (-7/5)(2) = 54/5."
+   ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "B": "m-rule",
+    "C": "m-rule"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG02H5-0014",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the xy-plane, the graph of ax + 6y = 18, where a is a positive constant, has an x-intercept whose x-coordinate is 1 more than the y-coordinate of its y-intercept. What is the value of a?",
+   "correct_answer": "A",
+   "explanation": "The y-intercept is at y = 18/6 = 3. The x-intercept is at x = 18/a, so 18/a = 3 + 1 = 4 and a = 18/4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 9/2",
+    "B) 9",
+    "C) 2/9",
+    "D) 18/19"
+   ],
+   "distractor_rationales": {
+    "B": "sign error",
+    "C": "flipped the ratio",
+    "D": "algebra slip when isolating the variable"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h5_intercept_gap",
+   "hints": [
+    "Where does a line cross each axis?",
+    "Set y to zero for the x-intercept and x to zero for the y-intercept, then use the stated relationship.",
+    "Find the y-intercept first, since it does not depend on the unknown constant."
+   ],
+   "solution_steps": [
+    "The y-intercept is at y = 18/6 = 3.",
+    "The x-intercept is at x = 18/a, so 18/a = 3 + 1 = 4 and a = 18/4.",
+    "So the answer is 9/2."
+   ],
+   "distractor_traps": {
+    "B": "m-sign",
+    "C": "m-formula",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG02H5-0015",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "A line in the xy-plane passes through the points (4, 4) and (5, -5). What is the x-coordinate of the line's x-intercept?",
+   "correct_answer": "40/9",
+   "explanation": "The slope is (-5 - 4)/(5 - 4) = -9. Set y = 0 in y - 4 = -9(x - 4): x - 4 = -4/(-9) = 4/9, so x = 40/9.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "40/9",
+    "4.444"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h5_xint_two_points",
+   "hints": [
+    "At the x-intercept, what is the value of y?",
+    "Find the slope from the two points, then find where the line reaches a height of zero.",
+    "Write the line in point-slope form, set y equal to zero and solve for x."
+   ],
+   "solution_steps": [
+    "The slope is (-5 - 4)/(5 - 4) = -9.",
+    "Set y = 0 in y - 4 = -9(x - 4): x - 4 = -4/(-9) = 4/9, so x = 40/9."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG02H5-0016",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The equation 3d + 25g = 1,700 relates the distance d, in kilometers, that a tour bus has traveled since its last refueling and the amount of fuel g, in liters, left in its tank. According to the equation, how many liters of fuel does the tour bus use per 100 kilometers?",
+   "correct_answer": "B",
+   "explanation": "Solve for g: g = 68 - (3/25)d. Each kilometer uses 3/25 liter, so 100 kilometers use 100*3/25 = 12 liters.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 833.33",
+    "B) 12",
+    "C) 0.12",
+    "D) 68"
+   ],
+   "distractor_rationales": {
+    "A": "flipped the ratio",
+    "C": "unit conversion error",
+    "D": "confused the slope with the intercept"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h5_fuel_rate",
+   "hints": [
+    "Which quantity changes when the other one increases by one unit?",
+    "Solve the equation for the fuel left; the coefficient of distance is the fuel used per kilometer.",
+    "Rearrange so the fuel variable is alone, then scale the rate to the distance asked about."
+   ],
+   "solution_steps": [
+    "Solve for g: g = 68 - (3/25)d.",
+    "Each kilometer uses 3/25 liter, so 100 kilometers use 100*3/25 = 12 liters."
+   ],
+   "distractor_traps": {
+    "A": "m-formula",
+    "C": "m-unit",
+    "D": "m-read"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG02H5-0017",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The point (2k, k + 5) lies on the line 4x - 6y = -54 in the xy-plane, where k is a constant. What is the value of k?",
+   "correct_answer": "A",
+   "explanation": "Substitute x = 2k and y = k + 5: 4(2k) - 6(k + 5) = -54, so 2k - 30 = -54. Then 2k = -24 and k = -12.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) -12",
+    "B) -42",
+    "C) 12",
+    "D) -24"
+   ],
+   "distractor_rationales": {
+    "B": "sign error",
+    "C": "algebra slip when isolating the variable",
+    "D": "arithmetic slip"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h5_point_param",
+   "hints": [
+    "If a point lies on a line, what must its coordinates do?",
+    "Substitute both coordinates, written in terms of the constant, into the equation and solve.",
+    "Replace x and y with their expressions in k, distribute, and collect the k terms."
+   ],
+   "solution_steps": [
+    "Substitute x = 2k and y = k + 5: 4(2k) - 6(k + 5) = -54, so 2k - 30 = -54.",
+    "Then 2k = -24 and k = -12."
+   ],
+   "distractor_traps": {
+    "B": "m-sign",
+    "C": "m-slip",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG02H5-0018",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The equation 2V + 120h = 918 gives the volume V, in liters, of water left in a tank h hours after it starts draining. According to the equation, how many liters of water drain from the tank every 20 minutes?",
+   "correct_answer": "20",
+   "explanation": "Solve for V: V = 459 - (60)h, so the tank loses 60 liters per hour. 20 minutes is 1/3 hour, so it loses 60*1/3 = 20 liters.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "20",
+    "20.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h5_drain_minutes",
+   "hints": [
+    "Which number in the equation tells you how fast the volume changes per hour?",
+    "Solve for the volume to find the hourly rate, then convert the time interval to hours.",
+    "Write the volume as a starting amount minus a rate times the hours."
+   ],
+   "solution_steps": [
+    "Solve for V.",
+    "V = 459 - (60)h.",
+    "The tank loses 60 liters per hour. 20 minutes is 1/3 hour.",
+    "It loses 60*1/3 = 20 liters."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG02H5-0019",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the xy-plane, line s has equation 5x - 4y = 29. Line t is perpendicular to line s and passes through the point (-6, 8). What is the y-coordinate of the y-intercept of line t?",
+   "correct_answer": "B",
+   "explanation": "Line s is y = (5/4)x - 29/4, so its slope is 5/4. Line t has slope -4/5, the negative reciprocal. Its y-intercept is 8 - (-4/5)(-6) = 16/5.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 64/5",
+    "B) 16/5",
+    "C) 1/2",
+    "D) 31/2"
+   ],
+   "distractor_rationales": {
+    "A": "reciprocal without the sign change",
+    "C": "negative without taking the reciprocal",
+    "D": "used the slope of line s"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h5_perp_yint",
+   "hints": [
+    "How are the slopes of two perpendicular lines related?",
+    "Find the slope of the given line, take its negative reciprocal, then use the point to find the intercept.",
+    "Solve the given equation for y to read its slope."
+   ],
+   "solution_steps": [
+    "Line s is y = (5/4)x - 29/4, so its slope is 5/4.",
+    "Line t has slope -4/5, the negative reciprocal.",
+    "Its y-intercept is 8 - (-4/5)(-6) = 16/5."
+   ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "C": "m-rule",
+    "D": "m-rule"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG02H5-0020",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the xy-plane, the graph of ax + 5y = 20, where a is a positive constant, has an x-intercept whose x-coordinate is 3 more than the y-coordinate of its y-intercept. What is the value of a?",
+   "correct_answer": "C",
+   "explanation": "The y-intercept is at y = 20/5 = 4. The x-intercept is at x = 20/a, so 20/a = 4 + 3 = 7 and a = 20/7.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 20",
+    "B) 7/20",
+    "C) 20/7",
+    "D) 20/23"
+   ],
+   "distractor_rationales": {
+    "A": "sign error",
+    "B": "flipped the ratio",
+    "D": "algebra slip when isolating the variable"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-02:h5_intercept_gap",
+   "hints": [
+    "Where does a line cross each axis?",
+    "Set y to zero for the x-intercept and x to zero for the y-intercept, then use the stated relationship.",
+    "Find the y-intercept first, since it does not depend on the unknown constant."
+   ],
+   "solution_steps": [
+    "The y-intercept is at y = 20/5 = 4.",
+    "The x-intercept is at x = 20/a, so 20/a = 4 + 3 = 7 and a = 20/7."
+   ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "B": "m-formula",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG03H5-0001",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "For the linear function f, f(-4) = -3f(-2) and f(2) = -18. What is the value of f(0)?",
+   "correct_answer": "B",
+   "explanation": "Write f(x) = ax + b. The first fact gives -4a + b = -3(-2a + b), so -10a = -4b. The second gives 2a + b = -18. Solving, a = -4 and b = -10, so f(0) = -10.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) -4",
+    "B) -10",
+    "C) 10",
+    "D) -18"
+   ],
+   "distractor_rationales": {
+    "A": "confused the slope with the intercept",
+    "C": "right size, wrong sign",
+    "D": "ignored the condition"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h5_f_ratio_values",
+   "hints": [
+    "What two unknowns describe any linear function?",
+    "Write the function with an unknown slope and intercept, turn each fact into an equation, and solve the system.",
+    "Translate the first fact carefully: one output equals a multiple of another output."
+   ],
+   "solution_steps": [
+    "Write f(x) = ax + b.",
+    "The first fact gives -4a + b = -3(-2a + b), so -10a = -4b.",
+    "The second gives 2a + b = -18.",
+    "Solving, a = -4 and b = -10, so f(0) = -10."
+   ],
+   "distractor_traps": {
+    "A": "m-read",
+    "C": "m-sign",
+    "D": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG03H5-0002",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "For the linear function f, f(3) = 27 and f(4) = 30. The graph of the linear function g is perpendicular to the graph of f, and the two graphs intersect at the x-intercept of the graph of f. What is the value of g(0)?",
+   "correct_answer": "D",
+   "explanation": "The slope of f is (30 - 27)/(4 - 3) = 3, and f is 0 at x = -6. The slope of g is -1/3, and g passes through (-6, 0), so g(0) = (-1/3)(0 - (-6)) = -2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 2",
+    "B) -18",
+    "C) 18",
+    "D) -2"
+   ],
+   "distractor_rationales": {
+    "A": "reciprocal without the sign change",
+    "B": "negative without taking the reciprocal",
+    "C": "ignored the condition"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h5_perp_at_xint",
+   "hints": [
+    "What two pieces of information fix a line?",
+    "Find the slope and x-intercept of the first function, then build the perpendicular line through that intercept.",
+    "Use the two given values to find the slope of the first function, then where it equals zero."
+   ],
+   "solution_steps": [
+    "The slope of f is (30 - 27)/(4 - 3) = 3, and f is 0 at x = -6.",
+    "The slope of g is -1/3, and g passes through (-6, 0), so g(0) = (-1/3)(0 - (-6)) = -2."
+   ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "B": "m-rule",
+    "C": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG03H5-0003",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "For the linear function f, the graph of y = f(x) has a positive slope, and f(f(x)) = 4x - 18 for all x. What is the value of f(-2)?",
+   "correct_answer": "-10",
+   "explanation": "Write f(x) = ax + b. Then f(f(x)) = a(ax + b) + b = a^2x + (a + 1)b. Match: a^2 = 4, and a > 0, so a = 2; then 3b = -18, so b = -6. So f(-2) = 2(-2) - 6 = -10.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-10",
+    "-10.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h5_compose_back",
+   "hints": [
+    "What do you get when you put a linear function inside itself?",
+    "Write the function with unknown slope and intercept, compose it with itself, and match coefficients.",
+    "Match the coefficients of x first, and use the sign of the slope to choose between the two options."
+   ],
+   "solution_steps": [
+    "Write f(x) = ax + b.",
+    "Then f(f(x)) = a(ax + b) + b = a^2x + (a + 1)b.",
+    "Match: a^2 = 4, and a > 0, so a = 2; then 3b = -18, so b = -6.",
+    "So f(-2) = 2(-2) - 6 = -10."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG03H5-0004",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The table shows three values of the linear functions f and g. For what value of x is f(x) = g(x)?",
+   "correct_answer": "C",
+   "explanation": "From the table, f changes by -6 and g by 12 for every 2 units of x, so f(x) = -3x + 16 and g(x) = 6x - 47. Setting them equal: -9x = -63, so x = 7.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "stimulus": "| x | f(x) | g(x) |\n| --- | --- | --- |\n| 0 | 16 | -47 |\n| 2 | 10 | -35 |\n| 4 | 4 | -23 |",
+   "calculator_allowed": true,
+   "options": [
+    "A) -5",
+    "B) -7",
+    "C) 7",
+    "D) 9"
+   ],
+   "distractor_rationales": {
+    "A": "reversed x and y",
+    "B": "right size, wrong sign",
+    "D": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h5_two_tables_meet",
+   "hints": [
+    "How can you write each function from its table?",
+    "Find each function's slope and intercept from the table, then set the two rules equal.",
+    "The row with the smallest input gives each intercept; use the change between rows for each slope."
+   ],
+   "solution_steps": [
+    "From the table, f changes by -6 and g by 12 for every 2 units of x, so f(x) = -3x + 16 and g(x) = 6x - 47.",
+    "Setting them equal: -9x = -63, so x = 7."
+   ],
+   "distractor_traps": {
+    "A": "m-read",
+    "B": "m-sign",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG03H5-0005",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "For the linear function f, the graph of y = f(x - 4) - 6 in the xy-plane passes through the points (-3, 5) and (7, -15). What is the value of f(0)?",
+   "correct_answer": "A",
+   "explanation": "Shifting a line does not change its slope, so f has slope (-15 - 5)/(7 - (-3)) = -2. The first point gives f(-3 - 4) - 6 = 5, so f(-7) = 11. Then f(0) = 11 - (-2)(-7) = -3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) -3",
+    "B) 13",
+    "C) -15",
+    "D) -1"
+   ],
+   "distractor_rationales": {
+    "B": "flipped one sign",
+    "C": "added instead of subtracting",
+    "D": "ignored the condition"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h5_transform_values",
+   "hints": [
+    "Does shifting a graph change its slope?",
+    "Use the points to find the slope, then undo the horizontal and vertical shifts to get a point on the original graph.",
+    "A point on the shifted graph moves left by the horizontal shift and down by the vertical shift to land on the original graph."
+   ],
+   "solution_steps": [
+    "Shifting a line does not change its slope, so f has slope (-15 - 5)/(7 - (-3)) = -2.",
+    "The first point gives f(-3 - 4) - 6 = 5, so f(-7) = 11.",
+    "Then f(0) = 11 - (-2)(-7) = -3."
+   ],
+   "distractor_traps": {
+    "B": "m-sign",
+    "C": "m-setup",
+    "D": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG03H5-0006",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "A candle burns at a constant rate, so its height is a linear function of the time since it was lit. 60 minutes after it was lit, the candle was 10.8 centimeters tall, and 2 hours after it was lit, it was 9 centimeters tall. How many minutes after it was lit will the candle burn down completely?",
+   "correct_answer": "420",
+   "explanation": "2 hours is 120 minutes. The candle loses (10.8 - 9)/(120 - 60) = 0.03 centimeter per minute. Its height when lit was 10.8 + 0.03*60 = 12.6, and it reaches 0 after 12.6/0.03 = 420 minutes.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "420",
+    "420.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h5_candle",
+   "hints": [
+    "What is the candle's height when it has burned down completely?",
+    "Find the rate from the two measurements, use it to find the starting height, then find when the height reaches zero.",
+    "Convert both times to the same unit before you compute the rate."
+   ],
+   "solution_steps": [
+    "2 hours is 120 minutes.",
+    "The candle loses (10.8 - 9)/(120 - 60) = 0.03 centimeter per minute.",
+    "Its height when lit was 10.8 + 0.03*60 = 12.6, and it reaches 0 after 12.6/0.03 = 420 minutes."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG03H5-0007",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "For the linear function f, f(7) = -4f(2) and f(-1) = -16. What is the value of f(0)?",
+   "correct_answer": "D",
+   "explanation": "Write f(x) = ax + b. The first fact gives 7a + b = -4(2a + b), so 15a = -5b. The second gives -a + b = -16. Solving, a = 4 and b = -12, so f(0) = -12.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 4",
+    "B) 12",
+    "C) -16",
+    "D) -12"
+   ],
+   "distractor_rationales": {
+    "A": "confused the slope with the intercept",
+    "B": "right size, wrong sign",
+    "C": "ignored the condition"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h5_f_ratio_values",
+   "hints": [
+    "What two unknowns describe any linear function?",
+    "Write the function with an unknown slope and intercept, turn each fact into an equation, and solve the system.",
+    "Translate the first fact carefully: one output equals a multiple of another output."
+   ],
+   "solution_steps": [
+    "Write f(x) = ax + b.",
+    "The first fact gives 7a + b = -4(2a + b), so 15a = -5b.",
+    "The second gives -a + b = -16.",
+    "Solving, a = 4 and b = -12, so f(0) = -12."
+   ],
+   "distractor_traps": {
+    "A": "m-read",
+    "B": "m-sign",
+    "C": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG03H5-0008",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "For the linear function f, f(-4) = 3 and f(0) = 9. The graph of the linear function g is perpendicular to the graph of f, and the two graphs intersect at the x-intercept of the graph of f. What is the value of g(0)?",
+   "correct_answer": "D",
+   "explanation": "The slope of f is (9 - 3)/(0 - (-4)) = 3/2, and f is 0 at x = -6. The slope of g is -2/3, and g passes through (-6, 0), so g(0) = (-2/3)(0 - (-6)) = -4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 4",
+    "B) -9",
+    "C) 9",
+    "D) -4"
+   ],
+   "distractor_rationales": {
+    "A": "reciprocal without the sign change",
+    "B": "negative without taking the reciprocal",
+    "C": "ignored the condition"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h5_perp_at_xint",
+   "hints": [
+    "What two pieces of information fix a line?",
+    "Find the slope and x-intercept of the first function, then build the perpendicular line through that intercept.",
+    "Use the two given values to find the slope of the first function, then where it equals zero."
+   ],
+   "solution_steps": [
+    "The slope of f is (9 - 3)/(0 - (-4)) = 3/2, and f is 0 at x = -6.",
+    "The slope of g is -2/3, and g passes through (-6, 0), so g(0) = (-2/3)(0 - (-6)) = -4."
+   ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "B": "m-rule",
+    "C": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG03H5-0009",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "For the linear function f, the graph of y = f(x) has a positive slope, and f(f(x)) = 9x - 20 for all x. What is the value of f(-5)?",
+   "correct_answer": "-20",
+   "explanation": "Write f(x) = ax + b. Then f(f(x)) = a(ax + b) + b = a^2x + (a + 1)b. Match: a^2 = 9, and a > 0, so a = 3; then 4b = -20, so b = -5. So f(-5) = 3(-5) - 5 = -20.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-20",
+    "-20.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h5_compose_back",
+   "hints": [
+    "What do you get when you put a linear function inside itself?",
+    "Write the function with unknown slope and intercept, compose it with itself, and match coefficients.",
+    "Match the coefficients of x first, and use the sign of the slope to choose between the two options."
+   ],
+   "solution_steps": [
+    "Write f(x) = ax + b.",
+    "Then f(f(x)) = a(ax + b) + b = a^2x + (a + 1)b.",
+    "Match: a^2 = 9, and a > 0, so a = 3; then 4b = -20, so b = -5.",
+    "So f(-5) = 3(-5) - 5 = -20."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG03H5-0010",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The table shows three values of the linear functions f and g. For what value of x is f(x) = g(x)?",
+   "correct_answer": "D",
+   "explanation": "From the table, f changes by 10 and g by 4 for every 2 units of x, so f(x) = 5x - 57 and g(x) = 2x - 24. Setting them equal: 3x = 33, so x = 11.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "stimulus": "| x | f(x) | g(x) |\n| --- | --- | --- |\n| 0 | -57 | -24 |\n| 2 | -47 | -20 |\n| 4 | -37 | -16 |",
+   "calculator_allowed": true,
+   "options": [
+    "A) -2",
+    "B) -11",
+    "C) 13",
+    "D) 11"
+   ],
+   "distractor_rationales": {
+    "A": "reversed x and y",
+    "B": "right size, wrong sign",
+    "C": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h5_two_tables_meet",
+   "hints": [
+    "How can you write each function from its table?",
+    "Find each function's slope and intercept from the table, then set the two rules equal.",
+    "The row with the smallest input gives each intercept; use the change between rows for each slope."
+   ],
+   "solution_steps": [
+    "From the table, f changes by 10 and g by 4 for every 2 units of x, so f(x) = 5x - 57 and g(x) = 2x - 24.",
+    "Setting them equal: 3x = 33, so x = 11."
+   ],
+   "distractor_traps": {
+    "A": "m-read",
+    "B": "m-sign",
+    "C": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG03H5-0011",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "For the linear function f, the graph of y = f(x - 5) - 6 in the xy-plane passes through the points (-2, 15) and (0, 11). What is the value of f(0)?",
+   "correct_answer": "D",
+   "explanation": "Shifting a line does not change its slope, so f has slope (11 - 15)/(0 - (-2)) = -2. The first point gives f(-2 - 5) - 6 = 15, so f(-7) = 21. Then f(0) = 21 - (-2)(-7) = 7.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 27",
+    "B) -5",
+    "C) 11",
+    "D) 7"
+   ],
+   "distractor_rationales": {
+    "A": "flipped one sign",
+    "B": "added instead of subtracting",
+    "C": "ignored the condition"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h5_transform_values",
+   "hints": [
+    "Does shifting a graph change its slope?",
+    "Use the points to find the slope, then undo the horizontal and vertical shifts to get a point on the original graph.",
+    "A point on the shifted graph moves left by the horizontal shift and down by the vertical shift to land on the original graph."
+   ],
+   "solution_steps": [
+    "Shifting a line does not change its slope, so f has slope (11 - 15)/(0 - (-2)) = -2.",
+    "The first point gives f(-2 - 5) - 6 = 15, so f(-7) = 21.",
+    "Then f(0) = 21 - (-2)(-7) = 7."
+   ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "B": "m-setup",
+    "C": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG03H5-0012",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "A candle burns at a constant rate, so its height is a linear function of the time since it was lit. 40 minutes after it was lit, the candle was 16.35 centimeters tall, and 4 hours after it was lit, it was 10.35 centimeters tall. How many minutes after it was lit will the candle burn down completely?",
+   "correct_answer": "585",
+   "explanation": "4 hours is 240 minutes. The candle loses (16.35 - 10.35)/(240 - 40) = 0.03 centimeter per minute. Its height when lit was 16.35 + 0.03*40 = 17.55, and it reaches 0 after 17.55/0.03 = 585 minutes.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "585",
+    "585.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h5_candle",
+   "hints": [
+    "What is the candle's height when it has burned down completely?",
+    "Find the rate from the two measurements, use it to find the starting height, then find when the height reaches zero.",
+    "Convert both times to the same unit before you compute the rate."
+   ],
+   "solution_steps": [
+    "4 hours is 240 minutes.",
+    "The candle loses (16.35 - 10.35)/(240 - 40) = 0.03 centimeter per minute.",
+    "Its height when lit was 16.35 + 0.03*40 = 17.55, and it reaches 0 after 17.55/0.03 = 585 minutes."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG03H5-0013",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "For the linear function f, f(4) = 4f(0) and f(-2) = -2. What is the value of f(0)?",
+   "correct_answer": "C",
+   "explanation": "Write f(x) = ax + b. The first fact gives 4a + b = 4(b), so 4a = 3b. The second gives -2a + b = -2. Solving, a = 3 and b = 4, so f(0) = 4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 3",
+    "B) -4",
+    "C) 4",
+    "D) -2"
+   ],
+   "distractor_rationales": {
+    "A": "confused the slope with the intercept",
+    "B": "right size, wrong sign",
+    "D": "ignored the condition"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h5_f_ratio_values",
+   "hints": [
+    "What two unknowns describe any linear function?",
+    "Write the function with an unknown slope and intercept, turn each fact into an equation, and solve the system.",
+    "Translate the first fact carefully: one output equals a multiple of another output."
+   ],
+   "solution_steps": [
+    "Write f(x) = ax + b.",
+    "The first fact gives 4a + b = 4(b), so 4a = 3b.",
+    "The second gives -2a + b = -2.",
+    "Solving, a = 3 and b = 4, so f(0) = 4."
+   ],
+   "distractor_traps": {
+    "A": "m-read",
+    "B": "m-sign",
+    "D": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG03H5-0014",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "For the linear function f, f(3) = 0 and f(5) = 6. The graph of the linear function g is perpendicular to the graph of f, and the two graphs intersect at the x-intercept of the graph of f. What is the value of g(0)?",
+   "correct_answer": "A",
+   "explanation": "The slope of f is (6 - 0)/(5 - 3) = 3, and f is 0 at x = 3. The slope of g is -1/3, and g passes through (3, 0), so g(0) = (-1/3)(0 - 3) = 1.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 1",
+    "B) -1",
+    "C) 9",
+    "D) -9"
+   ],
+   "distractor_rationales": {
+    "B": "reciprocal without the sign change",
+    "C": "negative without taking the reciprocal",
+    "D": "ignored the condition"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h5_perp_at_xint",
+   "hints": [
+    "What two pieces of information fix a line?",
+    "Find the slope and x-intercept of the first function, then build the perpendicular line through that intercept.",
+    "Use the two given values to find the slope of the first function, then where it equals zero."
+   ],
+   "solution_steps": [
+    "The slope of f is (6 - 0)/(5 - 3) = 3, and f is 0 at x = 3.",
+    "The slope of g is -1/3, and g passes through (3, 0), so g(0) = (-1/3)(0 - 3) = 1."
+   ],
+   "distractor_traps": {
+    "B": "m-rule",
+    "C": "m-rule",
+    "D": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG03H5-0015",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 7,
+   "answer_type": "student_produced_response",
+   "stem": "For the linear function f, the graph of y = f(x) has a positive slope, and f(f(x)) = 9x - 36 for all x. What is the value of f(-6)?",
+   "correct_answer": "-27",
+   "explanation": "Write f(x) = ax + b. Then f(f(x)) = a(ax + b) + b = a^2x + (a + 1)b. Match: a^2 = 9, and a > 0, so a = 3; then 4b = -36, so b = -9. So f(-6) = 3(-6) - 9 = -27.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-27",
+    "-27.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h5_compose_back",
+   "hints": [
+    "What do you get when you put a linear function inside itself?",
+    "Write the function with unknown slope and intercept, compose it with itself, and match coefficients.",
+    "Match the coefficients of x first, and use the sign of the slope to choose between the two options."
+   ],
+   "solution_steps": [
+    "Write f(x) = ax + b.",
+    "Then f(f(x)) = a(ax + b) + b = a^2x + (a + 1)b.",
+    "Match: a^2 = 9, and a > 0, so a = 3; then 4b = -36, so b = -9.",
+    "So f(-6) = 3(-6) - 9 = -27."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG03H5-0016",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The table shows three values of the linear functions f and g. For what value of x is f(x) = g(x)?",
+   "correct_answer": "C",
+   "explanation": "From the table, f changes by 8 and g by -6 for every 2 units of x, so f(x) = 4x - 29 and g(x) = -3x + 20. Setting them equal: 7x = 49, so x = 7.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "stimulus": "| x | f(x) | g(x) |\n| --- | --- | --- |\n| 0 | -29 | 20 |\n| 2 | -21 | 14 |\n| 4 | -13 | 8 |",
+   "calculator_allowed": true,
+   "options": [
+    "A) -1",
+    "B) -7",
+    "C) 7",
+    "D) 9"
+   ],
+   "distractor_rationales": {
+    "A": "reversed x and y",
+    "B": "right size, wrong sign",
+    "D": "Off by two: an arithmetic slip."
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h5_two_tables_meet",
+   "hints": [
+    "How can you write each function from its table?",
+    "Find each function's slope and intercept from the table, then set the two rules equal.",
+    "The row with the smallest input gives each intercept; use the change between rows for each slope."
+   ],
+   "solution_steps": [
+    "From the table, f changes by 8 and g by -6 for every 2 units of x, so f(x) = 4x - 29 and g(x) = -3x + 20.",
+    "Setting them equal: 7x = 49, so x = 7."
+   ],
+   "distractor_traps": {
+    "A": "m-read",
+    "B": "m-sign",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG03H5-0017",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "For the linear function f, the graph of y = f(x - 6) - 4 in the xy-plane passes through the points (7, -3) and (8, -6). What is the value of f(0)?",
+   "correct_answer": "A",
+   "explanation": "Shifting a line does not change its slope, so f has slope (-6 - (-3))/(8 - 7) = -3. The first point gives f(7 - 6) - 4 = -3, so f(1) = 1. Then f(0) = 1 - (-3)(1) = 4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 4",
+    "B) 40",
+    "C) -4",
+    "D) 18"
+   ],
+   "distractor_rationales": {
+    "B": "flipped one sign",
+    "C": "added instead of subtracting",
+    "D": "ignored the condition"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h5_transform_values",
+   "hints": [
+    "Does shifting a graph change its slope?",
+    "Use the points to find the slope, then undo the horizontal and vertical shifts to get a point on the original graph.",
+    "A point on the shifted graph moves left by the horizontal shift and down by the vertical shift to land on the original graph."
+   ],
+   "solution_steps": [
+    "Shifting a line does not change its slope, so f has slope (-6 - (-3))/(8 - 7) = -3.",
+    "The first point gives f(7 - 6) - 4 = -3, so f(1) = 1.",
+    "Then f(0) = 1 - (-3)(1) = 4."
+   ],
+   "distractor_traps": {
+    "B": "m-sign",
+    "C": "m-setup",
+    "D": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG03H5-0018",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "A candle burns at a constant rate, so its height is a linear function of the time since it was lit. 30 minutes after it was lit, the candle was 11.48 centimeters tall, and 3 hours after it was lit, it was 5.48 centimeters tall. How many minutes after it was lit will the candle burn down completely?",
+   "correct_answer": "317",
+   "explanation": "3 hours is 180 minutes. The candle loses (11.48 - 5.48)/(180 - 30) = 0.04 centimeter per minute. Its height when lit was 11.48 + 0.04*30 = 12.68, and it reaches 0 after 12.68/0.04 = 317 minutes.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "317",
+    "317.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h5_candle",
+   "hints": [
+    "What is the candle's height when it has burned down completely?",
+    "Find the rate from the two measurements, use it to find the starting height, then find when the height reaches zero.",
+    "Convert both times to the same unit before you compute the rate."
+   ],
+   "solution_steps": [
+    "3 hours is 180 minutes.",
+    "The candle loses (11.48 - 5.48)/(180 - 30) = 0.04 centimeter per minute.",
+    "Its height when lit was 11.48 + 0.04*30 = 12.68, and it reaches 0 after 12.68/0.04 = 317 minutes."
+   ]
+  },
+  {
+   "question_id": "EX-M-ALG03H5-0019",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "For the linear function f, f(8) = 4f(5) and f(-1) = -15. What is the value of f(0)?",
+   "correct_answer": "C",
+   "explanation": "Write f(x) = ax + b. The first fact gives 8a + b = 4(5a + b), so -12a = 3b. The second gives -a + b = -15. Solving, a = 3 and b = -12, so f(0) = -12.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 3",
+    "B) 12",
+    "C) -12",
+    "D) -15"
+   ],
+   "distractor_rationales": {
+    "A": "confused the slope with the intercept",
+    "B": "right size, wrong sign",
+    "D": "ignored the condition"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h5_f_ratio_values",
+   "hints": [
+    "What two unknowns describe any linear function?",
+    "Write the function with an unknown slope and intercept, turn each fact into an equation, and solve the system.",
+    "Translate the first fact carefully: one output equals a multiple of another output."
+   ],
+   "solution_steps": [
+    "Write f(x) = ax + b.",
+    "The first fact gives 8a + b = 4(5a + b), so -12a = 3b.",
+    "The second gives -a + b = -15.",
+    "Solving, a = 3 and b = -12, so f(0) = -12."
+   ],
+   "distractor_traps": {
+    "A": "m-read",
+    "B": "m-sign",
+    "D": "m-asked"
+   }
+  },
+  {
+   "question_id": "EX-M-ALG03H5-0020",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Algebra",
+   "skill_id": "MATH-ALG-03",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "For the linear function f, f(-1) = -4 and f(1) = -3. The graph of the linear function g is perpendicular to the graph of f, and the two graphs intersect at the x-intercept of the graph of f. What is the value of g(0)?",
+   "correct_answer": "D",
+   "explanation": "The slope of f is (-3 - (-4))/(1 - (-1)) = 1/2, and f is 0 at x = 7. The slope of g is -2, and g passes through (7, 0), so g(0) = (-2)(0 - 7) = 14.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) -14",
+    "B) 7/2",
+    "C) -7/2",
+    "D) 14"
+   ],
+   "distractor_rationales": {
+    "A": "reciprocal without the sign change",
+    "B": "negative without taking the reciprocal",
+    "C": "ignored the condition"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ALG-03:h5_perp_at_xint",
+   "hints": [
+    "What two pieces of information fix a line?",
+    "Find the slope and x-intercept of the first function, then build the perpendicular line through that intercept.",
+    "Use the two given values to find the slope of the first function, then where it equals zero."
+   ],
+   "solution_steps": [
+    "The slope of f is (-3 - (-4))/(1 - (-1)) = 1/2, and f is 0 at x = 7.",
+    "The slope of g is -2, and g passes through (7, 0), so g(0) = (-2)(0 - 7) = 14."
+   ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "B": "m-rule",
+    "C": "m-asked"
+   }
   }
  ]
 }

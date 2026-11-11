@@ -15,12 +15,17 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import di  # noqa: E402
+import di_hard  # noqa: E402
 import ds_frames  # noqa: E402
 import quant  # noqa: E402
 import quant_frames  # noqa: E402
+import quant_hard2  # noqa: E402
 import quant_hard_gre  # noqa: E402
 import verbal_gmat  # noqa: E402
+import verbal_gmat3  # noqa: E402
+import verbal_gmat_rc3  # noqa: E402
 import verbal_gre  # noqa: E402
+import verbal_gre3  # noqa: E402
 import verbal_more  # noqa: E402
 from common import ROOT, Bank, write_batch  # noqa: E402
 
@@ -155,6 +160,27 @@ def outputs() -> dict[Path, tuple[str, str, list]]:
             "GM-DI1", "GMAT Data Insights drafts: data sufficiency, table analysis, graphics "
             "interpretation and two-part items are generated with computed keys; multi-source sets and "
             "verbal two-part items are hand-written (author keys).", gm_di.items),
+        # 2026-11-11 expansion (mocks and thin spots): hard maths, hard Data Insights, GMAT verbal batch 3
+        ROOT / "content/gre/items/quant-hard-2.json": (
+            "GRE-QH2", "Second batch of hand-written hard GRE Quantitative drafts (difficulty 6-7) for the harder "
+            "part 2. Each key is re-computed in quant_hard2.py at build time. Needs subject review.",
+            quant_hard2.build_gre().items),
+        ROOT / "content/gmat/items/quant-hard.json": (
+            "GM-QH1", "Hand-written hard GMAT Quantitative drafts (problem solving, no calculator, difficulty 6-7). "
+            "Each key is re-computed in quant_hard2.py at build time. Needs subject review.",
+            quant_hard2.build_gmat().items),
+        ROOT / "content/gmat/items/data-insights-hard.json": (
+            "GM-DIH", "Hard GMAT Data Insights drafts: data sufficiency keys computed by enumeration, table, graph, "
+            "two-part and multi-source answers computed from the data; verbal two-part items are author keys.",
+            di_hard.build().items),
+        ROOT / "content/gre/items/verbal-written-3.json": (
+            "GRE-VW3", "Third batch of hand-written GRE Verbal drafts (completions, sentence equivalence, reading on 14 "
+            "passages, argument evaluation), weighted to hard. Author keys: each needs an independent blind solve.",
+            verbal_gre3.build().items),
+        ROOT / "content/gmat/items/verbal-written-3.json": (
+            "GM-VW3", "Third batch of hand-written GMAT Verbal drafts: 130 critical reasoning and 84 reading items "
+            "on 24 passages, weighted to hard. Author keys: each needs an independent blind solve and review.",
+            verbal_gmat3.build().items + verbal_gmat_rc3.build().items),
     }
 
 

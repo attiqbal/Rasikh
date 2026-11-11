@@ -29390,6 +29390,966 @@
     "C": "m-slip",
     "D": "m-slip"
    }
+  },
+  {
+   "question_id": "EX-M-PSD04H5-0001",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The table shows the number of electric buses in a city fleet in selected years. What is the average rate of change, in buses per year, from 2012 to 2016?",
+   "correct_answer": "B",
+   "explanation": "Average rate of change = (change in buses)/(change in years) = (326 - 294)/(2016 - 2012) = 32/4 = 8.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "stimulus": "| Year | 2010 | 2012 | 2014 | 2016 | 2018 |\n| --- | --- | --- | --- | --- | --- |\n| Buses | 277 | 294 | 311 | 326 | 336 |",
+   "calculator_allowed": true,
+   "options": [
+    "A) 32",
+    "B) 8",
+    "C) 0.125",
+    "D) 8.5"
+   ],
+   "distractor_rationales": {
+    "A": "forgot to divide by the change in x",
+    "C": "inverted run over rise",
+    "D": "arithmetic slip"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:h5_avg_rate_table",
+   "hints": [
+    "Which two columns of the table matter for this interval?",
+    "Average rate of change is the change in the quantity divided by the change in time.",
+    "Read the values at the two end years only, and ignore the years in between."
+   ],
+   "solution_steps": [
+    "Average rate of change = (change in buses)/(change in years) = (326 - 294)/(2016 - 2012) = 32/4 = 8."
+   ],
+   "distractor_traps": {
+    "A": "m-stop",
+    "C": "m-formula",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD04H5-0002",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A researcher fit the model y = 440(0.75)^t to data, where y is the estimated mass, in grams, of a sample of a decaying substance t months after the study began. According to the model, by what percent does y decrease every 2 months?",
+   "correct_answer": "A",
+   "explanation": "Each month multiplies y by 0.75, so 2 months multiply it by (0.75)^2 = 0.5625. That is a decrease of 43.75%, not 2 times 25%.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 43.75%",
+    "B) 50%",
+    "C) 25%",
+    "D) 56.25%"
+   ],
+   "distractor_rationales": {
+    "B": "treated the growth as linear instead of exponential",
+    "C": "used the ratio over n units as the ratio for one unit",
+    "D": "misread the factor as a percent"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:h5_model_percent",
+   "hints": [
+    "What happens to the output each time the input goes up by one?",
+    "Each period multiplies by the base, so several periods multiply by a power of the base.",
+    "Raise the base to the number of periods, then compare the result with one."
+   ],
+   "solution_steps": [
+    "Each month multiplies y by 0.75, so 2 months multiply it by (0.75)^2 = 0.5625.",
+    "That is a decrease of 43.75%, not 2 times 25%."
+   ],
+   "distractor_traps": {
+    "B": "m-setup",
+    "C": "m-rule",
+    "D": "m-percent"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD04H5-0003",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "A scatterplot shows hours of sunlight per day, x, and growth, in millimeters, of a seedling, y, for a group of observations. The line of best fit passes through the points (9, 41.7) and (14, 59.2). One observation has x = 15 and y = 66.6. What is the residual for this observation (actual value minus predicted value)?",
+   "correct_answer": "3.9",
+   "explanation": "Slope = (59.2 - 41.7)/(14 - 9) = 3.5. Predicted y at x = 15: 41.7 + 3.5(15 - 9) = 62.7. Residual = 66.6 - 62.7 = 3.9.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "3.9",
+    "39/10"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:h5_residual",
+   "hints": [
+    "What is the difference between an observed value and a predicted value?",
+    "Find the line from the two points, predict the value at the observation, then subtract the prediction from the actual value.",
+    "Compute the slope first, then use one of the given points to make the prediction."
+   ],
+   "solution_steps": [
+    "Slope = (59.2 - 41.7)/(14 - 9) = 3.5.",
+    "Predicted y at x = 15: 41.7 + 3.5(15 - 9) = 62.7.",
+    "Residual = 66.6 - 62.7 = 3.9."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD04H5-0004",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "For a seedling, the line of best fit for its mass W, in grams, d days after the study began is W = 0.62d + 4. According to the model, by how many milligrams does the predicted mass increase every week? (1 gram = 1,000 milligrams)",
+   "correct_answer": "A",
+   "explanation": "The slope 0.62 is the predicted increase in grams per day. Over 7 days that is 0.62*7 = 4.34 grams, which is 4.34*1,000 = 4340 milligrams. The intercept 4 does not affect the change.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 4340",
+    "B) 620",
+    "C) 4.34",
+    "D) 8340"
+   ],
+   "distractor_rationales": {
+    "B": "unit conversion error",
+    "C": "conversion factor inverted or wrong",
+    "D": "read the rate as a total"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:h5_rate_units",
+   "hints": [
+    "Which part of a linear model tells you how fast the output changes?",
+    "The slope is the change per day; scale it to the time asked about and convert the units.",
+    "Multiply the slope by the number of days, then change grams to milligrams."
+   ],
+   "solution_steps": [
+    "The slope 0.62 is the predicted increase in grams per day.",
+    "Over 7 days that is 0.62*7 = 4.34 grams, which is 4.34*1,000 = 4340 milligrams.",
+    "The intercept 4 does not affect the change.",
+    "So the answer is 4340."
+   ],
+   "distractor_traps": {
+    "B": "m-unit",
+    "C": "m-unit",
+    "D": "m-read"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD04H5-0005",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "For data collected by a business, the line of best fit y = 3.4x + 118 models the online orders received, y, against the advertising spending, in hundreds of dollars, x. On one week with x = 30, the actual number was 20% greater than the number the model predicts. What was the actual number?",
+   "correct_answer": "A",
+   "explanation": "Predicted: 3.4(30) + 118 = 220. 20% greater means multiplying by 1.2: 220*1.2 = 264.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 264",
+    "B) 176",
+    "C) 220",
+    "D) 240"
+   ],
+   "distractor_rationales": {
+    "B": "wrong direction",
+    "C": "ignored the increase",
+    "D": "treated the factor as a dollar amount"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:h5_actual_vs_model",
+   "hints": [
+    "What does the model predict for this input?",
+    "Find the predicted value, then apply the percent change as a multiplier.",
+    "A percent more or less than a value means multiplying by one plus or minus that percent."
+   ],
+   "solution_steps": [
+    "Predicted.",
+    "3.4(30) + 118 = 220. 20% greater means multiplying by 1.2.",
+    "220*1.2 = 264."
+   ],
+   "distractor_traps": {
+    "B": "m-percent",
+    "C": "m-percent",
+    "D": "m-percent"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD04H5-0006",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "A company models its yearly sales of bike-share memberships with A = 0.8t + 45.7 and of bus passes with B = -1.5t + 71, where t is the number of years since 2015 and A and B are in thousands. According to the models, for what value of t are the two predicted amounts equal?",
+   "correct_answer": "11",
+   "explanation": "Set 0.8t + 45.7 = -1.5t + 71. Then 2.3t = 25.3, so t = 25.3/2.3 = 11.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "11",
+    "11.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:h5_cross_models",
+   "hints": [
+    "When do two models predict the same amount?",
+    "Set the two expressions equal and solve for the time variable.",
+    "Collect the time terms on one side and the constants on the other."
+   ],
+   "solution_steps": [
+    "Set 0.8t + 45.7 = -1.5t + 71.",
+    "Then 2.3t = 25.3, so t = 25.3/2.3 = 11."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD04H5-0007",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The table shows the number of members of a hiking club in selected years. What is the average rate of change, in members per year, from 2010 to 2020?",
+   "correct_answer": "C",
+   "explanation": "Average rate of change = (change in members)/(change in years) = (394 - 354)/(2020 - 2010) = 40/10 = 4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "stimulus": "| Year | 2000 | 2005 | 2010 | 2015 | 2020 |\n| --- | --- | --- | --- | --- | --- |\n| Members | 324 | 330 | 354 | 365 | 394 |",
+   "calculator_allowed": true,
+   "options": [
+    "A) 40",
+    "B) 0.25",
+    "C) 4",
+    "D) 2.2"
+   ],
+   "distractor_rationales": {
+    "A": "forgot to divide by the change in x",
+    "B": "inverted run over rise",
+    "D": "arithmetic slip"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:h5_avg_rate_table",
+   "hints": [
+    "Which two columns of the table matter for this interval?",
+    "Average rate of change is the change in the quantity divided by the change in time.",
+    "Read the values at the two end years only, and ignore the years in between."
+   ],
+   "solution_steps": [
+    "Average rate of change = (change in members)/(change in years) = (394 - 354)/(2020 - 2010) = 40/10 = 4."
+   ],
+   "distractor_traps": {
+    "A": "m-stop",
+    "B": "m-formula",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD04H5-0008",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A researcher fit the model y = 510(1.05)^t to data, where y is the estimated number of visitors to a small museum t months after the study began. According to the model, by what percent does y increase every 2 months?",
+   "correct_answer": "A",
+   "explanation": "Each month multiplies y by 1.05, so 2 months multiply it by (1.05)^2 = 1.1025. That is an increase of 10.25%, not 2 times 5%.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 10.25%",
+    "B) 10%",
+    "C) 5%",
+    "D) 110.25%"
+   ],
+   "distractor_rationales": {
+    "B": "treated the growth as linear instead of exponential",
+    "C": "used the ratio over n units as the ratio for one unit",
+    "D": "misread the factor as a percent"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:h5_model_percent",
+   "hints": [
+    "What happens to the output each time the input goes up by one?",
+    "Each period multiplies by the base, so several periods multiply by a power of the base.",
+    "Raise the base to the number of periods, then compare the result with one."
+   ],
+   "solution_steps": [
+    "Each month multiplies y by 1.05, so 2 months multiply it by (1.05)^2 = 1.1025.",
+    "That is an increase of 10.25%, not 2 times 5%."
+   ],
+   "distractor_traps": {
+    "B": "m-setup",
+    "C": "m-rule",
+    "D": "m-percent"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD04H5-0009",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "A scatterplot shows temperature, in degrees Celsius, x, and number of iced drinks sold, in dozens, y, for a group of observations. The line of best fit passes through the points (12, 66.6) and (14, 75.6). One observation has x = 16 and y = 86.8. What is the residual for this observation (actual value minus predicted value)?",
+   "correct_answer": "2.2",
+   "explanation": "Slope = (75.6 - 66.6)/(14 - 12) = 4.5. Predicted y at x = 16: 66.6 + 4.5(16 - 12) = 84.6. Residual = 86.8 - 84.6 = 2.2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "2.2",
+    "11/5"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:h5_residual",
+   "hints": [
+    "What is the difference between an observed value and a predicted value?",
+    "Find the line from the two points, predict the value at the observation, then subtract the prediction from the actual value.",
+    "Compute the slope first, then use one of the given points to make the prediction."
+   ],
+   "solution_steps": [
+    "Slope = (75.6 - 66.6)/(14 - 12) = 4.5.",
+    "Predicted y at x = 16: 66.6 + 4.5(16 - 12) = 84.6.",
+    "Residual = 86.8 - 84.6 = 2.2."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD04H5-0010",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "For a seedling, the line of best fit for its mass W, in grams, d days after the study began is W = 0.6d + 3.1. According to the model, by how many milligrams does the predicted mass increase every two weeks? (1 gram = 1,000 milligrams)",
+   "correct_answer": "B",
+   "explanation": "The slope 0.6 is the predicted increase in grams per day. Over 14 days that is 0.6*14 = 8.4 grams, which is 8.4*1,000 = 8400 milligrams. The intercept 3.1 does not affect the change.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 600",
+    "B) 8400",
+    "C) 8.4",
+    "D) 11500"
+   ],
+   "distractor_rationales": {
+    "A": "unit conversion error",
+    "C": "conversion factor inverted or wrong",
+    "D": "read the rate as a total"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:h5_rate_units",
+   "hints": [
+    "Which part of a linear model tells you how fast the output changes?",
+    "The slope is the change per day; scale it to the time asked about and convert the units.",
+    "Multiply the slope by the number of days, then change grams to milligrams."
+   ],
+   "solution_steps": [
+    "The slope 0.6 is the predicted increase in grams per day.",
+    "Over 14 days that is 0.6*14 = 8.4 grams, which is 8.4*1,000 = 8400 milligrams.",
+    "The intercept 3.1 does not affect the change.",
+    "So the answer is 8400."
+   ],
+   "distractor_traps": {
+    "A": "m-unit",
+    "C": "m-unit",
+    "D": "m-read"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD04H5-0011",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "For data collected by a business, the line of best fit y = 8.4x + 78 models the online orders received, y, against the advertising spending, in hundreds of dollars, x. On one week with x = 5, the actual number was 30% greater than the number the model predicts. What was the actual number?",
+   "correct_answer": "D",
+   "explanation": "Predicted: 8.4(5) + 78 = 120. 30% greater means multiplying by 1.3: 120*1.3 = 156.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 84",
+    "B) 120",
+    "C) 150",
+    "D) 156"
+   ],
+   "distractor_rationales": {
+    "A": "wrong direction",
+    "B": "ignored the increase",
+    "C": "treated the factor as a dollar amount"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:h5_actual_vs_model",
+   "hints": [
+    "What does the model predict for this input?",
+    "Find the predicted value, then apply the percent change as a multiplier.",
+    "A percent more or less than a value means multiplying by one plus or minus that percent."
+   ],
+   "solution_steps": [
+    "Predicted.",
+    "8.4(5) + 78 = 120. 30% greater means multiplying by 1.3.",
+    "120*1.3 = 156."
+   ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "B": "m-percent",
+    "C": "m-percent"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD04H5-0012",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "A company models its yearly sales of audiobooks with A = 0.7t + 10.2 and of print books with B = -0.7t + 25.25, where t is the number of years since 2015 and A and B are in thousands of copies. According to the models, for what value of t are the two predicted amounts equal?",
+   "correct_answer": "10.75",
+   "explanation": "Set 0.7t + 10.2 = -0.7t + 25.25. Then 1.4t = 15.05, so t = 15.05/1.4 = 10.75.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "10.75",
+    "43/4"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:h5_cross_models",
+   "hints": [
+    "When do two models predict the same amount?",
+    "Set the two expressions equal and solve for the time variable.",
+    "Collect the time terms on one side and the constants on the other."
+   ],
+   "solution_steps": [
+    "Set 0.7t + 10.2 = -0.7t + 25.25.",
+    "Then 1.4t = 15.05, so t = 15.05/1.4 = 10.75."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD04H5-0013",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The table shows the number of stalls at a weekend market in selected years. What is the average rate of change, in stalls per year, from 2010 to 2020?",
+   "correct_answer": "B",
+   "explanation": "Average rate of change = (change in stalls)/(change in years) = (169 - 204)/(2020 - 2010) = -35/10 = -3.5.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "stimulus": "| Year | 2000 | 2005 | 2010 | 2015 | 2020 |\n| --- | --- | --- | --- | --- | --- |\n| Stalls | 225 | 211 | 204 | 182 | 169 |",
+   "calculator_allowed": true,
+   "options": [
+    "A) -35",
+    "B) -3.5",
+    "C) -0.29",
+    "D) -4.4"
+   ],
+   "distractor_rationales": {
+    "A": "forgot to divide by the change in x",
+    "C": "inverted run over rise",
+    "D": "arithmetic slip"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:h5_avg_rate_table",
+   "hints": [
+    "Which two columns of the table matter for this interval?",
+    "Average rate of change is the change in the quantity divided by the change in time.",
+    "Read the values at the two end years only, and ignore the years in between."
+   ],
+   "solution_steps": [
+    "Average rate of change = (change in stalls)/(change in years) = (169 - 204)/(2020 - 2010) = -35/10 = -3.5."
+   ],
+   "distractor_traps": {
+    "A": "m-stop",
+    "C": "m-formula",
+    "D": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD04H5-0014",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A researcher fit the model y = 100(1.1)^t to data, where y is the estimated number of visitors to a small museum t years after the study began. According to the model, by what percent does y increase every 2 years?",
+   "correct_answer": "D",
+   "explanation": "Each year multiplies y by 1.1, so 2 years multiply it by (1.1)^2 = 1.21. That is an increase of 21%, not 2 times 10%.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 20%",
+    "B) 10%",
+    "C) 121%",
+    "D) 21%"
+   ],
+   "distractor_rationales": {
+    "A": "treated the growth as linear instead of exponential",
+    "B": "used the ratio over n units as the ratio for one unit",
+    "C": "misread the factor as a percent"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:h5_model_percent",
+   "hints": [
+    "What happens to the output each time the input goes up by one?",
+    "Each period multiplies by the base, so several periods multiply by a power of the base.",
+    "Raise the base to the number of periods, then compare the result with one."
+   ],
+   "solution_steps": [
+    "Each year multiplies y by 1.1, so 2 years multiply it by (1.1)^2 = 1.21.",
+    "That is an increase of 21%, not 2 times 10%."
+   ],
+   "distractor_traps": {
+    "A": "m-setup",
+    "B": "m-rule",
+    "C": "m-percent"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD04H5-0015",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "A scatterplot shows hours of practice, x, and score on a typing test, y, for a group of observations. The line of best fit passes through the points (3, 6) and (4, 6.5). One observation has x = 16 and y = 14.9. What is the residual for this observation (actual value minus predicted value)?",
+   "correct_answer": "2.4",
+   "explanation": "Slope = (6.5 - 6)/(4 - 3) = 0.5. Predicted y at x = 16: 6 + 0.5(16 - 3) = 12.5. Residual = 14.9 - 12.5 = 2.4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "2.4",
+    "12/5"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:h5_residual",
+   "hints": [
+    "What is the difference between an observed value and a predicted value?",
+    "Find the line from the two points, predict the value at the observation, then subtract the prediction from the actual value.",
+    "Compute the slope first, then use one of the given points to make the prediction."
+   ],
+   "solution_steps": [
+    "Slope = (6.5 - 6)/(4 - 3) = 0.5.",
+    "Predicted y at x = 16: 6 + 0.5(16 - 3) = 12.5.",
+    "Residual = 14.9 - 12.5 = 2.4."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD04H5-0016",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "For a young snail, the line of best fit for its mass W, in grams, d days after the study began is W = 0.78d + 1.2. According to the model, by how many milligrams does the predicted mass increase every two weeks? (1 gram = 1,000 milligrams)",
+   "correct_answer": "C",
+   "explanation": "The slope 0.78 is the predicted increase in grams per day. Over 14 days that is 0.78*14 = 10.92 grams, which is 10.92*1,000 = 10920 milligrams. The intercept 1.2 does not affect the change.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 780",
+    "B) 10.92",
+    "C) 10920",
+    "D) 12120"
+   ],
+   "distractor_rationales": {
+    "A": "unit conversion error",
+    "B": "conversion factor inverted or wrong",
+    "D": "read the rate as a total"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:h5_rate_units",
+   "hints": [
+    "Which part of a linear model tells you how fast the output changes?",
+    "The slope is the change per day; scale it to the time asked about and convert the units.",
+    "Multiply the slope by the number of days, then change grams to milligrams."
+   ],
+   "solution_steps": [
+    "The slope 0.78 is the predicted increase in grams per day.",
+    "Over 14 days that is 0.78*14 = 10.92 grams, which is 10.92*1,000 = 10920 milligrams.",
+    "The intercept 1.2 does not affect the change.",
+    "So the answer is 10920."
+   ],
+   "distractor_traps": {
+    "A": "m-unit",
+    "B": "m-unit",
+    "D": "m-read"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD04H5-0017",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "For data collected by a business, the line of best fit y = 5.5x + 68 models the visitors to a pop-up shop, y, against the number of flyers handed out, in hundreds, x. On one day with x = 24, the actual number was 15% greater than the number the model predicts. What was the actual number?",
+   "correct_answer": "C",
+   "explanation": "Predicted: 5.5(24) + 68 = 200. 15% greater means multiplying by 1.15: 200*1.15 = 230.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 170",
+    "B) 200",
+    "C) 230",
+    "D) 215"
+   ],
+   "distractor_rationales": {
+    "A": "wrong direction",
+    "B": "ignored the increase",
+    "D": "treated the factor as a dollar amount"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:h5_actual_vs_model",
+   "hints": [
+    "What does the model predict for this input?",
+    "Find the predicted value, then apply the percent change as a multiplier.",
+    "A percent more or less than a value means multiplying by one plus or minus that percent."
+   ],
+   "solution_steps": [
+    "Predicted.",
+    "5.5(24) + 68 = 200. 15% greater means multiplying by 1.15.",
+    "200*1.15 = 230."
+   ],
+   "distractor_traps": {
+    "A": "m-percent",
+    "B": "m-percent",
+    "D": "m-percent"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD04H5-0018",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "A company models its yearly sales of fiber accounts with A = 0.5t + 11.1 and of landline accounts with B = -1.5t + 36.1, where t is the number of years since 2015 and A and B are in thousands. According to the models, for what value of t are the two predicted amounts equal?",
+   "correct_answer": "12.5",
+   "explanation": "Set 0.5t + 11.1 = -1.5t + 36.1. Then 2t = 25, so t = 25/2 = 12.5.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "12.5",
+    "25/2"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:h5_cross_models",
+   "hints": [
+    "When do two models predict the same amount?",
+    "Set the two expressions equal and solve for the time variable.",
+    "Collect the time terms on one side and the constants on the other."
+   ],
+   "solution_steps": [
+    "Set 0.5t + 11.1 = -1.5t + 36.1.",
+    "Then 2t = 25, so t = 25/2 = 12.5."
+   ]
+  },
+  {
+   "question_id": "EX-M-PSD04H5-0019",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The table shows the number of electric buses in a city fleet in selected years. What is the average rate of change, in buses per year, from 2010 to 2018?",
+   "correct_answer": "D",
+   "explanation": "Average rate of change = (change in buses)/(change in years) = (47 - 127)/(2018 - 2010) = -80/8 = -10.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "stimulus": "| Year | 2010 | 2012 | 2014 | 2016 | 2018 |\n| --- | --- | --- | --- | --- | --- |\n| Buses | 127 | 97 | 76 | 51 | 47 |",
+   "calculator_allowed": true,
+   "options": [
+    "A) -80",
+    "B) -0.1",
+    "C) -15",
+    "D) -10"
+   ],
+   "distractor_rationales": {
+    "A": "forgot to divide by the change in x",
+    "B": "inverted run over rise",
+    "C": "arithmetic slip"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:h5_avg_rate_table",
+   "hints": [
+    "Which two columns of the table matter for this interval?",
+    "Average rate of change is the change in the quantity divided by the change in time.",
+    "Read the values at the two end years only, and ignore the years in between."
+   ],
+   "solution_steps": [
+    "Average rate of change = (change in buses)/(change in years) = (47 - 127)/(2018 - 2010) = -80/8 = -10."
+   ],
+   "distractor_traps": {
+    "A": "m-stop",
+    "B": "m-formula",
+    "C": "m-slip"
+   }
+  },
+  {
+   "question_id": "EX-M-PSD04H5-0020",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Problem-Solving and Data Analysis",
+   "skill_id": "MATH-PSD-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "A researcher fit the model y = 600(0.92)^t to data, where y is the estimated mass, in grams, of a sample of a decaying substance t weeks after the study began. According to the model, by what percent does y decrease every 2 weeks?",
+   "correct_answer": "B",
+   "explanation": "Each week multiplies y by 0.92, so 2 weeks multiply it by (0.92)^2 = 0.8464. That is a decrease of 15.36%, not 2 times 8%.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 16%",
+    "B) 15.36%",
+    "C) 8%",
+    "D) 84.64%"
+   ],
+   "distractor_rationales": {
+    "A": "treated the growth as linear instead of exponential",
+    "C": "used the ratio over n units as the ratio for one unit",
+    "D": "misread the factor as a percent"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-PSD-04:h5_model_percent",
+   "hints": [
+    "What happens to the output each time the input goes up by one?",
+    "Each period multiplies by the base, so several periods multiply by a power of the base.",
+    "Raise the base to the number of periods, then compare the result with one."
+   ],
+   "solution_steps": [
+    "Each week multiplies y by 0.92, so 2 weeks multiply it by (0.92)^2 = 0.8464.",
+    "That is a decrease of 15.36%, not 2 times 8%."
+   ],
+   "distractor_traps": {
+    "A": "m-setup",
+    "C": "m-rule",
+    "D": "m-percent"
+   }
   }
  ]
 }
