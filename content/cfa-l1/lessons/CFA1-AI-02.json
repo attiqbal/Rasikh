@@ -1,0 +1,46 @@
+{
+ "lesson_id": "LESSON-CFA1-AI-02",
+ "version": 1,
+ "status": "draft",
+ "skill_id": "CFA1-AI-02",
+ "title": "Alternatives: performance and returns",
+ "summary": "Alternative Investments: Alternatives: performance and returns.",
+ "minutes": 10,
+ "provenance": "original_ai_assisted",
+ "author": "Claude (AI-assisted outline)",
+ "copyright_declaration": "Original text written for Examutor. No CFA Institute or prep-provider text.",
+ "blocks": [
+  {
+   "type": "text",
+   "title": "Where this fits",
+   "body": "This lesson is about \"Alternatives: performance and returns\" in Alternative Investments, which carries 6-9% of CFA Level I."
+  },
+  {
+   "type": "key_points",
+   "title": "Formulas to know",
+   "items": [
+    "Net return after fees: net = gross - management fee - incentive fee"
+   ]
+  },
+  {
+   "type": "worked_example",
+   "title": "Worked example: hedge fund fees",
+   "problem": "A hedge fund charges a 2% management fee on year-end assets and a 20% incentive fee on profits after the management fee. It earns a gross return of 12% on 100 invested. What is the investor's net return?",
+   "steps": [
+    "Take the management fee from year-end assets, then charge the incentive fee on the profit above the hurdle.",
+    "Computed in code and checked a second way: 7.81%."
+   ],
+   "answer": "7.81%"
+  },
+  {
+   "type": "text",
+   "title": "Status",
+   "body": "Outline only. The full explanation, more worked examples and a unit check are still being written, and every lesson is reviewed before students see it."
+  },
+  {
+   "type": "checkpoint",
+   "title": "Try one yourself",
+   "prompt": "Here is a practice question on this skill."
+  }
+ ]
+}

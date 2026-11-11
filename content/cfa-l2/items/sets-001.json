@@ -1,0 +1,486 @@
+{
+ "exam": "cfa-l2",
+ "batch": "sets-001",
+ "items": [
+  {
+   "question_id": "CFA2-ETH-Sb295f658-Q1",
+   "version": 1,
+   "status": "draft",
+   "section": "ETH",
+   "domain": "Ethical and Professional Standards",
+   "skill_id": "CFA2-ETH-02",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA2-ETH-Sb295f658",
+   "set_position": 1,
+   "set_size": 4,
+   "stimulus": "Marisol Vance, CFA, is a senior equity analyst at Brightwater Securities and covers Kestrel Marine, a shipping company, with a Hold rating that her own analysis supports. Brightwater's investment banking arm is pitching to lead Kestrel's next bond offering. The head of investment banking tells Vance that an upgrade to Buy before the pitch would help the firm win the mandate. At a family dinner, her brother-in-law, a logistics manager at Kestrel's largest customer, mentions that his employer will cancel its contract with Kestrel next week; the contract accounts for about a quarter of Kestrel's revenue and the news is not public. Vance also owns 2,000 Kestrel shares, bought three years ago, which none of her published reports mention. To finish an update quickly, she copies the revenue forecast from a vendor's model without checking its assumptions, makes a few minor input changes, and labels the numbers as her own estimates.",
+   "stem": "In response to the request from the head of investment banking, what should Vance do?",
+   "options": [
+    "A) Upgrade to Buy and disclose the bank's pitch for the bond mandate in the report",
+    "B) Upgrade to Buy only after the request is made in writing, so that responsibility rests with the bank",
+    "C) Keep the Hold rating that her analysis supports and decline the request"
+   ],
+   "correct_answer": "C",
+   "explanation": "Standard I(B), Independence and Objectivity, requires members to use reasonable care and judgment so that their professional opinions are not influenced by pressure from the employer's banking side. Her own analysis supports Hold, so the rating stays and the request is declined (she should also tell compliance about the pressure). A is wrong because disclosing a conflict does not cure a rating that has been bent to serve it. B is wrong because a written instruction does not move the member's personal responsibility for the opinion she publishes.",
+   "distractors": {
+    "A": "Believing that disclosure of a conflict cures a compromised opinion",
+    "B": "Believing that a written instruction from a superior transfers responsibility for the opinion"
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA2-ETH-Sb295f658-Q2",
+   "version": 1,
+   "status": "draft",
+   "section": "ETH",
+   "domain": "Ethical and Professional Standards",
+   "skill_id": "CFA2-ETH-03",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA2-ETH-Sb295f658",
+   "set_position": 2,
+   "set_size": 4,
+   "stimulus": "Marisol Vance, CFA, is a senior equity analyst at Brightwater Securities and covers Kestrel Marine, a shipping company, with a Hold rating that her own analysis supports. Brightwater's investment banking arm is pitching to lead Kestrel's next bond offering. The head of investment banking tells Vance that an upgrade to Buy before the pitch would help the firm win the mandate. At a family dinner, her brother-in-law, a logistics manager at Kestrel's largest customer, mentions that his employer will cancel its contract with Kestrel next week; the contract accounts for about a quarter of Kestrel's revenue and the news is not public. Vance also owns 2,000 Kestrel shares, bought three years ago, which none of her published reports mention. To finish an update quickly, she copies the revenue forecast from a vendor's model without checking its assumptions, makes a few minor input changes, and labels the numbers as her own estimates.",
+   "stem": "Regarding what her brother-in-law said about the Kestrel contract, what is Vance's appropriate course?",
+   "options": [
+    "A) Sell her own Kestrel shares but leave client holdings unchanged",
+    "B) Not act on the information or cause others to act on it, and keep it out of her published rating",
+    "C) Cut the rating to Sell, because a relative of a customer's employee is not a Kestrel insider"
+   ],
+   "correct_answer": "B",
+   "explanation": "The cancellation of a contract worth about a quarter of revenue is material, and it is nonpublic. Standard II(A), Material Nonpublic Information, says a member in possession of such information must not act or cause others to act on it. Her own account is covered as well as client accounts, so A is wrong (it is trading on material nonpublic information for herself). C is wrong because the restriction does not depend on the source being a company insider; a rating change built on the tip would cause others to act on it. B is correct; she should also raise it with compliance.",
+   "distractors": {
+    "A": "Thinking the prohibition protects client accounts only and that trading a personal account is allowed",
+    "C": "Thinking the restriction applies only to information that comes directly from a company insider"
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA2-ETH-Sb295f658-Q3",
+   "version": 1,
+   "status": "draft",
+   "section": "ETH",
+   "domain": "Ethical and Professional Standards",
+   "skill_id": "CFA2-ETH-07",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA2-ETH-Sb295f658",
+   "set_position": 3,
+   "set_size": 4,
+   "stimulus": "Marisol Vance, CFA, is a senior equity analyst at Brightwater Securities and covers Kestrel Marine, a shipping company, with a Hold rating that her own analysis supports. Brightwater's investment banking arm is pitching to lead Kestrel's next bond offering. The head of investment banking tells Vance that an upgrade to Buy before the pitch would help the firm win the mandate. At a family dinner, her brother-in-law, a logistics manager at Kestrel's largest customer, mentions that his employer will cancel its contract with Kestrel next week; the contract accounts for about a quarter of Kestrel's revenue and the news is not public. Vance also owns 2,000 Kestrel shares, bought three years ago, which none of her published reports mention. To finish an update quickly, she copies the revenue forecast from a vendor's model without checking its assumptions, makes a few minor input changes, and labels the numbers as her own estimates.",
+   "stem": "What does Standard VI(A), Disclosure of Conflicts, require about Vance's Kestrel shares?",
+   "options": [
+    "A) Disclosure of her ownership in her reports",
+    "B) No disclosure, because the shares were bought before coverage began and the stake is small",
+    "C) Selling the shares, because only divestment resolves the conflict"
+   ],
+   "correct_answer": "A",
+   "explanation": "Standard VI(A) requires full and fair disclosure of all matters that could reasonably be expected to impair independence and objectivity, such as ownership of a covered company's securities. Holding the shares is not itself a breach; failing to disclose is. B is wrong because neither the purchase date nor the small size removes the duty. C is wrong because the Standard requires disclosure, not forced sale. The bank's mandate pitch should also be disclosed under the same Standard.",
+   "distractors": {
+    "B": "Believing that a stake held before coverage began, or a small one, is exempt from disclosure",
+    "C": "Confusing the duty to disclose a conflict with a duty to eliminate it by selling"
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA2-ETH-Sb295f658-Q4",
+   "version": 1,
+   "status": "draft",
+   "section": "ETH",
+   "domain": "Ethical and Professional Standards",
+   "skill_id": "CFA2-ETH-09",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA2-ETH-Sb295f658",
+   "set_position": 4,
+   "set_size": 4,
+   "stimulus": "Marisol Vance, CFA, is a senior equity analyst at Brightwater Securities and covers Kestrel Marine, a shipping company, with a Hold rating that her own analysis supports. Brightwater's investment banking arm is pitching to lead Kestrel's next bond offering. The head of investment banking tells Vance that an upgrade to Buy before the pitch would help the firm win the mandate. At a family dinner, her brother-in-law, a logistics manager at Kestrel's largest customer, mentions that his employer will cancel its contract with Kestrel next week; the contract accounts for about a quarter of Kestrel's revenue and the news is not public. Vance also owns 2,000 Kestrel shares, bought three years ago, which none of her published reports mention. To finish an update quickly, she copies the revenue forecast from a vendor's model without checking its assumptions, makes a few minor input changes, and labels the numbers as her own estimates.",
+   "stem": "Before Vance publishes the revenue forecast, what is the most appropriate action?",
+   "options": [
+    "A) Attribute the forecast to the vendor and publish, since attribution removes the need to examine the model",
+    "B) Examine the model's assumptions and inputs to reach a reasonable basis, and credit the vendor for the work she relies on",
+    "C) Publish it as her own, because the minor input changes make the forecast her work"
+   ],
+   "correct_answer": "B",
+   "explanation": "Standard V(A), Diligence and Reasonable Basis, requires a reasonable and adequate basis for a recommendation, which means reviewing a third party's model before relying on it. Standard I(C), Misrepresentation, bars presenting others' work as one's own, so the vendor's contribution must be credited. A is wrong because crediting the source does not replace the duty to check the work. C is wrong because a few minor input changes do not turn another party's model into the member's own work, and it is a misrepresentation of authorship.",
+   "distractors": {
+    "A": "Believing that citing the source substitutes for the member's own diligence",
+    "C": "Believing that small changes to another's work make it the member's own"
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA2-ETH-Sfc5317cc-Q1",
+   "version": 1,
+   "status": "draft",
+   "section": "ETH",
+   "domain": "Ethical and Professional Standards",
+   "skill_id": "CFA2-ETH-04",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA2-ETH-Sfc5317cc",
+   "set_position": 1,
+   "set_size": 4,
+   "stimulus": "Daniel Okafor, CFA, manages discretionary accounts at Lindgren Asset Management. Four matters arose this quarter. First, a sought-after IPO was oversubscribed and Lindgren received only 30% of the shares requested. All 45 of Okafor's accounts had asked for shares, but he gave the entire allotment to his five largest accounts, which pay the highest fees. Second, Ingrid Holm, 74, is retired. Her written policy statement sets capital preservation and steady income as objectives and low risk tolerance. Okafor moved 60% of her portfolio into a small-cap growth fund he expects to outperform. Third, Okafor sends client trades to Tidewater Securities, which charges 4 cents per share against 1.5 cents elsewhere for comparable execution and provides no research. Tidewater pays for Okafor to attend a resort conference unrelated to his investment work. Fourth, Lindgren's brochure shows a growth composite return of 11.2% a year over five years, but the composite leaves out accounts that closed during the period, most of which had below-average returns.",
+   "stem": "Under Standard III(B), Fair Dealing, how should Okafor have handled the IPO allotment?",
+   "options": [
+    "A) Allocated it across all accounts that requested shares, in proportion to their requests, under a written allocation policy",
+    "B) Allocated it first to the accounts that generate the most fee revenue, since they contribute most to the firm",
+    "C) Allocated it to his largest accounts, and disclosed the practice to the other clients afterward"
+   ],
+   "correct_answer": "A",
+   "explanation": "Fair dealing means treating all clients fairly when allocating limited investment opportunities. A pro rata allocation among the accounts for which the issue is suitable and that requested it, set by a written policy, is the standard approach. B is wrong because fee level is not a legitimate basis for priority. C is wrong because after-the-fact disclosure does not make a preferential allocation fair.",
+   "distractors": {
+    "B": "Treating higher-fee clients as deserving priority",
+    "C": "Believing that disclosure after the event cures unfair treatment"
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA2-ETH-Sfc5317cc-Q2",
+   "version": 1,
+   "status": "draft",
+   "section": "ETH",
+   "domain": "Ethical and Professional Standards",
+   "skill_id": "CFA2-ETH-04",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA2-ETH-Sfc5317cc",
+   "set_position": 2,
+   "set_size": 4,
+   "stimulus": "Daniel Okafor, CFA, manages discretionary accounts at Lindgren Asset Management. Four matters arose this quarter. First, a sought-after IPO was oversubscribed and Lindgren received only 30% of the shares requested. All 45 of Okafor's accounts had asked for shares, but he gave the entire allotment to his five largest accounts, which pay the highest fees. Second, Ingrid Holm, 74, is retired. Her written policy statement sets capital preservation and steady income as objectives and low risk tolerance. Okafor moved 60% of her portfolio into a small-cap growth fund he expects to outperform. Third, Okafor sends client trades to Tidewater Securities, which charges 4 cents per share against 1.5 cents elsewhere for comparable execution and provides no research. Tidewater pays for Okafor to attend a resort conference unrelated to his investment work. Fourth, Lindgren's brochure shows a growth composite return of 11.2% a year over five years, but the composite leaves out accounts that closed during the period, most of which had below-average returns.",
+   "stem": "Which statement about the move of Mrs. Holm's portfolio into the small-cap growth fund is correct?",
+   "options": [
+    "A) It complies, because a higher expected return serves the client's interest",
+    "B) It complies, because discretionary authority lets the manager depart from the policy statement when his view warrants",
+    "C) It breaches Standard III(C), Suitability, because investments must fit the client's stated objectives and constraints"
+   ],
+   "correct_answer": "C",
+   "explanation": "Under Standard III(C), a manager must judge suitability against the client's written objectives, risk tolerance and constraints. A 60% small-cap growth position conflicts with capital preservation, steady income and low risk tolerance. A is wrong because a higher expected return does not make an investment suitable for a low-risk client. B is wrong because discretion operates within the policy statement, not above it; the statement changes only by agreement with the client.",
+   "distractors": {
+    "A": "Judging suitability by expected return rather than by the client's objectives and risk tolerance",
+    "B": "Believing that discretionary authority overrides the client's policy statement"
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA2-ETH-Sfc5317cc-Q3",
+   "version": 1,
+   "status": "draft",
+   "section": "ETH",
+   "domain": "Ethical and Professional Standards",
+   "skill_id": "CFA2-ETH-04",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA2-ETH-Sfc5317cc",
+   "set_position": 3,
+   "set_size": 4,
+   "stimulus": "Daniel Okafor, CFA, manages discretionary accounts at Lindgren Asset Management. Four matters arose this quarter. First, a sought-after IPO was oversubscribed and Lindgren received only 30% of the shares requested. All 45 of Okafor's accounts had asked for shares, but he gave the entire allotment to his five largest accounts, which pay the highest fees. Second, Ingrid Holm, 74, is retired. Her written policy statement sets capital preservation and steady income as objectives and low risk tolerance. Okafor moved 60% of her portfolio into a small-cap growth fund he expects to outperform. Third, Okafor sends client trades to Tidewater Securities, which charges 4 cents per share against 1.5 cents elsewhere for comparable execution and provides no research. Tidewater pays for Okafor to attend a resort conference unrelated to his investment work. Fourth, Lindgren's brochure shows a growth composite return of 11.2% a year over five years, but the composite leaves out accounts that closed during the period, most of which had below-average returns.",
+   "stem": "How should Okafor's routing of trades to Tidewater be judged?",
+   "options": [
+    "A) Acceptable if Lindgren discloses the arrangement to clients in an annual letter",
+    "B) A breach of Standard III(A), because client brokerage must be used for clients' benefit and not to obtain personal benefits for the manager",
+    "C) Acceptable, because a higher commission signals better execution quality"
+   ],
+   "correct_answer": "B",
+   "explanation": "Standard III(A), Loyalty, Prudence and Care, requires the manager to act for the benefit of clients and to seek best execution. Client brokerage commissions are client assets. Paying 2.5 cents more per share for comparable execution, in return for a trip that helps only Okafor, uses client money for his own benefit. A is wrong because disclosure does not make an arrangement that harms clients permissible. C is wrong because the vignette says execution is comparable; a higher price is not evidence of better quality.",
+   "distractors": {
+    "A": "Believing that disclosure legitimises a benefit taken at the clients' expense",
+    "C": "Equating a higher commission with better execution"
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA2-ETH-Sfc5317cc-Q4",
+   "version": 1,
+   "status": "draft",
+   "section": "ETH",
+   "domain": "Ethical and Professional Standards",
+   "skill_id": "CFA2-ETH-04",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA2-ETH-Sfc5317cc",
+   "set_position": 4,
+   "set_size": 4,
+   "stimulus": "Daniel Okafor, CFA, manages discretionary accounts at Lindgren Asset Management. Four matters arose this quarter. First, a sought-after IPO was oversubscribed and Lindgren received only 30% of the shares requested. All 45 of Okafor's accounts had asked for shares, but he gave the entire allotment to his five largest accounts, which pay the highest fees. Second, Ingrid Holm, 74, is retired. Her written policy statement sets capital preservation and steady income as objectives and low risk tolerance. Okafor moved 60% of her portfolio into a small-cap growth fund he expects to outperform. Third, Okafor sends client trades to Tidewater Securities, which charges 4 cents per share against 1.5 cents elsewhere for comparable execution and provides no research. Tidewater pays for Okafor to attend a resort conference unrelated to his investment work. Fourth, Lindgren's brochure shows a growth composite return of 11.2% a year over five years, but the composite leaves out accounts that closed during the period, most of which had below-average returns.",
+   "stem": "How should the brochure's composite return be assessed under Standard III(D), Performance Presentation?",
+   "options": [
+    "A) Acceptable, because past performance is relevant only for the accounts that remain open",
+    "B) Acceptable if the brochure adds a note that past returns are not a guarantee of future results",
+    "C) Misleading, because the presentation must be fair, accurate and complete, and leaving out closed accounts overstates results"
+   ],
+   "correct_answer": "C",
+   "explanation": "Standard III(D) requires reasonable efforts to ensure performance information is fair, accurate and complete. Dropping closed accounts that mostly underperformed is survivorship bias and inflates the composite return. A is wrong because it defends the omission that creates the bias. B is wrong because a generic caution about future results does not correct a misleading statement of past results.",
+   "distractors": {
+    "A": "Believing that only surviving accounts are relevant to past performance",
+    "B": "Believing that a generic disclaimer cures an incomplete or inflated track record"
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA2-ETH-S10f6d1fa-Q1",
+   "version": 1,
+   "status": "draft",
+   "section": "ETH",
+   "domain": "Ethical and Professional Standards",
+   "skill_id": "CFA2-ETH-05",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA2-ETH-S10f6d1fa",
+   "set_position": 1,
+   "set_size": 4,
+   "stimulus": "Tomas Reyes, CFA, is a fund manager at Corvane Investment Partners in the country of Aldoria. He plans to resign in two months and open his own advisory firm. In the meantime, he intends to register the new firm's name and draft its business plan at home in the evenings, and to export Corvane's client database, with names, contact details and holdings, to a personal drive so he can contact clients after he resigns. Separately, near each quarter end Reyes places a series of small buy orders in a thinly traded stock held by his fund, timed to lift its closing price and the fund's reported value. Each order is genuine and executes at market. Aldoria's securities law, which is less strict than the Code, lets managers keep fees that brokers pay them for referring clients, without telling clients. Reyes has received such fees and discloses them to no one. His draft brochure for the new firm says: \"The CFA charter guarantees superior investment results.\"",
+   "stem": "Which statement best describes Reyes's plans under Standard IV(A), Loyalty?",
+   "options": [
+    "A) Both plans are acceptable, since he will use the client database only after he resigns",
+    "B) The business plan and name registration on his own time are acceptable, but exporting the client database is not",
+    "C) Both plans breach his duty of loyalty, since any step toward a competing firm is prohibited before resignation"
+   ],
+   "correct_answer": "B",
+   "explanation": "A departing employee may prepare to compete, for example by drafting a plan and registering a name on his own time, so long as he does not use employer resources, solicit clients or take employer property before leaving. Client records belong to the employer, so copying them is a breach even if they are used only after resignation. A is wrong because the timing of use does not change that the records were taken. C is wrong because Standard IV(A) does not forbid ordinary preparation to start a firm.",
+   "distractors": {
+    "A": "Believing that using taken records only after leaving cures the taking",
+    "C": "Believing that any preparation to compete before resigning is prohibited"
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA2-ETH-S10f6d1fa-Q2",
+   "version": 1,
+   "status": "draft",
+   "section": "ETH",
+   "domain": "Ethical and Professional Standards",
+   "skill_id": "CFA2-ETH-03",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA2-ETH-S10f6d1fa",
+   "set_position": 2,
+   "set_size": 4,
+   "stimulus": "Tomas Reyes, CFA, is a fund manager at Corvane Investment Partners in the country of Aldoria. He plans to resign in two months and open his own advisory firm. In the meantime, he intends to register the new firm's name and draft its business plan at home in the evenings, and to export Corvane's client database, with names, contact details and holdings, to a personal drive so he can contact clients after he resigns. Separately, near each quarter end Reyes places a series of small buy orders in a thinly traded stock held by his fund, timed to lift its closing price and the fund's reported value. Each order is genuine and executes at market. Aldoria's securities law, which is less strict than the Code, lets managers keep fees that brokers pay them for referring clients, without telling clients. Reyes has received such fees and discloses them to no one. His draft brochure for the new firm says: \"The CFA charter guarantees superior investment results.\"",
+   "stem": "How should Reyes's quarter-end orders be assessed?",
+   "options": [
+    "A) A breach of Standard II(B), Market Manipulation, because the trades are intended to mislead market participants about price even though the orders are genuine",
+    "B) Not a breach, because market manipulation requires false statements or rumors, and executed orders are neither",
+    "C) Not a breach, because the purpose is to raise the reported value of clients' holdings"
+   ],
+   "correct_answer": "A",
+   "explanation": "Standard II(B) covers transaction-based manipulation: trades intended to distort prices or volume and so mislead others. Genuine, executed orders are not a defence; the intent to inflate the closing price and the reported fund value is what matters. B is wrong because manipulation is not limited to information-based schemes such as false rumors. C is wrong because a supposed benefit to clients does not justify misleading the market, and the inflated value also benefits Reyes through fees and reported performance.",
+   "distractors": {
+    "B": "Thinking manipulation covers only false statements or rumors, not real trades",
+    "C": "Believing a benefit to clients justifies price distortion"
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA2-ETH-S10f6d1fa-Q3",
+   "version": 1,
+   "status": "draft",
+   "section": "ETH",
+   "domain": "Ethical and Professional Standards",
+   "skill_id": "CFA2-ETH-01",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA2-ETH-S10f6d1fa",
+   "set_position": 3,
+   "set_size": 4,
+   "stimulus": "Tomas Reyes, CFA, is a fund manager at Corvane Investment Partners in the country of Aldoria. He plans to resign in two months and open his own advisory firm. In the meantime, he intends to register the new firm's name and draft its business plan at home in the evenings, and to export Corvane's client database, with names, contact details and holdings, to a personal drive so he can contact clients after he resigns. Separately, near each quarter end Reyes places a series of small buy orders in a thinly traded stock held by his fund, timed to lift its closing price and the fund's reported value. Each order is genuine and executes at market. Aldoria's securities law, which is less strict than the Code, lets managers keep fees that brokers pay them for referring clients, without telling clients. Reyes has received such fees and discloses them to no one. His draft brochure for the new firm says: \"The CFA charter guarantees superior investment results.\"",
+   "stem": "What must Reyes do about the referral fees he has received?",
+   "options": [
+    "A) Follow Aldoria law, because local law takes precedence over the Code where it is less strict",
+    "B) Disclose the fees to Corvane only, since Aldoria law is silent on client disclosure",
+    "C) Disclose the fees to Corvane and to clients and prospects, following the stricter Code"
+   ],
+   "correct_answer": "C",
+   "explanation": "Under Standard I(A), Knowledge of the Law, a member must comply with the stricter of applicable law and the Code and Standards. Standard VI(C), Referral Fees, requires disclosure of such compensation to the employer, clients and prospective clients. A is wrong because following the weaker rule breaches the requirement to apply the stricter. B is wrong because disclosure to the employer alone leaves clients, who are entitled to evaluate the referral, uninformed.",
+   "distractors": {
+    "A": "Believing the less strict local law prevails over the Code",
+    "B": "Believing disclosure to the employer alone satisfies the referral-fee requirement"
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA2-ETH-S10f6d1fa-Q4",
+   "version": 1,
+   "status": "draft",
+   "section": "ETH",
+   "domain": "Ethical and Professional Standards",
+   "skill_id": "CFA2-ETH-08",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA2-ETH-S10f6d1fa",
+   "set_position": 4,
+   "set_size": 4,
+   "stimulus": "Tomas Reyes, CFA, is a fund manager at Corvane Investment Partners in the country of Aldoria. He plans to resign in two months and open his own advisory firm. In the meantime, he intends to register the new firm's name and draft its business plan at home in the evenings, and to export Corvane's client database, with names, contact details and holdings, to a personal drive so he can contact clients after he resigns. Separately, near each quarter end Reyes places a series of small buy orders in a thinly traded stock held by his fund, timed to lift its closing price and the fund's reported value. Each order is genuine and executes at market. Aldoria's securities law, which is less strict than the Code, lets managers keep fees that brokers pay them for referring clients, without telling clients. Reyes has received such fees and discloses them to no one. His draft brochure for the new firm says: \"The CFA charter guarantees superior investment results.\"",
+   "stem": "How should the brochure statement about the CFA charter be assessed?",
+   "options": [
+    "A) A breach of Standard VII(B), because it overstates what earning the charter means",
+    "B) Acceptable, because Reyes holds the charter and the designation is real",
+    "C) Acceptable, because it is marketing puffery rather than a statement of fact"
+   ],
+   "correct_answer": "A",
+   "explanation": "Standard VII(B), Reference to CFA Institute, the CFA Designation and the CFA Program, bars exaggerating the meaning or the value of the designation, and no designation guarantees results. The statement promises a particular outcome and so is a misrepresentation. B is wrong because holding the charter does not license claims about what it guarantees. C is wrong because a concrete guarantee of superior results is a factual claim, not harmless enthusiasm.",
+   "distractors": {
+    "B": "Thinking that a genuine credential makes any claim about it permissible",
+    "C": "Treating a guarantee of results as harmless puffery"
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA2-ETH-S2692958d-Q1",
+   "version": 1,
+   "status": "draft",
+   "section": "ETH",
+   "domain": "Ethical and Professional Standards",
+   "skill_id": "CFA2-ETH-05",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA2-ETH-S2692958d",
+   "set_position": 1,
+   "set_size": 4,
+   "stimulus": "Wen-Li Brandt, CFA, heads portfolio management at Seabrook Wealth and supervises three advisers. Four issues reached her this month. First, adviser Karim Dosso showed her records indicating that colleague Joss Marek's personal account bought the same stock the day before each of three large client orders; Brandt has not yet spoken to Marek. Second, Seabrook moved most client portfolios from individually selected stocks to a basket of index funds, yet client reports still describe stock selection as the core of the process. Third, to clear her inbox, adviser Lena Frisch deleted the notes and emails that supported recommendations she gave clients. Fourth, Frisch, who is a CFA Level II candidate, posted on a public forum a description of two exam vignettes and the questions asked, hoping to help other candidates.",
+   "stem": "What should Brandt do about the trading records involving Marek?",
+   "options": [
+    "A) Dismiss Marek today, since the pattern proves he front-ran client orders",
+    "B) Promptly investigate, restrict Marek's activity pending the result, and involve compliance",
+    "C) Wait for the next quarterly compliance review, since she has no proof yet"
+   ],
+   "correct_answer": "B",
+   "explanation": "Standard IV(C), Responsibilities of Supervisors, requires reasonable efforts to prevent and detect violations, and a supervisor who learns of a possible violation must act promptly: investigate, and consider limiting the person's activity while the matter is reviewed, involving compliance. A is wrong because a pattern is a reason to investigate, not proof, and immediate punishment skips the inquiry. C is wrong because waiting for a routine review leaves clients exposed and delays the required response.",
+   "distractors": {
+    "A": "Treating suspicious evidence as proof and punishing before investigating",
+    "C": "Believing action is needed only once a violation is proven, rather than on a credible indication"
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA2-ETH-S2692958d-Q2",
+   "version": 1,
+   "status": "draft",
+   "section": "ETH",
+   "domain": "Ethical and Professional Standards",
+   "skill_id": "CFA2-ETH-06",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA2-ETH-S2692958d",
+   "set_position": 2,
+   "set_size": 4,
+   "stimulus": "Wen-Li Brandt, CFA, heads portfolio management at Seabrook Wealth and supervises three advisers. Four issues reached her this month. First, adviser Karim Dosso showed her records indicating that colleague Joss Marek's personal account bought the same stock the day before each of three large client orders; Brandt has not yet spoken to Marek. Second, Seabrook moved most client portfolios from individually selected stocks to a basket of index funds, yet client reports still describe stock selection as the core of the process. Third, to clear her inbox, adviser Lena Frisch deleted the notes and emails that supported recommendations she gave clients. Fourth, Frisch, who is a CFA Level II candidate, posted on a public forum a description of two exam vignettes and the questions asked, hoping to help other candidates.",
+   "stem": "What does Standard V(B), Communication with Clients and Prospective Clients, require in response to the change to index funds?",
+   "options": [
+    "A) Telling clients only if the new approach produces lower returns",
+    "B) No action, as long as returns are reported accurately",
+    "C) Promptly informing clients of the change and correcting the reports, since it affects how their money is managed"
+   ],
+   "correct_answer": "C",
+   "explanation": "Standard V(B) requires members to disclose the basic format and general principles of the investment process and to promptly communicate any change that could materially affect it. Moving from security selection to index funds is such a change, and continuing to describe stock selection is misleading. A is wrong because the duty is triggered by materiality of the change, not by poor results. B is wrong because accurate return figures do not make an inaccurate description of the process acceptable.",
+   "distractors": {
+    "A": "Believing disclosure is needed only when outcomes worsen",
+    "B": "Believing accurate performance figures are enough to satisfy the duty to describe the process"
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA2-ETH-S2692958d-Q3",
+   "version": 1,
+   "status": "draft",
+   "section": "ETH",
+   "domain": "Ethical and Professional Standards",
+   "skill_id": "CFA2-ETH-06",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA2-ETH-S2692958d",
+   "set_position": 3,
+   "set_size": 4,
+   "stimulus": "Wen-Li Brandt, CFA, heads portfolio management at Seabrook Wealth and supervises three advisers. Four issues reached her this month. First, adviser Karim Dosso showed her records indicating that colleague Joss Marek's personal account bought the same stock the day before each of three large client orders; Brandt has not yet spoken to Marek. Second, Seabrook moved most client portfolios from individually selected stocks to a basket of index funds, yet client reports still describe stock selection as the core of the process. Third, to clear her inbox, adviser Lena Frisch deleted the notes and emails that supported recommendations she gave clients. Fourth, Frisch, who is a CFA Level II candidate, posted on a public forum a description of two exam vignettes and the questions asked, hoping to help other candidates.",
+   "stem": "How should Frisch's deletion of her notes and emails be assessed?",
+   "options": [
+    "A) A breach of Standard V(C), Record Retention, because records supporting recommendations must be kept",
+    "B) Acceptable, because records need only be kept if a client later complains",
+    "C) Acceptable if she keeps the final recommendation, since the supporting analysis is her personal work product"
+   ],
+   "correct_answer": "A",
+   "explanation": "Standard V(C) requires members to develop and keep appropriate records to support their investment analyses, recommendations and actions, in line with applicable law and firm policy. Deleting the supporting notes breaches this. B is wrong because the duty to keep records exists regardless of whether a complaint arises; the records are what lets the firm show the basis later. C is wrong because work done for the employer is generally the employer's property, and a bare conclusion does not show a reasonable basis.",
+   "distractors": {
+    "B": "Believing records are needed only once a dispute arises",
+    "C": "Believing the supporting analysis belongs to the individual rather than to the employer"
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA2-ETH-S2692958d-Q4",
+   "version": 1,
+   "status": "draft",
+   "section": "ETH",
+   "domain": "Ethical and Professional Standards",
+   "skill_id": "CFA2-ETH-08",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA2-ETH-S2692958d",
+   "set_position": 4,
+   "set_size": 4,
+   "stimulus": "Wen-Li Brandt, CFA, heads portfolio management at Seabrook Wealth and supervises three advisers. Four issues reached her this month. First, adviser Karim Dosso showed her records indicating that colleague Joss Marek's personal account bought the same stock the day before each of three large client orders; Brandt has not yet spoken to Marek. Second, Seabrook moved most client portfolios from individually selected stocks to a basket of index funds, yet client reports still describe stock selection as the core of the process. Third, to clear her inbox, adviser Lena Frisch deleted the notes and emails that supported recommendations she gave clients. Fourth, Frisch, who is a CFA Level II candidate, posted on a public forum a description of two exam vignettes and the questions asked, hoping to help other candidates.",
+   "stem": "How should Frisch's forum post be assessed under Standard VII(A), Conduct as Participants in CFA Institute Programs?",
+   "options": [
+    "A) Acceptable, because she aimed to help others and not to gain personally",
+    "B) A breach, because disclosing nonpublic exam content undermines the integrity of the exam",
+    "C) Acceptable, because she paraphrased the material rather than copying the wording"
+   ],
+   "correct_answer": "B",
+   "explanation": "Standard VII(A) bars conduct that compromises the integrity or validity of the exam, including disclosing confidential exam content such as the questions asked. Describing specific vignettes and questions is exactly that. A is wrong because good intent does not make disclosure permissible. C is wrong because paraphrasing confidential content still discloses it.",
+   "distractors": {
+    "A": "Believing that a helpful motive excuses disclosure",
+    "C": "Believing that rewording confidential content avoids disclosing it"
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  }
+ ]
+}

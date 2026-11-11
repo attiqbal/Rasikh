@@ -53,6 +53,24 @@ GOOGLE_STATE_TTL = timedelta(minutes=10)
 GOOGLE_INTENTS = ("sign_in", "sign_up", "accept_invite")
 NICKNAME_RE = re.compile(r"^[\w .'-]{1,40}$")
 ACCOUNT_TYPES = ("parent", "learner")
+OUTCOMES = ("passed", "not_passed", "declined")
+
+
+def build_results_email(nickname: str, exam_name: str, link: str) -> tuple[str, str]:
+    """Subject and text of the "how did your exam go?" email. Pure, so it can be tested without a
+    mail server. It carries no scores and no tokens: the link opens the signed-in app, where the
+    learner chooses an answer (invariants 7 and 8). Answering is optional."""
+    subject = f"How did your {exam_name} exam go?"
+    text = (
+        f"Hi {nickname},\n\n"
+        f"You told us you were sitting the {exam_name} exam. When you are ready, tell us how it "
+        "went. It takes one tap, it is optional, and you can choose \"prefer not to say\".\n\n"
+        f"{link}\n\n"
+        "Your answer helps us check whether Examutor practice matches real results. It is never "
+        "shown to anyone else and does not change your practice scores.\n\n"
+        "Examutor is an independent practice service, not affiliated with the exam provider."
+    )
+    return subject, text
 
 
 class AuthError(Exception):
@@ -527,6 +545,76 @@ class IdentityService:
             self.db.add(Enrolment(student_profile_id=profile.id, exam_code=exam_code))
             self.db.flush()
         return self.enrolments(profile.id)
+
+    def set_exam_date(self, user: User, profile_id: UUID, exam_code: str,
+                      exam_date: date | None) -> None:
+        """Record (or clear) the day the learner sits the real exam. Repeating changes nothing."""
+        row = self._enrolment(user, profile_id, exam_code)
+        if exam_date is not None and exam_date < now().date() - timedelta(days=1):
+            raise InvalidInput("The exam date cannot be in the past.")
+        if row.exam_date != exam_date:
+            row.exam_date = exam_date
+            row.result_email_sent_at = None  # a new date means a new feedback email
+            self.db.flush()
+
+    def report_outcome(self, user: User, profile_id: UUID, exam_code: str,
+                       outcome: str) -> Enrolment:
+        """The learner says how the real exam went. Repeating the same answer changes nothing
+        (invariant 6); a different answer replaces it. Never used for scoring or entitlements."""
+        if outcome not in OUTCOMES:
+            raise InvalidInput("Choose passed, not passed, or prefer not to say.")
+        row = self._enrolment(user, profile_id, exam_code)
+        if row.outcome != outcome:
+            row.outcome = outcome
+            row.outcome_reported_at = now()
+            self.db.flush()
+        return row
+
+    def due_result_emails(self, limit: int = 200) -> int:
+        """Send the "how did it go?" email once per enrolment, after the exam date plus the
+        configured delay. Does nothing unless result_email_enabled is true. Returns how many
+        were sent. Safe to run repeatedly: result_email_sent_at makes each send happen once."""
+        if not self.settings.result_email_enabled:
+            return 0
+        cutoff = now().date() - timedelta(days=self.settings.result_email_days_after_exam)
+        rows = self.db.scalars(
+            select(Enrolment).where(
+                Enrolment.exam_date.is_not(None), Enrolment.exam_date <= cutoff,
+                Enrolment.result_email_sent_at.is_(None), Enrolment.outcome.is_(None),
+            ).order_by(Enrolment.exam_date).limit(limit)
+        ).all()
+        sent = 0
+        for row in rows:
+            profile = self.db.get(StudentProfile, row.student_profile_id)
+            if profile is None or profile.deleted_at is not None:
+                continue
+            to = self._results_recipient(profile)
+            if to is None:
+                continue
+            try:
+                exam_name = exams.live(row.exam_code).name
+            except exams.UnknownExam:
+                continue
+            link = f"{self.settings.public_base_url}/app/results?exam={row.exam_code}"
+            subject, text = build_results_email(profile.nickname, exam_name, link)
+            row.result_email_sent_at = now()  # mark first so a mail failure never double-sends
+            self.db.flush()
+            self._send(to, subject, text)
+            sent += 1
+        return sent
+
+    def _results_recipient(self, profile: StudentProfile) -> str | None:
+        """The learner's own login email, or the guardian's for a child without one."""
+        user_id = profile.login_user_id or profile.guardian_user_id
+        user = self.db.get(User, user_id) if user_id else None
+        return user.email if user is not None and user.status == "active" else None
+
+    def _enrolment(self, user: User, profile_id: UUID, exam_code: str) -> Enrolment:
+        profile = self.owned_profile(user, profile_id)
+        row = self.db.get(Enrolment, (profile.id, exam_code))
+        if row is None:
+            raise NotFound
+        return row
 
     def has_consent(self, profile_id: UUID, kind: str) -> bool:
         """Current state is the most recent record for this profile and kind."""

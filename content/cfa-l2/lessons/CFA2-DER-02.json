@@ -1,0 +1,36 @@
+{
+ "lesson_id": "LESSON-CFA2-DER-02",
+ "version": 1,
+ "status": "draft",
+ "skill_id": "CFA2-DER-02",
+ "title": "Valuing contingent claims",
+ "summary": "Derivatives and Risk Management: Valuing contingent claims.",
+ "minutes": 8,
+ "provenance": "original_ai_assisted",
+ "author": "Claude (AI-assisted outline)",
+ "copyright_declaration": "Original text written for Examutor. No CFA Institute or prep-provider text.",
+ "blocks": [
+  {
+   "type": "text",
+   "title": "Where this fits",
+   "body": "This lesson is about \"Valuing contingent claims\" in Derivatives and Risk Management, which carries 5-10% of CFA Level II."
+  },
+  {
+   "type": "key_points",
+   "title": "Formulas to know",
+   "items": [
+    "Black-Scholes-Merton call: c = S N(d1) - X e^(-rT) N(d2)"
+   ]
+  },
+  {
+   "type": "text",
+   "title": "Status",
+   "body": "Outline only. The full explanation, more worked examples and a unit check are still being written, and every lesson is reviewed before students see it."
+  },
+  {
+   "type": "checkpoint",
+   "title": "Try one yourself",
+   "prompt": "Here is a practice question on this skill."
+  }
+ ]
+}

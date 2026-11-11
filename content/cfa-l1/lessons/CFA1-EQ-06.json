@@ -1,0 +1,48 @@
+{
+ "lesson_id": "LESSON-CFA1-EQ-06",
+ "version": 1,
+ "status": "draft",
+ "skill_id": "CFA1-EQ-06",
+ "title": "Discounted cash flow and growth models",
+ "summary": "Equities: Discounted cash flow and growth models.",
+ "minutes": 10,
+ "provenance": "original_ai_assisted",
+ "author": "Claude (AI-assisted outline)",
+ "copyright_declaration": "Original text written for Examutor. No CFA Institute or prep-provider text.",
+ "blocks": [
+  {
+   "type": "text",
+   "title": "Where this fits",
+   "body": "This lesson is about \"Discounted cash flow and growth models\" in Equities, which carries 11-14% of CFA Level I."
+  },
+  {
+   "type": "key_points",
+   "title": "Formulas to know",
+   "items": [
+    "Gordon growth model: V0 = D1 / (r - g) = D0 (1 + g) / (r - g)",
+    "Sustainable growth rate: g = retention x ROE",
+    "Two-stage dividend value: V0 = D1/(1+r) + (D2 + P2)/(1+r)^2;  P2 = D3/(r - g)"
+   ]
+  },
+  {
+   "type": "worked_example",
+   "title": "Worked example: gordon growth",
+   "problem": "A company just paid an annual dividend of $1.50 a share. Dividends are expected to grow by 2% a year forever, and the required return is 9%. What is the value of a share?",
+   "steps": [
+    "Value = D1 / (r - g), where D1 is next year's dividend.",
+    "Computed in code and checked a second way: $21.86."
+   ],
+   "answer": "$21.86"
+  },
+  {
+   "type": "text",
+   "title": "Status",
+   "body": "Outline only. The full explanation, more worked examples and a unit check are still being written, and every lesson is reviewed before students see it."
+  },
+  {
+   "type": "checkpoint",
+   "title": "Try one yourself",
+   "prompt": "Here is a practice question on this skill."
+  }
+ ]
+}

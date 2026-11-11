@@ -1,0 +1,72 @@
+{
+  "lesson_id": "LESSON-GM-DI-02",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "GM-DI-02",
+  "title": "Table analysis: sort, compute, judge",
+  "summary": "Read the statement first, sort by the column it needs, and compute the derived measure it actually asks about.",
+  "minutes": 10,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAT material.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Statement first, table second",
+      "body": "A table analysis question gives a table you can sort by any column and several statements, each judged yes or no (or true or false). All statements must be judged correctly to get the question right.\n\nRead a statement before you look hard at the table. It tells you which columns matter and what measure it needs: a count, a percent change, a ratio, a median. Then sort by that column and ignore the rest. The on-screen calculator is available in Data Insights, but sorting usually does more of the work."
+    },
+    {
+      "type": "text",
+      "title": "Derived measures",
+      "body": "Many statements are about a number that is not in the table: percent change, value per person, share of a total. Compute it only for the rows you need. Percent change = (new - old) ÷ old × 100. A larger change in amount does not mean a larger percent change."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: three statements, one table",
+      "problem": "Store | 2024 revenue ($000) | 2025 revenue ($000) | Staff\nAlder | 400 | 460 | 12\nBirch | 250 | 300 | 8\nCedar | 600 | 660 | 20\nDale | 150 | 186 | 5\nElm | 320 | 352 | 10\n\nJudge each statement. (1) The store with the largest increase in revenue also had the largest percent increase. (2) Cedar and Elm grew revenue by the same percent. (3) In 2025, Dale had the highest revenue per staff member.",
+      "steps": [
+        "(1) Increases: Alder 60, Birch 50, Cedar 60, Dale 36, Elm 32. Percent increases: Alder 15%, Birch 20%, Cedar 10%, Dale 24%, Elm 10%. The largest increases (Alder and Cedar) are not the largest percent (Dale). No.",
+        "(2) Cedar: 60 ÷ 600 = 10%. Elm: 32 ÷ 320 = 10%. Different amounts, same percent. Yes.",
+        "(3) Revenue per staff member in 2025: Alder 460 ÷ 12 ≈ 38.3, Birch 37.5, Cedar 33.0, Dale 186 ÷ 5 = 37.2, Elm 35.2. Alder is highest. No."
+      ],
+      "answer": "No, Yes, No"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a practice table analysis question. Read each statement before sorting."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a median from a sorted column",
+      "problem": "Store | 2024 revenue ($000) | 2025 revenue ($000) | Staff\nAlder | 400 | 460 | 12\nBirch | 250 | 300 | 8\nCedar | 600 | 660 | 20\nDale | 150 | 186 | 5\nElm | 320 | 352 | 10\n\nIs the median 2025 revenue more than 10% above the median 2024 revenue?",
+      "steps": [
+        "Sort 2025 revenue: 186, 300, 352, 460, 660. The median is 352 (Elm).",
+        "Sort 2024 revenue: 150, 250, 320, 400, 600. The median is 320 (also Elm, but that need not happen).",
+        "352 ÷ 320 = 1.1, exactly 10% higher. 'More than 10%' is not met. No."
+      ],
+      "answer": "No"
+    },
+    {
+      "type": "text",
+      "title": "Common traps",
+      "body": "Equal percent changes treated as different: Cedar's and Elm's changes look unequal in thousands of dollars, but are the same percent.\n\nCounts when percents are asked: 'the largest increase' and 'the largest percent increase' are different statements. Underline which one you have.\n\nBoundary words: 'more than 10%' excludes exactly 10%. 'At least' includes it."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Read the statement, then sort by the column it needs.",
+        "Compute derived measures only for the rows that matter.",
+        "Amount change and percent change can rank rows differently.",
+        "A median needs the column sorted; let the sort do it.",
+        "Every statement must be right to earn the question."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

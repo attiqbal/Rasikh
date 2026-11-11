@@ -19,7 +19,12 @@ export default {
   // `next dev` inside a GitHub codespace is reached through its forwarded *.app.github.dev address.
   allowedDevOrigins: ["*.app.github.dev"],
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // The service worker (docs/product/PWA.md) must always be fetched fresh, or a fix to it
+      // could take a day to reach installed apps.
+      { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache, max-age=0" }] },
+    ];
   },
   // The Plans page became Packages (2026-11-05); old links still work.
   async redirects() {

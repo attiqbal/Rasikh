@@ -38048,12 +38048,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0001",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "In the equation (ax - 3)(4x + b) = 24x^2 + kx - 15, a, b and k are constants, and the equation is true for all values of x. What is the value of k?",
    "correct_answer": "18",
@@ -38072,7 +38072,9 @@
    ],
    "validation_results": {
     "key_verified_by": "sympy",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_match_product",
    "hints": [
@@ -38087,12 +38089,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0002",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "The expression (5x^2 - 7x - 8)/(x + 4) can be rewritten as ax + b + c/(x + 4), where a, b and c are constants and x ≠ -4. What is the value of c?",
    "correct_answer": "A",
@@ -38119,7 +38121,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_remainder",
    "hints": [
@@ -38139,12 +38143,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0003",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "For x > 0, which expression is equivalent to (x^4 * x^2)^3 / x^10?",
    "correct_answer": "B",
@@ -38170,7 +38174,9 @@
    },
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_exponents",
    "hints": [
@@ -38191,12 +38197,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0004",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "In the equation (ax + 2)(5x + b) = 20x^2 + kx - 8, a, b and k are constants, and the equation is true for all values of x. What is the value of k?",
    "correct_answer": "A",
@@ -38223,7 +38229,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_match_product",
    "hints": [
@@ -38243,12 +38251,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0005",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "multiple_choice",
    "stem": "The expression (3x^2 + 5x + 20)/(x + 5) can be rewritten as ax + b + c/(x + 5), where a, b and c are constants and x ≠ -5. What is the value of c?",
    "correct_answer": "A",
@@ -38275,7 +38283,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_remainder",
    "hints": [
@@ -38295,12 +38305,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0006",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "For x > 0, which expression is equivalent to (x^4 * x^2)^2 / x^5?",
    "correct_answer": "C",
@@ -38326,7 +38336,9 @@
    },
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_exponents",
    "hints": [
@@ -38347,12 +38359,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0007",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "In the equation (ax - 7)(3x + b) = 15x^2 + kx + 63, a, b and k are constants, and the equation is true for all values of x. What is the value of k?",
    "correct_answer": "D",
@@ -38379,7 +38391,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_match_product",
    "hints": [
@@ -38399,12 +38413,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0008",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "student_produced_response",
    "stem": "The expression (6x^2 - 7x + 5)/(x - 5) can be rewritten as ax + b + c/(x - 5), where a, b and c are constants and x ≠ 5. What is the value of c?",
    "correct_answer": "120",
@@ -38423,7 +38437,9 @@
    ],
    "validation_results": {
     "key_verified_by": "sympy",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_remainder",
    "hints": [
@@ -38438,12 +38454,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0009",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "For x > 0, which expression is equivalent to (x^3 * x^6)^2 / x^5?",
    "correct_answer": "A",
@@ -38469,7 +38485,9 @@
    },
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_exponents",
    "hints": [
@@ -38490,12 +38508,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0010",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "In the equation (ax - 2)(4x + b) = 8x^2 + kx - 12, a, b and k are constants, and the equation is true for all values of x. What is the value of k?",
    "correct_answer": "C",
@@ -38522,7 +38540,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_match_product",
    "hints": [
@@ -38542,12 +38562,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0011",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "For x > 0, which expression is equivalent to (x^4 * x^3)^2 / x^10?",
    "correct_answer": "B",
@@ -38573,7 +38593,9 @@
    },
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_exponents",
    "hints": [
@@ -38594,12 +38616,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0012",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "student_produced_response",
    "stem": "In the equation (ax - 5)(3x + b) = 6x^2 + kx + 25, a, b and k are constants, and the equation is true for all values of x. What is the value of k?",
    "correct_answer": "-25",
@@ -38618,7 +38640,9 @@
    ],
    "validation_results": {
     "key_verified_by": "sympy",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_match_product",
    "hints": [
@@ -38633,12 +38657,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0013",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "student_produced_response",
    "stem": "The expression (3x^2 - 7x + 2)/(x + 3) can be rewritten as ax + b + c/(x + 3), where a, b and c are constants and x ≠ -3. What is the value of c?",
    "correct_answer": "50",
@@ -38657,7 +38681,9 @@
    ],
    "validation_results": {
     "key_verified_by": "sympy",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_remainder",
    "hints": [
@@ -38672,12 +38698,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0014",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "For x > 0, which expression is equivalent to (x^5 * x^5)^4 / x^19?",
    "correct_answer": "A",
@@ -38703,7 +38729,9 @@
    },
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_exponents",
    "hints": [
@@ -38724,12 +38752,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0015",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "In the equation (ax + 5)(2x + b) = 10x^2 + kx - 20, a, b and k are constants, and the equation is true for all values of x. What is the value of k?",
    "correct_answer": "B",
@@ -38756,7 +38784,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_match_product",
    "hints": [
@@ -38776,12 +38806,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0016",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "For x > 0, which expression is equivalent to (x^5 * x^3)^2 / x^10?",
    "correct_answer": "D",
@@ -38807,7 +38837,9 @@
    },
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_exponents",
    "hints": [
@@ -38828,12 +38860,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0017",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "In the equation (ax + 2)(4x + b) = 20x^2 + kx + 6, a, b and k are constants, and the equation is true for all values of x. What is the value of k?",
    "correct_answer": "B",
@@ -38860,7 +38892,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_match_product",
    "hints": [
@@ -38880,12 +38914,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0018",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "student_produced_response",
    "stem": "The expression (2x^2 - x - 20)/(x - 4) can be rewritten as ax + b + c/(x - 4), where a, b and c are constants and x ≠ 4. What is the value of c?",
    "correct_answer": "8",
@@ -38904,7 +38938,9 @@
    ],
    "validation_results": {
     "key_verified_by": "sympy",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 7,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_remainder",
    "hints": [
@@ -38919,12 +38955,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0019",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "For x > 0, which expression is equivalent to (x^3 * x^2)^3 / x^4?",
    "correct_answer": "A",
@@ -38950,7 +38986,9 @@
    },
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_exponents",
    "hints": [
@@ -38971,12 +39009,12 @@
   },
   {
    "question_id": "EX-M-ADV01H4-0020",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "math",
    "domain": "Advanced Math",
    "skill_id": "MATH-ADV-01",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "In the equation (ax + 2)(3x + b) = 6x^2 + kx - 16, a, b and k are constants, and the equation is true for all values of x. What is the value of k?",
    "correct_answer": "C",
@@ -39003,7 +39041,9 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
    },
    "clone_group": "MATH-ADV-01:h4_match_product",
    "hints": [
@@ -39020,6 +39060,969 @@
     "B": "m-extra",
     "D": "m-factor"
    }
+  },
+  {
+   "question_id": "EX-M-ADV01H5-0001",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "For x > 2, which expression is equivalent to 4/(x - 2) - 3/(x + 1)?",
+   "correct_answer": "C",
+   "explanation": "Use the common denominator (x - 2)(x + 1). The numerator is 4(x + 1) - 3(x - 2) = 4x + 4 - 3x + 6 = x + 10. So the expression equals (x + 10)/((x - 2)(x + 1)).",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) (x - 2)/((x - 2)(x + 1))",
+    "B) (7x - 2)/((x - 2)(x + 1))",
+    "C) (x + 10)/((x - 2)(x + 1))",
+    "D) (x - 11)/((x - 2)(x + 1))"
+   ],
+   "distractor_rationales": {
+    "A": "sign error",
+    "B": "added instead of subtracting",
+    "D": "swapped the factors"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h5_rational_diff",
+   "hints": [
+    "What denominator can both fractions share?",
+    "Rewrite each fraction over the product of the two denominators, then subtract the numerators.",
+    "Multiply each numerator by the other fraction's denominator, and keep the minus sign in front of the whole second product."
+   ],
+   "solution_steps": [
+    "Use the common denominator (x - 2)(x + 1).",
+    "The numerator is 4(x + 1) - 3(x - 2) = 4x + 4 - 3x + 6 = x + 10.",
+    "So the expression equals (x + 10)/((x - 2)(x + 1))."
+   ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "B": "m-setup",
+    "D": "m-rule"
+   }
+  },
+  {
+   "question_id": "EX-M-ADV01H5-0002",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which expression is equivalent to (x^2 - 2)(x^2 + 2) - (x^2 - 9)^2?",
+   "correct_answer": "D",
+   "explanation": "The first product is a difference of squares: x^4 - 4. The square is x^4 - 18x^2 + 81. Subtracting the whole square changes every sign in it: x^4 - 4 - x^4 + 18x^2 - 81 = 18x^2 - 85.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) -18x^2 + 77",
+    "B) 18x^2 + 77",
+    "C) -18x^2 + 85",
+    "D) 18x^2 - 85"
+   ],
+   "distractor_rationales": {
+    "A": "sign error",
+    "B": "flipped one sign",
+    "C": "flipped both signs"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h5_diff_products",
+   "hints": [
+    "Which pattern does each of the two products follow?",
+    "Use the difference of squares for the first product and the square of a difference for the second.",
+    "Expand both, then subtract the entire second result, changing the sign of each of its terms."
+   ],
+   "solution_steps": [
+    "The first product is a difference of squares: x^4 - 4.",
+    "The square is x^4 - 18x^2 + 81.",
+    "Subtracting the whole square changes every sign in it: x^4 - 4 - x^4 + 18x^2 - 81 = 18x^2 - 85."
+   ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "B": "m-sign",
+    "C": "m-sign"
+   }
+  },
+  {
+   "question_id": "EX-M-ADV01H5-0003",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The expression 3x^2 + 3x - 6 can be rewritten as 3(x - h)^2 + k, where h and k are constants. What is the value of k?",
+   "correct_answer": "-27/4",
+   "explanation": "Expanding 3(x - h)^2 + k gives 3x^2 - 6hx + 3h^2 + k. Match the x terms: -6h = 3, so h = -1/2. Match the constants: 3(-1/2)^2 + k = -6, so k = -6 - 3/4 = -27/4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-27/4",
+    "-6.75"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h5_vertex_k",
+   "hints": [
+    "What does the form with a squared bracket look like when you expand it?",
+    "Expand the vertex form and match its coefficients with the given expression.",
+    "Match the x terms first to find h, then match the constant terms to find k."
+   ],
+   "solution_steps": [
+    "Expanding 3(x - h)^2 + k gives 3x^2 - 6hx + 3h^2 + k.",
+    "Match the x terms: -6h = 3, so h = -1/2.",
+    "Match the constants: 3(-1/2)^2 + k = -6, so k = -6 - 3/4 = -27/4."
+   ]
+  },
+  {
+   "question_id": "EX-M-ADV01H5-0004",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "For x > 7, which expression is equivalent to (5x^2 - 23x - 42)/(3x^2 - 14x - 24)?",
+   "correct_answer": "A",
+   "explanation": "Factor both parts. The numerator is (5x + 7)(x - 6) and the denominator is (x - 6)(3x + 4). Cancel the common factor x - 6 to get (5x + 7)/(3x + 4).",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) (5x + 7)/(3x + 4)",
+    "B) (5x - 7)/(3x - 4)",
+    "C) (5x + 7)/(3x - 4)",
+    "D) (x + 7)/(x + 4)"
+   ],
+   "distractor_rationales": {
+    "B": "sign error in the factorisation",
+    "C": "flipped one sign",
+    "D": "cancelled incorrectly"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h5_rational_cancel",
+   "hints": [
+    "Can the top and the bottom be written as products?",
+    "Factor the numerator and the denominator, then cancel the factor they share.",
+    "Look for one linear factor that appears in both the top and the bottom."
+   ],
+   "solution_steps": [
+    "Factor both parts.",
+    "The numerator is (5x + 7)(x - 6) and the denominator is (x - 6)(3x + 4).",
+    "Cancel the common factor x - 6 to get (5x + 7)/(3x + 4)."
+   ],
+   "distractor_traps": {
+    "B": "m-sign",
+    "C": "m-sign",
+    "D": "m-rule"
+   }
+  },
+  {
+   "question_id": "EX-M-ADV01H5-0005",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "For x > 0, which expression is equivalent to (x^(4/3) * x^(1/2))^4 / x^(5/4)?",
+   "correct_answer": "B",
+   "explanation": "Inside the parentheses add the exponents: 4/3 + 1/2 = 11/6. Raising to the power 4 multiplies: 22/3. Dividing by x^(5/4) subtracts: 22/3 - 5/4 = 73/12, so the expression is x^(73/12).",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) x^(17/12)",
+    "B) x^(73/12)",
+    "C) x^(103/12)",
+    "D) x^(22/3)"
+   ],
+   "distractor_rationales": {
+    "A": "multiplied the exponents",
+    "C": "added the exponent of the denominator",
+    "D": "forgot to subtract the denominator's exponent"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h5_rational_exponent",
+   "hints": [
+    "What happens to exponents when you multiply powers, raise a power to a power, or divide powers?",
+    "Add exponents for a product, multiply for a power of a power, and subtract for a quotient.",
+    "Work from the inside out: combine the two powers in the parentheses first."
+   ],
+   "solution_steps": [
+    "Inside the parentheses add the exponents: 4/3 + 1/2 = 11/6.",
+    "Raising to the power 4 multiplies: 22/3.",
+    "Dividing by x^(5/4) subtracts: 22/3 - 5/4 = 73/12, so the expression is x^(73/12)."
+   ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "C": "m-rule",
+    "D": "m-rule"
+   }
+  },
+  {
+   "question_id": "EX-M-ADV01H5-0006",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "When the expression (4x - 2)^3 + (x + 5)^2(x - 7) is written in the form ax^3 + bx^2 + cx + d, where a, b, c and d are constants, what is the value of a + b + c + d?",
+   "correct_answer": "-208",
+   "explanation": "Setting x = 1 in ax^3 + bx^2 + cx + d gives a + b + c + d, so there is no need to expand. At x = 1 the expression is (2)^3 + (6)^2(-6) = 8 - 216 = -208.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-208",
+    "-208.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h5_coeff_sum",
+   "hints": [
+    "Which value of x turns the expanded form into the sum of its coefficients?",
+    "Substitute that value into the original expression instead of expanding it.",
+    "Evaluate each bracket at that value, then do the powers and the product."
+   ],
+   "solution_steps": [
+    "Setting x = 1 in ax^3 + bx^2 + cx + d gives a + b + c + d, so there is no need to expand.",
+    "At x = 1 the expression is (2)^3 + (6)^2(-6) = 8 - 216 = -208."
+   ]
+  },
+  {
+   "question_id": "EX-M-ADV01H5-0007",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which of the following is equal to 4/(√26 - 2)?",
+   "correct_answer": "B",
+   "explanation": "Multiply the top and bottom by the conjugate √26 + 2. The denominator becomes (√26)^2 - 2^2 = 26 - 4 = 22, so the expression is 4(√26 + 2)/22, which simplifies to 2(√26 + 2)/11.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 2(√26 - 2)/11",
+    "B) 2(√26 + 2)/11",
+    "C) 2(√26 + 2)/15",
+    "D) (√26 + 2)/6"
+   ],
+   "distractor_rationales": {
+    "A": "flipped one sign",
+    "C": "sign error",
+    "D": "used 2 instead of 4"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h5_radical_conj",
+   "hints": [
+    "How can you remove a square root from a denominator?",
+    "Multiply the top and the bottom by the conjugate of the denominator.",
+    "Use the difference of squares to simplify the new denominator, then reduce the fraction."
+   ],
+   "solution_steps": [
+    "Multiply the top and bottom by the conjugate √26 + 2.",
+    "The denominator becomes (√26)^2 - 2^2 = 26 - 4 = 22, so the expression is 4(√26 + 2)/22, which simplifies to 2(√26 + 2)/11."
+   ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "C": "m-sign",
+    "D": "m-formula"
+   }
+  },
+  {
+   "question_id": "EX-M-ADV01H5-0008",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "For x > 6, which expression is equivalent to 8/(x - 6) - 5/(x + 1)?",
+   "correct_answer": "B",
+   "explanation": "Use the common denominator (x - 6)(x + 1). The numerator is 8(x + 1) - 5(x - 6) = 8x + 8 - 5x + 30 = 3x + 38. So the expression equals (3x + 38)/((x - 6)(x + 1)).",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) (3x - 22)/((x - 6)(x + 1))",
+    "B) (3x + 38)/((x - 6)(x + 1))",
+    "C) (13x - 22)/((x - 6)(x + 1))",
+    "D) (3x - 53)/((x - 6)(x + 1))"
+   ],
+   "distractor_rationales": {
+    "A": "sign error",
+    "C": "added instead of subtracting",
+    "D": "swapped the factors"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h5_rational_diff",
+   "hints": [
+    "What denominator can both fractions share?",
+    "Rewrite each fraction over the product of the two denominators, then subtract the numerators.",
+    "Multiply each numerator by the other fraction's denominator, and keep the minus sign in front of the whole second product."
+   ],
+   "solution_steps": [
+    "Use the common denominator (x - 6)(x + 1).",
+    "The numerator is 8(x + 1) - 5(x - 6) = 8x + 8 - 5x + 30 = 3x + 38.",
+    "So the expression equals (3x + 38)/((x - 6)(x + 1))."
+   ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "C": "m-setup",
+    "D": "m-rule"
+   }
+  },
+  {
+   "question_id": "EX-M-ADV01H5-0009",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which expression is equivalent to (x^2 - 5)(x^2 + 5) - (x^2 - 6)^2?",
+   "correct_answer": "D",
+   "explanation": "The first product is a difference of squares: x^4 - 25. The square is x^4 - 12x^2 + 36. Subtracting the whole square changes every sign in it: x^4 - 25 - x^4 + 12x^2 - 36 = 12x^2 - 61.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) -12x^2 + 11",
+    "B) 12x^2 + 11",
+    "C) -12x^2 + 61",
+    "D) 12x^2 - 61"
+   ],
+   "distractor_rationales": {
+    "A": "sign error",
+    "B": "flipped one sign",
+    "C": "flipped both signs"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h5_diff_products",
+   "hints": [
+    "Which pattern does each of the two products follow?",
+    "Use the difference of squares for the first product and the square of a difference for the second.",
+    "Expand both, then subtract the entire second result, changing the sign of each of its terms."
+   ],
+   "solution_steps": [
+    "The first product is a difference of squares: x^4 - 25.",
+    "The square is x^4 - 12x^2 + 36.",
+    "Subtracting the whole square changes every sign in it: x^4 - 25 - x^4 + 12x^2 - 36 = 12x^2 - 61."
+   ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "B": "m-sign",
+    "C": "m-sign"
+   }
+  },
+  {
+   "question_id": "EX-M-ADV01H5-0010",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The expression 3x^2 - 9x + 12 can be rewritten as 3(x - h)^2 + k, where h and k are constants. What is the value of k?",
+   "correct_answer": "21/4",
+   "explanation": "Expanding 3(x - h)^2 + k gives 3x^2 - 6hx + 3h^2 + k. Match the x terms: -6h = -9, so h = 3/2. Match the constants: 3(3/2)^2 + k = 12, so k = 12 - 27/4 = 21/4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "21/4",
+    "5.25"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h5_vertex_k",
+   "hints": [
+    "What does the form with a squared bracket look like when you expand it?",
+    "Expand the vertex form and match its coefficients with the given expression.",
+    "Match the x terms first to find h, then match the constant terms to find k."
+   ],
+   "solution_steps": [
+    "Expanding 3(x - h)^2 + k gives 3x^2 - 6hx + 3h^2 + k.",
+    "Match the x terms: -6h = -9, so h = 3/2.",
+    "Match the constants: 3(3/2)^2 + k = 12, so k = 12 - 27/4 = 21/4."
+   ]
+  },
+  {
+   "question_id": "EX-M-ADV01H5-0011",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "For x > 4, which expression is equivalent to (2x^2 - x - 15)/(5x^2 - 10x - 15)?",
+   "correct_answer": "A",
+   "explanation": "Factor both parts. The numerator is (2x + 5)(x - 3) and the denominator is (x - 3)(5x + 5). Cancel the common factor x - 3 to get (2x + 5)/(5x + 5).",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) (2x + 5)/(5x + 5)",
+    "B) (2x - 5)/(5x - 5)",
+    "C) (2x + 5)/(5x - 5)",
+    "D) (x + 5)/(x + 5)"
+   ],
+   "distractor_rationales": {
+    "B": "sign error in the factorisation",
+    "C": "flipped one sign",
+    "D": "cancelled incorrectly"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h5_rational_cancel",
+   "hints": [
+    "Can the top and the bottom be written as products?",
+    "Factor the numerator and the denominator, then cancel the factor they share.",
+    "Look for one linear factor that appears in both the top and the bottom."
+   ],
+   "solution_steps": [
+    "Factor both parts.",
+    "The numerator is (2x + 5)(x - 3) and the denominator is (x - 3)(5x + 5).",
+    "Cancel the common factor x - 3 to get (2x + 5)/(5x + 5)."
+   ],
+   "distractor_traps": {
+    "B": "m-sign",
+    "C": "m-sign",
+    "D": "m-rule"
+   }
+  },
+  {
+   "question_id": "EX-M-ADV01H5-0012",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "For x > 0, which expression is equivalent to (x^(1/2) * x^(1/4))^6 / x^(1/2)?",
+   "correct_answer": "A",
+   "explanation": "Inside the parentheses add the exponents: 1/2 + 1/4 = 3/4. Raising to the power 6 multiplies: 9/2. Dividing by x^(1/2) subtracts: 9/2 - 1/2 = 4, so the expression is x^4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) x^4",
+    "B) x^(1/4)",
+    "C) x^5",
+    "D) x^(9/2)"
+   ],
+   "distractor_rationales": {
+    "B": "multiplied the exponents",
+    "C": "added the exponent of the denominator",
+    "D": "forgot to subtract the denominator's exponent"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h5_rational_exponent",
+   "hints": [
+    "What happens to exponents when you multiply powers, raise a power to a power, or divide powers?",
+    "Add exponents for a product, multiply for a power of a power, and subtract for a quotient.",
+    "Work from the inside out: combine the two powers in the parentheses first."
+   ],
+   "solution_steps": [
+    "Inside the parentheses add the exponents: 1/2 + 1/4 = 3/4.",
+    "Raising to the power 6 multiplies: 9/2.",
+    "Dividing by x^(1/2) subtracts: 9/2 - 1/2 = 4, so the expression is x^4."
+   ],
+   "distractor_traps": {
+    "B": "m-rule",
+    "C": "m-rule",
+    "D": "m-rule"
+   }
+  },
+  {
+   "question_id": "EX-M-ADV01H5-0013",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "When the expression (4x - 3)^3 + (x + 1)^2(x - 7) is written in the form ax^3 + bx^2 + cx + d, where a, b, c and d are constants, what is the value of a + b + c + d?",
+   "correct_answer": "-23",
+   "explanation": "Setting x = 1 in ax^3 + bx^2 + cx + d gives a + b + c + d, so there is no need to expand. At x = 1 the expression is (1)^3 + (2)^2(-6) = 1 - 24 = -23.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-23",
+    "-23.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h5_coeff_sum",
+   "hints": [
+    "Which value of x turns the expanded form into the sum of its coefficients?",
+    "Substitute that value into the original expression instead of expanding it.",
+    "Evaluate each bracket at that value, then do the powers and the product."
+   ],
+   "solution_steps": [
+    "Setting x = 1 in ax^3 + bx^2 + cx + d gives a + b + c + d, so there is no need to expand.",
+    "At x = 1 the expression is (1)^3 + (2)^2(-6) = 1 - 24 = -23."
+   ]
+  },
+  {
+   "question_id": "EX-M-ADV01H5-0014",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which of the following is equal to 7/(√19 - 3)?",
+   "correct_answer": "D",
+   "explanation": "Multiply the top and bottom by the conjugate √19 + 3. The denominator becomes (√19)^2 - 3^2 = 19 - 9 = 10, so the expression is 7(√19 + 3)/10.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) 7(√19 - 3)/10",
+    "B) (√19 + 3)/4",
+    "C) 7(√19 + 3)/16",
+    "D) 7(√19 + 3)/10"
+   ],
+   "distractor_rationales": {
+    "A": "flipped one sign",
+    "B": "sign error",
+    "C": "used 3 instead of 9"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h5_radical_conj",
+   "hints": [
+    "How can you remove a square root from a denominator?",
+    "Multiply the top and the bottom by the conjugate of the denominator.",
+    "Use the difference of squares to simplify the new denominator, then reduce the fraction."
+   ],
+   "solution_steps": [
+    "Multiply the top and bottom by the conjugate √19 + 3.",
+    "The denominator becomes (√19)^2 - 3^2 = 19 - 9 = 10, so the expression is 7(√19 + 3)/10."
+   ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "B": "m-sign",
+    "C": "m-formula"
+   }
+  },
+  {
+   "question_id": "EX-M-ADV01H5-0015",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "For x > 4, which expression is equivalent to 7/(x - 4) - 9/(x + 6)?",
+   "correct_answer": "B",
+   "explanation": "Use the common denominator (x - 4)(x + 6). The numerator is 7(x + 6) - 9(x - 4) = 7x + 42 - 9x + 36 = -2x + 78. So the expression equals (-2x + 78)/((x - 4)(x + 6)).",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) (-2x + 6)/((x - 4)(x + 6))",
+    "B) (-2x + 78)/((x - 4)(x + 6))",
+    "C) (16x + 6)/((x - 4)(x + 6))",
+    "D) (-2x - 82)/((x - 4)(x + 6))"
+   ],
+   "distractor_rationales": {
+    "A": "sign error",
+    "C": "added instead of subtracting",
+    "D": "swapped the factors"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h5_rational_diff",
+   "hints": [
+    "What denominator can both fractions share?",
+    "Rewrite each fraction over the product of the two denominators, then subtract the numerators.",
+    "Multiply each numerator by the other fraction's denominator, and keep the minus sign in front of the whole second product."
+   ],
+   "solution_steps": [
+    "Use the common denominator (x - 4)(x + 6).",
+    "The numerator is 7(x + 6) - 9(x - 4) = 7x + 42 - 9x + 36 = -2x + 78.",
+    "So the expression equals (-2x + 78)/((x - 4)(x + 6))."
+   ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "C": "m-setup",
+    "D": "m-rule"
+   }
+  },
+  {
+   "question_id": "EX-M-ADV01H5-0016",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which expression is equivalent to (x^2 - 6)(x^2 + 6) - (x^2 - 4)^2?",
+   "correct_answer": "C",
+   "explanation": "The first product is a difference of squares: x^4 - 36. The square is x^4 - 8x^2 + 16. Subtracting the whole square changes every sign in it: x^4 - 36 - x^4 + 8x^2 - 16 = 8x^2 - 52.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) -8x^2 - 20",
+    "B) 8x^2 - 20",
+    "C) 8x^2 - 52",
+    "D) -8x^2 + 52"
+   ],
+   "distractor_rationales": {
+    "A": "sign error",
+    "B": "flipped one sign",
+    "D": "flipped both signs"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h5_diff_products",
+   "hints": [
+    "Which pattern does each of the two products follow?",
+    "Use the difference of squares for the first product and the square of a difference for the second.",
+    "Expand both, then subtract the entire second result, changing the sign of each of its terms."
+   ],
+   "solution_steps": [
+    "The first product is a difference of squares: x^4 - 36.",
+    "The square is x^4 - 8x^2 + 16.",
+    "Subtracting the whole square changes every sign in it: x^4 - 36 - x^4 + 8x^2 - 16 = 8x^2 - 52."
+   ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "B": "m-sign",
+    "D": "m-sign"
+   }
+  },
+  {
+   "question_id": "EX-M-ADV01H5-0017",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "The expression 2x^2 - 6x - 8 can be rewritten as 2(x - h)^2 + k, where h and k are constants. What is the value of k?",
+   "correct_answer": "-25/2",
+   "explanation": "Expanding 2(x - h)^2 + k gives 2x^2 - 4hx + 2h^2 + k. Match the x terms: -4h = -6, so h = 3/2. Match the constants: 2(3/2)^2 + k = -8, so k = -8 - 9/2 = -25/2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-25/2",
+    "-12.5"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h5_vertex_k",
+   "hints": [
+    "What does the form with a squared bracket look like when you expand it?",
+    "Expand the vertex form and match its coefficients with the given expression.",
+    "Match the x terms first to find h, then match the constant terms to find k."
+   ],
+   "solution_steps": [
+    "Expanding 2(x - h)^2 + k gives 2x^2 - 4hx + 2h^2 + k.",
+    "Match the x terms: -4h = -6, so h = 3/2.",
+    "Match the constants: 2(3/2)^2 + k = -8, so k = -8 - 9/2 = -25/2."
+   ]
+  },
+  {
+   "question_id": "EX-M-ADV01H5-0018",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "For x > 4, which expression is equivalent to (5x^2 - 12x - 9)/(3x^2 - 11x + 6)?",
+   "correct_answer": "C",
+   "explanation": "Factor both parts. The numerator is (5x + 3)(x - 3) and the denominator is (x - 3)(3x - 2). Cancel the common factor x - 3 to get (5x + 3)/(3x - 2).",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) (5x - 3)/(3x + 2)",
+    "B) (5x + 3)/(3x + 2)",
+    "C) (5x + 3)/(3x - 2)",
+    "D) (x + 3)/(x - 2)"
+   ],
+   "distractor_rationales": {
+    "A": "sign error in the factorisation",
+    "B": "flipped one sign",
+    "D": "cancelled incorrectly"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h5_rational_cancel",
+   "hints": [
+    "Can the top and the bottom be written as products?",
+    "Factor the numerator and the denominator, then cancel the factor they share.",
+    "Look for one linear factor that appears in both the top and the bottom."
+   ],
+   "solution_steps": [
+    "Factor both parts.",
+    "The numerator is (5x + 3)(x - 3) and the denominator is (x - 3)(3x - 2).",
+    "Cancel the common factor x - 3 to get (5x + 3)/(3x - 2)."
+   ],
+   "distractor_traps": {
+    "A": "m-sign",
+    "B": "m-sign",
+    "D": "m-rule"
+   }
+  },
+  {
+   "question_id": "EX-M-ADV01H5-0019",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "For x > 0, which expression is equivalent to (x^(5/4) * x^(1/2))^2 / x^(1/3)?",
+   "correct_answer": "B",
+   "explanation": "Inside the parentheses add the exponents: 5/4 + 1/2 = 7/4. Raising to the power 2 multiplies: 7/2. Dividing by x^(1/3) subtracts: 7/2 - 1/3 = 19/6, so the expression is x^(19/6).",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "options": [
+    "A) x^(11/12)",
+    "B) x^(19/6)",
+    "C) x^(23/6)",
+    "D) x^(7/2)"
+   ],
+   "distractor_rationales": {
+    "A": "multiplied the exponents",
+    "C": "added the exponent of the denominator",
+    "D": "forgot to subtract the denominator's exponent"
+   },
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h5_rational_exponent",
+   "hints": [
+    "What happens to exponents when you multiply powers, raise a power to a power, or divide powers?",
+    "Add exponents for a product, multiply for a power of a power, and subtract for a quotient.",
+    "Work from the inside out: combine the two powers in the parentheses first."
+   ],
+   "solution_steps": [
+    "Inside the parentheses add the exponents: 5/4 + 1/2 = 7/4.",
+    "Raising to the power 2 multiplies: 7/2.",
+    "Dividing by x^(1/3) subtracts: 7/2 - 1/3 = 19/6, so the expression is x^(19/6)."
+   ],
+   "distractor_traps": {
+    "A": "m-rule",
+    "C": "m-rule",
+    "D": "m-rule"
+   }
+  },
+  {
+   "question_id": "EX-M-ADV01H5-0020",
+   "version": 1,
+   "status": "draft",
+   "section": "math",
+   "domain": "Advanced Math",
+   "skill_id": "MATH-ADV-01",
+   "difficulty_initial": 6,
+   "answer_type": "student_produced_response",
+   "stem": "When the expression (4x - 2)^3 + (x + 3)^2(x - 2) is written in the form ax^3 + bx^2 + cx + d, where a, b, c and d are constants, what is the value of a + b + c + d?",
+   "correct_answer": "-8",
+   "explanation": "Setting x = 1 in ax^3 + bx^2 + cx + d gives a + b + c + d, so there is no need to expand. At x = 1 the expression is (2)^3 + (4)^2(-1) = 8 - 16 = -8.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any College Board item.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "estimated_time_seconds": 105,
+   "created_at": "2026-10-30",
+   "updated_at": "2026-10-30",
+   "tier": "drill",
+   "calculator_allowed": true,
+   "accepted_answers": [
+    "-8",
+    "-8.0"
+   ],
+   "validation_results": {
+    "key_verified_by": "sympy",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "MATH-ADV-01:h5_coeff_sum",
+   "hints": [
+    "Which value of x turns the expanded form into the sum of its coefficients?",
+    "Substitute that value into the original expression instead of expanding it.",
+    "Evaluate each bracket at that value, then do the powers and the product."
+   ],
+   "solution_steps": [
+    "Setting x = 1 in ax^3 + bx^2 + cx + d gives a + b + c + d, so there is no need to expand.",
+    "At x = 1 the expression is (2)^3 + (4)^2(-1) = 8 - 16 = -8."
+   ]
   }
  ]
 }

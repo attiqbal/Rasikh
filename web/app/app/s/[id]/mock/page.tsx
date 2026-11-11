@@ -6,16 +6,24 @@ import { ApiError, newKey, post, type ExamState } from "@/lib/api";
 import { catalogue } from "@/lib/catalogue";
 import { PageTitle } from "@/components/app-nav";
 import { LiveExam } from "@/components/live-exam";
+import { GmatStart } from "@/components/exam/gmat-start";
+import { useCurrentStudent } from "@/lib/current-student";
 import { Button, Card, ErrorNote } from "@/components/ui";
-import { GuideFrame, useLearnData } from "@/components/learn-tracker";
+import { useLearnData } from "@/components/learn-tracker";
 import { ContinueCard, UnitCard, VideoShelf } from "@/components/path-cards";
 import { watchHref } from "@/lib/learning-path";
 
-// The Mock hub: get familiar with the digital SAT. The exam guide (how the test is built, the
-// on-screen tools, pacing, test-day skills) with its own side tracker, then the full mock in mock
-// or practice mode.
-export default function MockHub({ params }: { params: Promise<{ id: string }> }) {
+// The Mock hub: the full mock first (mock or practice mode), then the exam guide that gets a
+// student familiar with the digital SAT (how the test is built, the on-screen tools, pacing,
+// test-day skills). The guide's own videos keep the side tracker; this page is the list itself.
+export default function MockHub({ params, searchParams }: {
+  params: Promise<{ id: string }>; searchParams: Promise<{ exam?: string }>;
+}) {
   const { id } = use(params);
+  const { exam: examParam } = use(searchParams);
+  const student = useCurrentStudent();
+  // GMAT runs on its own engine (one question at a time); SAT keeps the page below.
+  const gmat = examParam === "gmat" || student?.exams?.[0] === "gmat";
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const sections = catalogue.sections;
@@ -40,17 +48,14 @@ export default function MockHub({ params }: { params: Promise<{ id: string }> })
   }
 
   return (
-    <GuideFrame view={view}>
     <div className="flex flex-col gap-6">
       <PageTitle eyebrow="Mock" title="Mock exams">
-        Get to know the digital SAT, then sit a full test that runs like test day, with a breakdown of every question.
+        A full test that runs like test day, with a breakdown of every question. New to the digital SAT? The short videos below show how it works.
       </PageTitle>
       <LiveExam studentId={id} />
-      {lessons && view.guideNext && (
-        <ContinueCard step={view.guideNext} unit={guide.units.find((u) => u.steps.includes(view.guideNext!))} label="Before your mock" />
-      )}
       <ErrorNote message={error} />
-      <Card className="flex flex-col gap-4">
+      {gmat && <GmatStart studentId={id} />}
+      {!gmat && <Card className="flex flex-col gap-4">
         <h2 className="font-display text-2xl leading-[0.95]">Full mock exam</h2>
         <ol className="flex flex-col gap-2 text-sm">
           {sections.map((s, i) => (
@@ -77,7 +82,7 @@ export default function MockHub({ params }: { params: Promise<{ id: string }> })
           Start in practice mode (breaks can be skipped)
         </Button>
         <p className="text-sm text-muted-foreground">Examutor simulation; not an official SAT score.</p>
-      </Card>
+      </Card>}
       <Card className="flex flex-col gap-3">
         <h2 className="font-display text-2xl leading-[0.95]">Before you start</h2>
         <ul className="flex flex-col gap-3 text-sm">
@@ -94,6 +99,9 @@ export default function MockHub({ params }: { params: Promise<{ id: string }> })
             <h2 id="know-the-test" className="font-display text-4xl uppercase leading-[0.85] tracking-[-0.04em]">{guide.title}</h2>
             <p className="text-sm text-muted-foreground">{guide.summary} {guide.done} of {guide.total} watched.</p>
           </div>
+          {view.guideNext && (
+            <ContinueCard step={view.guideNext} unit={guide.units.find((u) => u.steps.includes(view.guideNext!))} label="Watch next" />
+          )}
           <ol className="flex flex-col gap-4">
             {guide.units.map((u, i) => (
               <li key={u.id}>
@@ -116,7 +124,6 @@ export default function MockHub({ params }: { params: Promise<{ id: string }> })
         </section>
       )}
     </div>
-    </GuideFrame>
   );
 }
 

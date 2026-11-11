@@ -1,0 +1,48 @@
+{
+ "lesson_id": "LESSON-CFA1-FI-06",
+ "version": 1,
+ "status": "draft",
+ "skill_id": "CFA1-FI-06",
+ "title": "Bond prices and yields",
+ "summary": "Fixed Income: Bond prices and yields.",
+ "minutes": 10,
+ "provenance": "original_ai_assisted",
+ "author": "Claude (AI-assisted outline)",
+ "copyright_declaration": "Original text written for Examutor. No CFA Institute or prep-provider text.",
+ "blocks": [
+  {
+   "type": "text",
+   "title": "Where this fits",
+   "body": "This lesson is about \"Bond prices and yields\" in Fixed Income, which carries 11-14% of CFA Level I."
+  },
+  {
+   "type": "key_points",
+   "title": "Formulas to know",
+   "items": [
+    "Bond price: P = sum C/(1+y)^t + FV/(1+y)^N",
+    "Current yield: annual coupon / price"
+   ]
+  },
+  {
+   "type": "worked_example",
+   "title": "Worked example: bond price annual",
+   "problem": "A 9-year bond pays an annual coupon of 4% on a face value of 100. The market yield is 7%. Immediately after a coupon payment, what is the bond's price?",
+   "steps": [
+    "Price = PV of coupons + PV of face value at the market yield.",
+    "A coupon below the yield means a discount.",
+    "Computed in code and checked a second way: 80.45."
+   ],
+   "answer": "80.45"
+  },
+  {
+   "type": "text",
+   "title": "Status",
+   "body": "Outline only. The full explanation, more worked examples and a unit check are still being written, and every lesson is reviewed before students see it."
+  },
+  {
+   "type": "checkpoint",
+   "title": "Try one yourself",
+   "prompt": "Here is a practice question on this skill."
+  }
+ ]
+}

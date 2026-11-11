@@ -1,0 +1,88 @@
+{
+  "spec_version": "gmac-2026-11-09",
+  "accessed": "2026-11-09",
+  "verified": true,
+  "sources": [
+    "https://www.mba.com/exams/gmat-exam/about/exam-structure"
+  ],
+  "exam": "gmat",
+  "edition": "Focus Edition",
+  "total_minutes": 135,
+  "total_questions": 64,
+  "sections": [
+    {
+      "section": "quantitative_reasoning",
+      "questions": 21,
+      "minutes": 45,
+      "domains": [
+        "Arithmetic",
+        "Algebra"
+      ],
+      "calculator": "not allowed (GMAC exam-content page)",
+      "question_types": [
+        "problem_solving"
+      ]
+    },
+    {
+      "section": "verbal_reasoning",
+      "questions": 23,
+      "minutes": 45,
+      "domains": [
+        "Reading Comprehension",
+        "Critical Reasoning"
+      ],
+      "calculator": "not stated on the pages read"
+    },
+    {
+      "section": "data_insights",
+      "questions": 20,
+      "minutes": 45,
+      "domains": [
+        "Data Sufficiency",
+        "Table Analysis",
+        "Graphics Interpretation",
+        "Two-Part Analysis",
+        "Multi-Source Reasoning"
+      ],
+      "calculator": "on-screen calculator available (GMAC exam-content page)"
+    }
+  ],
+  "section_order": "any order, chosen by the test taker",
+  "break": {
+    "minutes": 10,
+    "optional": true,
+    "after": [
+      "first section",
+      "second section"
+    ]
+  },
+  "review_and_edit": {
+    "scope": "within a section, after the last answer, if time remains",
+    "bookmark": true,
+    "max_edits": 3
+  },
+  "adaptive": {
+    "type": "question_level",
+    "note": "Difficulty of each next question depends on earlier answers within the section.",
+    "verified": false,
+    "examutor_routing_policy": "Examutor's own versioned rule; see docs/assessment/GRE_GMAT_SCORING.md"
+  },
+  "scale": {
+    "section": "60 to 90",
+    "total": "205 to 805 in 10-point steps",
+    "verified": false
+  },
+  "answer_types": [
+    "multiple_choice",
+    "data_sufficiency",
+    "table_analysis",
+    "graphics_interpretation",
+    "two_part_analysis"
+  ],
+  "unverified": [
+    "question-level adaptivity wording",
+    "score scales and increments (page moved)",
+    "Data Insights question mix per test",
+    "Verbal split between Reading Comprehension and Critical Reasoning"
+  ]
+}

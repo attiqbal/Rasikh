@@ -28,22 +28,17 @@ read the same content people do. The home page is now fully static (it no longer
 - `EXAMUTOR_SITE_URL` changes the address used in canonical links, the sitemap and `llms.txt`
   (default `https://examutor.com`). It is read at build time.
 
-## At launch (needs Atif's go-ahead: production change)
+## At launch
 
-Today the server is locked: Caddy asks for a password on every path and sends
-`X-Robots-Tag: noindex, nofollow, noarchive, nosnippet`, so crawlers see only a 401. None of the
-above is visible to search engines until this changes in `deploy/Caddyfile`:
+The password lock is removed in `deploy/Caddyfile` (Atif, 2026-11-11), and the `noindex` header now
+applies only to `/app/*` and `/api/*`. It goes live at the next deploy (needs Atif's go-ahead). Note
+`/videos/*` is now open too; lesson videos were behind the lock before.
 
-1. Drop the `X-Robots-Tag` header line (or limit it to `/app/*` and `/api/*`).
-2. Take `basic_auth` off the public pages: `/`, `/courses*`, `/how-it-works`, `/packages`, `/about`,
-   `/sign-up`, `/sign-in`, `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/opengraph-image*`,
-   `/icon.svg`, `/manifest.webmanifest` and `/_next/*`. The app and API already check the session
-   themselves; decide whether `/videos/*` stays locked (lesson videos are for signed-in students).
-3. Check `https://examutor.com/robots.txt`, `/sitemap.xml` and `/llms.txt` answer 200 without a
+1. Check `https://examutor.com/robots.txt`, `/sitemap.xml` and `/llms.txt` answer 200 without a
    password.
-4. Add the domain to Google Search Console and Bing Webmaster Tools (DNS TXT record on Cloudflare)
+2. Add the domain to Google Search Console and Bing Webmaster Tools (DNS TXT record on Cloudflare)
    and submit the sitemap. Bing also feeds several AI assistants' search.
-5. Test a page with Google's Rich Results Test and a share preview (any chat app).
+3. Test a page with Google's Rich Results Test and a share preview (any chat app).
 
 Before launch, also: legal review of the public copy (see the open items), and a real logo file
 for the Organization `logo` property.

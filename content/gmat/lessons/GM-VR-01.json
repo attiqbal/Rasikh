@@ -1,0 +1,72 @@
+{
+  "lesson_id": "LESSON-GM-VR-01",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "GM-VR-01",
+  "title": "Main idea and structure: read for the argument",
+  "summary": "Map each part of a passage by its job, then pick the answer that matches the author's point at the right scope.",
+  "minutes": 10,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAT material.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Read for the shape, not every fact",
+      "body": "Reading Comprehension passages are built from a few moves: an older view, a challenge to it, evidence, a concession, a conclusion. On your first read, label what each sentence or paragraph is doing. Details can be looked up later; the structure cannot.\n\nUseful labels: background, old view, new view, evidence for, concession, author's conclusion."
+    },
+    {
+      "type": "text",
+      "title": "Signal words",
+      "body": "Contrast: however, but, yet, although, in fact. Often the author's turn.\nConcession: admittedly, does not deny, while it is true that. The author grants a point before moving on.\nConclusion: thus, so, therefore, argues that."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: the main point",
+      "problem": "Historians long assumed that the merchant guilds of the river port of Valdren declined because new canals drew trade away from the town. Records recently catalogued by the archivist Mira Holt tell a different story. Guild membership fell sharply some twenty years before the first canal opened, at the same time as the town council began issuing trading licences to merchants outside the guilds. Holt does not deny that the canals hurt Valdren: tolls collected at its quays dropped once they opened. She argues, however, that the guilds were already weakened, and that the canals completed a decline that the council's policy had begun.\n\nThe primary purpose of the passage is to: (A) show that canals had no effect on Valdren's trade. (B) describe the history of trade in the region. (C) present evidence that the guilds' decline began earlier and for a different reason than was assumed. (D) explain why tolls at Valdren's quays fell. (E) argue that town councils should not issue trading licences.",
+      "steps": [
+        "Map: sentence 1 old view (canals caused the decline). Sentence 2 turn ('a different story'). Sentence 3 evidence (membership fell before canals, with licensing). Sentence 4 concession (canals did hurt). Sentence 5 Holt's conclusion.",
+        "(A) reverses the concession: the passage says the canals did hurt the port. (B) is too broad. (D) is a true detail, wrong scope: tolls are one sentence. (E) goes beyond the passage, which never recommends policy.",
+        "(C) matches the old-view-then-challenge structure and Holt's conclusion."
+      ],
+      "answer": "(C)"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a practice passage. Map it before you look at the options."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: what a part does",
+      "problem": "Historians long assumed that the merchant guilds of the river port of Valdren declined because new canals drew trade away from the town. Records recently catalogued by the archivist Mira Holt tell a different story. Guild membership fell sharply some twenty years before the first canal opened, at the same time as the town council began issuing trading licences to merchants outside the guilds. Holt does not deny that the canals hurt Valdren: tolls collected at its quays dropped once they opened. She argues, however, that the guilds were already weakened, and that the canals completed a decline that the council's policy had begun.\n\nThe statement that tolls 'dropped once they opened' serves mainly to: (A) support the historians' original explanation in full. (B) acknowledge a point in favour of the older view while keeping Holt's main claim. (C) give the main evidence for Holt's argument. (D) show that Holt's records are unreliable.",
+      "steps": [
+        "Find the sentence. It follows 'Holt does not deny', a concession signal.",
+        "It grants that canals hurt the port, which fits the older view, but the next sentence ('however') returns to Holt's claim.",
+        "(A) is too strong: it supports part of the older view, not all. (C) is wrong because the main evidence is the timing of membership. (D) has no support."
+      ],
+      "answer": "(B)"
+    },
+    {
+      "type": "text",
+      "title": "Common traps",
+      "body": "True detail, wrong scope: an answer that repeats a fact from one sentence is not the main point.\n\nToo broad: an answer about 'the history of trade' or 'economic change' covers more than the passage does.\n\nReverses the author's attitude: watch concessions. An author who grants a point is not rejecting it."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Label each part by its job: old view, new view, evidence, concession, conclusion.",
+        "Contrast words usually mark the author's turn.",
+        "The main point must cover the whole passage and nothing more.",
+        "For a 'serves to' question, read the sentence before and after the quoted part.",
+        "A concession grants a point; it does not reverse the conclusion."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

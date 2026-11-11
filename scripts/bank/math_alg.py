@@ -86,7 +86,7 @@ def alg02_two_points(m: Maker):
     rate, base = R(m, 5, 40), R(m, 10, 80)
     t1, t2 = R(m, 1, 4), R(m, 5, 9)
     c1, c2 = base + rate * t1, base + rate * t2
-    m.spr(3, f"A plumber charges a fixed visit fee plus an hourly rate. For a job of {t1} hours {nm} paid ${c1}, and for a job of {t2} hours {nm} paid ${c2}. What is the plumber's hourly rate, in dollars?",
+    m.spr(3, f"A plumber charges a fixed visit fee plus an hourly rate. For a job of {t1} hour{'' if t1 == 1 else 's'} {nm} paid ${c1}, and for a job of {t2} hours {nm} paid ${c2}. What is the plumber's hourly rate, in dollars?",
           rate, f"The rate is the slope: ({c2} - {c1}) / ({t2} - {t1}) = {c2 - c1} / {t2 - t1} = {rate}.")
 
 

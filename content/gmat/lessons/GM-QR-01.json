@@ -1,0 +1,84 @@
+{
+  "lesson_id": "LESSON-GM-QR-01",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "GM-QR-01",
+  "title": "Number properties: factor first, count carefully",
+  "summary": "Break numbers into primes, count multiples with a formula, and use the lowest common multiple when two conditions meet.",
+  "minutes": 10,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAT material.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Prime factors are the master key",
+      "body": "Almost every number-property question gets easier once you write the numbers as products of primes. 360 = 2^3 × 3^2 × 5 tells you its factors, whether it is a square, and what it shares with other numbers.\n\nA number is a perfect square when every prime in it has an even power. It is divisible by another number when it contains at least that number's primes, each to at least the same power."
+    },
+    {
+      "type": "text",
+      "title": "Counting multiples in a range",
+      "body": "Multiples of k from 1 to b: take b ÷ k and drop the remainder.\nMultiples of k from a to b: (multiples up to b) minus (multiples up to a - 1).\n\nFor evenly spaced lists use (last - first) ÷ step + 1. The 15, 20, ..., 95 list has (95 - 15) ÷ 5 + 1 = 17 terms, not 16."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: two conditions at once",
+      "problem": "How many integers from 100 to 400 inclusive are divisible by 6 but not by 4?",
+      "steps": [
+        "Multiples of 6 up to 400: 400 ÷ 6 = 66 remainder 4, so 66. Up to 99: 16. In the range: 66 - 16 = 50.",
+        "Divisible by both 6 and 4 means divisible by their lowest common multiple. 6 = 2 × 3 and 4 = 2^2, so the LCM is 2^2 × 3 = 12, not 24.",
+        "Multiples of 12 up to 400: 33. Up to 99: 8. In the range: 25.",
+        "Divisible by 6 but not by 4: 50 - 25 = 25."
+      ],
+      "answer": "25"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: making a perfect square",
+      "problem": "What is the smallest positive integer n for which 84n is the square of an integer?",
+      "steps": [
+        "Factor: 84 = 2^2 × 3 × 7.",
+        "2 already has an even power. 3 and 7 each have power 1, so each needs one more.",
+        "n = 3 × 7 = 21. Check: 84 × 21 = 1,764 = 42^2."
+      ],
+      "answer": "21"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a practice question on number properties. No calculator: factor first."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: counting factors",
+      "problem": "How many positive factors does 360 have?",
+      "steps": [
+        "360 = 2^3 × 3^2 × 5^1.",
+        "A factor picks a power of 2 from 0 to 3 (4 choices), a power of 3 from 0 to 2 (3 choices) and a power of 5 from 0 to 1 (2 choices).",
+        "Number of factors = 4 × 3 × 2 = 24."
+      ],
+      "answer": "24"
+    },
+    {
+      "type": "text",
+      "title": "Common traps",
+      "body": "Off by one: 'from 100 to 400 inclusive' includes both ends. Subtracting the ends gives the gaps, not the terms.\n\nProduct instead of LCM: 'divisible by 6 and by 4' means divisible by 12. Using 24 misses 36, 60, 84 and others.\n\nOne number instead of both: when a condition says 'x and y are both odd' or 'neither is a multiple of 3', check that your counting applies the condition to each number."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Write numbers as products of primes before anything else.",
+        "Multiples of k in a range: count up to the top, subtract the count below the bottom.",
+        "Two divisibility conditions together mean the LCM, not the product.",
+        "Number of factors: add 1 to each prime's power and multiply.",
+        "A perfect square has only even powers in its prime factors."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

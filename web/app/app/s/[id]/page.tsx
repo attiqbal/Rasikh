@@ -1,18 +1,18 @@
 "use client";
 
-import { use, useEffect, useState, type ReactNode } from "react";
-import { CalendarCheck, Check, Layers, PlayCircle, ShieldAlert, Target, Timer } from "lucide-react";
+import { use, useEffect, useState } from "react";
+import { CalendarCheck, Check } from "lucide-react";
 import { ApiError, get, newKey, post, type PlanState, type PracticeSet, type SkillMap, type SkillRow } from "@/lib/api";
 import { useMe } from "@/lib/session";
 import { DailyCard } from "@/components/streak";
-import { IconTiles } from "@/components/icon-tiles";
 import { LiveExam } from "@/components/live-exam";
 import { Button, Card, ErrorNote } from "@/components/ui";
 
 const tz = () => Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
 
-// Today: the student's home. What to do now (a running mock, the daily set, today's plan tasks,
-// the next skill), then a door into every part of the app.
+// Home: what to do now, and nothing else. A running mock, the daily set, the next skill and
+// today's plan tasks. Everything else is one tap away in the tabs (Learn, Practice, Mock), and
+// account things are in the account menu.
 export default function Today({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const { me } = useMe();
@@ -20,45 +20,15 @@ export default function Today({ params }: { params: Promise<{ id: string }> }) {
   if (!student) return <p>Student not found.</p>;
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="eyebrow text-muted-foreground">Today</p>
-          <h1 className="font-display text-6xl uppercase leading-[0.85] tracking-[-0.04em]">{student.nickname}</h1>
-        </div>
-        <IconTiles size="sm" className="!justify-start" />
+      <div>
+        <p className="eyebrow text-muted-foreground">Home</p>
+        <h1 className="font-display text-6xl uppercase leading-[0.85] tracking-[-0.04em]">{student.nickname}</h1>
       </div>
       <LiveExam studentId={id} />
       <DailyCard studentId={id} />
-      <PlanToday id={id} />
       <NextSkill id={id} />
-      <section aria-labelledby="everything" className="flex flex-col gap-3">
-        <h2 id="everything" className="font-display text-2xl leading-[0.95]">Everything</h2>
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          <Door href={`/app/s/${id}/lessons`} icon={<PlayCircle />} title="Lessons and videos" body="A lesson for every skill" />
-          <Door href={`/app/s/${id}/practice`} icon={<Target />} title="Practice" body="Quick sets by section" />
-          <Door href={`/app/s/${id}/skills`} icon={<Layers />} title="Skill map" body="See what needs work" />
-          <Door href={`/app/s/${id}/cards`} icon={<Check />} title="Flashcards" body="Your misses, spaced out" />
-          <Door href={`/app/s/${id}/traps`} icon={<ShieldAlert />} title="My traps" body="Tricky answers that catch you" />
-          <Door href={`/app/s/${id}/mock`} icon={<Timer />} title="Mock exam" body="Full test, timed" />
-        </ul>
-      </section>
-      <p className="text-center text-sm text-muted-foreground">
-        Progress for parents, and settings such as the AI tutor, are under{" "}
-        <a href="/app" className="font-semibold text-primary underline">{me.account_type === "parent" ? "Your family" : "Account and settings"}</a>.
-      </p>
+      <PlanToday id={id} />
     </div>
-  );
-}
-
-function Door({ href, icon, title, body }: { href: string; icon: ReactNode; title: string; body: string }) {
-  return (
-    <li>
-      <a href={href} className="flex h-full flex-col gap-2 rounded-lg border-2 border-transparent bg-card p-4 hover:border-primary">
-        <span aria-hidden className="grid size-10 place-items-center rounded-full bg-primary text-primary-foreground [&>svg]:size-5">{icon}</span>
-        <span className="font-semibold leading-tight text-heading">{title}</span>
-        <span className="text-sm text-muted-foreground">{body}</span>
-      </a>
-    </li>
   );
 }
 

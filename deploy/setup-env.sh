@@ -34,10 +34,4 @@ else
   echo "Wrote deploy/.env for https://$domain (readable by root only)."
 fi
 
-mkdir -p access && chmod 755 access
-touch access/users.caddy && chmod 644 access/users.caddy
-if ! grep -q . access/users.caddy; then
-  say "Nobody is allowed in yet. Add the first person:"
-  bash "$DEPLOY_DIR/people.sh" add
-fi
 say "Next: sudo deploy/deploy.sh"

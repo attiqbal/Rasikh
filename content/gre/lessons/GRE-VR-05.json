@@ -1,0 +1,79 @@
+{
+  "lesson_id": "LESSON-GRE-VR-05",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "GRE-VR-05",
+  "title": "Reading comprehension: inference and author's purpose",
+  "summary": "Choose the inference that must be true from the text, and name what a sentence does for the argument rather than what it says.",
+  "minutes": 10,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "A GRE inference is small and certain",
+      "body": "In everyday speech an inference can be a bold guess. On the GRE it is the opposite: the right answer is something that must be true if the passage is true, usually one short step beyond the text. If you need an extra assumption to get there, the option overreaches.\n\nTest each option with: \"Which line proves this?\" If you can point to the lines and the step is automatic, keep it."
+    },
+    {
+      "type": "text",
+      "title": "Purpose questions ask what, not what about",
+      "body": "\"The author mentions X in order to\" or \"the final sentence serves primarily to\" asks for the job a sentence does: to give an example, to concede a point, to explain a cause, to contrast two views, to qualify a claim. Read the sentence before and after it, then describe the job in your own words with a verb before you read the options."
+    },
+    {
+      "type": "text",
+      "title": "Practice passage",
+      "body": "Most accounts of the Orsel textile strike of 1911 credit its success to the union's leaders, whose speeches were widely reprinted. Yet the strike committee's minutes, only recently catalogued, record that the decision to hold out through the winter was made at kitchen-table meetings organized by mill workers' families, several of whom had run the town's mutual-aid fund for years. The leaders, in fact, had urged a settlement in November. Historians who relied on newspapers, which printed the speeches but never mentioned the meetings, can hardly be blamed for the omission: their sources simply did not show it.\n(The town, the strike and the sources are invented for this lesson.)"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: inference",
+      "problem": "It can be inferred from the passage that:\nA. the union's leaders opposed the strike from its start\nB. the strike continued past the point at which the leaders wanted to settle\nC. the strike committee's minutes were recently catalogued\nD. newspapers deliberately concealed the kitchen-table meetings\nE. the mutual-aid fund paid for the strike",
+      "steps": [
+        "The leaders urged settling in November; the decision taken was to hold out through the winter. Put together, the strike went on past November. That must be true: B.",
+        "A overreaches: urging a settlement in November says nothing about how they felt at the start.",
+        "C restates the text without inferring anything. Inference questions want a step beyond it.",
+        "D adds a motive (deliberately) that the text never supports, and E takes a hint about the families' experience much too far."
+      ],
+      "answer": "B"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "A practice question on this skill."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: purpose of a sentence",
+      "problem": "The final sentence (\"Historians who relied on newspapers... did not show it\") serves primarily to:",
+      "steps": [
+        "Context: the passage has just shown that earlier accounts missed who really made the decision.",
+        "The final sentence explains why they missed it (their sources) and says they \"can hardly be blamed\".",
+        "Job in my words: to excuse earlier historians by explaining the cause of their error.",
+        "Trap options: \"to criticize earlier historians for careless research\" reverses the author's attitude; \"to question the reliability of the minutes\" is never suggested."
+      ],
+      "answer": "To explain why earlier historians overlooked the meetings, without blaming them."
+    },
+    {
+      "type": "text",
+      "title": "Traps",
+      "body": "Overreaching: words such as always, never, entirely, deliberately or opposed from the start often go beyond what the text supports.\n\nRestating without inferring: an option that copies a line is true, but an inference question asks for what follows from the lines. If the stem says \"inferred\" or \"suggests\", a restatement is usually a decoy unless nothing else is supported.\n\nReversing the author's attitude: track tone words (can hardly be blamed, surprisingly, rightly, too readily). An option that turns sympathy into criticism, or doubt into endorsement, is wrong."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "A correct inference must be true, one short step from the text.",
+        "Point to the lines that prove an option; no lines, no answer.",
+        "For purpose questions, describe the sentence's job with a verb first.",
+        "Track tone words to keep the author's attitude straight.",
+        "Extreme or motive-laden wording usually signals an overreach."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another reading question on inference or purpose."
+    }
+  ]
+}

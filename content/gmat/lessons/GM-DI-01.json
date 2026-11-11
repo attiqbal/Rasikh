@@ -1,0 +1,59 @@
+{
+  "lesson_id": "LESSON-GM-DI-01",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "GM-DI-01",
+  "title": "Data sufficiency: judge, don't solve",
+  "summary": "Decide whether the statements give enough information, without finishing the calculation.",
+  "minutes": 9,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAT material.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "The job is different",
+      "body": "In data sufficiency you are not asked for the answer. You are asked whether the statements are enough to find it. Most mistakes come from solving when you should be judging.\n\nThe five answer choices never change: statement 1 alone, statement 2 alone, both together, each alone, or neither enough."
+    },
+    {
+      "type": "text",
+      "title": "A reliable order",
+      "body": "Test statement 1 alone. Then statement 2 alone. Only if neither works alone, combine them. Write a 'yes' only when the statement gives exactly one answer, never 'maybe'."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: value question",
+      "problem": "What is the value of the integer x? (1) x^2 = 9 (2) x > 0",
+      "steps": [
+        "Statement 1 alone: x could be 3 or -3. Two answers, so not sufficient.",
+        "Statement 2 alone: x is any positive integer. Not sufficient.",
+        "Together: x is 3 or -3 and positive, so x = 3. Sufficient."
+      ],
+      "answer": "Together are sufficient (choice C)"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "A practice question on data sufficiency."
+    },
+    {
+      "type": "text",
+      "title": "Yes/no questions",
+      "body": "For a yes/no question, a statement is sufficient if it always gives yes or always gives no. If it can give yes for one value and no for another, it is not sufficient."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Judge sufficiency; do not finish the calculation.",
+        "One definite answer means sufficient. Two possible answers means not.",
+        "Combine only after each statement fails alone."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another question on the same skill."
+    }
+  ]
+}

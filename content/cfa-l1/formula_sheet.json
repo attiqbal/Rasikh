@@ -1,0 +1,1518 @@
+{
+ "sheet_version": "formulas-v1",
+ "exam": "cfa-l1",
+ "note": "A revision aid in Examutor's own wording. It is not the exam's own formula list, and the real exam may give or withhold any formula. Each example is evaluated by code (see backend/tests/test_cfa_structure.py).",
+ "formulas": [
+  {
+   "formula_id": "CFA1-F001",
+   "topic": "QM",
+   "skill_id": "CFA1-QM-02",
+   "name": "Holding period return",
+   "expression": "HPR = (P1 - P0 + D1) / P0",
+   "symbols": "P0 start price, P1 end price, D1 income received",
+   "use": "One period, any asset.",
+   "example": {
+    "given": {
+     "p0": 50,
+     "p1": 54,
+     "d": 1.5
+    },
+    "compute": "(p1 - p0 + d) / p0",
+    "result": 0.11
+   }
+  },
+  {
+   "formula_id": "CFA1-F002",
+   "topic": "QM",
+   "skill_id": "CFA1-QM-02",
+   "name": "Effective annual rate",
+   "expression": "EAR = (1 + r / m)^m - 1",
+   "symbols": "r stated annual rate, m compounding periods a year",
+   "use": "Compare rates that compound differently.",
+   "example": {
+    "given": {
+     "r": 0.06,
+     "m": 12
+    },
+    "compute": "(1 + r / m) ** m - 1",
+    "result": 0.061677812,
+    "cross_check": "fm.effective_rate(6, 12) / 100"
+   }
+  },
+  {
+   "formula_id": "CFA1-F003",
+   "topic": "QM",
+   "skill_id": "CFA1-QM-02",
+   "name": "Continuously compounded rate",
+   "expression": "EAR = e^r - 1",
+   "symbols": "r continuously compounded rate",
+   "use": "Continuous compounding.",
+   "example": {
+    "given": {
+     "r": 0.06
+    },
+    "compute": "exp(r) - 1",
+    "result": 0.061836547
+   }
+  },
+  {
+   "formula_id": "CFA1-F004",
+   "topic": "QM",
+   "skill_id": "CFA1-QM-02",
+   "name": "Geometric mean return",
+   "expression": "RG = [(1+R1)(1+R2)...(1+Rn)]^(1/n) - 1",
+   "symbols": "Ri return in period i",
+   "use": "Average growth over several periods.",
+   "example": {
+    "given": {
+     "rs": [
+      0.1,
+      -0.05,
+      0.08
+     ]
+    },
+    "compute": "prod([1 + x for x in rs]) ** (1 / len(rs)) - 1",
+    "result": 0.041150108
+   }
+  },
+  {
+   "formula_id": "CFA1-F005",
+   "topic": "QM",
+   "skill_id": "CFA1-QM-05",
+   "name": "Sample mean",
+   "expression": "x-bar = sum(x) / n",
+   "symbols": "x observations, n count",
+   "use": "Centre of a data set.",
+   "example": {
+    "given": {
+     "xs": [
+      4,
+      8,
+      6,
+      10,
+      7
+     ]
+    },
+    "compute": "sum(xs) / len(xs)",
+    "result": 7.0
+   }
+  },
+  {
+   "formula_id": "CFA1-F006",
+   "topic": "QM",
+   "skill_id": "CFA1-QM-05",
+   "name": "Sample variance and standard deviation",
+   "expression": "s^2 = sum (x - x-bar)^2 / (n - 1);  s = sqrt(s^2)",
+   "symbols": "n - 1 because x-bar is estimated from the same data",
+   "use": "Spread of a sample.",
+   "example": {
+    "given": {
+     "xs": [
+      4,
+      8,
+      6,
+      10,
+      7
+     ]
+    },
+    "compute": "sum([(x - sum(xs) / len(xs)) ** 2 for x in xs]) / (len(xs) - 1)",
+    "result": 5.0,
+    "cross_check": "fm.stats_1v(xs)['sd_sample'] ** 2"
+   }
+  },
+  {
+   "formula_id": "CFA1-F007",
+   "topic": "QM",
+   "skill_id": "CFA1-QM-05",
+   "name": "Coefficient of variation",
+   "expression": "CV = s / x-bar",
+   "symbols": "s standard deviation, x-bar mean",
+   "use": "Risk per unit of return, comparing assets of different scale.",
+   "example": {
+    "given": {
+     "s": 12.0,
+     "m": 8.0
+    },
+    "compute": "s / m",
+    "result": 1.5
+   }
+  },
+  {
+   "formula_id": "CFA1-F008",
+   "topic": "QM",
+   "skill_id": "CFA1-QM-04",
+   "name": "Future value of a lump sum",
+   "expression": "FV = PV (1 + r)^N",
+   "symbols": "PV amount now, r rate per period, N periods",
+   "use": "Grow an amount forward.",
+   "example": {
+    "given": {
+     "pv": 1000,
+     "r": 0.05,
+     "n": 10
+    },
+    "compute": "pv * (1 + r) ** n",
+    "result": 1628.8946,
+    "cross_check": "-fm.tvm('fv', n=10, iy=5, pv=1000)"
+   }
+  },
+  {
+   "formula_id": "CFA1-F009",
+   "topic": "QM",
+   "skill_id": "CFA1-QM-04",
+   "name": "Present value of a lump sum",
+   "expression": "PV = FV / (1 + r)^N",
+   "symbols": "FV amount later",
+   "use": "Discount a future amount.",
+   "example": {
+    "given": {
+     "fv": 5000,
+     "r": 0.04,
+     "n": 6
+    },
+    "compute": "fv / (1 + r) ** n",
+    "result": 3951.5726,
+    "cross_check": "-fm.tvm('pv', n=6, iy=4, fv=5000)"
+   }
+  },
+  {
+   "formula_id": "CFA1-F010",
+   "topic": "QM",
+   "skill_id": "CFA1-QM-04",
+   "name": "Present value of an ordinary annuity",
+   "expression": "PV = PMT [1 - (1 + r)^-N] / r",
+   "symbols": "PMT level payment at each period end",
+   "use": "Level payments, first one a period from now.",
+   "example": {
+    "given": {
+     "pmt": 1200,
+     "r": 0.05,
+     "n": 8
+    },
+    "compute": "pmt * (1 - (1 + r) ** -n) / r",
+    "result": 7755.8553,
+    "cross_check": "-fm.tvm('pv', n=8, iy=5, pmt=1200)"
+   }
+  },
+  {
+   "formula_id": "CFA1-F011",
+   "topic": "QM",
+   "skill_id": "CFA1-QM-04",
+   "name": "Future value of an ordinary annuity",
+   "expression": "FV = PMT [(1 + r)^N - 1] / r",
+   "symbols": "PMT level payment at each period end",
+   "use": "Savings plan: value at the last payment.",
+   "example": {
+    "given": {
+     "pmt": 500,
+     "r": 0.06,
+     "n": 10
+    },
+    "compute": "pmt * ((1 + r) ** n - 1) / r",
+    "result": 6590.3975,
+    "cross_check": "-fm.tvm('fv', n=10, iy=6, pmt=500)"
+   }
+  },
+  {
+   "formula_id": "CFA1-F012",
+   "topic": "QM",
+   "skill_id": "CFA1-QM-04",
+   "name": "Perpetuity",
+   "expression": "PV = PMT / r",
+   "symbols": "PMT level payment forever",
+   "use": "Preferred shares, endowments.",
+   "example": {
+    "given": {
+     "pmt": 4,
+     "r": 0.08
+    },
+    "compute": "pmt / r",
+    "result": 50.0
+   }
+  },
+  {
+   "formula_id": "CFA1-F013",
+   "topic": "QM",
+   "skill_id": "CFA1-QM-04",
+   "name": "Loan payment",
+   "expression": "PMT = PV r / [1 - (1 + r)^-N]",
+   "symbols": "r rate per payment period, N number of payments",
+   "use": "Amortising loans; use the periodic rate.",
+   "example": {
+    "given": {
+     "pv": 200000,
+     "r": 0.005,
+     "n": 360
+    },
+    "compute": "pv * r / (1 - (1 + r) ** -n)",
+    "result": 1199.1011,
+    "cross_check": "-fm.tvm('pmt', n=360, iy=6, pv=200000, py=12, cy=12)"
+   }
+  },
+  {
+   "formula_id": "CFA1-F014",
+   "topic": "QM",
+   "skill_id": "CFA1-QM-03",
+   "name": "Active return",
+   "expression": "Active return = Rp - Rb",
+   "symbols": "Rp portfolio return, Rb benchmark return",
+   "use": "How far a portfolio beat or trailed its benchmark.",
+   "example": {
+    "given": {
+     "rp": 0.082,
+     "rb": 0.071
+    },
+    "compute": "rp - rb",
+    "result": 0.011
+   }
+  },
+  {
+   "formula_id": "CFA1-F015",
+   "topic": "QM",
+   "skill_id": "CFA1-QM-07",
+   "name": "z-score",
+   "expression": "z = (x - mu) / sigma",
+   "symbols": "mu mean, sigma standard deviation",
+   "use": "Distance from the mean in standard deviations.",
+   "example": {
+    "given": {
+     "x": 14,
+     "mu": 8,
+     "sigma": 4
+    },
+    "compute": "(x - mu) / sigma",
+    "result": 1.5
+   }
+  },
+  {
+   "formula_id": "CFA1-F016",
+   "topic": "QM",
+   "skill_id": "CFA1-QM-07",
+   "name": "Standard error of the sample mean",
+   "expression": "SE = s / sqrt(n)",
+   "symbols": "s sample standard deviation, n sample size",
+   "use": "Precision of a sample mean.",
+   "example": {
+    "given": {
+     "s": 10,
+     "n": 25
+    },
+    "compute": "s / sqrt(n)",
+    "result": 2.0
+   }
+  },
+  {
+   "formula_id": "CFA1-F017",
+   "topic": "QM",
+   "skill_id": "CFA1-QM-07",
+   "name": "Confidence interval for a mean",
+   "expression": "x-bar +/- z (s / sqrt(n))",
+   "symbols": "z critical value",
+   "use": "Range likely to contain the population mean.",
+   "example": {
+    "given": {
+     "m": 100,
+     "z": 1.96,
+     "s": 10,
+     "n": 25
+    },
+    "compute": "m + z * s / sqrt(n)",
+    "result": 103.92
+   }
+  },
+  {
+   "formula_id": "CFA1-F018",
+   "topic": "QM",
+   "skill_id": "CFA1-QM-07",
+   "name": "t-statistic for a mean",
+   "expression": "t = (x-bar - mu0) / (s / sqrt(n))",
+   "symbols": "mu0 hypothesised mean, degrees of freedom n - 1",
+   "use": "Test a mean when sigma is unknown.",
+   "example": {
+    "given": {
+     "m": 104,
+     "mu0": 100,
+     "s": 10,
+     "n": 25
+    },
+    "compute": "(m - mu0) / (s / sqrt(n))",
+    "result": 2.0
+   }
+  },
+  {
+   "formula_id": "CFA1-F019",
+   "topic": "QM",
+   "skill_id": "CFA1-QM-08",
+   "name": "Portfolio expected return",
+   "expression": "E(Rp) = sum wi E(Ri)",
+   "symbols": "wi weight, sum of weights = 1",
+   "use": "Weighted average of expected returns.",
+   "example": {
+    "given": {
+     "w": [
+      0.6,
+      0.4
+     ],
+     "r": [
+      0.08,
+      0.05
+     ]
+    },
+    "compute": "sum([a * b for a, b in zip(w, r)])",
+    "result": 0.068
+   }
+  },
+  {
+   "formula_id": "CFA1-F020",
+   "topic": "QM",
+   "skill_id": "CFA1-QM-08",
+   "name": "Covariance from correlation",
+   "expression": "Cov(1,2) = rho sigma1 sigma2",
+   "symbols": "rho correlation",
+   "use": "Convert a correlation to a covariance.",
+   "example": {
+    "given": {
+     "rho": 0.3,
+     "s1": 0.2,
+     "s2": 0.1
+    },
+    "compute": "rho * s1 * s2",
+    "result": 0.006
+   }
+  },
+  {
+   "formula_id": "CFA1-F021",
+   "topic": "QM",
+   "skill_id": "CFA1-QM-08",
+   "name": "Two-asset portfolio variance",
+   "expression": "Var = w1^2 s1^2 + w2^2 s2^2 + 2 w1 w2 rho s1 s2",
+   "symbols": "s standard deviation",
+   "use": "Risk of a two-asset portfolio; falls as rho falls.",
+   "example": {
+    "given": {
+     "w1": 0.6,
+     "w2": 0.4,
+     "s1": 0.2,
+     "s2": 0.1,
+     "rho": 0.3
+    },
+    "compute": "w1**2*s1**2 + w2**2*s2**2 + 2*w1*w2*rho*s1*s2",
+    "result": 0.01888
+   }
+  },
+  {
+   "formula_id": "CFA1-F022",
+   "topic": "QM",
+   "skill_id": "CFA1-QM-10",
+   "name": "Regression slope",
+   "expression": "b1 = Cov(X,Y) / Var(X)",
+   "symbols": "X independent, Y dependent",
+   "use": "Sensitivity of Y to X.",
+   "example": {
+    "given": {
+     "cov": 0.0042,
+     "varx": 0.0036
+    },
+    "compute": "cov / varx",
+    "result": 1.1666667
+   }
+  },
+  {
+   "formula_id": "CFA1-F023",
+   "topic": "QM",
+   "skill_id": "CFA1-QM-10",
+   "name": "Regression intercept",
+   "expression": "b0 = y-bar - b1 x-bar",
+   "symbols": "y-bar and x-bar sample means",
+   "use": "The line passes through the point of means.",
+   "example": {
+    "given": {
+     "ybar": 0.09,
+     "b1": 1.17,
+     "xbar": 0.07
+    },
+    "compute": "ybar - b1 * xbar",
+    "result": 0.0081
+   }
+  },
+  {
+   "formula_id": "CFA1-F024",
+   "topic": "QM",
+   "skill_id": "CFA1-QM-10",
+   "name": "Coefficient of determination",
+   "expression": "R^2 = 1 - SSE / SST",
+   "symbols": "SSE unexplained, SST total variation",
+   "use": "Share of variation the model explains.",
+   "example": {
+    "given": {
+     "sse": 30,
+     "sst": 120
+    },
+    "compute": "1 - sse / sst",
+    "result": 0.75
+   }
+  },
+  {
+   "formula_id": "CFA1-F025",
+   "topic": "ECO",
+   "skill_id": "CFA1-ECO-01",
+   "name": "Herfindahl-Hirschman index",
+   "expression": "HHI = sum (market share_i)^2",
+   "symbols": "shares as decimals or percentages",
+   "use": "Concentration; higher means fewer effective competitors.",
+   "example": {
+    "given": {
+     "s": [
+      0.4,
+      0.3,
+      0.2,
+      0.1
+     ]
+    },
+    "compute": "sum([x * x for x in s])",
+    "result": 0.3
+   }
+  },
+  {
+   "formula_id": "CFA1-F026",
+   "topic": "ECO",
+   "skill_id": "CFA1-ECO-03",
+   "name": "Fiscal multiplier",
+   "expression": "multiplier = 1 / [1 - MPC (1 - t)]",
+   "symbols": "MPC marginal propensity to consume, t tax rate",
+   "use": "Total change in output from one unit of spending.",
+   "example": {
+    "given": {
+     "mpc": 0.8,
+     "t": 0.25
+    },
+    "compute": "1 / (1 - mpc * (1 - t))",
+    "result": 2.5
+   }
+  },
+  {
+   "formula_id": "CFA1-F027",
+   "topic": "ECO",
+   "skill_id": "CFA1-ECO-04",
+   "name": "Money multiplier",
+   "expression": "m = 1 / reserve requirement",
+   "symbols": "reserve requirement as a decimal",
+   "use": "Maximum deposit expansion.",
+   "example": {
+    "given": {
+     "rr": 0.1
+    },
+    "compute": "1 / rr",
+    "result": 10.0
+   }
+  },
+  {
+   "formula_id": "CFA1-F028",
+   "topic": "ECO",
+   "skill_id": "CFA1-ECO-04",
+   "name": "Neutral nominal policy rate",
+   "expression": "neutral rate = real trend rate + expected inflation",
+   "symbols": "",
+   "use": "Where policy neither stimulates nor restrains.",
+   "example": {
+    "given": {
+     "real": 0.015,
+     "infl": 0.02
+    },
+    "compute": "real + infl",
+    "result": 0.035
+   }
+  },
+  {
+   "formula_id": "CFA1-F029",
+   "topic": "ECO",
+   "skill_id": "CFA1-ECO-08",
+   "name": "Cross rate",
+   "expression": "A/C = (A/B) x (B/C)",
+   "symbols": "quote as price of the base in the price currency",
+   "use": "Derive a rate from two others; B must cancel.",
+   "example": {
+    "given": {
+     "eurusd": 1.1,
+     "gbpusd": 1.3
+    },
+    "compute": "eurusd / gbpusd",
+    "result": 0.84615385
+   }
+  },
+  {
+   "formula_id": "CFA1-F030",
+   "topic": "ECO",
+   "skill_id": "CFA1-ECO-08",
+   "name": "Forward exchange rate",
+   "expression": "F = S x (1 + r price) / (1 + r base)",
+   "symbols": "S spot (price per base), rates for the period",
+   "use": "Covered interest rate parity.",
+   "example": {
+    "given": {
+     "s": 1.2,
+     "rp": 0.04,
+     "rb": 0.02
+    },
+    "compute": "s * (1 + rp) / (1 + rb)",
+    "result": 1.2235294
+   }
+  },
+  {
+   "formula_id": "CFA1-F031",
+   "topic": "ECO",
+   "skill_id": "CFA1-ECO-08",
+   "name": "Real interest rate (exact)",
+   "expression": "real = (1 + nominal) / (1 + inflation) - 1",
+   "symbols": "",
+   "use": "Strip inflation out of a nominal rate.",
+   "example": {
+    "given": {
+     "n": 0.05,
+     "i": 0.03
+    },
+    "compute": "(1 + n) / (1 + i) - 1",
+    "result": 0.019417476
+   }
+  },
+  {
+   "formula_id": "CFA1-F032",
+   "topic": "FSA",
+   "skill_id": "CFA1-FSA-11",
+   "name": "Profit margin",
+   "expression": "margin = profit / revenue",
+   "symbols": "gross, operating or net profit",
+   "use": "Profitability per unit of sales.",
+   "example": {
+    "given": {
+     "ni": 84,
+     "rev": 1200
+    },
+    "compute": "ni / rev",
+    "result": 0.07
+   }
+  },
+  {
+   "formula_id": "CFA1-F033",
+   "topic": "FSA",
+   "skill_id": "CFA1-FSA-11",
+   "name": "DuPont ROE",
+   "expression": "ROE = net margin x asset turnover x leverage",
+   "symbols": "leverage = assets / equity",
+   "use": "Decompose return on equity.",
+   "example": {
+    "given": {
+     "m": 0.07,
+     "t": 1.4,
+     "lev": 2.0
+    },
+    "compute": "m * t * lev",
+    "result": 0.196
+   }
+  },
+  {
+   "formula_id": "CFA1-F034",
+   "topic": "FSA",
+   "skill_id": "CFA1-FSA-11",
+   "name": "Current ratio",
+   "expression": "current assets / current liabilities",
+   "symbols": "",
+   "use": "Short-term liquidity.",
+   "example": {
+    "given": {
+     "ca": 450,
+     "cl": 300
+    },
+    "compute": "ca / cl",
+    "result": 1.5
+   }
+  },
+  {
+   "formula_id": "CFA1-F035",
+   "topic": "FSA",
+   "skill_id": "CFA1-FSA-11",
+   "name": "Quick ratio",
+   "expression": "(cash + marketable securities + receivables) / current liabilities",
+   "symbols": "",
+   "use": "Liquidity without inventory.",
+   "example": {
+    "given": {
+     "c": 100,
+     "ms": 50,
+     "ar": 120,
+     "cl": 300
+    },
+    "compute": "(c + ms + ar) / cl",
+    "result": 0.9
+   }
+  },
+  {
+   "formula_id": "CFA1-F036",
+   "topic": "FSA",
+   "skill_id": "CFA1-FSA-11",
+   "name": "Interest coverage",
+   "expression": "EBIT / interest expense",
+   "symbols": "",
+   "use": "Ability to service debt.",
+   "example": {
+    "given": {
+     "ebit": 360,
+     "i": 60
+    },
+    "compute": "ebit / i",
+    "result": 6.0
+   }
+  },
+  {
+   "formula_id": "CFA1-F037",
+   "topic": "FSA",
+   "skill_id": "CFA1-FSA-11",
+   "name": "Debt-to-equity",
+   "expression": "total debt / total equity",
+   "symbols": "",
+   "use": "Financial leverage.",
+   "example": {
+    "given": {
+     "d": 500,
+     "e": 800
+    },
+    "compute": "d / e",
+    "result": 0.625
+   }
+  },
+  {
+   "formula_id": "CFA1-F038",
+   "topic": "FSA",
+   "skill_id": "CFA1-FSA-06",
+   "name": "Inventory identity",
+   "expression": "ending inventory = beginning + purchases - COGS",
+   "symbols": "",
+   "use": "Find a missing figure.",
+   "example": {
+    "given": {
+     "b": 200,
+     "p": 900,
+     "c": 850
+    },
+    "compute": "b + p - c",
+    "result": 250.0
+   }
+  },
+  {
+   "formula_id": "CFA1-F039",
+   "topic": "FSA",
+   "skill_id": "CFA1-FSA-06",
+   "name": "LIFO to FIFO conversion",
+   "expression": "COGS(FIFO) = COGS(LIFO) - increase in LIFO reserve",
+   "symbols": "",
+   "use": "Compare firms on the same basis when prices rise.",
+   "example": {
+    "given": {
+     "cogs": 850,
+     "res": 30
+    },
+    "compute": "cogs - res",
+    "result": 820.0
+   }
+  },
+  {
+   "formula_id": "CFA1-F040",
+   "topic": "FSA",
+   "skill_id": "CFA1-FSA-06",
+   "name": "Inventory turnover and days",
+   "expression": "turnover = COGS / average inventory;  days = 365 / turnover",
+   "symbols": "",
+   "use": "Efficiency of inventory use.",
+   "example": {
+    "given": {
+     "cogs": 1200,
+     "inv": 150
+    },
+    "compute": "365 / (cogs / inv)",
+    "result": 45.625
+   }
+  },
+  {
+   "formula_id": "CFA1-F041",
+   "topic": "CF",
+   "skill_id": "CFA1-CF-04",
+   "name": "Cash conversion cycle",
+   "expression": "CCC = DSO + DIO - DPO",
+   "symbols": "days sales, inventory, payables",
+   "use": "How long cash is tied up.",
+   "example": {
+    "given": {
+     "dso": 45,
+     "dio": 60,
+     "dpo": 38
+    },
+    "compute": "dso + dio - dpo",
+    "result": 67.0
+   }
+  },
+  {
+   "formula_id": "CFA1-F042",
+   "topic": "FSA",
+   "skill_id": "CFA1-FSA-07",
+   "name": "Straight-line depreciation",
+   "expression": "(cost - salvage) / life",
+   "symbols": "",
+   "use": "Equal charge each year.",
+   "example": {
+    "given": {
+     "c": 100000,
+     "s": 10000,
+     "life": 5
+    },
+    "compute": "(c - s) / life",
+    "result": 18000.0
+   }
+  },
+  {
+   "formula_id": "CFA1-F043",
+   "topic": "FSA",
+   "skill_id": "CFA1-FSA-07",
+   "name": "Double-declining-balance depreciation",
+   "expression": "rate = 2 / life;  charge = rate x opening book value",
+   "symbols": "",
+   "use": "Accelerated; ignore salvage until the floor.",
+   "example": {
+    "given": {
+     "c": 100000,
+     "life": 5
+    },
+    "compute": "2 / life * c",
+    "result": 40000.0
+   }
+  },
+  {
+   "formula_id": "CFA1-F044",
+   "topic": "FSA",
+   "skill_id": "CFA1-FSA-02",
+   "name": "Basic EPS",
+   "expression": "EPS = (net income - preferred dividends) / weighted average shares",
+   "symbols": "",
+   "use": "Earnings attributable to common shares.",
+   "example": {
+    "given": {
+     "ni": 500,
+     "pd": 50,
+     "sh": 150
+    },
+    "compute": "(ni - pd) / sh",
+    "result": 3.0
+   }
+  },
+  {
+   "formula_id": "CFA1-F045",
+   "topic": "FSA",
+   "skill_id": "CFA1-FSA-09",
+   "name": "Effective tax rate",
+   "expression": "tax expense / pre-tax income",
+   "symbols": "",
+   "use": "Compare with the statutory rate.",
+   "example": {
+    "given": {
+     "t": 64,
+     "pbt": 250
+    },
+    "compute": "t / pbt",
+    "result": 0.256
+   }
+  },
+  {
+   "formula_id": "CFA1-F046",
+   "topic": "FSA",
+   "skill_id": "CFA1-FSA-05",
+   "name": "Free cash flow to the firm",
+   "expression": "FCFF = CFO + interest (1 - t) - capex",
+   "symbols": "t tax rate",
+   "use": "Cash available to all capital providers.",
+   "example": {
+    "given": {
+     "cfo": 420,
+     "i": 40,
+     "t": 0.25,
+     "capex": 180
+    },
+    "compute": "cfo + i * (1 - t) - capex",
+    "result": 270.0
+   }
+  },
+  {
+   "formula_id": "CFA1-F047",
+   "topic": "FSA",
+   "skill_id": "CFA1-FSA-05",
+   "name": "Free cash flow to equity",
+   "expression": "FCFE = CFO - capex + net borrowing",
+   "symbols": "",
+   "use": "Cash available to shareholders.",
+   "example": {
+    "given": {
+     "cfo": 420,
+     "capex": 180,
+     "nb": 30
+    },
+    "compute": "cfo - capex + nb",
+    "result": 270.0
+   }
+  },
+  {
+   "formula_id": "CFA1-F048",
+   "topic": "CF",
+   "skill_id": "CFA1-CF-05",
+   "name": "Net present value",
+   "expression": "NPV = sum CFt / (1 + r)^t - CF0",
+   "symbols": "CF0 initial outlay",
+   "use": "Accept if positive.",
+   "example": {
+    "given": {
+     "cf": [
+      300,
+      400,
+      500
+     ],
+     "r": 0.1,
+     "c0": 900
+    },
+    "compute": "sum([c / (1 + r) ** (i + 1) for i, c in enumerate(cf)]) - c0",
+    "result": 78.963186,
+    "cross_check": "fm.npv(0.10 * 100, [-900, 300, 400, 500])"
+   }
+  },
+  {
+   "formula_id": "CFA1-F049",
+   "topic": "CF",
+   "skill_id": "CFA1-CF-05",
+   "name": "Profitability index",
+   "expression": "PI = PV of future cash flows / initial outlay = 1 + NPV / outlay",
+   "symbols": "",
+   "use": "Rank projects when capital is limited.",
+   "example": {
+    "given": {
+     "pv": 950,
+     "c0": 900
+    },
+    "compute": "pv / c0",
+    "result": 1.0555556
+   }
+  },
+  {
+   "formula_id": "CFA1-F050",
+   "topic": "CF",
+   "skill_id": "CFA1-CF-06",
+   "name": "Weighted average cost of capital",
+   "expression": "WACC = wd rd (1 - t) + wp rp + we re",
+   "symbols": "w market-value weights",
+   "use": "Discount rate for average-risk projects.",
+   "example": {
+    "given": {
+     "wd": 0.4,
+     "rd": 0.06,
+     "t": 0.25,
+     "we": 0.6,
+     "re": 0.11
+    },
+    "compute": "wd * rd * (1 - t) + we * re",
+    "result": 0.084
+   }
+  },
+  {
+   "formula_id": "CFA1-F051",
+   "topic": "CF",
+   "skill_id": "CFA1-CF-06",
+   "name": "Degree of financial leverage",
+   "expression": "DFL = EBIT / (EBIT - interest)",
+   "symbols": "",
+   "use": "Sensitivity of EPS to EBIT.",
+   "example": {
+    "given": {
+     "ebit": 300,
+     "i": 60
+    },
+    "compute": "ebit / (ebit - i)",
+    "result": 1.25
+   }
+  },
+  {
+   "formula_id": "CFA1-F052",
+   "topic": "EQ",
+   "skill_id": "CFA1-EQ-12",
+   "name": "Capital asset pricing model",
+   "expression": "E(Ri) = Rf + beta (E(Rm) - Rf)",
+   "symbols": "beta systematic risk",
+   "use": "Required return for an asset's market risk.",
+   "example": {
+    "given": {
+     "rf": 0.03,
+     "beta": 1.2,
+     "mrp": 0.05
+    },
+    "compute": "rf + beta * mrp",
+    "result": 0.09
+   }
+  },
+  {
+   "formula_id": "CFA1-F053",
+   "topic": "EQ",
+   "skill_id": "CFA1-EQ-06",
+   "name": "Gordon growth model",
+   "expression": "V0 = D1 / (r - g) = D0 (1 + g) / (r - g)",
+   "symbols": "r > g",
+   "use": "Value of a constant-growth dividend stream.",
+   "example": {
+    "given": {
+     "d0": 2.0,
+     "g": 0.04,
+     "r": 0.09
+    },
+    "compute": "d0 * (1 + g) / (r - g)",
+    "result": 41.6
+   }
+  },
+  {
+   "formula_id": "CFA1-F054",
+   "topic": "EQ",
+   "skill_id": "CFA1-EQ-06",
+   "name": "Sustainable growth rate",
+   "expression": "g = retention x ROE",
+   "symbols": "retention = 1 - payout",
+   "use": "Growth funded without new equity.",
+   "example": {
+    "given": {
+     "b": 0.6,
+     "roe": 0.15
+    },
+    "compute": "b * roe",
+    "result": 0.09
+   }
+  },
+  {
+   "formula_id": "CFA1-F055",
+   "topic": "EQ",
+   "skill_id": "CFA1-EQ-06",
+   "name": "Two-stage dividend value",
+   "expression": "V0 = D1/(1+r) + (D2 + P2)/(1+r)^2;  P2 = D3/(r - g)",
+   "symbols": "",
+   "use": "Growth changes after year 2.",
+   "example": {
+    "given": {
+     "d1": 1.0,
+     "d2": 1.1,
+     "d3": 1.15,
+     "r": 0.1,
+     "g": 0.04
+    },
+    "compute": "d1 / (1 + r) + (d2 + d3 / (r - g)) / (1 + r) ** 2",
+    "result": 17.658402
+   }
+  },
+  {
+   "formula_id": "CFA1-F056",
+   "topic": "EQ",
+   "skill_id": "CFA1-EQ-07",
+   "name": "Price from a multiple",
+   "expression": "P = EPS x P/E",
+   "symbols": "",
+   "use": "Value a share from a peer multiple.",
+   "example": {
+    "given": {
+     "eps": 3.2,
+     "pe": 14
+    },
+    "compute": "eps * pe",
+    "result": 44.8
+   }
+  },
+  {
+   "formula_id": "CFA1-F057",
+   "topic": "EQ",
+   "skill_id": "CFA1-EQ-07",
+   "name": "Enterprise value",
+   "expression": "EV = market cap + debt + preferred - cash",
+   "symbols": "",
+   "use": "Value of the operating business to all capital providers.",
+   "example": {
+    "given": {
+     "mc": 2000,
+     "d": 600,
+     "pref": 0,
+     "cash": 150
+    },
+    "compute": "mc + d + pref - cash",
+    "result": 2450.0
+   }
+  },
+  {
+   "formula_id": "CFA1-F058",
+   "topic": "EQ",
+   "skill_id": "CFA1-EQ-05",
+   "name": "Preferred share value",
+   "expression": "V = D / r",
+   "symbols": "",
+   "use": "Non-callable, non-growing preferred.",
+   "example": {
+    "given": {
+     "d": 5,
+     "r": 0.06
+    },
+    "compute": "d / r",
+    "result": 83.333333
+   }
+  },
+  {
+   "formula_id": "CFA1-F059",
+   "topic": "FI",
+   "skill_id": "CFA1-FI-06",
+   "name": "Bond price",
+   "expression": "P = sum C/(1+y)^t + FV/(1+y)^N",
+   "symbols": "C coupon per period, y yield per period",
+   "use": "Price from yield; premium when coupon > yield.",
+   "example": {
+    "given": {
+     "c": 4,
+     "fv": 100,
+     "y": 0.05,
+     "n": 10
+    },
+    "compute": "sum([c / (1 + y) ** t for t in range(1, n + 1)]) + fv / (1 + y) ** n",
+    "result": 92.278265,
+    "cross_check": "fm.bond_price_on_coupon_date(100, 4, 5, 10, freq=1)"
+   }
+  },
+  {
+   "formula_id": "CFA1-F060",
+   "topic": "FI",
+   "skill_id": "CFA1-FI-06",
+   "name": "Current yield",
+   "expression": "annual coupon / price",
+   "symbols": "",
+   "use": "Income yield only.",
+   "example": {
+    "given": {
+     "c": 6,
+     "p": 96
+    },
+    "compute": "c / p",
+    "result": 0.0625
+   }
+  },
+  {
+   "formula_id": "CFA1-F061",
+   "topic": "FI",
+   "skill_id": "CFA1-FI-09",
+   "name": "Implied forward rate",
+   "expression": "(1 + z_B)^B = (1 + z_A)^A (1 + f_A,B-A)^(B-A)",
+   "symbols": "z spot rates",
+   "use": "The rate for the period between A and B that makes the two routes equal.",
+   "example": {
+    "given": {
+     "z1": 0.03,
+     "z2": 0.04
+    },
+    "compute": "(1 + z2) ** 2 / (1 + z1) - 1",
+    "result": 0.050097087
+   }
+  },
+  {
+   "formula_id": "CFA1-F062",
+   "topic": "FI",
+   "skill_id": "CFA1-FI-11",
+   "name": "Modified duration",
+   "expression": "ModDur = MacDur / (1 + y/m)",
+   "symbols": "m periods a year",
+   "use": "Approximate % price change per 1 unit of yield change.",
+   "example": {
+    "given": {
+     "mac": 7.2,
+     "y": 0.05,
+     "m": 2
+    },
+    "compute": "mac / (1 + y / m)",
+    "result": 7.0243902
+   }
+  },
+  {
+   "formula_id": "CFA1-F063",
+   "topic": "FI",
+   "skill_id": "CFA1-FI-11",
+   "name": "Price change from duration",
+   "expression": "%dP = -ModDur x dy",
+   "symbols": "",
+   "use": "First-order estimate of price change.",
+   "example": {
+    "given": {
+     "md": 6.8,
+     "dy": 0.005
+    },
+    "compute": "-md * dy",
+    "result": -0.034
+   }
+  },
+  {
+   "formula_id": "CFA1-F064",
+   "topic": "FI",
+   "skill_id": "CFA1-FI-12",
+   "name": "Duration plus convexity",
+   "expression": "%dP = -ModDur dy + 1/2 Convexity dy^2",
+   "symbols": "",
+   "use": "Second-order estimate: better for large yield moves.",
+   "example": {
+    "given": {
+     "md": 6.8,
+     "cx": 60,
+     "dy": 0.01
+    },
+    "compute": "-md * dy + 0.5 * cx * dy ** 2",
+    "result": -0.065
+   }
+  },
+  {
+   "formula_id": "CFA1-F065",
+   "topic": "FI",
+   "skill_id": "CFA1-FI-11",
+   "name": "Money duration and PVBP",
+   "expression": "money duration = ModDur x price;  PVBP = money duration x 0.0001",
+   "symbols": "",
+   "use": "Currency change in value for a 1 basis point move.",
+   "example": {
+    "given": {
+     "md": 6.8,
+     "p": 98.5
+    },
+    "compute": "md * p * 0.0001",
+    "result": 0.06698
+   }
+  },
+  {
+   "formula_id": "CFA1-F066",
+   "topic": "FI",
+   "skill_id": "CFA1-FI-14",
+   "name": "Expected loss",
+   "expression": "EL = PD x LGD x exposure",
+   "symbols": "PD probability of default, LGD loss given default",
+   "use": "Credit loss estimate.",
+   "example": {
+    "given": {
+     "pd": 0.02,
+     "lgd": 0.6,
+     "exp": 1000000
+    },
+    "compute": "pd * lgd * exp",
+    "result": 12000.0
+   }
+  },
+  {
+   "formula_id": "CFA1-F067",
+   "topic": "FI",
+   "skill_id": "CFA1-FI-07",
+   "name": "Bond-equivalent yield",
+   "expression": "BEY = 2 x semiannual yield",
+   "symbols": "",
+   "use": "Convention for semiannual-pay bonds.",
+   "example": {
+    "given": {
+     "sa": 0.026
+    },
+    "compute": "2 * sa",
+    "result": 0.052
+   }
+  },
+  {
+   "formula_id": "CFA1-F068",
+   "topic": "DER",
+   "skill_id": "CFA1-DER-05",
+   "name": "Forward price (no income)",
+   "expression": "F0 = S0 (1 + r)^T",
+   "symbols": "",
+   "use": "No-arbitrage forward on an asset with no cash flows.",
+   "example": {
+    "given": {
+     "s0": 100,
+     "r": 0.05,
+     "t": 0.5
+    },
+    "compute": "s0 * (1 + r) ** t",
+    "result": 102.46951
+   }
+  },
+  {
+   "formula_id": "CFA1-F069",
+   "topic": "DER",
+   "skill_id": "CFA1-DER-05",
+   "name": "Forward price with income",
+   "expression": "F0 = (S0 - PV(income)) (1 + r)^T",
+   "symbols": "",
+   "use": "Subtract the present value of dividends or coupons.",
+   "example": {
+    "given": {
+     "s0": 100,
+     "pvi": 2.5,
+     "r": 0.05,
+     "t": 0.5
+    },
+    "compute": "(s0 - pvi) * (1 + r) ** t",
+    "result": 99.90777
+   }
+  },
+  {
+   "formula_id": "CFA1-F070",
+   "topic": "DER",
+   "skill_id": "CFA1-DER-05",
+   "name": "Value of a long forward",
+   "expression": "V_t = S_t - F0 / (1 + r)^(T - t)",
+   "symbols": "",
+   "use": "Mark-to-market of an existing forward.",
+   "example": {
+    "given": {
+     "st": 105,
+     "f0": 102,
+     "r": 0.04,
+     "rem": 0.5
+    },
+    "compute": "st - f0 / (1 + r) ** rem",
+    "result": 4.9807711
+   }
+  },
+  {
+   "formula_id": "CFA1-F071",
+   "topic": "DER",
+   "skill_id": "CFA1-DER-08",
+   "name": "Option payoffs",
+   "expression": "call = max(S - X, 0);  put = max(X - S, 0)",
+   "symbols": "S at expiry, X strike",
+   "use": "Value at expiry; profit subtracts the premium.",
+   "example": {
+    "given": {
+     "s": 58,
+     "x": 50,
+     "prem": 3.2
+    },
+    "compute": "max(s - x, 0) - prem",
+    "result": 4.8
+   }
+  },
+  {
+   "formula_id": "CFA1-F072",
+   "topic": "DER",
+   "skill_id": "CFA1-DER-09",
+   "name": "Put-call parity",
+   "expression": "c + X/(1+r)^T = p + S0",
+   "symbols": "European options, same X and T",
+   "use": "Find a missing option price.",
+   "example": {
+    "given": {
+     "c": 8.0,
+     "x": 100,
+     "r": 0.05,
+     "t": 1,
+     "s0": 102
+    },
+    "compute": "c + x / (1 + r) ** t - s0",
+    "result": 1.2380952
+   }
+  },
+  {
+   "formula_id": "CFA1-F073",
+   "topic": "DER",
+   "skill_id": "CFA1-DER-10",
+   "name": "Binomial option value",
+   "expression": "c0 = [pi c_u + (1 - pi) c_d] / (1 + r);  pi = (1 + r - d) / (u - d)",
+   "symbols": "",
+   "use": "Risk-neutral value in one step.",
+   "example": {
+    "given": {
+     "u": 1.2,
+     "d": 0.8,
+     "r": 0.05,
+     "cu": 20,
+     "cd": 0
+    },
+    "compute": "((1 + r - d) / (u - d) * cu + (1 - (1 + r - d) / (u - d)) * cd) / (1 + r)",
+    "result": 11.904762
+   }
+  },
+  {
+   "formula_id": "CFA1-F074",
+   "topic": "DER",
+   "skill_id": "CFA1-DER-07",
+   "name": "Par swap fixed rate",
+   "expression": "fixed rate = (1 - Z_N) / sum Z_i",
+   "symbols": "Z discount factors for each payment date",
+   "use": "Annual-pay fixed rate that gives the swap zero value.",
+   "example": {
+    "given": {
+     "z": [
+      0.97,
+      0.94,
+      0.91
+     ]
+    },
+    "compute": "(1 - z[-1]) / sum(z)",
+    "result": 0.031914894
+   }
+  },
+  {
+   "formula_id": "CFA1-F075",
+   "topic": "AI",
+   "skill_id": "CFA1-AI-04",
+   "name": "Capitalisation rate",
+   "expression": "cap rate = NOI / value",
+   "symbols": "NOI net operating income",
+   "use": "Value income property: value = NOI / cap rate.",
+   "example": {
+    "given": {
+     "noi": 1200000.0,
+     "cap": 0.06
+    },
+    "compute": "noi / cap",
+    "result": 20000000.0
+   }
+  },
+  {
+   "formula_id": "CFA1-F076",
+   "topic": "AI",
+   "skill_id": "CFA1-AI-04",
+   "name": "Debt service coverage",
+   "expression": "DSCR = NOI / debt service",
+   "symbols": "",
+   "use": "Lender's cushion.",
+   "example": {
+    "given": {
+     "noi": 1200000.0,
+     "ds": 800000
+    },
+    "compute": "noi / ds",
+    "result": 1.5
+   }
+  },
+  {
+   "formula_id": "CFA1-F077",
+   "topic": "AI",
+   "skill_id": "CFA1-AI-03",
+   "name": "Private fund multiples",
+   "expression": "DPI = distributions / paid-in;  RVPI = NAV / paid-in;  TVPI = DPI + RVPI",
+   "symbols": "",
+   "use": "Realised, unrealised and total value to paid-in.",
+   "example": {
+    "given": {
+     "dist": 60,
+     "nav": 90,
+     "paid": 100
+    },
+    "compute": "(dist + nav) / paid",
+    "result": 1.5
+   }
+  },
+  {
+   "formula_id": "CFA1-F078",
+   "topic": "AI",
+   "skill_id": "CFA1-AI-02",
+   "name": "Net return after fees",
+   "expression": "net = gross - management fee - incentive fee",
+   "symbols": "all as % of assets",
+   "use": "Check how fees reduce returns.",
+   "example": {
+    "given": {
+     "g": 0.12,
+     "m": 0.02,
+     "i": 0.020000000000000004
+    },
+    "compute": "g - m - i",
+    "result": 0.08
+   }
+  },
+  {
+   "formula_id": "CFA1-F079",
+   "topic": "PC",
+   "skill_id": "CFA1-PC-01",
+   "name": "Sharpe ratio",
+   "expression": "(Rp - Rf) / sigma_p",
+   "symbols": "",
+   "use": "Excess return per unit of total risk.",
+   "example": {
+    "given": {
+     "rp": 0.09,
+     "rf": 0.03,
+     "s": 0.15
+    },
+    "compute": "(rp - rf) / s",
+    "result": 0.4
+   }
+  },
+  {
+   "formula_id": "CFA1-F080",
+   "topic": "PC",
+   "skill_id": "CFA1-PC-01",
+   "name": "Beta",
+   "expression": "beta = Cov(Ri, Rm) / Var(Rm) = rho sigma_i / sigma_m",
+   "symbols": "",
+   "use": "Sensitivity to the market.",
+   "example": {
+    "given": {
+     "rho": 0.8,
+     "si": 0.25,
+     "sm": 0.16
+    },
+    "compute": "rho * si / sm",
+    "result": 1.25
+   }
+  },
+  {
+   "formula_id": "CFA1-F081",
+   "topic": "PC",
+   "skill_id": "CFA1-PC-02",
+   "name": "Investor utility",
+   "expression": "U = E(R) - 0.5 A sigma^2",
+   "symbols": "A risk aversion",
+   "use": "Rank portfolios for a given investor.",
+   "example": {
+    "given": {
+     "er": 0.08,
+     "a": 4,
+     "s": 0.12
+    },
+    "compute": "er - 0.5 * a * s ** 2",
+    "result": 0.0512
+   }
+  },
+  {
+   "formula_id": "CFA1-F082",
+   "topic": "PC",
+   "skill_id": "CFA1-PC-02",
+   "name": "Capital allocation line",
+   "expression": "E(Rp) = Rf + [(E(Rc) - Rf) / sigma_c] sigma_p",
+   "symbols": "c = risky portfolio",
+   "use": "Return available for a chosen risk.",
+   "example": {
+    "given": {
+     "rf": 0.03,
+     "rc": 0.1,
+     "sc": 0.2,
+     "sp": 0.1
+    },
+    "compute": "rf + (rc - rf) / sc * sp",
+    "result": 0.065
+   }
+  },
+  {
+   "formula_id": "CFA1-F083",
+   "topic": "PC",
+   "skill_id": "CFA1-PC-06",
+   "name": "Parametric value at risk",
+   "expression": "VaR = (z sigma - mu) x portfolio value",
+   "symbols": "",
+   "use": "Loss threshold at a confidence level.",
+   "example": {
+    "given": {
+     "z": 1.645,
+     "s": 0.02,
+     "mu": 0.0005,
+     "v": 1000000
+    },
+    "compute": "(z * s - mu) * v",
+    "result": 32400.0
+   }
+  }
+ ]
+}

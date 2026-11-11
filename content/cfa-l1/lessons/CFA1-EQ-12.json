@@ -1,0 +1,46 @@
+{
+ "lesson_id": "LESSON-CFA1-EQ-12",
+ "version": 1,
+ "status": "draft",
+ "skill_id": "CFA1-EQ-12",
+ "title": "CAPM and factor models for equity",
+ "summary": "Equities: CAPM and factor models for equity.",
+ "minutes": 10,
+ "provenance": "original_ai_assisted",
+ "author": "Claude (AI-assisted outline)",
+ "copyright_declaration": "Original text written for Examutor. No CFA Institute or prep-provider text.",
+ "blocks": [
+  {
+   "type": "text",
+   "title": "Where this fits",
+   "body": "This lesson is about \"CAPM and factor models for equity\" in Equities, which carries 11-14% of CFA Level I."
+  },
+  {
+   "type": "key_points",
+   "title": "Formulas to know",
+   "items": [
+    "Capital asset pricing model: E(Ri) = Rf + beta (E(Rm) - Rf)"
+   ]
+  },
+  {
+   "type": "worked_example",
+   "title": "Worked example: capm",
+   "problem": "The risk-free rate is 2%, the expected market risk premium is 6%, and a stock has a beta of 0.9. What return does the capital asset pricing model require?",
+   "steps": [
+    "Required return = risk-free rate + beta x market risk premium.",
+    "Computed in code and checked a second way: 7.40%."
+   ],
+   "answer": "7.40%"
+  },
+  {
+   "type": "text",
+   "title": "Status",
+   "body": "Outline only. The full explanation, more worked examples and a unit check are still being written, and every lesson is reviewed before students see it."
+  },
+  {
+   "type": "checkpoint",
+   "title": "Try one yourself",
+   "prompt": "Here is a practice question on this skill."
+  }
+ ]
+}

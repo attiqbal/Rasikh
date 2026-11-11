@@ -1,0 +1,48 @@
+{
+ "lesson_id": "LESSON-CFA1-CF-06",
+ "version": 1,
+ "status": "draft",
+ "skill_id": "CFA1-CF-06",
+ "title": "Capital structure",
+ "summary": "Corporate Finance: Capital structure.",
+ "minutes": 10,
+ "provenance": "original_ai_assisted",
+ "author": "Claude (AI-assisted outline)",
+ "copyright_declaration": "Original text written for Examutor. No CFA Institute or prep-provider text.",
+ "blocks": [
+  {
+   "type": "text",
+   "title": "Where this fits",
+   "body": "This lesson is about \"Capital structure\" in Corporate Finance, which carries 6-9% of CFA Level I."
+  },
+  {
+   "type": "key_points",
+   "title": "Formulas to know",
+   "items": [
+    "Weighted average cost of capital: WACC = wd rd (1 - t) + wp rp + we re",
+    "Degree of financial leverage: DFL = EBIT / (EBIT - interest)"
+   ]
+  },
+  {
+   "type": "worked_example",
+   "title": "Worked example: wacc",
+   "problem": "A firm is financed 70% by equity costing 13% and 30% by debt with a pre-tax cost of 6%. The tax rate is 25%. What is the firm's weighted average cost of capital?",
+   "steps": [
+    "WACC = E/V x re + D/V x rd x (1 - t).",
+    "Interest is tax deductible, equity returns are not.",
+    "Computed in code and checked a second way: 10.45%."
+   ],
+   "answer": "10.45%"
+  },
+  {
+   "type": "text",
+   "title": "Status",
+   "body": "Outline only. The full explanation, more worked examples and a unit check are still being written, and every lesson is reviewed before students see it."
+  },
+  {
+   "type": "checkpoint",
+   "title": "Try one yourself",
+   "prompt": "Here is a practice question on this skill."
+  }
+ ]
+}

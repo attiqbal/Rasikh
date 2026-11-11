@@ -1,0 +1,47 @@
+{
+ "lesson_id": "LESSON-CFA1-DER-08",
+ "version": 1,
+ "status": "draft",
+ "skill_id": "CFA1-DER-08",
+ "title": "Option pricing and valuation",
+ "summary": "Derivatives and Risk Management: Option pricing and valuation.",
+ "minutes": 10,
+ "provenance": "original_ai_assisted",
+ "author": "Claude (AI-assisted outline)",
+ "copyright_declaration": "Original text written for Examutor. No CFA Institute or prep-provider text.",
+ "blocks": [
+  {
+   "type": "text",
+   "title": "Where this fits",
+   "body": "This lesson is about \"Option pricing and valuation\" in Derivatives and Risk Management, which carries 6-9% of CFA Level I."
+  },
+  {
+   "type": "key_points",
+   "title": "Formulas to know",
+   "items": [
+    "Option payoffs: call = max(S - X, 0);  put = max(X - S, 0)"
+   ]
+  },
+  {
+   "type": "worked_example",
+   "title": "Worked example: call payoff profit",
+   "problem": "An investor buys a call option on a share with a strike of $55 for a premium of $3. At expiry the share trades at $67. What is the investor's profit per share?",
+   "steps": [
+    "Call profit = max(S - X, 0) - premium.",
+    "The most the buyer can lose is the premium.",
+    "Computed in code and checked a second way: +$9.00."
+   ],
+   "answer": "+$9.00"
+  },
+  {
+   "type": "text",
+   "title": "Status",
+   "body": "Outline only. The full explanation, more worked examples and a unit check are still being written, and every lesson is reviewed before students see it."
+  },
+  {
+   "type": "checkpoint",
+   "title": "Try one yourself",
+   "prompt": "Here is a practice question on this skill."
+  }
+ ]
+}

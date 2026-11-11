@@ -1,0 +1,246 @@
+"""Build the GRE and GMAT draft banks.
+
+Usage (from the repo root): python3 scripts/bank/gre_gmat/build.py [--check]
+
+Writes content/gre/items/*.json and content/gmat/items/*.json (batch-001 seeds are left alone).
+With --check nothing is written; the exit code is 1 if a committed file differs from what the
+generators produce now (the test suite runs this).
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import di  # noqa: E402
+import di_hard  # noqa: E402
+import di_hard2  # noqa: E402
+import ds_frames  # noqa: E402
+import quant  # noqa: E402
+import quant_frames  # noqa: E402
+import quant_hard2  # noqa: E402
+import quant_hard_gre  # noqa: E402
+import quant_hard_tpl  # noqa: E402
+import verbal_gmat  # noqa: E402
+import verbal_gmat3  # noqa: E402
+import verbal_gmat4  # noqa: E402
+import verbal_gmat_rc3  # noqa: E402
+import verbal_gre  # noqa: E402
+import verbal_gre3  # noqa: E402
+import verbal_gre4a  # noqa: E402
+import verbal_gre4b  # noqa: E402
+import verbal_gre4h  # noqa: E402
+import verbal_more  # noqa: E402
+from common import ROOT, Bank, write_batch  # noqa: E402
+
+VARIANTS = 3
+
+
+def gre_quant() -> Bank:
+    bank = Bank("gre", seed=2026_11_09)
+    for name, skill, fmt, _gm in quant.REGISTRY:
+        if fmt == "ne":  # GRE numeric entry is a minority format: one variant in three
+            bank.run(skill, f"{skill}:{name}", quant.TEMPLATES[name], "ne", 1)
+            bank.run(skill, f"{skill}:{name}", quant.TEMPLATES[name], "mc", VARIANTS - 1)
+        else:
+            bank.run(skill, f"{skill}:{name}", quant.TEMPLATES[name], fmt, VARIANTS)
+    return bank
+
+
+def gmat_quant() -> Bank:
+    bank = Bank("gmat", seed=2026_11_10)
+    for name, _skill, fmt, gm in quant.REGISTRY:
+        if gm is None or fmt in ("qc", "ms"):
+            continue
+        bank.run(gm, f"{gm}:{name}", quant.TEMPLATES[name], "mc", VARIANTS)
+    return bank
+
+
+def stories(exam: str) -> Bank:
+    """Story templates, one clone group per wording. GRE: 1 numeric entry + 3 multiple choice
+    per wording for numeric-entry templates, else 4 multiple choice. GMAT: 6 multiple choice."""
+    bank = Bank(exam, seed=2026_11_14 if exam == "gre" else 2026_11_15, gen_tag="S")
+    for name, gre, fmt, gm in quant_frames.REGISTRY:
+        skill = gre if exam == "gre" else gm
+        if skill is None:
+            continue
+        for fi, frame in enumerate(quant_frames.FRAMES[name]):
+            group = f"{skill}:{name}:{fi}"
+            make = (lambda f, n: (lambda r: quant_frames.TEMPLATES[n](r, f)))(frame, name)
+            if exam == "gre" and fmt == "ne":
+                bank.run(skill, group, make, "ne", 1, at_most=True)
+                bank.run(skill, group, make, "mc", 3, at_most=True)
+            else:
+                bank.run(skill, group, make, "mc", 4 if exam == "gre" else 6, at_most=True)
+    for it in bank.items:
+        it["difficulty_initial"] = story_difficulty(it)
+        it["estimated_time_seconds"] = 60 + 15 * it["difficulty_initial"]
+    return bank
+
+
+def story_difficulty(item: dict) -> int:
+    """Author estimate by rule for story items, before any response data: small whole numbers
+    make a variant easier; fractions, decimals or large numbers worked without a calculator
+    make it harder. Calibration from responses replaces this later."""
+    import re
+    d = item["difficulty_initial"]
+    nums = [float(x.replace(",", "")) for x in re.findall(r"\d[\d,]*\.?\d*", item["stem"])]
+    key = item["correct_answer"]
+    shown = next((o[3:] for o in item.get("options", []) if o.startswith(key + ")")), key)
+    if re.search(r"\d/\d|\.\d", shown):
+        d += 1
+    if nums and max(nums) >= 1000 and not item.get("calculator_allowed"):
+        d += 1
+    if nums and max(nums) <= 20:
+        d -= 1
+    return max(2, min(7, d))
+
+
+def data_insights_more(first: Bank) -> Bank:
+    """DS story templates plus more number variants of the first DI templates. Signatures the
+    first DI file already used are skipped, so nothing is repeated exactly."""
+    bank = Bank("gmat", seed=2026_11_16, gen_tag="D")
+    bank.seen = {k: set(v) for k, v in first.seen.items()}
+    used = {k: 0 for k in "ABCDE"}
+    for it in first.items:
+        if it["answer_type"] == "data_sufficiency":
+            used[it["correct_answer"]] += 1
+    for tmpl, frames in ds_frames.TEMPLATES:
+        for fi, frame in enumerate(frames):
+            make = (lambda f, t: (lambda r: t(r, f)))(frame, tmpl)
+            bank.run("GM-DI-01", f"GM-DI-01:{tmpl.__name__}:{fi}", di.spread_keys(di.consistent(make), used),
+                     "ds", 3, at_most=True)
+    for t in di.DS_TEMPLATES:
+        bank.run("GM-DI-01", f"GM-DI-01:{t.__name__}", di.spread_keys(di.consistent(t), used), "ds", 3, at_most=True)
+    for skill, templates in (("GM-DI-02", di.TA_TEMPLATES), ("GM-DI-03", di.GI_TEMPLATES), ("GM-DI-04", di.TP_TEMPLATES)):
+        for t in templates:
+            bank.run(skill, f"{skill}:{t.__name__}", t, "seq", 5, at_most=True)
+    for it in bank.items:
+        it.setdefault("calculator_allowed", True)
+    return bank
+
+
+def outputs() -> dict[Path, tuple[str, str, list]]:
+    gre_v = verbal_gre.build()
+    gm_v = verbal_gmat.build()
+    gm_di = di.build()
+    gm_di2 = data_insights_more(gm_di)
+    return {
+        ROOT / "content/gre/items/quant-generated.json": (
+            "GRE-QG1", "Generated GRE Quantitative drafts: parametric templates, keys computed exactly. "
+            "Three number variants per template share a clone_group. Needs subject review before approval.",
+            gre_quant().items),
+        ROOT / "content/gre/items/quant-written.json": (
+            "GRE-QW1", "Hand-written hard GRE Quantitative drafts (difficulty 6-7) for the harder part 2. "
+            "Each key is re-computed in quant_hard_gre.py at build time. Needs subject review.",
+            quant_hard_gre.build().items),
+        ROOT / "content/gre/items/verbal-written.json": (
+            "GRE-VW1", "Hand-written GRE Verbal drafts (text completion, sentence equivalence, reading, "
+            "arguments, vocabulary). Author keys: each needs an independent blind solve and review.",
+            gre_v.items),
+        ROOT / "content/gmat/items/quant-generated.json": (
+            "GM-QG1", "Generated GMAT Quantitative drafts (problem solving, no calculator): keys computed "
+            "exactly. Needs subject review before approval.", gmat_quant().items),
+        ROOT / "content/gmat/items/verbal-written.json": (
+            "GM-VW1", "Hand-written GMAT Verbal drafts (reading comprehension, critical reasoning). "
+            "Author keys: each needs an independent blind solve and review.", gm_v.items),
+        ROOT / "content/gre/items/quant-stories.json": (
+            "GRE-QS1", "GRE Quantitative story drafts: each template has several wordings (one clone group "
+            "per wording), keys computed exactly. Needs subject review before approval.", stories("gre").items),
+        ROOT / "content/gmat/items/quant-stories.json": (
+            "GM-QS1", "GMAT Quantitative story drafts (problem solving, no calculator): several wordings per "
+            "template for wording variety, keys computed exactly. Needs subject review.", stories("gmat").items),
+        ROOT / "content/gmat/items/data-insights-2.json": (
+            "GM-DI2", "More GMAT Data Insights drafts: data sufficiency stories keyed by enumeration (checked "
+            "against a much larger domain), and more variants of the table, graphics and two-part templates.",
+            gm_di2.items),
+        ROOT / "content/gre/items/verbal-written-2.json": (
+            "GRE-VW2", "Second batch of hand-written GRE Verbal drafts (text completion, sentence equivalence, "
+            "reading). Author keys: each needs an independent blind solve and review.", verbal_more.gre().items),
+        ROOT / "content/gmat/items/verbal-written-2.json": (
+            "GM-VW2", "Second batch of hand-written GMAT Verbal drafts (critical reasoning, reading). Author keys: "
+            "each needs an independent blind solve and review.", verbal_more.gmat().items),
+        ROOT / "content/gmat/items/data-insights.json": (
+            "GM-DI1", "GMAT Data Insights drafts: data sufficiency, table analysis, graphics "
+            "interpretation and two-part items are generated with computed keys; multi-source sets and "
+            "verbal two-part items are hand-written (author keys).", gm_di.items),
+        # 2026-11-11 expansion (mocks and thin spots): hard maths, hard Data Insights, GMAT verbal batch 3
+        ROOT / "content/gre/items/quant-hard-2.json": (
+            "GRE-QH2", "Second batch of hand-written hard GRE Quantitative drafts (difficulty 6-7) for the harder "
+            "part 2. Each key is re-computed in quant_hard2.py at build time. Needs subject review.",
+            quant_hard2.build_gre().items),
+        ROOT / "content/gmat/items/quant-hard.json": (
+            "GM-QH1", "Hand-written hard GMAT Quantitative drafts (problem solving, no calculator, difficulty 6-7). "
+            "Each key is re-computed in quant_hard2.py at build time. Needs subject review.",
+            quant_hard2.build_gmat().items),
+        ROOT / "content/gmat/items/data-insights-hard.json": (
+            "GM-DIH", "Hard GMAT Data Insights drafts: data sufficiency keys computed by enumeration, table, graph, "
+            "two-part and multi-source answers computed from the data; verbal two-part items are author keys.",
+            di_hard.build().items),
+        ROOT / "content/gre/items/verbal-written-3.json": (
+            "GRE-VW3", "Third batch of hand-written GRE Verbal drafts (completions, sentence equivalence, reading on 14 "
+            "passages, argument evaluation), weighted to hard. Author keys: each needs an independent blind solve.",
+            verbal_gre3.build().items),
+        ROOT / "content/gmat/items/verbal-written-3.json": (
+            "GM-VW3", "Third batch of hand-written GMAT Verbal drafts: 130 critical reasoning and 84 reading items "
+            "on 24 passages, weighted to hard. Author keys: each needs an independent blind solve and review.",
+            verbal_gmat3.build().items + verbal_gmat_rc3.build().items),
+        # 2026-11-11 expansion round 2 (band gaps for more distinct mocks)
+        ROOT / "content/gre/items/verbal-written-4.json": (
+            "GRE-VW4", "Fourth batch of hand-written GRE Verbal drafts: easy (difficulty 2-3), medium (4-5) and hard "
+            "(6-7) completions, sentence equivalence, reading on 34 passages and argument evaluation. Author keys: "
+            "each needs an independent blind solve.",
+            verbal_gre4a.build().items + verbal_gre4b.build().items + verbal_gre4h.build().items),
+        ROOT / "content/gre/items/quant-hard-3.json": (
+            "GRE-QH3", "Third batch of hard GRE Quantitative drafts from 30 templates (difficulty 6-7). Keys are "
+            "computed and checked in quant_hard_tpl.py at build time. Needs subject review.",
+            quant_hard_tpl.build().items),
+        ROOT / "content/gmat/items/data-insights-hard-2.json": (
+            "GM-DIH2", "Second batch of hard GMAT Data Insights drafts: hand-written data sufficiency checked by "
+            "enumeration, table, graph, two-part and multi-source answers computed from the data.",
+            di_hard2.build().items),
+        ROOT / "content/gmat/items/verbal-written-4.json": (
+            "GM-VW4", "Fourth batch of hand-written GMAT Verbal drafts: easy and hard critical reasoning and reading. "
+            "Author keys: each needs an independent blind solve and review.",
+            verbal_gmat4.build().items),
+    }
+
+
+AUDIT = json.loads((Path(__file__).resolve().parent / "audit_bands.json").read_text())
+
+
+def apply_audit_bands(items: list[dict]) -> list[dict]:
+    """One band lower where the 2026-11-11 blind solve found an item easier than tagged
+    (scripts/review/audit_bands.py). difficulty_basis stays "author"."""
+    for it in items:
+        band = AUDIT["bands"].get(it["question_id"])
+        if band is not None and band != it["difficulty_initial"]:
+            vr = it.setdefault("validation_results", {})
+            vr["difficulty_before_audit"] = it["difficulty_initial"]
+            vr["difficulty_review"] = AUDIT["method"]
+            it["difficulty_initial"] = band
+    return items
+
+
+def main(argv: list[str]) -> int:
+    check = "--check" in argv
+    bad = 0
+    for path, (batch, note, items) in outputs().items():
+        apply_audit_bands(items)
+        if check:
+            import json
+            want = json.dumps({"batch": batch, "status": "draft_ai_assisted", "note": note,
+                               "items": items}, indent=1, ensure_ascii=False) + "\n"
+            if not path.exists() or path.read_text() != want:
+                print(f"stale: {path.relative_to(ROOT)}")  # noqa: T201
+                bad = 1
+        else:
+            write_batch(path, batch, note, items)
+            print(f"{path.relative_to(ROOT)}: {len(items)} items")  # noqa: T201
+    return bad
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

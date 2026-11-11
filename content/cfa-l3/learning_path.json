@@ -1,0 +1,280 @@
+{
+ "path_version": "cfa-path-v1",
+ "exam": "cfa-l3",
+ "note": "Learn teaches in this order: per topic, units in teaching order, then a unit check (a mixed practice set). Every skill appears in exactly one unit. Checked by backend/tests/test_cfa_structure.py.",
+ "study_order": [
+  "ETH",
+  "AA",
+  "PC",
+  "PM",
+  "DRM",
+  "PMP",
+  "PMK",
+  "PWP"
+ ],
+ "study_order_note": "Asset allocation first, as the other core topics build on it. Then portfolio construction, performance and derivative strategies. Study only your chosen pathway. Constructed-response practice starts in week one: write answers, do not just read.",
+ "pathways_choose_one": true,
+ "subjects": [
+  {
+   "id": "ETH",
+   "name": "Ethical and Professional Standards",
+   "goal": "10 modules in 3 units.",
+   "weight": "10-15%",
+   "units": [
+    {
+     "id": "CFA3-ETH-U1",
+     "title": "Code and Standards I to III",
+     "summary": "The Code and the first three Standards, applied.",
+     "basics": [],
+     "skills": [
+      "CFA3-ETH-01",
+      "CFA3-ETH-02",
+      "CFA3-ETH-03",
+      "CFA3-ETH-04"
+     ]
+    },
+    {
+     "id": "CFA3-ETH-U2",
+     "title": "Standards IV to VII",
+     "summary": "Employer duties, analysis, conflicts and responsibilities.",
+     "basics": [],
+     "skills": [
+      "CFA3-ETH-05",
+      "CFA3-ETH-06",
+      "CFA3-ETH-07",
+      "CFA3-ETH-08"
+     ]
+    },
+    {
+     "id": "CFA3-ETH-U3",
+     "title": "Cases and the manager code",
+     "summary": "Written ethics cases and the asset manager code of conduct.",
+     "basics": [],
+     "skills": [
+      "CFA3-ETH-09",
+      "CFA3-ETH-10"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "AA",
+   "name": "Asset Allocation",
+   "goal": "5 modules in 2 units.",
+   "weight": "15-20%",
+   "units": [
+    {
+     "id": "CFA3-AA-U1",
+     "title": "Capital market expectations",
+     "summary": "A framework for forecasting, and forecasting returns.",
+     "basics": [],
+     "skills": [
+      "CFA3-AA-01",
+      "CFA3-AA-02"
+     ]
+    },
+    {
+     "id": "CFA3-AA-U2",
+     "title": "Asset allocation",
+     "summary": "Overview, principles, and allocating under real-world constraints.",
+     "basics": [],
+     "skills": [
+      "CFA3-AA-03",
+      "CFA3-AA-04",
+      "CFA3-AA-05"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PC",
+   "name": "Portfolio Construction",
+   "goal": "7 modules in 2 units.",
+   "weight": "15-20%",
+   "units": [
+    {
+     "id": "CFA3-PC-U1",
+     "title": "Asset class portfolios",
+     "summary": "Equity, fixed-income and alternatives portfolios.",
+     "basics": [],
+     "skills": [
+      "CFA3-PC-01",
+      "CFA3-PC-02",
+      "CFA3-PC-03"
+     ]
+    },
+    {
+     "id": "CFA3-PC-U2",
+     "title": "Investors and trading",
+     "summary": "Private wealth overview, institutions, trading costs and a sovereign wealth fund case.",
+     "basics": [],
+     "skills": [
+      "CFA3-PC-04",
+      "CFA3-PC-05",
+      "CFA3-PC-06",
+      "CFA3-PC-07"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PM",
+   "name": "Performance Measurement",
+   "goal": "3 modules in 1 units.",
+   "weight": "5-10%",
+   "units": [
+    {
+     "id": "CFA3-PM-U1",
+     "title": "Performance and managers",
+     "summary": "Evaluate performance, select managers, and the global performance standards.",
+     "basics": [],
+     "skills": [
+      "CFA3-PM-01",
+      "CFA3-PM-02",
+      "CFA3-PM-03"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DRM",
+   "name": "Derivatives and Risk Management",
+   "goal": "3 modules in 1 units.",
+   "weight": "10-15%",
+   "units": [
+    {
+     "id": "CFA3-DRM-U1",
+     "title": "Derivative strategies",
+     "summary": "Options, swaps, forwards and futures, and currency management.",
+     "basics": [],
+     "skills": [
+      "CFA3-DRM-01",
+      "CFA3-DRM-02",
+      "CFA3-DRM-03"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PMP",
+   "name": "Portfolio Management pathway",
+   "goal": "8 modules in 3 units.",
+   "weight": null,
+   "units": [
+    {
+     "id": "CFA3-PMP-U1",
+     "title": "Equity strategies",
+     "summary": "Index-based and active equity strategies, and how to build the portfolio.",
+     "basics": [],
+     "skills": [
+      "CFA3-PMP-01",
+      "CFA3-PMP-02",
+      "CFA3-PMP-03"
+     ]
+    },
+    {
+     "id": "CFA3-PMP-U2",
+     "title": "Fixed-income strategies",
+     "summary": "Liability-driven, yield curve and credit strategies.",
+     "basics": [],
+     "skills": [
+      "CFA3-PMP-04",
+      "CFA3-PMP-05",
+      "CFA3-PMP-06"
+     ]
+    },
+    {
+     "id": "CFA3-PMP-U3",
+     "title": "Trading and institutions",
+     "summary": "Trade strategy and execution, and an endowment case.",
+     "basics": [],
+     "skills": [
+      "CFA3-PMP-07",
+      "CFA3-PMP-08"
+     ]
+    }
+   ],
+   "pathway": true
+  },
+  {
+   "id": "PMK",
+   "name": "Private Markets pathway",
+   "goal": "7 modules in 3 units.",
+   "weight": null,
+   "units": [
+    {
+     "id": "CFA3-PMK-U1",
+     "title": "Private structures and process",
+     "summary": "How private investments are structured, and how GPs and investors see the process.",
+     "basics": [],
+     "skills": [
+      "CFA3-PMK-01",
+      "CFA3-PMK-02"
+     ]
+    },
+    {
+     "id": "CFA3-PMK-U2",
+     "title": "Private equity, debt and special situations",
+     "summary": "How each earns and how each fails.",
+     "basics": [],
+     "skills": [
+      "CFA3-PMK-03",
+      "CFA3-PMK-04",
+      "CFA3-PMK-05"
+     ]
+    },
+    {
+     "id": "CFA3-PMK-U3",
+     "title": "Real estate and infrastructure",
+     "summary": "Private real assets.",
+     "basics": [],
+     "skills": [
+      "CFA3-PMK-06",
+      "CFA3-PMK-07"
+     ]
+    }
+   ],
+   "pathway": true
+  },
+  {
+   "id": "PWP",
+   "name": "Private Wealth pathway",
+   "goal": "7 modules in 3 units.",
+   "weight": null,
+   "units": [
+    {
+     "id": "CFA3-PWP-U1",
+     "title": "The industry and its clients",
+     "summary": "How private wealth firms work and how to work with wealthy clients.",
+     "basics": [],
+     "skills": [
+      "CFA3-PWP-01",
+      "CFA3-PWP-02"
+     ]
+    },
+    {
+     "id": "CFA3-PWP-U2",
+     "title": "Planning and preserving wealth",
+     "summary": "Wealth and investment planning, and protecting what was built.",
+     "basics": [],
+     "skills": [
+      "CFA3-PWP-03",
+      "CFA3-PWP-04",
+      "CFA3-PWP-05"
+     ]
+    },
+    {
+     "id": "CFA3-PWP-U3",
+     "title": "Advising and transferring wealth",
+     "summary": "Advice and passing wealth on.",
+     "basics": [],
+     "skills": [
+      "CFA3-PWP-06",
+      "CFA3-PWP-07"
+     ]
+    }
+   ],
+   "pathway": true
+  }
+ ]
+}

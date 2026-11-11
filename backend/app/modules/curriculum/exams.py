@@ -15,6 +15,7 @@ from pathlib import Path
 CONTENT = Path(__file__).resolve().parents[4] / "content"
 REGISTRY = CONTENT / "exams.json"
 DEFAULT_EXAM = "sat"
+STAGES = ("university-entry", "graduate-entry", "profession", "skill-certs")
 
 
 @dataclass(frozen=True)
@@ -25,6 +26,8 @@ class Exam:
     status: str  # "live" (can be enrolled in) or "planned"
     listed: bool  # named on the public site
     content_dir: str
+    stage: str = ""  # where it sits in the catalogue: see STAGES
+    subject: str = ""  # which subject shelf
 
 
 class UnknownExam(ValueError):
@@ -35,7 +38,7 @@ class UnknownExam(ValueError):
 def all_exams() -> tuple[Exam, ...]:
     raw = json.loads(REGISTRY.read_text(encoding="utf-8"))["exams"]
     return tuple(Exam(e["id"], e["name"], e["short"], e["status"], bool(e["listed"]),
-                      e["content_dir"]) for e in raw)
+                      e["content_dir"], e.get("stage", ""), e.get("subject", "")) for e in raw)
 
 
 def get(exam_id: str) -> Exam:

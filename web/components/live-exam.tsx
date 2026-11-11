@@ -1,10 +1,10 @@
 "use client";
 
+import { sectionName } from "@/lib/sections";
 import { useEffect, useState } from "react";
 import { ApiError, get, post, type CurrentExam, type ExamState } from "@/lib/api";
 import { Button, Card, ErrorNote } from "@/components/ui";
 
-const SECTION = { reading_writing: "Reading and Writing", math: "Math" } as const;
 
 /** A mock the student left part-way: resume it or end it. Renders nothing when none is running. */
 export function LiveExam({ studentId }: { studentId: string }) {
@@ -34,7 +34,7 @@ export function LiveExam({ studentId }: { studentId: string }) {
   const ends = exam.module?.deadline_at ?? exam.break_deadline_at;
   const offset = new Date(exam.server_now).getTime() - Date.now();
   const mins = ends ? Math.max(0, Math.ceil((new Date(ends).getTime() - (Date.now() + offset)) / 60000)) : null;
-  const where = exam.module ? `${SECTION[exam.module.section]}, Module ${exam.module.module_no}` : "On the break";
+  const where = exam.module ? `${sectionName(exam.module.section)}${exam.module.module_no > 1 ? `, Module ${exam.module.module_no}` : ""}` : "On the break";
   return (
     <Card className="flex flex-col gap-3 border-2 border-primary">
       <h2 className="font-display text-2xl leading-[0.95]">

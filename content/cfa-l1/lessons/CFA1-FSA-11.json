@@ -1,0 +1,62 @@
+{
+ "lesson_id": "LESSON-CFA1-FSA-11",
+ "version": 1,
+ "status": "draft",
+ "skill_id": "CFA1-FSA-11",
+ "title": "Ratio and common-size techniques",
+ "summary": "Financial Statement Analysis: Ratio and common-size techniques.",
+ "minutes": 10,
+ "provenance": "original_ai_assisted",
+ "author": "Claude (AI-assisted outline)",
+ "copyright_declaration": "Original text written for Examutor. No CFA Institute or prep-provider text.",
+ "blocks": [
+  {
+   "type": "text",
+   "title": "Where this fits",
+   "body": "This lesson is about \"Ratio and common-size techniques\" in Financial Statement Analysis, which carries 11-14% of CFA Level I."
+  },
+  {
+   "type": "key_points",
+   "title": "Formulas to know",
+   "items": [
+    "Profit margin: margin = profit / revenue",
+    "DuPont ROE: ROE = net margin x asset turnover x leverage",
+    "Current ratio: current assets / current liabilities",
+    "Quick ratio: (cash + marketable securities + receivables) / current liabilities",
+    "Interest coverage: EBIT / interest expense",
+    "Debt-to-equity: total debt / total equity"
+   ]
+  },
+  {
+   "type": "worked_example",
+   "title": "Worked example: dupont roe",
+   "problem": "A company reports net income of $45m, sales of $550m, total assets of $450m and shareholders' equity of $180m. What is its return on equity?",
+   "steps": [
+    "ROE = net margin x asset turnover x financial leverage = net income / equity.",
+    "Computed in code and checked a second way: 25.00%."
+   ],
+   "answer": "25.00%"
+  },
+  {
+   "type": "worked_example",
+   "title": "Worked example: interest coverage",
+   "problem": "A firm has operating profit (EBIT) of $310m, interest expense of $70m and a tax rate of 30%. What is its interest coverage ratio?",
+   "steps": [
+    "Interest coverage = EBIT / interest expense.",
+    "Tax is irrelevant to the ratio.",
+    "Computed in code and checked a second way: 4.43."
+   ],
+   "answer": "4.43"
+  },
+  {
+   "type": "text",
+   "title": "Status",
+   "body": "Outline only. The full explanation, more worked examples and a unit check are still being written, and every lesson is reviewed before students see it."
+  },
+  {
+   "type": "checkpoint",
+   "title": "Try one yourself",
+   "prompt": "Here is a practice question on this skill."
+  }
+ ]
+}

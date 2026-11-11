@@ -119,6 +119,14 @@ class EnrolIn(BaseModel):
     exam: str = Field(max_length=16)
 
 
+class ExamDateIn(BaseModel):
+    exam_date: date | None = None
+
+
+class OutcomeIn(BaseModel):
+    outcome: Literal["passed", "not_passed", "declined"]
+
+
 class ConsentIn(BaseModel):
     granted: bool
 
@@ -400,6 +408,34 @@ def enrol(student_id: UUID, body: EnrolIn, who: Me, identity: Identity) -> dict[
         return {"exams": identity.enrol(who.user, student_id, body.exam)}
     except InvalidInput as exc:
         raise _bad(exc) from exc
+
+
+@router.put("/students/{student_id}/enrolments/{exam}/date")
+def set_exam_date(student_id: UUID, exam: str, body: ExamDateIn, who: Me,
+                  identity: Identity) -> dict[str, Any]:
+    """The day the learner sits the real exam (optional). Only times a feedback email."""
+    _owned(identity, who, student_id)
+    try:
+        identity.set_exam_date(who.user, student_id, exam, body.exam_date)
+    except NotFound as exc:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Not found.") from exc
+    except InvalidInput as exc:
+        raise _bad(exc) from exc
+    return {"exam": exam, "exam_date": body.exam_date}
+
+
+@router.put("/students/{student_id}/enrolments/{exam}/outcome")
+def report_outcome(student_id: UUID, exam: str, body: OutcomeIn, who: Me,
+                   identity: Identity) -> dict[str, Any]:
+    """How the real exam went. PUT because repeating the same answer changes nothing."""
+    _owned(identity, who, student_id)
+    try:
+        row = identity.report_outcome(who.user, student_id, exam, body.outcome)
+    except NotFound as exc:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Not found.") from exc
+    except InvalidInput as exc:
+        raise _bad(exc) from exc
+    return {"exam": exam, "outcome": row.outcome}
 
 
 @router.get("/students/{student_id}/export")

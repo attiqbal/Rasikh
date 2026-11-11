@@ -81,6 +81,7 @@ class PracticeService:
         pset = PracticeSet(student_profile_id=profile.id, selection={
             "section": selection.section, "domain": selection.domain,
             "skill_id": selection.skill_id, "count": count,
+            **({"exam": selection.exam} if selection.exam != "sat" else {}),
             **({"difficulty": [selection.difficulty_min, selection.difficulty_max]}
                if selection.difficulty_min or selection.difficulty_max else {}),
             **({"exercise_id": exercise_id} if exercise_id else {}),
@@ -194,15 +195,11 @@ class PracticeService:
             return self._result(item, qv)
         if pset.status == "finished":
             raise AlreadyAnswered
-        if qv.answer_type == "multiple_choice":
-            correct = marking.mark_multiple_choice(answer, qb.answer_key(qv))
-            if answer not in marking.LETTERS:
-                raise BadAnswer("Choose A, B, C or D.")
-        else:
-            if marking.parse_student_produced(answer) is None:
-                raise BadAnswer("Use digits with at most one . or /, up to 5 characters "
-                                "(6 with a minus sign).")
-            correct = marking.mark_student_produced(answer, qb.accepted_answers(qv))
+        options, parts = qb.answer_shape(qv)
+        if problem := marking.entry_problem(qv.answer_type, answer, options, parts):
+            raise BadAnswer(problem)
+        correct = marking.mark_typed(qv.answer_type, answer, qb.answer_key(qv),
+                                     qb.accepted_answers(qv))
         item.answer, item.is_correct = answer, correct
         item.answered_at = datetime.now(UTC)
         item.time_ms = min(max(time_ms or 0, 0), MAX_TIME_MS) if time_ms is not None else None

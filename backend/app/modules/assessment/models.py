@@ -37,6 +37,8 @@ class ExamForm(Base):
 
     id: Mapped[uuid.UUID] = uuid_pk()
     key: Mapped[str] = mapped_column(String(40), unique=True)
+    exam_code: Mapped[str] = mapped_column(String(16), default="sat", server_default="sat",
+                                           index=True)
     spec_version: Mapped[str] = mapped_column(String(24))  # test_structure.json spec_version
     status: Mapped[str] = mapped_column(String(10), default="draft", server_default="draft")
     fully_reviewed: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
@@ -47,7 +49,9 @@ class FormModule(Base):
     __tablename__ = "assessment_form_modules"
     __table_args__ = (
         UniqueConstraint("form_id", "section", "module_no", "variant"),
-        CheckConstraint("section in ('reading_writing','math')", name="section"),
+        CheckConstraint(
+            "section in ('reading_writing','math','verbal_reasoning',"
+            "'quantitative_reasoning','data_insights','session_1','session_2')", name="section"),
         CheckConstraint("module_no in (1,2)", name="module_no"),
         CheckConstraint("variant in ('standard','easier','harder')", name="variant"),
     )
@@ -56,7 +60,7 @@ class FormModule(Base):
     form_id: Mapped[uuid.UUID] = mapped_column(
         Uuid, ForeignKey("assessment_forms.id", ondelete="CASCADE"), index=True
     )
-    section: Mapped[str] = mapped_column(String(16))
+    section: Mapped[str] = mapped_column(String(24))
     module_no: Mapped[int] = mapped_column(SmallInteger)
     variant: Mapped[str] = mapped_column(String(10))
     allowed_seconds: Mapped[int] = mapped_column(Integer)
@@ -87,7 +91,7 @@ class FormRouting(Base):
     form_id: Mapped[uuid.UUID] = mapped_column(
         Uuid, ForeignKey("assessment_forms.id", ondelete="CASCADE"), index=True
     )
-    section: Mapped[str] = mapped_column(String(16))
+    section: Mapped[str] = mapped_column(String(24))
     routing_policy_version: Mapped[str] = mapped_column(String(32))
     cut_raw: Mapped[int] = mapped_column(SmallInteger)
     inputs: Mapped[dict[str, Any]] = mapped_column(JSONB)
@@ -110,6 +114,7 @@ class ExamAttempt(Base):
         Uuid, ForeignKey("identity_student_profiles.id", ondelete="CASCADE"), index=True
     )
     form_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey("assessment_forms.id"))
+    exam_code: Mapped[str] = mapped_column(String(16), default="sat", server_default="sat")
     mode: Mapped[str] = mapped_column(String(8))
     status: Mapped[str] = mapped_column(String(12), default="created", server_default="created")
     break_deadline_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
@@ -120,6 +125,8 @@ class ExamAttempt(Base):
     counts_in_reports: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")
     created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
     submitted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # GMAT: {"order": [sections], "break_used": bool}. None for exams with a fixed flow.
+    flow: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
 
 
 class ModuleAttempt(Base):
@@ -139,7 +146,7 @@ class ModuleAttempt(Base):
     form_module_id: Mapped[uuid.UUID] = mapped_column(
         Uuid, ForeignKey("assessment_form_modules.id")
     )
-    section: Mapped[str] = mapped_column(String(16))
+    section: Mapped[str] = mapped_column(String(24))
     module_no: Mapped[int] = mapped_column(SmallInteger)
     started_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
     deadline_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
@@ -262,7 +269,7 @@ class ExamHelpRequest(Base):
     exam_attempt_id: Mapped[uuid.UUID] = mapped_column(
         Uuid, ForeignKey("assessment_exam_attempts.id", ondelete="CASCADE"), index=True
     )
-    section: Mapped[str | None] = mapped_column(String(16))  # null during the break
+    section: Mapped[str | None] = mapped_column(String(24))  # null during the break
     module_no: Mapped[int | None] = mapped_column(SmallInteger)
     seconds_left: Mapped[int | None] = mapped_column(Integer)
     topic: Mapped[str] = mapped_column(String(12))

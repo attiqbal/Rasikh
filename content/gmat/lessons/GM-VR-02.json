@@ -1,0 +1,61 @@
+{
+  "lesson_id": "LESSON-GM-VR-02",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "GM-VR-02",
+  "title": "Inference and detail: stay inside the text",
+  "summary": "Find the lines that answer a detail question, and for an inference choose the answer the passage forces, not one it merely allows.",
+  "minutes": 9,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAT material.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Detail versus inference",
+      "body": "A detail question ('according to the passage') asks what the passage says. Find the line and match it; the right answer often rewords it.\n\nAn inference question ('suggests', 'implies', 'can be inferred') asks what must follow from what is said. On the GMAT an inference is a small step, not a leap. The right answer is something you could defend by pointing at specific lines."
+    },
+    {
+      "type": "text",
+      "title": "Test each answer",
+      "body": "Ask of each option: which line proves this? If you cannot point to one, or you need an extra assumption, cross it out. Hedged words in the passage (may, some, suggests, on average) limit how strong the right answer can be."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: an inference",
+      "problem": "A survey of small bakeries in the Norland region found that those which switched to a sourdough-only menu reported higher profit margins over the following two years than those that did not. The survey's authors caution against reading too much into this. The bakeries that switched were, on average, already among the more profitable ones before the change, and most of them were in town centres, where commercial rents fell during the period.\n\nThe passage most strongly suggests which of the following? (A) Sourdough-only menus reduce a bakery's costs. (B) The higher margins of the bakeries that switched may not have been caused by the menu change. (C) Bakeries in town centres are more profitable than those elsewhere. (D) Most Norland bakeries switched to sourdough-only menus. (E) Falling rents were the only cause of the higher margins.",
+      "steps": [
+        "Find what the authors 'caution': the switchers were already more profitable, and many benefited from falling rents. That points to other explanations.",
+        "(B) follows: other factors could explain the margins, so the menu change may not be the cause. Note the hedge 'may'.",
+        "(A) overreaches: costs are never mentioned. (C) compares town centres with elsewhere, which the passage does not do. (D) is not stated. (E) is too strong: 'only' cause is not supported."
+      ],
+      "answer": "(B)"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a practice passage. For each option, point to the line that supports it."
+    },
+    {
+      "type": "text",
+      "title": "Common traps",
+      "body": "Overreach beyond the text: an option that would be a reasonable guess in real life but needs a fact the passage does not give.\n\nRestating without inference: in an 'implies' question, an option that only repeats a line, especially about a minor detail, rarely answers what was asked. Check that it addresses the question's focus.\n\nIgnoring hedges: 'on average' and 'most' do not mean 'all'."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Detail: find the line and match it.",
+        "Inference: a small step that must follow from specific lines.",
+        "If you cannot point to support, eliminate the option.",
+        "Match the strength of the passage's language: may, some, most.",
+        "Extreme words in options (only, always, never) are usually wrong."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

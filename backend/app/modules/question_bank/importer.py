@@ -43,14 +43,16 @@ def hash_of(content: dict[str, Any]) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
-def import_items(session: Session, items: list[dict[str, Any]]) -> dict[str, int]:
+def import_items(session: Session, items: list[dict[str, Any]],
+                 exam: str = exams.DEFAULT_EXAM) -> dict[str, int]:
     stats = {"new": 0, "updated": 0, "unchanged": 0}
     for item in items:
         qid, version = item["question_id"], int(item["version"])
         session.execute(
             insert(Question)
             .values(
-                id=qid, section=item["section"], domain=item["domain"], skill_id=item["skill_id"]
+                id=qid, exam_code=exam, section=item["section"], domain=item["domain"],
+                skill_id=item["skill_id"]
             )
             .on_conflict_do_nothing(index_elements=[Question.id])
         )
@@ -93,9 +95,14 @@ def load_dir(items_dir: Path) -> list[dict[str, Any]]:
 
 
 def main(argv: list[str]) -> None:
-    items = load_dir(Path(argv[1]) if len(argv) > 1 else DEFAULT_DIR)
+    """Usage: importer.py [exam_id | items_dir]. An exam id (sat, gre, gmat) loads its folder."""
+    arg = argv[1] if len(argv) > 1 else exams.DEFAULT_EXAM
+    try:
+        exam, items_dir = exams.get(arg).id, exams.content_dir(arg) / "items"
+    except exams.UnknownExam:
+        exam, items_dir = exams.DEFAULT_EXAM, Path(arg)
     with session_scope(make_engine()) as session:
-        print(import_items(session, items))  # noqa: T201
+        print(import_items(session, load_dir(items_dir), exam))  # noqa: T201
 
 
 if __name__ == "__main__":

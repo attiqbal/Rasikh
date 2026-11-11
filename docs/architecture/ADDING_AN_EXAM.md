@@ -49,3 +49,14 @@ abstraction nobody uses yet. Each is a small, mechanical change.
 
 `backend/tests/test_account_types.py::test_exam_registry_points_at_existing_content` fails if a
 live exam is missing its content folders.
+
+
+## Status after the GRE and GMAT work (2026-11-10)
+
+Done on the way to the second exam: `exam_code` on questions, forms and attempts (migrations 0016 and
+0017); per-exam importer, skill catalogue, lesson list, practice sets and mock forms; typed marking
+for every GRE and GMAT answer type; a mock runner that follows each exam's section order and break
+rule; deterministic GMAT flow rules; `buildExamOutline(exam)` in the web catalogue builder (checked
+by tests, not in the bundle while an exam is unlisted). Still SAT-only: traps, videos, study plans,
+the learning path, flashcards deck source, the web course page, GMAT section runner and GMAT scoring.
+Full list and order: `docs/product/GRE_GMAT.md`.

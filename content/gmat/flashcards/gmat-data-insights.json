@@ -1,0 +1,99 @@
+{
+ "id": "gmat-data-insights",
+ "exam": "gmat",
+ "kind": "strategy",
+ "title": "Data Insights moves",
+ "blurb": "Tables, graphs, two-part and multi-source questions: what to read first and what to ignore.",
+ "skills": [
+  "GM-DI-02"
+ ],
+ "version": 1,
+ "status": "draft",
+ "source": "original",
+ "review": {
+  "reviewed_by": null,
+  "reviewed_at": null
+ },
+ "cards": [
+  {
+   "id": "GM-DI-001",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-DI-02",
+   "front": "Table analysis: sort first",
+   "back": "Sort the table by the column the statement is about before you count or compare."
+  },
+  {
+   "id": "GM-DI-002",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-DI-02",
+   "front": "Yes/no statements in table analysis",
+   "back": "Each statement is judged separately. All of them must be right for the question to count."
+  },
+  {
+   "id": "GM-DI-003",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-DI-03",
+   "front": "Graphics interpretation: read the axes",
+   "back": "Check the units, the scale and where each axis starts before reading a value."
+  },
+  {
+   "id": "GM-DI-004",
+   "v": 1,
+   "level": "hard",
+   "skill": "GM-DI-03",
+   "front": "Reading a log or broken axis",
+   "back": "Equal steps may mean multiplying, not adding. A broken axis exaggerates differences."
+  },
+  {
+   "id": "GM-DI-005",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-DI-04",
+   "front": "Two-part analysis",
+   "back": "Both parts must be right. The same choice can answer both columns."
+  },
+  {
+   "id": "GM-DI-006",
+   "v": 1,
+   "level": "hard",
+   "skill": "GM-DI-04",
+   "front": "Two-part analysis: use the relationship",
+   "back": "Write the equation that links the two parts, then test pairs of choices against it."
+  },
+  {
+   "id": "GM-DI-007",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-DI-05",
+   "front": "Multi-source reasoning: skim the tabs",
+   "back": "Note what each tab holds before reading the question, then go only to the tab you need."
+  },
+  {
+   "id": "GM-DI-008",
+   "v": 1,
+   "level": "hard",
+   "skill": "GM-DI-05",
+   "front": "Multi-source reasoning: conflicting sources",
+   "back": "The question may ask which statements are consistent with all sources. Check each tab, not just one."
+  },
+  {
+   "id": "GM-DI-009",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-DI-01",
+   "front": "Data sufficiency inside Data Insights",
+   "back": "The same five answers (A to E). The calculator is allowed in Data Insights."
+  },
+  {
+   "id": "GM-DI-010",
+   "v": 1,
+   "level": "medium",
+   "skill": "GM-DI-03",
+   "front": "Percent of total versus percent change",
+   "back": "A pie or stacked bar shows shares of a total. A change needs two time points."
+  }
+ ]
+}

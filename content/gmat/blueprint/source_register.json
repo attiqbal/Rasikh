@@ -1,0 +1,26 @@
+{
+  "rule": "A source is usable only when its licence text, publisher and provenance are recorded here and permit commercial reuse.",
+  "sources": [
+    {
+      "id": "gmac-official",
+      "source": "GMAC mba.com GMAT pages",
+      "url": "https://www.mba.com/exams/gmat-exam/about/exam-structure",
+      "status": "reference_only",
+      "detail": "Test design facts paraphrased. No GMAC question text stored. No GMAC logos or endorsement claims."
+    },
+    {
+      "id": "gmac-official-guide",
+      "source": "GMAT Official Guide and GMAT Official Practice Exams",
+      "url": "https://www.mba.com/exam-prep",
+      "status": "prohibited",
+      "detail": "Copyrighted GMAC questions. Never copy, closely paraphrase or store."
+    },
+    {
+      "id": "forum-question-sets",
+      "source": "GMAT Club and other community question sets",
+      "url": "https://gmatclub.com/",
+      "status": "prohibited",
+      "detail": "Mostly reproduced or recalled official questions. Not used."
+    }
+  ]
+}

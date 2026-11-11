@@ -1,0 +1,172 @@
+{
+  "blueprint_version": "gre-forms-v1",
+  "status": "draft",
+  "exam": "gre",
+  "note": "Examutor's own targets for assembling GRE-style practice forms from original items. Not an ETS specification. Band mix mirrors MIX in backend/app/modules/assessment/forms.py; formats and domains are targets the engine does not enforce yet.",
+  "bands": {
+    "easy": [
+      1,
+      3
+    ],
+    "medium": [
+      4,
+      5
+    ],
+    "hard": [
+      6,
+      7
+    ]
+  },
+  "sections": [
+    {
+      "section": "analytical_writing",
+      "tasks": 1,
+      "minutes": 30,
+      "pool": "content/gre/writing/issue_prompts.json"
+    },
+    {
+      "section": "verbal_reasoning",
+      "parts": [
+        {
+          "part": 1,
+          "variant": "standard",
+          "questions": 12,
+          "minutes": 18,
+          "band_mix": {
+            "easy": 0.3,
+            "medium": 0.4,
+            "hard": 0.3
+          }
+        },
+        {
+          "part": 2,
+          "variant": "easier",
+          "questions": 15,
+          "minutes": 23,
+          "band_mix": {
+            "easy": 0.55,
+            "medium": 0.45,
+            "hard": 0.0
+          }
+        },
+        {
+          "part": 2,
+          "variant": "harder",
+          "questions": 15,
+          "minutes": 23,
+          "band_mix": {
+            "easy": 0.0,
+            "medium": 0.45,
+            "hard": 0.55
+          }
+        }
+      ],
+      "format_targets_per_part": {
+        "text_completion_one_blank": [
+          1,
+          3
+        ],
+        "text_completion_multi_blank": [
+          1,
+          3
+        ],
+        "sentence_equivalence": [
+          2,
+          4
+        ],
+        "reading_comprehension": [
+          5,
+          8
+        ],
+        "argument_evaluation": [
+          1,
+          2
+        ]
+      },
+      "domain_share": {
+        "Text Completion and Sentence Equivalence": 0.5,
+        "Reading Comprehension": 0.5
+      },
+      "rules": [
+        "Reading questions on one passage appear together.",
+        "At most one item per near-clone signature per form."
+      ]
+    },
+    {
+      "section": "quantitative_reasoning",
+      "parts": [
+        {
+          "part": 1,
+          "variant": "standard",
+          "questions": 12,
+          "minutes": 21,
+          "band_mix": {
+            "easy": 0.3,
+            "medium": 0.4,
+            "hard": 0.3
+          }
+        },
+        {
+          "part": 2,
+          "variant": "easier",
+          "questions": 15,
+          "minutes": 26,
+          "band_mix": {
+            "easy": 0.55,
+            "medium": 0.45,
+            "hard": 0.0
+          }
+        },
+        {
+          "part": 2,
+          "variant": "harder",
+          "questions": 15,
+          "minutes": 26,
+          "band_mix": {
+            "easy": 0.0,
+            "medium": 0.45,
+            "hard": 0.55
+          }
+        }
+      ],
+      "format_targets_per_part": {
+        "quantitative_comparison": [
+          3,
+          5
+        ],
+        "multiple_choice": [
+          5,
+          8
+        ],
+        "multi_select": [
+          1,
+          2
+        ],
+        "numeric_entry": [
+          1,
+          3
+        ]
+      },
+      "domain_share": {
+        "Arithmetic": 0.3,
+        "Algebra": 0.3,
+        "Geometry": 0.15,
+        "Data analysis": 0.25
+      },
+      "calculator": "on-screen basic calculator allowed in the whole section",
+      "rules": [
+        "At most one item per near-clone signature per form.",
+        "Data interpretation items may share one table or chart."
+      ]
+    }
+  ],
+  "pool_needs": {
+    "per_form_per_section": {
+      "easy": 12,
+      "medium": 19,
+      "hard": 11
+    },
+    "target_forms_without_reuse": 4,
+    "how_counted": "Part 1 plus both part-2 variants, so one form uses 42 items per section."
+  }
+}

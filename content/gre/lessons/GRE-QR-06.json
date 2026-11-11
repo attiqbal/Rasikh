@@ -1,0 +1,91 @@
+{
+  "lesson_id": "LESSON-GRE-QR-06",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "GRE-QR-06",
+  "title": "Statistics, counting and probability",
+  "summary": "Decide whether order matters, use the complement for \"at least one\", and weight averages by group size.",
+  "minutes": 12,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Statistics: mean, median and weighted averages",
+      "body": "Mean = sum ÷ count, so sum = mean × count. Many questions are easiest if you turn every mean into a sum first.\n\nMedian: sort the values first, then take the middle one (or the mean of the two middle ones for an even count). For 9, 2, 7, 4, 12, 5 the sorted list is 2, 4, 5, 7, 9, 12, so the median is (5 + 7) / 2 = 6.\n\nWhen two groups of different sizes are combined, the overall mean is pulled toward the bigger group. It is the simple average of the two means only when the groups are equal in size."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a weighted average",
+      "problem": "A class of 10 students averaged 80 on a quiz and a class of 30 students averaged 60. What is the average of all 40 students?",
+      "steps": [
+        "Turn the means into sums: 10 × 80 = 800 and 30 × 60 = 1,800.",
+        "Total = 2,600 over 40 students.",
+        "2,600 / 40 = 65.",
+        "70, the plain average of 80 and 60, ignores that the second class is three times bigger."
+      ],
+      "answer": "65"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "A practice question on this skill."
+    },
+    {
+      "type": "text",
+      "title": "Counting: does order matter?",
+      "body": "Ask one question: if I swap two of the chosen things, is it a different outcome? If yes (a president and a treasurer, a ranking, a code), order matters: use permutations, nPr = n! / (n - r)!. If no (a committee, a hand of cards, a set of toppings), use combinations, nCr = n! / (r! (n - r)!).\n\nFor several independent choices made one after another, multiply the number of options at each stage."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a committee",
+      "problem": "In how many ways can a committee of 3 be chosen from 7 people?",
+      "steps": [
+        "Swapping two members gives the same committee, so order does not matter.",
+        "7C3 = 7! / (3! × 4!) = (7 × 6 × 5) / (3 × 2 × 1).",
+        "= 210 / 6 = 35.",
+        "210 is the count if the three seats were different jobs (7P3): that is the trap."
+      ],
+      "answer": "35"
+    },
+    {
+      "type": "text",
+      "title": "Probability: favorable over total, and the complement",
+      "body": "P(event) = favorable outcomes ÷ equally likely total outcomes. For independent events, P(A and B) = P(A) × P(B).\n\nFor \"at least one\", work out the probability of none and subtract from 1. It is almost always shorter than adding up every case."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: at least one",
+      "problem": "A fair six-sided die is rolled twice. What is the probability of rolling at least one 6?",
+      "steps": [
+        "Find the complement: no 6 on either roll.",
+        "P(no 6 on one roll) = 5/6, so P(no 6 on both) = 5/6 × 5/6 = 25/36.",
+        "P(at least one 6) = 1 - 25/36 = 11/36.",
+        "Adding 1/6 + 1/6 = 12/36 counts the double six twice."
+      ],
+      "answer": "11/36"
+    },
+    {
+      "type": "text",
+      "title": "Traps",
+      "body": "Order counted when it should not be: committees, groups and selections use combinations. Ask the swap question every time.\n\nMedian taken from unsorted data: always sort first, and count how many values there are.\n\nForgetting equal-weight averages: the simple mean of two group means is correct only if the groups have equal size. Otherwise go through sums.\n\nAdding probabilities that overlap: P(A or B) = P(A) + P(B) - P(A and B)."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Sum = mean × count; combine groups by adding sums, not means.",
+        "Sort before taking a median.",
+        "Swap two chosen items: if the outcome changes, order matters (permutation); if not, combination.",
+        "\"At least one\" = 1 - P(none).",
+        "Independent events multiply; overlapping events need the overlap subtracted once."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on statistics, counting or probability."
+    }
+  ]
+}

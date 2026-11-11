@@ -1,0 +1,90 @@
+{
+  "lesson_id": "LESSON-GM-QR-04",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "GM-QR-04",
+  "title": "Word problems: translate, then solve",
+  "summary": "Name the unknown, write one equation per fact, and use totals for averages, mixtures and ages.",
+  "minutes": 11,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAT material.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "A translation routine",
+      "body": "1. Name the unknown in words and give it a letter: 'let s be the son's age now'.\n2. Turn each sentence of facts into one equation.\n3. Check the units match: minutes against minutes, litres against litres.\n4. Answer the question that was asked, which may not be the letter you solved for."
+    },
+    {
+      "type": "text",
+      "title": "Distance and speed",
+      "body": "Distance = speed × time. Two objects moving towards each other close the gap at the sum of their speeds; one chasing another closes it at the difference. Trains 360 km apart heading towards each other at 45 and 75 km/h meet after 360 ÷ 120 = 3 hours.\n\nAverage speed is total distance divided by total time. It is not the average of the speeds unless equal times are spent at each."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: average speed",
+      "problem": "A courier drives 120 km to a depot at 40 km/h and returns along the same road at 60 km/h. What is the average speed for the round trip?",
+      "steps": [
+        "Time out: 120 ÷ 40 = 3 hours. Time back: 120 ÷ 60 = 2 hours.",
+        "Total distance 240 km, total time 5 hours.",
+        "Average speed = 240 ÷ 5 = 48 km/h. Not 50: more time was spent at the slower speed."
+      ],
+      "answer": "48 km/h"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: mixture",
+      "problem": "A lab has 30 litres of a solution that is 20% acid. How many litres of pure acid must be added to make the solution 40% acid?",
+      "steps": [
+        "Track the acid only. Now: 20% of 30 = 6 litres of acid.",
+        "Add x litres of pure acid. Acid: 6 + x. Total: 30 + x.",
+        "6 + x = 0.4(30 + x) = 12 + 0.4x, so 0.6x = 6 and x = 10.",
+        "Check: 16 litres of acid in 40 litres is 40%."
+      ],
+      "answer": "10 litres"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a practice word problem. Write the equation before you calculate."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: ages",
+      "problem": "Ines is three times as old as her nephew. In 12 years she will be twice as old as he will be then. How old is Ines now?",
+      "steps": [
+        "Let n be the nephew's age now. Ines is 3n.",
+        "In 12 years: 3n + 12 = 2(n + 12). Both people age 12 years.",
+        "3n + 12 = 2n + 24, so n = 12.",
+        "The question asks for Ines: 3 × 12 = 36."
+      ],
+      "answer": "36"
+    },
+    {
+      "type": "text",
+      "title": "Interest in one line each",
+      "body": "Simple interest: principal × rate × years. 2,000 at 5% for 3 years earns 300.\nCompound interest: multiply by (1 + rate) once per period. 2,000 × 1.05^3 = 2,315.25, so it earns 315.25. Compound always earns at least as much as simple at the same rate."
+    },
+    {
+      "type": "text",
+      "title": "Common traps",
+      "body": "Average speed as the mean of the speeds: 50 is the tempting wrong answer above.\n\nWrong unit: a rate in km per hour with a time in minutes. Convert first.\n\nPart and whole: in mixtures, the 40% is of the new total, not the old one. In ages, only one person ageing in the future equation is a classic slip."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Name the unknown in words, then write one equation per fact.",
+        "Average speed = total distance ÷ total time.",
+        "In mixtures, track the pure ingredient and the new total.",
+        "In age problems, everyone ages by the same number of years.",
+        "Answer the question asked, not the variable you solved for."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

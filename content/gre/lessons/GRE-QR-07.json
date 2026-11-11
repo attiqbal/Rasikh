@@ -1,0 +1,91 @@
+{
+  "lesson_id": "LESSON-GRE-QR-07",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "GRE-QR-07",
+  "title": "Fractions, decimals, estimation and sequences",
+  "summary": "Compare fractions by cross-multiplying, simplify before you compute, keep full precision until the end, and use the arithmetic-sequence formulas.",
+  "minutes": 10,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Fractions: compare and combine without long division",
+      "body": "To compare a/b and c/d (positive), cross-multiply: compare a × d with c × b. The larger product sits with the larger fraction.\n\nTo add or subtract, use the least common denominator, which keeps the numbers small. To divide, multiply by the reciprocal. Cancel common factors before multiplying, not after."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: compare and subtract",
+      "problem": "Which is larger, 7/12 or 5/9, and by how much?",
+      "steps": [
+        "Cross-multiply: 7 × 9 = 63 and 5 × 12 = 60. 63 > 60, so 7/12 is larger.",
+        "The least common denominator of 12 and 9 is 36 (not 108).",
+        "7/12 = 21/36 and 5/9 = 20/36.",
+        "Difference: 1/36."
+      ],
+      "answer": "7/12 is larger by 1/36"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "A practice question on this skill."
+    },
+    {
+      "type": "text",
+      "title": "Decimals and estimation",
+      "body": "Shift decimal points in pairs: in a fraction, moving the decimal point the same number of places in the top and bottom does not change the value. 0.0042 / 0.21 becomes 42 / 2100 = 0.02.\n\nEstimate first to know roughly what the answer should be, then compute exactly. On the GRE the on-screen calculator is there, but a 30-second estimate catches a decimal slip that the calculator will not. Round only at the very end; rounding each step can push you to the wrong answer choice."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: rearrange before computing",
+      "problem": "Find (0.0042 × 3,980) / 0.21.",
+      "steps": [
+        "Group the two awkward decimals: (0.0042 / 0.21) × 3,980.",
+        "Shift decimals: 0.0042 / 0.21 = 42 / 2,100 = 1/50 = 0.02.",
+        "0.02 × 3,980 = 79.6.",
+        "Estimate check: 0.004 × 4,000 = 16, and 16 / 0.2 = 80. Close to 79.6, so the decimal place is right."
+      ],
+      "answer": "79.6"
+    },
+    {
+      "type": "text",
+      "title": "Arithmetic sequences",
+      "body": "When each term adds the same amount d, the nth term is a₁ + (n - 1)d. The sum of the first n terms is n × (first + last) / 2: the number of terms times the average of the first and last terms."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: term and sum",
+      "problem": "A sequence starts 7, 11, 15, 19, .... Find the 30th term and the sum of the first 30 terms.",
+      "steps": [
+        "The common difference is 4 and a₁ = 7.",
+        "30th term = 7 + (30 - 1) × 4 = 7 + 116 = 123. Using 30 × 4 instead of 29 × 4 is the classic off-by-one slip.",
+        "Sum = 30 × (7 + 123) / 2 = 30 × 65.",
+        "= 1,950."
+      ],
+      "answer": "123 and 1,950"
+    },
+    {
+      "type": "text",
+      "title": "Traps",
+      "body": "Common denominator slips: when you rewrite a fraction, multiply the top and the bottom by the same number. Check by simplifying back.\n\nDecimal place errors: estimate every decimal answer and compare its size with your exact result.\n\nRounding too early: keep fractions or full calculator values until the last step, then round once to the place the question asks for.\n\nOff by one in sequences: the nth term has n - 1 jumps of d."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Compare positive fractions by cross-multiplying.",
+        "Use the least common denominator and cancel before multiplying.",
+        "Shift decimal points by the same amount on top and bottom.",
+        "Estimate first; round only once, at the end.",
+        "Arithmetic sequence: aₙ = a₁ + (n - 1)d; sum = n × (first + last) / 2."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on fractions, decimals or sequences."
+    }
+  ]
+}

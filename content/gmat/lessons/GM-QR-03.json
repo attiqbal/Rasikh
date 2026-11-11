@@ -1,0 +1,88 @@
+{
+  "lesson_id": "LESSON-GM-QR-03",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "GM-QR-03",
+  "title": "Equations and inequalities: the shortest path",
+  "summary": "Combine equations to get what is asked, factor quadratics and keep both roots, and find ranges from the corner values.",
+  "minutes": 11,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAT material.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Solve for what is asked",
+      "body": "The question often wants an expression such as a + b or 2x - y, not each variable. Before solving, look at whether adding or subtracting the equations gives that expression directly. It is faster and avoids fractions."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: add the equations",
+      "problem": "If 2a + 3b = 17 and 3a + 2b = 13, what is a + b?",
+      "steps": [
+        "Adding the equations gives 5a + 5b = 30.",
+        "Divide by 5: a + b = 6.",
+        "You never needed a = 1 and b = 5, though they check: 2 + 15 = 17 and 3 + 10 = 13."
+      ],
+      "answer": "6"
+    },
+    {
+      "type": "text",
+      "title": "Quadratics: get zero on one side",
+      "body": "Move every term to one side, factor, and set each factor to zero. A quadratic usually has two roots, and the question may care about either or both.\n\nNever divide both sides by a variable that could be zero. From x^2 = 6x, dividing by x gives only x = 6 and loses x = 0. Instead write x^2 - 6x = 0, so x(x - 6) = 0, and x = 0 or x = 6."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: both roots count",
+      "problem": "What is the sum of all values of x for which x^2 - 5x = 14?",
+      "steps": [
+        "Move 14 across: x^2 - 5x - 14 = 0.",
+        "Find two numbers that multiply to -14 and add to -5: they are -7 and 2. So (x - 7)(x + 2) = 0.",
+        "x = 7 or x = -2. The sum is 7 + (-2) = 5."
+      ],
+      "answer": "5"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a practice question on equations. Look for a shortcut before you solve."
+    },
+    {
+      "type": "text",
+      "title": "Inequalities",
+      "body": "Treat an inequality like an equation, with one extra rule: multiplying or dividing by a negative number flips the sign. From -2x + 5 > 11 you get -2x > 6, and dividing by -2 gives x < -3.\n\nFor the range of a sum, difference or product of two variables, test the corner values: the ends of each range in every combination. The smallest and largest results are the ends of the new range."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: range of a difference",
+      "problem": "If -3 ≤ a ≤ 5 and 2 ≤ b ≤ 7, what is the range of possible values of a - b? And of ab?",
+      "steps": [
+        "a - b is smallest when a is smallest and b is largest: -3 - 7 = -10.",
+        "a - b is largest when a is largest and b is smallest: 5 - 2 = 3. So -10 ≤ a - b ≤ 3.",
+        "For ab test all four corners: (-3)(2) = -6, (-3)(7) = -21, (5)(2) = 10, (5)(7) = 35. So -21 ≤ ab ≤ 35."
+      ],
+      "answer": "-10 ≤ a - b ≤ 3 and -21 ≤ ab ≤ 35"
+    },
+    {
+      "type": "text",
+      "title": "Common traps",
+      "body": "Subtracting ranges end to end: (-3 - 2) to (5 - 7) gives -5 to -2, which is wrong. Pair the smallest a with the largest b.\n\nMissing a second root: if you solved a quadratic and found one value, ask where the other went. Dividing by a variable is the usual culprit.\n\nStrict versus non-strict: 'x < 3' excludes 3, and an integer answer then stops at 2."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Look for a sum or difference of equations that gives the target expression.",
+        "Get zero on one side, factor, and keep every root.",
+        "Never divide by something that could be zero.",
+        "Multiplying or dividing an inequality by a negative flips its sign.",
+        "Ranges of a - b or ab come from testing the corner values."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

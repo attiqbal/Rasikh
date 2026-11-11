@@ -1,0 +1,185 @@
+{
+ "items_file": "content/cfa-l2/items/batch-001.json",
+ "solvers": [
+  "fable",
+  "opus",
+  "sonnet"
+ ],
+ "items": 360,
+ "all_agree_no_flag": 348,
+ "held_back": [
+  {
+   "question_id": "CFA2-ECO-S167c19f1-Q2",
+   "key": "C",
+   "answers": {
+    "fable1": "C",
+    "opus1": "C",
+    "sonnet1": "C"
+   },
+   "flags": {
+    "fable": "'Capital deepening' strictly means growth in capital per worker (alpha x (dK - dL)); the offered answer is capital's total contribution alpha x dK",
+    "opus": "Options give capital contribution (alpha x gK), not per-worker capital deepening; terminology mismatch",
+    "sonnet": "capital deepening convention: options only offer alpha*gK, not alpha*(gK-gL)"
+   },
+   "missing": false
+  },
+  {
+   "question_id": "CFA2-ECO-Sddac9b9b-Q2",
+   "key": "A",
+   "answers": {
+    "fable2": "A",
+    "opus2": "A",
+    "sonnet2": "A"
+   },
+   "flags": {
+    "fable": "'Capital deepening' strictly is alpha*(gK-gL) = 1.36%, not offered; keyed answer is capital's total contribution alpha*gK",
+    "opus": "Asks for capital deepening, but key options give capital contribution alpha*gK; true capital deepening alpha*(gK-gL) not offered",
+    "sonnet": "Capital deepening conventionally = alpha*(gK-gL) (per-worker); keyed value alpha*gK is capital's contribution, and the per-worker figure is not offered"
+   },
+   "missing": false
+  },
+  {
+   "question_id": "CFA2-ECO-Sde7e4ee2-Q2",
+   "key": "B",
+   "answers": {
+    "fable1": "B",
+    "opus1": "B",
+    "sonnet1": "B"
+   },
+   "flags": {
+    "fable": "'Capital deepening' strictly means growth in capital per worker (alpha x (dK - dL)); the offered answer is capital's total contribution alpha x dK",
+    "opus": "Options give capital contribution (alpha x gK), not per-worker capital deepening; terminology mismatch",
+    "sonnet": "capital deepening convention: options only offer alpha*gK, not alpha*(gK-gL)"
+   },
+   "missing": false
+  },
+  {
+   "question_id": "CFA2-ECO-Sf8925bfd-Q2",
+   "key": "B",
+   "answers": {
+    "fable2": "B",
+    "opus2": "B",
+    "sonnet2": "B"
+   },
+   "flags": {
+    "fable": "'Capital deepening' strictly is alpha*(gK-gL) = 0.96%, not offered; keyed answer is capital's total contribution alpha*gK",
+    "opus": "Asks for capital deepening, but key options give capital contribution alpha*gK; true capital deepening alpha*(gK-gL) not offered",
+    "sonnet": "Capital deepening conventionally = alpha*(gK-gL) (per-worker); keyed value alpha*gK is capital's contribution, and the per-worker figure is not offered"
+   },
+   "missing": false
+  },
+  {
+   "question_id": "CFA2-ECO-S37f5ed9e-Q2",
+   "key": "B",
+   "answers": {
+    "fable2": "B",
+    "opus2": "B",
+    "sonnet2": "B"
+   },
+   "flags": {
+    "fable": "'Capital deepening' strictly is alpha*(gK-gL) = 1.04%, not offered; keyed answer is capital's total contribution alpha*gK",
+    "opus": "Asks for capital deepening, but key options give capital contribution alpha*gK; true capital deepening alpha*(gK-gL) not offered",
+    "sonnet": "Capital deepening conventionally = alpha*(gK-gL) (per-worker); keyed value alpha*gK is capital's contribution, and the per-worker figure is not offered"
+   },
+   "missing": false
+  },
+  {
+   "question_id": "CFA2-ECO-Scf7ba7d4-Q2",
+   "key": "A",
+   "answers": {
+    "fable1": "A",
+    "opus1": "A",
+    "sonnet1": "A"
+   },
+   "flags": {
+    "fable": "'Capital deepening' strictly means growth in capital per worker (alpha x (dK - dL)); the offered answer is capital's total contribution alpha x dK",
+    "opus": "Options give capital contribution (alpha x gK), not per-worker capital deepening; terminology mismatch",
+    "sonnet": "capital deepening convention: options only offer alpha*gK, not alpha*(gK-gL)"
+   },
+   "missing": false
+  },
+  {
+   "question_id": "CFA2-ECO-Scf7ba7d4-Q3",
+   "key": "B",
+   "answers": {
+    "fable1": "B",
+    "opus1": "B",
+    "sonnet1": "A"
+   },
+   "flags": {},
+   "missing": false
+  },
+  {
+   "question_id": "CFA2-ECO-Scf7ba7d4-Q4",
+   "key": "A",
+   "answers": {
+    "fable1": "A",
+    "opus1": "A",
+    "sonnet1": "B"
+   },
+   "flags": {},
+   "missing": false
+  },
+  {
+   "question_id": "CFA2-EQ-S44d90275-Q1",
+   "key": "B",
+   "answers": {
+    "fable1": "B",
+    "opus1": "B",
+    "sonnet1": "B"
+   },
+   "flags": {
+    "sonnet": "option values differ slightly from exact (3261.4/3005.7/2425.7); nearest chosen"
+   },
+   "missing": false
+  },
+  {
+   "question_id": "CFA2-EQ-S44d90275-Q2",
+   "key": "C",
+   "answers": {
+    "fable1": "C",
+    "opus1": "C",
+    "sonnet1": "C"
+   },
+   "flags": {
+    "sonnet": "option values differ slightly from exact (3261.4/3005.7/2425.7); nearest chosen"
+   },
+   "missing": false
+  },
+  {
+   "question_id": "CFA2-EQ-S44d90275-Q3",
+   "key": "B",
+   "answers": {
+    "fable1": "B",
+    "opus1": "B",
+    "sonnet1": "B"
+   },
+   "flags": {
+    "sonnet": "option values differ slightly from exact (3261.4/3005.7/2425.7); nearest chosen"
+   },
+   "missing": false
+  },
+  {
+   "question_id": "CFA2-DER-S33fdefab-Q1",
+   "key": "B",
+   "answers": {
+    "fable1": "B",
+    "opus1": "B",
+    "sonnet1": "C"
+   },
+   "flags": {},
+   "missing": false
+  }
+ ],
+ "per_solver_match": {
+  "fable": "360/360",
+  "opus": "360/360",
+  "sonnet": "357/360"
+ },
+ "dropped_sets": [
+  "CFA2-ECO-Scf7ba7d4",
+  "CFA2-DER-S33fdefab",
+  "CFA2-EQ-S44d90275"
+ ],
+ "note": "Three Claude models solved blind. Six economic-growth items were flagged because the stem said 'capital deepening' for a capital-contribution figure; the stem was reworded (numbers and keys unchanged) and the sets kept. Three whole sets where a solver disagreed or the options showed rounding drift were removed. Solvers share a model family with the author, so agreement shows the keys are consistent, not that CFA Institute would grade them the same."
+}

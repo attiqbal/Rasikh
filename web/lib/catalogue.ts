@@ -39,6 +39,8 @@ export type CatalogueExam = {
   tagline: string;
   score_label: string;
   disclaimer: string;
+  stage?: string;
+  subject?: string;
 };
 export type PathVideo = { label: string; title: string; seconds: number };
 export type PathUnit = { id: string; title: string; summary: string; basics: PathVideo[]; skills: string[] };

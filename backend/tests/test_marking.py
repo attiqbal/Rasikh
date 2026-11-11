@@ -66,3 +66,43 @@ def test_every_typed_item_in_the_bank_marks_its_own_key_correct() -> None:
             if not mark_student_produced(item["correct_answer"], accepted):
                 bad.append(f'{item["question_id"]}:{item["correct_answer"]}')
     assert bad == [], bad
+
+
+# ---- other exams' answer types
+from app.modules.scoring.marking import entry_problem, mark_typed, normalise_entry  # noqa: E402
+
+
+def test_choice_types_accept_five_letters_and_nothing_else() -> None:
+    assert mark_typed("multiple_choice", "e", "E")
+    assert not mark_typed("multiple_choice", "A", "B")
+    assert entry_problem("multiple_choice", "E", 5) is None
+    assert entry_problem("multiple_choice", "E", 4) == "Choose A, B, C or D."
+    assert entry_problem("quantitative_comparison", "AB", 4)
+    assert mark_typed("data_sufficiency", "d", "D")
+
+
+def test_multi_select_needs_exactly_the_right_set_with_no_partial_credit() -> None:
+    assert normalise_entry("multi_select", "d, a") == "A,D"
+    assert mark_typed("multi_select", "D,A", "A,D")
+    assert not mark_typed("multi_select", "A", "A,D")
+    assert not mark_typed("multi_select", "A,B,D", "A,D")
+    assert entry_problem("multi_select", "A,A", 6) and entry_problem("multi_select", "G", 6)
+
+
+def test_sequence_types_compare_by_position() -> None:
+    assert mark_typed("text_completion", "c | a", "C|A")
+    assert not mark_typed("text_completion", "A|C", "C|A")
+    assert entry_problem("text_completion", "C", 3, 2)  # one part missing
+    assert mark_typed("table_analysis", "n|y|n", "N|Y|N")
+    assert entry_problem("table_analysis", "N|Y|X", 2, 3)
+    assert mark_typed("two_part_analysis", "B|D", "B|D")
+    assert mark_typed("graphics_interpretation", "c|a", "C|A")
+    assert not mark_typed("graphics_interpretation", "A|C", "C|A")
+    assert entry_problem("graphics_interpretation", "C", 4, 2)  # one blank missing
+
+
+def test_numeric_entry_allows_longer_numbers_than_the_sat_grid() -> None:
+    assert mark_typed("numeric_entry", "100.00", "100", ["100"])
+    assert mark_typed("numeric_entry", "1234567", "1234567", ["1234567"])
+    assert not mark_student_produced("1234567", ["1234567"])  # SAT limit unchanged
+    assert entry_problem("numeric_entry", "abc") and entry_problem("numeric_entry", "12") is None

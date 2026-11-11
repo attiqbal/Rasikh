@@ -1,0 +1,117 @@
+{
+  "spec_version": "cfai-2027-2026-11-11",
+  "exam": "cfa-l3",
+  "verified": true,
+  "sources": [
+    "https://www.cfainstitute.org/programs/cfa/exam/level-iii",
+    "https://www.cfainstitute.org/sites/default/files/2027leveliii-portfolio-management-pathwaytopicoutline_online.pdf"
+  ],
+  "scoring": "pass_or_fail",
+  "adaptive": false,
+  "sessions": [
+    {
+      "session": 1,
+      "item_sets": [
+        5,
+        6
+      ],
+      "essay_sets": [
+        6,
+        5
+      ],
+      "minutes": 132
+    },
+    {
+      "session": 2,
+      "item_sets": [
+        6,
+        5
+      ],
+      "essay_sets": [
+        5,
+        6
+      ],
+      "minutes": 132
+    }
+  ],
+  "session_note": "each session has 6 item sets and 5 essay sets, or 5 and 6",
+  "item_sets": 11,
+  "essay_sets": 11,
+  "questions_per_item_set": 4,
+  "points_per_set": 12,
+  "points_per_item_set_question": 3,
+  "scored_item_sets": 10,
+  "scored_essay_sets": 10,
+  "unscored_trial": "one item set and one essay set",
+  "total_minutes": 264,
+  "minutes_per_point_guide": 1.0,
+  "minutes_per_point_note": "prep-provider rule of thumb (not official)",
+  "optional_break_between_sessions": true,
+  "answers_in_english": true,
+  "bare_number_in_essay_box_full_credit": true,
+  "pathways": [
+    {
+      "id": "portfolio-management",
+      "code": "PMP",
+      "name": "Portfolio Management pathway",
+      "weight": "30-35%"
+    },
+    {
+      "id": "private-markets",
+      "code": "PMK",
+      "name": "Private Markets pathway",
+      "weight": "30-35%"
+    },
+    {
+      "id": "private-wealth",
+      "code": "PWP",
+      "name": "Private Wealth pathway",
+      "weight": "30-35%"
+    }
+  ],
+  "pathway_choice": "chosen at registration; changeable within 14 days (third-party report)",
+  "calculators": [
+    "Texas Instruments BA II Plus (including Professional)",
+    "Hewlett Packard 12C family (12C, Platinum, 25th and 30th anniversary, Prestige)"
+  ],
+  "topic_weights": [
+    {
+      "topic": "AA",
+      "name": "Asset Allocation",
+      "weight": "15-20%",
+      "midpoint": 17.5
+    },
+    {
+      "topic": "PC",
+      "name": "Portfolio Construction",
+      "weight": "15-20%",
+      "midpoint": 17.5
+    },
+    {
+      "topic": "PM",
+      "name": "Performance Measurement",
+      "weight": "5-10%",
+      "midpoint": 7.5
+    },
+    {
+      "topic": "DRM",
+      "name": "Derivatives and Risk Management",
+      "weight": "10-15%",
+      "midpoint": 12.5
+    },
+    {
+      "topic": "ETH",
+      "name": "Ethical and Professional Standards",
+      "weight": "10-15%",
+      "midpoint": 12.5
+    }
+  ],
+  "unverified": [
+    "exam window dates and fees for 2027",
+    "results release timing",
+    "minimum passing score (CFA Institute does not publish it)",
+    "whether Level I has unscored trial questions",
+    "points per essay item at Level III",
+    "whether errors carried forward earn credit in essays"
+  ]
+}

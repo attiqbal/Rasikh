@@ -1,0 +1,74 @@
+{
+ "mock_version": "cfa-mock-v1",
+ "exam": "cfa-l2",
+ "note": "A typical mock built from the midpoint of each official weight range. Real forms vary inside the ranges; this is Examutor's own blueprint, not an official one.",
+ "rules": [
+  "Each item set is a case (a vignette with exhibits) followed by four questions.",
+  "Topics are mixed across both sessions.",
+  "Three options per question."
+ ],
+ "topic_ranges": {
+  "ETH": "10-15%",
+  "QM": "5-10%",
+  "ECO": "5-10%",
+  "FSA": "10-15%",
+  "CF": "5-10%",
+  "EQ": "10-15%",
+  "FI": "10-15%",
+  "DER": "5-10%",
+  "AI": "5-10%",
+  "PC": "10-15%"
+ },
+ "forms": [
+  {
+   "form_id": "typical",
+   "item_sets": {
+    "ETH": 3,
+    "QM": 2,
+    "ECO": 2,
+    "FSA": 3,
+    "CF": 1,
+    "EQ": 3,
+    "FI": 3,
+    "DER": 1,
+    "AI": 1,
+    "PC": 3
+   },
+   "sessions": [
+    {
+     "session": 1,
+     "item_sets": 11,
+     "questions": 44,
+     "minutes": 132,
+     "topic_sets": {
+      "ETH": 2,
+      "QM": 1,
+      "ECO": 1,
+      "FSA": 1,
+      "CF": 1,
+      "EQ": 1,
+      "FI": 2,
+      "AI": 1,
+      "PC": 1
+     }
+    },
+    {
+     "session": 2,
+     "item_sets": 11,
+     "questions": 44,
+     "minutes": 132,
+     "topic_sets": {
+      "ETH": 1,
+      "QM": 1,
+      "ECO": 1,
+      "FSA": 2,
+      "EQ": 2,
+      "FI": 1,
+      "DER": 1,
+      "PC": 2
+     }
+    }
+   ]
+  }
+ ]
+}

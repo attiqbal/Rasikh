@@ -17,6 +17,7 @@ import math_hard as H  # noqa: E402
 import math_figures as FG  # noqa: E402
 import math_hard2 as H2  # noqa: E402
 import math_hard4 as H4  # noqa: E402
+import math_hard5 as H5  # noqa: E402
 import math_psd as P  # noqa: E402
 import math_topup6 as T6  # noqa: E402
 from common import ROOT, Maker, apply_approvals, apply_math_traps, apply_versions, write_batch  # noqa: E402
@@ -51,6 +52,10 @@ PLAN = [
     ("MATH-ADV-01", "M-ADV01H4", H4.HARD4["MATH-ADV-01"], 20), ("MATH-ALG-01", "M-ALG01H4", H4.HARD4["MATH-ALG-01"], 20),
     ("MATH-ALG-02", "M-ALG02H4", H4.HARD4["MATH-ALG-02"], 20), ("MATH-ALG-03", "M-ALG03H4", H4.HARD4["MATH-ALG-03"], 20),
     ("MATH-GEO-03", "M-GEO03H4", H4.HARD4["MATH-GEO-03"], 20), ("MATH-PSD-03", "M-PSD03H4", H4.HARD4["MATH-PSD-03"], 20),
+    # batch 13 (2026-11-11): more hard items where the bank had fewest (mock capacity)
+    ("MATH-ALG-01", "M-ALG01H5", H5.HARD5["MATH-ALG-01"], 20), ("MATH-ALG-04", "M-ALG04H5", H5.HARD5["MATH-ALG-04"], 20),
+    ("MATH-ADV-01", "M-ADV01H5", H5.HARD5["MATH-ADV-01"], 20), ("MATH-ALG-02", "M-ALG02H5", H5.HARD5["MATH-ALG-02"], 20),
+    ("MATH-ALG-03", "M-ALG03H5", H5.HARD5["MATH-ALG-03"], 20), ("MATH-PSD-04", "M-PSD04H5", H5.HARD5["MATH-PSD-04"], 20),
 ]
 # Share of integer-answer typed items emitted as multiple choice. The official tests are about 28% typed;
 # the first bank was 60% typed, so about half of those items become multiple choice with generic numeric distractors.

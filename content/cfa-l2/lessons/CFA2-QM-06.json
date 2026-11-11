@@ -1,0 +1,37 @@
+{
+ "lesson_id": "LESSON-CFA2-QM-06",
+ "version": 1,
+ "status": "draft",
+ "skill_id": "CFA2-QM-06",
+ "title": "Machine learning",
+ "summary": "Quantitative Methods: Machine learning.",
+ "minutes": 8,
+ "provenance": "original_ai_assisted",
+ "author": "Claude (AI-assisted outline)",
+ "copyright_declaration": "Original text written for Examutor. No CFA Institute or prep-provider text.",
+ "blocks": [
+  {
+   "type": "text",
+   "title": "Where this fits",
+   "body": "This lesson is about \"Machine learning\" in Quantitative Methods, which carries 5-10% of CFA Level II."
+  },
+  {
+   "type": "key_points",
+   "title": "Formulas to know",
+   "items": [
+    "Precision, recall and F1: P = TP/(TP+FP);  R = TP/(TP+FN);  F1 = 2PR/(P+R)",
+    "Accuracy: accuracy = (TP + TN) / (TP + TN + FP + FN)"
+   ]
+  },
+  {
+   "type": "text",
+   "title": "Status",
+   "body": "Outline only. The full explanation, more worked examples and a unit check are still being written, and every lesson is reviewed before students see it."
+  },
+  {
+   "type": "checkpoint",
+   "title": "Try one yourself",
+   "prompt": "Here is a practice question on this skill."
+  }
+ ]
+}

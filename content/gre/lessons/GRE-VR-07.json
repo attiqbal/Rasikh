@@ -1,0 +1,74 @@
+{
+  "lesson_id": "LESSON-GRE-VR-07",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "GRE-VR-07",
+  "title": "Building GRE vocabulary",
+  "summary": "Learn words in context and in families, decode new words with roots, and watch for secondary meanings and look-alikes.",
+  "minutes": 9,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "How to learn words so they stick",
+      "body": "Lists alone fade fast. For each new word, learn three things: a short definition, its charge (positive, negative or neutral), and one sentence you could imagine reading in a magazine. Then group it with neighbors: laconic, terse and succinct belong together; loquacious and garrulous sit opposite them.\n\nReview a little every day with spaced repetition, as the study decks do. Ten minutes daily beats an hour once a week."
+    },
+    {
+      "type": "text",
+      "title": "Roots and affixes as a decoder",
+      "body": "Many GRE words are built from Latin and Greek parts. A few that pay off often:\nbene (good), mal (bad), ver (true), cred (believe), loqu (speak), vert or vers (turn), pac or plac (peace, calm), dict (say), ambi (both), circum (around), in or im (not, or into), contra (against).\nRoots are a clue, not a proof: check the decoded meaning against the sentence."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: decode with roots",
+      "problem": "What does \"incontrovertible\" most likely mean in: \"The new fossil gave incontrovertible proof that the two species had lived side by side\"?",
+      "steps": [
+        "Split it: in (not) + contro, from contra (against) + vert (turn) + ible (able to be).",
+        "Literally: not able to be turned against. That is, it cannot be disputed.",
+        "Check in context: proof that settles the question. It fits.",
+        "Charge: positive or neutral, used for strong evidence."
+      ],
+      "answer": "Impossible to dispute; beyond doubt."
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "A practice question on this skill."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: look-alikes and second meanings",
+      "problem": "Choose the word for each blank. (1) Inspectors accused the plant manager of openly ______ the safety rules. (flaunting / flouting) (2) By late afternoon the volunteers' energy began to ______. (flag / flair)",
+      "steps": [
+        "Flout means to openly ignore a rule. Flaunt means to show off. Ignoring rules is flouting, so (1) is flouting.",
+        "Flag as a verb has a second meaning: to grow tired or weak. Flair is a talent. (2) is flag.",
+        "Notice that the familiar meaning of flag (a banner) does not fit; that is the cue to think of another sense.",
+        "Add both pairs to your notes as confusables."
+      ],
+      "answer": "(1) flouting, (2) flag"
+    },
+    {
+      "type": "text",
+      "title": "Traps",
+      "body": "The secondary meaning of a common word: flag (weaken), check (restrain), temper (moderate), qualify (limit), sanction (approve or penalize), arch (mischievous). When a simple word looks out of place, it is often the answer in its second sense.\n\nLook-alike words: flout and flaunt, eminent and imminent, venal and venial, discreet and discrete. Learn them side by side.\n\nOpposite with similar sound: a word may sound like the one you want but mean the reverse, such as enervate (to weaken), which is often taken to mean energize."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Learn each word with a definition, a charge and an example sentence.",
+        "Group words into families of synonyms and opposites.",
+        "Use roots to decode, then confirm the meaning in the sentence.",
+        "Keep a list of look-alikes and second meanings.",
+        "Review a little every day."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another vocabulary question."
+    }
+  ]
+}

@@ -5,7 +5,7 @@
 //
 //   node scripts/build-catalogue.mjs          write lib/catalogue.json
 //   node scripts/build-catalogue.mjs --check  exit 1 if lib/catalogue.json is stale
-import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -13,6 +13,56 @@ const web = join(dirname(fileURLToPath(import.meta.url)), "..");
 const content = join(web, "..", "content");
 const sat = join(content, "sat");
 const read = (p) => JSON.parse(readFileSync(join(sat, p), "utf8"));
+
+// The public outline of any exam with a content folder, built from its own blueprint, so a second
+// course page needs no SAT-specific code. Sections come from test_structure.json (SAT modules or
+// GRE parts); sections without questions (GRE Analytical Writing) list their skills but no counts.
+// Exams that are neither live nor listed are never written to the web bundle: this function lets
+// them be checked in tests before Atif lists them.
+export function buildExamOutline(examId) {
+  const registry = JSON.parse(readFileSync(join(content, "exams.json"), "utf8")).exams;
+  const entry = registry.find((e) => e.id === examId);
+  if (!entry) throw new Error(`unknown exam ${examId}`);
+  const dir = join(content, entry.content_dir);
+  const rd = (p) => JSON.parse(readFileSync(join(dir, p), "utf8"));
+  const structure = rd("blueprint/test_structure.json");
+  const skills = rd("blueprint/skills.json").skills;
+  const lessonDir = join(dir, "lessons");
+  const lessons = Object.fromEntries(
+    readdirSync(lessonDir).filter((f) => f.endsWith(".json"))
+      .map((f) => JSON.parse(readFileSync(join(lessonDir, f), "utf8")))
+      .map((l) => [l.skill_id, { title: l.title, summary: l.summary, minutes: l.minutes }]),
+  );
+  const pretty = (id) => id.split("_").map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : w)).join(" ");
+  // Non-adaptive professional exams (CFA) have sessions, not sections: their outline is one entry
+  // per topic area, in the study order of the learning path, with the official weight range.
+  let sectionList = structure.sections;
+  if (!sectionList) {
+    const path = existsSync(join(dir, "learning_path.json")) ? rd("learning_path.json") : null;
+    const order = path ? path.study_order : [...new Set(skills.map((k) => k.section))];
+    const weights = Object.fromEntries([...(structure.topic_weights ?? []).map((w) => [w.topic, w.weight]),
+      ...(structure.pathways ?? []).map((p) => [p.code, p.weight])]);
+    const pathways = new Set((path?.subjects ?? []).filter((s) => s.pathway).map((s) => s.id));
+    sectionList = order.map((t) => ({ section: t, weight: weights[t] ?? null, pathway: pathways.has(t) }));
+  }
+  const sections = sectionList.map((s) => {
+    const domains = s.domains ?? [...new Set(skills.filter((k) => k.section === s.section).map((k) => k.domain))];
+    return {
+      id: s.section,
+      name: s.weight !== undefined ? domains[0] : pretty(s.section),
+      ...(s.weight !== undefined ? { weight: s.weight, pathway: s.pathway } : {}),
+      minutes: s.minutes ?? null,
+      questions: s.questions ?? null,
+      domains: domains.map((d) => ({
+        name: d,
+        skills: skills.filter((k) => k.section === s.section && k.domain === d).map((k) => ({
+          id: k.skill_id, name: k.name, description: k.description, lesson: lessons[k.skill_id] ?? null,
+        })),
+      })),
+    };
+  });
+  return { exam: examId, sections, totals: { skills: skills.length, lessons: Object.keys(lessons).length } };
+}
 
 export function buildCatalogue() {
   const structure = read("blueprint/test_structure.json");
@@ -67,8 +117,8 @@ export function buildCatalogue() {
   // Planned exams that are not listed stay out of the web bundle entirely.
   const exams = JSON.parse(readFileSync(join(content, "exams.json"), "utf8"))
     .exams.filter((e) => e.status === "live" || e.listed)
-    .map(({ id, name, short, status, audience, tagline, score_label, disclaimer }) => ({
-      id, name, short, status, audience, tagline, score_label, disclaimer,
+    .map(({ id, name, short, status, audience, tagline, score_label, disclaimer, stage, subject }) => ({
+      id, name, short, status, audience, tagline, score_label, disclaimer, stage, subject,
     }));
   // The learning path (content/sat/learning_path.json): subjects, units in teaching order, the
   // basics videos of each unit (with titles from both video catalogues) and its skills, plus the

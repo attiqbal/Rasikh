@@ -30,11 +30,18 @@ QUESTION_STATUSES = ("draft", "in_review", "approved", "published", "retired")
 class Question(Base):
     __tablename__ = "question_bank_questions"
     __table_args__ = (
-        CheckConstraint("section in ('reading_writing','math')", name="section"),
+        CheckConstraint(
+            "section in ('reading_writing','math','verbal_reasoning',"
+            "'quantitative_reasoning','data_insights',"
+            "'ETH','QM','ECO','FSA','CF','EQ','FI','DER','AI','PC','AA','PM','DRM',"
+            "'PMP','PMK','PWP')", name="section"),
     )
 
     id: Mapped[str] = mapped_column(String(40), primary_key=True)  # for example EX-M-ALG01-0001
-    section: Mapped[str] = mapped_column(String(16))
+    # Which exam the question belongs to (content/exams.json id); the SAT unless stated.
+    exam_code: Mapped[str] = mapped_column(String(16), default="sat", server_default="sat",
+                                           index=True)
+    section: Mapped[str] = mapped_column(String(24))
     domain: Mapped[str] = mapped_column(String(48))
     skill_id: Mapped[str] = mapped_column(String(16), index=True)
     created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
@@ -47,8 +54,11 @@ class QuestionVersion(Base):
         CheckConstraint(
             "status in ('draft','in_review','approved','published','retired')", name="status"
         ),
-        CheckConstraint("answer_type in ('multiple_choice','student_produced_response')",
-                        name="answer_type"),
+        CheckConstraint(
+            "answer_type in ('multiple_choice','student_produced_response','multi_select',"
+            "'text_completion','quantitative_comparison','numeric_entry','data_sufficiency',"
+            "'table_analysis','two_part_analysis','graphics_interpretation')",
+            name="answer_type"),
         CheckConstraint("difficulty between 1 and 7", name="difficulty"),
         CheckConstraint("difficulty_basis in ('author','reviewed')", name="difficulty_basis"),
     )

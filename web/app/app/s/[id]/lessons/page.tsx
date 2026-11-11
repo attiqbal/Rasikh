@@ -2,14 +2,14 @@
 
 import { use } from "react";
 import { watchHref, type SubjectView } from "@/lib/learning-path";
-import { LearnFrame, Meter, useLearnData, useUnitCheck } from "@/components/learn-tracker";
-import { ContinueCard, UnitCard, VideoShelf } from "@/components/path-cards";
+import { Meter, useLearnData, useUnitCheck } from "@/components/learn-tracker";
+import { ContinueCard, LinkRow, UnitCard, VideoShelf } from "@/components/path-cards";
 import { ErrorNote } from "@/components/ui";
 import { PageTitle } from "@/components/app-nav";
 
 // The Learn hub: concepts only. Each subject's units in teaching order (foundation videos, then
 // lessons, then a unit check). How the test itself works lives on the Mock tab; building speed
-// lives on Practice.
+// lives on Practice. The page is the path itself, so it has no side tracker (lessons and videos do).
 export default function Lessons({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const { lessons, view, error } = useLearnData(id);
@@ -22,31 +22,29 @@ export default function Lessons({ params }: { params: Promise<{ id: string }> })
   const total = units.reduce((n, u) => n + u.total, 0);
   const next = view.next;
   return (
-    <LearnFrame studentId={id} view={view}>
-      <div className="flex flex-col gap-8">
-        <PageTitle title="Learn">
-          Every topic of Math and Reading and Writing, in the order that builds a strong base:
-          foundations first, then each concept, with a short check after each unit. {done} of {total} steps done.
-        </PageTitle>
+    <div className="flex flex-col gap-8">
+      <PageTitle title="Learn">
+        Every topic in the order that builds a strong base, with a short check after each unit. {done} of {total} steps done.
+      </PageTitle>
 
-        {next && <ContinueCard step={next} unit={units.find((u) => u.steps.includes(next))} />}
+      {next && <ContinueCard step={next} unit={units.find((u) => u.steps.includes(next))} />}
 
-        <ErrorNote message={check.error} />
-        {view.subjects.map((s) => (
-          <Subject key={s.id} subject={s} nextKey={next?.key} checking={check.busy} onCheck={check.start} />
-        ))}
+      <ErrorNote message={check.error} />
+      {view.subjects.map((s) => (
+        <Subject key={s.id} subject={s} nextKey={next?.key} checking={check.busy} onCheck={check.start} />
+      ))}
 
-        <section aria-labelledby="library" className="flex flex-col gap-3">
-          <h2 id="library" className="font-display text-3xl">Trap shorts</h2>
-          <VideoShelf
-            name="Trap shorts"
-            blurb="75-second films on the tricky answers that catch people, one per trap."
-            videos={lessons.library?.trap ?? []}
-            href={(l) => watchHref(id, l)}
-          />
-        </section>
-      </div>
-    </LearnFrame>
+      <section aria-labelledby="library" className="flex flex-col gap-3">
+        <h2 id="library" className="font-display text-3xl">Traps</h2>
+        <LinkRow href="/app/traps" name="Trap guide" blurb="Every kind of wrong answer the test sets, and how to see it coming." />
+        <VideoShelf
+          name="Trap shorts"
+          blurb="75-second films on the tricky answers that catch people, one per trap."
+          videos={lessons.library?.trap ?? []}
+          href={(l) => watchHref(id, l)}
+        />
+      </section>
+    </div>
   );
 }
 

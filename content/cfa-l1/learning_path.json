@@ -1,0 +1,483 @@
+{
+ "path_version": "cfa-path-v1",
+ "exam": "cfa-l1",
+ "note": "Learn teaches in this order: per topic, units in teaching order, then a unit check (a mixed practice set). Every skill appears in exactly one unit. Checked by backend/tests/test_cfa_structure.py.",
+ "study_order": [
+  "ETH",
+  "QM",
+  "ECO",
+  "FSA",
+  "CF",
+  "EQ",
+  "FI",
+  "DER",
+  "AI",
+  "PC"
+ ],
+ "study_order_note": "Quantitative methods first because every later topic uses it. Economics and statement analysis next, then corporate finance, equities and fixed income, then derivatives, alternatives and portfolio construction. Do one ethics unit each week rather than all at once.",
+ "pathways_choose_one": false,
+ "subjects": [
+  {
+   "id": "ETH",
+   "name": "Ethical and Professional Standards",
+   "goal": "10 modules in 5 units.",
+   "weight": "10-15%",
+   "units": [
+    {
+     "id": "CFA1-ETH-U1",
+     "title": "Why ethics matters and the Code",
+     "summary": "Why trust is the product, and how the Code and Standards are laid out.",
+     "basics": [],
+     "skills": [
+      "CFA1-ETH-01",
+      "CFA1-ETH-02"
+     ]
+    },
+    {
+     "id": "CFA1-ETH-U2",
+     "title": "Standards I and II",
+     "summary": "Professionalism and the integrity of capital markets.",
+     "basics": [],
+     "skills": [
+      "CFA1-ETH-03",
+      "CFA1-ETH-04"
+     ]
+    },
+    {
+     "id": "CFA1-ETH-U3",
+     "title": "Standards III and IV",
+     "summary": "What you owe clients and what you owe your employer.",
+     "basics": [],
+     "skills": [
+      "CFA1-ETH-05",
+      "CFA1-ETH-06"
+     ]
+    },
+    {
+     "id": "CFA1-ETH-U4",
+     "title": "Standards V to VII",
+     "summary": "Analysis and recommendations, conflicts of interest, and your duties as a candidate.",
+     "basics": [],
+     "skills": [
+      "CFA1-ETH-07",
+      "CFA1-ETH-08",
+      "CFA1-ETH-09"
+     ]
+    },
+    {
+     "id": "CFA1-ETH-U5",
+     "title": "Ethics cases",
+     "summary": "Spot the breach in a short case and name the Standard.",
+     "basics": [],
+     "skills": [
+      "CFA1-ETH-10"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "QM",
+   "name": "Quantitative Methods",
+   "goal": "11 modules in 3 units.",
+   "weight": "11-14%",
+   "units": [
+    {
+     "id": "CFA1-QM-U1",
+     "title": "Returns and the time value of money",
+     "summary": "Return measures, benchmarks, and the compounding and discounting you will use all exam.",
+     "basics": [],
+     "skills": [
+      "CFA1-QM-01",
+      "CFA1-QM-02",
+      "CFA1-QM-03",
+      "CFA1-QM-04"
+     ]
+    },
+    {
+     "id": "CFA1-QM-U2",
+     "title": "Describing and testing returns",
+     "summary": "Averages and spread, common distributions, and testing a claim from a sample.",
+     "basics": [],
+     "skills": [
+      "CFA1-QM-05",
+      "CFA1-QM-06",
+      "CFA1-QM-07"
+     ]
+    },
+    {
+     "id": "CFA1-QM-U3",
+     "title": "Portfolios, simulation and regression",
+     "summary": "Combine assets, simulate prices, fit a line, and meet financial data science.",
+     "basics": [],
+     "skills": [
+      "CFA1-QM-08",
+      "CFA1-QM-09",
+      "CFA1-QM-10",
+      "CFA1-QM-11"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ECO",
+   "name": "Economics",
+   "goal": "8 modules in 3 units.",
+   "weight": "6-9%",
+   "units": [
+    {
+     "id": "CFA1-ECO-U1",
+     "title": "Markets and the business cycle",
+     "summary": "How firms behave in different market structures, and the phases of the cycle.",
+     "basics": [],
+     "skills": [
+      "CFA1-ECO-01",
+      "CFA1-ECO-02"
+     ]
+    },
+    {
+     "id": "CFA1-ECO-U2",
+     "title": "Government and central bank policy",
+     "summary": "Fiscal and monetary tools, and how politics moves markets.",
+     "basics": [],
+     "skills": [
+      "CFA1-ECO-03",
+      "CFA1-ECO-04",
+      "CFA1-ECO-05"
+     ]
+    },
+    {
+     "id": "CFA1-ECO-U3",
+     "title": "Trade and currencies",
+     "summary": "Gains from trade, capital flows, exchange rates and the arithmetic of quotes.",
+     "basics": [],
+     "skills": [
+      "CFA1-ECO-06",
+      "CFA1-ECO-07",
+      "CFA1-ECO-08"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "FSA",
+   "name": "Financial Statement Analysis",
+   "goal": "12 modules in 4 units.",
+   "weight": "11-14%",
+   "units": [
+    {
+     "id": "CFA1-FSA-U1",
+     "title": "The three statements",
+     "summary": "Why we analyse statements, then the income statement and the balance sheet.",
+     "basics": [],
+     "skills": [
+      "CFA1-FSA-01",
+      "CFA1-FSA-02",
+      "CFA1-FSA-03"
+     ]
+    },
+    {
+     "id": "CFA1-FSA-U2",
+     "title": "Cash flow statements",
+     "summary": "How cash flow is built, and how to analyse it.",
+     "basics": [],
+     "skills": [
+      "CFA1-FSA-04",
+      "CFA1-FSA-05"
+     ]
+    },
+    {
+     "id": "CFA1-FSA-U3",
+     "title": "Assets, liabilities and tax",
+     "summary": "Inventory, long-term assets, long-term liabilities and income taxes.",
+     "basics": [],
+     "skills": [
+      "CFA1-FSA-06",
+      "CFA1-FSA-07",
+      "CFA1-FSA-08",
+      "CFA1-FSA-09"
+     ]
+    },
+    {
+     "id": "CFA1-FSA-U4",
+     "title": "Quality, ratios and models",
+     "summary": "Judge reporting quality, use ratios and common-size statements, and build a simple model.",
+     "basics": [],
+     "skills": [
+      "CFA1-FSA-10",
+      "CFA1-FSA-11",
+      "CFA1-FSA-12"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CF",
+   "name": "Corporate Finance",
+   "goal": "7 modules in 3 units.",
+   "weight": "6-9%",
+   "units": [
+    {
+     "id": "CFA1-CF-U1",
+     "title": "Firms, owners and governance",
+     "summary": "Organisational forms, who holds a stake, and how governance works.",
+     "basics": [],
+     "skills": [
+      "CFA1-CF-01",
+      "CFA1-CF-02",
+      "CFA1-CF-03"
+     ]
+    },
+    {
+     "id": "CFA1-CF-U2",
+     "title": "Working capital and investment decisions",
+     "summary": "Liquidity, then NPV, IRR and capital allocation.",
+     "basics": [],
+     "skills": [
+      "CFA1-CF-04",
+      "CFA1-CF-05"
+     ]
+    },
+    {
+     "id": "CFA1-CF-U3",
+     "title": "Capital structure and business models",
+     "summary": "Debt versus equity, and how a firm makes its money.",
+     "basics": [],
+     "skills": [
+      "CFA1-CF-06",
+      "CFA1-CF-07"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "EQ",
+   "name": "Equities",
+   "goal": "12 modules in 3 units.",
+   "weight": "11-14%",
+   "units": [
+    {
+     "id": "CFA1-EQ-U1",
+     "title": "Equity instruments and markets",
+     "summary": "What shares are, how they are classed, issued and traded.",
+     "basics": [],
+     "skills": [
+      "CFA1-EQ-01",
+      "CFA1-EQ-02",
+      "CFA1-EQ-03"
+     ]
+    },
+    {
+     "id": "CFA1-EQ-U2",
+     "title": "Equity returns and valuation",
+     "summary": "Sources of return, CAPM, then discounted cash flow and growth models.",
+     "basics": [],
+     "skills": [
+      "CFA1-EQ-04",
+      "CFA1-EQ-12",
+      "CFA1-EQ-05",
+      "CFA1-EQ-06"
+     ]
+    },
+    {
+     "id": "CFA1-EQ-U3",
+     "title": "Relative valuation and company analysis",
+     "summary": "Multiples, forecasting, industry and company analysis, and reading research.",
+     "basics": [],
+     "skills": [
+      "CFA1-EQ-07",
+      "CFA1-EQ-08",
+      "CFA1-EQ-09",
+      "CFA1-EQ-10",
+      "CFA1-EQ-11"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "FI",
+   "name": "Fixed Income",
+   "goal": "19 modules in 5 units.",
+   "weight": "11-14%",
+   "units": [
+    {
+     "id": "CFA1-FI-U1",
+     "title": "Bond basics",
+     "summary": "Features, cash flows, issuance, trading, and the corporate and government markets.",
+     "basics": [],
+     "skills": [
+      "CFA1-FI-01",
+      "CFA1-FI-02",
+      "CFA1-FI-03",
+      "CFA1-FI-04",
+      "CFA1-FI-05"
+     ]
+    },
+    {
+     "id": "CFA1-FI-U2",
+     "title": "Prices, yields and curves",
+     "summary": "Price a bond, measure yield and spread, and read spot, par and forward curves.",
+     "basics": [],
+     "skills": [
+      "CFA1-FI-06",
+      "CFA1-FI-07",
+      "CFA1-FI-08",
+      "CFA1-FI-09"
+     ]
+    },
+    {
+     "id": "CFA1-FI-U3",
+     "title": "Interest rate risk",
+     "summary": "Return from rates, then duration, convexity and other risk measures.",
+     "basics": [],
+     "skills": [
+      "CFA1-FI-10",
+      "CFA1-FI-11",
+      "CFA1-FI-12",
+      "CFA1-FI-13"
+     ]
+    },
+    {
+     "id": "CFA1-FI-U4",
+     "title": "Credit",
+     "summary": "Credit risk, and credit analysis of governments and companies.",
+     "basics": [],
+     "skills": [
+      "CFA1-FI-14",
+      "CFA1-FI-15",
+      "CFA1-FI-16"
+     ]
+    },
+    {
+     "id": "CFA1-FI-U5",
+     "title": "Securitisation",
+     "summary": "Pools of loans: asset-backed and mortgage-backed securities.",
+     "basics": [],
+     "skills": [
+      "CFA1-FI-17",
+      "CFA1-FI-18",
+      "CFA1-FI-19"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DER",
+   "name": "Derivatives and Risk Management",
+   "goal": "10 modules in 3 units.",
+   "weight": "6-9%",
+   "units": [
+    {
+     "id": "CFA1-DER-U1",
+     "title": "Derivative basics",
+     "summary": "Instruments, markets, forward commitments versus contingent claims, and why use them.",
+     "basics": [],
+     "skills": [
+      "CFA1-DER-01",
+      "CFA1-DER-02",
+      "CFA1-DER-03"
+     ]
+    },
+    {
+     "id": "CFA1-DER-U2",
+     "title": "Forwards, futures and swaps",
+     "summary": "No-arbitrage pricing, cost of carry, and valuing forwards, futures and swaps.",
+     "basics": [],
+     "skills": [
+      "CFA1-DER-04",
+      "CFA1-DER-05",
+      "CFA1-DER-06",
+      "CFA1-DER-07"
+     ]
+    },
+    {
+     "id": "CFA1-DER-U3",
+     "title": "Options",
+     "summary": "Option value, put-call parity and the one-period binomial model.",
+     "basics": [],
+     "skills": [
+      "CFA1-DER-08",
+      "CFA1-DER-09",
+      "CFA1-DER-10"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "AI",
+   "name": "Alternative Investments",
+   "goal": "7 modules in 3 units.",
+   "weight": "6-9%",
+   "units": [
+    {
+     "id": "CFA1-AI-U1",
+     "title": "Alternatives overview",
+     "summary": "Features, structures, and how to measure their returns.",
+     "basics": [],
+     "skills": [
+      "CFA1-AI-01",
+      "CFA1-AI-02"
+     ]
+    },
+    {
+     "id": "CFA1-AI-U2",
+     "title": "Private and real assets",
+     "summary": "Private equity and debt, real estate and infrastructure, and natural resources.",
+     "basics": [],
+     "skills": [
+      "CFA1-AI-03",
+      "CFA1-AI-04",
+      "CFA1-AI-05"
+     ]
+    },
+    {
+     "id": "CFA1-AI-U3",
+     "title": "Hedge funds and digital assets",
+     "summary": "Strategies and fees, then digital assets.",
+     "basics": [],
+     "skills": [
+      "CFA1-AI-06",
+      "CFA1-AI-07"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PC",
+   "name": "Portfolio Construction",
+   "goal": "6 modules in 3 units.",
+   "weight": "8-12%",
+   "units": [
+    {
+     "id": "CFA1-PC-U1",
+     "title": "Portfolio risk and return",
+     "summary": "Expected return, risk, diversification and the efficient set.",
+     "basics": [],
+     "skills": [
+      "CFA1-PC-01",
+      "CFA1-PC-02"
+     ]
+    },
+    {
+     "id": "CFA1-PC-U2",
+     "title": "Managing a portfolio",
+     "summary": "The portfolio management process and building a portfolio.",
+     "basics": [],
+     "skills": [
+      "CFA1-PC-03",
+      "CFA1-PC-04"
+     ]
+    },
+    {
+     "id": "CFA1-PC-U3",
+     "title": "Behaviour and risk management",
+     "summary": "Biases that cost money, and an introduction to risk management.",
+     "basics": [],
+     "skills": [
+      "CFA1-PC-05",
+      "CFA1-PC-06"
+     ]
+    }
+   ]
+  }
+ ]
+}

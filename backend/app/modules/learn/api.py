@@ -5,7 +5,7 @@ from typing import Annotated, Any
 from uuid import UUID
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, Header, HTTPException, Query
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -13,8 +13,9 @@ from sqlalchemy.orm import Session
 from app.api.deps import Principal, check_origin, current_principal, get_db, get_identity
 from app.api.tutor_access import ai_provider_for, block_reason
 from app.config import Settings, get_settings
+from app.core import idempotency
 from app.modules.assessment.service import answers_per_day
-from app.modules.curriculum import videos
+from app.modules.curriculum import exams, videos
 from app.modules.identity.service import IdentityService, NotFound
 from app.modules.learn import lessons, progress, skills
 from app.modules.learn.flashcards import FlashcardService
@@ -55,9 +56,27 @@ def due_cards(student_id: UUID, who: Me, cards: Cards,
 
 
 @router.post("/flashcards/{card_id}/review")
-def review_card(card_id: UUID, body: ReviewIn, who: Me, cards: Cards) -> dict[str, Any]:
+def review_card(
+    card_id: UUID, body: ReviewIn, who: Me, cards: Cards,
+    db: Annotated[Session, Depends(get_db)],
+    idempotency_key: Annotated[str | None, Header(min_length=8, max_length=128)] = None,
+) -> dict[str, Any]:
+    """Rate one card. The installed app queues reviews made offline and sends them later, each
+    with its own Idempotency-Key, so a resend after a lost answer cannot move the card twice
+    (invariant 6). Calls without a key (older pages) still work and simply run."""
+
+    def action() -> tuple[int, dict[str, Any]]:
+        return 200, cards.review(who.user, card_id, body.recalled)
+
     try:
-        return cards.review(who.user, card_id, body.recalled)
+        if idempotency_key is None:
+            return action()[1]
+        _, payload = idempotency.run_once(db, who.user.id, idempotency_key, "POST",
+                                          f"/flashcards/{card_id}/review",
+                                          body.model_dump(mode="json"), action)
+        return payload
+    except idempotency.IdempotencyConflict as exc:
+        raise HTTPException(409, "This Idempotency-Key was used for a different request.") from exc
     except NotFound as exc:
         raise HTTPException(404, "Not found") from exc
 
@@ -92,19 +111,28 @@ def get_skill_map(
     identity: Annotated[IdentityService, Depends(get_identity)],
     db: Annotated[Session, Depends(get_db)],
     settings: Annotated[Settings, Depends(get_settings)],
+    exam: str = "sat",
 ) -> dict[str, Any]:
     try:
         profile = identity.owned_profile(who.user, student_id)
     except NotFound as exc:
         raise HTTPException(404, "Not found") from exc
-    out = skills.skill_map(db, profile.id)
-    lesson_of = {x.skill_id: x.lesson_id for x in lessons.visible(settings)}
-    counts = count_by_skill(db, settings)
+    exam = _known_exam(exam)
+    out = skills.skill_map(db, profile.id, exam)
+    lesson_of = {x.skill_id: x.lesson_id for x in lessons.visible(settings, exam)}
+    counts = count_by_skill(db, settings, exam)
     for row in out["skills"]:
         row["lesson_id"] = lesson_of.get(row["skill_id"])
         row["questions"] = counts.get(row["skill_id"], 0)
         row["videos"] = len(videos.for_skill(row["skill_id"]))
     return out
+
+
+def _known_exam(exam: str) -> str:
+    try:
+        return exams.get(exam).id
+    except exams.UnknownExam as exc:
+        raise HTTPException(404, "Not found") from exc
 
 
 class LessonStep(BaseModel):
@@ -139,18 +167,20 @@ def list_lessons(
     identity: Annotated[IdentityService, Depends(get_identity)],
     db: Annotated[Session, Depends(get_db)],
     settings: Annotated[Settings, Depends(get_settings)],
+    exam: str = "sat",
 ) -> dict[str, Any]:
     try:
         profile = identity.owned_profile(who.user, student_id)
     except NotFound as exc:
         raise HTTPException(404, "Not found") from exc
+    exam = _known_exam(exam)
     done = {p.lesson_id: p for p in db.scalars(select(LessonProgress).where(
         LessonProgress.student_profile_id == profile.id))}
-    counts = count_by_skill(db, settings)
+    counts = count_by_skill(db, settings, exam)
     watched = _watched(db, profile.id)
-    names = {s.skill_id: s for s in skills.catalogue()}
+    names = {s.skill_id: s for s in skills.catalogue(exam)}
     out = []
-    for lesson in lessons.visible(settings):
+    for lesson in lessons.visible(settings, exam):
         row = done.get(lesson.lesson_id)
         info = names.get(lesson.skill_id)
         vids = videos.for_skill(lesson.skill_id)

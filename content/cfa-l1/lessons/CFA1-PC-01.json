@@ -1,0 +1,47 @@
+{
+ "lesson_id": "LESSON-CFA1-PC-01",
+ "version": 1,
+ "status": "draft",
+ "skill_id": "CFA1-PC-01",
+ "title": "Portfolio risk and return, part 1",
+ "summary": "Portfolio Construction: Portfolio risk and return, part 1.",
+ "minutes": 10,
+ "provenance": "original_ai_assisted",
+ "author": "Claude (AI-assisted outline)",
+ "copyright_declaration": "Original text written for Examutor. No CFA Institute or prep-provider text.",
+ "blocks": [
+  {
+   "type": "text",
+   "title": "Where this fits",
+   "body": "This lesson is about \"Portfolio risk and return, part 1\" in Portfolio Construction, which carries 8-12% of CFA Level I."
+  },
+  {
+   "type": "key_points",
+   "title": "Formulas to know",
+   "items": [
+    "Sharpe ratio: (Rp - Rf) / sigma_p",
+    "Beta: beta = Cov(Ri, Rm) / Var(Rm) = rho sigma_i / sigma_m"
+   ]
+  },
+  {
+   "type": "worked_example",
+   "title": "Worked example: sharpe ratio",
+   "problem": "A portfolio returned 14% with a standard deviation of 10%. The risk-free rate was 2%. What is its Sharpe ratio?",
+   "steps": [
+    "Sharpe ratio = (portfolio return - risk-free rate) / standard deviation of portfolio returns.",
+    "Computed in code and checked a second way: 1.20."
+   ],
+   "answer": "1.20"
+  },
+  {
+   "type": "text",
+   "title": "Status",
+   "body": "Outline only. The full explanation, more worked examples and a unit check are still being written, and every lesson is reviewed before students see it."
+  },
+  {
+   "type": "checkpoint",
+   "title": "Try one yourself",
+   "prompt": "Here is a practice question on this skill."
+  }
+ ]
+}

@@ -16,8 +16,7 @@ export const SITE_MENU = [
 
 /**
  * The floating pill header. Like Mock Test Room's: the logo is Home, the menu leads with the
- * course, then the free try-out and Packages, with Sign in, Sign up and the main action on the
- * right. Phones keep every link visible in a bottom tab bar instead of a hidden menu.
+ * course, then the free try-out and Packages, with Sign in and the main action on the right. Phones keep every link visible in a bottom tab bar instead of a hidden menu.
  */
 export function SiteHeader({ current }: { current?: string }) {
   return (
@@ -75,22 +74,21 @@ export function SiteTabBar({ current }: { current?: string }) {
   );
 }
 
+// One link per destination: no page appears twice.
 const FOOTER: { title: string; links: { href: string; label: string }[] }[] = [
   {
     title: "Courses",
     links: [
       { href: "/courses/sat", label: "Digital SAT" },
-      { href: "/courses/sat#skills", label: "Skills and lessons" },
       { href: "/courses/sat#format", label: "Test format" },
-      { href: "/courses", label: "Coming next" },
+      { href: "/courses", label: "All courses" },
     ],
   },
   {
     title: "Free",
     links: [
       { href: "/#look-inside", label: "Try a question" },
-      { href: "/sign-up", label: "Starting check" },
-      { href: "/courses/sat#skills", label: "Lessons and videos" },
+      { href: "/sign-up", label: "Start free" },
     ],
   },
   {
@@ -99,17 +97,14 @@ const FOOTER: { title: string; links: { href: string; label: string }[] }[] = [
       { href: "/packages", label: "Packages and prices" },
       { href: "/packages#code", label: "Use a voucher code" },
       { href: "/sign-in", label: "Sign in" },
-      { href: "/sign-up?as=learner", label: "Sign up as a learner" },
-      { href: "/sign-up?as=parent", label: "Sign up as a parent" },
     ],
   },
   {
     title: "Examutor",
     links: [
       { href: "/how-it-works", label: "How it works" },
-      { href: "/about", label: "About us" },
       { href: "/how-it-works#faq", label: "FAQ" },
-      { href: "/reset-password", label: "Reset password" },
+      { href: "/about", label: "About us" },
     ],
   },
 ];

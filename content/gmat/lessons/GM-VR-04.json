@@ -1,0 +1,72 @@
+{
+  "lesson_id": "LESSON-GM-VR-04",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "GM-VR-04",
+  "title": "Strengthen and weaken: move the conclusion",
+  "summary": "Find the conclusion and its gap, then choose the fact that makes the gap smaller (strengthen) or wider (weaken).",
+  "minutes": 10,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAT material.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Target the conclusion",
+      "body": "A strengthen answer makes the conclusion more likely to be true; a weaken answer makes it less likely. Neither has to prove or disprove it. Start as for an assumption question: find the conclusion and the gap. The best answer hits that gap."
+    },
+    {
+      "type": "text",
+      "title": "Cause-and-effect arguments",
+      "body": "Most strengthen and weaken questions involve a claimed cause. To weaken: show another cause, show the effect without the cause, or show the cause without the effect. To strengthen: rule out another cause, or show that where the cause is absent the effect is too."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: weaken",
+      "problem": "After Ostra Hospital required surgeons to complete a safety checklist before every operation, the rate of infections after surgery fell by 30 percent within a year. The hospital's director concludes that the checklist caused the fall.\n\nWhich, if true, most seriously weakens the director's conclusion? (A) Surgeons at Ostra report that the checklist takes only two minutes. (B) In the same year, Ostra replaced the air filters in all its operating theatres with a type known to reduce infections. (C) Wards at Ostra that did not use the checklist saw no fall in infections. (D) Other hospitals spend more on infection control than Ostra. (E) Infection rates at Ostra had been rising for several years before the checklist.",
+      "steps": [
+        "Conclusion: the checklist caused the fall. Gap: nothing else changed.",
+        "(B) gives a rival cause at the same time. It weakens.",
+        "(C) strengthens: no checklist, no fall. A trap when asked to weaken. (A) is irrelevant to infections. (D) is out of scope: other hospitals' spending. (E) makes the fall more striking, if anything, and does not offer another cause."
+      ],
+      "answer": "(B)"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a practice question. Decide whether you are strengthening or weakening before reading the options."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: strengthen",
+      "problem": "After Ostra Hospital required surgeons to complete a safety checklist before every operation, the rate of infections after surgery fell by 30 percent within a year. The hospital's director concludes that the checklist caused the fall.\n\nWhich, if true, most strengthens the conclusion?",
+      "steps": [
+        "Look for a fact that rules out a rival cause or shows the effect follows the cause.",
+        "Strong choice: 'Wards at Ostra that did not use the checklist saw no fall in infections over the same year.' It acts like a control group.",
+        "Also strong: 'No other change to Ostra's surgical procedures or equipment was made that year.' It removes alternatives."
+      ],
+      "answer": "A fact showing the fall happened only where the checklist was used."
+    },
+    {
+      "type": "text",
+      "title": "Common traps",
+      "body": "Strengthens when asked to weaken (or the reverse): write S or W on your scrap paper before reading options.\n\nIrrelevant detail: facts about cost, popularity or ease of use rarely touch a causal claim.\n\nOut of scope: other hospitals, other years or other measures than the one in the conclusion.\n\nStrength of the rival: the best weakener gives an alternative cause that could plausibly explain the whole effect, at the same time and place."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Find the conclusion and the gap first.",
+        "Weaken: another cause, effect without cause, cause without effect.",
+        "Strengthen: rule out another cause, or show no cause means no effect.",
+        "The answer need not prove or disprove; it shifts the odds.",
+        "Write S or W before reading the options."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

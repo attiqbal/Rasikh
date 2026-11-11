@@ -1,19 +1,17 @@
-# Examutor, locked private server.
+# Examutor, public server.
 #
-# Everything (pages, API, even robots.txt) sits behind one browser password prompt. Each approved
-# person has their own line in deploy/access/users.caddy (made with deploy/people.sh), so access can be removed
-# per person. Nobody without a line there sees anything, and search engines see only a 401.
-#
-# Caddy gets and renews the HTTPS certificate for EXAMUTOR_DOMAIN by itself.
+# Open to everyone (the password lock was removed on Atif's instruction, 2026-11-11). The app and
+# API check the signed-in session themselves. Search engines may index the public pages; /app/*
+# and /api/* are marked noindex below. Caddy gets and renews the HTTPS certificate for
+# EXAMUTOR_DOMAIN by itself.
 {
 	email {$ACME_EMAIL}
 }
 
-# Applied to normal answers and again in handle_errors below: Caddy drops these on error answers
-# (such as the 401 password prompt), so without the second import those went out without them.
+# Applied to normal answers and again in handle_errors below: Caddy drops these on error answers,
+# so without the second import those went out without them.
 (security_headers) {
 	header {
-		X-Robots-Tag "noindex, nofollow, noarchive, nosnippet"
 		Strict-Transport-Security "max-age=31536000"
 		-Server
 	}
@@ -24,21 +22,17 @@
 
 	import security_headers
 
-	basic_auth {
-		import /etc/caddy/access/users.caddy
-	}
+	# The signed-in app and the API are never indexed.
+	@private path /app/* /api/*
+	header @private X-Robots-Tag "noindex, nofollow, noarchive, nosnippet"
 
 	# The browser calls /api/v1/... on this same address; send those straight to the API.
-	# The password-prompt header is dropped so it never reaches the app or its logs.
 	handle /api/v1/* {
-		reverse_proxy api:8000 {
-			header_up -Authorization
-		}
+		reverse_proxy api:8000
 	}
 
-	# Lecture videos (deploy/videos.sh puts them in /srv/examutor/videos on the server), behind
-	# the same lock. file_server answers range requests, so seeking works without downloading
-	# the whole file. "private" keeps shared caches from storing them.
+	# Lecture videos (deploy/videos.sh puts them in /srv/examutor/videos on the
+	# server). file_server answers range requests, so seeking works without downloading the whole file. "private" keeps shared caches from storing them.
 	handle_path /videos/* {
 		root * /srv/videos
 		@captions path *.vtt
@@ -48,9 +42,7 @@
 	}
 
 	handle {
-		reverse_proxy web:3000 {
-			header_up -Authorization
-		}
+		reverse_proxy web:3000
 	}
 
 	handle_errors {

@@ -1,0 +1,73 @@
+{
+  "lesson_id": "LESSON-GM-VR-03",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "GM-VR-03",
+  "title": "Assumptions: find the gap",
+  "summary": "Separate premise from conclusion, name the jump between them, and confirm your choice with the negation test.",
+  "minutes": 10,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAT material.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Arguments have a gap",
+      "body": "A critical reasoning argument gives evidence (premises) and a claim (conclusion). An assumption is an unstated premise the conclusion depends on. Look for a new idea in the conclusion that the evidence never mentions: the assumption links the two."
+    },
+    {
+      "type": "text",
+      "title": "The negation test",
+      "body": "Once you have a candidate, negate it: turn it into its opposite. If the argument collapses, the candidate is a needed assumption. If the argument survives, it is not.\n\nNegate carefully. The opposite of 'all deliveries will be shorter' is 'at least one delivery will not be shorter', not 'all deliveries will be longer'."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a plan argument",
+      "problem": "Kestrel Foods plans to move its warehouse from the city centre to a site beside the ring motorway, 30 kilometres away. Since most of the supermarkets it supplies are on or near the motorway, the company concludes that the move will reduce the total distance its lorries travel each week.\n\nThe argument assumes which of the following? (A) The move will reduce the total distance its lorries travel. (B) All of Kestrel's customers are located on the motorway. (C) The extra distance to customers away from the motorway will not outweigh the distance saved on supermarket deliveries. (D) Fuel prices will stay the same after the move. (E) Supermarkets are Kestrel's most profitable customers.",
+      "steps": [
+        "Premise: most supermarkets are near the motorway. Conclusion: total distance falls. Gap: 'most' is not 'all', and what about the other customers?",
+        "Negate (C): the extra distance to other customers does outweigh the savings. Then the total distance rises, and the conclusion fails. So (C) is needed.",
+        "(A) restates the conclusion. (B) is too extreme: the argument can survive with a few customers elsewhere. (D) is about cost, not distance. (E) is about profit, which is off the point."
+      ],
+      "answer": "(C)"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "Here is a practice assumption question. Name the gap before reading the options."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a cause argument",
+      "problem": "After the town of Brell cut its library's weekday opening hours, visits fell by a quarter. A council member argues that restoring the old hours will bring visits back to their earlier level. Which assumption does the argument need?",
+      "steps": [
+        "Conclusion: restoring hours will restore visits. Evidence: visits fell after hours were cut.",
+        "Gap: the argument treats the cut as the cause of the fall.",
+        "A needed assumption: nothing else that happened at the same time (a new online catalogue, a closed bus route) accounts for most of the fall.",
+        "Negate it: something else caused the fall. Then restoring hours may not bring visits back. The argument fails, so the assumption is needed."
+      ],
+      "answer": "No other change at the same time caused most of the fall in visits."
+    },
+    {
+      "type": "text",
+      "title": "Common traps",
+      "body": "Restates the conclusion: an option that repeats the claim adds nothing.\n\nToo extreme: 'all', 'never' and 'only' options are often more than the argument needs. A needed assumption is usually modest.\n\nRelevant to the topic but not needed: it may be true and on topic, but the negation test leaves the argument standing."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Find the new idea in the conclusion that the evidence does not cover.",
+        "An assumption bridges evidence and conclusion.",
+        "Negate the option: if the argument collapses, it is needed.",
+        "Needed assumptions are usually modest, not extreme.",
+        "Cause arguments assume no other cause; plan arguments assume nothing blocks the plan."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another practice question on the same skill."
+    }
+  ]
+}

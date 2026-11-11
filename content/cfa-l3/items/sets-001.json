@@ -1,0 +1,2166 @@
+{
+ "exam": "cfa-l3",
+ "batch": "sets-001",
+ "items": [
+  {
+   "question_id": "CFA3-AA-S61cc3181-Q1",
+   "version": 1,
+   "status": "draft",
+   "section": "AA",
+   "domain": "Asset Allocation",
+   "skill_id": "CFA3-AA-02",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-AA-S61cc3181",
+   "set_position": 1,
+   "set_size": 4,
+   "stimulus": "Tamarind Bay Foundation, a perpetual endowment, is setting capital market expectations for a ten-year planning horizon. Analyst Priya Venkataram uses a building-block approach for domestic large-cap equities, with these inputs.\n\n| Equity input | Value |\n|---|---|\n| Dividend yield | 2.2% |\n| Net share repurchase yield | 0.4% |\n| Expected inflation | 2.0% |\n| Expected real earnings growth | 1.8% |\n| Expected annual repricing (P/E change) | -0.6% |\n\nFor active small-cap managers, Priya averaged ten-year returns from a database that lists only funds still operating today. For the foundation's investment-grade corporate bonds, her draft states the expected return as the 5.6% yield to maturity. Her estimate of annual expected credit losses on these bonds is 0.7%, and the ten-year government yield is 4.3%. She also proposes to use the average equity return since 2010 as the forecast, even though that period was a single long expansion with policy rates near zero for most of it.",
+   "stem": "Using the inputs in the table and a Grinold-Kroner style decomposition, the expected annual return on domestic large-cap equities is closest to:",
+   "options": [
+    "A) 5.8%",
+    "B) 5.0%",
+    "C) 6.4%"
+   ],
+   "correct_answer": "A",
+   "explanation": "Expected equity return is approximately income return plus nominal earnings growth plus repricing. Income return = dividend yield 2.2% + net repurchase yield 0.4% = 2.6%. Nominal earnings growth is approximately inflation 2.0% + real growth 1.8% = 3.8%. Repricing = -0.6%. Total = 2.6 + 3.8 - 0.6 = 5.8%. B (5.0%) subtracts the repurchase yield as if it were share issuance: 2.2 - 0.4 + 3.8 - 0.6 = 5.0%. C (6.4%) leaves out the negative repricing term: 2.6 + 3.8 = 6.4%.",
+   "distractors": {
+    "B": "Sign error on net repurchases: treating a net buyback yield as dilution (net issuance) rather than as a return contribution.",
+    "C": "Ignoring the valuation (repricing) component, i.e. assuming the P/E ratio is constant when the inputs say it will compress."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-AA-S61cc3181-Q2",
+   "version": 1,
+   "status": "draft",
+   "section": "AA",
+   "domain": "Asset Allocation",
+   "skill_id": "CFA3-AA-01",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-AA-S61cc3181",
+   "set_position": 2,
+   "set_size": 4,
+   "stimulus": "Tamarind Bay Foundation, a perpetual endowment, is setting capital market expectations for a ten-year planning horizon. Analyst Priya Venkataram uses a building-block approach for domestic large-cap equities, with these inputs.\n\n| Equity input | Value |\n|---|---|\n| Dividend yield | 2.2% |\n| Net share repurchase yield | 0.4% |\n| Expected inflation | 2.0% |\n| Expected real earnings growth | 1.8% |\n| Expected annual repricing (P/E change) | -0.6% |\n\nFor active small-cap managers, Priya averaged ten-year returns from a database that lists only funds still operating today. For the foundation's investment-grade corporate bonds, her draft states the expected return as the 5.6% yield to maturity. Her estimate of annual expected credit losses on these bonds is 0.7%, and the ten-year government yield is 4.3%. She also proposes to use the average equity return since 2010 as the forecast, even though that period was a single long expansion with policy rates near zero for most of it.",
+   "stem": "Regarding Priya's plan to use the average equity return since 2010 as the forecast, the most appropriate response is to:",
+   "options": [
+    "A) switch from monthly to daily observations to shrink the estimation error of the mean",
+    "B) treat the sample as one regime and blend it with forward-looking, valuation-based estimates",
+    "C) keep the historical average unadjusted, since any sample of this length is stationary"
+   ],
+   "correct_answer": "B",
+   "explanation": "A sample covering one expansion with unusually low policy rates may not reflect conditions over the next decade, so the statistical properties may not be stable (non-stationarity, regime risk). The sound step is to combine the historical estimate with forward-looking, valuation-based estimates such as the building-block figure and to test them for consistency with the expected regime. A is wrong because the precision of an estimated mean depends on the length of the period covered, not on how often within it returns are sampled. C is wrong because sample length does not make a series stationary, and a single expansion does not contain the full range of conditions.",
+   "distractors": {
+    "A": "Believing that more frequent observations improve the precision of the estimated mean return, when only a longer time span does.",
+    "C": "Assuming a long sample is automatically representative of the future (ignoring non-stationarity and regime change)."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-AA-S61cc3181-Q3",
+   "version": 1,
+   "status": "draft",
+   "section": "AA",
+   "domain": "Asset Allocation",
+   "skill_id": "CFA3-AA-01",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-AA-S61cc3181",
+   "set_position": 3,
+   "set_size": 4,
+   "stimulus": "Tamarind Bay Foundation, a perpetual endowment, is setting capital market expectations for a ten-year planning horizon. Analyst Priya Venkataram uses a building-block approach for domestic large-cap equities, with these inputs.\n\n| Equity input | Value |\n|---|---|\n| Dividend yield | 2.2% |\n| Net share repurchase yield | 0.4% |\n| Expected inflation | 2.0% |\n| Expected real earnings growth | 1.8% |\n| Expected annual repricing (P/E change) | -0.6% |\n\nFor active small-cap managers, Priya averaged ten-year returns from a database that lists only funds still operating today. For the foundation's investment-grade corporate bonds, her draft states the expected return as the 5.6% yield to maturity. Her estimate of annual expected credit losses on these bonds is 0.7%, and the ten-year government yield is 4.3%. She also proposes to use the average equity return since 2010 as the forecast, even though that period was a single long expansion with policy rates near zero for most of it.",
+   "stem": "Priya's estimate of active small-cap manager returns, taken from a database containing only funds still operating, is most likely:",
+   "options": [
+    "A) understated, because the funds that closed were mainly top performers",
+    "B) unbiased, because averaging over many funds removes the errors",
+    "C) overstated, because underperforming funds that closed are missing from the sample"
+   ],
+   "correct_answer": "C",
+   "explanation": "Funds that perform poorly tend to be closed or merged away, so a survivor-only database omits them and the average return of the remaining funds is biased upward (survivorship bias). A is wrong because it reverses the direction: closure is mostly associated with weak, not strong, results. B is wrong because averaging reduces random error but cannot repair a systematic selection effect in which funds are included.",
+   "distractors": {
+    "A": "Getting the direction of survivorship bias backwards by assuming the missing funds were the best ones.",
+    "B": "Law-of-large-numbers fallacy: believing a large sample cures a systematic sampling bias."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-AA-S61cc3181-Q4",
+   "version": 1,
+   "status": "draft",
+   "section": "AA",
+   "domain": "Asset Allocation",
+   "skill_id": "CFA3-AA-02",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-AA-S61cc3181",
+   "set_position": 4,
+   "set_size": 4,
+   "stimulus": "Tamarind Bay Foundation, a perpetual endowment, is setting capital market expectations for a ten-year planning horizon. Analyst Priya Venkataram uses a building-block approach for domestic large-cap equities, with these inputs.\n\n| Equity input | Value |\n|---|---|\n| Dividend yield | 2.2% |\n| Net share repurchase yield | 0.4% |\n| Expected inflation | 2.0% |\n| Expected real earnings growth | 1.8% |\n| Expected annual repricing (P/E change) | -0.6% |\n\nFor active small-cap managers, Priya averaged ten-year returns from a database that lists only funds still operating today. For the foundation's investment-grade corporate bonds, her draft states the expected return as the 5.6% yield to maturity. Her estimate of annual expected credit losses on these bonds is 0.7%, and the ten-year government yield is 4.3%. She also proposes to use the average equity return since 2010 as the forecast, even though that period was a single long expansion with policy rates near zero for most of it.",
+   "stem": "Assume the corporate bonds are held to maturity, yields stay unchanged, and rolldown and currency effects are zero. The best estimate of their expected annual return is:",
+   "options": [
+    "A) 5.6%",
+    "B) 4.9%",
+    "C) 1.3%"
+   ],
+   "correct_answer": "B",
+   "explanation": "The yield to maturity is a promised return. The expected return is approximately the yield less expected credit losses: 5.6% - 0.7% = 4.9%. A (5.6%) treats the promised yield as the expected return and ignores expected default losses. C (1.3%) is the spread over the government yield (5.6% - 4.3%), which is compensation for credit and other risk, not the return itself; the total expected return includes the base yield.",
+   "distractors": {
+    "A": "Treating the promised yield to maturity as the expected return, ignoring expected credit losses.",
+    "C": "Confusing the credit spread (excess yield over government bonds) with the total expected return."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-AA-S84bc28f1-Q1",
+   "version": 1,
+   "status": "draft",
+   "section": "AA",
+   "domain": "Asset Allocation",
+   "skill_id": "CFA3-AA-03",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-AA-S84bc28f1",
+   "set_position": 1,
+   "set_size": 4,
+   "stimulus": "Larkspur Industries sponsors a closed defined benefit pension plan. The trustees, led by chair Tomas Reyes, are reviewing the strategic asset allocation.\n\n| Item | Value |\n|---|---|\n| Plan assets | $480 million |\n| Present value of liabilities | $600 million |\n| Liability duration | 14 years |\n| Retirees' share of liabilities | 55% |\n\nLarkspur is a cyclical manufacturer whose earnings have historically fallen when equity markets fall. One trustee proposes choosing the allocation by maximising the Sharpe ratio of the asset portfolio alone. An optimizer run with the consultant's inputs puts 62% in emerging market small-cap equity and 0% in most other asset classes. The trustees are also discussing a liability-hedging portfolio of bonds with a duration of 14 years, sized at 60% of plan assets ($288 million), with the remainder in return-seeking assets.",
+   "stem": "Which approach to setting the strategic allocation is most appropriate for this plan?",
+   "options": [
+    "A) Asset-only, maximising the Sharpe ratio of the asset portfolio",
+    "B) Goal-based, with a separate sub-portfolio and risk tolerance for each goal",
+    "C) Liability-relative, managing the risk of the funded status"
+   ],
+   "correct_answer": "C",
+   "explanation": "A defined benefit plan exists to meet a stream of contractual liabilities, so the key risk is a shortfall of assets relative to liabilities (surplus or funded-status risk). A liability-relative approach models assets and liabilities together. A is better suited to investors without explicit liabilities, such as many endowments, and ignores how the liabilities move. B is a framework for individuals with several distinct goals of differing priority; the plan has one liability stream with a single sponsor.",
+   "distractors": {
+    "A": "Applying an asset-only framework and ignoring that the liabilities move with interest rates and inflation.",
+    "B": "Applying a goal-based, individual-investor framework to an institution with a single liability stream."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-AA-S84bc28f1-Q2",
+   "version": 1,
+   "status": "draft",
+   "section": "AA",
+   "domain": "Asset Allocation",
+   "skill_id": "CFA3-AA-04",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-AA-S84bc28f1",
+   "set_position": 2,
+   "set_size": 4,
+   "stimulus": "Larkspur Industries sponsors a closed defined benefit pension plan. The trustees, led by chair Tomas Reyes, are reviewing the strategic asset allocation.\n\n| Item | Value |\n|---|---|\n| Plan assets | $480 million |\n| Present value of liabilities | $600 million |\n| Liability duration | 14 years |\n| Retirees' share of liabilities | 55% |\n\nLarkspur is a cyclical manufacturer whose earnings have historically fallen when equity markets fall. One trustee proposes choosing the allocation by maximising the Sharpe ratio of the asset portfolio alone. An optimizer run with the consultant's inputs puts 62% in emerging market small-cap equity and 0% in most other asset classes. The trustees are also discussing a liability-hedging portfolio of bonds with a duration of 14 years, sized at 60% of plan assets ($288 million), with the remainder in return-seeking assets.",
+   "stem": "The most appropriate response to the optimizer's 62% allocation to emerging market small-cap equity is to:",
+   "options": [
+    "A) add realistic allocation limits and test how sensitive the output is to the input estimates",
+    "B) switch to equal weights for every asset class, since estimation error makes optimization worthless",
+    "C) accept the output, since an optimizer's result is optimal for the inputs it was given"
+   ],
+   "correct_answer": "A",
+   "explanation": "Mean-variance optimization is highly sensitive to small changes in expected returns, volatilities and correlations, and tends to produce concentrated, corner-type solutions that load on assets whose inputs are over-estimated. Practical remedies are allocation constraints, sensitivity testing, resampling or shrinking the inputs towards a reference such as equilibrium returns. B overreacts: estimation error calls for better inputs and constraints, not abandoning structure. C confuses mathematical optimality given the inputs with a reliable allocation when the inputs are uncertain.",
+   "distractors": {
+    "B": "Overreacting to estimation error by abandoning optimization entirely instead of constraining and stress-testing it.",
+    "C": "Treating 'optimal given the inputs' as 'optimal', ignoring input estimation error and the optimizer's tendency to amplify it."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-AA-S84bc28f1-Q3",
+   "version": 1,
+   "status": "draft",
+   "section": "AA",
+   "domain": "Asset Allocation",
+   "skill_id": "CFA3-AA-04",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-AA-S84bc28f1",
+   "set_position": 3,
+   "set_size": 4,
+   "stimulus": "Larkspur Industries sponsors a closed defined benefit pension plan. The trustees, led by chair Tomas Reyes, are reviewing the strategic asset allocation.\n\n| Item | Value |\n|---|---|\n| Plan assets | $480 million |\n| Present value of liabilities | $600 million |\n| Liability duration | 14 years |\n| Retirees' share of liabilities | 55% |\n\nLarkspur is a cyclical manufacturer whose earnings have historically fallen when equity markets fall. One trustee proposes choosing the allocation by maximising the Sharpe ratio of the asset portfolio alone. An optimizer run with the consultant's inputs puts 62% in emerging market small-cap equity and 0% in most other asset classes. The trustees are also discussing a liability-hedging portfolio of bonds with a duration of 14 years, sized at 60% of plan assets ($288 million), with the remainder in return-seeking assets.",
+   "stem": "Assuming parallel yield shifts and ignoring convexity, the share of the liabilities' interest rate sensitivity hedged by the liability-hedging portfolio is closest to:",
+   "options": [
+    "A) 60%",
+    "B) 80%",
+    "C) 48%"
+   ],
+   "correct_answer": "C",
+   "explanation": "Compare dollar durations. Liabilities: $600 million x 14 = 8,400. Liability-hedging portfolio: $288 million x 14 = 4,032. Hedge ratio = 4,032 / 8,400 = 48%. Because the durations are equal this also equals 288 / 600 = 48%. A (60%) uses the 60% portfolio weight, which is a share of assets, not of liabilities. B (80%) is the funded ratio (480 / 600), which describes the whole asset pool and would apply only if every asset were in the hedging portfolio.",
+   "distractors": {
+    "A": "Confusing the portfolio weight of the hedging assets (60% of assets) with the hedge ratio against the liabilities.",
+    "B": "Using the funded ratio as the hedge ratio, as if all plan assets were in the hedging portfolio."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-AA-S84bc28f1-Q4",
+   "version": 1,
+   "status": "draft",
+   "section": "AA",
+   "domain": "Asset Allocation",
+   "skill_id": "CFA3-AA-03",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-AA-S84bc28f1",
+   "set_position": 4,
+   "set_size": 4,
+   "stimulus": "Larkspur Industries sponsors a closed defined benefit pension plan. The trustees, led by chair Tomas Reyes, are reviewing the strategic asset allocation.\n\n| Item | Value |\n|---|---|\n| Plan assets | $480 million |\n| Present value of liabilities | $600 million |\n| Liability duration | 14 years |\n| Retirees' share of liabilities | 55% |\n\nLarkspur is a cyclical manufacturer whose earnings have historically fallen when equity markets fall. One trustee proposes choosing the allocation by maximising the Sharpe ratio of the asset portfolio alone. An optimizer run with the consultant's inputs puts 62% in emerging market small-cap equity and 0% in most other asset classes. The trustees are also discussing a liability-hedging portfolio of bonds with a duration of 14 years, sized at 60% of plan assets ($288 million), with the remainder in return-seeking assets.",
+   "stem": "Which statement about Larkspur's cyclical earnings is most appropriate when setting the risk of the return-seeking portfolio?",
+   "options": [
+    "A) They reduce the plan's ability to take risk, since an equity decline would hurt the funded status and the sponsor's capacity to fund shortfalls together",
+    "B) They raise the plan's ability to take risk, since the sponsor can cover deficits from strong earnings in later years",
+    "C) They are irrelevant, since the plan is a separate legal entity and only the funded ratio matters"
+   ],
+   "correct_answer": "A",
+   "explanation": "The sponsor stands behind the plan, so its financial strength is part of the plan's ability to bear risk. Because Larkspur's earnings fall when equities fall, a bad market outcome would both widen the funding gap and weaken the sponsor's ability to close it, which argues for limiting the risk of the return-seeking portfolio. B assumes later good years will rescue the plan, ignoring that the shortfall and the sponsor's weakness arrive at the same time. C ignores that the sponsor is the ultimate source of contributions.",
+   "distractors": {
+    "B": "Assuming the sponsor can recover shortfalls later without recognising that sponsor weakness and plan losses are positively correlated.",
+    "C": "Ignoring the sponsor's financial position because the plan is legally separate, though the sponsor funds any deficit."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-AA-S809b3466-Q1",
+   "version": 1,
+   "status": "draft",
+   "section": "AA",
+   "domain": "Asset Allocation",
+   "skill_id": "CFA3-AA-05",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-AA-S809b3466",
+   "set_position": 1,
+   "set_size": 4,
+   "stimulus": "Imani and Rafael Duarte, ages 52 and 50, have $3.0 million of investable assets and ask Wren Advisory for an allocation built around their goals. Rafael is a senior engineer at Halden Corp.\n\n| Holding | Value | Note |\n|---|---|---|\n| Halden Corp shares | $1.1 million | Taxable; very low cost basis |\n| Diversified stock and bond portfolio | $1.5 million | Taxable; liquid |\n| Private real estate partnership | $0.4 million | Locked up for 7 more years |\n\nTheir goals are: (1) $250,000 for a daughter's tuition, due in three years; (2) core retirement spending from age 65, which they call essential; and (3) a lake house in about 15 years, which they describe as nice to have. Selling any Halden shares would realise a large taxable capital gain. They plan to keep contributing from Rafael's salary for the next decade.",
+   "stem": "The most appropriate way to fund the tuition goal is to:",
+   "options": [
+    "A) invest the amount in a diversified equity portfolio to capture the equity risk premium",
+    "B) hold it in high-quality, short-maturity liquid assets in a sub-portfolio sized to the amount due",
+    "C) count the real estate partnership as a source, because of its high expected return"
+   ],
+   "correct_answer": "B",
+   "explanation": "The goal has a fixed amount, a fixed date three years away and high priority, so the time horizon is short and the liquidity need is certain. The liquid portfolio should fund it with a sub-portfolio of high-quality, short-maturity assets so that market declines cannot cause a shortfall. A relies on a long-run risk premium that is not reliable over three years. C ignores the lock-up: the partnership cannot be sold for seven more years, so it cannot meet a liquidity need in three.",
+   "distractors": {
+    "A": "Applying a long-run equity risk premium to a short, fixed-date liability, ignoring horizon and sequence risk.",
+    "C": "Ignoring the liquidity constraint by treating an illiquid, locked-up asset as available funding."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-AA-S809b3466-Q2",
+   "version": 1,
+   "status": "draft",
+   "section": "AA",
+   "domain": "Asset Allocation",
+   "skill_id": "CFA3-AA-05",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-AA-S809b3466",
+   "set_position": 2,
+   "set_size": 4,
+   "stimulus": "Imani and Rafael Duarte, ages 52 and 50, have $3.0 million of investable assets and ask Wren Advisory for an allocation built around their goals. Rafael is a senior engineer at Halden Corp.\n\n| Holding | Value | Note |\n|---|---|---|\n| Halden Corp shares | $1.1 million | Taxable; very low cost basis |\n| Diversified stock and bond portfolio | $1.5 million | Taxable; liquid |\n| Private real estate partnership | $0.4 million | Locked up for 7 more years |\n\nTheir goals are: (1) $250,000 for a daughter's tuition, due in three years; (2) core retirement spending from age 65, which they call essential; and (3) a lake house in about 15 years, which they describe as nice to have. Selling any Halden shares would realise a large taxable capital gain. They plan to keep contributing from Rafael's salary for the next decade.",
+   "stem": "Which recommendation on the Halden Corp shares is most appropriate?",
+   "options": [
+    "A) Diversify in stages over several tax years, using tax-aware methods, accepting some realised gains",
+    "B) Hold the whole position indefinitely, since a sale would trigger a large tax bill",
+    "C) Sell the whole position now to remove the stock risk, whatever the tax cost"
+   ],
+   "correct_answer": "A",
+   "explanation": "The position is concentrated, and Rafael's salary also depends on Halden, so the household has additional exposure to the same company through human capital. Taxes are a real constraint but should not freeze the decision. A staged reduction, possibly combined with tax-aware tools such as offsetting losses, gifting or hedging, balances risk reduction against tax cost. B lets a tax-driven inertia override the diversification need. C ignores the tax constraint and may incur a larger tax cost than necessary.",
+   "distractors": {
+    "B": "Tax-driven inertia: allowing the embedded gain to justify holding a risky concentrated position.",
+    "C": "Ignoring the tax constraint and treating risk reduction as the only objective."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-AA-S809b3466-Q3",
+   "version": 1,
+   "status": "draft",
+   "section": "AA",
+   "domain": "Asset Allocation",
+   "skill_id": "CFA3-AA-03",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-AA-S809b3466",
+   "set_position": 3,
+   "set_size": 4,
+   "stimulus": "Imani and Rafael Duarte, ages 52 and 50, have $3.0 million of investable assets and ask Wren Advisory for an allocation built around their goals. Rafael is a senior engineer at Halden Corp.\n\n| Holding | Value | Note |\n|---|---|---|\n| Halden Corp shares | $1.1 million | Taxable; very low cost basis |\n| Diversified stock and bond portfolio | $1.5 million | Taxable; liquid |\n| Private real estate partnership | $0.4 million | Locked up for 7 more years |\n\nTheir goals are: (1) $250,000 for a daughter's tuition, due in three years; (2) core retirement spending from age 65, which they call essential; and (3) a lake house in about 15 years, which they describe as nice to have. Selling any Halden shares would realise a large taxable capital gain. They plan to keep contributing from Rafael's salary for the next decade.",
+   "stem": "Compared with a single household mean-variance allocation, a goal-based approach for the Duartes would:",
+   "options": [
+    "A) apply one risk tolerance to the whole household and divide the result across goals pro rata",
+    "B) give every goal the same required probability of success, so each sub-portfolio holds the same mix",
+    "C) set a higher required probability of success and a more conservative mix for the essential goal than for the lake house"
+   ],
+   "correct_answer": "C",
+   "explanation": "A goal-based approach builds sub-portfolios for goals and sets the required probability of success by priority. The essential retirement spending needs a high probability of success and therefore a more conservative mix, while the aspirational lake house can accept more risk and a lower probability. A describes a single-risk-tolerance approach with goal labels attached, which is not goal-based. B ignores the different priorities of the goals.",
+   "distractors": {
+    "A": "Treating goal-based as a household mean-variance allocation with goal labels, ignoring goal-specific risk tolerance.",
+    "B": "Ignoring goal priority by assuming all goals deserve the same probability of success."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-AA-S809b3466-Q4",
+   "version": 1,
+   "status": "draft",
+   "section": "AA",
+   "domain": "Asset Allocation",
+   "skill_id": "CFA3-AA-04",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-AA-S809b3466",
+   "set_position": 4,
+   "set_size": 4,
+   "stimulus": "Imani and Rafael Duarte, ages 52 and 50, have $3.0 million of investable assets and ask Wren Advisory for an allocation built around their goals. Rafael is a senior engineer at Halden Corp.\n\n| Holding | Value | Note |\n|---|---|---|\n| Halden Corp shares | $1.1 million | Taxable; very low cost basis |\n| Diversified stock and bond portfolio | $1.5 million | Taxable; liquid |\n| Private real estate partnership | $0.4 million | Locked up for 7 more years |\n\nTheir goals are: (1) $250,000 for a daughter's tuition, due in three years; (2) core retirement spending from age 65, which they call essential; and (3) a lake house in about 15 years, which they describe as nice to have. Selling any Halden shares would realise a large taxable capital gain. They plan to keep contributing from Rafael's salary for the next decade.",
+   "stem": "For the taxable accounts, the most appropriate rebalancing policy is to:",
+   "options": [
+    "A) rebalance exactly back to target every month, regardless of cost",
+    "B) use reasonably wide percentage ranges, and direct contributions and dividends to underweight classes first",
+    "C) never rebalance, because the gains are only unrealised"
+   ],
+   "correct_answer": "B",
+   "explanation": "Rebalancing controls drift from the target risk profile, but trades in a taxable account realise gains and incur costs. Wider tolerance bands reduce the number of trades, and directing new contributions and dividends to underweight asset classes moves the portfolio back toward target without selling. A ignores transaction costs and taxes. C lets the mix drift, so the portfolio's risk would no longer match the strategic allocation.",
+   "distractors": {
+    "A": "Ignoring transaction costs and tax on realised gains when choosing a rebalancing rule.",
+    "C": "Letting the portfolio drift because unrealised gains are untaxed, which abandons the strategic risk level."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-DRM-Sc58a265f-Q1",
+   "version": 1,
+   "status": "draft",
+   "section": "DRM",
+   "domain": "Derivatives and Risk Management",
+   "skill_id": "CFA3-DRM-01",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-DRM-Sc58a265f",
+   "set_position": 1,
+   "set_size": 4,
+   "stimulus": "Marisol Quennell, a retired client, holds 40,000 shares of Halvorsen Tools (HVT), bought at a very low cost basis and now trading at $50.00 (position value $2.0 million). She does not want to sell the shares. She wants protection against a fall of more than 10%, will not pay cash for it, and would accept giving up gains above 10%. Her adviser, Tobias Reyes, is reviewing three-month European-style options on HVT, quoted per share:\n\n| Option | Strike | Premium |\n|---|---|---|\n| Call | 55 | 1.80 |\n| Put | 45 | 1.20 |\n| Put | 50 | 2.90 |\n\nTobias also believes the implied volatility embedded in these prices is higher than the volatility HVT will actually realise over the next three months. Ignore dividends, taxes and transaction costs.",
+   "stem": "If Tobias holds the shares and adds a collar (long the 45 put, short the 55 call), what is the maximum gain per share at expiry, measured from the current price of $50.00?",
+   "options": [
+    "A) $5.00",
+    "B) $5.60",
+    "C) $4.40"
+   ],
+   "correct_answer": "B",
+   "explanation": "The collar earns a net premium of 1.80 received minus 1.20 paid, which is a 0.60 credit per share. The shares gain at most 55 - 50 = 5.00 before the call caps the position, so the maximum gain is 5.00 + 0.60 = $5.60. A ignores the net premium. C subtracts the 0.60 as though the collar were a net cost (5.00 - 0.60) and so understates the gain; $4.40 is also the collar's maximum loss per share, which is a different quantity.",
+   "distractors": {
+    "A": "Ignoring the net option premium and counting only the stock gain up to the strike.",
+    "C": "Treating the net credit as a net debit (sign error on the premium), or confusing maximum gain with maximum loss."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-DRM-Sc58a265f-Q2",
+   "version": 1,
+   "status": "draft",
+   "section": "DRM",
+   "domain": "Derivatives and Risk Management",
+   "skill_id": "CFA3-DRM-01",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-DRM-Sc58a265f",
+   "set_position": 2,
+   "set_size": 4,
+   "stimulus": "Marisol Quennell, a retired client, holds 40,000 shares of Halvorsen Tools (HVT), bought at a very low cost basis and now trading at $50.00 (position value $2.0 million). She does not want to sell the shares. She wants protection against a fall of more than 10%, will not pay cash for it, and would accept giving up gains above 10%. Her adviser, Tobias Reyes, is reviewing three-month European-style options on HVT, quoted per share:\n\n| Option | Strike | Premium |\n|---|---|---|\n| Call | 55 | 1.80 |\n| Put | 45 | 1.20 |\n| Put | 50 | 2.90 |\n\nTobias also believes the implied volatility embedded in these prices is higher than the volatility HVT will actually realise over the next three months. Ignore dividends, taxes and transaction costs.",
+   "stem": "Which strategy best fits Marisol's stated constraints?",
+   "options": [
+    "A) Buy the 50 put",
+    "B) Write the 55 call only",
+    "C) Buy the 45 put and write the 55 call"
+   ],
+   "correct_answer": "C",
+   "explanation": "The collar sets a floor at 45 (a 10% loss), caps gains at 55 (a 10% gain) and produces a net credit of 0.60 per share, about $24,000 on 40,000 shares, so she pays no cash. A costs 2.90 per share, about $116,000 in cash, which breaks her no-cash rule, and it leaves full upside that she has said she would give up. B brings in 1.80 but cushions a fall by only that amount, about 3.6% of the price, so it does not protect against a fall of more than 10%.",
+   "distractors": {
+    "A": "Assuming downside protection can be bought without a cash outlay, and overlooking the 2.90 premium.",
+    "B": "Treating call premium income as equivalent to put protection, when it cushions a decline only by the premium received."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-DRM-Sc58a265f-Q3",
+   "version": 1,
+   "status": "draft",
+   "section": "DRM",
+   "domain": "Derivatives and Risk Management",
+   "skill_id": "CFA3-DRM-01",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-DRM-Sc58a265f",
+   "set_position": 3,
+   "set_size": 4,
+   "stimulus": "Marisol Quennell, a retired client, holds 40,000 shares of Halvorsen Tools (HVT), bought at a very low cost basis and now trading at $50.00 (position value $2.0 million). She does not want to sell the shares. She wants protection against a fall of more than 10%, will not pay cash for it, and would accept giving up gains above 10%. Her adviser, Tobias Reyes, is reviewing three-month European-style options on HVT, quoted per share:\n\n| Option | Strike | Premium |\n|---|---|---|\n| Call | 55 | 1.80 |\n| Put | 45 | 1.20 |\n| Put | 50 | 2.90 |\n\nTobias also believes the implied volatility embedded in these prices is higher than the volatility HVT will actually realise over the next three months. Ignore dividends, taxes and transaction costs.",
+   "stem": "Suppose the collar is in place and, two days before expiry, HVT trades at $58.00. Per share, what is the approximate delta of the combined position (shares, long 45 put, short 55 call)?",
+   "options": [
+    "A) Close to zero",
+    "B) Close to +1.0",
+    "C) Close to -1.0"
+   ],
+   "correct_answer": "A",
+   "explanation": "The shares have a delta of +1. The short 55 call is deep in the money with almost no time left, so its delta is close to +1 for the holder and about -1 for the writer. The 45 put is far out of the money, with a delta near zero. The position delta is therefore about +1 - 1 + 0 = 0, so further price moves barely change its value because gains above 55 belong to the call holder. B ignores the short call. C treats the short call's delta as if it were the delta of the whole position.",
+   "distractors": {
+    "B": "Forgetting that the short call, now deep in the money, offsets the shares (treating the collar as stock with a floor only).",
+    "C": "Confusing the short call's delta with the net position delta, i.e. treating a short call as short stock while ignoring the shares."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-DRM-Sc58a265f-Q4",
+   "version": 1,
+   "status": "draft",
+   "section": "DRM",
+   "domain": "Derivatives and Risk Management",
+   "skill_id": "CFA3-DRM-01",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-DRM-Sc58a265f",
+   "set_position": 4,
+   "set_size": 4,
+   "stimulus": "Marisol Quennell, a retired client, holds 40,000 shares of Halvorsen Tools (HVT), bought at a very low cost basis and now trading at $50.00 (position value $2.0 million). She does not want to sell the shares. She wants protection against a fall of more than 10%, will not pay cash for it, and would accept giving up gains above 10%. Her adviser, Tobias Reyes, is reviewing three-month European-style options on HVT, quoted per share:\n\n| Option | Strike | Premium |\n|---|---|---|\n| Call | 55 | 1.80 |\n| Put | 45 | 1.20 |\n| Put | 50 | 2.90 |\n\nTobias also believes the implied volatility embedded in these prices is higher than the volatility HVT will actually realise over the next three months. Ignore dividends, taxes and transaction costs.",
+   "stem": "Given Tobias's volatility view, which position best expresses it while he continues to hold the shares?",
+   "options": [
+    "A) Buy the 50 put",
+    "B) Write the 55 call",
+    "C) Buy a straddle at a strike of 50"
+   ],
+   "correct_answer": "B",
+   "explanation": "If implied volatility is higher than the volatility that will be realised, options are overpriced and the profitable stance is to sell them, which is short vega. Writing the 55 call is short vega, and the call loses value as volatility and time pass, which benefits the writer. A long put and a long straddle are both long vega: they gain when volatility rises, and they pay for the overpriced volatility. A put is bought for protection and does not benefit from lower volatility. A long straddle needs large realised moves to recover its premium, which is the opposite of Tobias's view.",
+   "distractors": {
+    "A": "Sign error on vega: buying a protective put as if a hedge also gains when volatility falls.",
+    "C": "Believing a long straddle profits from a view of low realised volatility, when it needs large moves to cover its cost."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-DRM-Sd47af648-Q1",
+   "version": 1,
+   "status": "draft",
+   "section": "DRM",
+   "domain": "Derivatives and Risk Management",
+   "skill_id": "CFA3-DRM-02",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-DRM-Sd47af648",
+   "set_position": 1,
+   "set_size": 4,
+   "stimulus": "Pinewater Staff Pension Plan runs a $120 million bond sleeve with a modified duration of 4.0. Its policy calls for a duration of 6.0 on this sleeve, and Chief Investment Officer Aiyana Brandt does not want to sell bonds to get there. A $15 million employer contribution arrives in six weeks and is earmarked for a broad equity index fund with a beta of about 1.0 to the market index below. Until then she wants the money exposed to equities. The plan's only liquid reserve is a $2 million operating account. She is considering these instruments:\n\n| Instrument | Terms |\n|---|---|\n| Treasury bond future | $110,000 per contract; futures modified duration 7.5 |\n| Equity index future | Index level 4,000; multiplier $50 per index point; cash-settled |\n| Interest rate swap | 5-year; plan would receive fixed and pay floating, with a dealer |\n\nBrandt is also weighing the swap for part of the duration extension. Ignore yield beta, basis risk and carrying costs.",
+   "stem": "Using only the Treasury bond futures, what position moves the sleeve's duration from 4.0 to 6.0?",
+   "options": [
+    "A) Buy about 291 contracts",
+    "B) Sell about 291 contracts",
+    "C) Buy about 873 contracts"
+   ],
+   "correct_answer": "A",
+   "explanation": "Number of contracts = (target duration - current duration) / futures duration x (portfolio value / futures price) = (6.0 - 4.0) / 7.5 x ($120,000,000 / $110,000) = 0.2667 x 1,090.9 = about 291. The sign is positive, so the plan buys, because a long bond futures position adds duration. B has the wrong direction, since selling shortens duration. C uses the target duration (6.0 / 7.5 x 1,090.9 = 873) instead of the duration gap, which would treat the existing bonds as having no duration.",
+   "distractors": {
+    "B": "Direction error: selling futures reduces duration, but the plan needs to lengthen it.",
+    "C": "Using the target duration rather than the difference between target and current duration."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-DRM-Sd47af648-Q2",
+   "version": 1,
+   "status": "draft",
+   "section": "DRM",
+   "domain": "Derivatives and Risk Management",
+   "skill_id": "CFA3-DRM-02",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-DRM-Sd47af648",
+   "set_position": 2,
+   "set_size": 4,
+   "stimulus": "Pinewater Staff Pension Plan runs a $120 million bond sleeve with a modified duration of 4.0. Its policy calls for a duration of 6.0 on this sleeve, and Chief Investment Officer Aiyana Brandt does not want to sell bonds to get there. A $15 million employer contribution arrives in six weeks and is earmarked for a broad equity index fund with a beta of about 1.0 to the market index below. Until then she wants the money exposed to equities. The plan's only liquid reserve is a $2 million operating account. She is considering these instruments:\n\n| Instrument | Terms |\n|---|---|\n| Treasury bond future | $110,000 per contract; futures modified duration 7.5 |\n| Equity index future | Index level 4,000; multiplier $50 per index point; cash-settled |\n| Interest rate swap | 5-year; plan would receive fixed and pay floating, with a dealer |\n\nBrandt is also weighing the swap for part of the duration extension. Ignore yield beta, basis risk and carrying costs.",
+   "stem": "To have equity exposure on the $15 million until the contribution arrives, what is the appropriate equity index futures position?",
+   "options": [
+    "A) Sell 75 contracts",
+    "B) Buy 3,750 contracts",
+    "C) Buy 75 contracts"
+   ],
+   "correct_answer": "C",
+   "explanation": "Each contract has a notional value of 4,000 x $50 = $200,000. With beta of about 1.0, the plan needs $15,000,000 / $200,000 = 75 long contracts, which are closed out as the cash is invested in the fund. A sells futures, which hedges an existing equity holding and would create negative exposure; the plan is meant to gain exposure to an anticipated purchase. B divides by the index level only (15,000,000 / 4,000 = 3,750) and omits the $50 multiplier.",
+   "distractors": {
+    "A": "Selling futures to protect against rising prices before a purchase, which would instead cut equity exposure to below zero (confusing a hedge of a future purchase with a hedge of a holding).",
+    "B": "Omitting the contract multiplier when sizing the position."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-DRM-Sd47af648-Q3",
+   "version": 1,
+   "status": "draft",
+   "section": "DRM",
+   "domain": "Derivatives and Risk Management",
+   "skill_id": "CFA3-DRM-02",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-DRM-Sd47af648",
+   "set_position": 3,
+   "set_size": 4,
+   "stimulus": "Pinewater Staff Pension Plan runs a $120 million bond sleeve with a modified duration of 4.0. Its policy calls for a duration of 6.0 on this sleeve, and Chief Investment Officer Aiyana Brandt does not want to sell bonds to get there. A $15 million employer contribution arrives in six weeks and is earmarked for a broad equity index fund with a beta of about 1.0 to the market index below. Until then she wants the money exposed to equities. The plan's only liquid reserve is a $2 million operating account. She is considering these instruments:\n\n| Instrument | Terms |\n|---|---|\n| Treasury bond future | $110,000 per contract; futures modified duration 7.5 |\n| Equity index future | Index level 4,000; multiplier $50 per index point; cash-settled |\n| Interest rate swap | 5-year; plan would receive fixed and pay floating, with a dealer |\n\nBrandt is also weighing the swap for part of the duration extension. Ignore yield beta, basis risk and carrying costs.",
+   "stem": "Which statement about the receive-fixed swap is correct?",
+   "options": [
+    "A) It gains when rates rise because the floating payments reset higher",
+    "B) It raises the sleeve's interest rate sensitivity and gains when rates fall",
+    "C) It leaves duration unchanged because no principal is exchanged"
+   ],
+   "correct_answer": "B",
+   "explanation": "Receiving fixed and paying floating is economically like owning a fixed-rate bond financed at a floating rate. The fixed leg has a long duration while the floating leg has a duration near zero, so the swap adds duration and gains in value when swap rates fall. A mixes up the legs: the plan pays floating, so higher resets are a cost, and the swap loses value when rates rise. C confuses the lack of principal exchange (the notional is only a reference amount) with a lack of rate sensitivity; the swap's value still moves with rates.",
+   "distractors": {
+    "A": "Mixing up the legs of the swap: the plan pays floating, so higher resets hurt a receive-fixed position.",
+    "C": "Believing that a notional amount that is not exchanged means the swap carries no interest rate exposure."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-DRM-Sd47af648-Q4",
+   "version": 1,
+   "status": "draft",
+   "section": "DRM",
+   "domain": "Derivatives and Risk Management",
+   "skill_id": "CFA3-DRM-02",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-DRM-Sd47af648",
+   "set_position": 4,
+   "set_size": 4,
+   "stimulus": "Pinewater Staff Pension Plan runs a $120 million bond sleeve with a modified duration of 4.0. Its policy calls for a duration of 6.0 on this sleeve, and Chief Investment Officer Aiyana Brandt does not want to sell bonds to get there. A $15 million employer contribution arrives in six weeks and is earmarked for a broad equity index fund with a beta of about 1.0 to the market index below. Until then she wants the money exposed to equities. The plan's only liquid reserve is a $2 million operating account. She is considering these instruments:\n\n| Instrument | Terms |\n|---|---|\n| Treasury bond future | $110,000 per contract; futures modified duration 7.5 |\n| Equity index future | Index level 4,000; multiplier $50 per index point; cash-settled |\n| Interest rate swap | 5-year; plan would receive fixed and pay floating, with a dealer |\n\nBrandt is also weighing the swap for part of the duration extension. Ignore yield beta, basis risk and carrying costs.",
+   "stem": "Which risk should Brandt plan for if she uses long equity index futures until the contribution arrives?",
+   "options": [
+    "A) Daily variation margin calls if the index falls, met from the $2 million reserve",
+    "B) Credit exposure to the futures counterparty building up as the position loses value",
+    "C) Taking delivery of the index constituent stocks at expiry"
+   ],
+   "correct_answer": "A",
+   "explanation": "Futures are marked to market daily and the loss must be paid in cash as variation margin. The notional is $15 million, so a fall of about 13% (2 / 15) would use up the whole $2 million operating reserve, while the contribution that offsets the loss has not yet arrived. B is wrong: a clearing house stands behind futures, daily settlement keeps credit exposure small, and in any case a losing long position owes money rather than being owed it. C is wrong because the equity index future is cash-settled, so no stocks are delivered.",
+   "distractors": {
+    "B": "Treating exchange-traded futures like an uncollateralised forward with credit exposure that builds up over time.",
+    "C": "Assuming index futures settle by physical delivery of the constituents, when they are cash-settled."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-DRM-S3aca5a66-Q1",
+   "version": 1,
+   "status": "draft",
+   "section": "DRM",
+   "domain": "Derivatives and Risk Management",
+   "skill_id": "CFA3-DRM-03",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-DRM-S3aca5a66",
+   "set_position": 1,
+   "set_size": 4,
+   "stimulus": "Larkspur Endowment reports in US dollars. It holds EUR 20 million of euro-area equities and EUR 20 million of euro-area government bonds. The investment committee, advised by Wen Castellanos, is setting a currency hedging policy that uses six-month forward contracts. Exchange rates are quoted as dollars per euro.\n\n| Item | Value |\n|---|---|\n| Spot rate | 1.1000 USD/EUR |\n| Six-month USD interest rate (annual, simple) | 4.0% |\n| Six-month EUR interest rate (annual, simple) | 2.0% |\n| Volatility, equity sleeve (euro terms) | 15% |\n| Volatility, bond sleeve (euro terms) | 4% |\n| Volatility, EUR/USD exchange rate | 8% |\n\nLocal-currency returns of both sleeves are roughly uncorrelated with the exchange rate. The endowment holds little cash, and its policy forbids borrowing to meet settlement obligations.",
+   "stem": "Using covered interest rate parity, what six-month USD/EUR forward rate should a dealer quote?",
+   "options": [
+    "A) 1.0892",
+    "B) 1.1220",
+    "C) 1.1109"
+   ],
+   "correct_answer": "C",
+   "explanation": "Forward = spot x (1 + USD rate x 0.5) / (1 + EUR rate x 0.5) = 1.1000 x 1.02 / 1.01 = 1.1000 x 1.00990 = 1.1109. The euro, the lower-rate currency, trades at a forward premium, so an endowment selling euros forward locks in a rate above spot. A inverts the ratio (1.1000 x 1.01 / 1.02 = 1.0892) and puts the premium on the wrong currency. B applies the full annual 2% differential to a six-month period (1.1000 x 1.02 = 1.1220).",
+   "distractors": {
+    "A": "Inverting the interest rate ratio, so the forward premium and discount are assigned to the wrong currencies.",
+    "B": "Failing to scale the annual interest differential to the six-month horizon."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-DRM-S3aca5a66-Q2",
+   "version": 1,
+   "status": "draft",
+   "section": "DRM",
+   "domain": "Derivatives and Risk Management",
+   "skill_id": "CFA3-DRM-03",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-DRM-S3aca5a66",
+   "set_position": 2,
+   "set_size": 4,
+   "stimulus": "Larkspur Endowment reports in US dollars. It holds EUR 20 million of euro-area equities and EUR 20 million of euro-area government bonds. The investment committee, advised by Wen Castellanos, is setting a currency hedging policy that uses six-month forward contracts. Exchange rates are quoted as dollars per euro.\n\n| Item | Value |\n|---|---|\n| Spot rate | 1.1000 USD/EUR |\n| Six-month USD interest rate (annual, simple) | 4.0% |\n| Six-month EUR interest rate (annual, simple) | 2.0% |\n| Volatility, equity sleeve (euro terms) | 15% |\n| Volatility, bond sleeve (euro terms) | 4% |\n| Volatility, EUR/USD exchange rate | 8% |\n\nLocal-currency returns of both sleeves are roughly uncorrelated with the exchange rate. The endowment holds little cash, and its policy forbids borrowing to meet settlement obligations.",
+   "stem": "Which statement best explains why hedging reduces total risk by a larger share for the bond sleeve than for the equity sleeve?",
+   "options": [
+    "A) Currency risk is a much larger share of the bond sleeve's total variance",
+    "B) The forward hedge on bonds earns more carry than the hedge on equities",
+    "C) Bond returns are negatively correlated with the euro, so hedging removes more risk"
+   ],
+   "correct_answer": "A",
+   "explanation": "With local returns uncorrelated with the exchange rate, the sleeve variance in dollars is the sum of the local and currency variances. For bonds that is 4^2 + 8^2 = 80, of which currency is 64, or 80%. For equities it is 15^2 + 8^2 = 289, of which currency is 64, or about 22%. B is wrong because forward points depend on the interest rate differential, which is the same for both sleeves. C contradicts the stated information that returns are roughly uncorrelated with the exchange rate.",
+   "distractors": {
+    "B": "Believing hedge carry varies with the asset class, when forward points depend only on the interest rate differential.",
+    "C": "Confusing low asset volatility with a negative correlation to the currency, against the stated near-zero correlation."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-DRM-S3aca5a66-Q3",
+   "version": 1,
+   "status": "draft",
+   "section": "DRM",
+   "domain": "Derivatives and Risk Management",
+   "skill_id": "CFA3-DRM-03",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-DRM-S3aca5a66",
+   "set_position": 3,
+   "set_size": 4,
+   "stimulus": "Larkspur Endowment reports in US dollars. It holds EUR 20 million of euro-area equities and EUR 20 million of euro-area government bonds. The investment committee, advised by Wen Castellanos, is setting a currency hedging policy that uses six-month forward contracts. Exchange rates are quoted as dollars per euro.\n\n| Item | Value |\n|---|---|\n| Spot rate | 1.1000 USD/EUR |\n| Six-month USD interest rate (annual, simple) | 4.0% |\n| Six-month EUR interest rate (annual, simple) | 2.0% |\n| Volatility, equity sleeve (euro terms) | 15% |\n| Volatility, bond sleeve (euro terms) | 4% |\n| Volatility, EUR/USD exchange rate | 8% |\n\nLocal-currency returns of both sleeves are roughly uncorrelated with the exchange rate. The endowment holds little cash, and its policy forbids borrowing to meet settlement obligations.",
+   "stem": "Suppose the committee hedges the equity sleeve by selling EUR 20.0 million forward, and the sleeve then rises 10% in euro terms by maturity. What is the currency exposure on the equity sleeve at maturity?",
+   "options": [
+    "A) None, because the forward fully hedges the sleeve",
+    "B) Net short EUR 2.0 million",
+    "C) Net long EUR 2.0 million"
+   ],
+   "correct_answer": "C",
+   "explanation": "A forward fixes the dollar value of the amount sold, here EUR 20.0 million. The sleeve is now worth EUR 22.0 million, so EUR 2.0 million of the gain is not covered and the endowment is net long EUR 2.0 million, exposed to a fall in the euro. A treats the hedge at inception as if it covered the sleeve's value at maturity. B reverses the sign: a net short position would arise only if the sleeve had fallen below EUR 20.0 million.",
+   "distractors": {
+    "A": "Assuming a hedge sized at inception remains complete after asset values change.",
+    "B": "Sign error: calling the position over-hedged when asset growth has left it under-hedged."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-DRM-S3aca5a66-Q4",
+   "version": 1,
+   "status": "draft",
+   "section": "DRM",
+   "domain": "Derivatives and Risk Management",
+   "skill_id": "CFA3-DRM-03",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-DRM-S3aca5a66",
+   "set_position": 4,
+   "set_size": 4,
+   "stimulus": "Larkspur Endowment reports in US dollars. It holds EUR 20 million of euro-area equities and EUR 20 million of euro-area government bonds. The investment committee, advised by Wen Castellanos, is setting a currency hedging policy that uses six-month forward contracts. Exchange rates are quoted as dollars per euro.\n\n| Item | Value |\n|---|---|\n| Spot rate | 1.1000 USD/EUR |\n| Six-month USD interest rate (annual, simple) | 4.0% |\n| Six-month EUR interest rate (annual, simple) | 2.0% |\n| Volatility, equity sleeve (euro terms) | 15% |\n| Volatility, bond sleeve (euro terms) | 4% |\n| Volatility, EUR/USD exchange rate | 8% |\n\nLocal-currency returns of both sleeves are roughly uncorrelated with the exchange rate. The endowment holds little cash, and its policy forbids borrowing to meet settlement obligations.",
+   "stem": "If the euro appreciates sharply against the dollar during the six months, which implication is most important for a fully hedged programme?",
+   "options": [
+    "A) The loss on the forwards shows the hedge failed, so the policy should be reversed",
+    "B) The forward loss must be settled in cash while the offsetting gain sits in unsold assets",
+    "C) No cash is needed because the gain on the euro assets automatically offsets the forward loss"
+   ],
+   "correct_answer": "B",
+   "explanation": "A hedge works economically: the loss on the short euro forwards is matched by the gain in the dollar value of the euro assets. But the forward loss is settled in cash at maturity (or through margin or collateral calls), while the offsetting gain is on assets that have not been sold. With little cash and no borrowing allowed, the endowment needs a liquidity plan, such as holding a reserve or selling assets. A judges the forward in isolation, though its loss is the expected result of the hedge. C confuses an economic offset with a cash offset.",
+   "distractors": {
+    "A": "Judging hedge effectiveness by the derivative leg alone, instead of the combined position.",
+    "C": "Assuming an economic offset also means a cash offset, and ignoring the settlement of the forward."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-ETH-Sbb4fc976-Q1",
+   "version": 1,
+   "status": "draft",
+   "section": "ETH",
+   "domain": "Ethical and Professional Standards",
+   "skill_id": "CFA3-ETH-04",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-ETH-Sbb4fc976",
+   "set_position": 1,
+   "set_size": 4,
+   "stimulus": "Brannock Partners is a discretionary investment adviser. Portfolio manager Tomas Reyes, CFA, wants shares of Calder Biotech in an oversubscribed secondary offering. Brannock's written allocation policy says scarce offerings are allocated pro rata to order size across all participating accounts. Only 50,000 shares are available to Brannock, and the orders are below.\n\n| Account | Order (shares) | Fee basis |\n|---|---|---|\n| Marlow pension fund | 40,000 | 0.40% of assets |\n| Aldous family foundation | 20,000 | 0.60% of assets |\n| Reyes Opportunity Sleeve | 40,000 | 1.00% plus 20% of gains |\n\nReyes allocates 40,000 shares to the Opportunity Sleeve and 5,000 each to the other two accounts, writing 'highest conviction' on the ticket. Two days before placing the client orders, a joint account that Reyes holds with his spouse bought 3,000 Calder shares. Compliance head Priya Nandan reviews client trades monthly but has run no check of employee or family accounts for two years, saying 'our staff are trustworthy'.",
+   "stem": "Which assessment of Reyes's allocation of the Calder shares is most accurate?",
+   "options": [
+    "A) Acceptable, because a discretionary manager may favour the account where conviction is highest.",
+    "B) A breach of fair dealing: the policy implied 20,000, 10,000 and 20,000 shares.",
+    "C) Acceptable if the other two accounts are told of the allocation after the offering closes."
+   ],
+   "correct_answer": "B",
+   "explanation": "Total orders are 40,000 + 20,000 + 40,000 = 100,000 shares against 50,000 available, so the pro rata fill rate is 50%. The policy therefore implies 20,000 shares for the pension fund, 10,000 for the foundation and 20,000 for the Opportunity Sleeve. Reyes gave the sleeve 40,000 and the others 5,000 each, favouring the account that pays him the highest fees, in breach of Standard III(B) (fair dealing) and of Brannock's own policy. A is wrong because discretion over security selection does not allow departing from a written allocation policy to favour one client. C is wrong because telling clients after the fact does not cure unequal treatment.",
+   "distractors": {
+    "A": "Believing that investment discretion or conviction overrides a written allocation policy.",
+    "C": "Believing that after-the-fact disclosure cures unfair treatment of clients."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-ETH-Sbb4fc976-Q2",
+   "version": 1,
+   "status": "draft",
+   "section": "ETH",
+   "domain": "Ethical and Professional Standards",
+   "skill_id": "CFA3-ETH-07",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-ETH-Sbb4fc976",
+   "set_position": 2,
+   "set_size": 4,
+   "stimulus": "Brannock Partners is a discretionary investment adviser. Portfolio manager Tomas Reyes, CFA, wants shares of Calder Biotech in an oversubscribed secondary offering. Brannock's written allocation policy says scarce offerings are allocated pro rata to order size across all participating accounts. Only 50,000 shares are available to Brannock, and the orders are below.\n\n| Account | Order (shares) | Fee basis |\n|---|---|---|\n| Marlow pension fund | 40,000 | 0.40% of assets |\n| Aldous family foundation | 20,000 | 0.60% of assets |\n| Reyes Opportunity Sleeve | 40,000 | 1.00% plus 20% of gains |\n\nReyes allocates 40,000 shares to the Opportunity Sleeve and 5,000 each to the other two accounts, writing 'highest conviction' on the ticket. Two days before placing the client orders, a joint account that Reyes holds with his spouse bought 3,000 Calder shares. Compliance head Priya Nandan reviews client trades monthly but has run no check of employee or family accounts for two years, saying 'our staff are trustworthy'.",
+   "stem": "Under Standard VI(B), how should the purchase made in the joint account be viewed?",
+   "options": [
+    "A) Outside the Standard, because a joint account is not Reyes's own account.",
+    "B) Acceptable, because the 3,000 shares were small and the clients still received shares.",
+    "C) A breach: client trades must take priority over accounts in which he has a beneficial interest."
+   ],
+   "correct_answer": "C",
+   "explanation": "Standard VI(B) requires that transactions for clients and the employer have priority over transactions in which the member has a beneficial ownership interest. A joint account held with his spouse is such an account, and it traded in Calder before the client orders were placed, which is the pattern of trading ahead of clients. A is wrong because beneficial ownership, not the name on the account, brings it within the Standard. B is wrong because the Standard is about priority, so a small size or the lack of measurable harm to clients does not make it acceptable.",
+   "distractors": {
+    "A": "Believing that family or joint accounts fall outside a member's personal-trading obligations.",
+    "B": "The no-harm or de minimis fallacy: treating a small trade or lack of measurable loss as removing the priority breach."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-ETH-Sbb4fc976-Q3",
+   "version": 1,
+   "status": "draft",
+   "section": "ETH",
+   "domain": "Ethical and Professional Standards",
+   "skill_id": "CFA3-ETH-05",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-ETH-Sbb4fc976",
+   "set_position": 3,
+   "set_size": 4,
+   "stimulus": "Brannock Partners is a discretionary investment adviser. Portfolio manager Tomas Reyes, CFA, wants shares of Calder Biotech in an oversubscribed secondary offering. Brannock's written allocation policy says scarce offerings are allocated pro rata to order size across all participating accounts. Only 50,000 shares are available to Brannock, and the orders are below.\n\n| Account | Order (shares) | Fee basis |\n|---|---|---|\n| Marlow pension fund | 40,000 | 0.40% of assets |\n| Aldous family foundation | 20,000 | 0.60% of assets |\n| Reyes Opportunity Sleeve | 40,000 | 1.00% plus 20% of gains |\n\nReyes allocates 40,000 shares to the Opportunity Sleeve and 5,000 each to the other two accounts, writing 'highest conviction' on the ticket. Two days before placing the client orders, a joint account that Reyes holds with his spouse bought 3,000 Calder shares. Compliance head Priya Nandan reviews client trades monthly but has run no check of employee or family accounts for two years, saying 'our staff are trustworthy'.",
+   "stem": "Which step would best satisfy Nandan's responsibilities under Standard IV(C)?",
+   "options": [
+    "A) Put in place monitoring of employee and family-account trading, such as pre-clearance and statement review, and follow up on exceptions.",
+    "B) Rely on annual staff attestations to the code of ethics and investigate only after a client complaint.",
+    "C) Ask each portfolio manager to review his or her own accounts for conflicts and report only exceptions."
+   ],
+   "correct_answer": "A",
+   "explanation": "Standard IV(C) requires a supervisor to make reasonable efforts to prevent and detect violations by those under her supervision, which means adequate compliance procedures that are actually applied. Nothing has been checked for two years, so a working monitoring process for personal and family trading with follow-up on exceptions is the proper step. B is wrong because attestations alone and a reactive approach do not detect violations. C is wrong because self-review by the people being supervised is not an independent check.",
+   "distractors": {
+    "B": "Treating written attestations and a reactive, complaint-driven approach as enough to detect violations.",
+    "C": "Allowing self-supervision, where the people being supervised check their own conflicts."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-ETH-Sbb4fc976-Q4",
+   "version": 1,
+   "status": "draft",
+   "section": "ETH",
+   "domain": "Ethical and Professional Standards",
+   "skill_id": "CFA3-ETH-10",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-ETH-Sbb4fc976",
+   "set_position": 4,
+   "set_size": 4,
+   "stimulus": "Brannock Partners is a discretionary investment adviser. Portfolio manager Tomas Reyes, CFA, wants shares of Calder Biotech in an oversubscribed secondary offering. Brannock's written allocation policy says scarce offerings are allocated pro rata to order size across all participating accounts. Only 50,000 shares are available to Brannock, and the orders are below.\n\n| Account | Order (shares) | Fee basis |\n|---|---|---|\n| Marlow pension fund | 40,000 | 0.40% of assets |\n| Aldous family foundation | 20,000 | 0.60% of assets |\n| Reyes Opportunity Sleeve | 40,000 | 1.00% plus 20% of gains |\n\nReyes allocates 40,000 shares to the Opportunity Sleeve and 5,000 each to the other two accounts, writing 'highest conviction' on the ticket. Two days before placing the client orders, a joint account that Reyes holds with his spouse bought 3,000 Calder shares. Compliance head Priya Nandan reviews client trades monthly but has run no check of employee or family accounts for two years, saying 'our staff are trustworthy'.",
+   "stem": "Which approach to running the Opportunity Sleeve beside the lower-fee accounts is most consistent with the Asset Manager Code of Conduct?",
+   "options": [
+    "A) Leave allocation to each manager's fiduciary judgement if good intent is documented.",
+    "B) Adopt and disclose a written trade allocation policy, with compliance independent of portfolio managers testing allocations against it.",
+    "C) Describe the fee differences in the advisory contracts and treat the conflict as managed."
+   ],
+   "correct_answer": "B",
+   "explanation": "The Asset Manager Code expects a manager to treat clients fairly and to have written policies, disclosed to clients, for fair and equitable trade allocation, together with a compliance function that can test adherence independently of the people trading. Side-by-side management of performance-fee and asset-fee accounts is a known conflict that needs this kind of control. A is wrong because good intent without a policy and testing leaves the conflict unmanaged. C is wrong because showing fee schedules does not tell clients how scarce investments are shared or provide any monitoring.",
+   "distractors": {
+    "A": "Assuming a manager's good intent and fiduciary spirit replace written policies and controls.",
+    "C": "Treating contract fee disclosure as sufficient management of a side-by-side conflict."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-ETH-S24255485-Q1",
+   "version": 1,
+   "status": "draft",
+   "section": "ETH",
+   "domain": "Ethical and Professional Standards",
+   "skill_id": "CFA3-ETH-01",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-ETH-S24255485",
+   "set_position": 1,
+   "set_size": 4,
+   "stimulus": "Nadia Haddad, CFA, is a wealth manager at Dunmore Wealth in a jurisdiction whose law does not require advisers to disclose referral fees. Tessaly Tax Partners offers her 10% of its first-year fees for each Dunmore client she introduces. Haddad also plans to leave Dunmore within six months and found her own firm. At a review meeting, client Arvid Strand mentions that for years he has routed income through an undeclared offshore company to avoid tax. Separately, Haddad's supervisor tells her to move 25% of the portfolio of client Ilse Koh, aged 68, into Dunmore's new private credit fund, which has a seven-year lock-up and was approved by Dunmore's product committee. Koh's investment policy statement calls for capital preservation and states that she needs access to funds each quarter for living costs.",
+   "stem": "How should Haddad handle the Tessaly referral arrangement?",
+   "options": [
+    "A) Accept it without disclosure, because local law sets the requirement and requires none.",
+    "B) Accept it and disclose it to Dunmore only, since employer disclosure satisfies the Standards.",
+    "C) Disclose it to Dunmore and to the clients she refers before making referrals, applying the stricter Code."
+   ],
+   "correct_answer": "C",
+   "explanation": "When applicable law and the Code and Standards differ, a member must follow the stricter of the two, and the law being silent does not remove the Code's requirement. Standard VI(C) requires disclosure of referral arrangements to the employer, and to clients and prospects before they are referred, so that they can judge the value of the recommendation. A is wrong because it treats the law as the only rule. B is wrong because it discloses to the employer but leaves out the clients the Standard is designed to protect.",
+   "distractors": {
+    "A": "Believing that local law alone sets the standard of conduct, when the stricter of law and Code applies.",
+    "B": "Believing that disclosure to the employer alone satisfies the referral-fee requirement."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-ETH-S24255485-Q2",
+   "version": 1,
+   "status": "draft",
+   "section": "ETH",
+   "domain": "Ethical and Professional Standards",
+   "skill_id": "CFA3-ETH-05",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-ETH-S24255485",
+   "set_position": 2,
+   "set_size": 4,
+   "stimulus": "Nadia Haddad, CFA, is a wealth manager at Dunmore Wealth in a jurisdiction whose law does not require advisers to disclose referral fees. Tessaly Tax Partners offers her 10% of its first-year fees for each Dunmore client she introduces. Haddad also plans to leave Dunmore within six months and found her own firm. At a review meeting, client Arvid Strand mentions that for years he has routed income through an undeclared offshore company to avoid tax. Separately, Haddad's supervisor tells her to move 25% of the portfolio of client Ilse Koh, aged 68, into Dunmore's new private credit fund, which has a seven-year lock-up and was approved by Dunmore's product committee. Koh's investment policy statement calls for capital preservation and states that she needs access to funds each quarter for living costs.",
+   "stem": "Which step is permissible while Haddad remains employed by Dunmore?",
+   "options": [
+    "A) Incorporate the new firm and draft a business plan on her own time, without using Dunmore's client records or soliciting its clients.",
+    "B) Copy her client contact list to a personal drive, since the relationships are hers rather than the firm's.",
+    "C) Tell clients informally at their reviews about the new firm so they can decide in advance."
+   ],
+   "correct_answer": "A",
+   "explanation": "Under Standard IV(A), a member must not harm the employer's interests. Planning a competing business on her own time and with her own resources is allowed, as long as she does not use Dunmore's client lists or other records, or solicit Dunmore's clients, before leaving. B is wrong because client lists and records belong to the employer. C is wrong because soliciting clients while still employed, and in the employer's time, breaches the duty of loyalty.",
+   "distractors": {
+    "B": "Believing that client relationships, and the records of them, belong to the individual adviser rather than the employer.",
+    "C": "Treating informal advance notice to clients as harmless, when it is solicitation during employment."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-ETH-S24255485-Q3",
+   "version": 1,
+   "status": "draft",
+   "section": "ETH",
+   "domain": "Ethical and Professional Standards",
+   "skill_id": "CFA3-ETH-04",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-ETH-S24255485",
+   "set_position": 3,
+   "set_size": 4,
+   "stimulus": "Nadia Haddad, CFA, is a wealth manager at Dunmore Wealth in a jurisdiction whose law does not require advisers to disclose referral fees. Tessaly Tax Partners offers her 10% of its first-year fees for each Dunmore client she introduces. Haddad also plans to leave Dunmore within six months and found her own firm. At a review meeting, client Arvid Strand mentions that for years he has routed income through an undeclared offshore company to avoid tax. Separately, Haddad's supervisor tells her to move 25% of the portfolio of client Ilse Koh, aged 68, into Dunmore's new private credit fund, which has a seven-year lock-up and was approved by Dunmore's product committee. Koh's investment policy statement calls for capital preservation and states that she needs access to funds each quarter for living costs.",
+   "stem": "What is the most appropriate action regarding Strand's statement?",
+   "options": [
+    "A) Keep it strictly confidential, because client confidentiality is owed without exception.",
+    "B) Consult Dunmore's compliance or legal counsel to decide whether the law requires or permits reporting to the authorities.",
+    "C) End the relationship and take no further action, since closing the account discharges her duty."
+   ],
+   "correct_answer": "B",
+   "explanation": "Standard III(E) protects client information, but the duty is not absolute: it does not apply where the information concerns illegal activity by the client, and disclosure is then a matter for legal advice about what is required or permitted in that jurisdiction. The sensible step is to consult compliance or legal counsel and act on that advice. A is wrong because confidentiality has this recognised exception. C is wrong because ending the relationship does not address the obligations that the information may create.",
+   "distractors": {
+    "A": "Treating confidentiality as absolute, ignoring the exception for illegal activity.",
+    "C": "Believing that withdrawing from the relationship removes any further duty once illegality is known."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-ETH-S24255485-Q4",
+   "version": 1,
+   "status": "draft",
+   "section": "ETH",
+   "domain": "Ethical and Professional Standards",
+   "skill_id": "CFA3-ETH-09",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-ETH-S24255485",
+   "set_position": 4,
+   "set_size": 4,
+   "stimulus": "Nadia Haddad, CFA, is a wealth manager at Dunmore Wealth in a jurisdiction whose law does not require advisers to disclose referral fees. Tessaly Tax Partners offers her 10% of its first-year fees for each Dunmore client she introduces. Haddad also plans to leave Dunmore within six months and found her own firm. At a review meeting, client Arvid Strand mentions that for years he has routed income through an undeclared offshore company to avoid tax. Separately, Haddad's supervisor tells her to move 25% of the portfolio of client Ilse Koh, aged 68, into Dunmore's new private credit fund, which has a seven-year lock-up and was approved by Dunmore's product committee. Koh's investment policy statement calls for capital preservation and states that she needs access to funds each quarter for living costs.",
+   "stem": "What is the most appropriate response to the supervisor's instruction about Koh's portfolio?",
+   "options": [
+    "A) Decline to place the assets, explain that the lock-up conflicts with Koh's quarterly liquidity need, and raise it with compliance.",
+    "B) Follow the instruction, because the product committee approved the fund for clients.",
+    "C) Place the assets after Koh signs a general risk acknowledgement, leaving her policy statement unchanged."
+   ],
+   "correct_answer": "A",
+   "explanation": "Standard III(C) requires recommendations to fit the client's objectives and constraints. Koh's policy statement requires capital preservation and quarterly access to cash, and a seven-year lock-up on 25% of her portfolio is inconsistent with that. Standard IV(A) loyalty to the employer does not require her to carry out an unsuitable instruction, and raising it with compliance is the right channel. B is wrong because firm approval of a product is not a finding that it suits a given client. C is wrong because a generic risk form does not make an unsuitable placement suitable.",
+   "distractors": {
+    "B": "Assuming that employer or committee approval of a product establishes its suitability for a particular client.",
+    "C": "Believing that a signed risk acknowledgement cures an investment that conflicts with the client's constraints."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PC-S6aacba34-Q1",
+   "version": 1,
+   "status": "draft",
+   "section": "PC",
+   "domain": "Portfolio Construction",
+   "skill_id": "CFA3-PC-04",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PC-S6aacba34",
+   "set_position": 1,
+   "set_size": 4,
+   "stimulus": "Halvorsen Advisory is reviewing the portfolio of Dana Whitlock, 56, who sold her freight business two years ago. The portfolio is worth $12.0 million: $5.4 million in shares of Brightmoor Freight, the buyer, received at a very low cost basis, and $6.6 million in a global cap-weighted index fund. Dana's spending need is $240,000 a year, of which $90,000 is covered by rental income, leaving a net need of $150,000, about 1.25% of the portfolio. She says a fall of more than 10% in a year would leave her very uncomfortable. She is reluctant to realize further large gains but wants protection against a sharp drop in Brightmoor. The adviser proposes moving 25% of the index fund holding to an active manager benchmarked to the same index, with an expected tracking error of 6.0%. Separately, Dana will sell 15,000 Brightmoor shares, valued at $600,000 at the decision price of $40.00, to fund a home purchase. The trader's records show an arrival price of $39.95 and an average sale price of $39.70, with the whole order filled.",
+   "stem": "In setting Dana's overall risk tolerance for the investment policy statement, the adviser should most appropriately rely on:",
+   "options": [
+    "A) Her ability to take risk, because it is objective",
+    "B) The lower of her ability and willingness, here her willingness",
+    "C) The average of her ability and willingness"
+   ],
+   "correct_answer": "B",
+   "explanation": "Dana's ability to take risk is high: her net spending need is only about 1.25% of the portfolio ($150,000 / $12.0 million) and she has other income. Her willingness is lower, because a loss above 10% would leave her very uncomfortable. When ability and willingness conflict, the standard approach is to let the lower (more conservative) one govern and to discuss the gap with the client. The 45% single-stock position is itself hard to square with her stated loss tolerance. A is wrong because ignoring willingness invites a plan the client will abandon in a downturn. C is wrong because the two measures are not averaged; a strong ability does not offset a low willingness.",
+   "distractors": {
+    "A": "Treating objective ability as the only valid measure and dismissing the client's willingness as a mere preference",
+    "C": "Averaging ability and willingness so that high capacity is allowed to offset low tolerance"
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PC-S6aacba34-Q2",
+   "version": 1,
+   "status": "draft",
+   "section": "PC",
+   "domain": "Portfolio Construction",
+   "skill_id": "CFA3-PC-04",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PC-S6aacba34",
+   "set_position": 2,
+   "set_size": 4,
+   "stimulus": "Halvorsen Advisory is reviewing the portfolio of Dana Whitlock, 56, who sold her freight business two years ago. The portfolio is worth $12.0 million: $5.4 million in shares of Brightmoor Freight, the buyer, received at a very low cost basis, and $6.6 million in a global cap-weighted index fund. Dana's spending need is $240,000 a year, of which $90,000 is covered by rental income, leaving a net need of $150,000, about 1.25% of the portfolio. She says a fall of more than 10% in a year would leave her very uncomfortable. She is reluctant to realize further large gains but wants protection against a sharp drop in Brightmoor. The adviser proposes moving 25% of the index fund holding to an active manager benchmarked to the same index, with an expected tracking error of 6.0%. Separately, Dana will sell 15,000 Brightmoor shares, valued at $600,000 at the decision price of $40.00, to fund a home purchase. The trader's records show an arrival price of $39.95 and an average sale price of $39.70, with the whole order filled.",
+   "stem": "Which strategy for the Brightmoor holding best fits Dana's stated wishes?",
+   "options": [
+    "A) Write covered calls on the shares",
+    "B) Sell the shares and buy more of the index fund",
+    "C) Buy puts financed by selling out-of-the-money calls"
+   ],
+   "correct_answer": "C",
+   "explanation": "A collar (long put plus short out-of-the-money call) limits the loss on the shares without a sale, so no gain is realized and Dana keeps ownership; the cost is capped upside, and premiums often largely offset. A is wrong because a covered call only provides a cushion equal to the premium received, so it does not protect against a sharp drop. B is wrong because selling the whole position realizes the large embedded gain, which Dana wants to avoid.",
+   "distractors": {
+    "A": "Believing a covered call is a hedge against large declines, when it protects only to the extent of the premium received",
+    "B": "Ignoring the tax cost and client constraint on realizing the embedded gain by diversifying through an outright sale"
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PC-S6aacba34-Q3",
+   "version": 1,
+   "status": "draft",
+   "section": "PC",
+   "domain": "Portfolio Construction",
+   "skill_id": "CFA3-PC-01",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PC-S6aacba34",
+   "set_position": 3,
+   "set_size": 4,
+   "stimulus": "Halvorsen Advisory is reviewing the portfolio of Dana Whitlock, 56, who sold her freight business two years ago. The portfolio is worth $12.0 million: $5.4 million in shares of Brightmoor Freight, the buyer, received at a very low cost basis, and $6.6 million in a global cap-weighted index fund. Dana's spending need is $240,000 a year, of which $90,000 is covered by rental income, leaving a net need of $150,000, about 1.25% of the portfolio. She says a fall of more than 10% in a year would leave her very uncomfortable. She is reluctant to realize further large gains but wants protection against a sharp drop in Brightmoor. The adviser proposes moving 25% of the index fund holding to an active manager benchmarked to the same index, with an expected tracking error of 6.0%. Separately, Dana will sell 15,000 Brightmoor shares, valued at $600,000 at the decision price of $40.00, to fund a home purchase. The trader's records show an arrival price of $39.95 and an average sale price of $39.70, with the whole order filled.",
+   "stem": "Assuming the 75% index holding replicates the index exactly, the tracking error of the $6.6 million equity fund holding relative to the index is closest to:",
+   "options": [
+    "A) 1.5%",
+    "B) 3.0%",
+    "C) 6.0%"
+   ],
+   "correct_answer": "A",
+   "explanation": "The index portion has zero active return, so the relative return of the whole holding is 25% of the manager's active return. Tracking error scales linearly with the weight: 0.25 x 6.0% = 1.5%. B is wrong because it uses the square root of the weight (0.5 x 6.0%), as if weight were a variance. C is wrong because it applies the manager's full tracking error and ignores that only a quarter of the holding is active.",
+   "distractors": {
+    "B": "Applying the square root of the weight (0.5 x 6.0% = 3.0%), treating the weight as if it scaled variance",
+    "C": "Ignoring the satellite's weight and reporting the manager's full tracking error for the whole holding"
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PC-S6aacba34-Q4",
+   "version": 1,
+   "status": "draft",
+   "section": "PC",
+   "domain": "Portfolio Construction",
+   "skill_id": "CFA3-PC-06",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PC-S6aacba34",
+   "set_position": 4,
+   "set_size": 4,
+   "stimulus": "Halvorsen Advisory is reviewing the portfolio of Dana Whitlock, 56, who sold her freight business two years ago. The portfolio is worth $12.0 million: $5.4 million in shares of Brightmoor Freight, the buyer, received at a very low cost basis, and $6.6 million in a global cap-weighted index fund. Dana's spending need is $240,000 a year, of which $90,000 is covered by rental income, leaving a net need of $150,000, about 1.25% of the portfolio. She says a fall of more than 10% in a year would leave her very uncomfortable. She is reluctant to realize further large gains but wants protection against a sharp drop in Brightmoor. The adviser proposes moving 25% of the index fund holding to an active manager benchmarked to the same index, with an expected tracking error of 6.0%. Separately, Dana will sell 15,000 Brightmoor shares, valued at $600,000 at the decision price of $40.00, to fund a home purchase. The trader's records show an arrival price of $39.95 and an average sale price of $39.70, with the whole order filled.",
+   "stem": "Treating the implementation shortfall as a delay cost (decision price to arrival price) plus an execution cost (arrival price to average sale price), the execution cost of the sale is closest to:",
+   "options": [
+    "A) $750",
+    "B) $3,750",
+    "C) $4,500"
+   ],
+   "correct_answer": "B",
+   "explanation": "The order was filled in full, so there is no opportunity cost. For a sale, a lower price is a cost. Execution cost = ($39.95 - $39.70) x 15,000 = $0.25 x 15,000 = $3,750. Delay cost = ($40.00 - $39.95) x 15,000 = $750. Total shortfall = $4,500 (0.75% of $600,000). A is the delay cost, not the execution cost. C is the total shortfall, which includes the delay cost.",
+   "distractors": {
+    "A": "Confusing the delay cost (decision to arrival) with the execution cost (arrival to fill)",
+    "C": "Reporting the total implementation shortfall instead of the execution component alone"
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PC-Se65c7c64-Q1",
+   "version": 1,
+   "status": "draft",
+   "section": "PC",
+   "domain": "Portfolio Construction",
+   "skill_id": "CFA3-PC-05",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PC-Se65c7c64",
+   "set_position": 1,
+   "set_size": 4,
+   "stimulus": "Tolland Valley Municipal Pension Plan is a defined-benefit plan that closed to new members three years ago. Assets are $800 million and the present value of liabilities is $900 million, with a liability duration of 11. The municipality, the sole sponsor, is close to its statutory borrowing limit and says it cannot raise contributions materially. Fifty-five percent of members are retirees, and benefit payments exceed sponsor contributions by $32 million a year. The allocation is 45% public equity, 25% private equity and real estate funds valued by appraisal, and 30% investment-grade bonds ($240 million, duration 6). Reported annual volatility is 7% for the private funds and 16% for public equity. One board member argues for moving 10 points from public equity to the private funds because their reported volatility is so low. Another proposes extending the bond portfolio to hedge the liabilities and notes that a duration-matching approach would be cheaper than buying bonds timed to each benefit payment.",
+   "stem": "Relative to a typical open plan with a financially strong sponsor, the Tolland Valley plan's risk tolerance is best described as:",
+   "options": [
+    "A) Below average, because it is closed, maturing, underfunded and has a weak sponsor",
+    "B) Above average, because its long-duration liabilities imply a long horizon",
+    "C) Average, because a funded ratio of about 89% is close to full funding"
+   ],
+   "correct_answer": "A",
+   "explanation": "A closed plan with many retirees, net cash outflows, a funded ratio below 100% and a sponsor that cannot add contributions has little capacity to absorb investment losses, so its risk tolerance is below average. B is wrong because liability duration does not give a long investing horizon when the plan is maturing and paying out cash now. C is wrong because it looks at funded status alone and ignores sponsor strength, plan maturity and cash outflows.",
+   "distractors": {
+    "B": "Equating long liability duration with a long investment horizon and high risk capacity, ignoring plan maturity and sponsor weakness",
+    "C": "Judging risk capacity from the funded ratio alone and ignoring sponsor strength and cash flow"
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PC-Se65c7c64-Q2",
+   "version": 1,
+   "status": "draft",
+   "section": "PC",
+   "domain": "Portfolio Construction",
+   "skill_id": "CFA3-PC-02",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PC-Se65c7c64",
+   "set_position": 2,
+   "set_size": 4,
+   "stimulus": "Tolland Valley Municipal Pension Plan is a defined-benefit plan that closed to new members three years ago. Assets are $800 million and the present value of liabilities is $900 million, with a liability duration of 11. The municipality, the sole sponsor, is close to its statutory borrowing limit and says it cannot raise contributions materially. Fifty-five percent of members are retirees, and benefit payments exceed sponsor contributions by $32 million a year. The allocation is 45% public equity, 25% private equity and real estate funds valued by appraisal, and 30% investment-grade bonds ($240 million, duration 6). Reported annual volatility is 7% for the private funds and 16% for public equity. One board member argues for moving 10 points from public equity to the private funds because their reported volatility is so low. Another proposes extending the bond portfolio to hedge the liabilities and notes that a duration-matching approach would be cheaper than buying bonds timed to each benefit payment.",
+   "stem": "Suppose yields and the liability discount rate fall by 50 bps, and only the bond portfolio's value responds among the plan's assets. Using the stated durations, the approximate change in the plan's surplus (assets minus liabilities) is:",
+   "options": [
+    "A) A decrease of $49.5 million",
+    "B) An increase of $7.2 million",
+    "C) A decrease of $42.3 million"
+   ],
+   "correct_answer": "C",
+   "explanation": "Liabilities rise by about 11 x 0.5% x $900 million = $49.5 million. Bonds rise by about 6 x 0.5% x $240 million = $7.2 million. The surplus changes by $7.2 million - $49.5 million = -$42.3 million. A is wrong because it counts only the liability increase and ignores the bond gain. B is wrong because it counts only the asset gain and ignores that the larger liability rises more, so the funding gap widens.",
+   "distractors": {
+    "A": "Counting the rise in liabilities alone and ignoring the offsetting gain on the bond portfolio",
+    "B": "Looking only at the asset side, so that falling rates seem to help, and ignoring that the liabilities are larger and longer in duration"
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PC-Se65c7c64-Q3",
+   "version": 1,
+   "status": "draft",
+   "section": "PC",
+   "domain": "Portfolio Construction",
+   "skill_id": "CFA3-PC-03",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PC-Se65c7c64",
+   "set_position": 3,
+   "set_size": 4,
+   "stimulus": "Tolland Valley Municipal Pension Plan is a defined-benefit plan that closed to new members three years ago. Assets are $800 million and the present value of liabilities is $900 million, with a liability duration of 11. The municipality, the sole sponsor, is close to its statutory borrowing limit and says it cannot raise contributions materially. Fifty-five percent of members are retirees, and benefit payments exceed sponsor contributions by $32 million a year. The allocation is 45% public equity, 25% private equity and real estate funds valued by appraisal, and 30% investment-grade bonds ($240 million, duration 6). Reported annual volatility is 7% for the private funds and 16% for public equity. One board member argues for moving 10 points from public equity to the private funds because their reported volatility is so low. Another proposes extending the bond portfolio to hedge the liabilities and notes that a duration-matching approach would be cheaper than buying bonds timed to each benefit payment.",
+   "stem": "The most appropriate response to the board member's argument about private fund volatility is to:",
+   "options": [
+    "A) Accept the figure, since a lower standard deviation shows lower risk",
+    "B) Exclude private assets, because their risk cannot be modelled at all",
+    "C) Adjust the returns for appraisal smoothing before using them in the allocation"
+   ],
+   "correct_answer": "C",
+   "explanation": "Appraisal-based valuations lag market values and are serially correlated, which understates volatility and correlations with public markets. The returns should be unsmoothed (and illiquidity considered) before being used in an optimisation or in a decision to raise the allocation. A is wrong because it takes smoothed figures at face value. B is wrong because it overreacts: private assets can be modelled once the smoothing is corrected. The plan's net cash outflows and weak sponsor are further reasons to be cautious about adding illiquidity.",
+   "distractors": {
+    "A": "Taking appraisal-based volatility at face value and ignoring smoothing bias",
+    "B": "Overreacting by rejecting an asset class instead of correcting the data"
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PC-Se65c7c64-Q4",
+   "version": 1,
+   "status": "draft",
+   "section": "PC",
+   "domain": "Portfolio Construction",
+   "skill_id": "CFA3-PC-02",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PC-Se65c7c64",
+   "set_position": 4,
+   "set_size": 4,
+   "stimulus": "Tolland Valley Municipal Pension Plan is a defined-benefit plan that closed to new members three years ago. Assets are $800 million and the present value of liabilities is $900 million, with a liability duration of 11. The municipality, the sole sponsor, is close to its statutory borrowing limit and says it cannot raise contributions materially. Fifty-five percent of members are retirees, and benefit payments exceed sponsor contributions by $32 million a year. The allocation is 45% public equity, 25% private equity and real estate funds valued by appraisal, and 30% investment-grade bonds ($240 million, duration 6). Reported annual volatility is 7% for the private funds and 16% for public equity. One board member argues for moving 10 points from public equity to the private funds because their reported volatility is so low. Another proposes extending the bond portfolio to hedge the liabilities and notes that a duration-matching approach would be cheaper than buying bonds timed to each benefit payment.",
+   "stem": "Compared with cash flow matching, a duration-matching approach to the liabilities most likely:",
+   "options": [
+    "A) Costs less and is more flexible, but leaves exposure to non-parallel yield curve shifts",
+    "B) Removes interest-rate risk entirely, including changes in the shape of the curve",
+    "C) Requires a bond maturing on the date of each benefit payment"
+   ],
+   "correct_answer": "A",
+   "explanation": "Duration matching sets the portfolio's interest-rate sensitivity equal to that of the liabilities, which needs fewer constraints on bond choice and so is cheaper and more flexible than cash flow matching, but it must be rebalanced and remains exposed to twists and other non-parallel yield curve changes. B describes an outcome that only exact cash flow matching approaches. C describes cash flow matching, not duration matching.",
+   "distractors": {
+    "B": "Believing duration matching eliminates all interest-rate risk, including non-parallel curve shifts",
+    "C": "Confusing duration matching with cash flow matching, which pairs each payment with a bond maturing on that date"
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PC-S733cd986-Q1",
+   "version": 1,
+   "status": "draft",
+   "section": "PC",
+   "domain": "Portfolio Construction",
+   "skill_id": "CFA3-PC-07",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PC-S733cd986",
+   "set_position": 1,
+   "set_size": 4,
+   "stimulus": "The Republic of Valdoria funds most of its budget from natural-gas exports, and output is expected to fall sharply in about 35 years. The Valdoria Future Fund (VFF), valued at $90 billion, was set up by law to preserve purchasing power for future generations; transfers to the budget are capped at 3% of assets a year. A separate $12 billion Stabilisation Reserve covers budget shortfalls when gas prices fall, and the finance ministry can draw on it at short notice. VFF's current allocation is 45% global public equity, 30% bonds, 15% real assets (mainly gas pipelines and gas-producer equities) and 10% private equity. The board wants to raise private equity to 20% of VFF's value over time, funding it from public equity. Separately, an external equity manager at VFF has a signal that is expected to lose its value within hours, and must buy a mid-cap stock in an order equal to 15% of the stock's average daily volume.",
+   "stem": "Which asset mix is most appropriate for the Stabilisation Reserve?",
+   "options": [
+    "A) A mix similar to VFF's, to maximize long-run return",
+    "B) Mostly liquid, lower-risk assets, because withdrawals may be needed quickly",
+    "C) Mostly private equity and infrastructure, because spending is far in the future"
+   ],
+   "correct_answer": "B",
+   "explanation": "The Reserve exists to cover revenue shortfalls and can be drawn on at short notice, so its liabilities are short-horizon and its liquidity need is high. It should hold mostly liquid, lower-risk assets so that it is not forced to sell after a fall in markets at the same time as revenue falls. A is wrong because it applies VFF's long-horizon, growth objective to a fund with a different purpose. C is wrong because VFF's long spending horizon does not apply to the Reserve, and illiquid assets could not be sold when needed.",
+   "distractors": {
+    "A": "Applying a single long-term return objective to every sovereign pool regardless of its purpose",
+    "C": "Carrying over the long-horizon, illiquidity-tolerant logic of the savings fund to a fund that may be tapped immediately"
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PC-S733cd986-Q2",
+   "version": 1,
+   "status": "draft",
+   "section": "PC",
+   "domain": "Portfolio Construction",
+   "skill_id": "CFA3-PC-07",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PC-S733cd986",
+   "set_position": 2,
+   "set_size": 4,
+   "stimulus": "The Republic of Valdoria funds most of its budget from natural-gas exports, and output is expected to fall sharply in about 35 years. The Valdoria Future Fund (VFF), valued at $90 billion, was set up by law to preserve purchasing power for future generations; transfers to the budget are capped at 3% of assets a year. A separate $12 billion Stabilisation Reserve covers budget shortfalls when gas prices fall, and the finance ministry can draw on it at short notice. VFF's current allocation is 45% global public equity, 30% bonds, 15% real assets (mainly gas pipelines and gas-producer equities) and 10% private equity. The board wants to raise private equity to 20% of VFF's value over time, funding it from public equity. Separately, an external equity manager at VFF has a signal that is expected to lose its value within hours, and must buy a mid-cap stock in an order equal to 15% of the stock's average daily volume.",
+   "stem": "Which view of VFF's real-asset sleeve is most appropriate?",
+   "options": [
+    "A) Questionable, because it adds exposure to the gas price that already drives the state's revenue",
+    "B) Appropriate, because familiarity with the sector gives the fund an informational advantage",
+    "C) Appropriate, because real assets are uncorrelated with commodity prices"
+   ],
+   "correct_answer": "A",
+   "explanation": "The state's budget and economy already depend heavily on gas. A sleeve of pipelines and gas producers adds to that concentration, so in a gas downturn both the sovereign's revenue and the fund's assets would fall. A sovereign fund should look at the sovereign's whole balance sheet and diversify away from its dominant exposure. B is wrong because familiarity is not a reason to concentrate and the risk is correlated, not informational. C is wrong because gas pipelines and producers are closely tied to gas prices.",
+   "distractors": {
+    "B": "Familiarity or home bias, assuming knowledge of a sector justifies adding to an existing concentration",
+    "C": "Assuming that all real assets have low correlation with commodity prices, even when they are commodity-linked"
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PC-S733cd986-Q3",
+   "version": 1,
+   "status": "draft",
+   "section": "PC",
+   "domain": "Portfolio Construction",
+   "skill_id": "CFA3-PC-03",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PC-S733cd986",
+   "set_position": 3,
+   "set_size": 4,
+   "stimulus": "The Republic of Valdoria funds most of its budget from natural-gas exports, and output is expected to fall sharply in about 35 years. The Valdoria Future Fund (VFF), valued at $90 billion, was set up by law to preserve purchasing power for future generations; transfers to the budget are capped at 3% of assets a year. A separate $12 billion Stabilisation Reserve covers budget shortfalls when gas prices fall, and the finance ministry can draw on it at short notice. VFF's current allocation is 45% global public equity, 30% bonds, 15% real assets (mainly gas pipelines and gas-producer equities) and 10% private equity. The board wants to raise private equity to 20% of VFF's value over time, funding it from public equity. Separately, an external equity manager at VFF has a signal that is expected to lose its value within hours, and must buy a mid-cap stock in an order equal to 15% of the stock's average daily volume.",
+   "stem": "To reach an effective private equity exposure of 20% of VFF's value, the board should most appropriately commit:",
+   "options": [
+    "A) Exactly 20% of VFF's value",
+    "B) Less than 20%, to keep liquidity for capital calls",
+    "C) More than 20% of VFF's value"
+   ],
+   "correct_answer": "C",
+   "explanation": "Private equity commitments are drawn down gradually over several years, and distributions are returned as investments are realized, so the invested amount is lower than the committed amount for most of the fund's life. To achieve a target exposure of 20% of net asset value, an investor typically over-commits and paces commitments across vintage years, while monitoring liquidity for capital calls. A is wrong because committing exactly 20% would leave invested exposure well below the target. B is wrong because it would widen that shortfall further; liquidity is managed through pacing and reserves, not by committing less.",
+   "distractors": {
+    "A": "Treating commitments as if they were fully invested on day one, which leaves actual exposure below target",
+    "B": "Letting liquidity worries drive a smaller commitment, which deepens the under-exposure instead of managing calls through pacing"
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PC-S733cd986-Q4",
+   "version": 1,
+   "status": "draft",
+   "section": "PC",
+   "domain": "Portfolio Construction",
+   "skill_id": "CFA3-PC-06",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PC-S733cd986",
+   "set_position": 4,
+   "set_size": 4,
+   "stimulus": "The Republic of Valdoria funds most of its budget from natural-gas exports, and output is expected to fall sharply in about 35 years. The Valdoria Future Fund (VFF), valued at $90 billion, was set up by law to preserve purchasing power for future generations; transfers to the budget are capped at 3% of assets a year. A separate $12 billion Stabilisation Reserve covers budget shortfalls when gas prices fall, and the finance ministry can draw on it at short notice. VFF's current allocation is 45% global public equity, 30% bonds, 15% real assets (mainly gas pipelines and gas-producer equities) and 10% private equity. The board wants to raise private equity to 20% of VFF's value over time, funding it from public equity. Separately, an external equity manager at VFF has a signal that is expected to lose its value within hours, and must buy a mid-cap stock in an order equal to 15% of the stock's average daily volume.",
+   "stem": "For the external manager's order, the most appropriate execution approach is:",
+   "options": [
+    "A) A VWAP schedule spread over the full trading day",
+    "B) An implementation shortfall (arrival price) algorithm that trades more at the start",
+    "C) A passive limit order resting at the best bid"
+   ],
+   "correct_answer": "B",
+   "explanation": "The signal loses value within hours, so delay is costly. An implementation shortfall (arrival-price) algorithm is front-loaded: it accepts more market impact in exchange for less delay and price-drift cost, which suits an urgent, information-sensitive order. A is wrong because a VWAP schedule spreads trading over the day, so the signal decays before the order is done even though it matches the benchmark. C is wrong because a resting limit order may not be filled at all, creating an opportunity cost when the price moves away.",
+   "distractors": {
+    "A": "Treating VWAP as the right benchmark for every trade and ignoring that it delays an urgent, alpha-decaying order",
+    "C": "Focusing on avoiding the spread and ignoring the non-execution and opportunity cost of a passive order"
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PM-S7a9022af-Q1",
+   "version": 1,
+   "status": "draft",
+   "section": "PM",
+   "domain": "Performance Measurement",
+   "skill_id": "CFA3-PM-01",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PM-S7a9022af",
+   "set_position": 1,
+   "set_size": 4,
+   "stimulus": "The Larkfield Municipal Pension Plan is considering Harlow Capital for an active U.S. equity mandate. Harlow presents a three-year record for one Core Equity account, using average sector weights and returns against the proposed benchmark.\n\n| Sector | Portfolio weight | Benchmark weight | Portfolio return | Benchmark return |\n|---|---|---|---|---|\n| Technology | 40% | 30% | 12% | 10% |\n| Healthcare | 30% | 30% | 6% | 8% |\n| Utilities | 30% | 40% | 4% | 3% |\n\nThe account returned 7.8% a year and the benchmark 6.6%. The account's standard deviation was 12%, its tracking error was 3.0%, and the risk-free rate was 2%. Harlow states that it claims compliance with GIPS. It presents only this account, calling it representative of its Core Equity strategy, although it manages eleven discretionary accounts in that strategy and this one has the highest return.",
+   "stem": "Using the Brinson-Fachler method, the allocation effect of the Utilities sector is closest to:",
+   "options": [
+    "A) -0.30%",
+    "B) +0.36%",
+    "C) -0.36%"
+   ],
+   "correct_answer": "B",
+   "explanation": "Brinson-Fachler allocation for a sector = (portfolio weight - benchmark weight) x (sector benchmark return - total benchmark return). For Utilities: (30% - 40%) x (3.0% - 6.6%) = (-0.10) x (-3.6%) = +0.36%. Underweighting a sector that lagged the overall benchmark adds value. A is wrong because it multiplies the weight difference by the sector's own benchmark return (-0.10 x 3.0% = -0.30%), omitting the deduction of the total benchmark return. C is wrong because it takes the right size but the wrong sign, treating an underweight in a lagging sector as a loss.",
+   "distractors": {
+    "A": "Using the sector's raw benchmark return as the baseline instead of its return relative to the total benchmark, so the underweight is penalised for the sector's positive return.",
+    "C": "Sign error: treating an underweight as a cost without noticing that the sector return was below the total benchmark return, so the underweight helped."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PM-S7a9022af-Q2",
+   "version": 1,
+   "status": "draft",
+   "section": "PM",
+   "domain": "Performance Measurement",
+   "skill_id": "CFA3-PM-03",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PM-S7a9022af",
+   "set_position": 2,
+   "set_size": 4,
+   "stimulus": "The Larkfield Municipal Pension Plan is considering Harlow Capital for an active U.S. equity mandate. Harlow presents a three-year record for one Core Equity account, using average sector weights and returns against the proposed benchmark.\n\n| Sector | Portfolio weight | Benchmark weight | Portfolio return | Benchmark return |\n|---|---|---|---|---|\n| Technology | 40% | 30% | 12% | 10% |\n| Healthcare | 30% | 30% | 6% | 8% |\n| Utilities | 30% | 40% | 4% | 3% |\n\nThe account returned 7.8% a year and the benchmark 6.6%. The account's standard deviation was 12%, its tracking error was 3.0%, and the risk-free rate was 2%. Harlow states that it claims compliance with GIPS. It presents only this account, calling it representative of its Core Equity strategy, although it manages eleven discretionary accounts in that strategy and this one has the highest return.",
+   "stem": "Under GIPS, which view of Harlow's presentation is most appropriate?",
+   "options": [
+    "A) Harlow should present a composite of all eleven discretionary accounts; showing only its best account conflicts with its compliance claim",
+    "B) Harlow may show the single account if it discloses that ten other accounts exist",
+    "C) Harlow may show the single account if its returns are time-weighted and net of fees"
+   ],
+   "correct_answer": "A",
+   "explanation": "A firm claiming GIPS compliance must include all discretionary portfolios managed to a strategy in at least one composite, and it presents the composite, not a hand-picked account, to prospective clients. Choosing the highest-returning account is selective presentation. B is wrong because disclosing that other accounts exist does not cure the omission; the composite still would not represent the strategy. C is wrong because correct return methodology does not fix representativeness; a well-calculated return for a cherry-picked account is still not composite performance.",
+   "distractors": {
+    "B": "Believing that disclosure can substitute for a fair, complete composite, so cherry-picking is acceptable if the firm admits other accounts exist.",
+    "C": "Confusing the return calculation rules with composite construction rules, so that a properly computed return for one account is treated as meeting the standard."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PM-S7a9022af-Q3",
+   "version": 1,
+   "status": "draft",
+   "section": "PM",
+   "domain": "Performance Measurement",
+   "skill_id": "CFA3-PM-02",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PM-S7a9022af",
+   "set_position": 3,
+   "set_size": 4,
+   "stimulus": "The Larkfield Municipal Pension Plan is considering Harlow Capital for an active U.S. equity mandate. Harlow presents a three-year record for one Core Equity account, using average sector weights and returns against the proposed benchmark.\n\n| Sector | Portfolio weight | Benchmark weight | Portfolio return | Benchmark return |\n|---|---|---|---|---|\n| Technology | 40% | 30% | 12% | 10% |\n| Healthcare | 30% | 30% | 6% | 8% |\n| Utilities | 30% | 40% | 4% | 3% |\n\nThe account returned 7.8% a year and the benchmark 6.6%. The account's standard deviation was 12%, its tracking error was 3.0%, and the risk-free rate was 2%. Harlow states that it claims compliance with GIPS. It presents only this account, calling it representative of its Core Equity strategy, although it manages eleven discretionary accounts in that strategy and this one has the highest return.",
+   "stem": "Based on the three-year record, which conclusion about Harlow's skill is most appropriate for the plan?",
+   "options": [
+    "A) The positive excess return and positive allocation effect demonstrate skill, so the plan should hire Harlow",
+    "B) The negative Healthcare selection effect shows Harlow lacks stock-selection skill, so the plan should reject it",
+    "C) The evidence is weak, since the excess return is small relative to its sampling error; process and a longer record deserve more weight"
+   ],
+   "correct_answer": "C",
+   "explanation": "Excess return is 7.8% - 6.6% = 1.2% a year with tracking error of 3.0%. Over three years the standard error of the mean excess return is about 3.0% / sqrt(3) = 1.73%, so the t-statistic is about 1.2 / 1.73 = 0.69, far below the roughly 2 needed for statistical confidence. A short record like this cannot separate skill from luck, so the decision should lean on the investment process, its consistency and a longer track record. A is wrong because it treats a positive observed excess return as proven skill. B is wrong because it over-reads one sector in one short period, which is also noise; absence of proof of skill is not proof of its absence.",
+   "distractors": {
+    "A": "Treating observed positive excess return as proof of skill while ignoring sampling error over a short sample.",
+    "B": "Over-reading a single sector's result over a short period as conclusive evidence about the manager's ability."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PM-S7a9022af-Q4",
+   "version": 1,
+   "status": "draft",
+   "section": "PM",
+   "domain": "Performance Measurement",
+   "skill_id": "CFA3-PM-01",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PM-S7a9022af",
+   "set_position": 4,
+   "set_size": 4,
+   "stimulus": "The Larkfield Municipal Pension Plan is considering Harlow Capital for an active U.S. equity mandate. Harlow presents a three-year record for one Core Equity account, using average sector weights and returns against the proposed benchmark.\n\n| Sector | Portfolio weight | Benchmark weight | Portfolio return | Benchmark return |\n|---|---|---|---|---|\n| Technology | 40% | 30% | 12% | 10% |\n| Healthcare | 30% | 30% | 6% | 8% |\n| Utilities | 30% | 40% | 4% | 3% |\n\nThe account returned 7.8% a year and the benchmark 6.6%. The account's standard deviation was 12%, its tracking error was 3.0%, and the risk-free rate was 2%. Harlow states that it claims compliance with GIPS. It presents only this account, calling it representative of its Core Equity strategy, although it manages eleven discretionary accounts in that strategy and this one has the highest return.",
+   "stem": "The account's information ratio is closest to:",
+   "options": [
+    "A) 0.10",
+    "B) 0.40",
+    "C) 0.48"
+   ],
+   "correct_answer": "B",
+   "explanation": "Information ratio = active return / tracking error = (7.8% - 6.6%) / 3.0% = 1.2 / 3.0 = 0.40. A is 1.2 / 12 = 0.10, which divides active return by total standard deviation instead of active risk. C is the Sharpe ratio, (7.8% - 2%) / 12% = 5.8 / 12 = 0.48, which measures reward per unit of total risk against the risk-free rate, not reward per unit of active risk against the benchmark.",
+   "distractors": {
+    "A": "Dividing active return by total risk (standard deviation) instead of by tracking error.",
+    "C": "Confusing the Sharpe ratio (absolute return over total risk) with the information ratio (active return over active risk)."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PM-S72c612dd-Q1",
+   "version": 1,
+   "status": "draft",
+   "section": "PM",
+   "domain": "Performance Measurement",
+   "skill_id": "CFA3-PM-02",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PM-S72c612dd",
+   "set_position": 1,
+   "set_size": 4,
+   "stimulus": "The Corvane Foundation is choosing between two small-cap value managers, Ardent Partners and Beacon Row, for a new mandate benchmarked to a small-cap value index. Five-year figures:\n\n| | Ardent | Beacon Row |\n|---|---|---|\n| Up-market capture | 104% | 118% |\n| Down-market capture | 92% | 112% |\n\nA returns-based style analysis shows Beacon Row's exposure to a small-cap growth index rising from 5% to 38% over the last 24 months. Ardent claims GIPS compliance. Corvane learned that Ardent removed two accounts, closed by their clients after weak results, from the history of its small-cap value composite so that the composite shows only accounts still under management.\n\nTo gauge Ardent's skill, Corvane examined a trial portfolio Ardent managed for it last year. It began the year at $40.0 million and grew to $44.0 million after six months, when Corvane added $20.0 million. It ended the year at $66.0 million.",
+   "stem": "Based on the capture ratios alone, which statement is most appropriate?",
+   "options": [
+    "A) Beacon Row is the stronger candidate because its up-market capture is higher",
+    "B) Ardent will outperform the benchmark in every period because its down-market capture is below 100%",
+    "C) Ardent shows the more favourable asymmetry, since its up-to-down capture ratio is larger"
+   ],
+   "correct_answer": "C",
+   "explanation": "Up-to-down capture ratio: Ardent 104 / 92 = 1.13; Beacon Row 118 / 112 = 1.05. Ardent gains more of the upside relative to the downside it takes. Beacon Row's higher capture in both directions looks more like extra market sensitivity (higher beta) than skill. A is wrong because it looks at upside only and ignores that Beacon Row also captures 112% of down markets. B is wrong because capture ratios are averages over many periods, not a guarantee for any single period.",
+   "distractors": {
+    "A": "Judging a manager on up-market capture alone and ignoring the downside capture that comes with it.",
+    "B": "Reading a historical average capture ratio as a guarantee of outcomes in every individual period."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PM-S72c612dd-Q2",
+   "version": 1,
+   "status": "draft",
+   "section": "PM",
+   "domain": "Performance Measurement",
+   "skill_id": "CFA3-PM-02",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PM-S72c612dd",
+   "set_position": 2,
+   "set_size": 4,
+   "stimulus": "The Corvane Foundation is choosing between two small-cap value managers, Ardent Partners and Beacon Row, for a new mandate benchmarked to a small-cap value index. Five-year figures:\n\n| | Ardent | Beacon Row |\n|---|---|---|\n| Up-market capture | 104% | 118% |\n| Down-market capture | 92% | 112% |\n\nA returns-based style analysis shows Beacon Row's exposure to a small-cap growth index rising from 5% to 38% over the last 24 months. Ardent claims GIPS compliance. Corvane learned that Ardent removed two accounts, closed by their clients after weak results, from the history of its small-cap value composite so that the composite shows only accounts still under management.\n\nTo gauge Ardent's skill, Corvane examined a trial portfolio Ardent managed for it last year. It began the year at $40.0 million and grew to $44.0 million after six months, when Corvane added $20.0 million. It ended the year at $66.0 million.",
+   "stem": "Which response to Beacon Row's style analysis is most appropriate?",
+   "options": [
+    "A) Ask Beacon Row to explain the drift and treat it as a risk to the fit with the foundation's overall style allocation",
+    "B) Change Beacon Row's benchmark to match its current style mix, because the benchmark should follow the manager",
+    "C) Welcome the drift as evidence of tactical skill, because style timing adds return"
+   ],
+   "correct_answer": "A",
+   "explanation": "The foundation hired a small-cap value manager to fill a defined slot in its overall allocation. A rising growth exposure means the manager is no longer delivering that slot and may duplicate other managers or change the plan's total risk, so the drift should be investigated against the stated process. B is wrong because the benchmark should reflect the agreed mandate and be set in advance, not be reshaped to the manager's current behaviour. C is wrong because drift is only evidence of skill if it was a documented, repeatable process that added value, which is not shown here.",
+   "distractors": {
+    "B": "Believing the benchmark should adapt to whatever the manager is doing instead of reflecting the client's mandate.",
+    "C": "Assuming that any style shift is deliberate, skilled timing without evidence of a process or value added."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PM-S72c612dd-Q3",
+   "version": 1,
+   "status": "draft",
+   "section": "PM",
+   "domain": "Performance Measurement",
+   "skill_id": "CFA3-PM-03",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PM-S72c612dd",
+   "set_position": 3,
+   "set_size": 4,
+   "stimulus": "The Corvane Foundation is choosing between two small-cap value managers, Ardent Partners and Beacon Row, for a new mandate benchmarked to a small-cap value index. Five-year figures:\n\n| | Ardent | Beacon Row |\n|---|---|---|\n| Up-market capture | 104% | 118% |\n| Down-market capture | 92% | 112% |\n\nA returns-based style analysis shows Beacon Row's exposure to a small-cap growth index rising from 5% to 38% over the last 24 months. Ardent claims GIPS compliance. Corvane learned that Ardent removed two accounts, closed by their clients after weak results, from the history of its small-cap value composite so that the composite shows only accounts still under management.\n\nTo gauge Ardent's skill, Corvane examined a trial portfolio Ardent managed for it last year. It began the year at $40.0 million and grew to $44.0 million after six months, when Corvane added $20.0 million. It ended the year at $66.0 million.",
+   "stem": "Which statement about Ardent's treatment of its composite is most accurate?",
+   "options": [
+    "A) It is acceptable, because a composite needs to contain only the portfolios the firm currently manages",
+    "B) It is inconsistent with a GIPS claim, because terminated portfolios must stay in the composite history through their last full period under management",
+    "C) It is acceptable if Ardent discloses the removal and the reason for it"
+   ],
+   "correct_answer": "B",
+   "explanation": "GIPS requires that terminated portfolios remain in the historical composite returns through the last full measurement period they were under management. Removing closed accounts after weak results creates survivorship bias and overstates the composite's historical performance. A is wrong because composites represent the strategy's history, not only the survivors. C is wrong because disclosure does not make an improper composite construction compliant.",
+   "distractors": {
+    "A": "Survivorship bias: treating a composite as a list of current accounts rather than the full history of the strategy.",
+    "C": "Believing disclosure cures a composite-construction violation."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PM-S72c612dd-Q4",
+   "version": 1,
+   "status": "draft",
+   "section": "PM",
+   "domain": "Performance Measurement",
+   "skill_id": "CFA3-PM-01",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PM-S72c612dd",
+   "set_position": 4,
+   "set_size": 4,
+   "stimulus": "The Corvane Foundation is choosing between two small-cap value managers, Ardent Partners and Beacon Row, for a new mandate benchmarked to a small-cap value index. Five-year figures:\n\n| | Ardent | Beacon Row |\n|---|---|---|\n| Up-market capture | 104% | 118% |\n| Down-market capture | 92% | 112% |\n\nA returns-based style analysis shows Beacon Row's exposure to a small-cap growth index rising from 5% to 38% over the last 24 months. Ardent claims GIPS compliance. Corvane learned that Ardent removed two accounts, closed by their clients after weak results, from the history of its small-cap value composite so that the composite shows only accounts still under management.\n\nTo gauge Ardent's skill, Corvane examined a trial portfolio Ardent managed for it last year. It began the year at $40.0 million and grew to $44.0 million after six months, when Corvane added $20.0 million. It ended the year at $66.0 million.",
+   "stem": "The return that best reflects Ardent's skill on the trial portfolio is closest to:",
+   "options": [
+    "A) 12.1%",
+    "B) 13.1%",
+    "C) 13.4%"
+   ],
+   "correct_answer": "C",
+   "explanation": "The manager does not control the timing of the foundation's $20.0 million contribution, so a time-weighted return should be used. First half: 44.0 / 40.0 - 1 = 10.0%. Second half starts at 44.0 + 20.0 = 64.0 and ends at 66.0, so 66.0 / 64.0 - 1 = 3.125%. Linked: 1.10 x 1.03125 - 1 = 13.44%, about 13.4%. A is the money-weighted return (the solution of 40x^2 + 20x = 66, x about 1.0586 per half-year, about 12.1% a year), which is pulled down by the large contribution made before the weaker half. B simply adds the two sub-period returns (10.0% + 3.125% = 13.1%) instead of compounding them.",
+   "distractors": {
+    "A": "Using the money-weighted return, which is distorted by the client's timing of the contribution and so does not isolate the manager's skill.",
+    "B": "Adding sub-period returns arithmetically instead of linking them geometrically."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PMK-S822bd1ac-Q1",
+   "version": 1,
+   "status": "draft",
+   "section": "PMK",
+   "domain": "Private Markets pathway",
+   "skill_id": "CFA3-PMK-02",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PMK-S822bd1ac",
+   "set_position": 1,
+   "set_size": 4,
+   "stimulus": "Maple Court Pension Plan is evaluating a 40 million commitment to Ironwood Partners Fund IV, a ten-year buyout limited partnership. Proposed terms: a management fee of 2% of committed capital; carried interest of 20% above an 8% hurdle with full catch-up; a whole-fund (European) waterfall; and a cash commitment by the general partner (GP) of 2% of fund size. Ironwood's reported quarterly returns for its earlier funds show an annualized standard deviation of 6%, against 19% for a listed small-cap index. The plan's investment committee has been told that, if it commits, interim reports in the first two years will probably show a net IRR below zero.\n\nIronwood's most recent realized deal, Delta Components, is summarized below (millions).\n\n| Item | Entry | Exit (year 5) |\n|---|---|---|\n| EBITDA | 15 | 21 |\n| EV/EBITDA | 8.0x | 8.0x |\n| Enterprise value | 120 | 168 |\n| Net debt | 60 | 30 |\n| Equity value | 60 | 138 |",
+   "stem": "Which term in the proposal most directly exposes the GP to the same risk of loss as the plan?",
+   "options": [
+    "A) The GP's cash commitment of 2% of fund size",
+    "B) The 20% carried interest above the hurdle",
+    "C) The 2% management fee on committed capital"
+   ],
+   "correct_answer": "A",
+   "explanation": "Only the GP's own cash in the fund loses value when investments lose value, so the GP shares the downside with the limited partners. Carried interest pays the GP a share of gains above the hurdle but nothing is taken back from the GP when the fund loses money, so it is an option-like payoff that rewards risk-taking without sharing losses. A fee on committed capital is paid whether the fund performs or not, and it rewards raising a bigger fund rather than good results.",
+   "distractors": {
+    "B": "Treating carried interest as symmetric alignment: it shares gains but not losses, giving the GP an option-like payoff.",
+    "C": "Believing a fee on committed capital aligns interests: it is paid regardless of performance and rewards fund size."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PMK-S822bd1ac-Q2",
+   "version": 1,
+   "status": "draft",
+   "section": "PMK",
+   "domain": "Private Markets pathway",
+   "skill_id": "CFA3-PMK-03",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PMK-S822bd1ac",
+   "set_position": 2,
+   "set_size": 4,
+   "stimulus": "Maple Court Pension Plan is evaluating a 40 million commitment to Ironwood Partners Fund IV, a ten-year buyout limited partnership. Proposed terms: a management fee of 2% of committed capital; carried interest of 20% above an 8% hurdle with full catch-up; a whole-fund (European) waterfall; and a cash commitment by the general partner (GP) of 2% of fund size. Ironwood's reported quarterly returns for its earlier funds show an annualized standard deviation of 6%, against 19% for a listed small-cap index. The plan's investment committee has been told that, if it commits, interim reports in the first two years will probably show a net IRR below zero.\n\nIronwood's most recent realized deal, Delta Components, is summarized below (millions).\n\n| Item | Entry | Exit (year 5) |\n|---|---|---|\n| EBITDA | 15 | 21 |\n| EV/EBITDA | 8.0x | 8.0x |\n| Enterprise value | 120 | 168 |\n| Net debt | 60 | 30 |\n| Equity value | 60 | 138 |",
+   "stem": "How should the committee interpret the expected negative net IRR in the first two years?",
+   "options": [
+    "A) As evidence of poor deal selection that justifies delaying the commitment",
+    "B) As a normal J-curve effect, as fees and costs are charged before value gains are recognized",
+    "C) As a sign the hurdle will not be cleared, so no carried interest will be paid"
+   ],
+   "correct_answer": "B",
+   "explanation": "In the early years a buyout fund pays management fees and expenses while its investments are usually carried at or near cost, and value creation takes years to show up. Net IRR therefore dips below zero before rising: the J-curve. It says little about the quality of the deals or the final outcome. Whether carry is paid depends on whole-fund returns at the end of the fund's life, not on interim IRR in years one and two.",
+   "distractors": {
+    "A": "Reading early negative returns as a verdict on manager skill, ignoring that fees and cost-based valuations mechanically depress early IRR.",
+    "C": "Confusing an interim IRR with the final whole-fund result that determines whether the hurdle is cleared."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PMK-S822bd1ac-Q3",
+   "version": 1,
+   "status": "draft",
+   "section": "PMK",
+   "domain": "Private Markets pathway",
+   "skill_id": "CFA3-PMK-03",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PMK-S822bd1ac",
+   "set_position": 3,
+   "set_size": 4,
+   "stimulus": "Maple Court Pension Plan is evaluating a 40 million commitment to Ironwood Partners Fund IV, a ten-year buyout limited partnership. Proposed terms: a management fee of 2% of committed capital; carried interest of 20% above an 8% hurdle with full catch-up; a whole-fund (European) waterfall; and a cash commitment by the general partner (GP) of 2% of fund size. Ironwood's reported quarterly returns for its earlier funds show an annualized standard deviation of 6%, against 19% for a listed small-cap index. The plan's investment committee has been told that, if it commits, interim reports in the first two years will probably show a net IRR below zero.\n\nIronwood's most recent realized deal, Delta Components, is summarized below (millions).\n\n| Item | Entry | Exit (year 5) |\n|---|---|---|\n| EBITDA | 15 | 21 |\n| EV/EBITDA | 8.0x | 8.0x |\n| Enterprise value | 120 | 168 |\n| Net debt | 60 | 30 |\n| Equity value | 60 | 138 |",
+   "stem": "Using the Delta Components table, which source contributed most of the 78 million increase in equity value?",
+   "options": [
+    "A) Multiple expansion",
+    "B) Reduction in net debt",
+    "C) EBITDA growth"
+   ],
+   "correct_answer": "C",
+   "explanation": "Equity rose from 60 to 138, a gain of 78. EBITDA growth: (21 - 15) x 8.0 = 48. Multiple expansion: (8.0 - 8.0) x 21 = 0. Net debt reduction: 60 - 30 = 30. Check: 48 + 0 + 30 = 78. EBITDA growth is the largest source at 48, about 62% of the gain.",
+   "distractors": {
+    "A": "Assuming buyout gains come from buying low and selling high: the multiple was unchanged, so expansion contributed nothing.",
+    "B": "Assuming leverage and debt paydown always dominate buyout returns: the 30 million paydown is real but smaller than the 48 million from earnings growth."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PMK-S822bd1ac-Q4",
+   "version": 1,
+   "status": "draft",
+   "section": "PMK",
+   "domain": "Private Markets pathway",
+   "skill_id": "CFA3-PMK-01",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PMK-S822bd1ac",
+   "set_position": 4,
+   "set_size": 4,
+   "stimulus": "Maple Court Pension Plan is evaluating a 40 million commitment to Ironwood Partners Fund IV, a ten-year buyout limited partnership. Proposed terms: a management fee of 2% of committed capital; carried interest of 20% above an 8% hurdle with full catch-up; a whole-fund (European) waterfall; and a cash commitment by the general partner (GP) of 2% of fund size. Ironwood's reported quarterly returns for its earlier funds show an annualized standard deviation of 6%, against 19% for a listed small-cap index. The plan's investment committee has been told that, if it commits, interim reports in the first two years will probably show a net IRR below zero.\n\nIronwood's most recent realized deal, Delta Components, is summarized below (millions).\n\n| Item | Entry | Exit (year 5) |\n|---|---|---|\n| EBITDA | 15 | 21 |\n| EV/EBITDA | 8.0x | 8.0x |\n| Enterprise value | 120 | 168 |\n| Net debt | 60 | 30 |\n| Equity value | 60 | 138 |",
+   "stem": "A consultant notes that Ironwood's reported volatility is 6% against 19% for listed small caps. What is the most appropriate interpretation?",
+   "options": [
+    "A) Appraisal-based valuations smooth reported returns, so true risk is probably understated",
+    "B) Private ownership makes buyout funds genuinely much less risky than listed small caps",
+    "C) Portfolio company leverage lowers equity risk and so lowers reported volatility"
+   ],
+   "correct_answer": "A",
+   "explanation": "Private holdings are valued by appraisal or model at intervals, not priced continuously, so reported returns are smoothed and lag the market. This understates volatility and correlation with public markets. Buyout equity is usually leveraged and illiquid, so its underlying economic risk is not likely to be a third of that of listed small caps. Leverage raises, not lowers, the risk of the equity.",
+   "distractors": {
+    "B": "Taking smoothed volatility at face value and treating illiquidity as risk reduction.",
+    "C": "Believing leverage lowers equity risk: it magnifies equity returns and risk in both directions."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PMK-S32279a71-Q1",
+   "version": 1,
+   "status": "draft",
+   "section": "PMK",
+   "domain": "Private Markets pathway",
+   "skill_id": "CFA3-PMK-04",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PMK-S32279a71",
+   "set_position": 1,
+   "set_size": 4,
+   "stimulus": "Halden Mutual, an insurer with long-dated liabilities, is reviewing two private-market proposals. Proposal 1 is a commitment to Cedar Bay Direct Lending Fund, which makes senior secured unitranche loans to sponsor-owned mid-sized firms. A typical loan has a six-year term, a floating rate of benchmark plus 650 bps with a 1% benchmark floor, borrower leverage of 4.5x EBITDA, a maintenance leverage covenant tested quarterly, and a 2% upfront fee.\n\nProposal 2 is Larkspur Recovery Partners, a fund that buys the senior secured debt of financially distressed firms. In its lead case it bought the secured bonds of a bankrupt retailer at 55 cents per dollar of face value, expecting a plan of reorganization to deliver 75 cents of value per dollar. Larkspur intends to sit on the creditors' committee and negotiate over the plan.\n\nBefore signing either, Halden's investment committee wants the GP's key-person provisions, which name three senior professionals, reviewed.",
+   "stem": "If the benchmark rate rises sharply, which is the main risk to Cedar Bay from a typical loan?",
+   "options": [
+    "A) A fall in the loan's market value because of its long fixed-rate duration",
+    "B) Higher interest costs squeezing the borrower's coverage and raising default risk",
+    "C) The 1% floor limiting the interest income the fund can receive"
+   ],
+   "correct_answer": "B",
+   "explanation": "A floating-rate loan resets with the benchmark, so the lender has little interest-rate (duration) risk, but a sharp rise lifts the borrower's interest burden on a highly leveraged balance sheet and so raises credit risk. The floor is a minimum benchmark level that protects the lender when rates are low; it does not cap income when rates rise.",
+   "distractors": {
+    "A": "Treating a floating-rate loan like a fixed-rate bond: coupon resets keep its interest-rate duration short.",
+    "C": "Confusing a floor (minimum rate) with a cap (maximum rate)."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PMK-S32279a71-Q2",
+   "version": 1,
+   "status": "draft",
+   "section": "PMK",
+   "domain": "Private Markets pathway",
+   "skill_id": "CFA3-PMK-04",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PMK-S32279a71",
+   "set_position": 2,
+   "set_size": 4,
+   "stimulus": "Halden Mutual, an insurer with long-dated liabilities, is reviewing two private-market proposals. Proposal 1 is a commitment to Cedar Bay Direct Lending Fund, which makes senior secured unitranche loans to sponsor-owned mid-sized firms. A typical loan has a six-year term, a floating rate of benchmark plus 650 bps with a 1% benchmark floor, borrower leverage of 4.5x EBITDA, a maintenance leverage covenant tested quarterly, and a 2% upfront fee.\n\nProposal 2 is Larkspur Recovery Partners, a fund that buys the senior secured debt of financially distressed firms. In its lead case it bought the secured bonds of a bankrupt retailer at 55 cents per dollar of face value, expecting a plan of reorganization to deliver 75 cents of value per dollar. Larkspur intends to sit on the creditors' committee and negotiate over the plan.\n\nBefore signing either, Halden's investment committee wants the GP's key-person provisions, which name three senior professionals, reviewed.",
+   "stem": "What is the primary purpose of the quarterly maintenance leverage covenant for the lender?",
+   "options": [
+    "A) To guarantee that the loan will be repaid in full",
+    "B) To raise the loan's priority in a bankruptcy",
+    "C) To trigger early renegotiation before credit quality deteriorates further"
+   ],
+   "correct_answer": "C",
+   "explanation": "A maintenance covenant is tested regularly, so a breach acts as an early warning that lets the lender engage, reprice, tighten terms or require equity support while the borrower still has value. It guarantees nothing about repayment, and priority in bankruptcy is set by the loan's seniority and security, not by a financial covenant.",
+   "distractors": {
+    "A": "Treating a covenant as a guarantee: it is a monitoring and control tool, and recovery still depends on the borrower and collateral.",
+    "B": "Confusing covenants with legal ranking: priority comes from seniority and security, not from covenant tests."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PMK-S32279a71-Q3",
+   "version": 1,
+   "status": "draft",
+   "section": "PMK",
+   "domain": "Private Markets pathway",
+   "skill_id": "CFA3-PMK-05",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PMK-S32279a71",
+   "set_position": 3,
+   "set_size": 4,
+   "stimulus": "Halden Mutual, an insurer with long-dated liabilities, is reviewing two private-market proposals. Proposal 1 is a commitment to Cedar Bay Direct Lending Fund, which makes senior secured unitranche loans to sponsor-owned mid-sized firms. A typical loan has a six-year term, a floating rate of benchmark plus 650 bps with a 1% benchmark floor, borrower leverage of 4.5x EBITDA, a maintenance leverage covenant tested quarterly, and a 2% upfront fee.\n\nProposal 2 is Larkspur Recovery Partners, a fund that buys the senior secured debt of financially distressed firms. In its lead case it bought the secured bonds of a bankrupt retailer at 55 cents per dollar of face value, expecting a plan of reorganization to deliver 75 cents of value per dollar. Larkspur intends to sit on the creditors' committee and negotiate over the plan.\n\nBefore signing either, Halden's investment committee wants the GP's key-person provisions, which name three senior professionals, reviewed.",
+   "stem": "If the plan delivers the expected 75 cents, what is Larkspur's gross return on the lead case, ignoring time and costs?",
+   "options": [
+    "A) About 36%",
+    "B) About 27%",
+    "C) About 20%"
+   ],
+   "correct_answer": "A",
+   "explanation": "Return = 75 / 55 - 1 = 1.364 - 1 = 36.4%, a gain of 20 cents on a cost of 55 cents. Dividing the 20-cent gain by 75 gives 26.7%, which uses the wrong base. Reading the 20-cent gain as 20% ignores that the investment cost was 55, not 100.",
+   "distractors": {
+    "B": "Dividing the gain by the ending value (20/75) instead of by the cost.",
+    "C": "Treating the 20-cent gain per 100 of face value as a 20% return, ignoring the 55-cent purchase price."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PMK-S32279a71-Q4",
+   "version": 1,
+   "status": "draft",
+   "section": "PMK",
+   "domain": "Private Markets pathway",
+   "skill_id": "CFA3-PMK-02",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PMK-S32279a71",
+   "set_position": 4,
+   "set_size": 4,
+   "stimulus": "Halden Mutual, an insurer with long-dated liabilities, is reviewing two private-market proposals. Proposal 1 is a commitment to Cedar Bay Direct Lending Fund, which makes senior secured unitranche loans to sponsor-owned mid-sized firms. A typical loan has a six-year term, a floating rate of benchmark plus 650 bps with a 1% benchmark floor, borrower leverage of 4.5x EBITDA, a maintenance leverage covenant tested quarterly, and a 2% upfront fee.\n\nProposal 2 is Larkspur Recovery Partners, a fund that buys the senior secured debt of financially distressed firms. In its lead case it bought the secured bonds of a bankrupt retailer at 55 cents per dollar of face value, expecting a plan of reorganization to deliver 75 cents of value per dollar. Larkspur intends to sit on the creditors' committee and negotiate over the plan.\n\nBefore signing either, Halden's investment committee wants the GP's key-person provisions, which name three senior professionals, reviewed.",
+   "stem": "From the investor's due-diligence standpoint, what does a key-person provision primarily protect?",
+   "options": [
+    "A) The fund's return, as the GP must make good any losses if a named professional leaves",
+    "B) The LPs' say over continuing new investments if named professionals leave or reduce their time",
+    "C) The LPs' right to redeem their interests at will if a named professional leaves"
+   ],
+   "correct_answer": "B",
+   "explanation": "Key-person clauses usually suspend or end the investment period if named professionals depart or stop devoting enough time, so that LPs can vote on whether to resume or terminate. They are a governance protection, not a performance guarantee, and in a closed-end fund LPs cannot redeem at will.",
+   "distractors": {
+    "A": "Treating the clause as insurance: it gives no guarantee of returns or compensation for losses.",
+    "C": "Applying open-ended fund redemption rights to a closed-end fund, where capital is locked in."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PMP-S29e9f4b8-Q1",
+   "version": 1,
+   "status": "draft",
+   "section": "PMP",
+   "domain": "Portfolio Management pathway",
+   "skill_id": "CFA3-PMP-01",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PMP-S29e9f4b8",
+   "set_position": 1,
+   "set_size": 4,
+   "stimulus": "Marlowe Ridge Teachers' Fund has a USD 600 million developed-market equity allocation benchmarked to a free-float, market-capitalisation-weighted index of 800 stocks. The investment committee is reviewing three matters.\n\nFirst, a proposal to move USD 150 million into an equal-weighted version of the same 800 stocks, rebalanced quarterly.\n\nSecond, a concentrated manager, Quillon Partners, which holds 35 stocks chosen for low price-to-earnings and low price-to-book ratios. Quillon reports an active share of 91% and tracking risk of 6.5%. Its excess return over the last five years was 1.3% a year, which gives an information ratio of 0.20.\n\nThird, a purchase of Tarn Valley Ltd shares by the fund's trading desk, which used a passive limit order that was cancelled at the close:\n\n| Item | Value |\n|---|---|\n| Shares ordered | 160,000 |\n| Decision price | USD 40.00 |\n| Shares filled | 100,000 |\n| Average fill price | USD 40.20 |\n| Commission | USD 0.02 per share filled |\n| Closing price at cancellation | USD 41.00 |",
+   "stem": "Compared with the cap-weighted index, the equal-weighted version is most likely to have:",
+   "options": [
+    "A) lower turnover, because target weights do not depend on prices",
+    "B) a smaller-company tilt and rebalancing that trims recent winners",
+    "C) greater exposure to the largest firms, because they are the most liquid"
+   ],
+   "correct_answer": "B",
+   "explanation": "Equal weighting gives each of the 800 stocks a target of 1/800 = 0.125%, far above the cap-weight of small firms and far below that of the largest firms, so it carries a small-company tilt. Rebalancing back to equal weights sells stocks that have risen and buys stocks that have fallen, a contrarian effect. A is wrong because the same rebalancing creates more turnover than a cap-weighted index, whose weights drift with prices without trading. C is wrong because index weight is set by the weighting rule, not by liquidity, and large firms are underweighted relative to cap-weighting.",
+   "distractors": {
+    "A": "Fixed target weights mean no trading: in fact, restoring equal weights after prices move generates regular turnover.",
+    "C": "Confusing liquidity with index weight: equal weighting reduces, not raises, exposure to the largest firms."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PMP-S29e9f4b8-Q2",
+   "version": 1,
+   "status": "draft",
+   "section": "PMP",
+   "domain": "Portfolio Management pathway",
+   "skill_id": "CFA3-PMP-02",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PMP-S29e9f4b8",
+   "set_position": 2,
+   "set_size": 4,
+   "stimulus": "Marlowe Ridge Teachers' Fund has a USD 600 million developed-market equity allocation benchmarked to a free-float, market-capitalisation-weighted index of 800 stocks. The investment committee is reviewing three matters.\n\nFirst, a proposal to move USD 150 million into an equal-weighted version of the same 800 stocks, rebalanced quarterly.\n\nSecond, a concentrated manager, Quillon Partners, which holds 35 stocks chosen for low price-to-earnings and low price-to-book ratios. Quillon reports an active share of 91% and tracking risk of 6.5%. Its excess return over the last five years was 1.3% a year, which gives an information ratio of 0.20.\n\nThird, a purchase of Tarn Valley Ltd shares by the fund's trading desk, which used a passive limit order that was cancelled at the close:\n\n| Item | Value |\n|---|---|\n| Shares ordered | 160,000 |\n| Decision price | USD 40.00 |\n| Shares filled | 100,000 |\n| Average fill price | USD 40.20 |\n| Commission | USD 0.02 per share filled |\n| Closing price at cancellation | USD 41.00 |",
+   "stem": "Quillon's stock selection approach is best described as which style, and what is its main risk?",
+   "options": [
+    "A) Growth at a reasonable price; paying for growth that never arrives",
+    "B) Momentum; abrupt reversals of recent winners",
+    "C) Value; low multiples that signal lasting decline, and long spells of lagging when growth leads"
+   ],
+   "correct_answer": "C",
+   "explanation": "Screening on low price-to-earnings and low price-to-book ratios is a value approach. Its characteristic risks are value traps, where cheap stocks are cheap because fundamentals are deteriorating, and extended underperformance when growth stocks lead the market. A describes growth at a reasonable price, which screens on growth relative to valuation rather than on low multiples alone. B describes momentum, which selects on past price strength and is not what low-multiple screens do.",
+   "distractors": {
+    "A": "Treating any valuation-aware strategy as growth at a reasonable price; low multiples alone are a value screen.",
+    "B": "Confusing value with momentum; momentum buys past winners, whereas low-multiple screens often hold past losers."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PMP-S29e9f4b8-Q3",
+   "version": 1,
+   "status": "draft",
+   "section": "PMP",
+   "domain": "Portfolio Management pathway",
+   "skill_id": "CFA3-PMP-03",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PMP-S29e9f4b8",
+   "set_position": 3,
+   "set_size": 4,
+   "stimulus": "Marlowe Ridge Teachers' Fund has a USD 600 million developed-market equity allocation benchmarked to a free-float, market-capitalisation-weighted index of 800 stocks. The investment committee is reviewing three matters.\n\nFirst, a proposal to move USD 150 million into an equal-weighted version of the same 800 stocks, rebalanced quarterly.\n\nSecond, a concentrated manager, Quillon Partners, which holds 35 stocks chosen for low price-to-earnings and low price-to-book ratios. Quillon reports an active share of 91% and tracking risk of 6.5%. Its excess return over the last five years was 1.3% a year, which gives an information ratio of 0.20.\n\nThird, a purchase of Tarn Valley Ltd shares by the fund's trading desk, which used a passive limit order that was cancelled at the close:\n\n| Item | Value |\n|---|---|\n| Shares ordered | 160,000 |\n| Decision price | USD 40.00 |\n| Shares filled | 100,000 |\n| Average fill price | USD 40.20 |\n| Commission | USD 0.02 per share filled |\n| Closing price at cancellation | USD 41.00 |",
+   "stem": "Which conclusion about Quillon is best supported by the data?",
+   "options": [
+    "A) Relative risk is high and the reward per unit of it is modest, so a limited satellite position is more suitable",
+    "B) An active share of 91% shows that the portfolio will earn positive excess return after fees",
+    "C) A tracking risk of 6.5% shows the portfolio is largely a copy of the benchmark"
+   ],
+   "correct_answer": "A",
+   "explanation": "The information ratio is excess return divided by tracking risk: 1.3% / 6.5% = 0.20, a modest reward for the active risk taken, and a 6.5% tracking risk means the fund's returns will often differ widely from the index. With 35 holdings against 800 and a 91% active share the portfolio is clearly different from the benchmark, so it is best used in a limited-size role alongside a lower-risk core. B is wrong because active share measures how different the holdings are, not whether returns will be positive. C is wrong because a high tracking risk is the opposite of closet indexing, which shows a low active share and low tracking risk.",
+   "distractors": {
+    "B": "Believing high active share guarantees alpha: it measures deviation from the benchmark, not skill or future return.",
+    "C": "Reading tracking risk backwards: closet indexing shows low tracking risk, not 6.5%."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PMP-S29e9f4b8-Q4",
+   "version": 1,
+   "status": "draft",
+   "section": "PMP",
+   "domain": "Portfolio Management pathway",
+   "skill_id": "CFA3-PMP-07",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PMP-S29e9f4b8",
+   "set_position": 4,
+   "set_size": 4,
+   "stimulus": "Marlowe Ridge Teachers' Fund has a USD 600 million developed-market equity allocation benchmarked to a free-float, market-capitalisation-weighted index of 800 stocks. The investment committee is reviewing three matters.\n\nFirst, a proposal to move USD 150 million into an equal-weighted version of the same 800 stocks, rebalanced quarterly.\n\nSecond, a concentrated manager, Quillon Partners, which holds 35 stocks chosen for low price-to-earnings and low price-to-book ratios. Quillon reports an active share of 91% and tracking risk of 6.5%. Its excess return over the last five years was 1.3% a year, which gives an information ratio of 0.20.\n\nThird, a purchase of Tarn Valley Ltd shares by the fund's trading desk, which used a passive limit order that was cancelled at the close:\n\n| Item | Value |\n|---|---|\n| Shares ordered | 160,000 |\n| Decision price | USD 40.00 |\n| Shares filled | 100,000 |\n| Average fill price | USD 40.20 |\n| Commission | USD 0.02 per share filled |\n| Closing price at cancellation | USD 41.00 |",
+   "stem": "The implementation shortfall of the Tarn Valley order, in USD, is closest to:",
+   "options": [
+    "A) 82,000",
+    "B) 22,000",
+    "C) 70,000"
+   ],
+   "correct_answer": "A",
+   "explanation": "Paper portfolio gain: 160,000 shares x (41.00 - 40.00) = 160,000. Actual gain: 100,000 x (41.00 - 40.20) = 80,000, less commission of 100,000 x 0.02 = 2,000, giving 78,000. Shortfall = 160,000 - 78,000 = 82,000. By component: execution cost 100,000 x 0.20 = 20,000; commission 2,000; opportunity cost of the unfilled 60,000 shares x (41.00 - 40.00) = 60,000; total 82,000. B (22,000) leaves out the opportunity cost of the unfilled shares. C (70,000) measures the missed gain on the unfilled shares from the average fill price (60,000 x 0.80 = 48,000) instead of from the decision price.",
+   "distractors": {
+    "B": "Measuring only the executed shares (20,000 + 2,000) and ignoring the opportunity cost of the unfilled portion.",
+    "C": "Measuring opportunity cost from the average fill price rather than from the decision price."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PWP-Sf4a7dcf2-Q1",
+   "version": 1,
+   "status": "draft",
+   "section": "PWP",
+   "domain": "Private Wealth pathway",
+   "skill_id": "CFA3-PWP-01",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PWP-Sf4a7dcf2",
+   "set_position": 1,
+   "set_size": 4,
+   "stimulus": "Imogen and Pavel Dragan, both 44, sold their software company and now hold $60 million of investable assets, mostly in a taxable account plus a $2.0 million tax-deferred retirement account. They want consolidated reporting across their personal accounts, a family trust and a holding company, plus coordination of tax and estate advice, without employing staff. They have three offers: a bank's private banking unit (investment management and lending only, 1.10% of assets); Brindle & Cask, a multi-family office (0.75% of assets, including reporting, tax and estate coordination); or a single-family office run by their own hires at an estimated $1.2 million a year.\n\nAt the bank, relationship manager Tomas Reyes recommended the bank's proprietary balanced fund, calling it 'a good fit'. He made no false statements but did not mention that his annual bonus rises with sales of proprietary funds, which charge more than comparable external funds. Imogen, who founded the company, is comfortable with a large equity allocation; Pavel wants to protect capital. Interest income is taxed at 40%, long-term equity gains at 20%, and withdrawals from the tax-deferred account at the 40% ordinary rate.",
+   "stem": "Which provider structure best fits the Dragans' stated needs?",
+   "options": [
+    "A) A single-family office run by their own hires",
+    "B) The Brindle & Cask multi-family office",
+    "C) The bank's private banking unit"
+   ],
+   "correct_answer": "B",
+   "explanation": "The Dragans need consolidated reporting across several entities plus tax and estate coordination, at reasonable cost and without staff. A multi-family office spreads fixed costs across many families and provides those services: 0.75% x 60 million = 0.45 million a year. A is wrong: the single-family office costs 1.2 / 60 = 2.0% of assets, more than 2.5 times the multi-family fee, and has to be staffed and managed by the family. C is wrong: the bank covers only investment management and lending, so it does not supply the coordination they want, and at 1.10% (0.66 million) it costs more than the multi-family office.",
+   "distractors": {
+    "A": "Ignoring scale economics: assuming a dedicated office is best without comparing its fixed cost with the family's asset base.",
+    "C": "Assuming a large institution provides integrated planning services; this unit is limited to investment management and lending and costs more."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PWP-Sf4a7dcf2-Q2",
+   "version": 1,
+   "status": "draft",
+   "section": "PWP",
+   "domain": "Private Wealth pathway",
+   "skill_id": "CFA3-PWP-06",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PWP-Sf4a7dcf2",
+   "set_position": 2,
+   "set_size": 4,
+   "stimulus": "Imogen and Pavel Dragan, both 44, sold their software company and now hold $60 million of investable assets, mostly in a taxable account plus a $2.0 million tax-deferred retirement account. They want consolidated reporting across their personal accounts, a family trust and a holding company, plus coordination of tax and estate advice, without employing staff. They have three offers: a bank's private banking unit (investment management and lending only, 1.10% of assets); Brindle & Cask, a multi-family office (0.75% of assets, including reporting, tax and estate coordination); or a single-family office run by their own hires at an estimated $1.2 million a year.\n\nAt the bank, relationship manager Tomas Reyes recommended the bank's proprietary balanced fund, calling it 'a good fit'. He made no false statements but did not mention that his annual bonus rises with sales of proprietary funds, which charge more than comparable external funds. Imogen, who founded the company, is comfortable with a large equity allocation; Pavel wants to protect capital. Interest income is taxed at 40%, long-term equity gains at 20%, and withdrawals from the tax-deferred account at the 40% ordinary rate.",
+   "stem": "Which Standard of Professional Conduct most directly required Reyes to tell the Dragans about his bonus arrangement?",
+   "options": [
+    "A) Standard III(B), Fair Dealing",
+    "B) Standard V(A), Diligence and Reasonable Basis",
+    "C) Standard VI(A), Disclosure of Conflicts"
+   ],
+   "correct_answer": "C",
+   "explanation": "A bonus that rises with sales of proprietary funds is a matter that could reasonably be expected to impair independence and objectivity, so it must be fully and fairly disclosed to clients: Standard VI(A). A is wrong: Fair Dealing concerns treating clients equitably when disseminating recommendations or taking action, not disclosing compensation conflicts. B is wrong: Diligence and Reasonable Basis concerns the research and analysis behind a recommendation; the problem here is the undisclosed incentive, not the quality of his analysis.",
+   "distractors": {
+    "A": "Confusing equitable treatment among clients with the duty to disclose a conflict of interest.",
+    "B": "Treating a compensation conflict as a research-quality issue."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PWP-Sf4a7dcf2-Q3",
+   "version": 1,
+   "status": "draft",
+   "section": "PWP",
+   "domain": "Private Wealth pathway",
+   "skill_id": "CFA3-PWP-02",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PWP-Sf4a7dcf2",
+   "set_position": 3,
+   "set_size": 4,
+   "stimulus": "Imogen and Pavel Dragan, both 44, sold their software company and now hold $60 million of investable assets, mostly in a taxable account plus a $2.0 million tax-deferred retirement account. They want consolidated reporting across their personal accounts, a family trust and a holding company, plus coordination of tax and estate advice, without employing staff. They have three offers: a bank's private banking unit (investment management and lending only, 1.10% of assets); Brindle & Cask, a multi-family office (0.75% of assets, including reporting, tax and estate coordination); or a single-family office run by their own hires at an estimated $1.2 million a year.\n\nAt the bank, relationship manager Tomas Reyes recommended the bank's proprietary balanced fund, calling it 'a good fit'. He made no false statements but did not mention that his annual bonus rises with sales of proprietary funds, which charge more than comparable external funds. Imogen, who founded the company, is comfortable with a large equity allocation; Pavel wants to protect capital. Interest income is taxed at 40%, long-term equity gains at 20%, and withdrawals from the tax-deferred account at the 40% ordinary rate.",
+   "stem": "Imogen wants a large equity allocation and Pavel wants to protect capital. Which approach is most appropriate for the advisor?",
+   "options": [
+    "A) Assess each partner separately, discuss the gap with both, document an agreed policy",
+    "B) Average their questionnaire scores and set the allocation at the midpoint",
+    "C) Adopt Imogen's preference because she founded the company and created the wealth"
+   ],
+   "correct_answer": "A",
+   "explanation": "With joint clients, the advisor should understand each person's objectives and risk attitudes, bring the differences into the open, and help them reach a documented joint policy, which may include separate sub-portfolios. B is wrong: an averaged score hides the disagreement and produces a profile neither person actually holds, so neither may stick to it in a downturn. C is wrong: who created the wealth does not decide whose risk attitude governs, and ignoring Pavel's view risks conflict and a later abandonment of the plan.",
+   "distractors": {
+    "B": "Mechanical averaging: masking real disagreement with a number that represents neither client.",
+    "C": "Authority by wealth creation: letting the dominant partner's view override a co-client."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PWP-Sf4a7dcf2-Q4",
+   "version": 1,
+   "status": "draft",
+   "section": "PWP",
+   "domain": "Private Wealth pathway",
+   "skill_id": "CFA3-PWP-04",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PWP-Sf4a7dcf2",
+   "set_position": 4,
+   "set_size": 4,
+   "stimulus": "Imogen and Pavel Dragan, both 44, sold their software company and now hold $60 million of investable assets, mostly in a taxable account plus a $2.0 million tax-deferred retirement account. They want consolidated reporting across their personal accounts, a family trust and a holding company, plus coordination of tax and estate advice, without employing staff. They have three offers: a bank's private banking unit (investment management and lending only, 1.10% of assets); Brindle & Cask, a multi-family office (0.75% of assets, including reporting, tax and estate coordination); or a single-family office run by their own hires at an estimated $1.2 million a year.\n\nAt the bank, relationship manager Tomas Reyes recommended the bank's proprietary balanced fund, calling it 'a good fit'. He made no false statements but did not mention that his annual bonus rises with sales of proprietary funds, which charge more than comparable external funds. Imogen, who founded the company, is comfortable with a large equity allocation; Pavel wants to protect capital. Interest income is taxed at 40%, long-term equity gains at 20%, and withdrawals from the tax-deferred account at the 40% ordinary rate.",
+   "stem": "To maximise after-tax outcomes, the advisor should first use the $2.0 million tax-deferred account to hold:",
+   "options": [
+    "A) The equity index fund, to shelter the asset with the highest expected return",
+    "B) An equal mix of every asset class, so each account mirrors the total portfolio",
+    "C) The high-yield bond fund, whose income would otherwise be taxed at 40% each year"
+   ],
+   "correct_answer": "C",
+   "explanation": "Asset location puts the most heavily taxed income in the tax-deferred account. Bond interest is taxed at 40% each year in a taxable account, whereas inside the deferred account it compounds untaxed until withdrawal. Equity gains in the taxable account are taxed at only 20% and only when realised. A is wrong: equities held in the deferred account would have their gains taxed at the 40% ordinary rate on withdrawal instead of 20%, wasting the lower rate. B is wrong: mirroring ignores that the same asset is taxed differently in each account.",
+   "distractors": {
+    "A": "Sheltering the highest-return asset without noting that withdrawals turn 20% equity gains into 40% ordinary income.",
+    "B": "Mirror-image allocation: ignoring tax differences between account types."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PWP-Sa5b97023-Q1",
+   "version": 1,
+   "status": "draft",
+   "section": "PWP",
+   "domain": "Private Wealth pathway",
+   "skill_id": "CFA3-PWP-07",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PWP-Sa5b97023",
+   "set_position": 1,
+   "set_size": 4,
+   "stimulus": "Hana Lindqvist, 76, is widowed with a $24 million estate: a $12 million diversified portfolio, a $2 million home and the two assets below. She spends about $0.5 million a year after tax in today's money; average remaining life expectancy for a woman her age is about 12 years. She plans to complete her lifetime gifts within five years.\n\n| Asset | Value ($m) | Cost basis ($m) | Expected growth a year |\n|---|---|---|---|\n| Lindqvist Storage stake | 6.0 | 5.5 | 7% |\n| Meadow farmland | 4.0 | 0.5 | 2% |\n\nHer jurisdiction taxes estates at 30% above a $6.5 million exemption, and lifetime gifts share the same exemption and rate. A recipient of a gift takes over the donor's cost basis, whereas assets held until death receive a basis equal to market value; gains are taxed at 20% on sale. Her son Erik, 49, runs Lindqvist Storage; her daughter Sofia, 46, is a physician abroad with no interest in the business. Hana wants both children to receive equal value and Erik to keep control of the business. Erik has asked her advisor, Jonas Pell, for details of the estate plan; Hana has not consented.",
+   "stem": "Considering only estate tax and cost basis, which lifetime gift is most attractive?",
+   "options": [
+    "A) The Meadow farmland, to remove its large unrealised gain from her estate",
+    "B) The Storage stake, to move its fast growth out of her estate",
+    "C) Neither, since assets held until death receive a basis step-up"
+   ],
+   "correct_answer": "B",
+   "explanation": "Gifting an asset freezes its value for estate tax, so the best candidate grows fast and has a high basis. The Storage stake could grow to about 6.0 x 1.07^12 = 13.5 over 12 years, so about 7.5 of growth would otherwise face 30% estate tax (about 2.25 million), and little step-up is lost because today's unrealised gain is only 0.5. A is wrong: the farmland's 3.5 gain is erased by the step-up if held until death, so gifting it forfeits that benefit, and its 2% growth (about 1.1 over 12 years) removes little from the estate. C is wrong: the step-up does not remove the 30% estate tax on future growth, which is larger than the 20% tax a donee would pay on a sale.",
+   "distractors": {
+    "A": "Confusing gifting with the step-up: giving away the low-basis asset throws away the basis reset that death would provide, for little estate-tax saving.",
+    "C": "Treating the basis step-up as always decisive and ignoring estate tax on future growth."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PWP-Sa5b97023-Q2",
+   "version": 1,
+   "status": "draft",
+   "section": "PWP",
+   "domain": "Private Wealth pathway",
+   "skill_id": "CFA3-PWP-07",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PWP-Sa5b97023",
+   "set_position": 2,
+   "set_size": 4,
+   "stimulus": "Hana Lindqvist, 76, is widowed with a $24 million estate: a $12 million diversified portfolio, a $2 million home and the two assets below. She spends about $0.5 million a year after tax in today's money; average remaining life expectancy for a woman her age is about 12 years. She plans to complete her lifetime gifts within five years.\n\n| Asset | Value ($m) | Cost basis ($m) | Expected growth a year |\n|---|---|---|---|\n| Lindqvist Storage stake | 6.0 | 5.5 | 7% |\n| Meadow farmland | 4.0 | 0.5 | 2% |\n\nHer jurisdiction taxes estates at 30% above a $6.5 million exemption, and lifetime gifts share the same exemption and rate. A recipient of a gift takes over the donor's cost basis, whereas assets held until death receive a basis equal to market value; gains are taxed at 20% on sale. Her son Erik, 49, runs Lindqvist Storage; her daughter Sofia, 46, is a physician abroad with no interest in the business. Hana wants both children to receive equal value and Erik to keep control of the business. Erik has asked her advisor, Jonas Pell, for details of the estate plan; Hana has not consented.",
+   "stem": "Which plan best meets Hana's objectives for the Storage stake?",
+   "options": [
+    "A) Leave each child half the stake and half of every other asset",
+    "B) Leave the stake to Erik and divide the rest of the estate equally",
+    "C) Leave the stake to Erik and give Sofia other assets of equal value"
+   ],
+   "correct_answer": "C",
+   "explanation": "Hana wants equal value and Erik in control. Giving Erik the stake (6.0) and Sofia other assets of equal value (6.0 from the portfolio or life insurance), then dividing what remains equally, treats them equally in value while keeping control with Erik. A is wrong: equal ownership gives an absent sibling a half share, so Erik has no clear control and both are exposed to disputes. B is wrong: Erik would receive 6.0 more than Sofia, so equal value is not achieved.",
+   "distractors": {
+    "A": "Equating fairness with identical ownership, which splits control of the business between an active and an absent heir.",
+    "B": "Equalising only the remainder and ignoring the value of the business interest passed to one child."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PWP-Sa5b97023-Q3",
+   "version": 1,
+   "status": "draft",
+   "section": "PWP",
+   "domain": "Private Wealth pathway",
+   "skill_id": "CFA3-PWP-03",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PWP-Sa5b97023",
+   "set_position": 3,
+   "set_size": 4,
+   "stimulus": "Hana Lindqvist, 76, is widowed with a $24 million estate: a $12 million diversified portfolio, a $2 million home and the two assets below. She spends about $0.5 million a year after tax in today's money; average remaining life expectancy for a woman her age is about 12 years. She plans to complete her lifetime gifts within five years.\n\n| Asset | Value ($m) | Cost basis ($m) | Expected growth a year |\n|---|---|---|---|\n| Lindqvist Storage stake | 6.0 | 5.5 | 7% |\n| Meadow farmland | 4.0 | 0.5 | 2% |\n\nHer jurisdiction taxes estates at 30% above a $6.5 million exemption, and lifetime gifts share the same exemption and rate. A recipient of a gift takes over the donor's cost basis, whereas assets held until death receive a basis equal to market value; gains are taxed at 20% on sale. Her son Erik, 49, runs Lindqvist Storage; her daughter Sofia, 46, is a physician abroad with no interest in the business. Hana wants both children to receive equal value and Erik to keep control of the business. Erik has asked her advisor, Jonas Pell, for details of the estate plan; Hana has not consented.",
+   "stem": "For testing whether Hana's capital can support her spending, the most appropriate planning horizon is:",
+   "options": [
+    "A) 12 years, her average remaining life expectancy",
+    "B) About 20 years, extending well beyond average life expectancy",
+    "C) 5 years, the length of her planned gifting programme"
+   ],
+   "correct_answer": "B",
+   "explanation": "Her spending liability lasts as long as she lives, and planning only to average life expectancy leaves roughly a 50% chance that she outlives the plan, so the horizon should extend well beyond it (longevity risk); about 20 years, to the mid-90s, is a reasonable choice. A is wrong for that reason. C is wrong: the gifting programme is one of her plans, not the length of her spending liability.",
+   "distractors": {
+    "A": "Planning to average life expectancy, which leaves about a 50% chance of outliving the assets.",
+    "C": "Letting the length of a planned action set the horizon instead of the client's liability."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  },
+  {
+   "question_id": "CFA3-PWP-Sa5b97023-Q4",
+   "version": 1,
+   "status": "draft",
+   "section": "PWP",
+   "domain": "Private Wealth pathway",
+   "skill_id": "CFA3-PWP-06",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "set_id": "CFA3-PWP-Sa5b97023",
+   "set_position": 4,
+   "set_size": 4,
+   "stimulus": "Hana Lindqvist, 76, is widowed with a $24 million estate: a $12 million diversified portfolio, a $2 million home and the two assets below. She spends about $0.5 million a year after tax in today's money; average remaining life expectancy for a woman her age is about 12 years. She plans to complete her lifetime gifts within five years.\n\n| Asset | Value ($m) | Cost basis ($m) | Expected growth a year |\n|---|---|---|---|\n| Lindqvist Storage stake | 6.0 | 5.5 | 7% |\n| Meadow farmland | 4.0 | 0.5 | 2% |\n\nHer jurisdiction taxes estates at 30% above a $6.5 million exemption, and lifetime gifts share the same exemption and rate. A recipient of a gift takes over the donor's cost basis, whereas assets held until death receive a basis equal to market value; gains are taxed at 20% on sale. Her son Erik, 49, runs Lindqvist Storage; her daughter Sofia, 46, is a physician abroad with no interest in the business. Hana wants both children to receive equal value and Erik to keep control of the business. Erik has asked her advisor, Jonas Pell, for details of the estate plan; Hana has not consented.",
+   "stem": "How should Pell respond to Erik's request?",
+   "options": [
+    "A) Decline to share without Hana's consent and encourage her to discuss the plan with her children",
+    "B) Share the details, since Erik is her son and will run her main business asset",
+    "C) Share only the parts concerning the Storage stake, since they affect him directly"
+   ],
+   "correct_answer": "A",
+   "explanation": "Under Standard III(E), Preservation of Confidentiality, information about a client must be kept confidential unless the client permits disclosure, the law requires it, or it concerns illegal activity. None applies. Pell should decline and suggest that Hana decide what to share, for example in a family meeting. B is wrong: being a relative does not give Erik a right to the information. C is wrong: relevance to Erik does not create permission, and partial disclosure still breaches confidentiality.",
+   "distractors": {
+    "B": "Assuming family ties or a business role override the client's confidentiality.",
+    "C": "Partial disclosure on a need-to-know basis without client consent."
+   },
+   "generator": "claude-authored-sets-v1",
+   "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
+   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
+   "author": "claude-authored"
+  }
+ ]
+}

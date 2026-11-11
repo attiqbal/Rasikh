@@ -43,7 +43,7 @@ export function SendSignedInHome() {
   return null;
 }
 
-/** Header buttons: Sign in / Sign up / Start free, or one "My study area" link when signed in. */
+/** Header buttons: Sign in and Start free (the sign-up page), or one "My study area" link when signed in. */
 export function HeaderAccount() {
   const me = useSignedIn();
   if (me) {
@@ -60,9 +60,6 @@ export function HeaderAccount() {
     <>
       <a href="/sign-in" className="inline-flex min-h-10 items-center rounded-full px-3 hover:bg-[#333]">
         Sign in
-      </a>
-      <a href="/sign-up" className="hidden min-h-10 items-center rounded-full px-3 hover:bg-[#333] sm:inline-flex">
-        Sign up
       </a>
       <a
         href="/sign-up"

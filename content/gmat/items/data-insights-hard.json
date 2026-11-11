@@ -1,0 +1,2630 @@
+{
+ "batch": "GM-DIH",
+ "status": "draft_ai_assisted",
+ "note": "Hard GMAT Data Insights drafts: data sufficiency keys computed by enumeration, table, graph, two-part and multi-source answers computed from the data; verbal two-part items are author keys.",
+ "items": [
+  {
+   "question_id": "GM-DI-01-Y001",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 6,
+   "answer_type": "data_sufficiency",
+   "stem": "If n is a positive integer, is n divisible by 12?\n\n(1) n^2 is divisible by 72.\n(2) n^3 is divisible by 24.",
+   "correct_answer": "A",
+   "explanation": "72 = 2^3 × 3^2. For n^2 to contain 2^3 it must contain 2^4, so n contains 2^2; n^2 containing 3^2 means n contains 3. So n is a multiple of 12: sufficient. 24 = 2^3 × 3, and n^3 has it whenever n is a multiple of 6, so n = 6 (No) and n = 12 (Yes) both fit statement (2).",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: ds_key over 5,000 enumerated cases"
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-01-Y002",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 6,
+   "answer_type": "data_sufficiency",
+   "stem": "Mara bought only pens, at $3 each, and notebooks, at $7 each. How many notebooks did she buy?\n\n(1) She spent exactly $23 in all.\n(2) She bought 5 items in all.",
+   "correct_answer": "A",
+   "explanation": "Statement (1) is one equation in two unknowns, but the counts are whole numbers: 23 - 7k must be a non-negative multiple of 3, which happens only for k = 2 (the other $9 buys 3 pens). Sufficient. Statement (2) allows any split of 5 items.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: ds_key over 10,201 enumerated cases"
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-01-Y003",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 7,
+   "answer_type": "data_sufficiency",
+   "stem": "The price of a coat was reduced by p percent, and the reduced price was later increased by p percent, where 0 < p < 100. What is the value of p?\n\n(1) The final price was 4 percent lower than the original price.\n(2) The original price was $250, and the final price was $40 more than the reduced price.",
+   "correct_answer": "A",
+   "explanation": "The final price is (1 - p/100)(1 + p/100) = 1 - (p/100)^2 times the original, so (1) gives (p/100)^2 = 0.04 and p = 20. In (2) the rise is p percent of the reduced price: 250(1 - u)u = 40 with u = p/100, so u^2 - u + 0.16 = 0, giving u = 0.2 or u = 0.8. Two values of p fit.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: ds_key over 99 enumerated cases"
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 150
+  },
+  {
+   "question_id": "GM-DI-01-Y004",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 5,
+   "answer_type": "data_sufficiency",
+   "stem": "Dana drove from Fenwick to Arlow and made no stops. What was her average speed for the whole trip?\n\n(1) She drove the first half of the distance at 40 miles per hour and the second half at 60 miles per hour.\n(2) The trip took 5 hours.",
+   "correct_answer": "A",
+   "explanation": "With equal distances d at 40 and 60, the time is d/40 + d/60 = d/24, so the average speed is 2d ÷ (d/24) = 48 miles per hour whatever d is. Statement (1) is sufficient on its own; the total time in (2) is not needed and is not enough without the distance.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: ds_key over 14,400 enumerated cases"
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 120
+  },
+  {
+   "question_id": "GM-DI-01-Y005",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 7,
+   "answer_type": "data_sufficiency",
+   "stem": "If x is a nonzero number, is x^2 > x?\n\n(1) x^3 > x\n(2) x < 1/2",
+   "correct_answer": "A",
+   "explanation": "x^2 > x holds exactly when x > 1 or x < 0. Statement (1) holds when x > 1 or -1 < x < 0, and both of those intervals lie inside the Yes region, so the answer is always Yes. Statement (2) allows x = -1 (Yes) and x = 1/4 (No).",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: ds_key over 96 enumerated cases"
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 150
+  },
+  {
+   "question_id": "GM-DI-01-Y006",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 6,
+   "answer_type": "data_sufficiency",
+   "stem": "If a and b are integers, is a + b even?\n\n(1) ab + a + b is odd.\n(2) a^3 + b is even.",
+   "correct_answer": "B",
+   "explanation": "ab + a + b = (a + 1)(b + 1) - 1, so (1) says (a + 1)(b + 1) is even: at least one of a and b is odd. a = 1, b = 2 gives an odd sum and a = 1, b = 1 an even one. a^3 has the same parity as a, so (2) says a + b is even: sufficient.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: ds_key over 2,601 enumerated cases"
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-01-Y007",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 6,
+   "answer_type": "data_sufficiency",
+   "stem": "If x is a nonzero number, is |x| < 1?\n\n(1) x^3 < x\n(2) x^2 < |x|",
+   "correct_answer": "B",
+   "explanation": "x^3 < x holds for x < -1 and for 0 < x < 1, so (1) allows x = -2 (No) and x = 1/2 (Yes). Dividing x^2 < |x| by the positive |x| gives |x| < 1, so (2) answers Yes.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: ds_key over 97 enumerated cases"
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-01-Y008",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 6,
+   "answer_type": "data_sufficiency",
+   "stem": "S is a set of consecutive integers. Is the sum of the integers in S even?\n\n(1) The least integer in S is odd.\n(2) S contains exactly 6 integers.",
+   "correct_answer": "B",
+   "explanation": "Six consecutive integers a, ..., a + 5 sum to 6a + 15, which is always odd, so (2) answers No. Statement (1) alone allows {1} (odd sum) and {1, 2, 3, 4} (sum 10, even).",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: ds_key over 1,620 enumerated cases"
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-01-Y009",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 6,
+   "answer_type": "data_sufficiency",
+   "stem": "A company's profit is its revenue minus its costs. Was the company's profit greater this year than it was last year?\n\n(1) Both the company's revenue and its costs were 10 percent higher this year than last year.\n(2) The company's revenue rose by $50,000 and its costs rose by $30,000 from last year to this year.",
+   "correct_answer": "B",
+   "explanation": "The change in profit is the change in revenue minus the change in costs. Under (1) it is 10 percent of last year's profit, which rises only if last year's profit was positive; that is not given. Under (2) it is $50,000 - $30,000 = $20,000 > 0.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: ds_key over 44,100 enumerated cases"
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-01-Y010",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 6,
+   "answer_type": "data_sufficiency",
+   "stem": "If n is a positive integer, what is the remainder when n is divided by 4?\n\n(1) When n^2 is divided by 8, the remainder is 1.\n(2) When n + 1 is divided by 12, the remainder is 8.",
+   "correct_answer": "B",
+   "explanation": "Every odd square leaves remainder 1 on division by 8, so (1) says only that n is odd: n = 1 and n = 3 give different remainders. Statement (2) gives n = 12k + 7, and 12k + 7 leaves remainder 3 on division by 4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: ds_key over 3,000 enumerated cases"
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-01-Y011",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 5,
+   "answer_type": "data_sufficiency",
+   "stem": "If x and y are integers, what is the value of |x - y|?\n\n(1) x^2 + y^2 = 169\n(2) xy = 60",
+   "correct_answer": "C",
+   "explanation": "(1) allows (5, 12) with |x - y| = 7 and (0, 13) with 13. (2) allows (1, 60) and (6, 10). Together (x - y)^2 = x^2 + y^2 - 2xy = 169 - 120 = 49, so |x - y| = 7.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: ds_key over 40,401 enumerated cases"
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 120
+  },
+  {
+   "question_id": "GM-DI-01-Y012",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 5,
+   "answer_type": "data_sufficiency",
+   "stem": "A jar contains only red and blue marbles. How many red marbles does it contain?\n\n(1) If 4 red marbles were removed, the jar would contain twice as many blue marbles as red marbles.\n(2) Red marbles make up 40 percent of the marbles in the jar.",
+   "correct_answer": "C",
+   "explanation": "(1) gives b = 2(r - 4) and (2) gives 3r = 2b; each alone has many solutions. Together 3r = 4r - 16, so r = 16 (and b = 24).",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: ds_key over 90,601 enumerated cases"
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 120
+  },
+  {
+   "question_id": "GM-DI-01-Y013",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 6,
+   "answer_type": "data_sufficiency",
+   "stem": "A stall sold only mugs, at $4 each, and lamps, at $9 each. How many lamps did it sell?\n\n(1) The stall took $79 in all.\n(2) The stall sold more mugs than lamps.",
+   "correct_answer": "C",
+   "explanation": "In whole numbers, 4m + 9k = 79 has two solutions: 13 mugs and 3 lamps, or 4 mugs and 7 lamps. Statement (2) alone says nothing about the totals, but together only 13 mugs and 3 lamps fits.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: ds_key over 10,201 enumerated cases"
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-01-Y014",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 6,
+   "answer_type": "data_sufficiency",
+   "stem": "S is the list 4, 7, 10, x, where x is an integer. Is the mean of S greater than the median of S?\n\n(1) x ≥ 7\n(2) x ≤ 13",
+   "correct_answer": "C",
+   "explanation": "For 7 ≤ x ≤ 10 the median is (7 + x)/2, which is at least the mean (21 + x)/4. For x ≥ 10 the median is 8.5 and the mean exceeds it only when x > 13. So (1) allows x = 7 (No) and x = 20 (Yes); (2) allows x = 5 (Yes, mean 6.5 against median 6) and x = 8 (No). Together 7 ≤ x ≤ 13 always gives No.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: ds_key over 121 enumerated cases"
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-01-Y015",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 6,
+   "answer_type": "data_sufficiency",
+   "stem": "If x and y are integers greater than 1, what is the value of x + y?\n\n(1) x^y = 64\n(2) y is odd.",
+   "correct_answer": "C",
+   "explanation": "64 = 2^6 = 4^3 = 8^2, so (1) allows sums 8, 7 and 10. (2) alone is clearly not enough. Together y = 3, x = 4 and x + y = 7.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: ds_key over 1,089 enumerated cases"
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-01-Y016",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 6,
+   "answer_type": "data_sufficiency",
+   "stem": "If n is a positive integer, what is the units digit of n^4?\n\n(1) n is divisible by neither 2 nor 5.\n(2) The units digit of n^2 is 9.",
+   "correct_answer": "D",
+   "explanation": "Under (1) the units digit of n is 1, 3, 7 or 9, and 1^4, 3^4 = 81, 7^4 = 2,401 and 9^4 = 6,561 all end in 1. Under (2) n^4 = (n^2)^2 ends in the same digit as 9^2 = 81, so again 1.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: ds_key over 2,000 enumerated cases"
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-01-Y017",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 5,
+   "answer_type": "data_sufficiency",
+   "stem": "Working together at their constant rates, machines P and Q fill an order in 6 hours. How many hours would P take to fill the order working alone?\n\n(1) Q alone would take 15 hours.\n(2) P works 1.5 times as fast as Q.",
+   "correct_answer": "D",
+   "explanation": "(1): 1/P = 1/6 - 1/15 = 1/10, so P = 10. (2): if Q's rate is r, then r + 1.5r = 1/6, r = 1/15 and P's rate is 1/10. Each statement gives P = 10.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: ds_key over 9 enumerated cases"
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 120
+  },
+  {
+   "question_id": "GM-DI-01-Y018",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 6,
+   "answer_type": "data_sufficiency",
+   "stem": "If x, y and z are nonzero integers, is xyz > 0?\n\n(1) xyz^3 > 0\n(2) x^3 y z^5 > 0",
+   "correct_answer": "D",
+   "explanation": "xyz^3 = (xyz)(z^2) and z^2 > 0, so (1) says xyz > 0. Likewise x^3 y z^5 = (xyz)(x^2 z^4), so (2) also says xyz > 0. Neither statement fixes any single sign, but neither needs to.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: ds_key over 1,728 enumerated cases"
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-01-Y019",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 6,
+   "answer_type": "data_sufficiency",
+   "stem": "If n is a positive integer, how many positive divisors does n have?\n\n(1) n is the square of a prime number.\n(2) Exactly one positive divisor of n is greater than 1 and less than n.",
+   "correct_answer": "D",
+   "explanation": "If n = p^2 its divisors are 1, p and p^2: three. Statement (2) says the divisors are 1, one middle divisor and n: also three. (Each statement in fact forces n to be a prime squared.)",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: ds_key over 3,000 enumerated cases"
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-01-Y020",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 5,
+   "answer_type": "data_sufficiency",
+   "stem": "If x is an integer, what is the value of x?\n\n(1) 2^x × 4^(x + 1) = 2^11\n(2) 3^(2x) - 3^(2x - 1) = 486",
+   "correct_answer": "D",
+   "explanation": "(1): 2^x × 2^(2x + 2) = 2^(3x + 2) = 2^11, so x = 3. (2): 3^(2x - 1)(3 - 1) = 486, so 3^(2x - 1) = 243 = 3^5 and x = 3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: ds_key over 61 enumerated cases"
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 120
+  },
+  {
+   "question_id": "GM-DI-01-Y021",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 6,
+   "answer_type": "data_sufficiency",
+   "stem": "If x and y are integers, what is the value of x + y?\n\n(1) x^2 + y^2 = 25\n(2) xy = 12",
+   "correct_answer": "E",
+   "explanation": "Together (x + y)^2 = 25 + 24 = 49, but that gives x + y = 7 or x + y = -7: (3, 4) and (-3, -4) both fit both statements.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: ds_key over 6,561 enumerated cases"
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-01-Y022",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 6,
+   "answer_type": "data_sufficiency",
+   "stem": "Each of the 120 staff at an office speaks French, German, both or neither. How many speak both languages?\n\n(1) 70 of the staff speak French and 50 speak German.\n(2) The number of staff who speak neither language equals the number who speak both.",
+   "correct_answer": "E",
+   "explanation": "From (1), 120 = 70 + 50 - both + neither, so neither = both. Statement (2) says exactly the same thing, so together they still allow both = 0, 10, 30 and so on.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: ds_key over 302,621 enumerated cases"
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-01-Y023",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 6,
+   "answer_type": "data_sufficiency",
+   "stem": "If n is a positive integer, what is the remainder when n is divided by 12?\n\n(1) When n is divided by 6, the remainder is 5.\n(2) When n is divided by 9, the remainder is 8.",
+   "correct_answer": "E",
+   "explanation": "Together n + 1 is a multiple of both 6 and 9, so of 18: n = 17, 35, 53, ... But 17 leaves remainder 5 on division by 12 and 35 leaves 11.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: ds_key over 3,000 enumerated cases"
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-01-Y024",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 6,
+   "answer_type": "data_sufficiency",
+   "stem": "A team is made up only of men and women. What is the average (arithmetic mean) age of the team's members?\n\n(1) There are 12 more women than men on the team.\n(2) The average age of the men is 40 and the average age of the women is 30.",
+   "correct_answer": "E",
+   "explanation": "A weighted average needs the ratio of the group sizes, and a fixed difference does not fix the ratio: 1 man and 13 women give an average of about 30.7, while 12 men and 24 women give about 33.3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: ds_key over 291,600 enumerated cases"
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-02-Y001",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Table Analysis",
+   "skill_id": "GM-DI-02",
+   "difficulty_initial": 6,
+   "answer_type": "table_analysis",
+   "stem": "The table shows, for each of seven warehouses run by a parcel company last month, the number of orders shipped (in thousands), the percentage of those orders that were shipped late, and the average shipping cost per order.\n\nFor each statement, select Yes if it is true based on the information in the table. Otherwise select No.",
+   "correct_answer": "N|Y|N",
+   "explanation": "The warehouse that shipped the most orders also shipped the greatest number of late orders: No. The warehouse with the highest cost per order had the lowest total shipping cost of the seven: Yes. More than 6.5 percent of all orders shipped by the seven warehouses were shipped late: No.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: statements evaluated in code"
+   },
+   "table": [
+    [
+     "Warehouse",
+     "Orders (thousands)",
+     "Shipped late (%)",
+     "Cost per order ($)"
+    ],
+    [
+     "Halden",
+     "84",
+     "5.0",
+     "3.20"
+    ],
+    [
+     "Irwick",
+     "120",
+     "4.5",
+     "2.90"
+    ],
+    [
+     "Jessop",
+     "66",
+     "9.0",
+     "3.60"
+    ],
+    [
+     "Kelso",
+     "95",
+     "6.0",
+     "3.10"
+    ],
+    [
+     "Lorne",
+     "40",
+     "12.5",
+     "4.05"
+    ],
+    [
+     "Marley",
+     "110",
+     "5.5",
+     "2.75"
+    ],
+    [
+     "Norbury",
+     "58",
+     "7.5",
+     "3.40"
+    ]
+   ],
+   "statements": [
+    "The warehouse that shipped the most orders also shipped the greatest number of late orders",
+    "The warehouse with the highest cost per order had the lowest total shipping cost of the seven",
+    "More than 6.5 percent of all orders shipped by the seven warehouses were shipped late"
+   ],
+   "statement_options": [
+    "Yes",
+    "No"
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-02-Y002",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Table Analysis",
+   "skill_id": "GM-DI-02",
+   "difficulty_initial": 6,
+   "answer_type": "table_analysis",
+   "stem": "The table shows last year's unit sales, the price per unit, and the percentage of units sold that were later returned for five products made by a small appliance firm. Returned units were refunded in full.\n\nFor each statement, select Yes if it is true based on the information in the table. Otherwise select No.",
+   "correct_answer": "Y|Y|N",
+   "explanation": "After refunds, Ember brought in more revenue than Alto: Yes. More than 1,100 units in total were returned across the five products: Yes. The product with the greatest sales revenue before refunds also had the greatest number of units returned: No.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: statements evaluated in code"
+   },
+   "table": [
+    [
+     "Product",
+     "Units sold",
+     "Price per unit ($)",
+     "Units returned (%)"
+    ],
+    [
+     "Alto",
+     "4,200",
+     "35",
+     "8"
+    ],
+    [
+     "Brisa",
+     "2,600",
+     "60",
+     "3"
+    ],
+    [
+     "Corsa",
+     "6,500",
+     "22",
+     "5"
+    ],
+    [
+     "Delta",
+     "1,900",
+     "85",
+     "2"
+    ],
+    [
+     "Ember",
+     "3,300",
+     "48",
+     "10"
+    ]
+   ],
+   "statements": [
+    "After refunds, Ember brought in more revenue than Alto",
+    "More than 1,100 units in total were returned across the five products",
+    "The product with the greatest sales revenue before refunds also had the greatest number of units returned"
+   ],
+   "statement_options": [
+    "Yes",
+    "No"
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-02-Y003",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Table Analysis",
+   "skill_id": "GM-DI-02",
+   "difficulty_initial": 6,
+   "answer_type": "table_analysis",
+   "stem": "A staff survey at a firm asked every employee two questions. The table shows the number of staff in each department, the percentage who said they were satisfied, and the percentage who said they intended to leave within a year.\n\nFor each statement, select Yes if it is true based on the information in the table. Otherwise select No.",
+   "correct_answer": "N|N|Y",
+   "explanation": "More than 60 percent of the firm's staff in these six departments said they were satisfied: No. In every department, the percentage satisfied is at least three times the percentage intending to leave: No. The department with the highest percentage of staff intending to leave also has the largest number of staff intending to leave: Yes.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: statements evaluated in code"
+   },
+   "table": [
+    [
+     "Department",
+     "Staff",
+     "Satisfied (%)",
+     "Intend to leave (%)"
+    ],
+    [
+     "Operations",
+     "140",
+     "60",
+     "15"
+    ],
+    [
+     "Sales",
+     "80",
+     "45",
+     "30"
+    ],
+    [
+     "Finance",
+     "40",
+     "75",
+     "10"
+    ],
+    [
+     "IT",
+     "60",
+     "55",
+     "20"
+    ],
+    [
+     "HR",
+     "25",
+     "80",
+     "8"
+    ],
+    [
+     "Legal",
+     "30",
+     "70",
+     "10"
+    ]
+   ],
+   "statements": [
+    "More than 60 percent of the firm's staff in these six departments said they were satisfied",
+    "In every department, the percentage satisfied is at least three times the percentage intending to leave",
+    "The department with the highest percentage of staff intending to leave also has the largest number of staff intending to leave"
+   ],
+   "statement_options": [
+    "Yes",
+    "No"
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-02-Y004",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Table Analysis",
+   "skill_id": "GM-DI-02",
+   "difficulty_initial": 6,
+   "answer_type": "table_analysis",
+   "stem": "The table shows enrolment at six secondary schools in a district in 2023 and in 2025.\n\nFor each statement, select Yes if it is true based on the information in the table. Otherwise select No.",
+   "correct_answer": "Y|N|Y",
+   "explanation": "Total enrolment at the six schools rose by more than 7 percent from 2023 to 2025: Yes. The school with the greatest percentage increase in enrolment from 2023 to 2025 also had the greatest numerical increase: No. The median enrolment in 2025 was more than 70 students higher than the median enrolment in 2023: Yes.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: statements evaluated in code"
+   },
+   "table": [
+    [
+     "School",
+     "Enrolment 2023",
+     "Enrolment 2025"
+    ],
+    [
+     "Ashby",
+     "820",
+     "902"
+    ],
+    [
+     "Brent",
+     "450",
+     "513"
+    ],
+    [
+     "Carden",
+     "1,240",
+     "1,327"
+    ],
+    [
+     "Dorr",
+     "375",
+     "435"
+    ],
+    [
+     "Easton",
+     "610",
+     "683"
+    ],
+    [
+     "Fulton",
+     "980",
+     "931"
+    ]
+   ],
+   "statements": [
+    "Total enrolment at the six schools rose by more than 7 percent from 2023 to 2025",
+    "The school with the greatest percentage increase in enrolment from 2023 to 2025 also had the greatest numerical increase",
+    "The median enrolment in 2025 was more than 70 students higher than the median enrolment in 2023"
+   ],
+   "statement_options": [
+    "Yes",
+    "No"
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-02-Y005",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Table Analysis",
+   "skill_id": "GM-DI-02",
+   "difficulty_initial": 7,
+   "answer_type": "table_analysis",
+   "stem": "The table shows the annual percentage return of five investment funds in each of three years. Each year's return is applied to the fund's value at the start of that year.\n\nFor each statement, select Yes if it is true based on the information in the table. Otherwise select No.",
+   "correct_answer": "N|N|Y",
+   "explanation": "The fund with the highest average (arithmetic mean) annual return over the three years also had the highest total return over the three years: No. $10,000 invested in Fund R at the start of 2023 was worth more than $11,500 at the end of 2025: No. Fund S's total return over the three years was more than 18 percent: Yes.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: statements evaluated in code"
+   },
+   "table": [
+    [
+     "Fund",
+     "2023 return (%)",
+     "2024 return (%)",
+     "2025 return (%)"
+    ],
+    [
+     "P",
+     "+20",
+     "-10",
+     "+5"
+    ],
+    [
+     "Q",
+     "+8",
+     "+8",
+     "+8"
+    ],
+    [
+     "R",
+     "+30",
+     "-20",
+     "+10"
+    ],
+    [
+     "S",
+     "-15",
+     "+25",
+     "+12"
+    ],
+    [
+     "T",
+     "+40",
+     "-30",
+     "+15"
+    ]
+   ],
+   "statements": [
+    "The fund with the highest average (arithmetic mean) annual return over the three years also had the highest total return over the three years",
+    "$10,000 invested in Fund R at the start of 2023 was worth more than $11,500 at the end of 2025",
+    "Fund S's total return over the three years was more than 18 percent"
+   ],
+   "statement_options": [
+    "Yes",
+    "No"
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 150
+  },
+  {
+   "question_id": "GM-DI-02-Y006",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Table Analysis",
+   "skill_id": "GM-DI-02",
+   "difficulty_initial": 6,
+   "answer_type": "table_analysis",
+   "stem": "The table shows, for five routes flown by a regional airline in a typical week, the number of flights, the number of seats on each flight, and the average number of passengers per flight. The load factor of a route is its passengers divided by its seats.\n\nFor each statement, select Yes if it is true based on the information in the table. Otherwise select No.",
+   "correct_answer": "Y|N|N",
+   "explanation": "Each week, more seats fly empty on the Cordova Bay-Esk route than on the Arnhal-Belcastro and Belcastro-Dunmere routes combined: Yes. Across all five routes together, more than 80 percent of the seats are filled: No. The route that carries the most passengers per week has the lowest load factor of the five routes: No.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: statements evaluated in code"
+   },
+   "table": [
+    [
+     "Route",
+     "Flights per week",
+     "Seats per flight",
+     "Average passengers per flight"
+    ],
+    [
+     "Arnhal-Belcastro",
+     "14",
+     "180",
+     "153"
+    ],
+    [
+     "Arnhal-Cordova Bay",
+     "21",
+     "150",
+     "117"
+    ],
+    [
+     "Belcastro-Dunmere",
+     "7",
+     "220",
+     "198"
+    ],
+    [
+     "Cordova Bay-Esk",
+     "28",
+     "120",
+     "84"
+    ],
+    [
+     "Dunmere-Fallow",
+     "10",
+     "200",
+     "164"
+    ]
+   ],
+   "statements": [
+    "Each week, more seats fly empty on the Cordova Bay-Esk route than on the Arnhal-Belcastro and Belcastro-Dunmere routes combined",
+    "Across all five routes together, more than 80 percent of the seats are filled",
+    "The route that carries the most passengers per week has the lowest load factor of the five routes"
+   ],
+   "statement_options": [
+    "Yes",
+    "No"
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-02-Y007",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Table Analysis",
+   "skill_id": "GM-DI-02",
+   "difficulty_initial": 6,
+   "answer_type": "table_analysis",
+   "stem": "The table shows the area planted, the yield and the selling price for each crop grown on a farm last season. All of the harvest was sold.\n\nFor each statement, select Yes if it is true based on the information in the table. Otherwise select No.",
+   "correct_answer": "Y|N|N",
+   "explanation": "Had the barley area been planted with canola instead, at canola's yield and price, the farm's crop revenue would have been more than $40,000 higher: Yes. Canola earned more revenue per hectare than any other crop: No. Wheat accounted for more than half of the farm's crop revenue: No.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: statements evaluated in code"
+   },
+   "table": [
+    [
+     "Crop",
+     "Area (hectares)",
+     "Yield (tonnes per hectare)",
+     "Price ($ per tonne)"
+    ],
+    [
+     "Wheat",
+     "120",
+     "7.5",
+     "210"
+    ],
+    [
+     "Barley",
+     "80",
+     "6.0",
+     "190"
+    ],
+    [
+     "Canola",
+     "45",
+     "3.2",
+     "520"
+    ],
+    [
+     "Oats",
+     "30",
+     "4.5",
+     "230"
+    ],
+    [
+     "Beans",
+     "25",
+     "3.8",
+     "480"
+    ]
+   ],
+   "statements": [
+    "Had the barley area been planted with canola instead, at canola's yield and price, the farm's crop revenue would have been more than $40,000 higher",
+    "Canola earned more revenue per hectare than any other crop",
+    "Wheat accounted for more than half of the farm's crop revenue"
+   ],
+   "statement_options": [
+    "Yes",
+    "No"
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-02-Y008",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Table Analysis",
+   "skill_id": "GM-DI-02",
+   "difficulty_initial": 5,
+   "answer_type": "table_analysis",
+   "stem": "The table shows the sales, in thousands of dollars, made by each of six sales representatives in each quarter of last year.\n\nFor each statement, select Yes if it is true based on the information in the table. Otherwise select No.",
+   "correct_answer": "Y|Y|N",
+   "explanation": "The representative with the highest total sales for the year also had the highest Q4 sales: Yes. Exactly two representatives had higher sales in each quarter than in the quarter before: Yes. Moss's Q4 sales were more than 50 percent higher than his Q1 sales: No.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: statements evaluated in code"
+   },
+   "table": [
+    [
+     "Representative",
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4"
+    ],
+    [
+     "Ito",
+     "42",
+     "48",
+     "51",
+     "60"
+    ],
+    [
+     "Joshi",
+     "55",
+     "50",
+     "58",
+     "62"
+    ],
+    [
+     "Kerr",
+     "38",
+     "44",
+     "47",
+     "45"
+    ],
+    [
+     "Lund",
+     "60",
+     "58",
+     "55",
+     "70"
+    ],
+    [
+     "Moss",
+     "35",
+     "40",
+     "46",
+     "52"
+    ],
+    [
+     "Ng",
+     "50",
+     "52",
+     "49",
+     "61"
+    ]
+   ],
+   "statements": [
+    "The representative with the highest total sales for the year also had the highest Q4 sales",
+    "Exactly two representatives had higher sales in each quarter than in the quarter before",
+    "Moss's Q4 sales were more than 50 percent higher than his Q1 sales"
+   ],
+   "statement_options": [
+    "Yes",
+    "No"
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 120
+  },
+  {
+   "question_id": "GM-DI-03-Y001",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Graphics Interpretation",
+   "skill_id": "GM-DI-03",
+   "difficulty_initial": 6,
+   "answer_type": "graphics_interpretation",
+   "stem": "The graph shows a retailer's sales, in millions of dollars, in each of five regions in 2024 and 2025.\n\nThe region with the greatest percentage increase in sales from 2024 to 2025 was (i)______. The retailer's total sales across the five regions rose by (ii)______.",
+   "correct_answer": "D|C",
+   "explanation": "North, South and West each rose by $6 million, but West rose from the smallest base: 6/20 = 30%. Totals went from 200 to 219, a rise of 9.5%.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: drop-downs computed from the plotted data"
+   },
+   "blanks": [
+    {
+     "label": "i",
+     "options": [
+      "North",
+      "South",
+      "East",
+      "West",
+      "Central"
+     ],
+     "correct": "West",
+     "correct_letter": "D"
+    },
+    {
+     "label": "ii",
+     "options": [
+      "less than 5%",
+      "between 5% and 8%",
+      "between 8% and 11%",
+      "more than 11%"
+     ],
+     "correct": "between 8% and 11%",
+     "correct_letter": "C"
+    }
+   ],
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 300\" role=\"img\" font-family=\"sans-serif\" font-size=\"12\"><text x=\"240\" y=\"20\" text-anchor=\"middle\" font-size=\"14\">Sales by region ($ millions)</text><line x1=\"56\" y1=\"256.0\" x2=\"460\" y2=\"256.0\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"260.0\" text-anchor=\"end\">0</text><line x1=\"56\" y1=\"225.7\" x2=\"460\" y2=\"225.7\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"229.7\" text-anchor=\"end\">10</text><line x1=\"56\" y1=\"195.4\" x2=\"460\" y2=\"195.4\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"199.4\" text-anchor=\"end\">20</text><line x1=\"56\" y1=\"165.1\" x2=\"460\" y2=\"165.1\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"169.1\" text-anchor=\"end\">30</text><line x1=\"56\" y1=\"134.9\" x2=\"460\" y2=\"134.9\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"138.9\" text-anchor=\"end\">40</text><line x1=\"56\" y1=\"104.6\" x2=\"460\" y2=\"104.6\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"108.6\" text-anchor=\"end\">50</text><line x1=\"56\" y1=\"74.3\" x2=\"460\" y2=\"74.3\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"78.3\" text-anchor=\"end\">60</text><line x1=\"56\" y1=\"44.0\" x2=\"460\" y2=\"44.0\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"48.0\" text-anchor=\"end\">70</text><text x=\"14\" y=\"150\" transform=\"rotate(-90 14 150)\" text-anchor=\"middle\">Sales ($ millions)</text><rect x=\"66\" y=\"28\" width=\"10\" height=\"10\" fill=\"#4a6fa5\"/><text x=\"80\" y=\"37\">2024</text><rect x=\"196\" y=\"28\" width=\"10\" height=\"10\" fill=\"#d08c3a\"/><text x=\"210\" y=\"37\">2025</text><rect x=\"68.1\" y=\"110.6\" width=\"28.3\" height=\"145.4\" fill=\"#4a6fa5\"/><text x=\"82.3\" y=\"107.6\" text-anchor=\"middle\" font-size=\"10\">48</text><rect x=\"96.4\" y=\"92.5\" width=\"28.3\" height=\"163.5\" fill=\"#d08c3a\"/><text x=\"110.5\" y=\"89.5\" text-anchor=\"middle\" font-size=\"10\">54</text><text x=\"96.4\" y=\"272\" text-anchor=\"middle\">North</text><rect x=\"148.9\" y=\"165.1\" width=\"28.3\" height=\"90.9\" fill=\"#4a6fa5\"/><text x=\"163.1\" y=\"162.1\" text-anchor=\"middle\" font-size=\"10\">30</text><rect x=\"177.2\" y=\"147.0\" width=\"28.3\" height=\"109.0\" fill=\"#d08c3a\"/><text x=\"191.3\" y=\"144.0\" text-anchor=\"middle\" font-size=\"10\">36</text><text x=\"177.2\" y=\"272\" text-anchor=\"middle\">South</text><rect x=\"229.7\" y=\"68.2\" width=\"28.3\" height=\"187.8\" fill=\"#4a6fa5\"/><text x=\"243.9\" y=\"65.2\" text-anchor=\"middle\" font-size=\"10\">62</text><rect x=\"258.0\" y=\"59.1\" width=\"28.3\" height=\"196.9\" fill=\"#d08c3a\"/><text x=\"272.1\" y=\"56.1\" text-anchor=\"middle\" font-size=\"10\">65</text><text x=\"258.0\" y=\"272\" text-anchor=\"middle\">East</text><rect x=\"310.5\" y=\"195.4\" width=\"28.3\" height=\"60.6\" fill=\"#4a6fa5\"/><text x=\"324.7\" y=\"192.4\" text-anchor=\"middle\" font-size=\"10\">20</text><rect x=\"338.8\" y=\"177.3\" width=\"28.3\" height=\"78.7\" fill=\"#d08c3a\"/><text x=\"352.9\" y=\"174.3\" text-anchor=\"middle\" font-size=\"10\">26</text><text x=\"338.8\" y=\"272\" text-anchor=\"middle\">West</text><rect x=\"391.3\" y=\"134.9\" width=\"28.3\" height=\"121.1\" fill=\"#4a6fa5\"/><text x=\"405.5\" y=\"131.9\" text-anchor=\"middle\" font-size=\"10\">40</text><rect x=\"419.6\" y=\"140.9\" width=\"28.3\" height=\"115.1\" fill=\"#d08c3a\"/><text x=\"433.7\" y=\"137.9\" text-anchor=\"middle\" font-size=\"10\">38</text><text x=\"419.6\" y=\"272\" text-anchor=\"middle\">Central</text><line x1=\"56\" y1=\"256\" x2=\"460\" y2=\"256\" stroke=\"#333\"/></svg>",
+    "alt_text": "Grouped bar graph of sales in $ millions, 2024 then 2025: North 48 and 54, South 30 and 36, East 62 and 65, West 20 and 26, Central 40 and 38."
+   },
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-03-Y002",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Graphics Interpretation",
+   "skill_id": "GM-DI-03",
+   "difficulty_initial": 6,
+   "answer_type": "graphics_interpretation",
+   "stem": "The graph shows the average monthly retail price, in cents per litre, of two fuels, A and B, over six months.\n\nThe first month in which fuel A cost more than fuel B was (i)______. From January to June, the percentage increase in the price of fuel A was (ii)______ the percentage increase in the price of fuel B.",
+   "correct_answer": "B|C",
+   "explanation": "A first exceeds B in March (151 against 150). A rose 22/140, about 15.7%; B rose 2/155, about 1.3%: roughly 12 times as much.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: drop-downs computed from the plotted data"
+   },
+   "blanks": [
+    {
+     "label": "i",
+     "options": [
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun"
+     ],
+     "correct": "Mar",
+     "correct_letter": "B"
+    },
+    {
+     "label": "ii",
+     "options": [
+      "less than 5 times",
+      "between 5 and 10 times",
+      "more than 10 times"
+     ],
+     "correct": "more than 10 times",
+     "correct_letter": "C"
+    }
+   ],
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 300\" role=\"img\" font-family=\"sans-serif\" font-size=\"12\"><text x=\"240\" y=\"20\" text-anchor=\"middle\" font-size=\"14\">Average price (cents per litre)</text><line x1=\"56\" y1=\"256.0\" x2=\"450\" y2=\"256.0\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"260.0\" text-anchor=\"end\">130</text><line x1=\"56\" y1=\"225.7\" x2=\"450\" y2=\"225.7\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"229.7\" text-anchor=\"end\">135</text><line x1=\"56\" y1=\"195.4\" x2=\"450\" y2=\"195.4\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"199.4\" text-anchor=\"end\">140</text><line x1=\"56\" y1=\"165.1\" x2=\"450\" y2=\"165.1\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"169.1\" text-anchor=\"end\">145</text><line x1=\"56\" y1=\"134.9\" x2=\"450\" y2=\"134.9\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"138.9\" text-anchor=\"end\">150</text><line x1=\"56\" y1=\"104.6\" x2=\"450\" y2=\"104.6\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"108.6\" text-anchor=\"end\">155</text><line x1=\"56\" y1=\"74.3\" x2=\"450\" y2=\"74.3\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"78.3\" text-anchor=\"end\">160</text><line x1=\"56\" y1=\"44.0\" x2=\"450\" y2=\"44.0\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"48.0\" text-anchor=\"end\">165</text><text x=\"14\" y=\"150\" transform=\"rotate(-90 14 150)\" text-anchor=\"middle\">Cents per litre</text><rect x=\"66\" y=\"28\" width=\"10\" height=\"10\" fill=\"#4a6fa5\"/><text x=\"80\" y=\"37\">Fuel A</text><rect x=\"196\" y=\"28\" width=\"10\" height=\"10\" fill=\"#d08c3a\"/><text x=\"210\" y=\"37\">Fuel B</text><circle cx=\"56.0\" cy=\"195.4\" r=\"3\" fill=\"#4a6fa5\"/><text x=\"56.0\" y=\"188.4\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a6fa5\">140</text><circle cx=\"134.8\" cy=\"159.1\" r=\"3\" fill=\"#4a6fa5\"/><text x=\"134.8\" y=\"152.1\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a6fa5\">146</text><circle cx=\"213.6\" cy=\"128.8\" r=\"3\" fill=\"#4a6fa5\"/><text x=\"213.6\" y=\"121.8\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a6fa5\">151</text><circle cx=\"292.4\" cy=\"140.9\" r=\"3\" fill=\"#4a6fa5\"/><text x=\"292.4\" y=\"133.9\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a6fa5\">149</text><circle cx=\"371.2\" cy=\"86.4\" r=\"3\" fill=\"#4a6fa5\"/><text x=\"371.2\" y=\"79.4\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a6fa5\">158</text><circle cx=\"450.0\" cy=\"62.2\" r=\"3\" fill=\"#4a6fa5\"/><text x=\"450.0\" y=\"55.2\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a6fa5\">162</text><polyline points=\"56.0,195.4 134.8,159.1 213.6,128.8 292.4,140.9 371.2,86.4 450.0,62.2\" fill=\"none\" stroke=\"#4a6fa5\" stroke-width=\"2\"/><circle cx=\"56.0\" cy=\"104.6\" r=\"3\" fill=\"#d08c3a\"/><text x=\"56.0\" y=\"119.6\" text-anchor=\"middle\" font-size=\"10\" fill=\"#d08c3a\">155</text><circle cx=\"134.8\" cy=\"116.7\" r=\"3\" fill=\"#d08c3a\"/><text x=\"134.8\" y=\"131.7\" text-anchor=\"middle\" font-size=\"10\" fill=\"#d08c3a\">153</text><circle cx=\"213.6\" cy=\"134.9\" r=\"3\" fill=\"#d08c3a\"/><text x=\"213.6\" y=\"149.9\" text-anchor=\"middle\" font-size=\"10\" fill=\"#d08c3a\">150</text><circle cx=\"292.4\" cy=\"122.7\" r=\"3\" fill=\"#d08c3a\"/><text x=\"292.4\" y=\"137.7\" text-anchor=\"middle\" font-size=\"10\" fill=\"#d08c3a\">152</text><circle cx=\"371.2\" cy=\"98.5\" r=\"3\" fill=\"#d08c3a\"/><text x=\"371.2\" y=\"113.5\" text-anchor=\"middle\" font-size=\"10\" fill=\"#d08c3a\">156</text><circle cx=\"450.0\" cy=\"92.5\" r=\"3\" fill=\"#d08c3a\"/><text x=\"450.0\" y=\"107.5\" text-anchor=\"middle\" font-size=\"10\" fill=\"#d08c3a\">157</text><polyline points=\"56.0,104.6 134.8,116.7 213.6,134.9 292.4,122.7 371.2,98.5 450.0,92.5\" fill=\"none\" stroke=\"#d08c3a\" stroke-width=\"2\"/><text x=\"56.0\" y=\"272\" text-anchor=\"middle\">Jan</text><text x=\"134.8\" y=\"272\" text-anchor=\"middle\">Feb</text><text x=\"213.6\" y=\"272\" text-anchor=\"middle\">Mar</text><text x=\"292.4\" y=\"272\" text-anchor=\"middle\">Apr</text><text x=\"371.2\" y=\"272\" text-anchor=\"middle\">May</text><text x=\"450.0\" y=\"272\" text-anchor=\"middle\">Jun</text></svg>",
+    "alt_text": "Line graph of monthly prices. Fuel A: Jan 140, Feb 146, Mar 151, Apr 149, May 158, Jun 162. Fuel B: Jan 155, Feb 153, Mar 150, Apr 152, May 156, Jun 157."
+   },
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-03-Y003",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Graphics Interpretation",
+   "skill_id": "GM-DI-03",
+   "difficulty_initial": 6,
+   "answer_type": "graphics_interpretation",
+   "stem": "The graph shows each firm's percentage share of the units sold in a national market for electric bicycles in 2025. In all, 450,000 units were sold in that market in 2025.\n\nOmbril sold (i)______ units in 2025. If the market's total unit sales grow by 20 percent in 2026 and Vexa sells the same number of units as in 2025, Vexa's 2026 share would be closest to (ii)______.",
+   "correct_answer": "C|C",
+   "explanation": "Ombril: 22% of 450,000 = 99,000. Vexa's units are unchanged while the market is 1.2 times as large, so its share becomes 28% / 1.2, about 23.3%.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: drop-downs computed from the plotted data"
+   },
+   "blanks": [
+    {
+     "label": "i",
+     "options": [
+      "81,000",
+      "90,000",
+      "99,000",
+      "118,800"
+     ],
+     "correct": "99,000",
+     "correct_letter": "C"
+    },
+    {
+     "label": "ii",
+     "options": [
+      "20%",
+      "22%",
+      "23%",
+      "25%",
+      "28%"
+     ],
+     "correct": "23%",
+     "correct_letter": "C"
+    }
+   ],
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 300\" role=\"img\" font-family=\"sans-serif\" font-size=\"12\"><text x=\"240\" y=\"20\" text-anchor=\"middle\" font-size=\"14\">Share of units sold, 2025 (%)</text><line x1=\"56\" y1=\"256.0\" x2=\"460\" y2=\"256.0\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"260.0\" text-anchor=\"end\">0</text><line x1=\"56\" y1=\"220.7\" x2=\"460\" y2=\"220.7\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"224.7\" text-anchor=\"end\">5</text><line x1=\"56\" y1=\"185.3\" x2=\"460\" y2=\"185.3\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"189.3\" text-anchor=\"end\">10</text><line x1=\"56\" y1=\"150.0\" x2=\"460\" y2=\"150.0\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"154.0\" text-anchor=\"end\">15</text><line x1=\"56\" y1=\"114.7\" x2=\"460\" y2=\"114.7\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"118.7\" text-anchor=\"end\">20</text><line x1=\"56\" y1=\"79.3\" x2=\"460\" y2=\"79.3\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"83.3\" text-anchor=\"end\">25</text><line x1=\"56\" y1=\"44.0\" x2=\"460\" y2=\"44.0\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"48.0\" text-anchor=\"end\">30</text><text x=\"14\" y=\"150\" transform=\"rotate(-90 14 150)\" text-anchor=\"middle\">Share (%)</text><rect x=\"68.1\" y=\"58.1\" width=\"56.6\" height=\"197.9\" fill=\"#4a6fa5\"/><text x=\"96.4\" y=\"55.1\" text-anchor=\"middle\" font-size=\"10\">28</text><text x=\"96.4\" y=\"272\" text-anchor=\"middle\">Vexa</text><rect x=\"148.9\" y=\"100.5\" width=\"56.6\" height=\"155.5\" fill=\"#4a6fa5\"/><text x=\"177.2\" y=\"97.5\" text-anchor=\"middle\" font-size=\"10\">22</text><text x=\"177.2\" y=\"272\" text-anchor=\"middle\">Ombril</text><rect x=\"229.7\" y=\"128.8\" width=\"56.6\" height=\"127.2\" fill=\"#4a6fa5\"/><text x=\"258.0\" y=\"125.8\" text-anchor=\"middle\" font-size=\"10\">18</text><text x=\"258.0\" y=\"272\" text-anchor=\"middle\">Taluk</text><rect x=\"310.5\" y=\"171.2\" width=\"56.6\" height=\"84.8\" fill=\"#4a6fa5\"/><text x=\"338.8\" y=\"168.2\" text-anchor=\"middle\" font-size=\"10\">12</text><text x=\"338.8\" y=\"272\" text-anchor=\"middle\">Brisk</text><rect x=\"391.3\" y=\"114.7\" width=\"56.6\" height=\"141.3\" fill=\"#4a6fa5\"/><text x=\"419.6\" y=\"111.7\" text-anchor=\"middle\" font-size=\"10\">20</text><text x=\"419.6\" y=\"272\" text-anchor=\"middle\">Others</text><line x1=\"56\" y1=\"256\" x2=\"460\" y2=\"256\" stroke=\"#333\"/></svg>",
+    "alt_text": "Bar graph of 2025 market shares: Vexa 28%, Ombril 22%, Taluk 18%, Brisk 12%, Others 20%."
+   },
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-03-Y004",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Graphics Interpretation",
+   "skill_id": "GM-DI-03",
+   "difficulty_initial": 6,
+   "answer_type": "graphics_interpretation",
+   "stem": "Each point on the graph shows the price, in dollars, that one of eight cafés charged for a pastry and the number of pastries the café sold last week.\n\nThe number of cafés whose pastry revenue last week was more than $1,340 is (i)______. Across the eight cafés, the relationship between price and number sold is (ii)______.",
+   "correct_answer": "C|A",
+   "explanation": "Revenues are $1,040, $1,175, $1,350, $1,330, $1,440, $1,350, $1,450, $1,320; four exceed $1,340 ($1,350, $1,440, $1,350 and $1,450). The points fall almost on a straight downward line, so the relationship is strongly negative even though revenue itself barely changes.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: drop-downs computed from the plotted data"
+   },
+   "blanks": [
+    {
+     "label": "i",
+     "options": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+     ],
+     "correct": "4",
+     "correct_letter": "C"
+    },
+    {
+     "label": "ii",
+     "options": [
+      "strongly negative",
+      "weakly negative",
+      "close to zero",
+      "positive"
+     ],
+     "correct": "strongly negative",
+     "correct_letter": "A"
+    }
+   ],
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 300\" role=\"img\" font-family=\"sans-serif\" font-size=\"12\"><text x=\"240\" y=\"20\" text-anchor=\"middle\" font-size=\"14\">Pastry price and weekly sales</text><line x1=\"56\" y1=\"256.0\" x2=\"450\" y2=\"256.0\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"260.0\" text-anchor=\"end\">0</text><line x1=\"56\" y1=\"220.7\" x2=\"450\" y2=\"220.7\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"224.7\" text-anchor=\"end\">100</text><line x1=\"56\" y1=\"185.3\" x2=\"450\" y2=\"185.3\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"189.3\" text-anchor=\"end\">200</text><line x1=\"56\" y1=\"150.0\" x2=\"450\" y2=\"150.0\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"154.0\" text-anchor=\"end\">300</text><line x1=\"56\" y1=\"114.7\" x2=\"450\" y2=\"114.7\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"118.7\" text-anchor=\"end\">400</text><line x1=\"56\" y1=\"79.3\" x2=\"450\" y2=\"79.3\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"83.3\" text-anchor=\"end\">500</text><line x1=\"56\" y1=\"44.0\" x2=\"450\" y2=\"44.0\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"48.0\" text-anchor=\"end\">600</text><text x=\"14\" y=\"150\" transform=\"rotate(-90 14 150)\" text-anchor=\"middle\">Pastries sold</text><circle cx=\"95.4\" cy=\"72.3\" r=\"4\" fill=\"#4a6fa5\"/><text x=\"95.4\" y=\"64.3\" text-anchor=\"middle\" font-size=\"10\">(2.00, 520)</text><circle cx=\"134.8\" cy=\"89.9\" r=\"4\" fill=\"#4a6fa5\"/><text x=\"134.8\" y=\"81.9\" text-anchor=\"middle\" font-size=\"10\">(2.50, 470)</text><circle cx=\"174.2\" cy=\"97.0\" r=\"4\" fill=\"#4a6fa5\"/><text x=\"174.2\" y=\"89.0\" text-anchor=\"middle\" font-size=\"10\">(3.00, 450)</text><circle cx=\"213.6\" cy=\"121.7\" r=\"4\" fill=\"#4a6fa5\"/><text x=\"213.6\" y=\"113.7\" text-anchor=\"middle\" font-size=\"10\">(3.50, 380)</text><circle cx=\"253.0\" cy=\"128.8\" r=\"4\" fill=\"#4a6fa5\"/><text x=\"253.0\" y=\"120.8\" text-anchor=\"middle\" font-size=\"10\">(4.00, 360)</text><circle cx=\"292.4\" cy=\"150.0\" r=\"4\" fill=\"#4a6fa5\"/><text x=\"292.4\" y=\"142.0\" text-anchor=\"middle\" font-size=\"10\">(4.50, 300)</text><circle cx=\"331.8\" cy=\"153.5\" r=\"4\" fill=\"#4a6fa5\"/><text x=\"331.8\" y=\"145.5\" text-anchor=\"middle\" font-size=\"10\">(5.00, 290)</text><circle cx=\"371.2\" cy=\"171.2\" r=\"4\" fill=\"#4a6fa5\"/><text x=\"371.2\" y=\"163.2\" text-anchor=\"middle\" font-size=\"10\">(5.50, 240)</text><text x=\"56.0\" y=\"272\" text-anchor=\"middle\">1.5</text><text x=\"134.8\" y=\"272\" text-anchor=\"middle\">2.5</text><text x=\"213.6\" y=\"272\" text-anchor=\"middle\">3.5</text><text x=\"292.4\" y=\"272\" text-anchor=\"middle\">4.5</text><text x=\"371.2\" y=\"272\" text-anchor=\"middle\">5.5</text><text x=\"450.0\" y=\"272\" text-anchor=\"middle\">6.5</text><text x=\"253\" y=\"294\" text-anchor=\"middle\">Price ($)</text></svg>",
+    "alt_text": "Scatter plot of price and pastries sold: $2.00, 520; $2.50, 470; $3.00, 450; $3.50, 380; $4.00, 360; $4.50, 300; $5.00, 290; $5.50, 240."
+   },
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-03-Y005",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Graphics Interpretation",
+   "skill_id": "GM-DI-03",
+   "difficulty_initial": 6,
+   "answer_type": "graphics_interpretation",
+   "stem": "The graph shows a regional house-price index from 2018 to 2024 (2018 = 100).\n\nFrom 2021 to 2024 house prices rose by closest to (i)______ percent. The larger one-year percentage decline shown on the graph was from (ii)______.",
+   "correct_answer": "B|A",
+   "explanation": "135/117 is about 1.154, a rise of about 15% (the 18-point rise is not 18%). Both declines are 4 points, but 4/108 (3.7%) is larger than 4/130 (3.1%).",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: drop-downs computed from the plotted data"
+   },
+   "blanks": [
+    {
+     "label": "i",
+     "options": [
+      "12",
+      "15",
+      "18",
+      "35"
+     ],
+     "correct": "15",
+     "correct_letter": "B"
+    },
+    {
+     "label": "ii",
+     "options": [
+      "2019 to 2020",
+      "2022 to 2023",
+      "the two declines were equal in percentage terms"
+     ],
+     "correct": "2019 to 2020",
+     "correct_letter": "A"
+    }
+   ],
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 300\" role=\"img\" font-family=\"sans-serif\" font-size=\"12\"><text x=\"240\" y=\"20\" text-anchor=\"middle\" font-size=\"14\">House-price index (2018 = 100)</text><line x1=\"56\" y1=\"256.0\" x2=\"450\" y2=\"256.0\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"260.0\" text-anchor=\"end\">90</text><line x1=\"56\" y1=\"213.6\" x2=\"450\" y2=\"213.6\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"217.6\" text-anchor=\"end\">100</text><line x1=\"56\" y1=\"171.2\" x2=\"450\" y2=\"171.2\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"175.2\" text-anchor=\"end\">110</text><line x1=\"56\" y1=\"128.8\" x2=\"450\" y2=\"128.8\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"132.8\" text-anchor=\"end\">120</text><line x1=\"56\" y1=\"86.4\" x2=\"450\" y2=\"86.4\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"90.4\" text-anchor=\"end\">130</text><line x1=\"56\" y1=\"44.0\" x2=\"450\" y2=\"44.0\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"48.0\" text-anchor=\"end\">140</text><text x=\"14\" y=\"150\" transform=\"rotate(-90 14 150)\" text-anchor=\"middle\">Index</text><circle cx=\"56.0\" cy=\"213.6\" r=\"3\" fill=\"#4a6fa5\"/><text x=\"56.0\" y=\"206.6\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a6fa5\">100</text><circle cx=\"121.7\" cy=\"179.7\" r=\"3\" fill=\"#4a6fa5\"/><text x=\"121.7\" y=\"172.7\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a6fa5\">108</text><circle cx=\"187.3\" cy=\"196.6\" r=\"3\" fill=\"#4a6fa5\"/><text x=\"187.3\" y=\"189.6\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a6fa5\">104</text><circle cx=\"253.0\" cy=\"141.5\" r=\"3\" fill=\"#4a6fa5\"/><text x=\"253.0\" y=\"134.5\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a6fa5\">117</text><circle cx=\"318.7\" cy=\"86.4\" r=\"3\" fill=\"#4a6fa5\"/><text x=\"318.7\" y=\"79.4\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a6fa5\">130</text><circle cx=\"384.3\" cy=\"103.4\" r=\"3\" fill=\"#4a6fa5\"/><text x=\"384.3\" y=\"96.4\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a6fa5\">126</text><circle cx=\"450.0\" cy=\"65.2\" r=\"3\" fill=\"#4a6fa5\"/><text x=\"450.0\" y=\"58.2\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a6fa5\">135</text><polyline points=\"56.0,213.6 121.7,179.7 187.3,196.6 253.0,141.5 318.7,86.4 384.3,103.4 450.0,65.2\" fill=\"none\" stroke=\"#4a6fa5\" stroke-width=\"2\"/><text x=\"56.0\" y=\"272\" text-anchor=\"middle\">2018</text><text x=\"121.7\" y=\"272\" text-anchor=\"middle\">2019</text><text x=\"187.3\" y=\"272\" text-anchor=\"middle\">2020</text><text x=\"253.0\" y=\"272\" text-anchor=\"middle\">2021</text><text x=\"318.7\" y=\"272\" text-anchor=\"middle\">2022</text><text x=\"384.3\" y=\"272\" text-anchor=\"middle\">2023</text><text x=\"450.0\" y=\"272\" text-anchor=\"middle\">2024</text></svg>",
+    "alt_text": "Line graph of the index: 2018 100, 2019 108, 2020 104, 2021 117, 2022 130, 2023 126, 2024 135."
+   },
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-03-Y006",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Graphics Interpretation",
+   "skill_id": "GM-DI-03",
+   "difficulty_initial": 5,
+   "answer_type": "graphics_interpretation",
+   "stem": "The graph shows how many of a firm's employees have a one-way commute in each range of minutes.\n\nThe median commute falls in the (i)______ minute range. Employees whose commute is 40 minutes or more make up (ii)______ of the firm's employees.",
+   "correct_answer": "C|B",
+   "explanation": "There are 120 employees, so the median lies between the 60th and 61st. The running totals are 12, 40, 75, so both are in 20-29. 15 + 8 = 23 of 120 is about 19.2%.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: drop-downs computed from the plotted data"
+   },
+   "blanks": [
+    {
+     "label": "i",
+     "options": [
+      "0-9",
+      "10-19",
+      "20-29",
+      "30-39",
+      "40-49"
+     ],
+     "correct": "20-29",
+     "correct_letter": "C"
+    },
+    {
+     "label": "ii",
+     "options": [
+      "less than 15%",
+      "between 15% and 20%",
+      "between 20% and 25%",
+      "more than 25%"
+     ],
+     "correct": "between 15% and 20%",
+     "correct_letter": "B"
+    }
+   ],
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 300\" role=\"img\" font-family=\"sans-serif\" font-size=\"12\"><text x=\"240\" y=\"20\" text-anchor=\"middle\" font-size=\"14\">Employees by one-way commute time</text><line x1=\"56\" y1=\"256.0\" x2=\"460\" y2=\"256.0\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"260.0\" text-anchor=\"end\">0</text><line x1=\"56\" y1=\"225.7\" x2=\"460\" y2=\"225.7\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"229.7\" text-anchor=\"end\">5</text><line x1=\"56\" y1=\"195.4\" x2=\"460\" y2=\"195.4\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"199.4\" text-anchor=\"end\">10</text><line x1=\"56\" y1=\"165.1\" x2=\"460\" y2=\"165.1\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"169.1\" text-anchor=\"end\">15</text><line x1=\"56\" y1=\"134.9\" x2=\"460\" y2=\"134.9\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"138.9\" text-anchor=\"end\">20</text><line x1=\"56\" y1=\"104.6\" x2=\"460\" y2=\"104.6\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"108.6\" text-anchor=\"end\">25</text><line x1=\"56\" y1=\"74.3\" x2=\"460\" y2=\"74.3\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"78.3\" text-anchor=\"end\">30</text><line x1=\"56\" y1=\"44.0\" x2=\"460\" y2=\"44.0\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"48.0\" text-anchor=\"end\">35</text><text x=\"14\" y=\"150\" transform=\"rotate(-90 14 150)\" text-anchor=\"middle\">Employees</text><rect x=\"66.1\" y=\"183.3\" width=\"47.1\" height=\"72.7\" fill=\"#4a6fa5\"/><text x=\"89.7\" y=\"180.3\" text-anchor=\"middle\" font-size=\"10\">12</text><text x=\"89.7\" y=\"272\" text-anchor=\"middle\">0-9 min</text><rect x=\"133.4\" y=\"86.4\" width=\"47.1\" height=\"169.6\" fill=\"#4a6fa5\"/><text x=\"157.0\" y=\"83.4\" text-anchor=\"middle\" font-size=\"10\">28</text><text x=\"157.0\" y=\"272\" text-anchor=\"middle\">10-19 min</text><rect x=\"200.8\" y=\"44.0\" width=\"47.1\" height=\"212.0\" fill=\"#4a6fa5\"/><text x=\"224.3\" y=\"41.0\" text-anchor=\"middle\" font-size=\"10\">35</text><text x=\"224.3\" y=\"272\" text-anchor=\"middle\">20-29 min</text><rect x=\"268.1\" y=\"122.7\" width=\"47.1\" height=\"133.3\" fill=\"#4a6fa5\"/><text x=\"291.7\" y=\"119.7\" text-anchor=\"middle\" font-size=\"10\">22</text><text x=\"291.7\" y=\"272\" text-anchor=\"middle\">30-39 min</text><rect x=\"335.4\" y=\"165.1\" width=\"47.1\" height=\"90.9\" fill=\"#4a6fa5\"/><text x=\"359.0\" y=\"162.1\" text-anchor=\"middle\" font-size=\"10\">15</text><text x=\"359.0\" y=\"272\" text-anchor=\"middle\">40-49 min</text><rect x=\"402.8\" y=\"207.5\" width=\"47.1\" height=\"48.5\" fill=\"#4a6fa5\"/><text x=\"426.3\" y=\"204.5\" text-anchor=\"middle\" font-size=\"10\">8</text><text x=\"426.3\" y=\"272\" text-anchor=\"middle\">50-59 min</text><line x1=\"56\" y1=\"256\" x2=\"460\" y2=\"256\" stroke=\"#333\"/></svg>",
+    "alt_text": "Bar graph of employees by commute: 0-9 minutes 12, 10-19 minutes 28, 20-29 minutes 35, 30-39 minutes 22, 40-49 minutes 15, 50-59 minutes 8."
+   },
+   "calculator_allowed": true,
+   "estimated_time_seconds": 120
+  },
+  {
+   "question_id": "GM-DI-03-Y007",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Graphics Interpretation",
+   "skill_id": "GM-DI-03",
+   "difficulty_initial": 6,
+   "answer_type": "graphics_interpretation",
+   "stem": "The graph shows the cumulative number of units of a new phone sold, in thousands, from its launch at the start of January to the end of each month.\n\nThe single month with the highest sales was (i)______. Sales in April to June were closest to (ii)______ sales in January to March.",
+   "correct_answer": "D|B",
+   "explanation": "Monthly sales are the differences: 12, 18, 11, 24, 15, 22, so April (24) is highest, not June. April to June: 102 - 41 = 61 against 41, about 1.5 times (2.5 times is the June total over March's).",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: drop-downs computed from the plotted data"
+   },
+   "blanks": [
+    {
+     "label": "i",
+     "options": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun"
+     ],
+     "correct": "Apr",
+     "correct_letter": "D"
+    },
+    {
+     "label": "ii",
+     "options": [
+      "1.2 times",
+      "1.5 times",
+      "2 times",
+      "2.5 times"
+     ],
+     "correct": "1.5 times",
+     "correct_letter": "B"
+    }
+   ],
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 300\" role=\"img\" font-family=\"sans-serif\" font-size=\"12\"><text x=\"240\" y=\"20\" text-anchor=\"middle\" font-size=\"14\">Cumulative units sold (thousands)</text><line x1=\"56\" y1=\"256.0\" x2=\"450\" y2=\"256.0\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"260.0\" text-anchor=\"end\">0</text><line x1=\"56\" y1=\"220.7\" x2=\"450\" y2=\"220.7\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"224.7\" text-anchor=\"end\">20</text><line x1=\"56\" y1=\"185.3\" x2=\"450\" y2=\"185.3\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"189.3\" text-anchor=\"end\">40</text><line x1=\"56\" y1=\"150.0\" x2=\"450\" y2=\"150.0\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"154.0\" text-anchor=\"end\">60</text><line x1=\"56\" y1=\"114.7\" x2=\"450\" y2=\"114.7\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"118.7\" text-anchor=\"end\">80</text><line x1=\"56\" y1=\"79.3\" x2=\"450\" y2=\"79.3\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"83.3\" text-anchor=\"end\">100</text><line x1=\"56\" y1=\"44.0\" x2=\"450\" y2=\"44.0\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"48.0\" text-anchor=\"end\">120</text><text x=\"14\" y=\"150\" transform=\"rotate(-90 14 150)\" text-anchor=\"middle\">Units (thousands)</text><circle cx=\"56.0\" cy=\"234.8\" r=\"3\" fill=\"#4a6fa5\"/><text x=\"56.0\" y=\"227.8\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a6fa5\">12</text><circle cx=\"134.8\" cy=\"203.0\" r=\"3\" fill=\"#4a6fa5\"/><text x=\"134.8\" y=\"196.0\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a6fa5\">30</text><circle cx=\"213.6\" cy=\"183.6\" r=\"3\" fill=\"#4a6fa5\"/><text x=\"213.6\" y=\"176.6\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a6fa5\">41</text><circle cx=\"292.4\" cy=\"141.2\" r=\"3\" fill=\"#4a6fa5\"/><text x=\"292.4\" y=\"134.2\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a6fa5\">65</text><circle cx=\"371.2\" cy=\"114.7\" r=\"3\" fill=\"#4a6fa5\"/><text x=\"371.2\" y=\"107.7\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a6fa5\">80</text><circle cx=\"450.0\" cy=\"75.8\" r=\"3\" fill=\"#4a6fa5\"/><text x=\"450.0\" y=\"68.8\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a6fa5\">102</text><polyline points=\"56.0,234.8 134.8,203.0 213.6,183.6 292.4,141.2 371.2,114.7 450.0,75.8\" fill=\"none\" stroke=\"#4a6fa5\" stroke-width=\"2\"/><text x=\"56.0\" y=\"272\" text-anchor=\"middle\">Jan</text><text x=\"134.8\" y=\"272\" text-anchor=\"middle\">Feb</text><text x=\"213.6\" y=\"272\" text-anchor=\"middle\">Mar</text><text x=\"292.4\" y=\"272\" text-anchor=\"middle\">Apr</text><text x=\"371.2\" y=\"272\" text-anchor=\"middle\">May</text><text x=\"450.0\" y=\"272\" text-anchor=\"middle\">Jun</text></svg>",
+    "alt_text": "Line graph of cumulative sales in thousands: Jan 12, Feb 30, Mar 41, Apr 65, May 80, Jun 102."
+   },
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-03-Y008",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Graphics Interpretation",
+   "skill_id": "GM-DI-03",
+   "difficulty_initial": 6,
+   "answer_type": "graphics_interpretation",
+   "stem": "The graph shows a small manufacturer's revenue and costs, in thousands of dollars, in each quarter of last year. Profit is revenue minus costs, and profit margin is profit as a percentage of revenue.\n\nThe quarter with the highest profit margin was (i)______. For the year as a whole, the profit margin was (ii)______.",
+   "correct_answer": "C|C",
+   "explanation": "Profits are 60, 80, 72 and 70, so Q2 has the largest profit, but margins are 15%, 16.7%, 20% and 13.5%: Q3 is highest. For the year, 282/1,760 is about 16.0%.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: drop-downs computed from the plotted data"
+   },
+   "blanks": [
+    {
+     "label": "i",
+     "options": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4"
+     ],
+     "correct": "Q3",
+     "correct_letter": "C"
+    },
+    {
+     "label": "ii",
+     "options": [
+      "less than 15%",
+      "between 15% and 16%",
+      "between 16% and 17%",
+      "more than 17%"
+     ],
+     "correct": "between 16% and 17%",
+     "correct_letter": "C"
+    }
+   ],
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 300\" role=\"img\" font-family=\"sans-serif\" font-size=\"12\"><text x=\"240\" y=\"20\" text-anchor=\"middle\" font-size=\"14\">Revenue and costs by quarter ($ thousands)</text><line x1=\"56\" y1=\"256.0\" x2=\"460\" y2=\"256.0\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"260.0\" text-anchor=\"end\">0</text><line x1=\"56\" y1=\"220.7\" x2=\"460\" y2=\"220.7\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"224.7\" text-anchor=\"end\">100</text><line x1=\"56\" y1=\"185.3\" x2=\"460\" y2=\"185.3\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"189.3\" text-anchor=\"end\">200</text><line x1=\"56\" y1=\"150.0\" x2=\"460\" y2=\"150.0\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"154.0\" text-anchor=\"end\">300</text><line x1=\"56\" y1=\"114.7\" x2=\"460\" y2=\"114.7\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"118.7\" text-anchor=\"end\">400</text><line x1=\"56\" y1=\"79.3\" x2=\"460\" y2=\"79.3\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"83.3\" text-anchor=\"end\">500</text><line x1=\"56\" y1=\"44.0\" x2=\"460\" y2=\"44.0\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"48.0\" text-anchor=\"end\">600</text><text x=\"14\" y=\"150\" transform=\"rotate(-90 14 150)\" text-anchor=\"middle\">$ thousands</text><rect x=\"66\" y=\"28\" width=\"10\" height=\"10\" fill=\"#4a6fa5\"/><text x=\"80\" y=\"37\">Revenue</text><rect x=\"196\" y=\"28\" width=\"10\" height=\"10\" fill=\"#d08c3a\"/><text x=\"210\" y=\"37\">Costs</text><rect x=\"71.2\" y=\"114.7\" width=\"35.3\" height=\"141.3\" fill=\"#4a6fa5\"/><text x=\"88.8\" y=\"111.7\" text-anchor=\"middle\" font-size=\"10\">400</text><rect x=\"106.5\" y=\"135.9\" width=\"35.3\" height=\"120.1\" fill=\"#d08c3a\"/><text x=\"124.2\" y=\"132.9\" text-anchor=\"middle\" font-size=\"10\">340</text><text x=\"106.5\" y=\"272\" text-anchor=\"middle\">Q1</text><rect x=\"172.2\" y=\"86.4\" width=\"35.3\" height=\"169.6\" fill=\"#4a6fa5\"/><text x=\"189.8\" y=\"83.4\" text-anchor=\"middle\" font-size=\"10\">480</text><rect x=\"207.5\" y=\"114.7\" width=\"35.3\" height=\"141.3\" fill=\"#d08c3a\"/><text x=\"225.2\" y=\"111.7\" text-anchor=\"middle\" font-size=\"10\">400</text><text x=\"207.5\" y=\"272\" text-anchor=\"middle\">Q2</text><rect x=\"273.1\" y=\"128.8\" width=\"35.3\" height=\"127.2\" fill=\"#4a6fa5\"/><text x=\"290.8\" y=\"125.8\" text-anchor=\"middle\" font-size=\"10\">360</text><rect x=\"308.5\" y=\"154.2\" width=\"35.3\" height=\"101.8\" fill=\"#d08c3a\"/><text x=\"326.2\" y=\"151.2\" text-anchor=\"middle\" font-size=\"10\">288</text><text x=\"308.5\" y=\"272\" text-anchor=\"middle\">Q3</text><rect x=\"374.1\" y=\"72.3\" width=\"35.3\" height=\"183.7\" fill=\"#4a6fa5\"/><text x=\"391.8\" y=\"69.3\" text-anchor=\"middle\" font-size=\"10\">520</text><rect x=\"409.5\" y=\"97.0\" width=\"35.3\" height=\"159.0\" fill=\"#d08c3a\"/><text x=\"427.2\" y=\"94.0\" text-anchor=\"middle\" font-size=\"10\">450</text><text x=\"409.5\" y=\"272\" text-anchor=\"middle\">Q4</text><line x1=\"56\" y1=\"256\" x2=\"460\" y2=\"256\" stroke=\"#333\"/></svg>",
+    "alt_text": "Grouped bar graph, revenue then costs in $ thousands: Q1 400 and 340, Q2 480 and 400, Q3 360 and 288, Q4 520 and 450."
+   },
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-04-Y001",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Two-Part Analysis",
+   "skill_id": "GM-DI-04",
+   "difficulty_initial": 6,
+   "answer_type": "two_part_analysis",
+   "stem": "Select a value for m and a value for n such that m and n are positive integers, m/n = 0.375, and the least common multiple of m and n is 96. Make only one selection in each column.",
+   "correct_answer": "C|E",
+   "explanation": "m/n = 3/8 means m = 3k and n = 8k, and lcm(3k, 8k) = 24k. So 24k = 96, k = 4, m = 12 and n = 32.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: tried every pair of options"
+   },
+   "options": [
+    "A) 3",
+    "B) 8",
+    "C) 12",
+    "D) 24",
+    "E) 32",
+    "F) 48"
+   ],
+   "columns": [
+    "m",
+    "n"
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-04-Y002",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Two-Part Analysis",
+   "skill_id": "GM-DI-04",
+   "difficulty_initial": 6,
+   "answer_type": "two_part_analysis",
+   "stem": "Working together at their constant rates, pumps A and B fill a tank in 12 hours. On one occasion, A worked alone for 6 hours and then B worked alone for 16 hours, and the tank was then exactly full. Select the number of hours A would take to fill the tank alone and the number of hours B would take alone. Make only one selection in each column.",
+   "correct_answer": "E|C",
+   "explanation": "With rates a and b: a + b = 1/12 and 6a + 16b = 1. Then 6(1/12 - b) + 16b = 1 gives 10b = 1/2, b = 1/20 and a = 1/30. A alone takes 30 hours and B alone 20.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: tried every pair of options"
+   },
+   "options": [
+    "A) 12",
+    "B) 18",
+    "C) 20",
+    "D) 24",
+    "E) 30",
+    "F) 36"
+   ],
+   "columns": [
+    "A alone (hours)",
+    "B alone (hours)"
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-04-Y003",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Two-Part Analysis",
+   "skill_id": "GM-DI-04",
+   "difficulty_initial": 6,
+   "answer_type": "two_part_analysis",
+   "stem": "A roaster blends beans costing $12 per kilogram with beans costing $18 per kilogram to make 30 kilograms of a blend. She sells the blend for $20 per kilogram, which is 25 percent above its cost per kilogram. Select the number of kilograms of the $12 beans and the number of kilograms of the $18 beans in the blend. Make only one selection in each column.",
+   "correct_answer": "A|E",
+   "explanation": "The cost is 20/1.25 = $16 per kilogram, so the blend costs 30 × 16 = $480. x + y = 30 and 12x + 18y = 480 give 6y = 120, so y = 20 and x = 10.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: tried every pair of options"
+   },
+   "options": [
+    "A) 10",
+    "B) 12",
+    "C) 15",
+    "D) 18",
+    "E) 20",
+    "F) 24"
+   ],
+   "columns": [
+    "$12 beans (kg)",
+    "$18 beans (kg)"
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-04-Y004",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Two-Part Analysis",
+   "skill_id": "GM-DI-04",
+   "difficulty_initial": 6,
+   "answer_type": "two_part_analysis",
+   "stem": "A list of five positive integers has an average (arithmetic mean) of 10, a median of 10, and a unique mode of 13. Select the least possible value of the smallest integer in the list and the greatest possible value of the second-smallest integer in the list. Make only one selection in each column.",
+   "correct_answer": "A|E",
+   "explanation": "Only the two largest places are above the median, so 13 must fill both: the list is a, b, 10, 13, 13 with a + b = 14. A tie for the mode is not allowed, so a < b < 10, leaving 5, 9 or 6, 8. The smallest can be as low as 5 and the second-smallest as high as 9.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: tried every pair of options"
+   },
+   "options": [
+    "A) 5",
+    "B) 6",
+    "C) 7",
+    "D) 8",
+    "E) 9",
+    "F) 10"
+   ],
+   "columns": [
+    "Least possible smallest",
+    "Greatest possible second-smallest"
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-04-Y005",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Two-Part Analysis",
+   "skill_id": "GM-DI-04",
+   "difficulty_initial": 6,
+   "answer_type": "two_part_analysis",
+   "stem": "From 2024 to 2025 the membership of a rowing club rose by 20 percent. Over the same period, the share of members aged under 30 fell from 40 percent to 30 percent of the membership. Select the percentage change in the number of members aged under 30 and the percentage change in the number of members aged 30 or over. Make only one selection in each column.",
+   "correct_answer": "C|E",
+   "explanation": "Take 100 members in 2024: 40 under 30 and 60 aged 30 or over. In 2025 there are 120 members: 36 under 30 (a 10 percent fall) and 84 aged 30 or over (a 40 percent rise).",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: tried every pair of options"
+   },
+   "options": [
+    "A) -20%",
+    "B) -12.5%",
+    "C) -10%",
+    "D) 10%",
+    "E) 40%",
+    "F) 50%"
+   ],
+   "columns": [
+    "Under 30",
+    "30 or over"
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-04-Y006",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Two-Part Analysis",
+   "skill_id": "GM-DI-04",
+   "difficulty_initial": 6,
+   "answer_type": "two_part_analysis",
+   "stem": "Select a value for x and a value for y such that x and y are positive integers, x^2 - y^2 = 45, and x - y > 3. Make only one selection in each column.",
+   "correct_answer": "C|A",
+   "explanation": "(x - y)(x + y) = 45 with x - y the smaller factor: 1 × 45 gives (23, 22), 3 × 15 gives (9, 6) and 5 × 9 gives (7, 2). Only 7 and 2 differ by more than 3.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: tried every pair of options"
+   },
+   "options": [
+    "A) 2",
+    "B) 6",
+    "C) 7",
+    "D) 9",
+    "E) 22",
+    "F) 23"
+   ],
+   "columns": [
+    "x",
+    "y"
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-04-Y007",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Two-Part Analysis",
+   "skill_id": "GM-DI-04",
+   "difficulty_initial": 6,
+   "answer_type": "two_part_analysis",
+   "stem": "Six analysts, F, G, H, J, K and L, will each give one presentation, one after another, in six slots numbered 1 to 6. H presents immediately after F. J presents earlier than both G and L. K presents in slot 2 or slot 5. G presents in slot 2 or slot 4. L does not present in slot 3.\n\nSelect the analyst who must present in slot 5 and the analyst who must present in slot 6. Make only one selection in each column.",
+   "correct_answer": "E|F",
+   "explanation": "F and H need two adjacent slots, and J must come before G and L. If K took slot 2, G would be in 4 and J in 1, leaving 3, 5 and 6 for F, H and L with F-H adjacent and L not in 3: impossible. So K is in slot 5, F-H must take 1-2 or 2-3 or 3-4, and L, which cannot be in 3 and must follow J, ends up in slot 6 in every valid order (for example J G F H K L or F H J G K L).",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: tried every pair of options"
+   },
+   "options": [
+    "A) F",
+    "B) G",
+    "C) H",
+    "D) J",
+    "E) K",
+    "F) L"
+   ],
+   "columns": [
+    "Must be in slot 5",
+    "Must be in slot 6"
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-04-Y008",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Two-Part Analysis",
+   "skill_id": "GM-DI-04",
+   "difficulty_initial": 6,
+   "answer_type": "two_part_analysis",
+   "stem": "A committee of exactly three people will be chosen from six candidates: Pell, Quan, Reyes, Sato, Tull and Ueda. If Pell is chosen, Quan is not. Reyes is chosen only if Sato is chosen. Exactly one of Tull and Ueda is chosen. At least one of Pell and Reyes is chosen.\n\nSelect the candidate who must be on the committee and the candidate who cannot be on the committee. Make only one selection in each column.",
+   "correct_answer": "D|B",
+   "explanation": "One seat goes to Tull or Ueda, so two seats remain for Pell, Quan, Reyes and Sato, and Pell or Reyes must take one. Pell with Quan is banned, and Reyes needs Sato, so the only possible pairs are Pell and Sato or Reyes and Sato. Sato is always chosen; Quan never is.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: tried every pair of options"
+   },
+   "options": [
+    "A) Pell",
+    "B) Quan",
+    "C) Reyes",
+    "D) Sato",
+    "E) Tull",
+    "F) Ueda"
+   ],
+   "columns": [
+    "Must be chosen",
+    "Cannot be chosen"
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-04-Y009",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Two-Part Analysis",
+   "skill_id": "GM-DI-04",
+   "difficulty_initial": 6,
+   "answer_type": "two_part_analysis",
+   "stem": "Hospital administrator: After Westbrook Hospital introduced a checklist that surgical teams complete before every operation, its rate of post-surgical infection fell by a third within a year. Other hospitals in the region should therefore adopt the checklist to cut their own infection rates.\n\nSelect the finding that would most strengthen the administrator's argument and the finding that would most weaken it. Make only one selection in each column.",
+   "correct_answer": "A|C",
+   "explanation": "Flat rates elsewhere make a regional cause less likely and point to the checklist. New air filters offer another cause for the fall. Lower rates elsewhere do not show the checklist would fail to cut them further.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) Infection rates at nearby hospitals without the checklist stayed level over the same year.",
+    "B) Surgical teams at Westbrook said the checklist added about four minutes to each operation.",
+    "C) That same year, Westbrook also installed new air filters in all of its operating rooms.",
+    "D) Several hospitals in the region already have lower infection rates than Westbrook had.",
+    "E) Westbrook's senior surgeons helped to design the checklist before it was introduced there."
+   ],
+   "columns": [
+    "Strengthens",
+    "Weakens"
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-04-Y010",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Two-Part Analysis",
+   "skill_id": "GM-DI-04",
+   "difficulty_initial": 6,
+   "answer_type": "two_part_analysis",
+   "stem": "Over the past decade the number of licensed fishing boats in Corran Bay has fallen by 30 percent, yet the total weight of fish landed from the bay each year has risen.\n\nSelect the finding that would most help to explain this and the finding that would make it hardest to explain. Make only one selection in each column.",
+   "correct_answer": "B|D",
+   "explanation": "Bigger, busier boats can land more fish with fewer hulls. A shrinking stock makes a larger catch from fewer boats even more surprising. Higher prices would explain higher revenue, not a heavier catch.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) The fee for a fishing licence in Corran Bay was raised twice during the decade.",
+    "B) Most boats that left were small, and the boats that remain spend more days at sea.",
+    "C) Several other bays along the same stretch of coast have also lost many of their licensed boats.",
+    "D) Surveys show that the stock of fish in Corran Bay has shrunk steadily over the same decade.",
+    "E) Prices paid for fish landed in Corran Bay have risen faster than prices in general."
+   ],
+   "columns": [
+    "Helps explain",
+    "Hardest to explain"
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-04-Y011",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Two-Part Analysis",
+   "skill_id": "GM-DI-04",
+   "difficulty_initial": 5,
+   "answer_type": "two_part_analysis",
+   "stem": "The city of Marrow plans to cut rush-hour congestion on its main bridge by charging a toll on the bridge during peak hours only.\n\nSelect the finding that most supports the plan's chance of success and the finding that most suggests the plan will fail. Make only one selection in each column.",
+   "correct_answer": "B|D",
+   "explanation": "A toll shifts trips only if drivers can and will change their timing: flexible errands can move, but drivers who do not bear the cost have little reason to change. The other findings do not bear on whether peak traffic falls.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) Off-peak traffic on the bridge has grown slowly but steadily in each of the past ten years.",
+    "B) Most peak-hour trips over the bridge are errands that could easily be made at other times.",
+    "C) The money raised by the toll would pay for resurfacing the bridge's road deck.",
+    "D) Most peak-hour drivers on the bridge are commuters whose employers pay their travel costs.",
+    "E) A city nearby recently began charging a toll on a road tunnel at all hours."
+   ],
+   "columns": [
+    "Supports success",
+    "Suggests failure"
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 120
+  },
+  {
+   "question_id": "GM-DI-04-Y012",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Two-Part Analysis",
+   "skill_id": "GM-DI-04",
+   "difficulty_initial": 7,
+   "answer_type": "two_part_analysis",
+   "stem": "Every member of the Ridgeway orchestra who plays a string instrument also teaches at the city conservatory. No one who teaches at the conservatory may perform with a commercial ensemble. Some members of the Ridgeway orchestra perform with commercial ensembles.\n\nSelect the statement that must be true and the statement that cannot be true, given the information above. Make only one selection in each column.",
+   "correct_answer": "A|C",
+   "explanation": "Members who perform commercially cannot teach, so they cannot be string players: some members are not string players. A string player must teach, so cannot perform commercially. 'No member teaches' is possible if the orchestra has no string players, so it is not ruled out.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) Some members of the orchestra do not play a string instrument.",
+    "B) Every wind player in the orchestra performs with a commercial ensemble.",
+    "C) A string player in the orchestra performs with a commercial ensemble.",
+    "D) No member of the orchestra teaches at the conservatory at all.",
+    "E) Some teachers at the conservatory are not members of the orchestra."
+   ],
+   "columns": [
+    "Must be true",
+    "Cannot be true"
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 150
+  },
+  {
+   "question_id": "GM-DI-05-Y001",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Multi-Source Reasoning",
+   "skill_id": "GM-DI-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Under the current schedule, what is the clinic's total weekly pay for nurse practitioners?",
+   "correct_answer": "D",
+   "explanation": "Weekdays need 3 practitioners an hour (9/4 rounds up to 3): 3 × 10 × 5 = 150 hours. Saturdays need 4 (14/4 rounds up): 40 hours. 190 hours × $62 = $11,780.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: numeric answer recomputed from the tab data"
+   },
+   "options": [
+    "A) $12,400",
+    "B) $10,540",
+    "C) $9,145",
+    "D) $11,780",
+    "E) $11,160"
+   ],
+   "stimulus": "Tab 1 (Demand): A walk-in clinic is open 10 hours a day, Monday to Saturday. Patients arrive at an average of 9 per hour on weekdays (Monday to Friday) and 14 per hour on Saturdays.\n\nTab 2 (Staffing): Each nurse practitioner sees 4 patients per hour. In every hour the clinic must schedule enough practitioners to see all of that hour's expected arrivals, and a practitioner cannot be scheduled for part of an hour. Practitioners are paid $62 per hour.\n\nTab 3 (Manager's proposal): Open for 12 hours on Saturdays instead of 10. Because Saturday patients would spread out over the longer day, Saturday arrivals are expected to fall to 12 per hour. Weekday hours and demand would not change.",
+   "tabs": 3,
+   "passage_id": "GM-MSR-H01",
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-05-Y002",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Multi-Source Reasoning",
+   "skill_id": "GM-DI-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "If the manager's proposal were adopted, how would the clinic's weekly pay for nurse practitioners change?",
+   "correct_answer": "E",
+   "explanation": "Saturdays would need 12/4 = 3 practitioners for 12 hours = 36 hours, against 4 × 10 = 40 now: 4 fewer hours, or $248 less. Assuming 4 per hour for 12 hours (48 hours) gives the trap answer of a $496 rise.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: numeric answer recomputed from the tab data"
+   },
+   "options": [
+    "A) It would fall by $124.",
+    "B) It would rise by $496.",
+    "C) It would not change at all.",
+    "D) It would rise by $248.",
+    "E) It would fall by $248."
+   ],
+   "stimulus": "Tab 1 (Demand): A walk-in clinic is open 10 hours a day, Monday to Saturday. Patients arrive at an average of 9 per hour on weekdays (Monday to Friday) and 14 per hour on Saturdays.\n\nTab 2 (Staffing): Each nurse practitioner sees 4 patients per hour. In every hour the clinic must schedule enough practitioners to see all of that hour's expected arrivals, and a practitioner cannot be scheduled for part of an hour. Practitioners are paid $62 per hour.\n\nTab 3 (Manager's proposal): Open for 12 hours on Saturdays instead of 10. Because Saturday patients would spread out over the longer day, Saturday arrivals are expected to fall to 12 per hour. Weekday hours and demand would not change.",
+   "tabs": 3,
+   "passage_id": "GM-MSR-H01",
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-05-Y003",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Multi-Source Reasoning",
+   "skill_id": "GM-DI-05",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "What is the smallest whole-number weekday arrival rate, in patients per hour, at which the clinic would need 4 practitioners in each weekday hour?",
+   "correct_answer": "C",
+   "explanation": "Three practitioners see 12 patients an hour, so a fourth is needed once arrivals exceed 12: at 13 per hour.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: numeric answer recomputed from the tab data"
+   },
+   "options": [
+    "A) 16",
+    "B) 12",
+    "C) 13",
+    "D) 17",
+    "E) 10"
+   ],
+   "stimulus": "Tab 1 (Demand): A walk-in clinic is open 10 hours a day, Monday to Saturday. Patients arrive at an average of 9 per hour on weekdays (Monday to Friday) and 14 per hour on Saturdays.\n\nTab 2 (Staffing): Each nurse practitioner sees 4 patients per hour. In every hour the clinic must schedule enough practitioners to see all of that hour's expected arrivals, and a practitioner cannot be scheduled for part of an hour. Practitioners are paid $62 per hour.\n\nTab 3 (Manager's proposal): Open for 12 hours on Saturdays instead of 10. Because Saturday patients would spread out over the longer day, Saturday arrivals are expected to fall to 12 per hour. Weekday hours and demand would not change.",
+   "tabs": 3,
+   "passage_id": "GM-MSR-H01",
+   "calculator_allowed": true,
+   "estimated_time_seconds": 120
+  },
+  {
+   "question_id": "GM-DI-05-Y004",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Multi-Source Reasoning",
+   "skill_id": "GM-DI-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which site will finance choose, and what is that site's annual total of rent plus running costs?",
+   "correct_answer": "A",
+   "explanation": "South is too small. North: rent 40,000 × 9.50 = $380,000; running 30 × 24 × 250 × 1.80 = $324,000; total $704,000. West: $396,000 + 30 × 40 × 250 × 1.80 = $540,000, total $936,000.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: numeric answer recomputed from the tab data"
+   },
+   "options": [
+    "A) North, $704,000",
+    "B) North, $380,000",
+    "C) South, $460,000",
+    "D) West, $936,000",
+    "E) West, $396,000"
+   ],
+   "stimulus": "Tab 1 (Sites): North: 40,000 square feet, rent $9.50 per square foot per year, 12 km from the firm's customer hub. South: 32,000 square feet, rent $11.00 per square foot per year, 4 km from the hub. West: 48,000 square feet, rent $8.25 per square foot per year, 20 km from the hub.\n\nTab 2 (Transport): The firm's trucks make 30 round trips between the warehouse and the hub each working day; a round trip covers twice the site's distance from the hub. Trucks cost $1.80 per km to run. There are 250 working days a year.\n\nTab 3 (Decision rule): The firm needs at least 35,000 square feet. Finance will choose the eligible site with the lowest annual total of rent plus truck running costs.",
+   "tabs": 3,
+   "passage_id": "GM-MSR-H02",
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-05-Y005",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Multi-Source Reasoning",
+   "skill_id": "GM-DI-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Suppose the South site could be enlarged to exactly 35,000 square feet at the same rent per square foot. By how much would South's annual total be lower than North's?",
+   "correct_answer": "B",
+   "explanation": "South's rent would be 35,000 × 11 = $385,000 and its running costs 30 × 8 × 250 × 1.80 = $108,000, a total of $493,000. 704,000 - 493,000 = $211,000.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: numeric answer recomputed from the tab data"
+   },
+   "options": [
+    "A) $216,000",
+    "B) $211,000",
+    "C) $244,000",
+    "D) $5,000",
+    "E) $187,000"
+   ],
+   "stimulus": "Tab 1 (Sites): North: 40,000 square feet, rent $9.50 per square foot per year, 12 km from the firm's customer hub. South: 32,000 square feet, rent $11.00 per square foot per year, 4 km from the hub. West: 48,000 square feet, rent $8.25 per square foot per year, 20 km from the hub.\n\nTab 2 (Transport): The firm's trucks make 30 round trips between the warehouse and the hub each working day; a round trip covers twice the site's distance from the hub. Trucks cost $1.80 per km to run. There are 250 working days a year.\n\nTab 3 (Decision rule): The firm needs at least 35,000 square feet. Finance will choose the eligible site with the lowest annual total of rent plus truck running costs.",
+   "tabs": 3,
+   "passage_id": "GM-MSR-H02",
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-05-Y006",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Multi-Source Reasoning",
+   "skill_id": "GM-DI-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "If the trucks made only 10 round trips each working day, by how much would West's annual total exceed North's?",
+   "correct_answer": "D",
+   "explanation": "Rents differ by 396,000 - 380,000 = $16,000. Running costs at 10 trips: North 10 × 24 × 250 × 1.80 = $108,000 and West 10 × 40 × 250 × 1.80 = $180,000, a gap of $72,000. In all, $88,000.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: numeric answer recomputed from the tab data"
+   },
+   "options": [
+    "A) $72,000",
+    "B) $104,000",
+    "C) $16,000",
+    "D) $88,000",
+    "E) $232,000"
+   ],
+   "stimulus": "Tab 1 (Sites): North: 40,000 square feet, rent $9.50 per square foot per year, 12 km from the firm's customer hub. South: 32,000 square feet, rent $11.00 per square foot per year, 4 km from the hub. West: 48,000 square feet, rent $8.25 per square foot per year, 20 km from the hub.\n\nTab 2 (Transport): The firm's trucks make 30 round trips between the warehouse and the hub each working day; a round trip covers twice the site's distance from the hub. Trucks cost $1.80 per km to run. There are 250 working days a year.\n\nTab 3 (Decision rule): The firm needs at least 35,000 square feet. Finance will choose the eligible site with the lowest annual total of rent plus truck running costs.",
+   "tabs": 3,
+   "passage_id": "GM-MSR-H02",
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-05-Y007",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Multi-Source Reasoning",
+   "skill_id": "GM-DI-05",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which campaign had the lower cost per new subscription, and what was that cost?",
+   "correct_answer": "D",
+   "explanation": "Email: 40,000 × 0.06 × 0.15 × 0.20 = 72 subscriptions for $1,800, or $25 each. Social: 25,000 × 0.032 × 0.25 = 200 subscriptions for 25,000 × 0.08 = $2,000, or $10 each.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: numeric answer recomputed from the tab data"
+   },
+   "options": [
+    "A) Email, $25.00",
+    "B) Social, $2.50",
+    "C) Email, $0.75",
+    "D) Social, $10.00",
+    "E) Social, $25.00"
+   ],
+   "stimulus": "Tab 1 (Campaign results): Email: 40,000 emails sent; 6% were opened; 15% of opened emails led to a click; 20% of clicks led to a new subscription. Social: 25,000 ad views; 3.2% of views led to a click; 25% of clicks led to a new subscription.\n\nTab 2 (Costs and revenue): The email campaign cost $1,800 in total. The social campaign cost $0.08 per ad view. Each new subscription brings in $96 of revenue in its first year.\n\nTab 3 (Analyst's note): Next quarter's budget is $4,000, to be spent on one campaign only. Results are expected to scale in proportion to spending, with every rate unchanged.",
+   "tabs": 3,
+   "passage_id": "GM-MSR-H03",
+   "calculator_allowed": true,
+   "estimated_time_seconds": 120
+  },
+  {
+   "question_id": "GM-DI-05-Y008",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Multi-Source Reasoning",
+   "skill_id": "GM-DI-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "What was the email campaign's first-year subscription revenue minus its cost?",
+   "correct_answer": "D",
+   "explanation": "72 subscriptions × $96 = $6,912, minus $1,800 = $5,112. Using the 360 clicks instead of the 72 subscriptions gives the trap $32,760.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: numeric answer recomputed from the tab data"
+   },
+   "options": [
+    "A) $3,312",
+    "B) $32,760",
+    "C) $6,912",
+    "D) $5,112",
+    "E) $5,400"
+   ],
+   "stimulus": "Tab 1 (Campaign results): Email: 40,000 emails sent; 6% were opened; 15% of opened emails led to a click; 20% of clicks led to a new subscription. Social: 25,000 ad views; 3.2% of views led to a click; 25% of clicks led to a new subscription.\n\nTab 2 (Costs and revenue): The email campaign cost $1,800 in total. The social campaign cost $0.08 per ad view. Each new subscription brings in $96 of revenue in its first year.\n\nTab 3 (Analyst's note): Next quarter's budget is $4,000, to be spent on one campaign only. Results are expected to scale in proportion to spending, with every rate unchanged.",
+   "tabs": 3,
+   "passage_id": "GM-MSR-H03",
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  {
+   "question_id": "GM-DI-05-Y009",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Multi-Source Reasoning",
+   "skill_id": "GM-DI-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "If the analyst's note is followed and the budget goes to the campaign that yields more subscriptions, how many more new subscriptions would it produce than the other campaign would have produced with the same budget?",
+   "correct_answer": "C",
+   "explanation": "At $10 each, $4,000 buys 400 social subscriptions; at $25 each, it buys 160 email subscriptions. The difference is 240.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "di_hard: numeric answer recomputed from the tab data"
+   },
+   "options": [
+    "A) 160",
+    "B) 128",
+    "C) 240",
+    "D) 200",
+    "E) 400"
+   ],
+   "stimulus": "Tab 1 (Campaign results): Email: 40,000 emails sent; 6% were opened; 15% of opened emails led to a click; 20% of clicks led to a new subscription. Social: 25,000 ad views; 3.2% of views led to a click; 25% of clicks led to a new subscription.\n\nTab 2 (Costs and revenue): The email campaign cost $1,800 in total. The social campaign cost $0.08 per ad view. Each new subscription brings in $96 of revenue in its first year.\n\nTab 3 (Analyst's note): Next quarter's budget is $4,000, to be spent on one campaign only. Results are expected to scale in proportion to spending, with every rate unchanged.",
+   "tabs": 3,
+   "passage_id": "GM-MSR-H03",
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  }
+ ]
+}

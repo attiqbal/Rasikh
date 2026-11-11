@@ -1,0 +1,65 @@
+{
+  "lesson_id": "LESSON-GRE-QR-02",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "GRE-QR-02",
+  "title": "Successive percent changes",
+  "summary": "Why +20% then -25% is not -5%, and how to find the original value.",
+  "minutes": 8,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Percent changes multiply",
+      "body": "A percent change always applies to the current value, not the starting one. Increase by 20 percent means multiply by 1.20. Decrease by 25 percent means multiply by 0.75.\n\nTwo changes in a row therefore multiply together. You never add the percents."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: up then down",
+      "problem": "A price of $200 rises by 10 percent and then falls by 10 percent. What is the final price?",
+      "steps": [
+        "Raise: 200 x 1.10 = 220.",
+        "The 10 percent drop applies to 220, not 200: 220 x 0.90 = 198.",
+        "The final price is lower than the start because the drop was taken from a larger number."
+      ],
+      "answer": "$198"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "A practice question on percent change."
+    },
+    {
+      "type": "text",
+      "title": "Finding the original value",
+      "body": "When the final value is known, divide by the combined multiplier. If 1.20 x 0.75 = 0.90 gives a final price of 90, the original is 90 / 0.90 = 100."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: work backwards",
+      "problem": "A number is increased by 50 percent and the result is 84. What was the number?",
+      "steps": [
+        "The multiplier for +50 percent is 1.5.",
+        "Original x 1.5 = 84.",
+        "Original = 84 / 1.5 = 56."
+      ],
+      "answer": "56"
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "Turn each percent change into a multiplier.",
+        "Multiply the multipliers; never add the percents.",
+        "To go backwards, divide by the multiplier."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another question on the same skill."
+    }
+  ]
+}

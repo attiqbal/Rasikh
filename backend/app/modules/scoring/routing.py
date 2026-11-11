@@ -9,7 +9,8 @@ stored on the attempt, so a result can always be explained (invariant 3). A medi
 import math
 
 ROUTING_POLICY_VERSION = "routing-v1-fraction"
-CUT_FRACTION = 0.60  # of scored Module 1 questions; Atif has not yet approved a final value
+CUT_FRACTION = 0.60  # of scored Module 1 questions. Approved by Atif 2026-11-11 as the launch
+# value; recalibrate (routing-v2-median) after about 200 real mocks.
 
 
 def cut_for(scored_in_module1: int, fraction: float = CUT_FRACTION) -> int:

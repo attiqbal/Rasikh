@@ -177,7 +177,7 @@ def set4(s: Set) -> None:
           "ŷ = 2.4(10) + 15 = 24 + 15 = 39.",
           ("Substitute the given input.", "Multiply first.", "Then add the intercept."),
           F(24, 10) * 10 + 15 == 39)
-    s.spr(P5, 3, "A fair six-sided die is rolled once. What is the probability that the result is an even number greater than 2?", "1/3", ["1/3", "0.333", "0.3333"],
+    s.spr(P5, 3, "A fair six-sided die is rolled once. What is the probability that the result is an even number greater than 2?", "1/3", ["1/3", ".3333", "0.333"],
           "The qualifying results are 4 and 6, so the probability is 2/6 = 1/3.",
           ("List the outcomes that meet both conditions.", "Count them.", "Divide by the number of equally likely outcomes."),
           F(2, 6) == F(1, 3))

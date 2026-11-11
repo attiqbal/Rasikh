@@ -1,0 +1,12 @@
+/** Display names of exam sections, for every exam the engine runs. */
+export const SECTION_NAMES: Record<string, string> = {
+  reading_writing: "Reading and Writing",
+  math: "Math",
+  verbal_reasoning: "Verbal Reasoning",
+  quantitative_reasoning: "Quantitative Reasoning",
+  data_insights: "Data Insights",
+};
+export const sectionName = (s: string) => SECTION_NAMES[s] ?? s;
+
+/** Sections where the exam gives an on-screen calculator (SAT Math; GMAT Data Insights). */
+export const CALCULATOR_SECTIONS = ["math", "data_insights"];

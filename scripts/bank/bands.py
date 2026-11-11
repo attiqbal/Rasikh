@@ -10,6 +10,19 @@ import json
 from pathlib import Path
 
 REVIEWED = json.loads((Path(__file__).resolve().parent / "reviewed_bands.json").read_text())
+# One band lower where the 2026-11-11 blind solve found a draft easier than tagged
+# (scripts/review/audit_bands.py). Drafts only; difficulty_basis is left as it was.
+_AUDIT = json.loads((Path(__file__).resolve().parent / "audit_bands.json").read_text())
+AUDIT_METHOD, AUDIT = _AUDIT["method"], _AUDIT["bands"]
+
+
+def apply_audit_band(item: dict) -> dict:
+    band = AUDIT.get(item["question_id"])
+    if band is not None and band != item["difficulty_initial"]:
+        item["validation_results"]["difficulty_before_audit"] = item["difficulty_initial"]
+        item["validation_results"]["difficulty_review"] = AUDIT_METHOD
+        item["difficulty_initial"] = band
+    return item
 
 
 def apply_band(item: dict, override: int | None = None) -> dict:
@@ -21,4 +34,4 @@ def apply_band(item: dict, override: int | None = None) -> dict:
         item["validation_results"]["difficulty_author"] = item["difficulty_initial"]
         item["difficulty_initial"] = band
     item["validation_results"]["difficulty_basis"] = "reviewed" if band is not None else "author"
-    return item
+    return apply_audit_band(item)

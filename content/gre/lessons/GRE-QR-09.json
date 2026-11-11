@@ -1,0 +1,86 @@
+{
+  "lesson_id": "LESSON-GRE-QR-09",
+  "version": 1,
+  "status": "draft",
+  "skill_id": "GRE-QR-09",
+  "title": "Quantitative comparison strategy",
+  "summary": "Compare instead of compute: simplify both columns safely, test a full set of cases, and know when the answer must be D.",
+  "minutes": 10,
+  "provenance": "original_ai_assisted",
+  "author": "Claude (AI-assisted draft)",
+  "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "The job is a comparison, not a calculation",
+      "body": "Each question shows Quantity A and Quantity B. Choose A if A is always greater, B if B is always greater, C if they are always equal, and D if the relationship depends on values you are not given.\n\nTwo fast filters before any work. If both quantities are fixed numbers with no variables, D is impossible. If there are variables, ask whether you can find one case where A wins and another where B wins (or they tie). Two different outcomes means D, and you can stop."
+    },
+    {
+      "type": "text",
+      "title": "Simplify both columns safely",
+      "body": "You may add or subtract the same thing from both columns, and multiply or divide both by the same positive number. Do not multiply or divide by anything that could be negative or zero, because that can flip or destroy the comparison.\n\nOften you can rewrite one column to look like the other, as in the next examples."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: a fixed-number comparison",
+      "problem": "Quantity A: 199/201. Quantity B: 201/203.",
+      "steps": [
+        "No variables, so the answer is A, B or C.",
+        "Rewrite each as 1 minus a small piece: 199/201 = 1 - 2/201 and 201/203 = 1 - 2/203.",
+        "2/203 is smaller than 2/201 (same top, bigger bottom), so B subtracts less from 1.",
+        "Quantity B is greater, with no long division."
+      ],
+      "answer": "B"
+    },
+    {
+      "type": "checkpoint",
+      "title": "Try one yourself",
+      "prompt": "A practice question on this skill."
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: test a full set of cases",
+      "problem": "x > 0. Quantity A: x². Quantity B: x.",
+      "steps": [
+        "Try an easy positive integer, x = 2: A = 4, B = 2. A is greater.",
+        "Do not stop. Try a fraction between 0 and 1, x = 1/2: A = 1/4, B = 1/2. B is greater.",
+        "Two different outcomes, so the relationship cannot be determined.",
+        "x = 1 would also give a tie; any two different results are enough."
+      ],
+      "answer": "D"
+    },
+    {
+      "type": "worked_example",
+      "title": "Worked example: reason by sign",
+      "problem": "-3 < y < 0. Quantity A: y³. Quantity B: y².",
+      "steps": [
+        "y is negative, so y³ (an odd power) is negative.",
+        "y² (an even power) is positive, since y is not 0.",
+        "Every allowed value gives a negative A and a positive B.",
+        "No arithmetic was needed: B is always greater."
+      ],
+      "answer": "B"
+    },
+    {
+      "type": "text",
+      "title": "Traps",
+      "body": "Testing only positive integers: always run through a set such as 2, 1/2, 0, -1, -1/2 and a large number when the constraints allow them. Fractions and negatives are where answers change.\n\nAssuming a figure is to scale: two sides that look equal may not be. If the figure could be drawn differently while obeying the given facts, try redrawing it at an extreme.\n\nChoosing C (or A or B) after one test value: one case shows only what can happen, not what always happens. Commit to A, B or C only when you can explain why it holds for every allowed value.\n\nMultiplying both columns by a variable of unknown sign."
+    },
+    {
+      "type": "key_points",
+      "title": "Remember",
+      "items": [
+        "No variables means the answer cannot be D.",
+        "Simplify both columns by the same safe operations; never by an unknown sign.",
+        "Test integers, fractions between 0 and 1, zero, negatives and large values.",
+        "Two different outcomes means D; stop computing.",
+        "For A, B or C, have a reason that covers every allowed value."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "One more",
+      "prompt": "Another quantitative comparison question."
+    }
+  ]
+}

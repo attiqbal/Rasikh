@@ -1,5 +1,6 @@
 "use client";
 
+import { SECTION_NAMES } from "@/lib/sections";
 import { use, useEffect, useState } from "react";
 import { ApiError, get, type Report } from "@/lib/api";
 import { Card, ErrorNote } from "@/components/ui";
@@ -9,7 +10,7 @@ import { Bar } from "@/components/progress";
 import { skillName } from "@/lib/catalogue";
 import { useCurrentStudent } from "@/lib/current-student";
 
-const NAMES: Record<string, string> = { reading_writing: "Reading and Writing", math: "Math" };
+const NAMES = SECTION_NAMES;
 
 export default function ReportPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -52,7 +53,11 @@ export default function ReportPage({ params }: { params: Promise<{ id: string }>
           <ul className="mt-2 flex flex-col gap-1 text-sm">
             {Object.entries(v.modules).map(([n, m]) => (
               <li key={n} className="flex justify-between">
-                <span>Module {n}{m.route ? ` (${m.route} route)` : ""}</span>
+                <span>
+                  {m.unreached !== undefined
+                    ? `Questions not reached: ${m.unreached} (counted as wrong)`
+                    : `Module ${n}${m.route ? ` (${m.route} route)` : ""}`}
+                </span>
                 <span className="tabular-nums">{m.correct}/{m.scored}</span>
               </li>
             ))}
@@ -95,7 +100,7 @@ export default function ReportPage({ params }: { params: Promise<{ id: string }>
       {rows.length === 0 && <p>Nothing to show here.</p>}
       {rows.map((r) => (
         <Card key={`${r.section}-${r.module_no}-${r.position}`} className="flex flex-col gap-2">
-          <p className="text-sm text-muted-foreground">{NAMES[r.section]}, Module {r.module_no}, question {r.position}</p>
+          <p className="text-sm text-muted-foreground">{NAMES[r.section] ?? r.section}{r.number ? "" : `, Module ${r.module_no}`}, question {r.number ?? r.position}</p>
           {r.question.stimulus && (
             <RichText text={r.question.stimulus} math={r.question.section === "math"} className="rounded-sm bg-muted p-3 text-sm" />
           )}
@@ -116,7 +121,7 @@ export default function ReportPage({ params }: { params: Promise<{ id: string }>
       <div className="flex flex-wrap gap-x-5 gap-y-1">
         <a href={area ? `${area}/skills` : "/app/practice"} className="inline-flex min-h-11 items-center font-semibold text-primary underline">Skill map</a>
         <a href={area ? `${area}/mock` : "/app/exam"} className="inline-flex min-h-11 items-center font-semibold text-primary underline">Mock exams</a>
-        <a href={area ?? "/app"} className="inline-flex min-h-11 items-center font-semibold text-primary underline">Today</a>
+        <a href={area ?? "/app"} className="inline-flex min-h-11 items-center font-semibold text-primary underline">Home</a>
       </div>
     </div>
   );

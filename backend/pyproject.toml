@@ -66,3 +66,15 @@ name = "study plans are scheduled by deterministic code, never an AI"
 type = "forbidden"
 source_modules = ["app.modules.study_planner"]
 forbidden_modules = ["app.modules.ai_gateway"]
+
+[[tool.importlinter.contracts]]
+name = "ai_gateway must not import essay marking"
+type = "forbidden"
+source_modules = ["app.modules.ai_gateway"]
+forbidden_modules = ["app.modules.essay_marking"]
+
+[[tool.importlinter.contracts]]
+name = "essay marking stays out of billing and identity"
+type = "forbidden"
+source_modules = ["app.modules.essay_marking"]
+forbidden_modules = ["app.modules.billing", "app.modules.identity"]
