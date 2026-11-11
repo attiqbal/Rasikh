@@ -1,0 +1,108 @@
+{
+ "solvers": [
+  "fable",
+  "haiku",
+  "opus",
+  "sonnet"
+ ],
+ "per_solver_match_all_levels": {
+  "fable": "104/108",
+  "haiku": "108/108",
+  "opus": "105/108",
+  "sonnet": "108/108"
+ },
+ "dropped_sets": [
+  "CFA3-ETH-S8fd6074d",
+  "CFA3-PMK-Safe3d2d4",
+  "CFA3-PMP-S16e649ee",
+  "CFA3-PMP-Sc4247e32",
+  "CFA3-PWP-Sa006137b"
+ ],
+ "held_back": [
+  {
+   "question_id": "CFA3-ETH-S8fd6074d-Q2",
+   "key": "B",
+   "answers": {
+    "fable1": "B",
+    "haiku1": "B",
+    "opus1": "C",
+    "sonnet1": "B"
+   },
+   "flags": {},
+   "missing": false
+  },
+  {
+   "question_id": "CFA3-ETH-S8fd6074d-Q3",
+   "key": "C",
+   "answers": {
+    "fable1": "C",
+    "haiku1": "C",
+    "opus1": "B",
+    "sonnet1": "C"
+   },
+   "flags": {},
+   "missing": false
+  },
+  {
+   "question_id": "CFA3-PMK-Safe3d2d4-Q2",
+   "key": "A",
+   "answers": {
+    "fable1": "B",
+    "haiku1": "A",
+    "opus1": "A",
+    "sonnet1": "A"
+   },
+   "flags": {},
+   "missing": false
+  },
+  {
+   "question_id": "CFA3-PMP-Sc4247e32-Q4",
+   "key": "C",
+   "answers": {
+    "fable1": "C",
+    "haiku1": "C",
+    "opus1": "B",
+    "sonnet1": "C"
+   },
+   "flags": {},
+   "missing": false
+  },
+  {
+   "question_id": "CFA3-PMP-S16e649ee-Q3",
+   "key": "C",
+   "answers": {
+    "fable1": "B",
+    "haiku1": "C",
+    "opus1": "C",
+    "sonnet1": "C"
+   },
+   "flags": {},
+   "missing": false
+  },
+  {
+   "question_id": "CFA3-PMP-S16e649ee-Q4",
+   "key": "B",
+   "answers": {
+    "fable1": "C",
+    "haiku1": "B",
+    "opus1": "B",
+    "sonnet1": "B"
+   },
+   "flags": {},
+   "missing": false
+  },
+  {
+   "question_id": "CFA3-PWP-Sa006137b-Q2",
+   "key": "B",
+   "answers": {
+    "fable1": "C",
+    "haiku1": "B",
+    "opus1": "B",
+    "sonnet1": "B"
+   },
+   "flags": {},
+   "missing": false
+  }
+ ],
+ "note": "Four Claude models solved blind. Sets where any solver disagreed with the key or flagged a defect were removed whole. Same-family bias applies: agreement shows the keys are consistent, not that CFA Institute would grade them the same."
+}

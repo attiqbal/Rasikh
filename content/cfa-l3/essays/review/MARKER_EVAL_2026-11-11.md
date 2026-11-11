@@ -1,3 +1,5 @@
+> SUPERSEDED by `MARKER_EVAL_2026-11-11b.md`: in this run the markers could see case names that revealed how each answer was built, so these scores are too good.
+
 # Essay marker evaluation, 2026-11-11
 
 Four essays (PM, DRM, ETH, AA), 88 gold cases built by construction from known phrasings, including

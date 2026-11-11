@@ -45,7 +45,8 @@ def test_set_is_whole(set_id: str) -> None:
 @pytest.mark.parametrize("item", ITEMS, ids=lambda i: i["question_id"])
 def test_item_is_well_formed(item: dict) -> None:
     assert item["status"] == "draft" and item["version"] == 1
-    assert item["skill_id"] in SKILL_IDS and SKILL_IDS[item["skill_id"]]["section"] == item["section"]
+    assert item["skill_id"] in SKILL_IDS
+    assert SKILL_IDS[item["skill_id"]]["section"] == item["section"]
     assert [o[:2] for o in item["options"]] == ["A)", "B)", "C)"]
     assert len({o[3:].strip() for o in item["options"]}) == 3
     assert item["correct_answer"] in "ABC"
@@ -56,3 +57,9 @@ def test_item_is_well_formed(item: dict) -> None:
 def test_key_letters_are_spread() -> None:
     c = Counter(i["correct_answer"] for i in ITEMS)
     assert min(c.values()) > len(ITEMS) * 0.25
+
+
+def test_sets_removed_after_blind_solves_stay_out() -> None:
+    review = json.loads((ROOT / "content/cfa-l2/review/SOLVES_batch-001.json").read_text())
+    assert len(review["solvers"]) >= 3
+    assert review["dropped_sets"] and not set(review["dropped_sets"]) & set(SETS)

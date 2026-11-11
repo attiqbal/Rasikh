@@ -9,6 +9,7 @@ several files, each file is one independent marker and disagreements follow the 
 """
 
 import json
+import os
 import sys
 from collections.abc import Sequence
 from pathlib import Path
@@ -23,7 +24,10 @@ ESSAYS = Path(__file__).resolve().parents[3] / "content" / "cfa-l3" / "essays" /
 
 
 def load():
-    return json.loads(ESSAYS.read_text(encoding="utf-8"))["essays"]
+    """All essays, or only those named in the ESSAY_IDS environment variable (comma separated)."""
+    essays = json.loads(ESSAYS.read_text(encoding="utf-8"))["essays"]
+    only = os.environ.get("ESSAY_IDS")
+    return [e for e in essays if e["essay_id"] in only.split(",")] if only else essays
 
 
 def rubric_of(e: dict) -> Rubric:
@@ -47,21 +51,37 @@ class Recorded:
     lookup: dict = {}
 
 
-def packet(out: Path) -> None:
+def packet(out: Path, parts: int = 1) -> None:
+    """Cases get opaque ids (c0001...) in shuffled order so a marker cannot read the gold design from
+    names like `omit-a` or `wrong-det`. The id map is written to MAP.json in `out`; keep it away from
+    the markers. Replies are translated back by `evaluate` through CASE_MAP=<path to MAP.json>."""
+    import random
+
     out.mkdir(parents=True, exist_ok=True)
     cases = []
     for e in load():
         r = rubric_of(e)
         concept = [p for p in r.points if p.kind == "concept"]
         for g in e["gold"]:
-            cases.append({"case_id": g["case_id"], "prompt": build_user_prompt(r, concept, g["answer"])})
+            cases.append({"real_id": g["case_id"], "prompt": build_user_prompt(r, concept, g["answer"])})
+    random.Random("marker-packet-v2").shuffle(cases)
+    mapping = {}
+    for n, c in enumerate(cases, start=1):
+        c["case_id"] = f"c{n:04d}"
+        mapping[c["case_id"]] = c.pop("real_id")
     (out / "system.txt").write_text(SYSTEM, encoding="utf-8")
-    (out / "cases.json").write_text(json.dumps(cases, indent=1), encoding="utf-8")
-    print(len(cases), "cases ->", out)
+    (out / "MAP.json").write_text(json.dumps(mapping, indent=1), encoding="utf-8")
+    size = -(-len(cases) // parts)
+    for i in range(parts):
+        (out / f"cases_{i + 1}.json").write_text(json.dumps(cases[i * size:(i + 1) * size], indent=1), encoding="utf-8")
+    print(len(cases), "cases ->", out, f"({parts} files)")
 
 
 def evaluate_files(files: list[str]) -> None:
     replies = [json.loads(Path(f).read_text()) for f in files]
+    if os.environ.get("CASE_MAP"):
+        cmap = json.loads(Path(os.environ["CASE_MAP"]).read_text())
+        replies = [{cmap.get(k, k): v for k, v in r.items()} for r in replies]
     markers = []
     lookup = {}
     for e in load():
@@ -102,6 +122,6 @@ if __name__ == "__main__":
     if sys.argv[1] == "stability":
         stability(sys.argv[2], sys.argv[3])
     elif sys.argv[1] == "packet":
-        packet(Path(sys.argv[2]))
+        packet(Path(sys.argv[2]), int(sys.argv[3]) if len(sys.argv) > 3 else 1)
     else:
         evaluate_files(sys.argv[2:])

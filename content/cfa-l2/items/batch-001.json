@@ -2205,7 +2205,7 @@
    "set_position": 2,
    "set_size": 4,
    "stimulus": "A researcher applies growth accounting to Eskerland. Output grew 3.0% a year, the capital stock 3.9% and labour input 1.8%. Capital's share of output is 40%.",
-   "stem": "How many percentage points of output growth come from capital deepening?",
+   "stem": "How many percentage points of output growth come from the growth in capital input (capital's share times capital growth)?",
    "options": [
     "A) 2.34%",
     "B) 3.90%",
@@ -2325,7 +2325,7 @@
    "set_position": 2,
    "set_size": 4,
    "stimulus": "A researcher applies growth accounting to Maranta. Output grew 4.6% a year, the capital stock 4.2% and labour input 0.8%. Capital's share of output is 40%.",
-   "stem": "How many percentage points of output growth come from capital deepening?",
+   "stem": "How many percentage points of output growth come from the growth in capital input (capital's share times capital growth)?",
    "options": [
     "A) 1.68%",
     "B) 4.20%",
@@ -2445,7 +2445,7 @@
    "set_position": 2,
    "set_size": 4,
    "stimulus": "A researcher applies growth accounting to Veldonia. Output grew 4.8% a year, the capital stock 5.2% and labour input 0.7%. Capital's share of output is 35%.",
-   "stem": "How many percentage points of output growth come from capital deepening?",
+   "stem": "How many percentage points of output growth come from the growth in capital input (capital's share times capital growth)?",
    "options": [
     "A) 3.38%",
     "B) 1.82%",
@@ -2565,7 +2565,7 @@
    "set_position": 2,
    "set_size": 4,
    "stimulus": "A researcher applies growth accounting to Veldonia. Output grew 3.9% a year, the capital stock 4.1% and labour input 1.7%. Capital's share of output is 40%.",
-   "stem": "How many percentage points of output growth come from capital deepening?",
+   "stem": "How many percentage points of output growth come from the growth in capital input (capital's share times capital growth)?",
    "options": [
     "A) 4.10%",
     "B) 1.64%",
@@ -2685,7 +2685,7 @@
    "set_position": 2,
    "set_size": 4,
    "stimulus": "A researcher applies growth accounting to Torrance. Output grew 3.2% a year, the capital stock 3.1% and labour input 0.5%. Capital's share of output is 40%.",
-   "stem": "How many percentage points of output growth come from capital deepening?",
+   "stem": "How many percentage points of output growth come from the growth in capital input (capital's share times capital growth)?",
    "options": [
     "A) 3.10%",
     "B) 1.24%",
@@ -2756,126 +2756,6 @@
    "distractors": {
     "A": "scaled by capital's share",
     "C": "the increase alone"
-   },
-   "generator": "level2_sets.growth_set",
-   "provenance": "Examutor template; numbers drawn at random; keys computed in code",
-   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
-   "author": "examutor-generator"
-  },
-  {
-   "question_id": "CFA2-ECO-Scf7ba7d4-Q1",
-   "version": 1,
-   "status": "draft",
-   "section": "ECO",
-   "domain": "Economics",
-   "skill_id": "CFA2-ECO-02",
-   "difficulty_initial": 4,
-   "answer_type": "multiple_choice",
-   "set_id": "CFA2-ECO-Scf7ba7d4",
-   "set_position": 1,
-   "set_size": 4,
-   "stimulus": "A researcher applies growth accounting to Quillan. Output grew 4.8% a year, the capital stock 4.0% and labour input 1.7%. Capital's share of output is 40%.",
-   "stem": "What is total factor productivity growth (the Solow residual)?",
-   "options": [
-    "A) 2.18%",
-    "B) 1.72%",
-    "C) -0.90%"
-   ],
-   "correct_answer": "A",
-   "explanation": "TFP growth = g(Y) - a g(K) - (1 - a) g(L).",
-   "distractors": {
-    "B": "swapped the shares",
-    "C": "ignored the factor shares"
-   },
-   "generator": "level2_sets.growth_set",
-   "provenance": "Examutor template; numbers drawn at random; keys computed in code",
-   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
-   "author": "examutor-generator"
-  },
-  {
-   "question_id": "CFA2-ECO-Scf7ba7d4-Q2",
-   "version": 1,
-   "status": "draft",
-   "section": "ECO",
-   "domain": "Economics",
-   "skill_id": "CFA2-ECO-02",
-   "difficulty_initial": 4,
-   "answer_type": "multiple_choice",
-   "set_id": "CFA2-ECO-Scf7ba7d4",
-   "set_position": 2,
-   "set_size": 4,
-   "stimulus": "A researcher applies growth accounting to Quillan. Output grew 4.8% a year, the capital stock 4.0% and labour input 1.7%. Capital's share of output is 40%.",
-   "stem": "How many percentage points of output growth come from capital deepening?",
-   "options": [
-    "A) 1.60%",
-    "B) 2.40%",
-    "C) 4.00%"
-   ],
-   "correct_answer": "A",
-   "explanation": "Capital's contribution = a x g(K).",
-   "distractors": {
-    "B": "labour share applied to capital",
-    "C": "unweighted"
-   },
-   "generator": "level2_sets.growth_set",
-   "provenance": "Examutor template; numbers drawn at random; keys computed in code",
-   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
-   "author": "examutor-generator"
-  },
-  {
-   "question_id": "CFA2-ECO-Scf7ba7d4-Q3",
-   "version": 1,
-   "status": "draft",
-   "section": "ECO",
-   "domain": "Economics",
-   "skill_id": "CFA2-ECO-02",
-   "difficulty_initial": 4,
-   "answer_type": "multiple_choice",
-   "set_id": "CFA2-ECO-Scf7ba7d4",
-   "set_position": 3,
-   "set_size": 4,
-   "stimulus": "A researcher applies growth accounting to Quillan. Output grew 4.8% a year, the capital stock 4.0% and labour input 1.7%. Capital's share of output is 40%.",
-   "stem": "What is growth in labour productivity (output per worker)?",
-   "options": [
-    "A) 4.80%",
-    "B) 3.10%",
-    "C) 0.80%"
-   ],
-   "correct_answer": "B",
-   "explanation": "Output per worker grows at about g(Y) - g(L).",
-   "distractors": {
-    "A": "output growth",
-    "C": "output per unit of capital"
-   },
-   "generator": "level2_sets.growth_set",
-   "provenance": "Examutor template; numbers drawn at random; keys computed in code",
-   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
-   "author": "examutor-generator"
-  },
-  {
-   "question_id": "CFA2-ECO-Scf7ba7d4-Q4",
-   "version": 1,
-   "status": "draft",
-   "section": "ECO",
-   "domain": "Economics",
-   "skill_id": "CFA2-ECO-02",
-   "difficulty_initial": 4,
-   "answer_type": "multiple_choice",
-   "set_id": "CFA2-ECO-Scf7ba7d4",
-   "set_position": 4,
-   "set_size": 4,
-   "stimulus": "A researcher applies growth accounting to Quillan. Output grew 4.8% a year, the capital stock 4.0% and labour input 1.7%. Capital's share of output is 40%.",
-   "stem": "If TFP growth rises by 1% point with input growth unchanged, what is output growth?",
-   "options": [
-    "A) 5.80%",
-    "B) 1.00%",
-    "C) 5.20%"
-   ],
-   "correct_answer": "A",
-   "explanation": "Output growth = TFP growth + weighted input growth.",
-   "distractors": {
-    "B": "the increase alone",
-    "C": "scaled by capital's share"
    },
    "generator": "level2_sets.growth_set",
    "provenance": "Examutor template; numbers drawn at random; keys computed in code",
@@ -5156,126 +5036,6 @@
    "distractors": {
     "A": "cash not added back",
     "B": "firm value per share"
-   },
-   "generator": "level2_sets.fcff_set",
-   "provenance": "Examutor template; numbers drawn at random; keys computed in code",
-   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
-   "author": "examutor-generator"
-  },
-  {
-   "question_id": "CFA2-EQ-S44d90275-Q1",
-   "version": 1,
-   "status": "draft",
-   "section": "EQ",
-   "domain": "Equities",
-   "skill_id": "CFA2-EQ-03",
-   "difficulty_initial": 4,
-   "answer_type": "multiple_choice",
-   "set_id": "CFA2-EQ-S44d90275",
-   "set_position": 1,
-   "set_size": 4,
-   "stimulus": "An analyst values Marlow with a free cash flow to the firm (FCFF) model. Forecast FCFF for the next three years is 150, 162.0 and 175.0 (millions). After year 3, FCFF grows at 2.5% a year forever. The WACC is 8.0%. Marlow has debt of 650, cash of 70 and 50 million shares outstanding.",
-   "stem": "What is the terminal value at the end of year 3?",
-   "options": [
-    "A) 3,181.1 million",
-    "B) 3,260.6 million",
-    "C) 2,241.7 million"
-   ],
-   "correct_answer": "B",
-   "explanation": "TV = FCFF3 (1 + g) / (WACC - g).",
-   "distractors": {
-    "A": "no growth in the first terminal cash flow",
-    "C": "growth omitted from the denominator"
-   },
-   "generator": "level2_sets.fcff_set",
-   "provenance": "Examutor template; numbers drawn at random; keys computed in code",
-   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
-   "author": "examutor-generator"
-  },
-  {
-   "question_id": "CFA2-EQ-S44d90275-Q2",
-   "version": 1,
-   "status": "draft",
-   "section": "EQ",
-   "domain": "Equities",
-   "skill_id": "CFA2-EQ-03",
-   "difficulty_initial": 4,
-   "answer_type": "multiple_choice",
-   "set_id": "CFA2-EQ-S44d90275",
-   "set_position": 2,
-   "set_size": 4,
-   "stimulus": "An analyst values Marlow with a free cash flow to the firm (FCFF) model. Forecast FCFF for the next three years is 150, 162.0 and 175.0 (millions). After year 3, FCFF grows at 2.5% a year forever. The WACC is 8.0%. Marlow has debt of 650, cash of 70 and 50 million shares outstanding.",
-   "stem": "What is the value of the firm today?",
-   "options": [
-    "A) 416.7 million",
-    "B) 3,677.3 million",
-    "C) 3,005.1 million"
-   ],
-   "correct_answer": "C",
-   "explanation": "Firm value = PV of forecast FCFF + PV of terminal value.",
-   "distractors": {
-    "A": "terminal value omitted",
-    "B": "terminal value not discounted"
-   },
-   "generator": "level2_sets.fcff_set",
-   "provenance": "Examutor template; numbers drawn at random; keys computed in code",
-   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
-   "author": "examutor-generator"
-  },
-  {
-   "question_id": "CFA2-EQ-S44d90275-Q3",
-   "version": 1,
-   "status": "draft",
-   "section": "EQ",
-   "domain": "Equities",
-   "skill_id": "CFA2-EQ-03",
-   "difficulty_initial": 4,
-   "answer_type": "multiple_choice",
-   "set_id": "CFA2-EQ-S44d90275",
-   "set_position": 3,
-   "set_size": 4,
-   "stimulus": "An analyst values Marlow with a free cash flow to the firm (FCFF) model. Forecast FCFF for the next three years is 150, 162.0 and 175.0 (millions). After year 3, FCFF grows at 2.5% a year forever. The WACC is 8.0%. Marlow has debt of 650, cash of 70 and 50 million shares outstanding.",
-   "stem": "What is the value of equity?",
-   "options": [
-    "A) 2,355.1 million",
-    "B) 2,425.1 million",
-    "C) 3,585.1 million"
-   ],
-   "correct_answer": "B",
-   "explanation": "Equity = firm value - debt + cash.",
-   "distractors": {
-    "A": "cash not added back",
-    "C": "debt added instead of deducted"
-   },
-   "generator": "level2_sets.fcff_set",
-   "provenance": "Examutor template; numbers drawn at random; keys computed in code",
-   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
-   "author": "examutor-generator"
-  },
-  {
-   "question_id": "CFA2-EQ-S44d90275-Q4",
-   "version": 1,
-   "status": "draft",
-   "section": "EQ",
-   "domain": "Equities",
-   "skill_id": "CFA2-EQ-03",
-   "difficulty_initial": 4,
-   "answer_type": "multiple_choice",
-   "set_id": "CFA2-EQ-S44d90275",
-   "set_position": 4,
-   "set_size": 4,
-   "stimulus": "An analyst values Marlow with a free cash flow to the firm (FCFF) model. Forecast FCFF for the next three years is 150, 162.0 and 175.0 (millions). After year 3, FCFF grows at 2.5% a year forever. The WACC is 8.0%. Marlow has debt of 650, cash of 70 and 50 million shares outstanding.",
-   "stem": "What is the value per share?",
-   "options": [
-    "A) $48.50",
-    "B) $60.10",
-    "C) $47.10"
-   ],
-   "correct_answer": "A",
-   "explanation": "Value per share = equity value / shares.",
-   "distractors": {
-    "B": "firm value per share",
-    "C": "cash not added back"
    },
    "generator": "level2_sets.fcff_set",
    "provenance": "Examutor template; numbers drawn at random; keys computed in code",
@@ -8036,126 +7796,6 @@
    "distractors": {
     "A": "signs reversed",
     "C": "strike not discounted"
-   },
-   "generator": "level2_sets.bsm_set",
-   "provenance": "Examutor template; numbers drawn at random; keys computed in code",
-   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
-   "author": "examutor-generator"
-  },
-  {
-   "question_id": "CFA2-DER-S33fdefab-Q1",
-   "version": 1,
-   "status": "draft",
-   "section": "DER",
-   "domain": "Derivatives and Risk Management",
-   "skill_id": "CFA2-DER-02",
-   "difficulty_initial": 4,
-   "answer_type": "multiple_choice",
-   "set_id": "CFA2-DER-S33fdefab",
-   "set_position": 1,
-   "set_size": 4,
-   "stimulus": "An analyst prices a European call and put on a non-dividend-paying stock with the Black-Scholes-Merton model. Spot S = 50, strike X = 50.0, continuously compounded risk-free rate 2%, time to expiry 0.5 years, volatility 20%. Rounded normal probabilities: N(d1) = 0.5562; N(d2) = 0.5. (Use these in the pricing questions.)",
-   "stem": "What is d1?",
-   "options": [
-    "A) 0.21",
-    "B) 0.14",
-    "C) 0.07"
-   ],
-   "correct_answer": "B",
-   "explanation": "d1 = [ln(S/X) + (r + s^2/2)T] / (s sqrt T).",
-   "distractors": {
-    "A": "volatility not halved",
-    "C": "risk-free rate omitted"
-   },
-   "generator": "level2_sets.bsm_set",
-   "provenance": "Examutor template; numbers drawn at random; keys computed in code",
-   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
-   "author": "examutor-generator"
-  },
-  {
-   "question_id": "CFA2-DER-S33fdefab-Q2",
-   "version": 1,
-   "status": "draft",
-   "section": "DER",
-   "domain": "Derivatives and Risk Management",
-   "skill_id": "CFA2-DER-02",
-   "difficulty_initial": 4,
-   "answer_type": "multiple_choice",
-   "set_id": "CFA2-DER-S33fdefab",
-   "set_position": 2,
-   "set_size": 4,
-   "stimulus": "An analyst prices a European call and put on a non-dividend-paying stock with the Black-Scholes-Merton model. Spot S = 50, strike X = 50.0, continuously compounded risk-free rate 2%, time to expiry 0.5 years, volatility 20%. Rounded normal probabilities: N(d1) = 0.5562; N(d2) = 0.5. (Use these in the pricing questions.)",
-   "stem": "What is d2?",
-   "options": [
-    "A) -0.00",
-    "B) 0.28",
-    "C) 0.12"
-   ],
-   "correct_answer": "A",
-   "explanation": "d2 = d1 - s sqrt T.",
-   "distractors": {
-    "B": "added instead of subtracted",
-    "C": "subtracted variance"
-   },
-   "generator": "level2_sets.bsm_set",
-   "provenance": "Examutor template; numbers drawn at random; keys computed in code",
-   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
-   "author": "examutor-generator"
-  },
-  {
-   "question_id": "CFA2-DER-S33fdefab-Q3",
-   "version": 1,
-   "status": "draft",
-   "section": "DER",
-   "domain": "Derivatives and Risk Management",
-   "skill_id": "CFA2-DER-02",
-   "difficulty_initial": 4,
-   "answer_type": "multiple_choice",
-   "set_id": "CFA2-DER-S33fdefab",
-   "set_position": 3,
-   "set_size": 4,
-   "stimulus": "An analyst prices a European call and put on a non-dividend-paying stock with the Black-Scholes-Merton model. Spot S = 50, strike X = 50.0, continuously compounded risk-free rate 2%, time to expiry 0.5 years, volatility 20%. Rounded normal probabilities: N(d1) = 0.5562; N(d2) = 0.5. (Use these in the pricing questions.)",
-   "stem": "What is the call value, using the rounded N(d1) and N(d2)?",
-   "options": [
-    "A) -$2.53",
-    "B) $2.81",
-    "C) $3.06"
-   ],
-   "correct_answer": "C",
-   "explanation": "c = S N(d1) - X e^(-rT) N(d2).",
-   "distractors": {
-    "A": "N(d1) and N(d2) swapped",
-    "B": "strike not discounted"
-   },
-   "generator": "level2_sets.bsm_set",
-   "provenance": "Examutor template; numbers drawn at random; keys computed in code",
-   "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
-   "author": "examutor-generator"
-  },
-  {
-   "question_id": "CFA2-DER-S33fdefab-Q4",
-   "version": 1,
-   "status": "draft",
-   "section": "DER",
-   "domain": "Derivatives and Risk Management",
-   "skill_id": "CFA2-DER-02",
-   "difficulty_initial": 4,
-   "answer_type": "multiple_choice",
-   "set_id": "CFA2-DER-S33fdefab",
-   "set_position": 4,
-   "set_size": 4,
-   "stimulus": "An analyst prices a European call and put on a non-dividend-paying stock with the Black-Scholes-Merton model. Spot S = 50, strike X = 50.0, continuously compounded risk-free rate 2%, time to expiry 0.5 years, volatility 20%. Rounded normal probabilities: N(d1) = 0.5562; N(d2) = 0.5. (Use these in the pricing questions.)",
-   "stem": "What is the value of the put with the same strike and expiry (use the call value above)?",
-   "options": [
-    "A) $3.06",
-    "B) $2.56",
-    "C) $3.56"
-   ],
-   "correct_answer": "B",
-   "explanation": "Put-call parity: p = c - S + X e^(-rT).",
-   "distractors": {
-    "A": "strike not discounted",
-    "C": "signs reversed"
    },
    "generator": "level2_sets.bsm_set",
    "provenance": "Examutor template; numbers drawn at random; keys computed in code",

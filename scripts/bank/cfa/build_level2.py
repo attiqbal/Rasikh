@@ -25,6 +25,14 @@ SKILLS = {s["name"]: s for s in json.loads(
 LETTERS = "ABC"
 
 
+REVIEW = ROOT / "content" / "cfa-l2" / "review" / "SOLVES_batch-001.json"
+
+
+def dropped_sets() -> set[str]:
+    """Sets taken out after the blind solves (a solver disagreed or flagged a defect)."""
+    return set(json.loads(REVIEW.read_text()).get("dropped_sets", [])) if REVIEW.exists() else set()
+
+
 def fmt(kind: str, x: float) -> str:
     sign = "+" if x > 0 and kind.endswith("signed") else ""
     neg = "-" if x < 0 else ""
@@ -123,6 +131,8 @@ def main() -> None:
             seen.add(group[0]["stimulus"])
             items += group
             made += 1
+    drop = dropped_sets()
+    items = [i for i in items if i["set_id"] not in drop]
     text = json.dumps({"exam": "cfa-l2", "batch": 1, "items": items}, indent=1, ensure_ascii=False) + "\n"
     if args.check:
         assert OUT.read_text() == text, "batch-001.json is out of date: rerun build_level2.py"

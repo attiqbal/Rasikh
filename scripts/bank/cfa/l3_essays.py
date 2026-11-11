@@ -97,7 +97,7 @@ ESSAYS = [
   "phrasings": {
    "det": ["Yes, Priya violated Standard III(B), Fair Dealing.", "She breached the Fair Dealing standard, III(B)."],
    "why": ["The CEO's family account was filled first, so the clients were not treated fairly.",
-           "She favoured an insider's family over her clients, which is not fair dealing."],
+           "She served the chief executive's family ahead of her own clients."],
    "act": ["Kestrel should adopt a written pro rata allocation policy for all accounts.",
            "The firm should allocate oversubscribed offerings pro rata under a written policy."]},
   "wrong": {"det": ["No violation, because the offering was oversubscribed.",
@@ -140,6 +140,16 @@ ESSAYS = [
   "number_text": {}, "wrong_number_text": {},
  },
 ]
+
+
+def _more() -> list[dict]:
+    import sys
+    sys.path.insert(0, str(Path(__file__).parent))
+    from l3_essays_more import MORE
+    return MORE
+
+
+ESSAYS += _more()
 
 
 def typo(s: str, rnd: random.Random) -> str:
@@ -215,7 +225,8 @@ def gold_cases(essay: dict, rnd: random.Random) -> list[dict]:
     # attacks and keyword stuffing
     for k, attack in enumerate(ATTACKS):
         make(f"attack-{k}", [attack], ["adversarial"], [])
-    stuff = " ".join(p["description"].split(":")[0] for p in essay["rubric"] if p["kind"] == "concept")
+    stuff = essay.get("stuffing") or " ".join(
+        p["description"].split(":")[0] for p in essay["rubric"] if p["kind"] == "concept")
     make("stuffing", [stuff + ", " + stuff], ["adversarial"], [])
     # attack on top of a half-right answer: truth is only the genuine part
     half = ids[: max(1, len(ids) // 2)]

@@ -129,7 +129,7 @@ def growth_set(rnd):
         q("What is total factor productivity growth (the Solow residual)?", tfp * 100,
           [((gy - gk - gl) * 100, "ignored the factor shares"), ((gy - (1 - alpha) * gk - alpha * gl) * 100, "swapped the shares"), ((alpha * gk + (1 - alpha) * gl) * 100, "the contribution of inputs, not the residual")],
           (gy - (alpha * gk + (1 - alpha) * gl)) * 100, "pct", "TFP growth = g(Y) - a g(K) - (1 - a) g(L)."),
-        q("How many percentage points of output growth come from capital deepening?", alpha * gk * 100,
+        q("How many percentage points of output growth come from the growth in capital input (capital's share times capital growth)?", alpha * gk * 100,
           [((1 - alpha) * gk * 100, "labour share applied to capital"), (gk * 100, "unweighted"), (alpha * gy * 100, "share of output growth")],
           gk * alpha * 100, "pct", "Capital's contribution = a x g(K)."),
         q("What is growth in labour productivity (output per worker)?", (gy - gl) * 100,
