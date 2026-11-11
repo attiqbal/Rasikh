@@ -73,7 +73,7 @@ def build_item(family, rnd: random.Random, serial: int):
             "section": skill["section"], "domain": skill["domain"], "skill_id": skill["skill_id"],
             "difficulty_initial": 3, "answer_type": "multiple_choice",
             "stem": spec["stem"],
-            "options": [{"letter": LETTERS[i], "text": t} for i, (t, _) in enumerate(options)],
+            "options": [f"{LETTERS[i]}) {t}" for i, (t, _) in enumerate(options)],
             "correct_answer": letter,
             "explanation": spec["explanation"],
             "distractors": {LETTERS[i]: m for i, (_, m) in enumerate(options) if m != "correct"},

@@ -35,8 +35,8 @@ def test_item_is_well_formed(item: dict) -> None:
     assert item["status"] == "draft" and item["version"] == 1
     assert item["skill_id"] in SKILLS and SKILLS[item["skill_id"]]["section"] == item["section"]
     opts = item["options"]
-    assert [o["letter"] for o in opts] == ["A", "B", "C"]  # CFA Level I has three options
-    texts = [o["text"] for o in opts]
+    assert [o[:2] for o in opts] == ["A)", "B)", "C)"]  # CFA Level I has three options
+    texts = [o[3:] for o in opts]
     assert len(set(texts)) == 3
     assert item["correct_answer"] in {"A", "B", "C"}
     assert set(item["distractors"]) == {"A", "B", "C"} - {item["correct_answer"]}
@@ -65,5 +65,5 @@ def test_put_call_items_respect_no_arbitrage_bounds() -> None:
     """Found by a blind solve: some early items implied a negative put price."""
     for it in ITEMS:
         if it["generator"].endswith("put_call_parity"):
-            correct = next(o for o in it["options"] if o["letter"] == it["correct_answer"])
-            assert _money(correct["text"]) >= 0.5, it["question_id"]
+            correct = next(o for o in it["options"] if o[0] == it["correct_answer"])
+            assert _money(correct[3:]) >= 0.5, it["question_id"]

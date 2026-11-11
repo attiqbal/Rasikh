@@ -103,6 +103,9 @@ class ExamService:
         """(sections in order, the section after which there is a break, if any)."""
         code = attempt if isinstance(attempt, str) else attempt.exam_code
         spec = forms.structure(code)
+        if forms.is_linear(spec):  # CFA: timed sessions; the optional break is not timed yet
+            sections = forms.session_sections(spec)
+            return sections, (sections[0] if spec.get("break_minutes") else None)
         sections = [s["section"] for s in spec["sections"] if forms._modules_of(s)]
         return sections, (sections[0] if spec.get("break_minutes") else None)
 
@@ -236,7 +239,7 @@ class ExamService:
         if reason in ("interrupted", "abandoned"):
             return  # never marked, routed or scored
         raw, scored = self._mark(module)
-        if module.module_no == 1:
+        if module.module_no == 1 and not forms.is_linear(forms.structure(attempt.exam_code)):
             cut = self.db.scalar(select(FormRouting.cut_raw).where(
                 FormRouting.form_id == attempt.form_id, FormRouting.section == module.section,
                 FormRouting.routing_policy_version == self._policy(attempt, module.section)))

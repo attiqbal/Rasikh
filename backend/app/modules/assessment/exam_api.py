@@ -38,7 +38,7 @@ class NewExam(BaseModel):
 
 class ModuleRef(BaseModel):
     section: str = Field(
-        pattern="^(reading_writing|math|verbal_reasoning|quantitative_reasoning|data_insights)$")
+        pattern="^(reading_writing|math|verbal_reasoning|quantitative_reasoning|data_insights|session_1|session_2)$")
     module_no: int = Field(ge=1, le=2)
 
 
