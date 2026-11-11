@@ -8143,61 +8143,6 @@
    "difficulty_initial": 6,
    "answer_type": "graphics_interpretation",
    "stem": "The line graph shows the number of subscribers to a newsletter at the start of each year from 2020 to 2023.\n\nThe greatest percent increase from one year to the next was from (i)______. Over the whole period, the number of subscribers grew by (ii)______.",
-   "correct_answer": "A|A",
-   "explanation": "Year-to-year changes: 2020 to 2021: 4.9%, 2021 to 2022: -10.1%, 2022 to 2023: -10.0%. Overall -15.1%.",
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
-   "author": "Claude (AI-assisted, machine-verified)",
-   "tier": "drill",
-   "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
-   "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
-    "difficulty_basis": "author",
-    "check": "GM-DI-03:gi_growth (drop-downs computed from the plotted data)"
-   },
-   "clone_group": "GM-DI-03:gi_growth",
-   "blanks": [
-    {
-     "label": "i",
-     "options": [
-      "2020 to 2021",
-      "2021 to 2022",
-      "2022 to 2023"
-     ],
-     "correct": "2020 to 2021",
-     "correct_letter": "A"
-    },
-    {
-     "label": "ii",
-     "options": [
-      "less than 10%",
-      "between 10% and 30%",
-      "between 30% and 50%",
-      "more than 50%"
-     ],
-     "correct": "less than 10%",
-     "correct_letter": "A"
-    }
-   ],
-   "figure": {
-    "asset": "inline-svg",
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 300\" role=\"img\" font-family=\"sans-serif\" font-size=\"12\"><text x=\"240\" y=\"20\" text-anchor=\"middle\" font-size=\"14\">Subscribers</text><line x1=\"56\" y1=\"260.0\" x2=\"450\" y2=\"260.0\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"264.0\" text-anchor=\"end\">0</text><line x1=\"56\" y1=\"222.7\" x2=\"450\" y2=\"222.7\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"226.7\" text-anchor=\"end\">100</text><line x1=\"56\" y1=\"185.3\" x2=\"450\" y2=\"185.3\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"189.3\" text-anchor=\"end\">200</text><line x1=\"56\" y1=\"148.0\" x2=\"450\" y2=\"148.0\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"152.0\" text-anchor=\"end\">300</text><line x1=\"56\" y1=\"110.7\" x2=\"450\" y2=\"110.7\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"114.7\" text-anchor=\"end\">400</text><line x1=\"56\" y1=\"73.3\" x2=\"450\" y2=\"73.3\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"77.3\" text-anchor=\"end\">500</text><line x1=\"56\" y1=\"36.0\" x2=\"450\" y2=\"36.0\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"40.0\" text-anchor=\"end\">600</text><circle cx=\"56.0\" cy=\"62.1\" r=\"3\" fill=\"#a5544a\"/><text x=\"56.0\" y=\"276\" text-anchor=\"middle\">2020</text><circle cx=\"187.3\" cy=\"52.4\" r=\"3\" fill=\"#a5544a\"/><text x=\"187.3\" y=\"276\" text-anchor=\"middle\">2021</text><circle cx=\"318.7\" cy=\"73.3\" r=\"3\" fill=\"#a5544a\"/><text x=\"318.7\" y=\"276\" text-anchor=\"middle\">2022</text><circle cx=\"450.0\" cy=\"92.0\" r=\"3\" fill=\"#a5544a\"/><text x=\"450.0\" y=\"276\" text-anchor=\"middle\">2023</text><polyline points=\"56.0,62.1 187.3,52.4 318.7,73.3 450.0,92.0\" fill=\"none\" stroke=\"#a5544a\" stroke-width=\"2\"/><text x=\"14\" y=\"148\" transform=\"rotate(-90 14 148)\" text-anchor=\"middle\">Subscribers</text></svg>",
-    "alt_text": "Line graph of subscribers: 2020 530, 2021 556, 2022 500, 2023 450."
-   },
-   "estimated_time_seconds": 150,
-   "calculator_allowed": true
-  },
-  {
-   "question_id": "GM-DI-03-D022",
-   "version": 1,
-   "status": "draft",
-   "section": "data_insights",
-   "domain": "Graphics Interpretation",
-   "skill_id": "GM-DI-03",
-   "difficulty_initial": 6,
-   "answer_type": "graphics_interpretation",
-   "stem": "The line graph shows the number of subscribers to a newsletter at the start of each year from 2020 to 2023.\n\nThe greatest percent increase from one year to the next was from (i)______. Over the whole period, the number of subscribers grew by (ii)______.",
    "correct_answer": "C|C",
    "explanation": "Year-to-year changes: 2020 to 2021: 20.0%, 2021 to 2022: -10.2%, 2022 to 2023: 24.9%. Overall 34.6%.",
    "provenance": "original_ai_assisted",
@@ -8244,7 +8189,7 @@
    "calculator_allowed": true
   },
   {
-   "question_id": "GM-DI-03-D023",
+   "question_id": "GM-DI-03-D022",
    "version": 1,
    "status": "draft",
    "section": "data_insights",
@@ -8299,7 +8244,7 @@
    "calculator_allowed": true
   },
   {
-   "question_id": "GM-DI-03-D024",
+   "question_id": "GM-DI-03-D023",
    "version": 1,
    "status": "draft",
    "section": "data_insights",
@@ -8354,7 +8299,7 @@
    "calculator_allowed": true
   },
   {
-   "question_id": "GM-DI-03-D025",
+   "question_id": "GM-DI-03-D024",
    "version": 1,
    "status": "draft",
    "section": "data_insights",
@@ -8409,6 +8354,61 @@
    "calculator_allowed": true
   },
   {
+   "question_id": "GM-DI-03-D025",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Graphics Interpretation",
+   "skill_id": "GM-DI-03",
+   "difficulty_initial": 6,
+   "answer_type": "graphics_interpretation",
+   "stem": "The line graph shows the number of subscribers to a newsletter at the start of each year from 2020 to 2023.\n\nThe greatest percent increase from one year to the next was from (i)______. Over the whole period, the number of subscribers grew by (ii)______.",
+   "correct_answer": "A|B",
+   "explanation": "Year-to-year changes: 2020 to 2021: 20.0%, 2021 to 2022: -10.2%, 2022 to 2023: 10.0%. Overall 18.5%.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GM-DI-03:gi_growth (drop-downs computed from the plotted data)"
+   },
+   "clone_group": "GM-DI-03:gi_growth",
+   "blanks": [
+    {
+     "label": "i",
+     "options": [
+      "2020 to 2021",
+      "2021 to 2022",
+      "2022 to 2023"
+     ],
+     "correct": "2020 to 2021",
+     "correct_letter": "A"
+    },
+    {
+     "label": "ii",
+     "options": [
+      "less than 10%",
+      "between 10% and 30%",
+      "between 30% and 50%",
+      "more than 50%"
+     ],
+     "correct": "between 10% and 30%",
+     "correct_letter": "B"
+    }
+   ],
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 300\" role=\"img\" font-family=\"sans-serif\" font-size=\"12\"><text x=\"240\" y=\"20\" text-anchor=\"middle\" font-size=\"14\">Subscribers</text><line x1=\"56\" y1=\"260.0\" x2=\"450\" y2=\"260.0\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"264.0\" text-anchor=\"end\">0</text><line x1=\"56\" y1=\"215.2\" x2=\"450\" y2=\"215.2\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"219.2\" text-anchor=\"end\">100</text><line x1=\"56\" y1=\"170.4\" x2=\"450\" y2=\"170.4\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"174.4\" text-anchor=\"end\">200</text><line x1=\"56\" y1=\"125.6\" x2=\"450\" y2=\"125.6\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"129.6\" text-anchor=\"end\">300</text><line x1=\"56\" y1=\"80.8\" x2=\"450\" y2=\"80.8\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"84.8\" text-anchor=\"end\">400</text><line x1=\"56\" y1=\"36.0\" x2=\"450\" y2=\"36.0\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"40.0\" text-anchor=\"end\">500</text><circle cx=\"56.0\" cy=\"76.3\" r=\"3\" fill=\"#a5544a\"/><text x=\"56.0\" y=\"276\" text-anchor=\"middle\">2020</text><circle cx=\"187.3\" cy=\"39.6\" r=\"3\" fill=\"#a5544a\"/><text x=\"187.3\" y=\"276\" text-anchor=\"middle\">2021</text><circle cx=\"318.7\" cy=\"62.0\" r=\"3\" fill=\"#a5544a\"/><text x=\"318.7\" y=\"276\" text-anchor=\"middle\">2022</text><circle cx=\"450.0\" cy=\"42.3\" r=\"3\" fill=\"#a5544a\"/><text x=\"450.0\" y=\"276\" text-anchor=\"middle\">2023</text><polyline points=\"56.0,76.3 187.3,39.6 318.7,62.0 450.0,42.3\" fill=\"none\" stroke=\"#a5544a\" stroke-width=\"2\"/><text x=\"14\" y=\"148\" transform=\"rotate(-90 14 148)\" text-anchor=\"middle\">Subscribers</text></svg>",
+    "alt_text": "Line graph of subscribers: 2020 410, 2021 492, 2022 442, 2023 486."
+   },
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  {
    "question_id": "GM-DI-04-D001",
    "version": 1,
    "status": "draft",
@@ -8417,9 +8417,9 @@
    "skill_id": "GM-DI-04",
    "difficulty_initial": 4,
    "answer_type": "two_part_analysis",
-   "stem": "Select a value for x and a value for y that together satisfy both 6x + 1y = 30 and 3x - 3y = -6. Make only one selection in each column.",
-   "correct_answer": "B|D",
-   "explanation": "Solving the two equations gives x = 4 and y = 6.",
+   "stem": "Select a value for x and a value for y that together satisfy both 6x + 6y = 54 and 5x - 4y = 0. Make only one selection in each column.",
+   "correct_answer": "B|C",
+   "explanation": "Solving the two equations gives x = 4 and y = 5.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -8437,11 +8437,11 @@
     "y"
    ],
    "options": [
-    "A) 2",
+    "A) 1",
     "B) 4",
     "C) 5",
-    "D) 6",
-    "E) 8",
+    "D) 7",
+    "E) 9",
     "F) 10"
    ],
    "estimated_time_seconds": 120,
@@ -8456,9 +8456,9 @@
    "skill_id": "GM-DI-04",
    "difficulty_initial": 4,
    "answer_type": "two_part_analysis",
-   "stem": "Select a value for x and a value for y that together satisfy both 5x + 1y = 65 and 3x - 6y = -27. Make only one selection in each column.",
-   "correct_answer": "C|B",
-   "explanation": "Solving the two equations gives x = 11 and y = 10.",
+   "stem": "Select a value for x and a value for y that together satisfy both 6x + 4y = 82 and x - 3y = -1. Make only one selection in each column.",
+   "correct_answer": "D|A",
+   "explanation": "Solving the two equations gives x = 11 and y = 4.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -8476,12 +8476,12 @@
     "y"
    ],
    "options": [
-    "A) 1",
-    "B) 10",
-    "C) 11",
-    "D) 12",
-    "E) 21",
-    "F) 22"
+    "A) 4",
+    "B) 6",
+    "C) 7",
+    "D) 11",
+    "E) 12",
+    "F) 15"
    ],
    "estimated_time_seconds": 120,
    "calculator_allowed": true
@@ -8495,9 +8495,9 @@
    "skill_id": "GM-DI-04",
    "difficulty_initial": 4,
    "answer_type": "two_part_analysis",
-   "stem": "Select a value for x and a value for y that together satisfy both 4x + 2y = 32 and 3x - 6y = 9. Make only one selection in each column.",
-   "correct_answer": "D|A",
-   "explanation": "Solving the two equations gives x = 7 and y = 2.",
+   "stem": "Select a value for x and a value for y that together satisfy both 2x + 3y = 48 and 3x - 5y = -23. Make only one selection in each column.",
+   "correct_answer": "B|C",
+   "explanation": "Solving the two equations gives x = 9 and y = 10.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -8515,12 +8515,12 @@
     "y"
    ],
    "options": [
-    "A) 2",
-    "B) 4",
-    "C) 5",
-    "D) 7",
-    "E) 8",
-    "F) 9"
+    "A) 1",
+    "B) 9",
+    "C) 10",
+    "D) 12",
+    "E) 19",
+    "F) 20"
    ],
    "estimated_time_seconds": 120,
    "calculator_allowed": true
@@ -8534,9 +8534,9 @@
    "skill_id": "GM-DI-04",
    "difficulty_initial": 4,
    "answer_type": "two_part_analysis",
-   "stem": "Select a value for x and a value for y that together satisfy both 3x + 6y = 48 and 2x - 2y = 2. Make only one selection in each column.",
-   "correct_answer": "C|B",
-   "explanation": "Solving the two equations gives x = 6 and y = 5.",
+   "stem": "Select a value for x and a value for y that together satisfy both 6x + 3y = 75 and 6x - 4y = 40. Make only one selection in each column.",
+   "correct_answer": "C|A",
+   "explanation": "Solving the two equations gives x = 10 and y = 5.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -8554,12 +8554,12 @@
     "y"
    ],
    "options": [
-    "A) 1",
-    "B) 5",
-    "C) 6",
-    "D) 7",
-    "E) 11",
-    "F) 12"
+    "A) 5",
+    "B) 7",
+    "C) 10",
+    "D) 11",
+    "E) 15",
+    "F) 16"
    ],
    "estimated_time_seconds": 120,
    "calculator_allowed": true
@@ -8573,9 +8573,9 @@
    "skill_id": "GM-DI-04",
    "difficulty_initial": 4,
    "answer_type": "two_part_analysis",
-   "stem": "Select a value for x and a value for y that together satisfy both 5x + 5y = 90 and 5x - 6y = -42. Make only one selection in each column.",
-   "correct_answer": "A|C",
-   "explanation": "Solving the two equations gives x = 6 and y = 12.",
+   "stem": "Select a value for x and a value for y that together satisfy both 3x + 6y = 81 and 3x - 4y = -39. Make only one selection in each column.",
+   "correct_answer": "A|D",
+   "explanation": "Solving the two equations gives x = 3 and y = 12.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -8593,95 +8593,18 @@
     "y"
    ],
    "options": [
-    "A) 6",
-    "B) 7",
-    "C) 12",
-    "D) 14",
-    "E) 18",
-    "F) 19"
+    "A) 3",
+    "B) 4",
+    "C) 9",
+    "D) 12",
+    "E) 14",
+    "F) 15"
    ],
    "estimated_time_seconds": 120,
    "calculator_allowed": true
   },
   {
    "question_id": "GM-DI-04-D006",
-   "version": 1,
-   "status": "draft",
-   "section": "data_insights",
-   "domain": "Two-Part Analysis",
-   "skill_id": "GM-DI-04",
-   "difficulty_initial": 5,
-   "answer_type": "two_part_analysis",
-   "stem": "A chemist mixes a 20% acid solution with a 60% acid solution to make 40 liters of a 35% acid solution. Select the number of liters of the 20% solution and the number of liters of the 60% solution she uses.",
-   "correct_answer": "D|B",
-   "explanation": "x + y = 40 and 20x + 60y = 1400, so x = 25 and y = 15.",
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
-   "author": "Claude (AI-assisted, machine-verified)",
-   "tier": "drill",
-   "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
-   "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
-    "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_mixture (tried every pair of options)"
-   },
-   "clone_group": "GM-DI-04:tp_mixture",
-   "columns": [
-    "20% solution",
-    "60% solution"
-   ],
-   "options": [
-    "A) 10",
-    "B) 15",
-    "C) 20",
-    "D) 25",
-    "E) 30"
-   ],
-   "estimated_time_seconds": 135,
-   "calculator_allowed": true
-  },
-  {
-   "question_id": "GM-DI-04-D007",
-   "version": 1,
-   "status": "draft",
-   "section": "data_insights",
-   "domain": "Two-Part Analysis",
-   "skill_id": "GM-DI-04",
-   "difficulty_initial": 5,
-   "answer_type": "two_part_analysis",
-   "stem": "A chemist mixes a 25% acid solution with a 50% acid solution to make 30 liters of a 45% acid solution. Select the number of liters of the 25% solution and the number of liters of the 50% solution she uses.",
-   "correct_answer": "B|F",
-   "explanation": "x + y = 30 and 25x + 50y = 1350, so x = 6 and y = 24.",
-   "provenance": "original_ai_assisted",
-   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
-   "author": "Claude (AI-assisted, machine-verified)",
-   "tier": "drill",
-   "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
-   "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
-    "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_mixture (tried every pair of options)"
-   },
-   "clone_group": "GM-DI-04:tp_mixture",
-   "columns": [
-    "25% solution",
-    "50% solution"
-   ],
-   "options": [
-    "A) 1",
-    "B) 6",
-    "C) 11",
-    "D) 15",
-    "E) 19",
-    "F) 24"
-   ],
-   "estimated_time_seconds": 135,
-   "calculator_allowed": true
-  },
-  {
-   "question_id": "GM-DI-04-D008",
    "version": 1,
    "status": "draft",
    "section": "data_insights",
@@ -8720,7 +8643,7 @@
    "calculator_allowed": true
   },
   {
-   "question_id": "GM-DI-04-D009",
+   "question_id": "GM-DI-04-D007",
    "version": 1,
    "status": "draft",
    "section": "data_insights",
@@ -8759,7 +8682,7 @@
    "calculator_allowed": true
   },
   {
-   "question_id": "GM-DI-04-D010",
+   "question_id": "GM-DI-04-D008",
    "version": 1,
    "status": "draft",
    "section": "data_insights",
@@ -8798,6 +8721,83 @@
    "calculator_allowed": true
   },
   {
+   "question_id": "GM-DI-04-D009",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Two-Part Analysis",
+   "skill_id": "GM-DI-04",
+   "difficulty_initial": 5,
+   "answer_type": "two_part_analysis",
+   "stem": "A chemist mixes a 25% acid solution with a 40% acid solution to make 60 liters of a 35% acid solution. Select the number of liters of the 25% solution and the number of liters of the 40% solution she uses.",
+   "correct_answer": "B|F",
+   "explanation": "x + y = 60 and 25x + 40y = 2100, so x = 20 and y = 40.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GM-DI-04:tp_mixture (tried every pair of options)"
+   },
+   "clone_group": "GM-DI-04:tp_mixture",
+   "columns": [
+    "25% solution",
+    "40% solution"
+   ],
+   "options": [
+    "A) 15",
+    "B) 20",
+    "C) 25",
+    "D) 30",
+    "E) 35",
+    "F) 40"
+   ],
+   "estimated_time_seconds": 135,
+   "calculator_allowed": true
+  },
+  {
+   "question_id": "GM-DI-04-D010",
+   "version": 1,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Two-Part Analysis",
+   "skill_id": "GM-DI-04",
+   "difficulty_initial": 5,
+   "answer_type": "two_part_analysis",
+   "stem": "A chemist mixes a 10% acid solution with a 60% acid solution to make 30 liters of a 35% acid solution. Select the number of liters of the 10% solution and the number of liters of the 60% solution she uses.",
+   "correct_answer": "C|C",
+   "explanation": "x + y = 30 and 10x + 60y = 1050, so x = 15 and y = 15.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "difficulty_basis": "author",
+    "check": "GM-DI-04:tp_mixture (tried every pair of options)"
+   },
+   "clone_group": "GM-DI-04:tp_mixture",
+   "columns": [
+    "10% solution",
+    "60% solution"
+   ],
+   "options": [
+    "A) 9",
+    "B) 10",
+    "C) 15",
+    "D) 20",
+    "E) 25"
+   ],
+   "estimated_time_seconds": 135,
+   "calculator_allowed": true
+  },
+  {
    "question_id": "GM-DI-04-D011",
    "version": 1,
    "status": "draft",
@@ -8806,9 +8806,9 @@
    "skill_id": "GM-DI-04",
    "difficulty_initial": 4,
    "answer_type": "two_part_analysis",
-   "stem": "For two positive numbers x and y, x is 20% of y and y - x = 152. Select the value of x and the value of y.",
+   "stem": "For two positive numbers x and y, x is 40% of y and y - x = 114. Select the value of x and the value of y.",
    "correct_answer": "A|E",
-   "explanation": "x = 0.2y, so y - 0.2y = 152, giving y = 190 and x = 38.",
+   "explanation": "x = 0.4y, so y - 0.4y = 114, giving y = 190 and x = 76.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -8826,10 +8826,10 @@
     "y"
    ],
    "options": [
-    "A) 38",
-    "B) 43",
+    "A) 76",
+    "B) 81",
     "C) 95",
-    "D) 152",
+    "D) 114",
     "E) 190",
     "F) 195"
    ],
@@ -8845,9 +8845,9 @@
    "skill_id": "GM-DI-04",
    "difficulty_initial": 4,
    "answer_type": "two_part_analysis",
-   "stem": "For two positive numbers x and y, x is 60% of y and y - x = 70. Select the value of x and the value of y.",
-   "correct_answer": "C|E",
-   "explanation": "x = 0.6y, so y - 0.6y = 70, giving y = 175 and x = 105.",
+   "stem": "For two positive numbers x and y, x is 50% of y and y - x = 70. Select the value of x and the value of y.",
+   "correct_answer": "A|C",
+   "explanation": "x = 0.5y, so y - 0.5y = 70, giving y = 140 and x = 70.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -8866,11 +8866,10 @@
    ],
    "options": [
     "A) 70",
-    "B) 175/2",
-    "C) 105",
-    "D) 110",
-    "E) 175",
-    "F) 180"
+    "B) 75",
+    "C) 140",
+    "D) 145",
+    "E) 150"
    ],
    "estimated_time_seconds": 120,
    "calculator_allowed": true
@@ -8884,9 +8883,9 @@
    "skill_id": "GM-DI-04",
    "difficulty_initial": 4,
    "answer_type": "two_part_analysis",
-   "stem": "For two positive numbers x and y, x is 60% of y and y - x = 46. Select the value of x and the value of y.",
-   "correct_answer": "C|E",
-   "explanation": "x = 0.6y, so y - 0.6y = 46, giving y = 115 and x = 69.",
+   "stem": "For two positive numbers x and y, x is 20% of y and y - x = 56. Select the value of x and the value of y.",
+   "correct_answer": "A|E",
+   "explanation": "x = 0.2y, so y - 0.2y = 56, giving y = 70 and x = 14.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -8904,12 +8903,12 @@
     "y"
    ],
    "options": [
-    "A) 46",
-    "B) 115/2",
-    "C) 69",
-    "D) 74",
-    "E) 115",
-    "F) 120"
+    "A) 14",
+    "B) 19",
+    "C) 35",
+    "D) 56",
+    "E) 70",
+    "F) 75"
    ],
    "estimated_time_seconds": 120,
    "calculator_allowed": true
@@ -8923,9 +8922,9 @@
    "skill_id": "GM-DI-04",
    "difficulty_initial": 4,
    "answer_type": "two_part_analysis",
-   "stem": "For two positive numbers x and y, x is 50% of y and y - x = 30. Select the value of x and the value of y.",
-   "correct_answer": "A|C",
-   "explanation": "x = 0.5y, so y - 0.5y = 30, giving y = 60 and x = 30.",
+   "stem": "For two positive numbers x and y, x is 40% of y and y - x = 78. Select the value of x and the value of y.",
+   "correct_answer": "A|E",
+   "explanation": "x = 0.4y, so y - 0.4y = 78, giving y = 130 and x = 52.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -8943,11 +8942,12 @@
     "y"
    ],
    "options": [
-    "A) 30",
-    "B) 35",
-    "C) 60",
-    "D) 65",
-    "E) 70"
+    "A) 52",
+    "B) 57",
+    "C) 65",
+    "D) 78",
+    "E) 130",
+    "F) 135"
    ],
    "estimated_time_seconds": 120,
    "calculator_allowed": true
@@ -8961,9 +8961,9 @@
    "skill_id": "GM-DI-04",
    "difficulty_initial": 4,
    "answer_type": "two_part_analysis",
-   "stem": "For two positive numbers x and y, x is 20% of y and y - x = 132. Select the value of x and the value of y.",
-   "correct_answer": "A|E",
-   "explanation": "x = 0.2y, so y - 0.2y = 132, giving y = 165 and x = 33.",
+   "stem": "For two positive numbers x and y, x is 75% of y and y - x = 45. Select the value of x and the value of y.",
+   "correct_answer": "C|E",
+   "explanation": "x = 0.75y, so y - 0.75y = 45, giving y = 180 and x = 135.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -8981,12 +8981,12 @@
     "y"
    ],
    "options": [
-    "A) 33",
-    "B) 38",
-    "C) 165/2",
-    "D) 132",
-    "E) 165",
-    "F) 170"
+    "A) 45",
+    "B) 90",
+    "C) 135",
+    "D) 140",
+    "E) 180",
+    "F) 185"
    ],
    "estimated_time_seconds": 120,
    "calculator_allowed": true

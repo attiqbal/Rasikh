@@ -573,7 +573,9 @@ def gi_growth(rng: R) -> Q:
             vals.append(vals[-1] * (100 + p) // 100)
         rates = [F(b - a, a) * 100 for a, b in zip(vals, vals[1:], strict=False)]
         best = max(range(3), key=lambda k: rates[k])
-        if sorted(rates)[-1] - sorted(rates)[-2] >= 3:
+        # The question says "grew" and asks for the greatest increase: both must be real growth
+        # (a 15% fall was keyed "grew by less than 10%" before the 2026-11-11 audit).
+        if sorted(rates)[-1] - sorted(rates)[-2] >= 3 and rates[best] > 0 and vals[-1] > vals[0]:
             break
     pairs = [f"{years[k]} to {years[k + 1]}" for k in range(3)]
     tot = F(vals[-1] - vals[0], vals[0]) * 100

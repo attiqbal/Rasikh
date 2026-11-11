@@ -1925,7 +1925,7 @@
    "answer_type": "multiple_choice",
    "stem": "If 4x - 17 = 3x - 13, what is the value of x?",
    "correct_answer": "A",
-   "explanation": "Collect terms: 1x = 17 - 13 = 4, so x = 4.",
+   "explanation": "Collect terms: x = 17 - 13 = 4, so x = 4.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -1947,7 +1947,7 @@
    ],
    "solution_steps": [
     "4x - 3x = 17 - 13.",
-    "1x = 4.",
+    "x = 4.",
     "x = 4."
    ],
    "estimated_time_seconds": 90,
@@ -2157,7 +2157,7 @@
    "skill_id": "GM-QR-03",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "If 1x + 2y = 33 and 2x + 1y = 30, what is the value of x + y?",
+   "stem": "If x + 2y = 33 and 2x + y = 30, what is the value of x + y?",
    "correct_answer": "C",
    "explanation": "Add the equations: 3x + 3y = 63, so x + y = 63 / 3 = 21.",
    "provenance": "original_ai_assisted",
@@ -2196,7 +2196,7 @@
    "skill_id": "GM-QR-03",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "If 1x + 5y = 41 and 5x + 1y = 61, what is the value of x + y?",
+   "stem": "If x + 5y = 41 and 5x + y = 61, what is the value of x + y?",
    "correct_answer": "B",
    "explanation": "Add the equations: 6x + 6y = 102, so x + y = 102 / 6 = 17.",
    "provenance": "original_ai_assisted",
@@ -2703,7 +2703,7 @@
    "skill_id": "GM-QR-03",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "If 3^8 × 9^2 × 27^1 = 3^n, what is the value of n?",
+   "stem": "If 3^8 × 9^2 × 27 = 3^n, what is the value of n?",
    "correct_answer": "E",
    "explanation": "Write every factor as a power of 3: 3^8 × 3^4 × 3^3 = 3^15.",
    "provenance": "original_ai_assisted",
@@ -2726,7 +2726,7 @@
     "E) 15"
    ],
    "solution_steps": [
-    "9^2 = 3^4; 27^1 = 3^3.",
+    "9^2 = 3^4; 27 = 3^3.",
     "Add exponents.",
     "n = 15."
    ],
@@ -2781,7 +2781,7 @@
    "skill_id": "GM-QR-03",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "If 2^4 × 4^2 × 8^1 = 2^n, what is the value of n?",
+   "stem": "If 2^4 × 4^2 × 8 = 2^n, what is the value of n?",
    "correct_answer": "E",
    "explanation": "Write every factor as a power of 2: 2^4 × 2^4 × 2^3 = 2^11.",
    "provenance": "original_ai_assisted",
@@ -2804,7 +2804,7 @@
     "E) 11"
    ],
    "solution_steps": [
-    "4^2 = 2^4; 8^1 = 2^3.",
+    "4^2 = 2^4; 8 = 2^3.",
     "Add exponents.",
     "n = 11."
    ],
@@ -3056,7 +3056,7 @@
    "answer_type": "multiple_choice",
    "stem": "If 2^(x + 1) - 2^x = 2, what is the value of x?",
    "correct_answer": "B",
-   "explanation": "Factor: 2^x(2^1 - 1) = 2^x x 1 = 2, so 2^x = 2 and x = 1.",
+   "explanation": "Factor: 2^x(2 - 1) = 2^x x 1 = 2, so 2^x = 2 and x = 1.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -3212,7 +3212,7 @@
    "answer_type": "multiple_choice",
    "stem": "What is the value of 125^(-1/3)?",
    "correct_answer": "E",
-   "explanation": "125^(1/3) = 5, so 125^(1/3) = 5^1 = 5, and the negative exponent gives 1/5.",
+   "explanation": "125^(1/3) = 5, so 125^(1/3) = 5 = 5, and the negative exponent gives 1/5.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -6089,9 +6089,9 @@
    "options": [
     "A) 1",
     "B) 2",
-    "C) 1285402393645329/562949953421312",
+    "C) 137/60",
     "D) 3",
-    "E) 8012898038308545/2251799813685248"
+    "E) 274/77"
    ],
    "solution_steps": [
     "Closing speed 137.",
@@ -6459,9 +6459,9 @@
    "skill_id": "GM-QR-03",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "The lines y = 2x - 7 and y = -1x - 13 intersect at the point (p, q). What is the value of q?",
+   "stem": "The lines y = 2x - 7 and y = -x - 13 intersect at the point (p, q). What is the value of q?",
    "correct_answer": "C",
-   "explanation": "Set equal: 2x - 7 = -1x - 13, so x = -2. Then q = 2(-2) - 7 = -11.",
+   "explanation": "Set equal: 2x - 7 = -x - 13, so x = -2. Then q = 2(-2) - 7 = -11.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",

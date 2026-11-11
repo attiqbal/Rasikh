@@ -17,6 +17,7 @@ from __future__ import annotations
 import json
 import math
 import random
+import re
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, field
 from fractions import Fraction
@@ -98,6 +99,18 @@ def accepted_forms(v: Any) -> list[str]:
     if v.denominator == 1:
         out.append(f"{v.numerator}.0")
     return out
+
+
+_UNIT_PLURALS = "hours|minutes|days|weeks|months|years|miles|meters|kilometers|dollars|units|students|times|liters|gallons|pages|books|tickets"
+
+
+def tidy(text: str) -> str:
+    """Clean template output: 1x -> x, 2^1 -> 2, "1 hours" -> "1 hour" (audit 2026-11-11)."""
+    if not text:
+        return text
+    text = re.sub(r"(?<![\w.^/)])1([xyn])\b", r"\1", text)
+    text = re.sub(r"(?<=\d)\^1\b(?!\.\d)", "", text)
+    return re.sub(rf"(?<![\d.])\b1 ({_UNIT_PLURALS})\b", lambda m: "1 " + m.group(1)[:-1], text)
 
 
 @dataclass
@@ -285,13 +298,15 @@ class Bank:
                 extra["options"] = lettered(q.options)
         else:
             raise ValueError(fmt)
-        item = self.base(skill_id, q.diff, atype, q.stem, key, q.explanation, written=False,
-                         group=group)
+        item = self.base(skill_id, q.diff, atype, tidy(q.stem), key, tidy(q.explanation),
+                         written=False, group=group)
         if q.stimulus:
-            item["stimulus"] = q.stimulus
+            item["stimulus"] = tidy(q.stimulus)
+        if "options" in extra:
+            extra["options"] = [tidy(o) for o in extra["options"]]
         item.update(extra)
         if q.steps:
-            item["solution_steps"] = q.steps
+            item["solution_steps"] = [tidy(x) for x in q.steps]
         item["validation_results"]["check"] = f"{group} ({q.check})"
         item["estimated_time_seconds"] = q.time or 60 + 15 * q.diff
         if self.skills[skill_id]["section"] in ("quantitative_reasoning", "data_insights"):

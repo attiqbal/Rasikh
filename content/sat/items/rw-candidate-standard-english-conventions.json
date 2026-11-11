@@ -6176,9 +6176,9 @@
   },
   {
    "question_id": "EX-RW-SEC1-0064",
-   "version": 1,
-   "status": "approved",
-   "tier": "exam_grade",
+   "version": 2,
+   "status": "draft",
+   "tier": "exam_grade_candidate",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -6189,7 +6189,7 @@
    "explanation": "A colon introduces an elaboration of the preceding clause.",
    "options": [
     "A) ,",
-    "B) , and",
+    "B) and,",
     "C) :",
     "D) (no punctuation)"
    ],
@@ -6206,21 +6206,14 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "reviewed",
-    "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
-     "provisional": true
-    }
+    "difficulty_basis": "reviewed"
    },
    "stimulus": "The settlers' journey took nearly six months _______ they crossed two mountain ranges and one desert.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "D": "punct"
-   },
-   "reviewer": "Atif (delegated, AI-verified)"
+   }
   },
   {
    "question_id": "EX-RW-SEC1-0065",

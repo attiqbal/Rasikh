@@ -975,7 +975,7 @@ def trains_meet(rng: R) -> Q:
     D = (v1 + v2) * t
     if D.denominator != 1:
         t = F(2)
-        D = (v1 + v2) * 2
+        D = F((v1 + v2) * 2)  # a plain int here made the wrong options floats (audit 2026-11-11)
     return Q(3, f"Two trains leave at the same time from stations {num(D)} miles apart and travel toward each other on parallel tracks at {v1} and {v2} miles per hour. After how many hours will they meet?",
              f"They close the gap at {v1} + {v2} = {v1 + v2} miles per hour, so they meet after {num(D)} / {v1 + v2} = {num(t)} hours.",
              answer=t, wrong=[D / abs(v1 - v2) if v1 != v2 else t * 2, D / max(v1, v2), t + 1, D / (2 * min(v1, v2))], show=lambda x: dec(x, 2) if terminates(x, 2) else num(x),

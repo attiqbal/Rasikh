@@ -16,7 +16,7 @@ def sec1() -> list[dict]:
 
     A(3, "The tide had come in during the night _______ and the rowboat was floating against the dock.", ",", ".", ":", NP, "A comma goes before 'and' when it joins two independent clauses.")
     A(3, "Dr. Amani tested the soil in three locations _______ and found high levels of salt in each.", NP, ",", ";", ":", "The subject is shared by both verbs, so no comma is used before 'and'.")
-    A(4, "The settlers' journey took nearly six months _______ they crossed two mountain ranges and one desert.", ":", ",", ", and", NP, "A colon introduces an elaboration of the preceding clause.")
+    A(4, "The settlers' journey took nearly six months _______ they crossed two mountain ranges and one desert.", ":", ",", "and,", NP, "A colon introduces an elaboration of the preceding clause.")
     A(4, "The ship's crew, tired from the long voyage _______ welcomed the sight of land.", ",", ";", ":", NP, "A nonessential phrase must be closed with a comma.")
     A(4, "The city's oldest bookstore _______ closed last month.", ", which opened in 1892,", ", which opened in 1892", "which opened in 1892,", "; which opened in 1892;", "A nonessential clause takes commas on both sides.")
     A(5, "The only student in the class who had read the entire novel _______ Min-jun.", "was", ", was", "; was", ": was", "Nothing separates the subject from the verb.")
