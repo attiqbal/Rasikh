@@ -1,0 +1,48 @@
+{
+ "lesson_id": "LESSON-CFA1-FSA-06",
+ "version": 1,
+ "status": "draft",
+ "skill_id": "CFA1-FSA-06",
+ "title": "Inventory accounting",
+ "summary": "Financial Statement Analysis: Inventory accounting.",
+ "minutes": 10,
+ "provenance": "original_ai_assisted",
+ "author": "Claude (AI-assisted outline)",
+ "copyright_declaration": "Original text written for Examutor. No CFA Institute or prep-provider text.",
+ "blocks": [
+  {
+   "type": "text",
+   "title": "Where this fits",
+   "body": "This lesson is about \"Inventory accounting\" in Financial Statement Analysis, which carries 11-14% of CFA Level I."
+  },
+  {
+   "type": "key_points",
+   "title": "Formulas to know",
+   "items": [
+    "Inventory identity: ending inventory = beginning + purchases - COGS",
+    "LIFO to FIFO conversion: COGS(FIFO) = COGS(LIFO) - increase in LIFO reserve",
+    "Inventory turnover and days: turnover = COGS / average inventory;  days = 365 / turnover"
+   ]
+  },
+  {
+   "type": "worked_example",
+   "title": "Worked example: inventory cogs",
+   "problem": "A retailer starts the year with 208 units at $12 and buys 198 more at $16. It sells 305 units. Prices rise through the year. Under FIFO, what is cost of goods sold?",
+   "steps": [
+    "FIFO expenses the oldest costs first; LIFO expenses the newest costs first.",
+    "Computed in code and checked a second way: $4,048.00."
+   ],
+   "answer": "$4,048.00"
+  },
+  {
+   "type": "text",
+   "title": "Status",
+   "body": "Outline only. The full explanation, more worked examples and a unit check are still being written, and every lesson is reviewed before students see it."
+  },
+  {
+   "type": "checkpoint",
+   "title": "Try one yourself",
+   "prompt": "Here is a practice question on this skill."
+  }
+ ]
+}

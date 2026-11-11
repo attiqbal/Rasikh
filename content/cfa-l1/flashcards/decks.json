@@ -1,0 +1,1058 @@
+{
+ "deck_version": "cfa-decks-v1",
+ "exam": "cfa-l1",
+ "status": "draft",
+ "note": "Original wording. Draft until reviewed; cards come from the concept list and the formula sheet.",
+ "decks": [
+  {
+   "deck_id": "CFA1-ETH",
+   "topic": "ETH",
+   "name": "Ethical and Professional Standards",
+   "cards": [
+    {
+     "card_id": "CFA1-ETH-C001",
+     "skill_id": "CFA1-ETH-01",
+     "kind": "concept",
+     "front": "Why is ethics central to investment management?",
+     "back": "The client's trust is what the industry sells, and markets work only if participants can rely on each other."
+    },
+    {
+     "card_id": "CFA1-ETH-C002",
+     "skill_id": "CFA1-ETH-02",
+     "kind": "concept",
+     "front": "What are the seven Standards of Professional Conduct, in order?",
+     "back": "I Professionalism, II Integrity of Capital Markets, III Duties to Clients, IV Duties to Employers, V Investment Analysis, Recommendations and Actions, VI Conflicts of Interest, VII Responsibilities as a Member or Candidate."
+    },
+    {
+     "card_id": "CFA1-ETH-C003",
+     "skill_id": "CFA1-ETH-05",
+     "kind": "concept",
+     "front": "Whose interests come first if a client's and the firm's interests collide?",
+     "back": "The client's. Loyalty, prudence and care, fair dealing and suitability all point the same way."
+    },
+    {
+     "card_id": "CFA1-ETH-C004",
+     "skill_id": "CFA1-ETH-04",
+     "kind": "concept",
+     "front": "What is material nonpublic information?",
+     "back": "Information that would likely move the price or that reasonable investors would want to know, and that is not yet public. Do not trade on it or pass it on."
+    },
+    {
+     "card_id": "CFA1-ETH-C005",
+     "skill_id": "CFA1-ETH-08",
+     "kind": "concept",
+     "front": "What do you do about a conflict of interest you cannot avoid?",
+     "back": "Disclose it clearly and in time, so the client or employer can judge it."
+    },
+    {
+     "card_id": "CFA1-ETH-C006",
+     "skill_id": "CFA1-ETH-07",
+     "kind": "concept",
+     "front": "What must stay on file for an investment recommendation?",
+     "back": "The records that support it: research, data and the reasoning, kept for the period the firm or law requires."
+    }
+   ]
+  },
+  {
+   "deck_id": "CFA1-QM",
+   "topic": "QM",
+   "name": "Quantitative Methods",
+   "cards": [
+    {
+     "card_id": "CFA1-QM-C001",
+     "skill_id": "CFA1-QM-01",
+     "kind": "concept",
+     "front": "What is the difference between a nominal and a real return?",
+     "back": "A real return removes inflation. Real is about nominal minus inflation; exactly (1 + nominal) / (1 + inflation) - 1."
+    },
+    {
+     "card_id": "CFA1-QM-C002",
+     "skill_id": "CFA1-QM-02",
+     "kind": "concept",
+     "front": "When is the geometric mean return better than the arithmetic mean?",
+     "back": "To describe growth over several periods. It is never higher than the arithmetic mean, and the gap widens as returns get more volatile."
+    },
+    {
+     "card_id": "CFA1-QM-C003",
+     "skill_id": "CFA1-QM-04",
+     "kind": "concept",
+     "front": "On a BA II Plus, what must you check before every time value problem?",
+     "back": "That P/Y is set to the payments a year, END or BGN mode is right, and cash inflow and outflow signs are opposite."
+    },
+    {
+     "card_id": "CFA1-QM-C004",
+     "skill_id": "CFA1-QM-04",
+     "kind": "concept",
+     "front": "What does an annuity due change compared with an ordinary annuity?",
+     "back": "Payments come at the start of each period, so the present value is the ordinary annuity value times (1 + r)."
+    },
+    {
+     "card_id": "CFA1-QM-C005",
+     "skill_id": "CFA1-QM-05",
+     "kind": "concept",
+     "front": "What does positive skewness imply about the mean and median?",
+     "back": "A long right tail: the mean is above the median."
+    },
+    {
+     "card_id": "CFA1-QM-C006",
+     "skill_id": "CFA1-QM-05",
+     "kind": "concept",
+     "front": "What does excess kurtosis above zero mean?",
+     "back": "Fatter tails than a normal distribution, so extreme outcomes are more likely than a normal model says."
+    },
+    {
+     "card_id": "CFA1-QM-C007",
+     "skill_id": "CFA1-QM-06",
+     "kind": "concept",
+     "front": "Why are asset prices often modelled as lognormal?",
+     "back": "Continuously compounded returns are normal, and prices computed from them cannot go below zero."
+    },
+    {
+     "card_id": "CFA1-QM-C008",
+     "skill_id": "CFA1-QM-07",
+     "kind": "concept",
+     "front": "What is a Type I error?",
+     "back": "Rejecting a true null hypothesis. Its probability is the significance level."
+    },
+    {
+     "card_id": "CFA1-QM-C009",
+     "skill_id": "CFA1-QM-07",
+     "kind": "concept",
+     "front": "What does a p-value tell you?",
+     "back": "The smallest significance level at which you could reject the null. Reject if p is below your chosen level."
+    },
+    {
+     "card_id": "CFA1-QM-C010",
+     "skill_id": "CFA1-QM-10",
+     "kind": "concept",
+     "front": "What does a regression slope of 1.2 mean?",
+     "back": "A one-unit rise in X goes with a 1.2-unit rise in Y on average."
+    },
+    {
+     "card_id": "CFA1-QM-C011",
+     "skill_id": "CFA1-QM-02",
+     "kind": "formula",
+     "front": "Formula: Holding period return",
+     "back": "HPR = (P1 - P0 + D1) / P0. One period, any asset."
+    },
+    {
+     "card_id": "CFA1-QM-C012",
+     "skill_id": "CFA1-QM-02",
+     "kind": "formula",
+     "front": "Formula: Effective annual rate",
+     "back": "EAR = (1 + r / m)^m - 1. Compare rates that compound differently."
+    },
+    {
+     "card_id": "CFA1-QM-C013",
+     "skill_id": "CFA1-QM-02",
+     "kind": "formula",
+     "front": "Formula: Continuously compounded rate",
+     "back": "EAR = e^r - 1. Continuous compounding."
+    },
+    {
+     "card_id": "CFA1-QM-C014",
+     "skill_id": "CFA1-QM-02",
+     "kind": "formula",
+     "front": "Formula: Geometric mean return",
+     "back": "RG = [(1+R1)(1+R2)...(1+Rn)]^(1/n) - 1. Average growth over several periods."
+    },
+    {
+     "card_id": "CFA1-QM-C015",
+     "skill_id": "CFA1-QM-05",
+     "kind": "formula",
+     "front": "Formula: Sample mean",
+     "back": "x-bar = sum(x) / n. Centre of a data set."
+    },
+    {
+     "card_id": "CFA1-QM-C016",
+     "skill_id": "CFA1-QM-05",
+     "kind": "formula",
+     "front": "Formula: Sample variance and standard deviation",
+     "back": "s^2 = sum (x - x-bar)^2 / (n - 1);  s = sqrt(s^2). Spread of a sample."
+    },
+    {
+     "card_id": "CFA1-QM-C017",
+     "skill_id": "CFA1-QM-05",
+     "kind": "formula",
+     "front": "Formula: Coefficient of variation",
+     "back": "CV = s / x-bar. Risk per unit of return, comparing assets of different scale."
+    },
+    {
+     "card_id": "CFA1-QM-C018",
+     "skill_id": "CFA1-QM-04",
+     "kind": "formula",
+     "front": "Formula: Future value of a lump sum",
+     "back": "FV = PV (1 + r)^N. Grow an amount forward."
+    },
+    {
+     "card_id": "CFA1-QM-C019",
+     "skill_id": "CFA1-QM-04",
+     "kind": "formula",
+     "front": "Formula: Present value of a lump sum",
+     "back": "PV = FV / (1 + r)^N. Discount a future amount."
+    },
+    {
+     "card_id": "CFA1-QM-C020",
+     "skill_id": "CFA1-QM-04",
+     "kind": "formula",
+     "front": "Formula: Present value of an ordinary annuity",
+     "back": "PV = PMT [1 - (1 + r)^-N] / r. Level payments, first one a period from now."
+    },
+    {
+     "card_id": "CFA1-QM-C021",
+     "skill_id": "CFA1-QM-04",
+     "kind": "formula",
+     "front": "Formula: Future value of an ordinary annuity",
+     "back": "FV = PMT [(1 + r)^N - 1] / r. Savings plan: value at the last payment."
+    },
+    {
+     "card_id": "CFA1-QM-C022",
+     "skill_id": "CFA1-QM-04",
+     "kind": "formula",
+     "front": "Formula: Perpetuity",
+     "back": "PV = PMT / r. Preferred shares, endowments."
+    },
+    {
+     "card_id": "CFA1-QM-C023",
+     "skill_id": "CFA1-QM-04",
+     "kind": "formula",
+     "front": "Formula: Loan payment",
+     "back": "PMT = PV r / [1 - (1 + r)^-N]. Amortising loans; use the periodic rate."
+    },
+    {
+     "card_id": "CFA1-QM-C024",
+     "skill_id": "CFA1-QM-03",
+     "kind": "formula",
+     "front": "Formula: Active return",
+     "back": "Active return = Rp - Rb. How far a portfolio beat or trailed its benchmark."
+    },
+    {
+     "card_id": "CFA1-QM-C025",
+     "skill_id": "CFA1-QM-07",
+     "kind": "formula",
+     "front": "Formula: z-score",
+     "back": "z = (x - mu) / sigma. Distance from the mean in standard deviations."
+    },
+    {
+     "card_id": "CFA1-QM-C026",
+     "skill_id": "CFA1-QM-07",
+     "kind": "formula",
+     "front": "Formula: Standard error of the sample mean",
+     "back": "SE = s / sqrt(n). Precision of a sample mean."
+    },
+    {
+     "card_id": "CFA1-QM-C027",
+     "skill_id": "CFA1-QM-07",
+     "kind": "formula",
+     "front": "Formula: Confidence interval for a mean",
+     "back": "x-bar +/- z (s / sqrt(n)). Range likely to contain the population mean."
+    },
+    {
+     "card_id": "CFA1-QM-C028",
+     "skill_id": "CFA1-QM-07",
+     "kind": "formula",
+     "front": "Formula: t-statistic for a mean",
+     "back": "t = (x-bar - mu0) / (s / sqrt(n)). Test a mean when sigma is unknown."
+    },
+    {
+     "card_id": "CFA1-QM-C029",
+     "skill_id": "CFA1-QM-08",
+     "kind": "formula",
+     "front": "Formula: Portfolio expected return",
+     "back": "E(Rp) = sum wi E(Ri). Weighted average of expected returns."
+    },
+    {
+     "card_id": "CFA1-QM-C030",
+     "skill_id": "CFA1-QM-08",
+     "kind": "formula",
+     "front": "Formula: Covariance from correlation",
+     "back": "Cov(1,2) = rho sigma1 sigma2. Convert a correlation to a covariance."
+    },
+    {
+     "card_id": "CFA1-QM-C031",
+     "skill_id": "CFA1-QM-08",
+     "kind": "formula",
+     "front": "Formula: Two-asset portfolio variance",
+     "back": "Var = w1^2 s1^2 + w2^2 s2^2 + 2 w1 w2 rho s1 s2. Risk of a two-asset portfolio; falls as rho falls."
+    },
+    {
+     "card_id": "CFA1-QM-C032",
+     "skill_id": "CFA1-QM-10",
+     "kind": "formula",
+     "front": "Formula: Regression slope",
+     "back": "b1 = Cov(X,Y) / Var(X). Sensitivity of Y to X."
+    },
+    {
+     "card_id": "CFA1-QM-C033",
+     "skill_id": "CFA1-QM-10",
+     "kind": "formula",
+     "front": "Formula: Regression intercept",
+     "back": "b0 = y-bar - b1 x-bar. The line passes through the point of means."
+    },
+    {
+     "card_id": "CFA1-QM-C034",
+     "skill_id": "CFA1-QM-10",
+     "kind": "formula",
+     "front": "Formula: Coefficient of determination",
+     "back": "R^2 = 1 - SSE / SST. Share of variation the model explains."
+    }
+   ]
+  },
+  {
+   "deck_id": "CFA1-ECO",
+   "topic": "ECO",
+   "name": "Economics",
+   "cards": [
+    {
+     "card_id": "CFA1-ECO-C001",
+     "skill_id": "CFA1-ECO-02",
+     "kind": "concept",
+     "front": "What are the phases of a business cycle?",
+     "back": "Expansion, peak, contraction and trough."
+    },
+    {
+     "card_id": "CFA1-ECO-C002",
+     "skill_id": "CFA1-ECO-04",
+     "kind": "concept",
+     "front": "What does a central bank do to ease policy?",
+     "back": "Lowers its policy rate or buys assets, which pushes interest rates down and encourages borrowing and spending."
+    },
+    {
+     "card_id": "CFA1-ECO-C003",
+     "skill_id": "CFA1-ECO-03",
+     "kind": "concept",
+     "front": "How can fiscal policy be expansionary?",
+     "back": "The government raises spending or cuts taxes, which raises the budget deficit."
+    },
+    {
+     "card_id": "CFA1-ECO-C004",
+     "skill_id": "CFA1-ECO-06",
+     "kind": "concept",
+     "front": "What is comparative advantage?",
+     "back": "Producing a good at a lower opportunity cost than a trading partner. Both gain by specialising and trading."
+    },
+    {
+     "card_id": "CFA1-ECO-C005",
+     "skill_id": "CFA1-ECO-08",
+     "kind": "concept",
+     "front": "In a quote A/B = 1.25, which currency is the base?",
+     "back": "A, the base currency. The quote is how many units of B buy one A."
+    },
+    {
+     "card_id": "CFA1-ECO-C006",
+     "skill_id": "CFA1-ECO-01",
+     "kind": "formula",
+     "front": "Formula: Herfindahl-Hirschman index",
+     "back": "HHI = sum (market share_i)^2. Concentration; higher means fewer effective competitors."
+    },
+    {
+     "card_id": "CFA1-ECO-C007",
+     "skill_id": "CFA1-ECO-03",
+     "kind": "formula",
+     "front": "Formula: Fiscal multiplier",
+     "back": "multiplier = 1 / [1 - MPC (1 - t)]. Total change in output from one unit of spending."
+    },
+    {
+     "card_id": "CFA1-ECO-C008",
+     "skill_id": "CFA1-ECO-04",
+     "kind": "formula",
+     "front": "Formula: Money multiplier",
+     "back": "m = 1 / reserve requirement. Maximum deposit expansion."
+    },
+    {
+     "card_id": "CFA1-ECO-C009",
+     "skill_id": "CFA1-ECO-04",
+     "kind": "formula",
+     "front": "Formula: Neutral nominal policy rate",
+     "back": "neutral rate = real trend rate + expected inflation. Where policy neither stimulates nor restrains."
+    },
+    {
+     "card_id": "CFA1-ECO-C010",
+     "skill_id": "CFA1-ECO-08",
+     "kind": "formula",
+     "front": "Formula: Cross rate",
+     "back": "A/C = (A/B) x (B/C). Derive a rate from two others; B must cancel."
+    },
+    {
+     "card_id": "CFA1-ECO-C011",
+     "skill_id": "CFA1-ECO-08",
+     "kind": "formula",
+     "front": "Formula: Forward exchange rate",
+     "back": "F = S x (1 + r price) / (1 + r base). Covered interest rate parity."
+    },
+    {
+     "card_id": "CFA1-ECO-C012",
+     "skill_id": "CFA1-ECO-08",
+     "kind": "formula",
+     "front": "Formula: Real interest rate (exact)",
+     "back": "real = (1 + nominal) / (1 + inflation) - 1. Strip inflation out of a nominal rate."
+    }
+   ]
+  },
+  {
+   "deck_id": "CFA1-FSA",
+   "topic": "FSA",
+   "name": "Financial Statement Analysis",
+   "cards": [
+    {
+     "card_id": "CFA1-FSA-C001",
+     "skill_id": "CFA1-FSA-02",
+     "kind": "concept",
+     "front": "What separates operating income from net income?",
+     "back": "Interest, taxes and non-operating items."
+    },
+    {
+     "card_id": "CFA1-FSA-C002",
+     "skill_id": "CFA1-FSA-03",
+     "kind": "concept",
+     "front": "State the accounting equation.",
+     "back": "Assets = liabilities + equity."
+    },
+    {
+     "card_id": "CFA1-FSA-C003",
+     "skill_id": "CFA1-FSA-04",
+     "kind": "concept",
+     "front": "Where does interest paid appear under IFRS?",
+     "back": "In operating or financing activities, at the firm's choice (US GAAP: operating)."
+    },
+    {
+     "card_id": "CFA1-FSA-C004",
+     "skill_id": "CFA1-FSA-06",
+     "kind": "concept",
+     "front": "When prices are rising, which method gives the higher COGS: FIFO or LIFO?",
+     "back": "LIFO. FIFO leaves the cheaper old costs in COGS, so FIFO shows higher profit and higher inventory."
+    },
+    {
+     "card_id": "CFA1-FSA-C005",
+     "skill_id": "CFA1-FSA-07",
+     "kind": "concept",
+     "front": "Why can capitalising a cost instead of expensing it flatter profit?",
+     "back": "Profit is higher now and lower later, and operating cash flow looks higher because the outflow moves to investing."
+    },
+    {
+     "card_id": "CFA1-FSA-C006",
+     "skill_id": "CFA1-FSA-09",
+     "kind": "concept",
+     "front": "What creates a deferred tax liability?",
+     "back": "Taxable income lower than accounting income now (for example, faster tax depreciation), which reverses later."
+    },
+    {
+     "card_id": "CFA1-FSA-C007",
+     "skill_id": "CFA1-FSA-10",
+     "kind": "concept",
+     "front": "What is the difference between reporting quality and earnings quality?",
+     "back": "Reporting quality is how well the statements describe the economics; earnings quality is whether profit is sustainable and high-quality."
+    },
+    {
+     "card_id": "CFA1-FSA-C008",
+     "skill_id": "CFA1-FSA-11",
+     "kind": "formula",
+     "front": "Formula: Profit margin",
+     "back": "margin = profit / revenue. Profitability per unit of sales."
+    },
+    {
+     "card_id": "CFA1-FSA-C009",
+     "skill_id": "CFA1-FSA-11",
+     "kind": "formula",
+     "front": "Formula: DuPont ROE",
+     "back": "ROE = net margin x asset turnover x leverage. Decompose return on equity."
+    },
+    {
+     "card_id": "CFA1-FSA-C010",
+     "skill_id": "CFA1-FSA-11",
+     "kind": "formula",
+     "front": "Formula: Current ratio",
+     "back": "current assets / current liabilities. Short-term liquidity."
+    },
+    {
+     "card_id": "CFA1-FSA-C011",
+     "skill_id": "CFA1-FSA-11",
+     "kind": "formula",
+     "front": "Formula: Quick ratio",
+     "back": "(cash + marketable securities + receivables) / current liabilities. Liquidity without inventory."
+    },
+    {
+     "card_id": "CFA1-FSA-C012",
+     "skill_id": "CFA1-FSA-11",
+     "kind": "formula",
+     "front": "Formula: Interest coverage",
+     "back": "EBIT / interest expense. Ability to service debt."
+    },
+    {
+     "card_id": "CFA1-FSA-C013",
+     "skill_id": "CFA1-FSA-11",
+     "kind": "formula",
+     "front": "Formula: Debt-to-equity",
+     "back": "total debt / total equity. Financial leverage."
+    },
+    {
+     "card_id": "CFA1-FSA-C014",
+     "skill_id": "CFA1-FSA-06",
+     "kind": "formula",
+     "front": "Formula: Inventory identity",
+     "back": "ending inventory = beginning + purchases - COGS. Find a missing figure."
+    },
+    {
+     "card_id": "CFA1-FSA-C015",
+     "skill_id": "CFA1-FSA-06",
+     "kind": "formula",
+     "front": "Formula: LIFO to FIFO conversion",
+     "back": "COGS(FIFO) = COGS(LIFO) - increase in LIFO reserve. Compare firms on the same basis when prices rise."
+    },
+    {
+     "card_id": "CFA1-FSA-C016",
+     "skill_id": "CFA1-FSA-06",
+     "kind": "formula",
+     "front": "Formula: Inventory turnover and days",
+     "back": "turnover = COGS / average inventory;  days = 365 / turnover. Efficiency of inventory use."
+    },
+    {
+     "card_id": "CFA1-FSA-C017",
+     "skill_id": "CFA1-FSA-07",
+     "kind": "formula",
+     "front": "Formula: Straight-line depreciation",
+     "back": "(cost - salvage) / life. Equal charge each year."
+    },
+    {
+     "card_id": "CFA1-FSA-C018",
+     "skill_id": "CFA1-FSA-07",
+     "kind": "formula",
+     "front": "Formula: Double-declining-balance depreciation",
+     "back": "rate = 2 / life;  charge = rate x opening book value. Accelerated; ignore salvage until the floor."
+    },
+    {
+     "card_id": "CFA1-FSA-C019",
+     "skill_id": "CFA1-FSA-02",
+     "kind": "formula",
+     "front": "Formula: Basic EPS",
+     "back": "EPS = (net income - preferred dividends) / weighted average shares. Earnings attributable to common shares."
+    },
+    {
+     "card_id": "CFA1-FSA-C020",
+     "skill_id": "CFA1-FSA-09",
+     "kind": "formula",
+     "front": "Formula: Effective tax rate",
+     "back": "tax expense / pre-tax income. Compare with the statutory rate."
+    },
+    {
+     "card_id": "CFA1-FSA-C021",
+     "skill_id": "CFA1-FSA-05",
+     "kind": "formula",
+     "front": "Formula: Free cash flow to the firm",
+     "back": "FCFF = CFO + interest (1 - t) - capex. Cash available to all capital providers."
+    },
+    {
+     "card_id": "CFA1-FSA-C022",
+     "skill_id": "CFA1-FSA-05",
+     "kind": "formula",
+     "front": "Formula: Free cash flow to equity",
+     "back": "FCFE = CFO - capex + net borrowing. Cash available to shareholders."
+    }
+   ]
+  },
+  {
+   "deck_id": "CFA1-CF",
+   "topic": "CF",
+   "name": "Corporate Finance",
+   "cards": [
+    {
+     "card_id": "CFA1-CF-C001",
+     "skill_id": "CFA1-CF-05",
+     "kind": "concept",
+     "front": "Which wins when NPV and IRR disagree on mutually exclusive projects?",
+     "back": "NPV, because it measures value added and does not assume reinvestment at the IRR."
+    },
+    {
+     "card_id": "CFA1-CF-C002",
+     "skill_id": "CFA1-CF-06",
+     "kind": "concept",
+     "front": "Why does debt lower WACC at first?",
+     "back": "Interest is tax-deductible and debt costs less than equity, until distress costs outweigh the tax shield."
+    },
+    {
+     "card_id": "CFA1-CF-C003",
+     "skill_id": "CFA1-CF-03",
+     "kind": "concept",
+     "front": "What is an agency problem?",
+     "back": "Managers (agents) act in their own interest instead of the owners'. Governance mechanisms such as boards and pay rules try to align them."
+    },
+    {
+     "card_id": "CFA1-CF-C004",
+     "skill_id": "CFA1-CF-04",
+     "kind": "concept",
+     "front": "What does a long cash conversion cycle mean?",
+     "back": "Cash is tied up for longer between paying suppliers and collecting from customers."
+    },
+    {
+     "card_id": "CFA1-CF-C005",
+     "skill_id": "CFA1-CF-04",
+     "kind": "formula",
+     "front": "Formula: Cash conversion cycle",
+     "back": "CCC = DSO + DIO - DPO. How long cash is tied up."
+    },
+    {
+     "card_id": "CFA1-CF-C006",
+     "skill_id": "CFA1-CF-05",
+     "kind": "formula",
+     "front": "Formula: Net present value",
+     "back": "NPV = sum CFt / (1 + r)^t - CF0. Accept if positive."
+    },
+    {
+     "card_id": "CFA1-CF-C007",
+     "skill_id": "CFA1-CF-05",
+     "kind": "formula",
+     "front": "Formula: Profitability index",
+     "back": "PI = PV of future cash flows / initial outlay = 1 + NPV / outlay. Rank projects when capital is limited."
+    },
+    {
+     "card_id": "CFA1-CF-C008",
+     "skill_id": "CFA1-CF-06",
+     "kind": "formula",
+     "front": "Formula: Weighted average cost of capital",
+     "back": "WACC = wd rd (1 - t) + wp rp + we re. Discount rate for average-risk projects."
+    },
+    {
+     "card_id": "CFA1-CF-C009",
+     "skill_id": "CFA1-CF-06",
+     "kind": "formula",
+     "front": "Formula: Degree of financial leverage",
+     "back": "DFL = EBIT / (EBIT - interest). Sensitivity of EPS to EBIT."
+    }
+   ]
+  },
+  {
+   "deck_id": "CFA1-EQ",
+   "topic": "EQ",
+   "name": "Equities",
+   "cards": [
+    {
+     "card_id": "CFA1-EQ-C001",
+     "skill_id": "CFA1-EQ-02",
+     "kind": "concept",
+     "front": "What is a dual-class share structure?",
+     "back": "Share classes with different votes, so insiders can hold control with less capital."
+    },
+    {
+     "card_id": "CFA1-EQ-C002",
+     "skill_id": "CFA1-EQ-06",
+     "kind": "concept",
+     "front": "What condition does the Gordon growth model need?",
+     "back": "Required return above the growth rate, and growth that can continue forever."
+    },
+    {
+     "card_id": "CFA1-EQ-C003",
+     "skill_id": "CFA1-EQ-07",
+     "kind": "concept",
+     "front": "Why compare EV/EBITDA across firms with different debt?",
+     "back": "Enterprise value and EBITDA both ignore capital structure, so the multiple compares operations."
+    },
+    {
+     "card_id": "CFA1-EQ-C004",
+     "skill_id": "CFA1-EQ-12",
+     "kind": "concept",
+     "front": "What does beta measure in CAPM?",
+     "back": "Sensitivity to market (systematic) risk. Only systematic risk earns a premium."
+    },
+    {
+     "card_id": "CFA1-EQ-C005",
+     "skill_id": "CFA1-EQ-12",
+     "kind": "formula",
+     "front": "Formula: Capital asset pricing model",
+     "back": "E(Ri) = Rf + beta (E(Rm) - Rf). Required return for an asset's market risk."
+    },
+    {
+     "card_id": "CFA1-EQ-C006",
+     "skill_id": "CFA1-EQ-06",
+     "kind": "formula",
+     "front": "Formula: Gordon growth model",
+     "back": "V0 = D1 / (r - g) = D0 (1 + g) / (r - g). Value of a constant-growth dividend stream."
+    },
+    {
+     "card_id": "CFA1-EQ-C007",
+     "skill_id": "CFA1-EQ-06",
+     "kind": "formula",
+     "front": "Formula: Sustainable growth rate",
+     "back": "g = retention x ROE. Growth funded without new equity."
+    },
+    {
+     "card_id": "CFA1-EQ-C008",
+     "skill_id": "CFA1-EQ-06",
+     "kind": "formula",
+     "front": "Formula: Two-stage dividend value",
+     "back": "V0 = D1/(1+r) + (D2 + P2)/(1+r)^2;  P2 = D3/(r - g). Growth changes after year 2."
+    },
+    {
+     "card_id": "CFA1-EQ-C009",
+     "skill_id": "CFA1-EQ-07",
+     "kind": "formula",
+     "front": "Formula: Price from a multiple",
+     "back": "P = EPS x P/E. Value a share from a peer multiple."
+    },
+    {
+     "card_id": "CFA1-EQ-C010",
+     "skill_id": "CFA1-EQ-07",
+     "kind": "formula",
+     "front": "Formula: Enterprise value",
+     "back": "EV = market cap + debt + preferred - cash. Value of the operating business to all capital providers."
+    },
+    {
+     "card_id": "CFA1-EQ-C011",
+     "skill_id": "CFA1-EQ-05",
+     "kind": "formula",
+     "front": "Formula: Preferred share value",
+     "back": "V = D / r. Non-callable, non-growing preferred."
+    }
+   ]
+  },
+  {
+   "deck_id": "CFA1-FI",
+   "topic": "FI",
+   "name": "Fixed Income",
+   "cards": [
+    {
+     "card_id": "CFA1-FI-C001",
+     "skill_id": "CFA1-FI-01",
+     "kind": "concept",
+     "front": "What is a bond's yield to maturity?",
+     "back": "The single discount rate that makes the present value of promised cash flows equal to the price."
+    },
+    {
+     "card_id": "CFA1-FI-C002",
+     "skill_id": "CFA1-FI-06",
+     "kind": "concept",
+     "front": "What happens to a bond's price when yield rises?",
+     "back": "It falls. Price and yield move in opposite directions, and the relationship is convex."
+    },
+    {
+     "card_id": "CFA1-FI-C003",
+     "skill_id": "CFA1-FI-06",
+     "kind": "concept",
+     "front": "When is a bond priced at a premium?",
+     "back": "When its coupon rate is above its yield to maturity."
+    },
+    {
+     "card_id": "CFA1-FI-C004",
+     "skill_id": "CFA1-FI-11",
+     "kind": "concept",
+     "front": "Which bond has the higher duration: low coupon or high coupon, same maturity?",
+     "back": "The low-coupon bond, because more of its value comes late."
+    },
+    {
+     "card_id": "CFA1-FI-C005",
+     "skill_id": "CFA1-FI-12",
+     "kind": "concept",
+     "front": "Why do investors like positive convexity?",
+     "back": "Prices rise more when yields fall than they fall when yields rise by the same amount."
+    },
+    {
+     "card_id": "CFA1-FI-C006",
+     "skill_id": "CFA1-FI-14",
+     "kind": "concept",
+     "front": "Define credit spread.",
+     "back": "Yield on a risky bond minus yield on a comparable default-free bond; it pays for default and liquidity risk."
+    },
+    {
+     "card_id": "CFA1-FI-C007",
+     "skill_id": "CFA1-FI-19",
+     "kind": "concept",
+     "front": "What is prepayment risk?",
+     "back": "Borrowers repay early, usually when rates fall, so investors get principal back when reinvestment is worst for them."
+    },
+    {
+     "card_id": "CFA1-FI-C008",
+     "skill_id": "CFA1-FI-06",
+     "kind": "formula",
+     "front": "Formula: Bond price",
+     "back": "P = sum C/(1+y)^t + FV/(1+y)^N. Price from yield; premium when coupon > yield."
+    },
+    {
+     "card_id": "CFA1-FI-C009",
+     "skill_id": "CFA1-FI-06",
+     "kind": "formula",
+     "front": "Formula: Current yield",
+     "back": "annual coupon / price. Income yield only."
+    },
+    {
+     "card_id": "CFA1-FI-C010",
+     "skill_id": "CFA1-FI-09",
+     "kind": "formula",
+     "front": "Formula: Implied forward rate",
+     "back": "(1 + z_B)^B = (1 + z_A)^A (1 + f_A,B-A)^(B-A). The rate for the period between A and B that makes the two routes equal."
+    },
+    {
+     "card_id": "CFA1-FI-C011",
+     "skill_id": "CFA1-FI-11",
+     "kind": "formula",
+     "front": "Formula: Modified duration",
+     "back": "ModDur = MacDur / (1 + y/m). Approximate % price change per 1 unit of yield change."
+    },
+    {
+     "card_id": "CFA1-FI-C012",
+     "skill_id": "CFA1-FI-11",
+     "kind": "formula",
+     "front": "Formula: Price change from duration",
+     "back": "%dP = -ModDur x dy. First-order estimate of price change."
+    },
+    {
+     "card_id": "CFA1-FI-C013",
+     "skill_id": "CFA1-FI-12",
+     "kind": "formula",
+     "front": "Formula: Duration plus convexity",
+     "back": "%dP = -ModDur dy + 1/2 Convexity dy^2. Second-order estimate: better for large yield moves."
+    },
+    {
+     "card_id": "CFA1-FI-C014",
+     "skill_id": "CFA1-FI-11",
+     "kind": "formula",
+     "front": "Formula: Money duration and PVBP",
+     "back": "money duration = ModDur x price;  PVBP = money duration x 0.0001. Currency change in value for a 1 basis point move."
+    },
+    {
+     "card_id": "CFA1-FI-C015",
+     "skill_id": "CFA1-FI-14",
+     "kind": "formula",
+     "front": "Formula: Expected loss",
+     "back": "EL = PD x LGD x exposure. Credit loss estimate."
+    },
+    {
+     "card_id": "CFA1-FI-C016",
+     "skill_id": "CFA1-FI-07",
+     "kind": "formula",
+     "front": "Formula: Bond-equivalent yield",
+     "back": "BEY = 2 x semiannual yield. Convention for semiannual-pay bonds."
+    }
+   ]
+  },
+  {
+   "deck_id": "CFA1-DER",
+   "topic": "DER",
+   "name": "Derivatives and Risk Management",
+   "cards": [
+    {
+     "card_id": "CFA1-DER-C001",
+     "skill_id": "CFA1-DER-01",
+     "kind": "concept",
+     "front": "How does a forward differ from a futures contract?",
+     "back": "A forward is a private, customised agreement with credit risk; a futures contract is standardised, exchange-traded and marked to market daily."
+    },
+    {
+     "card_id": "CFA1-DER-C002",
+     "skill_id": "CFA1-DER-02",
+     "kind": "concept",
+     "front": "Which derivatives give a right and which an obligation?",
+     "back": "Options give the buyer a right (contingent claims); forwards, futures and swaps are obligations."
+    },
+    {
+     "card_id": "CFA1-DER-C003",
+     "skill_id": "CFA1-DER-04",
+     "kind": "concept",
+     "front": "State the no-arbitrage principle.",
+     "back": "Two assets or portfolios with identical payoffs must have the same price, or a riskless profit exists."
+    },
+    {
+     "card_id": "CFA1-DER-C004",
+     "skill_id": "CFA1-DER-09",
+     "kind": "concept",
+     "front": "How do you replicate a long call using other instruments?",
+     "back": "Long put + long stock + borrow the present value of the strike."
+    },
+    {
+     "card_id": "CFA1-DER-C005",
+     "skill_id": "CFA1-DER-10",
+     "kind": "concept",
+     "front": "What probabilities does the binomial option model use for pricing?",
+     "back": "Risk-neutral probabilities, not real-world ones."
+    },
+    {
+     "card_id": "CFA1-DER-C006",
+     "skill_id": "CFA1-DER-05",
+     "kind": "formula",
+     "front": "Formula: Forward price (no income)",
+     "back": "F0 = S0 (1 + r)^T. No-arbitrage forward on an asset with no cash flows."
+    },
+    {
+     "card_id": "CFA1-DER-C007",
+     "skill_id": "CFA1-DER-05",
+     "kind": "formula",
+     "front": "Formula: Forward price with income",
+     "back": "F0 = (S0 - PV(income)) (1 + r)^T. Subtract the present value of dividends or coupons."
+    },
+    {
+     "card_id": "CFA1-DER-C008",
+     "skill_id": "CFA1-DER-05",
+     "kind": "formula",
+     "front": "Formula: Value of a long forward",
+     "back": "V_t = S_t - F0 / (1 + r)^(T - t). Mark-to-market of an existing forward."
+    },
+    {
+     "card_id": "CFA1-DER-C009",
+     "skill_id": "CFA1-DER-08",
+     "kind": "formula",
+     "front": "Formula: Option payoffs",
+     "back": "call = max(S - X, 0);  put = max(X - S, 0). Value at expiry; profit subtracts the premium."
+    },
+    {
+     "card_id": "CFA1-DER-C010",
+     "skill_id": "CFA1-DER-09",
+     "kind": "formula",
+     "front": "Formula: Put-call parity",
+     "back": "c + X/(1+r)^T = p + S0. Find a missing option price."
+    },
+    {
+     "card_id": "CFA1-DER-C011",
+     "skill_id": "CFA1-DER-10",
+     "kind": "formula",
+     "front": "Formula: Binomial option value",
+     "back": "c0 = [pi c_u + (1 - pi) c_d] / (1 + r);  pi = (1 + r - d) / (u - d). Risk-neutral value in one step."
+    },
+    {
+     "card_id": "CFA1-DER-C012",
+     "skill_id": "CFA1-DER-07",
+     "kind": "formula",
+     "front": "Formula: Par swap fixed rate",
+     "back": "fixed rate = (1 - Z_N) / sum Z_i. Annual-pay fixed rate that gives the swap zero value."
+    }
+   ]
+  },
+  {
+   "deck_id": "CFA1-AI",
+   "topic": "AI",
+   "name": "Alternative Investments",
+   "cards": [
+    {
+     "card_id": "CFA1-AI-C001",
+     "skill_id": "CFA1-AI-06",
+     "kind": "concept",
+     "front": "What is a hurdle rate in a hedge fund fee?",
+     "back": "A return the fund must beat before an incentive fee is charged."
+    },
+    {
+     "card_id": "CFA1-AI-C002",
+     "skill_id": "CFA1-AI-03",
+     "kind": "concept",
+     "front": "What is the J-curve?",
+     "back": "Early returns are negative because of fees and costs, then turn positive as investments mature."
+    },
+    {
+     "card_id": "CFA1-AI-C003",
+     "skill_id": "CFA1-AI-04",
+     "kind": "concept",
+     "front": "Why do appraisals understate real estate volatility?",
+     "back": "Appraised values are smoothed and lag the market, so reported returns look less risky."
+    },
+    {
+     "card_id": "CFA1-AI-C004",
+     "skill_id": "CFA1-AI-07",
+     "kind": "concept",
+     "front": "Name one risk specific to digital assets.",
+     "back": "Custody and key loss, regulatory change, or extreme price volatility without cash flows to anchor value."
+    },
+    {
+     "card_id": "CFA1-AI-C005",
+     "skill_id": "CFA1-AI-04",
+     "kind": "formula",
+     "front": "Formula: Capitalisation rate",
+     "back": "cap rate = NOI / value. Value income property: value = NOI / cap rate."
+    },
+    {
+     "card_id": "CFA1-AI-C006",
+     "skill_id": "CFA1-AI-04",
+     "kind": "formula",
+     "front": "Formula: Debt service coverage",
+     "back": "DSCR = NOI / debt service. Lender's cushion."
+    },
+    {
+     "card_id": "CFA1-AI-C007",
+     "skill_id": "CFA1-AI-03",
+     "kind": "formula",
+     "front": "Formula: Private fund multiples",
+     "back": "DPI = distributions / paid-in;  RVPI = NAV / paid-in;  TVPI = DPI + RVPI. Realised, unrealised and total value to paid-in."
+    },
+    {
+     "card_id": "CFA1-AI-C008",
+     "skill_id": "CFA1-AI-02",
+     "kind": "formula",
+     "front": "Formula: Net return after fees",
+     "back": "net = gross - management fee - incentive fee. Check how fees reduce returns."
+    }
+   ]
+  },
+  {
+   "deck_id": "CFA1-PC",
+   "topic": "PC",
+   "name": "Portfolio Construction",
+   "cards": [
+    {
+     "card_id": "CFA1-PC-C001",
+     "skill_id": "CFA1-PC-01",
+     "kind": "concept",
+     "front": "Why does diversification reduce risk?",
+     "back": "Correlation below 1 means losses in one asset are partly offset by gains in another, so portfolio risk is below the weighted average."
+    },
+    {
+     "card_id": "CFA1-PC-C002",
+     "skill_id": "CFA1-PC-02",
+     "kind": "concept",
+     "front": "What does the efficient frontier show?",
+     "back": "The highest expected return for each level of risk."
+    },
+    {
+     "card_id": "CFA1-PC-C003",
+     "skill_id": "CFA1-PC-03",
+     "kind": "concept",
+     "front": "What is an investment policy statement?",
+     "back": "A written plan of the client's objectives and constraints that guides every portfolio decision."
+    },
+    {
+     "card_id": "CFA1-PC-C004",
+     "skill_id": "CFA1-PC-05",
+     "kind": "concept",
+     "front": "Give one cognitive error and one emotional bias.",
+     "back": "Cognitive: anchoring or confirmation bias (flawed reasoning). Emotional: loss aversion or overconfidence (feelings and impulses)."
+    },
+    {
+     "card_id": "CFA1-PC-C005",
+     "skill_id": "CFA1-PC-06",
+     "kind": "concept",
+     "front": "What does 5% one-day VaR of $2 million mean?",
+     "back": "On 5% of days you would expect to lose at least $2 million. It says nothing about how much worse."
+    },
+    {
+     "card_id": "CFA1-PC-C006",
+     "skill_id": "CFA1-PC-01",
+     "kind": "formula",
+     "front": "Formula: Sharpe ratio",
+     "back": "(Rp - Rf) / sigma_p. Excess return per unit of total risk."
+    },
+    {
+     "card_id": "CFA1-PC-C007",
+     "skill_id": "CFA1-PC-01",
+     "kind": "formula",
+     "front": "Formula: Beta",
+     "back": "beta = Cov(Ri, Rm) / Var(Rm) = rho sigma_i / sigma_m. Sensitivity to the market."
+    },
+    {
+     "card_id": "CFA1-PC-C008",
+     "skill_id": "CFA1-PC-02",
+     "kind": "formula",
+     "front": "Formula: Investor utility",
+     "back": "U = E(R) - 0.5 A sigma^2. Rank portfolios for a given investor."
+    },
+    {
+     "card_id": "CFA1-PC-C009",
+     "skill_id": "CFA1-PC-02",
+     "kind": "formula",
+     "front": "Formula: Capital allocation line",
+     "back": "E(Rp) = Rf + [(E(Rc) - Rf) / sigma_c] sigma_p. Return available for a chosen risk."
+    },
+    {
+     "card_id": "CFA1-PC-C010",
+     "skill_id": "CFA1-PC-06",
+     "kind": "formula",
+     "front": "Formula: Parametric value at risk",
+     "back": "VaR = (z sigma - mu) x portfolio value. Loss threshold at a confidence level."
+    }
+   ]
+  }
+ ]
+}

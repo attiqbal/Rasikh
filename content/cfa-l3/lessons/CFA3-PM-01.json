@@ -1,0 +1,39 @@
+{
+ "lesson_id": "LESSON-CFA3-PM-01",
+ "version": 1,
+ "status": "draft",
+ "skill_id": "CFA3-PM-01",
+ "title": "Portfolio performance evaluation",
+ "summary": "Performance Measurement: Portfolio performance evaluation.",
+ "minutes": 8,
+ "provenance": "original_ai_assisted",
+ "author": "Claude (AI-assisted outline)",
+ "copyright_declaration": "Original text written for Examutor. No CFA Institute or prep-provider text.",
+ "blocks": [
+  {
+   "type": "text",
+   "title": "Where this fits",
+   "body": "This lesson is about \"Portfolio performance evaluation\" in Performance Measurement, which carries 5-10% of CFA Level III."
+  },
+  {
+   "type": "key_points",
+   "title": "Formulas to know",
+   "items": [
+    "Treynor ratio: (Rp - Rf) / beta_p",
+    "Jensen's alpha: alpha = Rp - [Rf + beta (Rm - Rf)]",
+    "M-squared: M^2 = Rf + Sharpe_p x sigma_m - Rm",
+    "Sortino ratio: (Rp - MAR) / downside deviation"
+   ]
+  },
+  {
+   "type": "text",
+   "title": "Status",
+   "body": "Outline only. The full explanation, more worked examples and a unit check are still being written, and every lesson is reviewed before students see it."
+  },
+  {
+   "type": "checkpoint",
+   "title": "Try one yourself",
+   "prompt": "Here is a practice question on this skill."
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "mock_version": "cfa-mock-v1",
+ "exam": "cfa-l1",
+ "note": "A typical mock built from the midpoint of each official weight range. Real forms vary inside the ranges; this is Examutor's own blueprint, not an official one.",
+ "rules": [
+  "Non-adaptive: every candidate sees the same kind of form.",
+  "Three options per question; no negative marking.",
+  "Questions are free to revisit inside a session."
+ ],
+ "topic_ranges": {
+  "ETH": "10-15%",
+  "QM": "11-14%",
+  "ECO": "6-9%",
+  "FSA": "11-14%",
+  "CF": "6-9%",
+  "EQ": "11-14%",
+  "FI": "11-14%",
+  "DER": "6-9%",
+  "AI": "6-9%",
+  "PC": "8-12%"
+ },
+ "forms": [
+  {
+   "form_id": "typical",
+   "sessions": [
+    {
+     "session": 1,
+     "questions": 90,
+     "minutes": 135,
+     "topic_counts": {
+      "ETH": 22,
+      "QM": 21,
+      "ECO": 13,
+      "FSA": 21,
+      "CF": 13
+     }
+    },
+    {
+     "session": 2,
+     "questions": 90,
+     "minutes": 135,
+     "topic_counts": {
+      "EQ": 23,
+      "FI": 23,
+      "DER": 13,
+      "AI": 13,
+      "PC": 18
+     }
+    }
+   ]
+  }
+ ]
+}

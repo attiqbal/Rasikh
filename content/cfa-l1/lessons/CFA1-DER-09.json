@@ -1,0 +1,46 @@
+{
+ "lesson_id": "LESSON-CFA1-DER-09",
+ "version": 1,
+ "status": "draft",
+ "skill_id": "CFA1-DER-09",
+ "title": "Put-call parity and replication",
+ "summary": "Derivatives and Risk Management: Put-call parity and replication.",
+ "minutes": 10,
+ "provenance": "original_ai_assisted",
+ "author": "Claude (AI-assisted outline)",
+ "copyright_declaration": "Original text written for Examutor. No CFA Institute or prep-provider text.",
+ "blocks": [
+  {
+   "type": "text",
+   "title": "Where this fits",
+   "body": "This lesson is about \"Put-call parity and replication\" in Derivatives and Risk Management, which carries 6-9% of CFA Level I."
+  },
+  {
+   "type": "key_points",
+   "title": "Formulas to know",
+   "items": [
+    "Put-call parity: c + X/(1+r)^T = p + S0"
+   ]
+  },
+  {
+   "type": "worked_example",
+   "title": "Worked example: put call parity",
+   "problem": "A share trades at $85. A one-year European call with a strike of $85 costs $4.20. The risk-free rate is 3% a year. According to put-call parity, what should a one-year European put with the same strike cost?",
+   "steps": [
+    "c + X/(1 + r)^T = p + S, so p = c + X/(1 + r)^T - S.",
+    "Computed in code and checked a second way: $1.72."
+   ],
+   "answer": "$1.72"
+  },
+  {
+   "type": "text",
+   "title": "Status",
+   "body": "Outline only. The full explanation, more worked examples and a unit check are still being written, and every lesson is reviewed before students see it."
+  },
+  {
+   "type": "checkpoint",
+   "title": "Try one yourself",
+   "prompt": "Here is a practice question on this skill."
+  }
+ ]
+}

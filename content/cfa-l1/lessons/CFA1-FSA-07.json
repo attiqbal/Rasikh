@@ -1,0 +1,47 @@
+{
+ "lesson_id": "LESSON-CFA1-FSA-07",
+ "version": 1,
+ "status": "draft",
+ "skill_id": "CFA1-FSA-07",
+ "title": "Long-term assets",
+ "summary": "Financial Statement Analysis: Long-term assets.",
+ "minutes": 10,
+ "provenance": "original_ai_assisted",
+ "author": "Claude (AI-assisted outline)",
+ "copyright_declaration": "Original text written for Examutor. No CFA Institute or prep-provider text.",
+ "blocks": [
+  {
+   "type": "text",
+   "title": "Where this fits",
+   "body": "This lesson is about \"Long-term assets\" in Financial Statement Analysis, which carries 11-14% of CFA Level I."
+  },
+  {
+   "type": "key_points",
+   "title": "Formulas to know",
+   "items": [
+    "Straight-line depreciation: (cost - salvage) / life",
+    "Double-declining-balance depreciation: rate = 2 / life;  charge = rate x opening book value"
+   ]
+  },
+  {
+   "type": "worked_example",
+   "title": "Worked example: depreciation ddb",
+   "problem": "A machine costs $115,000, has a 10-year life and a salvage value of $6,000. Using double-declining-balance depreciation, what is the depreciation expense in year 2?",
+   "steps": [
+    "DDB uses twice the straight-line rate on opening book value and ignores salvage until the floor.",
+    "Computed in code and checked a second way: $18,400.00."
+   ],
+   "answer": "$18,400.00"
+  },
+  {
+   "type": "text",
+   "title": "Status",
+   "body": "Outline only. The full explanation, more worked examples and a unit check are still being written, and every lesson is reviewed before students see it."
+  },
+  {
+   "type": "checkpoint",
+   "title": "Try one yourself",
+   "prompt": "Here is a practice question on this skill."
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "lesson_id": "LESSON-CFA1-EQ-07",
+ "version": 1,
+ "status": "draft",
+ "skill_id": "CFA1-EQ-07",
+ "title": "Relative valuation with multiples",
+ "summary": "Equities: Relative valuation with multiples.",
+ "minutes": 10,
+ "provenance": "original_ai_assisted",
+ "author": "Claude (AI-assisted outline)",
+ "copyright_declaration": "Original text written for Examutor. No CFA Institute or prep-provider text.",
+ "blocks": [
+  {
+   "type": "text",
+   "title": "Where this fits",
+   "body": "This lesson is about \"Relative valuation with multiples\" in Equities, which carries 11-14% of CFA Level I."
+  },
+  {
+   "type": "key_points",
+   "title": "Formulas to know",
+   "items": [
+    "Price from a multiple: P = EPS x P/E",
+    "Enterprise value: EV = market cap + debt + preferred - cash"
+   ]
+  },
+  {
+   "type": "worked_example",
+   "title": "Worked example: pe value",
+   "problem": "Comparable companies trade at an average price-to-earnings ratio of 16. A company earned $4.20 a share last year. What share price does the multiple imply?",
+   "steps": [
+    "Implied price = P/E x earnings per share.",
+    "Computed in code and checked a second way: $67.20."
+   ],
+   "answer": "$67.20"
+  },
+  {
+   "type": "text",
+   "title": "Status",
+   "body": "Outline only. The full explanation, more worked examples and a unit check are still being written, and every lesson is reviewed before students see it."
+  },
+  {
+   "type": "checkpoint",
+   "title": "Try one yourself",
+   "prompt": "Here is a practice question on this skill."
+  }
+ ]
+}

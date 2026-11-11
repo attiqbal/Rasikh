@@ -1,0 +1,312 @@
+{
+ "path_version": "cfa-path-v1",
+ "exam": "cfa-l2",
+ "note": "Learn teaches in this order: per topic, units in teaching order, then a unit check (a mixed practice set). Every skill appears in exactly one unit. Checked by backend/tests/test_cfa_structure.py.",
+ "study_order": [
+  "ETH",
+  "QM",
+  "FSA",
+  "CF",
+  "EQ",
+  "FI",
+  "DER",
+  "AI",
+  "PC",
+  "ECO"
+ ],
+ "study_order_note": "Regression and time series first, then statement analysis, then valuation (equities, fixed income, derivatives), then alternatives and portfolio topics. Economics is small, so fit it in last. Do one ethics unit each week.",
+ "pathways_choose_one": false,
+ "subjects": [
+  {
+   "id": "ETH",
+   "name": "Ethical and Professional Standards",
+   "goal": "9 modules in 3 units.",
+   "weight": "10-15%",
+   "units": [
+    {
+     "id": "CFA2-ETH-U1",
+     "title": "Code and Standards I to III",
+     "summary": "The Code, professionalism, market integrity and client duties.",
+     "basics": [],
+     "skills": [
+      "CFA2-ETH-01",
+      "CFA2-ETH-02",
+      "CFA2-ETH-03",
+      "CFA2-ETH-04"
+     ]
+    },
+    {
+     "id": "CFA2-ETH-U2",
+     "title": "Standards IV to VII",
+     "summary": "Employer duties, analysis, conflicts and candidate responsibilities.",
+     "basics": [],
+     "skills": [
+      "CFA2-ETH-05",
+      "CFA2-ETH-06",
+      "CFA2-ETH-07",
+      "CFA2-ETH-08"
+     ]
+    },
+    {
+     "id": "CFA2-ETH-U3",
+     "title": "Ethics cases",
+     "summary": "Longer cases, graded by the Standard that was broken.",
+     "basics": [],
+     "skills": [
+      "CFA2-ETH-09"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "QM",
+   "name": "Quantitative Methods",
+   "goal": "7 modules in 2 units.",
+   "weight": "5-10%",
+   "units": [
+    {
+     "id": "CFA2-QM-U1",
+     "title": "Multiple regression",
+     "summary": "Set it up, check the assumptions, judge the fit, and fix misspecification.",
+     "basics": [],
+     "skills": [
+      "CFA2-QM-01",
+      "CFA2-QM-02",
+      "CFA2-QM-03",
+      "CFA2-QM-04"
+     ]
+    },
+    {
+     "id": "CFA2-QM-U2",
+     "title": "Time series and machine learning",
+     "summary": "Time-series models, machine learning, and big data projects.",
+     "basics": [],
+     "skills": [
+      "CFA2-QM-05",
+      "CFA2-QM-06",
+      "CFA2-QM-07"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "FSA",
+   "name": "Financial Statement Analysis",
+   "goal": "6 modules in 2 units.",
+   "weight": "10-15%",
+   "units": [
+    {
+     "id": "CFA2-FSA-U1",
+     "title": "Complex reporting",
+     "summary": "Intercorporate investments, post-employment benefits, share-based pay and multinational operations.",
+     "basics": [],
+     "skills": [
+      "CFA2-FSA-01",
+      "CFA2-FSA-02",
+      "CFA2-FSA-03"
+     ]
+    },
+    {
+     "id": "CFA2-FSA-U2",
+     "title": "Institutions, quality and integration",
+     "summary": "Analysing financial institutions, report quality, and bringing the techniques together.",
+     "basics": [],
+     "skills": [
+      "CFA2-FSA-04",
+      "CFA2-FSA-05",
+      "CFA2-FSA-06"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CF",
+   "name": "Corporate Finance",
+   "goal": "4 modules in 2 units.",
+   "weight": "5-10%",
+   "units": [
+    {
+     "id": "CFA2-CF-U1",
+     "title": "Payouts and sustainability",
+     "summary": "Dividends, repurchases and ESG factors.",
+     "basics": [],
+     "skills": [
+      "CFA2-CF-01",
+      "CFA2-CF-02"
+     ]
+    },
+    {
+     "id": "CFA2-CF-U2",
+     "title": "Cost of capital and restructuring",
+     "summary": "Advanced cost of capital, then mergers and restructurings.",
+     "basics": [],
+     "skills": [
+      "CFA2-CF-03",
+      "CFA2-CF-04"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "EQ",
+   "name": "Equities",
+   "goal": "6 modules in 3 units.",
+   "weight": "10-15%",
+   "units": [
+    {
+     "id": "CFA2-EQ-U1",
+     "title": "Valuation process and dividends",
+     "summary": "Applications of valuation and discounted dividend models.",
+     "basics": [],
+     "skills": [
+      "CFA2-EQ-01",
+      "CFA2-EQ-02"
+     ]
+    },
+    {
+     "id": "CFA2-EQ-U2",
+     "title": "Cash flow and multiples",
+     "summary": "Free cash flow valuation, price and enterprise value multiples.",
+     "basics": [],
+     "skills": [
+      "CFA2-EQ-03",
+      "CFA2-EQ-04"
+     ]
+    },
+    {
+     "id": "CFA2-EQ-U3",
+     "title": "Residual income and private companies",
+     "summary": "Residual income valuation and valuing private firms.",
+     "basics": [],
+     "skills": [
+      "CFA2-EQ-05",
+      "CFA2-EQ-06"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "FI",
+   "name": "Fixed Income",
+   "goal": "5 modules in 2 units.",
+   "weight": "10-15%",
+   "units": [
+    {
+     "id": "CFA2-FI-U1",
+     "title": "Term structure and arbitrage-free valuation",
+     "summary": "Rate dynamics and the arbitrage-free framework.",
+     "basics": [],
+     "skills": [
+      "CFA2-FI-01",
+      "CFA2-FI-02"
+     ]
+    },
+    {
+     "id": "CFA2-FI-U2",
+     "title": "Embedded options and credit",
+     "summary": "Bonds with options, credit models, and credit default swaps.",
+     "basics": [],
+     "skills": [
+      "CFA2-FI-03",
+      "CFA2-FI-04",
+      "CFA2-FI-05"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DER",
+   "name": "Derivatives and Risk Management",
+   "goal": "2 modules in 1 units.",
+   "weight": "5-10%",
+   "units": [
+    {
+     "id": "CFA2-DER-U1",
+     "title": "Forward commitments and contingent claims",
+     "summary": "Pricing forwards and valuing options.",
+     "basics": [],
+     "skills": [
+      "CFA2-DER-01",
+      "CFA2-DER-02"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "AI",
+   "name": "Alternative Investments",
+   "goal": "4 modules in 2 units.",
+   "weight": "5-10%",
+   "units": [
+    {
+     "id": "CFA2-AI-U1",
+     "title": "Commodities and real estate",
+     "summary": "Commodity derivatives, real estate investment types and listed real estate.",
+     "basics": [],
+     "skills": [
+      "CFA2-AI-01",
+      "CFA2-AI-02",
+      "CFA2-AI-03"
+     ]
+    },
+    {
+     "id": "CFA2-AI-U2",
+     "title": "Hedge fund strategies",
+     "summary": "How each strategy earns, and where it hurts.",
+     "basics": [],
+     "skills": [
+      "CFA2-AI-04"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PC",
+   "name": "Portfolio Construction",
+   "goal": "6 modules in 2 units.",
+   "weight": "10-15%",
+   "units": [
+    {
+     "id": "CFA2-PC-U1",
+     "title": "Markets, active management and ETFs",
+     "summary": "Economic links to markets, active management, and exchange-traded funds.",
+     "basics": [],
+     "skills": [
+      "CFA2-PC-01",
+      "CFA2-PC-02",
+      "CFA2-PC-03"
+     ]
+    },
+    {
+     "id": "CFA2-PC-U2",
+     "title": "Factors, risk and backtesting",
+     "summary": "Multifactor models, market risk, and testing a strategy.",
+     "basics": [],
+     "skills": [
+      "CFA2-PC-04",
+      "CFA2-PC-05",
+      "CFA2-PC-06"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ECO",
+   "name": "Economics",
+   "goal": "2 modules in 1 units.",
+   "weight": "5-10%",
+   "units": [
+    {
+     "id": "CFA2-ECO-U1",
+     "title": "Exchange rates and growth",
+     "summary": "Equilibrium exchange rates and what drives long-run growth.",
+     "basics": [],
+     "skills": [
+      "CFA2-ECO-01",
+      "CFA2-ECO-02"
+     ]
+    }
+   ]
+  }
+ ]
+}

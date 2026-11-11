@@ -1,0 +1,351 @@
+{
+ "deck_version": "cfa-decks-v1",
+ "exam": "cfa-l3",
+ "status": "draft",
+ "note": "Original wording. Draft until reviewed; cards come from the concept list and the formula sheet.",
+ "decks": [
+  {
+   "deck_id": "CFA3-ETH",
+   "topic": "ETH",
+   "name": "Ethical and Professional Standards",
+   "cards": [
+    {
+     "card_id": "CFA3-ETH-C001",
+     "skill_id": "CFA3-ETH-10",
+     "kind": "concept",
+     "front": "What does the Asset Manager Code require about client interests?",
+     "back": "Act in the client's best interest, with loyalty, diligence, fair dealing and transparency."
+    },
+    {
+     "card_id": "CFA3-ETH-C002",
+     "skill_id": "CFA3-ETH-07",
+     "kind": "concept",
+     "front": "How should a gift from a client be handled?",
+     "back": "Disclose it to the employer and get permission if it could affect your objectivity."
+    }
+   ]
+  },
+  {
+   "deck_id": "CFA3-AA",
+   "topic": "AA",
+   "name": "Asset Allocation",
+   "cards": [
+    {
+     "card_id": "CFA3-AA-C001",
+     "skill_id": "CFA3-AA-01",
+     "kind": "concept",
+     "front": "What are the main steps in forming capital market expectations?",
+     "back": "Define the need, identify limitations, choose methods, gather data, apply judgement, and monitor and revise."
+    },
+    {
+     "card_id": "CFA3-AA-C002",
+     "skill_id": "CFA3-AA-02",
+     "kind": "concept",
+     "front": "Name two ways to forecast asset class returns.",
+     "back": "Build-up (income plus growth plus valuation change) and discounted cash flow or equilibrium (CAPM) approaches."
+    },
+    {
+     "card_id": "CFA3-AA-C003",
+     "skill_id": "CFA3-AA-04",
+     "kind": "concept",
+     "front": "What is the goal of liability-relative asset allocation?",
+     "back": "Keep surplus safe by matching assets to liabilities (for example duration), then add return-seeking assets."
+    },
+    {
+     "card_id": "CFA3-AA-C004",
+     "skill_id": "CFA3-AA-05",
+     "kind": "concept",
+     "front": "Name two constraints that move an allocation away from the optimum.",
+     "back": "Liquidity needs, regulation, taxes, investment horizon, and concentration limits."
+    },
+    {
+     "card_id": "CFA3-AA-C005",
+     "skill_id": "CFA3-AA-05",
+     "kind": "formula",
+     "front": "Formula: Surplus",
+     "back": "surplus = assets - liabilities. Liability-relative framing for institutions."
+    }
+   ]
+  },
+  {
+   "deck_id": "CFA3-PC",
+   "topic": "PC",
+   "name": "Portfolio Construction",
+   "cards": [
+    {
+     "card_id": "CFA3-PC-C001",
+     "skill_id": "CFA3-PC-01",
+     "kind": "concept",
+     "front": "Passive, active or enhanced indexing?",
+     "back": "Passive tracks the index; enhanced indexing adds small tilts; active makes large bets away from the benchmark."
+    },
+    {
+     "card_id": "CFA3-PC-C002",
+     "skill_id": "CFA3-PC-02",
+     "kind": "concept",
+     "front": "What is immunisation?",
+     "back": "Matching portfolio duration to the liability horizon so interest rate changes offset between price and reinvestment."
+    },
+    {
+     "card_id": "CFA3-PC-C003",
+     "skill_id": "CFA3-PC-06",
+     "kind": "concept",
+     "front": "What is implementation shortfall?",
+     "back": "The difference between the paper portfolio return at the decision price and the actual return after all trading costs."
+    },
+    {
+     "card_id": "CFA3-PC-C004",
+     "skill_id": "CFA3-PC-03",
+     "kind": "formula",
+     "front": "Formula: Mean-variance utility",
+     "back": "U = E(R) - 0.5 A sigma^2. Compare allocations for a given risk aversion."
+    },
+    {
+     "card_id": "CFA3-PC-C005",
+     "skill_id": "CFA3-PC-01",
+     "kind": "formula",
+     "front": "Formula: Active share",
+     "back": "active share = 1/2 sum |w_p - w_b|. How different the holdings are from the benchmark."
+    },
+    {
+     "card_id": "CFA3-PC-C006",
+     "skill_id": "CFA3-PC-02",
+     "kind": "formula",
+     "front": "Formula: Duration of a portfolio",
+     "back": "D_p = sum w_i D_i. Weighted average duration."
+    }
+   ]
+  },
+  {
+   "deck_id": "CFA3-PM",
+   "topic": "PM",
+   "name": "Performance Measurement",
+   "cards": [
+    {
+     "card_id": "CFA3-PM-C001",
+     "skill_id": "CFA3-PM-01",
+     "kind": "concept",
+     "front": "What does performance attribution answer?",
+     "back": "Where excess return came from: asset allocation, security selection, and interaction."
+    },
+    {
+     "card_id": "CFA3-PM-C002",
+     "skill_id": "CFA3-PM-03",
+     "kind": "concept",
+     "front": "What is a composite?",
+     "back": "A grouping of portfolios managed to the same strategy, used to present a firm's performance."
+    },
+    {
+     "card_id": "CFA3-PM-C003",
+     "skill_id": "CFA3-PM-01",
+     "kind": "formula",
+     "front": "Formula: Treynor ratio",
+     "back": "(Rp - Rf) / beta_p. Excess return per unit of systematic risk."
+    },
+    {
+     "card_id": "CFA3-PM-C004",
+     "skill_id": "CFA3-PM-01",
+     "kind": "formula",
+     "front": "Formula: Jensen's alpha",
+     "back": "alpha = Rp - [Rf + beta (Rm - Rf)]. Return above what CAPM requires."
+    },
+    {
+     "card_id": "CFA3-PM-C005",
+     "skill_id": "CFA3-PM-01",
+     "kind": "formula",
+     "front": "Formula: M-squared",
+     "back": "M^2 = Rf + Sharpe_p x sigma_m - Rm. Risk-adjusted excess return in percentage points."
+    },
+    {
+     "card_id": "CFA3-PM-C006",
+     "skill_id": "CFA3-PM-01",
+     "kind": "formula",
+     "front": "Formula: Sortino ratio",
+     "back": "(Rp - MAR) / downside deviation. Only downside risk counts."
+    }
+   ]
+  },
+  {
+   "deck_id": "CFA3-DRM",
+   "topic": "DRM",
+   "name": "Derivatives and Risk Management",
+   "cards": [
+    {
+     "card_id": "CFA3-DRM-C001",
+     "skill_id": "CFA3-DRM-01",
+     "kind": "concept",
+     "front": "What does a collar do?",
+     "back": "Long stock, long put, short call: limits both downside and upside, often for little or no net premium."
+    },
+    {
+     "card_id": "CFA3-DRM-C002",
+     "skill_id": "CFA3-DRM-03",
+     "kind": "concept",
+     "front": "What does a hedge ratio of 0.5 mean?",
+     "back": "Half of the foreign currency exposure is hedged and half is left open."
+    },
+    {
+     "card_id": "CFA3-DRM-C003",
+     "skill_id": "CFA3-DRM-01",
+     "kind": "formula",
+     "front": "Formula: Covered call breakeven and maximum profit",
+     "back": "breakeven = S0 - premium;  max profit = X - S0 + premium. Long stock, short call."
+    },
+    {
+     "card_id": "CFA3-DRM-C004",
+     "skill_id": "CFA3-DRM-01",
+     "kind": "formula",
+     "front": "Formula: Protective put floor",
+     "back": "minimum value = X - premium. Long stock, long put."
+    },
+    {
+     "card_id": "CFA3-DRM-C005",
+     "skill_id": "CFA3-DRM-03",
+     "kind": "formula",
+     "front": "Formula: Hedge cost from forward points",
+     "back": "forward premium or discount = (F - S) / S. Cost of hedging with a forward."
+    },
+    {
+     "card_id": "CFA3-DRM-C006",
+     "skill_id": "CFA3-DRM-02",
+     "kind": "formula",
+     "front": "Formula: Futures needed to change duration",
+     "back": "N = (D_target - D_current) / D_futures x (portfolio value / futures price). Adjust interest rate exposure with futures."
+    }
+   ]
+  },
+  {
+   "deck_id": "CFA3-PMP",
+   "topic": "PMP",
+   "name": "Portfolio Management pathway",
+   "cards": [
+    {
+     "card_id": "CFA3-PMP-C001",
+     "skill_id": "CFA3-PMP-01",
+     "kind": "concept",
+     "front": "Name two ways to track an equity index.",
+     "back": "Full replication, or sampling (stratified or optimised) when the index is large or illiquid; derivatives and ETFs are other routes."
+    },
+    {
+     "card_id": "CFA3-PMP-C002",
+     "skill_id": "CFA3-PMP-02",
+     "kind": "concept",
+     "front": "What is the difference between value and growth styles?",
+     "back": "Value buys cheap relative to fundamentals; growth buys companies expected to grow earnings faster than the market, usually at higher multiples."
+    },
+    {
+     "card_id": "CFA3-PMP-C003",
+     "skill_id": "CFA3-PMP-04",
+     "kind": "concept",
+     "front": "How does cash flow matching differ from duration matching?",
+     "back": "Cash flow matching buys bonds whose payments equal each liability; duration matching only equates sensitivity to rates and needs rebalancing."
+    },
+    {
+     "card_id": "CFA3-PMP-C004",
+     "skill_id": "CFA3-PMP-05",
+     "kind": "concept",
+     "front": "What is a barbell versus a bullet?",
+     "back": "A bullet clusters maturities at one point; a barbell holds short and long maturities, with different convexity and curve exposure for similar duration."
+    },
+    {
+     "card_id": "CFA3-PMP-C005",
+     "skill_id": "CFA3-PMP-07",
+     "kind": "concept",
+     "front": "Why might a large order be split over time?",
+     "back": "To reduce market impact, trading off against the risk that the price moves while waiting."
+    }
+   ]
+  },
+  {
+   "deck_id": "CFA3-PMK",
+   "topic": "PMK",
+   "name": "Private Markets pathway",
+   "cards": [
+    {
+     "card_id": "CFA3-PMK-C001",
+     "skill_id": "CFA3-PMK-03",
+     "kind": "concept",
+     "front": "What do capital calls and distributions do to a private fund investor's cash?",
+     "back": "Calls draw cash in over the investment period; distributions return it later, so liquidity planning is needed."
+    },
+    {
+     "card_id": "CFA3-PMK-C002",
+     "skill_id": "CFA3-PMK-06",
+     "kind": "concept",
+     "front": "Why is leverage a bigger concern in private real estate?",
+     "back": "It magnifies returns and losses, and illiquidity means forced sales at bad prices."
+    },
+    {
+     "card_id": "CFA3-PMK-C003",
+     "skill_id": "CFA3-PMK-03",
+     "kind": "concept",
+     "front": "Name three private equity strategies.",
+     "back": "Venture capital, growth equity and buyouts."
+    },
+    {
+     "card_id": "CFA3-PMK-C004",
+     "skill_id": "CFA3-PMK-04",
+     "kind": "concept",
+     "front": "Why do private lenders earn an illiquidity premium?",
+     "back": "Loans are hard to sell and information is limited, so lenders require extra return for locking up capital."
+    },
+    {
+     "card_id": "CFA3-PMK-C005",
+     "skill_id": "CFA3-PMK-07",
+     "kind": "concept",
+     "front": "What makes infrastructure cash flows attractive?",
+     "back": "Long-lived, often inflation-linked, monopoly-like revenues with stable demand, though regulatory and construction risks apply."
+    }
+   ]
+  },
+  {
+   "deck_id": "CFA3-PWP",
+   "topic": "PWP",
+   "name": "Private Wealth pathway",
+   "cards": [
+    {
+     "card_id": "CFA3-PWP-C001",
+     "skill_id": "CFA3-PWP-03",
+     "kind": "concept",
+     "front": "What is the first step of working with a private wealth client?",
+     "back": "Understand their goals, family, tax and legal situation, and risk capacity before proposing investments."
+    },
+    {
+     "card_id": "CFA3-PWP-C002",
+     "skill_id": "CFA3-PWP-05",
+     "kind": "concept",
+     "front": "Name a way to reduce estate tax exposure.",
+     "back": "Gifting during life, trusts, and charitable giving, subject to the rules of the jurisdiction."
+    },
+    {
+     "card_id": "CFA3-PWP-C003",
+     "skill_id": "CFA3-PWP-06",
+     "kind": "concept",
+     "front": "Why does behaviour matter more with wealthy clients?",
+     "back": "Concentrated holdings, family dynamics and emotional attachment to assets can drive poor decisions even when the numbers are clear."
+    },
+    {
+     "card_id": "CFA3-PWP-C004",
+     "skill_id": "CFA3-PWP-07",
+     "kind": "concept",
+     "front": "Name two vehicles for passing on wealth.",
+     "back": "Gifts and trusts, with wills, foundations or family entities depending on the jurisdiction."
+    },
+    {
+     "card_id": "CFA3-PWP-C005",
+     "skill_id": "CFA3-PWP-04",
+     "kind": "formula",
+     "front": "Formula: After-tax return",
+     "back": "r_after = r (1 - t). Taxable account return."
+    },
+    {
+     "card_id": "CFA3-PWP-C006",
+     "skill_id": "CFA3-PWP-04",
+     "kind": "formula",
+     "front": "Formula: After-tax future value",
+     "back": "FV = PV [1 + r (1 - t)]^N. Taxable account growth."
+    }
+   ]
+  }
+ ]
+}

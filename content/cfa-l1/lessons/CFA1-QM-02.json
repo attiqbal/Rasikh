@@ -1,0 +1,60 @@
+{
+ "lesson_id": "LESSON-CFA1-QM-02",
+ "version": 1,
+ "status": "draft",
+ "skill_id": "CFA1-QM-02",
+ "title": "Types of return measures",
+ "summary": "Quantitative Methods: Types of return measures.",
+ "minutes": 10,
+ "provenance": "original_ai_assisted",
+ "author": "Claude (AI-assisted outline)",
+ "copyright_declaration": "Original text written for Examutor. No CFA Institute or prep-provider text.",
+ "blocks": [
+  {
+   "type": "text",
+   "title": "Where this fits",
+   "body": "This lesson is about \"Types of return measures\" in Quantitative Methods, which carries 11-14% of CFA Level I."
+  },
+  {
+   "type": "key_points",
+   "title": "Formulas to know",
+   "items": [
+    "Holding period return: HPR = (P1 - P0 + D1) / P0",
+    "Effective annual rate: EAR = (1 + r / m)^m - 1",
+    "Continuously compounded rate: EAR = e^r - 1",
+    "Geometric mean return: RG = [(1+R1)(1+R2)...(1+Rn)]^(1/n) - 1"
+   ]
+  },
+  {
+   "type": "worked_example",
+   "title": "Worked example: effective annual rate",
+   "problem": "A bank quotes a stated annual rate of 12% compounded quarterly. What is the effective annual rate?",
+   "steps": [
+    "EAR = (1 + stated / m)^m - 1.",
+    "More frequent compounding raises the effective rate.",
+    "Computed in code and checked a second way: 12.55%."
+   ],
+   "answer": "12.55%"
+  },
+  {
+   "type": "worked_example",
+   "title": "Worked example: holding period return",
+   "problem": "An investor buys a share for $30, collects a dividend of $0.50, and sells it a year later for $34. What is the holding period return?",
+   "steps": [
+    "HPR = (ending price + dividends - beginning price) / beginning price.",
+    "Computed in code and checked a second way: 15.00%."
+   ],
+   "answer": "15.00%"
+  },
+  {
+   "type": "text",
+   "title": "Status",
+   "body": "Outline only. The full explanation, more worked examples and a unit check are still being written, and every lesson is reviewed before students see it."
+  },
+  {
+   "type": "checkpoint",
+   "title": "Try one yourself",
+   "prompt": "Here is a practice question on this skill."
+  }
+ ]
+}

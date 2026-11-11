@@ -1,0 +1,48 @@
+{
+ "lesson_id": "LESSON-CFA1-FI-11",
+ "version": 1,
+ "status": "draft",
+ "skill_id": "CFA1-FI-11",
+ "title": "Duration measures",
+ "summary": "Fixed Income: Duration measures.",
+ "minutes": 10,
+ "provenance": "original_ai_assisted",
+ "author": "Claude (AI-assisted outline)",
+ "copyright_declaration": "Original text written for Examutor. No CFA Institute or prep-provider text.",
+ "blocks": [
+  {
+   "type": "text",
+   "title": "Where this fits",
+   "body": "This lesson is about \"Duration measures\" in Fixed Income, which carries 11-14% of CFA Level I."
+  },
+  {
+   "type": "key_points",
+   "title": "Formulas to know",
+   "items": [
+    "Modified duration: ModDur = MacDur / (1 + y/m)",
+    "Price change from duration: %dP = -ModDur x dy",
+    "Money duration and PVBP: money duration = ModDur x price;  PVBP = money duration x 0.0001"
+   ]
+  },
+  {
+   "type": "worked_example",
+   "title": "Worked example: modified duration change",
+   "problem": "A bond has a modified duration of 9.1. If its yield falls by 0.25 percentage points, what is the approximate percentage change in price?",
+   "steps": [
+    "Percentage price change is approximately -modified duration x change in yield; prices move opposite to yields.",
+    "Computed in code and checked a second way: +2.27%."
+   ],
+   "answer": "+2.27%"
+  },
+  {
+   "type": "text",
+   "title": "Status",
+   "body": "Outline only. The full explanation, more worked examples and a unit check are still being written, and every lesson is reviewed before students see it."
+  },
+  {
+   "type": "checkpoint",
+   "title": "Try one yourself",
+   "prompt": "Here is a practice question on this skill."
+  }
+ ]
+}

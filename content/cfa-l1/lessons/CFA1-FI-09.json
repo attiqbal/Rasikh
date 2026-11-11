@@ -1,0 +1,46 @@
+{
+ "lesson_id": "LESSON-CFA1-FI-09",
+ "version": 1,
+ "status": "draft",
+ "skill_id": "CFA1-FI-09",
+ "title": "Spot, par and forward curves",
+ "summary": "Fixed Income: Spot, par and forward curves.",
+ "minutes": 10,
+ "provenance": "original_ai_assisted",
+ "author": "Claude (AI-assisted outline)",
+ "copyright_declaration": "Original text written for Examutor. No CFA Institute or prep-provider text.",
+ "blocks": [
+  {
+   "type": "text",
+   "title": "Where this fits",
+   "body": "This lesson is about \"Spot, par and forward curves\" in Fixed Income, which carries 11-14% of CFA Level I."
+  },
+  {
+   "type": "key_points",
+   "title": "Formulas to know",
+   "items": [
+    "Implied forward rate: (1 + z_B)^B = (1 + z_A)^A (1 + f_A,B-A)^(B-A)"
+   ]
+  },
+  {
+   "type": "worked_example",
+   "title": "Worked example: forward rate",
+   "problem": "The one-year spot rate is 2.0% and the two-year spot rate is 3.6%, both annual. What is the implied one-year forward rate one year from now?",
+   "steps": [
+    "(1 + s2)^2 = (1 + s1)(1 + f), so f = (1 + s2)^2 / (1 + s1) - 1.",
+    "Computed in code and checked a second way: 5.23%."
+   ],
+   "answer": "5.23%"
+  },
+  {
+   "type": "text",
+   "title": "Status",
+   "body": "Outline only. The full explanation, more worked examples and a unit check are still being written, and every lesson is reviewed before students see it."
+  },
+  {
+   "type": "checkpoint",
+   "title": "Try one yourself",
+   "prompt": "Here is a practice question on this skill."
+  }
+ ]
+}
