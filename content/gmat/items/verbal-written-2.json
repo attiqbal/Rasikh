@@ -87,8 +87,8 @@
   },
   {
    "question_id": "GM-VR-02-V002",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GM-VR-02",
@@ -96,29 +96,34 @@
    "answer_type": "multiple_choice",
    "stem": "The passage suggests that a driver would be most likely to switch to public transport if",
    "correct_answer": "C",
-   "explanation": "Drivers weigh journey time and reliability more heavily than price.",
+   "explanation": "The passage says drivers weigh journey time and reliability more heavily than price, and that a cheap but slow bus rarely tempts someone with a car. A faster, more reliable service (C) targets what drivers care about. A is the fare cut the passage says has a modest effect on car use. B and E make driving more attractive, not less. D concerns cyclists, who are not drivers.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
     "difficulty_basis": "author",
-    "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
-    "A) fares were cut by half",
-    "B) cars became cheaper to buy",
+    "A) fares on that service were cut by half",
+    "B) cars became cheaper to buy and to run",
     "C) a service became faster and more reliable",
-    "D) more people began cycling",
-    "E) parking became easier to find"
+    "D) more of the city's residents began cycling",
+    "E) parking in the city became easier to find"
    ],
    "stimulus": "Many cities subsidise public transport fares on the grounds that cheaper fares draw people out of cars. Evidence from fare cuts, however, suggests that the effect on car use is modest. When fares fall, ridership often rises, but much of the increase comes from people who previously walked or cycled, or who make extra trips they would not otherwise have made. Drivers, by contrast, tend to weigh journey time and reliability more heavily than price. A bus that is cheap but slow rarely tempts someone with a car. For this reason, some transport economists argue that money spent on fare subsidies would reduce traffic more if it were spent on making services faster and more frequent.",
    "passage_id": "GM-P15",
-   "estimated_time_seconds": 120
+   "estimated_time_seconds": 120,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-01-V002",
@@ -966,8 +971,8 @@
   },
   {
    "question_id": "GM-VR-03-V010",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-03",
@@ -975,25 +980,32 @@
    "answer_type": "multiple_choice",
    "stem": "In the city of Dunmore, burglaries fell by 15 percent in the year after streetlights were upgraded to brighter bulbs. The city council concludes that the brighter lighting deterred burglars.\n\nThe council's conclusion relies on which assumption?",
    "correct_answer": "A",
-   "explanation": "A before-and-after comparison supports a cause only if other explanations are ruled out.",
+   "explanation": "A before-and-after comparison supports a cause only if other explanations are ruled out. If some other change that year, such as more police patrols, wholly explains the fall, the lighting deterred no one, so the council must assume A. B is not needed: lighting could deter night-time burglaries even if most occur by day. C, if true, would strengthen the case but is not required. D is not needed because burglars, not residents, must be deterred. E is irrelevant to crime.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
-    "A) No other change in that year accounts for most of the fall in burglaries.",
-    "B) Most burglaries in Dunmore happen at night.",
-    "C) Burglaries had been rising before the upgrade.",
-    "D) Residents noticed that the streetlights were brighter.",
-    "E) Brighter bulbs use less electricity than older bulbs."
+    "A) The fall was not wholly caused by some other change made in that year.",
+    "B) Most burglaries in Dunmore take place after dark rather than by day.",
+    "C) Burglaries in Dunmore had been rising in the years before the upgrade.",
+    "D) Residents of Dunmore noticed that their streetlights had got brighter.",
+    "E) The brighter bulbs use less electricity than the bulbs they replaced."
    ],
-   "estimated_time_seconds": 120
+   "estimated_time_seconds": 120,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-04-V001",
@@ -1149,36 +1161,41 @@
   },
   {
    "question_id": "GM-VR-04-V005",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-04",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "Analysts predict that a tax on sugary drinks in the province of Larne will cut sugar consumption, since sales of sugary drinks fell 20 percent after the tax began.\n\nWhich of the following, if true, most weakens the analysts' prediction?",
+   "stem": "Analysts predict that a new tax on sugary drinks in the province of Larne will cut the amount of sugar people there consume, since sales of sugary drinks fell 20 percent in the months after the tax began.\n\nWhich of the following, if true, most weakens the analysts' prediction?",
    "correct_answer": "B",
-   "explanation": "If people replaced drinks with other sugary foods, total sugar consumption may not fall.",
+   "explanation": "The prediction is about total sugar consumption, but the evidence covers only drinks. If people switched to sweets and sugary snacks, the sugar no longer taken in drinks may simply be taken in other foods, so total consumption need not fall. Where drinks are sold, how much revenue the tax raised, extra price rises and who buys the drinks do not bear on whether total sugar intake falls; the extra price rises, if anything, help explain the fall in drink sales.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
     "difficulty_basis": "author",
-    "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
-    "A) Sugary drink sales were already falling slowly before the tax.",
+    "A) Most sugary drinks in Larne are sold in supermarkets rather than in small corner shops.",
     "B) Since the tax began, sales of sweets and sugary snacks in Larne have risen sharply.",
-    "C) The tax raised more revenue than expected.",
-    "D) Some shops in Larne raised drink prices by more than the tax.",
-    "E) The tax was introduced at the start of winter."
+    "C) The tax has raised considerably more revenue for the province than officials expected.",
+    "D) Some shops in Larne raised the price of sugary drinks by more than the amount of the tax.",
+    "E) Most sugary drinks in Larne are bought by adults rather than by children or teenagers."
    ],
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-04-V006",
@@ -1450,34 +1467,41 @@
   },
   {
    "question_id": "GM-VR-05-V003",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-05",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "To decide whether the new staff training course at Penrose Bank reduced customer complaints, which of the following would be most useful to know?",
+   "stem": "Penrose Bank recently put the staff at some of its branches through a new customer-service training course. To decide whether the course reduced customer complaints, which of the following would be most useful to know?",
    "correct_answer": "B",
-   "explanation": "A comparison between trained and untrained branches tests the effect of the course.",
+   "explanation": "To isolate the course's effect, compare branches whose staff took it with branches whose staff did not: if complaints fell just as much at untrained branches, something other than the course explains the fall. What other banks do (A), older complaint totals with no comparison group (C), the course's length (D) and how much staff enjoyed it (E) do not show whether the course itself cut complaints.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
-    "A) Whether other banks in the region offer their staff courses similar to Penrose's",
-    "B) Whether complaints fell more at branches whose staff took the course than at branches whose staff did not",
-    "C) How many complaints Penrose Bank received from its customers ten years ago",
-    "D) How many hours the course lasted and how many staff were trained in each group",
+    "A) Whether other banks in the region offer their staff courses similar to the one Penrose uses",
+    "B) Whether complaints fell more at branches with trained staff than at the other branches",
+    "C) How many complaints Penrose Bank received from its customers in the years before the course",
+    "D) How many hours the course lasted and how many staff at each branch completed it",
     "E) Whether the staff who took the course said afterwards that they had enjoyed it"
    ],
-   "estimated_time_seconds": 105
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-05-V004",

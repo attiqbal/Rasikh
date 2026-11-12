@@ -1,0 +1,1766 @@
+{
+ "note": "Rewritten 2026-11-12 after the delegated AI review held these items (one new version each, draft until re-reviewed).",
+ "items": {
+  "GM-DI-01-U015": {
+   "question_id": "GM-DI-01-U015",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 6,
+   "answer_type": "data_sufficiency",
+   "stem": "Every student in a class of boys and girls took the same test. Is the average (arithmetic mean) score of all the students in the class greater than 75?\n\n(1) The average score of the boys is 72, and the average score of the girls is 80.\n(2) The class has more girls than boys.",
+   "correct_answer": "C",
+   "explanation": "The class average is a weighted average of the boys' and girls' averages. Statement (1) alone: the class average lies between 72 and 80, but it could be below 75 (mostly boys) or above 75 (mostly girls), so it is not sufficient. Statement (2) alone gives no scores, so it is not sufficient. Together: the girls' weight is more than one half, so the class average is more than the midpoint of 72 and 80, which is 76. Since 76 > 75 the answer is a definite Yes, so both statements together are sufficient. (Using (2) alone is a trap: knowing there are more girls says nothing about anyone's scores.)",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  "GM-DI-01-U034": {
+   "question_id": "GM-DI-01-U034",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 6,
+   "answer_type": "data_sufficiency",
+   "stem": "A car drove from Pell to Quorn in exactly two stages, with no stops; the second stage began where the first ended and finished at Quorn. What was the car's average speed, in kilometres per hour, for the whole trip?\n\n(1) The first stage was 60 kilometres long and took 1.5 hours.\n(2) The second stage covered 40 percent of the total distance and took 1 hour.",
+   "correct_answer": "C",
+   "explanation": "Average speed = total distance / total time. Statement (1) alone gives the first stage only; the length and time of the second stage are unknown, so it is not sufficient. Statement (2) alone gives the second stage's time but no distance at all, so it is not sufficient. Together: the first stage is the other 60 percent of the trip, so 60 km is 60 percent of the total, giving a total of 100 km. The total time is 1.5 + 1 = 2.5 hours, so the average speed is 100 / 2.5 = 40 km/h. Both statements together are sufficient.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  "GM-DI-02-D027": {
+   "question_id": "GM-DI-02-D027",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Table Analysis",
+   "skill_id": "GM-DI-02",
+   "difficulty_initial": 5,
+   "answer_type": "table_analysis",
+   "stem": "The table shows the number of employees and the average annual salary, in thousands of dollars, in five departments of a firm.\n\nFor each statement, select Yes if it is true based on the information in the table. Otherwise select No.",
+   "correct_answer": "N|Y|Y",
+   "explanation": "Total payroll = employees x average salary (in $ thousands): Sales 33 x 131 = 4,323; Support 7 x 118 = 826; Research 13 x 85 = 1,105; Finance 38 x 91 = 3,458; Legal 4 x 57 = 228. Statement 1: Research 1,105 < Finance 3,458, so No. Statement 2: Sales has the highest average salary (131) and the largest payroll (4,323), so Yes. Statement 3: the total payroll is 9,940 for 95 employees, an average of about 104.6, which is more than 100, so Yes. (The simple mean of the five department averages, 96.4, is a trap: it ignores department sizes.)",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "GM-DI-02:ta_payroll",
+   "table": [
+    [
+     "Department",
+     "Employees",
+     "Average salary ($ thousands)"
+    ],
+    [
+     "Sales",
+     "33",
+     "131"
+    ],
+    [
+     "Support",
+     "7",
+     "118"
+    ],
+    [
+     "Research",
+     "13",
+     "85"
+    ],
+    [
+     "Finance",
+     "38",
+     "91"
+    ],
+    [
+     "Legal",
+     "4",
+     "57"
+    ]
+   ],
+   "statements": [
+    "The total payroll of Research is greater than that of Finance",
+    "The department with the highest average salary has the largest total payroll",
+    "The average salary of all 95 employees in the five departments is more than $100 thousand"
+   ],
+   "statement_options": [
+    "Yes",
+    "No"
+   ],
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  "GM-DI-02-G006": {
+   "question_id": "GM-DI-02-G006",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Table Analysis",
+   "skill_id": "GM-DI-02",
+   "difficulty_initial": 5,
+   "answer_type": "table_analysis",
+   "stem": "The table shows the value of goods exported by five countries, in billions of dollars, in 2023 and 2024.\n\nFor each statement, select Yes if it is true based on the information in the table. Otherwise select No.",
+   "correct_answer": "Y|Y|N",
+   "explanation": "Statement 1: Corvia fell from 134 to 127, a drop of 7/134, about 5.2 percent; Belmora fell from 97 to 91, a drop of 6/97, about 6.2 percent. Corvia's percent decrease is smaller, so Yes. Statement 2: Corvia is largest in both years (134 and 127), so Yes. Statement 3: totals are 346 in 2023 and 374 in 2024, a rise of 28/346, about 8.1 percent, so No.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "GM-DI-02:ta_exports",
+   "table": [
+    [
+     "Country",
+     "2023",
+     "2024"
+    ],
+    [
+     "Arland",
+     "41",
+     "42"
+    ],
+    [
+     "Belmora",
+     "97",
+     "91"
+    ],
+    [
+     "Corvia",
+     "134",
+     "127"
+    ],
+    [
+     "Dorvana",
+     "33",
+     "33"
+    ],
+    [
+     "Estova",
+     "41",
+     "81"
+    ]
+   ],
+   "statements": [
+    "Corvia's exports fell by a smaller percent than Belmora's exports did",
+    "The country with the largest exports in 2023 also had the largest exports in 2024",
+    "Total exports of the five countries rose by more than 25 percent"
+   ],
+   "statement_options": [
+    "Yes",
+    "No"
+   ],
+   "estimated_time_seconds": 135,
+   "calculator_allowed": true
+  },
+  "GM-DI-02-U003": {
+   "question_id": "GM-DI-02-U003",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Table Analysis",
+   "skill_id": "GM-DI-02",
+   "difficulty_initial": 6,
+   "answer_type": "table_analysis",
+   "stem": "The table shows, for each of five bus depots, the number of buses, the average distance each bus travels per day, and the buses' average fuel use.\n\nFor each statement, select Yes if it is true based on the information in the table. Otherwise select No.",
+   "correct_answer": "N|Y|N",
+   "explanation": "Daily distance = buses x km per bus: Ashgrove 8,820; Belmont 7,280; Carrow 9,900; Danby 8,640; Elmstead 6,000 (total 40,640 km). Daily fuel = distance x rate / 100: Ashgrove 3,351.6; Belmont 2,511.6; Carrow 4,059.0; Danby 3,110.4; Elmstead 1,920.0 (total 14,952.6 litres). Statement 1: 14,952.6 / 40,640 x 100 is about 36.8 litres per 100 km, which is not more than 37, so No (the simple mean of the five rates, 36.3, is also below 37). Statement 2: Carrow has both the greatest distance (9,900 km) and the most fuel (4,059 litres), so Yes. Statement 3: Carrow would save 9,900 x (41.0 - 32.0) / 100 = 891 litres, which is less than 900, so No.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "table": [
+    [
+     "Depot",
+     "Buses",
+     "Km per bus per day",
+     "Litres per 100 km"
+    ],
+    [
+     "Ashgrove",
+     "42",
+     "210",
+     "38.0"
+    ],
+    [
+     "Belmont",
+     "28",
+     "260",
+     "34.5"
+    ],
+    [
+     "Carrow",
+     "55",
+     "180",
+     "41.0"
+    ],
+    [
+     "Danby",
+     "36",
+     "240",
+     "36.0"
+    ],
+    [
+     "Elmstead",
+     "20",
+     "300",
+     "32.0"
+    ]
+   ],
+   "statements": [
+    "For the five depots combined, the buses use more than 37 litres of fuel for every 100 km they travel",
+    "The depot whose buses travel the greatest total distance per day also uses the most fuel per day",
+    "If Carrow's buses used fuel at Elmstead's rate and travelled the same distances, Carrow would use more than 900 fewer litres per day"
+   ],
+   "statement_options": [
+    "Yes",
+    "No"
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  "GM-DI-03-D021": {
+   "question_id": "GM-DI-03-D021",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Graphics Interpretation",
+   "skill_id": "GM-DI-03",
+   "difficulty_initial": 5,
+   "answer_type": "graphics_interpretation",
+   "stem": "The line graph shows the number of subscribers to a newsletter at the start of each year from 2020 to 2023; each point is labelled with its exact value.\n\nThe greatest percent increase from one year to the next was from (i)______. From the start of 2020 to the start of 2023, the number of subscribers grew by (ii)______.",
+   "correct_answer": "C|C",
+   "explanation": "Year-to-year changes: 2020 to 2021: 400 to 460, +15.0%; 2021 to 2022: 460 to 420, about -8.7%; 2022 to 2023: 420 to 540, about +28.6%. The greatest percent increase is 2022 to 2023. Overall: 400 to 540 is +35%, which is between 30% and 50%. (The 2022 to 2023 rise of 120 is also the largest absolute rise, but the percent is what is asked; the 2020 to 2021 rise of 60 starts from the largest base, so its percent is smaller.)",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "GM-DI-03:gi_growth",
+   "blanks": [
+    {
+     "label": "i",
+     "options": [
+      "2020 to 2021",
+      "2021 to 2022",
+      "2022 to 2023"
+     ],
+     "correct": "2022 to 2023",
+     "correct_letter": "C"
+    },
+    {
+     "label": "ii",
+     "options": [
+      "less than 10%",
+      "between 10% and 30%",
+      "between 30% and 50%",
+      "more than 50%"
+     ],
+     "correct": "between 30% and 50%",
+     "correct_letter": "C"
+    }
+   ],
+   "figure": {
+    "asset": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 300\" role=\"img\" font-family=\"sans-serif\" font-size=\"12\"><text x=\"240\" y=\"20\" text-anchor=\"middle\" font-size=\"14\">Subscribers</text><line x1=\"56\" y1=\"260.0\" x2=\"450\" y2=\"260.0\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"264.0\" text-anchor=\"end\">0</text><line x1=\"56\" y1=\"222.7\" x2=\"450\" y2=\"222.7\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"226.7\" text-anchor=\"end\">100</text><line x1=\"56\" y1=\"185.3\" x2=\"450\" y2=\"185.3\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"189.3\" text-anchor=\"end\">200</text><line x1=\"56\" y1=\"148.0\" x2=\"450\" y2=\"148.0\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"152.0\" text-anchor=\"end\">300</text><line x1=\"56\" y1=\"110.7\" x2=\"450\" y2=\"110.7\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"114.7\" text-anchor=\"end\">400</text><line x1=\"56\" y1=\"73.3\" x2=\"450\" y2=\"73.3\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"77.3\" text-anchor=\"end\">500</text><line x1=\"56\" y1=\"36.0\" x2=\"450\" y2=\"36.0\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"40.0\" text-anchor=\"end\">600</text><circle cx=\"56.0\" cy=\"110.7\" r=\"3\" fill=\"#a5544a\"/><text x=\"56.0\" y=\"102.7\" text-anchor=\"start\" font-weight=\"bold\">400</text><text x=\"56.0\" y=\"276\" text-anchor=\"middle\">2020</text><circle cx=\"187.3\" cy=\"88.3\" r=\"3\" fill=\"#a5544a\"/><text x=\"187.3\" y=\"80.3\" text-anchor=\"middle\" font-weight=\"bold\">460</text><text x=\"187.3\" y=\"276\" text-anchor=\"middle\">2021</text><circle cx=\"318.7\" cy=\"103.2\" r=\"3\" fill=\"#a5544a\"/><text x=\"318.7\" y=\"95.2\" text-anchor=\"middle\" font-weight=\"bold\">420</text><text x=\"318.7\" y=\"276\" text-anchor=\"middle\">2022</text><circle cx=\"450.0\" cy=\"58.4\" r=\"3\" fill=\"#a5544a\"/><text x=\"450.0\" y=\"50.4\" text-anchor=\"end\" font-weight=\"bold\">540</text><text x=\"450.0\" y=\"276\" text-anchor=\"middle\">2023</text><polyline points=\"56.0,110.7 187.3,88.3 318.7,103.2 450.0,58.4\" fill=\"none\" stroke=\"#a5544a\" stroke-width=\"2\"/><text x=\"14\" y=\"148\" transform=\"rotate(-90 14 148)\" text-anchor=\"middle\">Subscribers</text></svg>",
+    "alt_text": "Line graph of subscribers: 2020 400, 2021 460, 2022 420, 2023 540."
+   },
+   "estimated_time_seconds": 150,
+   "calculator_allowed": true
+  },
+  "GM-DI-04-D001": {
+   "question_id": "GM-DI-04-D001",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Two-Part Analysis",
+   "skill_id": "GM-DI-04",
+   "difficulty_initial": 4,
+   "answer_type": "two_part_analysis",
+   "stem": "Select a value for x and a value for y that together satisfy both equations 2x + 2y = 18 and 5x = 4y. Make only one selection in each column.",
+   "correct_answer": "B|C",
+   "explanation": "From 2x + 2y = 18, x + y = 9. From 5x = 4y, y = 5x/4. Then x + 5x/4 = 9, so 9x/4 = 9 and x = 4; y = 9 - 4 = 5. Check: 2(4) + 2(5) = 18 and 5(4) = 20 = 4(5). Swapping the values (x = 5, y = 4) fails 5x = 4y, since 25 is not 16.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "GM-DI-04:tp_system",
+   "columns": [
+    "x",
+    "y"
+   ],
+   "options": [
+    "A) 1",
+    "B) 4",
+    "C) 5",
+    "D) 7",
+    "E) 9",
+    "F) 10"
+   ],
+   "estimated_time_seconds": 120,
+   "calculator_allowed": true
+  },
+  "GM-DI-04-D002": {
+   "question_id": "GM-DI-04-D002",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Two-Part Analysis",
+   "skill_id": "GM-DI-04",
+   "difficulty_initial": 4,
+   "answer_type": "two_part_analysis",
+   "stem": "Select a value for x and a value for y that together satisfy both equations 6x + 4y = 82 and x - 3y = -1. Make only one selection in each column.",
+   "correct_answer": "D|A",
+   "explanation": "From x - 3y = -1, x = 3y - 1. Substituting: 6(3y - 1) + 4y = 82, so 22y - 6 = 82, 22y = 88 and y = 4; then x = 3(4) - 1 = 11. Check: 6(11) + 4(4) = 66 + 16 = 82 and 11 - 12 = -1.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "GM-DI-04:tp_system",
+   "columns": [
+    "x",
+    "y"
+   ],
+   "options": [
+    "A) 4",
+    "B) 6",
+    "C) 7",
+    "D) 11",
+    "E) 12",
+    "F) 15"
+   ],
+   "estimated_time_seconds": 120,
+   "calculator_allowed": true
+  },
+  "GM-DI-04-D006": {
+   "question_id": "GM-DI-04-D006",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Two-Part Analysis",
+   "skill_id": "GM-DI-04",
+   "difficulty_initial": 5,
+   "answer_type": "two_part_analysis",
+   "stem": "A chemist mixes a solution that is 10% acid by volume with a solution that is 40% acid by volume, and nothing else, to make 60 liters of a solution that is 35% acid by volume. Select the number of liters of the 10% solution and the number of liters of the 40% solution that she uses. Make only one selection in each column.",
+   "correct_answer": "B|F",
+   "explanation": "Let x be the liters of 10% solution and y the liters of 40% solution. Then x + y = 60, and the acid balances: 0.10x + 0.40y = 0.35(60) = 21. Substituting y = 60 - x gives 0.10x + 24 - 0.40x = 21, so 0.30x = 3, x = 10 and y = 50. Check: 1 + 20 = 21 liters of acid. Because 35% is much closer to 40% than to 10%, most of the mixture must be the 40% solution.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "GM-DI-04:tp_mixture",
+   "columns": [
+    "10% solution",
+    "40% solution"
+   ],
+   "options": [
+    "A) 5",
+    "B) 10",
+    "C) 15",
+    "D) 30",
+    "E) 45",
+    "F) 50"
+   ],
+   "estimated_time_seconds": 135,
+   "calculator_allowed": true
+  },
+  "GM-DI-04-D013": {
+   "question_id": "GM-DI-04-D013",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Two-Part Analysis",
+   "skill_id": "GM-DI-04",
+   "difficulty_initial": 4,
+   "answer_type": "two_part_analysis",
+   "stem": "For two positive numbers x and y, x is 20 percent of y, and y - x = 56. Select the value of x and the value of y. Make only one selection in each column.",
+   "correct_answer": "A|E",
+   "explanation": "x = 0.2y, so y - 0.2y = 0.8y = 56, giving y = 70 and x = 0.2(70) = 14. Check: 70 - 14 = 56. (Choosing x = 35 would make x 50 percent of y, not 20 percent.)",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted, machine-verified)",
+   "tier": "drill",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "clone_group": "GM-DI-04:tp_percent",
+   "columns": [
+    "x",
+    "y"
+   ],
+   "options": [
+    "A) 14",
+    "B) 19",
+    "C) 35",
+    "D) 56",
+    "E) 70",
+    "F) 75"
+   ],
+   "estimated_time_seconds": 120,
+   "calculator_allowed": true
+  },
+  "GM-DI-05-U006": {
+   "question_id": "GM-DI-05-U006",
+   "version": 2,
+   "status": "draft",
+   "section": "data_insights",
+   "domain": "Multi-Source Reasoning",
+   "skill_id": "GM-DI-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Under the proposal, what is the least number of job postings the firm would need to buy in order to expect at least 12 hires this quarter?",
+   "correct_answer": "B",
+   "explanation": "Under the proposal each applicant yields 0.4 x 0.6 x 0.5 x 0.8 = 0.096 expected hires, so 12 / 0.096 = 125 applicants are needed. Each posting brings in 100 applicants and must be bought whole: 1 posting gives 100 applicants and 9.6 expected hires (too few), while 2 postings give 200 applicants and 19.2 expected hires. The least number is 2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) 1",
+    "B) 2",
+    "C) 3",
+    "D) 4",
+    "E) 5"
+   ],
+   "stimulus": "Tab 1 (Hiring funnel): Of the people who apply for an engineering job at a firm, 40 percent pass the CV screen. Of those, 50 percent pass a phone interview. Of those, 50 percent receive an offer after an on-site interview, and 80 percent of offers are accepted.\n\nTab 2 (Costs): Each job posting costs $2,000 and brings in 100 applicants. Screening a CV costs $10 per applicant, a phone interview costs $60 per candidate and an on-site interview costs $400 per candidate. A posting must be bought whole.\n\nTab 3 (Proposal): An agency would screen CVs for $15 per applicant instead of $10. Because its screening is more careful, 60 percent of candidates who pass its screen would pass the phone interview. The CV pass rate and every other rate and cost would not change. The firm wants at least 12 expected hires this quarter.",
+   "tabs": 3,
+   "passage_id": "GM-MSR-H05",
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  "GM-VR-02-P032": {
+   "question_id": "GM-VR-02-P032",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Reading Comprehension",
+   "skill_id": "GM-VR-02",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "If Bruhl's concern is justified and the dated fragments were mostly lake plants, which of the following would most likely be true?",
+   "correct_answer": "E",
+   "explanation": "Bruhl argues that lake plants took up old carbon from the spring water and so give radiocarbon dates that are too old. If the dated fragments were mostly lake plants, the true age of the sand band is younger than 1,200 years: it formed later than its discoverers thought, as E says. A reverses the direction of the error. B contradicts the condition in the question. C has no support, since sand marks a shrunken lake. D is the discoverers' claim, which Bruhl's point weakens rather than supports: a younger band may postdate the collapse. The passage gives no reason to move the date of the collapse itself.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) The sand band formed before the time to which its discoverers dated it.",
+    "B) The fragments were from land plants that grew on the exposed shore of the lake.",
+    "C) The lake was deeper at the time of the sand band than its discoverers thought.",
+    "D) The drought recorded by the sand band and the collapse of the settlements coincided.",
+    "E) The sand band formed after the time to which its discoverers dated it."
+   ],
+   "stimulus": "Lake Imber, in the dry interior of Corvel, holds a record of past climate in the mud at its bottom. In wet periods the lake was deep, and fine dark clays settled on its floor; in droughts it shrank, and coarse sand washed in from the exposed shore. A core drilled from the lake shows a thick band of sand that its discoverers dated, using the radiocarbon in plant fragments, to about 1,200 years ago. Because that date matches the collapse of the farming settlements around the lake, they argued that a long drought had driven the farmers away.\n\nThe geochemist Anika Bruhl has raised a difficulty with the date. Plants that grew in the lake took their carbon from the water, and the water of Lake Imber is fed by springs that pass through ancient limestone. Such water carries carbon that is far older than the carbon in the air, so plants that grew in it appear older than they are, sometimes by several centuries. If the fragments in the core came from lake plants, the sand band may be considerably younger than its discoverers thought, and it may postdate the collapse it was meant to explain.\n\nThe discoverers have replied that most of the fragments they dated were from land plants, which take their carbon from the air and are not affected by the springs. Bruhl accepts that this would solve the problem if true, but notes that the published descriptions of the fragments do not say how they were identified, and that small pieces of the two kinds of plant can be hard to tell apart. She has proposed dating a second set of material, seeds of a land shrub that cannot be mistaken for lake plants, and has added that if the dates agree with the first, the drought account will stand on firmer ground than it ever did before.",
+   "passage_id": "GM-P83",
+   "estimated_time_seconds": 150
+  },
+  "GM-VR-02-V002": {
+   "question_id": "GM-VR-02-V002",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Reading Comprehension",
+   "skill_id": "GM-VR-02",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "The passage suggests that a driver would be most likely to switch to public transport if",
+   "correct_answer": "C",
+   "explanation": "The passage says drivers weigh journey time and reliability more heavily than price, and that a cheap but slow bus rarely tempts someone with a car. A faster, more reliable service (C) targets what drivers care about. A is the fare cut the passage says has a modest effect on car use. B and E make driving more attractive, not less. D concerns cyclists, who are not drivers.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) fares on that service were cut by half",
+    "B) cars became cheaper to buy and to run",
+    "C) a service became faster and more reliable",
+    "D) more of the city's residents began cycling",
+    "E) parking in the city became easier to find"
+   ],
+   "stimulus": "Many cities subsidise public transport fares on the grounds that cheaper fares draw people out of cars. Evidence from fare cuts, however, suggests that the effect on car use is modest. When fares fall, ridership often rises, but much of the increase comes from people who previously walked or cycled, or who make extra trips they would not otherwise have made. Drivers, by contrast, tend to weigh journey time and reliability more heavily than price. A bus that is cheap but slow rarely tempts someone with a car. For this reason, some transport economists argue that money spent on fare subsidies would reduce traffic more if it were spent on making services faster and more frequent.",
+   "passage_id": "GM-P15",
+   "estimated_time_seconds": 120
+  },
+  "GM-VR-02-W012": {
+   "question_id": "GM-VR-02-W012",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Reading Comprehension",
+   "skill_id": "GM-VR-02",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "According to the passage, ground-nesting birds are harmed mainly by",
+   "correct_answer": "E",
+   "explanation": "The passage states that for birds that nest on the ground, 'earlier and more frequent mowing destroys nests before chicks can fledge' (E). A and D describe the problem for seed-eating birds, B the problem for insect-eating birds, and C is a scheme that did little for ground-nesting birds but is not said to harm them.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) ploughing of fields soon after the harvest",
+    "B) pesticides that kill the insects chicks eat",
+    "C) schemes that leave stubble over the winter",
+    "D) the loss of seeds they feed on in winter",
+    "E) mowing that is earlier and more frequent"
+   ],
+   "stimulus": "Bird populations in farmland have declined in many countries, and intensive agriculture is usually blamed. Yet the mechanisms differ by species. For seed-eating birds, the main problem appears to be the loss of winter food as fields are ploughed soon after harvest. For birds that nest on the ground, earlier and more frequent mowing destroys nests before chicks can fledge. Insect-eating birds suffer when pesticides reduce the insects their chicks need. Because the causes differ, a single policy is unlikely to help all species; schemes that pay farmers to leave stubble over winter, for example, have helped some seed-eaters but done little for ground-nesting birds.",
+   "passage_id": "GM-P07",
+   "estimated_time_seconds": 105
+  },
+  "GM-VR-02-W014": {
+   "question_id": "GM-VR-02-W014",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Reading Comprehension",
+   "skill_id": "GM-VR-02",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Based on the passage, an ambitious first offer is most likely to succeed when the other party",
+   "correct_answer": "B",
+   "explanation": "The passage says an ambitious first offer tends to pull the agreement toward the party that made it 'when the other party has little sense of a fair price' (B). E is the opposite case, in which an extreme opening is more easily dismissed. A describes the risk of backfiring, not success. C would mean the ambitious offer was not the first offer, and D is not discussed.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) is easily offended by a demanding opening",
+    "B) has little idea what a fair price would be",
+    "C) has already made a first offer of its own",
+    "D) has already agreed in principle to a price",
+    "E) is well informed about prices in the market"
+   ],
+   "stimulus": "In negotiations, the first offer often has an outsized influence on the final agreement, a pattern researchers call anchoring. Even when both sides know the opening number is arbitrary, subsequent offers tend to cluster around it. Some negotiation coaches therefore advise always making the first offer, and making it ambitious. Others warn that an extreme opening can backfire, offending the other side or ending talks altogether. Research suggests the effect depends on information: when the other party has little sense of a fair price, an ambitious first offer tends to pull the final agreement toward the party that made it; when the other party is well informed, an extreme opening is more easily dismissed.",
+   "passage_id": "GM-P08",
+   "estimated_time_seconds": 120
+  },
+  "GM-VR-02-W022": {
+   "question_id": "GM-VR-02-W022",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Reading Comprehension",
+   "skill_id": "GM-VR-02",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "According to the passage, a failed extension close to a brand's core product is especially harmful because customers",
+   "correct_answer": "A",
+   "explanation": "The passage says the risk is greatest for a close extension 'because customers then see the failure as revealing something about the brand's main competence', that is, what the brand does best (A). B is how customers treat a failed distant extension. C, D and E are not stated; D also contradicts the point that customers already recognise the name.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) take it as evidence about what the brand does best",
+    "B) dismiss it as an odd experiment by the brand",
+    "C) prefer extensions far from the core product",
+    "D) do not recognise the brand name on the product",
+    "E) have rarely bought any of the parent brand's other goods"
+   ],
+   "stimulus": "Brand extensions, launching a new product under an established brand name, can lower the cost of introducing the product, since customers already recognise the name. But extensions carry a risk for the parent brand. If the new product disappoints, customers may think less of the original. The risk is greatest, studies suggest, when the extension is close to the parent's core product, because customers then see the failure as revealing something about the brand's main competence. A distant extension that fails, such as a clothing label launched by a carmaker, tends to be dismissed as an odd experiment.",
+   "passage_id": "GM-P12",
+   "estimated_time_seconds": 120
+  },
+  "GM-VR-03-P009": {
+   "question_id": "GM-VR-03-P009",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-03",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "stem": "Wexmoor Council will let drivers pay for street parking by phone as well as at the meters. The council expects that, as a result, fewer drivers will park without paying.\n\nThe council's expectation assumes that",
+   "correct_answer": "D",
+   "explanation": "Adding an easier way to pay can reduce non-payment only if some of the drivers who now park without paying do so because paying is awkward (D). If none of them is put off by the effort of paying, a new payment method gives them no reason to change. B is not needed: even if most drivers do not yet pay for other things by phone, some could still start paying for parking this way. A, C and E are not required for the expectation to hold; E even conflicts with the plan to keep the meters.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) the council will earn more from parking than it did last year",
+    "B) most drivers in Wexmoor already pay for many other things by phone",
+    "C) drivers who park without paying are usually caught and fined",
+    "D) some drivers who do not pay now are put off by how awkward it is",
+    "E) the meters will be removed once phone payment is in place"
+   ],
+   "estimated_time_seconds": 75
+  },
+  "GM-VR-03-P023": {
+   "question_id": "GM-VR-03-P023",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-03",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Critic: The Laurel Prize committee says it judges novels on merit alone. Yet 15 of the last 20 winners were published by the country's three largest publishers. So the committee must favour books from large publishers.\n\nThe critic's argument assumes that",
+   "correct_answer": "A",
+   "explanation": "Fifteen of twenty is three quarters. If the three publishers brought out three quarters or more of the strongest eligible novels, judging on merit alone would produce about that share of winners, and the critic's evidence would show no favour. So the argument assumes their share of the best novels is lower (A). D is the trap: prizes go to the strongest books, not to average ones. Small presses could be as good on average yet publish few of the strongest books, or worse on average yet publish many of them, so D is neither needed nor enough. B, C and E do not bear on whether 15 of 20 exceeds what merit predicts.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) the three publishers bring out under three quarters of the best eligible novels",
+    "B) the winning novels sold more copies than most of the novels on the shortlist",
+    "C) no member of the committee has ever worked for any of the three big publishers",
+    "D) novels from small publishers are, on average, as good as those from large ones",
+    "E) the three largest publishers enter more novels for the prize than they used to"
+   ],
+   "estimated_time_seconds": 150
+  },
+  "GM-VR-03-V010": {
+   "question_id": "GM-VR-03-V010",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-03",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "In the city of Dunmore, burglaries fell by 15 percent in the year after streetlights were upgraded to brighter bulbs. The city council concludes that the brighter lighting deterred burglars.\n\nThe council's conclusion relies on which assumption?",
+   "correct_answer": "A",
+   "explanation": "A before-and-after comparison supports a cause only if other explanations are ruled out. If some other change that year, such as more police patrols, wholly explains the fall, the lighting deterred no one, so the council must assume A. B is not needed: lighting could deter night-time burglaries even if most occur by day. C, if true, would strengthen the case but is not required. D is not needed because burglars, not residents, must be deterred. E is irrelevant to crime.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) The fall was not wholly caused by some other change made in that year.",
+    "B) Most burglaries in Dunmore take place after dark rather than by day.",
+    "C) Burglaries in Dunmore had been rising in the years before the upgrade.",
+    "D) Residents of Dunmore noticed that their streetlights had got brighter.",
+    "E) The brighter bulbs use less electricity than the bulbs they replaced."
+   ],
+   "estimated_time_seconds": 120
+  },
+  "GM-VR-03-W004": {
+   "question_id": "GM-VR-03-W004",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-03",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Hiring director: Candidates who score highly on our new aptitude test will perform well in the job, because the test measures the skills the job requires.\n\nWhich of the following is an assumption on which the director's argument depends?",
+   "correct_answer": "A",
+   "explanation": "The director moves from 'high scorers have the skills the job requires' to 'high scorers will perform well'. That step holds only if high scorers are not generally missing other things the job needs, such as reliability or teamwork (A). C is not needed: the argument is about what this test shows, and it would hold even if another test measured the same skills better. B, D and E do not affect whether high scorers will do well in the job.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) High scorers on the test seldom lack other qualities that the job calls for.",
+    "B) Candidates who want the job will usually study hard before they sit the test.",
+    "C) No other test measures the skills that the job requires as well as this one.",
+    "D) Most candidates who sit the test for the first time will score poorly on it.",
+    "E) Running the test costs the firm less than interviewing every single candidate."
+   ],
+   "estimated_time_seconds": 105
+  },
+  "GM-VR-03-W008": {
+   "question_id": "GM-VR-03-W008",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-03",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Because the new factory filters remove 95 percent of the pollutants the old filters let through, the town's air will be much cleaner once the filters are installed.\n\nThe argument assumes that",
+   "correct_answer": "B",
+   "explanation": "Removing most of the factory's pollutants makes the town's air much cleaner only if the factory causes a large share of that pollution (B). If most of it comes from traffic or other sources, the air will improve little. A, C and D do not bear on air quality. E is not assumed; if anything, higher output could work against the conclusion.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) the new filters cost less to run than the old filters did",
+    "B) the factory causes a large share of the town's air pollution",
+    "C) most of the town's residents support the factory's owners",
+    "D) the old filters were installed at the factory only a few years ago",
+    "E) the factory will produce more goods after the change"
+   ],
+   "estimated_time_seconds": 135
+  },
+  "GM-VR-03-W015": {
+   "question_id": "GM-VR-03-W015",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-03",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "A survey found that employees who use the company gym take fewer sick days. Management concludes that expanding the gym will reduce sick days across the company.\n\nThe conclusion depends on the assumption that",
+   "correct_answer": "C",
+   "explanation": "Expanding the gym can reduce sick days only if it leads some employees, new users or current ones, to exercise more and take fewer sick days as a result (C). If nobody would exercise more, or the extra exercise brought no health benefit, sick days would not fall. A is not needed, since a larger gym might attract new users even if the current one is not crowded. B would weaken the argument by suggesting age, not gym use, explains the survey result. D and E are not required.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) the gym is already too small for the employees who use it now",
+    "B) employees who use the gym are on average younger than those who do not use it",
+    "C) a larger gym would lead some staff to exercise more and so be ill less often",
+    "D) the expanded gym will stay open on weekends as well as on weekdays",
+    "E) each sick day taken by an employee costs the company a large amount"
+   ],
+   "estimated_time_seconds": 120
+  },
+  "GM-VR-03-X010": {
+   "question_id": "GM-VR-03-X010",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-03",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Fernhill University will raise the grade needed to enter its engineering course. The dean argues that, since students with higher entry grades are less likely to fail the first year, the change will lower the percentage of first-year engineering students who fail.\n\nThe dean's argument relies on the assumption that",
+   "correct_answer": "C",
+   "explanation": "Raising the bar changes the intake only if it shuts out some applicants who would otherwise have been admitted (C). If every such applicant already meets the new grade, the intake and its failure rate stay the same. A is not needed: the dean's claim is about the percentage who fail, and a smaller intake made up of students with higher grades could still have a lower failure rate. B, D and E do not affect who is admitted or how likely they are to fail.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) the number of students admitted to the course each year will stay the same",
+    "B) other universities have already raised their own entry grades for engineering",
+    "C) some applicants who would have got in under the old rule fall below the new bar",
+    "D) students who fail the first year often move to another course at Fernhill",
+    "E) students with higher entry grades also earn higher salaries after they graduate"
+   ],
+   "estimated_time_seconds": 120
+  },
+  "GM-VR-04-V005": {
+   "question_id": "GM-VR-04-V005",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-04",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Analysts predict that a new tax on sugary drinks in the province of Larne will cut the amount of sugar people there consume, since sales of sugary drinks fell 20 percent in the months after the tax began.\n\nWhich of the following, if true, most weakens the analysts' prediction?",
+   "correct_answer": "B",
+   "explanation": "The prediction is about total sugar consumption, but the evidence covers only drinks. If people switched to sweets and sugary snacks, the sugar no longer taken in drinks may simply be taken in other foods, so total consumption need not fall. Where drinks are sold, how much revenue the tax raised, extra price rises and who buys the drinks do not bear on whether total sugar intake falls; the extra price rises, if anything, help explain the fall in drink sales.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) Most sugary drinks in Larne are sold in supermarkets rather than in small corner shops.",
+    "B) Since the tax began, sales of sweets and sugary snacks in Larne have risen sharply.",
+    "C) The tax has raised considerably more revenue for the province than officials expected.",
+    "D) Some shops in Larne raised the price of sugary drinks by more than the amount of the tax.",
+    "E) Most sugary drinks in Larne are bought by adults rather than by children or teenagers."
+   ],
+   "estimated_time_seconds": 135
+  },
+  "GM-VR-04-W008": {
+   "question_id": "GM-VR-04-W008",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-04",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "A pharmaceutical company argues that its new allergy drug is more effective than the leading brand, because patients in its trial of the new drug reported fewer symptoms than patients in earlier trials of the leading brand had reported.\n\nWhich of the following, if true, most weakens the argument?",
+   "correct_answer": "C",
+   "explanation": "The argument compares symptom reports from different trials. If the new drug's trial ran when pollen was low and the leading brand's trials ran when pollen was high, patients would report fewer symptoms with the new drug even if it worked no better. Doctors' habits, price and side effects do not bear on effectiveness, and earlier use of the leading brand by some patients does not explain the difference in symptoms.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) The leading brand has been on sale for ten years, and many doctors prefer to prescribe it.",
+    "B) The new drug costs more than the leading brand, so fewer patients may be able to afford it.",
+    "C) The new drug was tested in a mild pollen season, the leading brand in heavy pollen seasons.",
+    "D) The new drug makes a few patients drowsy, a side effect the leading brand rarely causes.",
+    "E) Several patients in the new drug's trial had used the leading brand in previous years."
+   ],
+   "estimated_time_seconds": 135
+  },
+  "GM-VR-04-W009": {
+   "question_id": "GM-VR-04-W009",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Over the past decade, the number of people visiting the national museum has risen, even though the museum began charging admission at the start of the decade. The director claims that charging admission did not discourage visitors.\n\nWhich of the following, if true, most weakens the director's claim?",
+   "correct_answer": "A",
+   "explanation": "A rise in visits does not show the charge had no effect: visits might have risen even more without it. If comparable free museums grew far faster over the same years, the charge probably held down the national museum's growth, so it did discourage some visitors. Cheaper tickets than private museums, one price for all, the director's career and the share of tourists say nothing about whether the charge reduced visits below what they would have been; the director's background bears on the director, not on the claim.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) Over the decade, visits to comparable free museums in the city rose far faster.",
+    "B) Admission prices at the national museum are lower than those at the city's private museums.",
+    "C) The museum charges adults and students the same price for a standard admission ticket.",
+    "D) Before taking the post, the director worked at another museum that charged admission.",
+    "E) Most of the museum's visitors are tourists who come to the city only once in their lives."
+   ],
+   "estimated_time_seconds": 150
+  },
+  "GM-VR-04-W013": {
+   "question_id": "GM-VR-04-W013",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-04",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Agricultural scientist: Planting a strip of wildflowers beside crop fields increases crop yields, because the flowers attract insects that eat crop pests.\n\nWhich of the following, if true, most supports the scientist's claim?",
+   "correct_answer": "D",
+   "explanation": "If crops close to the strips have fewer pests and higher yields than crops farther away, the pattern fits the scientist's mechanism: insects drawn to the flowers eat pests nearby, and yields rise. Farmers' dislike and the cost of seed are irrelevant to whether the strips work, rainfall is a separate cause of yield changes, and insects that do not eat pests, if anything, weaken the claim.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) Many farmers dislike wildflower strips because the strips take land away from crops.",
+    "B) Wildflower seeds are inexpensive, and the strips need little care once they have been planted.",
+    "C) Crop yields in the area vary a good deal from year to year with the amount of rainfall.",
+    "D) Crops beside wildflower strips had fewer pests and higher yields than crops far from them.",
+    "E) Some of the insects that visit wildflowers in the area do not eat any crop pests at all."
+   ],
+   "estimated_time_seconds": 120
+  },
+  "GM-VR-04-W014": {
+   "question_id": "GM-VR-04-W014",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-04",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "City officials claim that a new law limiting hotel construction downtown will raise hotel prices there.\n\nWhich of the following, if true, would most weaken the officials' claim?",
+   "correct_answer": "D",
+   "explanation": "The officials reason that limiting new hotel rooms will restrict supply and so push prices up. If short-term apartment rentals are a fast-growing substitute, new supply will come from them instead, which can hold hotel prices down. Full hotels and growing tourism point to rising demand and so support the claim; renovations and the size of the council vote do not affect the balance of supply and demand.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) Several older downtown hotels have recently been renovated by their owners at great cost.",
+    "B) The law limiting hotel construction was passed by a large majority of the city council.",
+    "C) Downtown hotels are already full on most nights of the year, even during the off-season.",
+    "D) Short-term apartment rentals downtown are growing fast and compete directly with hotels.",
+    "E) Tourism to the city is expected to grow steadily over the next ten years or more."
+   ],
+   "estimated_time_seconds": 135
+  },
+  "GM-VR-04-W020": {
+   "question_id": "GM-VR-04-W020",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-04",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Marketing head: Our new advertising campaign increased sales, because sales rose 15 percent while the campaign ran.\n\nWhich of the following, if true, most strengthens the marketing head's claim?",
+   "correct_answer": "D",
+   "explanation": "If sales rose only where the campaign was shown, the rise is tied to the campaign rather than to some cause affecting all regions. A yearly seasonal rise offers another explanation and weakens the claim; an award and the campaign's cost say nothing about its effect on sales; competitors' advertising does not show that this campaign raised sales.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) Sales of the company's products rise every year at this season.",
+    "B) The campaign won a major industry award for its creative design.",
+    "C) The campaign cost the company less than last year's campaign did.",
+    "D) Sales rose only in the regions where the campaign was shown.",
+    "E) Several competitors also advertised heavily during the same period."
+   ],
+   "estimated_time_seconds": 105
+  },
+  "GM-VR-04-X011": {
+   "question_id": "GM-VR-04-X011",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-04",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Saltmarsh County cut its spending on public library staff by 20 percent. Over the following year, the number of books lent by the county's libraries fell by only 2 percent. A county official concludes that the staff cuts had little effect on how much the public uses the libraries.\n\nWhich of the following, if true, most seriously weakens the official's conclusion?",
+   "correct_answer": "D",
+   "explanation": "The official judges all public use by book loans alone. If visits for help with computers, job applications and forms fell by half, a major kind of library use dropped sharply after the cuts, so the cuts did affect public use. A small fall in entrance counts supports the official; spending in other counties gives no evidence about use in Saltmarsh; the timing of the lost shifts and the unchanged book stock do not show that use fell.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) Spending on library staff in neighbouring counties stayed the same over the same period.",
+    "B) The number of visitors counted at the libraries' entrances fell by only 3 percent that year.",
+    "C) The staff who lost their jobs had mostly worked in the evenings rather than during the day.",
+    "D) Visits for help with computers, job applications and forms fell by half that year.",
+    "E) The libraries' book stock was not reduced at all during the year in which the staff were cut."
+   ],
+   "estimated_time_seconds": 150
+  },
+  "GM-VR-04-X014": {
+   "question_id": "GM-VR-04-X014",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-04",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "A team studying the Varrow Forest found that numbers of red squirrels fell sharply in areas where grey squirrels had spread, but stayed steady in areas the greys had not reached. The team argues that grey squirrels drive out red squirrels by competing with them for food.\n\nWhich of the following, if true, would most weaken the team's argument?",
+   "correct_answer": "B",
+   "explanation": "The evidence links the decline to the arrival of grey squirrels, and the team claims the link works through competition for food. A virus that greys carry and that kills reds offers a different way the greys could cause the decline, so the decline no longer supports food competition in particular. A shared diet supports the team; size, where greys spread fastest and when they arrived do not tell against competition for food.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) Red squirrels are somewhat smaller, on average, than the grey squirrels in the forest.",
+    "B) Grey squirrels carry a virus that kills red squirrels but does not harm the greys.",
+    "C) Grey squirrels spread fastest in the parts of the forest with the most oak trees.",
+    "D) Grey squirrels first spread into the Varrow Forest about thirty years ago.",
+    "E) Both kinds of squirrel feed mainly on the seeds and nuts found in the forest."
+   ],
+   "estimated_time_seconds": 120
+  },
+  "GM-VR-04-X022": {
+   "question_id": "GM-VR-04-X022",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-04",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Columnist: In the decade since the country of Torvay introduced a minimum wage, youth employment there has risen by 6 percent. So, contrary to the warnings of some economists, the minimum wage did not reduce the number of jobs for young people.\n\nWhich of the following, if true, most seriously weakens the columnist's argument?",
+   "correct_answer": "D",
+   "explanation": "A 6 percent rise does not show the wage cost no jobs: without it, youth employment might have risen more. If comparable countries without a minimum wage saw a 20 percent rise, the wage probably held youth jobs below what they would otherwise have been. A similar rise before the wage, and young workers already earning above it, both suggest the wage changed little, which supports the columnist; the economists' record attacks the source, not the evidence; part-time work bears on the kind of jobs, not their number.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) The economists who gave the warnings had made several inaccurate forecasts in the past.",
+    "B) Many of the new jobs for young people in Torvay were part-time rather than full-time.",
+    "C) Youth employment in Torvay rose by a similar amount in the decade before the wage began.",
+    "D) Comparable countries without a minimum wage saw youth employment rise by 20 percent.",
+    "E) Most young workers in Torvay earned more than the minimum wage even before it began."
+   ],
+   "estimated_time_seconds": 150
+  },
+  "GM-VR-04-X029": {
+   "question_id": "GM-VR-04-X029",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-04",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Researchers at Lindqvist Institute report that mice given a diet high in a certain plant fibre lived 15 percent longer than mice on a standard diet. They suggest that the fibre slows ageing.\n\nWhich of the following, if true, most strengthens the researchers' suggestion?",
+   "correct_answer": "A",
+   "explanation": "Longer life could come from many causes, such as avoiding one disease. If the fibre-fed mice also showed slower age-related decline across their organs, that fits the idea that ageing itself slowed. Eating fewer calories is a known rival cause of longer life in mice, so it weakens the suggestion; the cost of the diet and human eating habits are irrelevant; the lack of tests on other species does not bear on what happened in these mice.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) The mice fed the fibre also showed fewer signs of age-related decline in their organs.",
+    "B) The fibre diet cost the laboratory more to prepare than the standard diet used in the study.",
+    "C) The mice fed the fibre ate fewer calories overall than the mice on the standard diet.",
+    "D) The plant from which the fibre is taken is commonly eaten by people in several countries.",
+    "E) Similar diets have not yet been tested on any species other than mice in the laboratory."
+   ],
+   "estimated_time_seconds": 120
+  },
+  "GM-VR-04-X032": {
+   "question_id": "GM-VR-04-X032",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Over the past three years, Brockwell Hospital has cut the average time patients stay after a hip operation from six days to four. Hospital managers say this shows that patients are recovering faster thanks to the hospital's new physiotherapy programme.\n\nWhich of the following, if true, most seriously weakens the managers' argument?",
+   "correct_answer": "B",
+   "explanation": "The managers treat shorter stays as proof of faster recovery. If far more patients now return to hospital within a month, they are likely being sent home before they have recovered, so shorter stays do not show faster healing. An unchanged surgical team rules out one rival cause and so supports the managers; satisfaction, adoption elsewhere and more physiotherapists say nothing against faster recovery.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) Hip operations at Brockwell are done by the same surgical team as three years ago.",
+    "B) Over the same years, far more hip patients were readmitted within a month of surgery.",
+    "C) Most hip patients at Brockwell say they are satisfied with their physiotherapy sessions.",
+    "D) The physiotherapy programme has since been adopted by two other hospitals in the region.",
+    "E) Brockwell now employs more physiotherapists than it did three years ago."
+   ],
+   "estimated_time_seconds": 135
+  },
+  "GM-VR-04-X034": {
+   "question_id": "GM-VR-04-X034",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The firm Ostler Analytics replaced its annual performance reviews with brief monthly check-ins between staff and managers. Its human resources head argues that the change improved staff performance, since the share of projects finished on time rose from 70 to 85 percent the following year.\n\nWhich of the following, if true, most strengthens the argument?",
+   "correct_answer": "B",
+   "explanation": "If the teams with the most frequent check-ins improved the most, the improvement rises with the amount of the change, which ties it to the check-ins rather than to some firm-wide cause. Managers' earlier requests, rivals' choices and staff preferences say nothing about performance; taking on fewer projects offers a rival explanation (a lighter workload) and so weakens the argument.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) Ostler's managers had asked for monthly check-ins for several years before the change.",
+    "B) Teams whose managers held check-ins most often improved the most on deadlines.",
+    "C) Several of Ostler's rivals also dropped annual reviews around the same time.",
+    "D) Staff at Ostler said in a survey that they preferred check-ins to annual reviews.",
+    "E) Ostler took on fewer projects in the following year than it had in the year before."
+   ],
+   "estimated_time_seconds": 135
+  },
+  "GM-VR-05-V003": {
+   "question_id": "GM-VR-05-V003",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-05",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Penrose Bank recently put the staff at some of its branches through a new customer-service training course. To decide whether the course reduced customer complaints, which of the following would be most useful to know?",
+   "correct_answer": "B",
+   "explanation": "To isolate the course's effect, compare branches whose staff took it with branches whose staff did not: if complaints fell just as much at untrained branches, something other than the course explains the fall. What other banks do (A), older complaint totals with no comparison group (C), the course's length (D) and how much staff enjoyed it (E) do not show whether the course itself cut complaints.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) Whether other banks in the region offer their staff courses similar to the one Penrose uses",
+    "B) Whether complaints fell more at branches with trained staff than at the other branches",
+    "C) How many complaints Penrose Bank received from its customers in the years before the course",
+    "D) How many hours the course lasted and how many staff at each branch completed it",
+    "E) Whether the staff who took the course said afterwards that they had enjoyed it"
+   ],
+   "estimated_time_seconds": 105
+  },
+  "GM-VR-05-W003": {
+   "question_id": "GM-VR-05-W003",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-05",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Plan: To raise test scores, the district will reward teachers whose students' scores improve most.\n\nWhich of the following would be most useful to evaluate whether the plan will raise scores through better learning?",
+   "correct_answer": "B",
+   "explanation": "If teachers can lift scores by teaching only what is tested, the plan may raise scores without improving learning, so the answer to B bears directly on whether the plan works as intended. The number of teachers (A), the cost (C), past score levels (D) and parents' views (E) say nothing about how teachers would respond to the reward.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) how many teachers work in the district and how many of them would qualify for a reward",
+    "B) whether teachers could raise scores by narrowing their lessons to tested material",
+    "C) how much the rewards will cost the district each year compared with its other spending",
+    "D) whether students' scores in the district were higher ten years ago than they are now",
+    "E) whether parents of students in the district support the plan to reward the teachers"
+   ],
+   "estimated_time_seconds": 105
+  },
+  "GM-VR-05-W006": {
+   "question_id": "GM-VR-05-W006",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-05",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "A start-up plans to raise revenue by doubling its price, reasoning that each customer will then pay twice as much.\n\nWhich of the following would be most useful to know in order to evaluate the plan?",
+   "correct_answer": "D",
+   "explanation": "Doubling the price raises revenue only if fewer than half of the start-up's customers stop buying, so the size of the customer loss decides whether the plan works. Rivals' products (A) might influence that loss, but only indirectly; salaries (B), advertising spend (C) and the firm's age (E) do not bear on the reasoning.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) whether the start-up's rivals sell products that look similar",
+    "B) how the start-up sets the salaries it pays to its own staff",
+    "C) how much the start-up currently spends on online advertising",
+    "D) how many customers would stop buying if the price doubled",
+    "E) how long the start-up has been selling its current product"
+   ],
+   "estimated_time_seconds": 120
+  },
+  "GM-VR-05-X009": {
+   "question_id": "GM-VR-05-X009",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Every restaurant in the Tamsworth food guide has been inspected by at least one of the guide's two critics, Osei and Brand. Brand never inspects a restaurant that does not serve fish. Several restaurants in the guide do not serve fish.\n\nIf the statements above are true, which of the following must also be true?",
+   "correct_answer": "C",
+   "explanation": "Each of the guide's non-fish restaurants was inspected by Osei or Brand, and Brand never inspects a non-fish restaurant, so Osei inspected every one of them; since there are several, C must be true. Nothing rules out a fish restaurant inspected by both critics, so A need not hold. B and E go beyond the statements, and D reverses the conditional: Brand inspects only fish restaurants, not necessarily all of them.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) No restaurant in the guide has been inspected by both Osei and Brand.",
+    "B) Osei has inspected only restaurants in the guide that do not serve fish.",
+    "C) Osei has inspected at least one restaurant in the guide that does not serve fish.",
+    "D) Brand has inspected every restaurant in the guide that serves some fish.",
+    "E) Osei has inspected more of the guide's restaurants than Brand has managed to inspect."
+   ],
+   "estimated_time_seconds": 135
+  },
+  "GM-VR-05-X010": {
+   "question_id": "GM-VR-05-X010",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-05",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Economist: The government of Cardon says that its training subsidy has cut unemployment. As evidence, it notes that [the jobless rate among people who completed the subsidised courses is half the national rate]. But the courses admit only applicants who pass a test of basic skills, and such applicants were already far more likely to find work. So, I conclude, [the subsidy's effect on unemployment may be much smaller than the government claims].\n\nIn the economist's argument, the two portions in square brackets play which of the following roles?",
+   "correct_answer": "A",
+   "explanation": "The first portion is a statistic the government cites as evidence for its claim that the subsidy cut unemployment; the government's conclusion is that claim, not the statistic. The second portion, introduced by 'So, I conclude', is the economist's own conclusion, a verdict on the government's claim. C reverses both roles. D is the main trap: the economist accepts the statistic as true and disputes only what it shows. B and E misassign whose argument each portion belongs to.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) The first is evidence the government uses for a claim; the second is the economist's verdict on that claim.",
+    "B) The first is evidence the economist uses for a conclusion; the second is that very same conclusion.",
+    "C) The first is the government's main conclusion; the second is evidence the economist offers against it.",
+    "D) The first is evidence the economist rejects as false; the second is a claim that the government makes.",
+    "E) The first is a premise both sides accept; the second is evidence offered in support of the government's claim."
+   ],
+   "estimated_time_seconds": 150
+  },
+  "GM-VR-05-X012": {
+   "question_id": "GM-VR-05-X012",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Beekeepers in the Ferrow Valley count their hives on 1 June each year. New hives are added only in April and May, so each count includes that year's new hives, and no hives are ever moved into or out of the valley. Of the hives counted in June 2024, 30 percent died over the following winter; of those counted in June 2025, only 15 percent died over the following winter. The June 2026 count was higher than the June 2025 count.\n\nIf the statements above are true, which of the following must be true?",
+   "correct_answer": "B",
+   "explanation": "Between the June 2025 and June 2026 counts, the only way the number of hives can rise is through hives added in spring 2026, and every hive that died in the 2025 to 2026 winter reduced it. Because the count rose, the additions must have exceeded all losses in that year, including the winter deaths, so B must be true. D is the percent-versus-amount trap: 15 percent of a much larger 2025 count can exceed 30 percent of the 2024 count, so the lower rate need not mean fewer deaths. A and E compare quantities the statements do not fix, and C is about honey, which the statements never mention.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) Beekeepers added more new hives in spring 2026 than they had added in spring 2025.",
+    "B) More hives were added in spring 2026 than died over the winter of 2025 to 2026.",
+    "C) Hives in the valley produced less honey in 2025 than they had produced in 2024.",
+    "D) Fewer hives died over the winter of 2025 to 2026 than over the winter before.",
+    "E) The June 2025 count of hives in the valley was lower than the June 2024 count."
+   ],
+   "estimated_time_seconds": 150
+  },
+  "GM-VR-05-X013": {
+   "question_id": "GM-VR-05-X013",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Politician: My opponent says that our town should borrow money to repair its bridges. But last year she said that the town's debts were already too high. Clearly, her proposal cannot be taken seriously.\n\nWhich of the following most accurately describes a flaw in the politician's reasoning?",
+   "correct_answer": "E",
+   "explanation": "The politician rejects the borrowing proposal only because its author earlier said the town's debts were too high. Even if she has been inconsistent, the proposal could still be sound, so the reasoning attacks the person rather than the proposal (E). B describes an assumption the politician never makes: the argument says nothing about when a town's debts are too high. D is tempting because her views may have changed, but the politician's point depends on that change, not on assuming her views stayed the same. A and C describe gaps the argument does not rely on.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) It relies on a claim about the town's debts that the politician has not shown to be true.",
+    "B) It assumes that a town's debts can never be too high if the borrowing is for repairs.",
+    "C) It fails to explain what the politician would do instead about the town's old bridges.",
+    "D) It treats the opponent's views from last year as if they were still her views today.",
+    "E) It rejects a proposal because of an apparent inconsistency in its author's past views."
+   ],
+   "estimated_time_seconds": 135
+  },
+  "GM-VR-05-X014": {
+   "question_id": "GM-VR-05-X014",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-05",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Study: In Hartwell, homes with a smoke alarm had fewer deaths from house fires than homes without one. Hartwell's fire service plans to fit free smoke alarms in all homes without them, expecting fire deaths to fall.\n\nWhich of the following would be most useful to establish in evaluating the fire service's plan?",
+   "correct_answer": "D",
+   "explanation": "An alarm that is disabled or has a flat battery saves no lives, so the plan works only if the residents who receive alarms keep them working (D). The price of the alarms (E) affects the plan's cost but not whether it reduces deaths. A falling trend (B) bears on whether deaths would fall anyway, not on whether the alarms help. Where fires start (A) and the fitting schedule (C) affect neither.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) Whether most house fires in Hartwell start in kitchens rather than in bedrooms",
+    "B) Whether fire deaths in Hartwell have been falling steadily over the past ten years",
+    "C) Whether the fire service will manage to fit all the alarms within twelve months",
+    "D) Whether residents given the free alarms will keep them in working order",
+    "E) Whether the type of alarm being fitted costs more than other types sold in shops"
+   ],
+   "estimated_time_seconds": 105
+  },
+  "GM-VR-05-X015": {
+   "question_id": "GM-VR-05-X015",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-05",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "All of the paintings in the Ruskin Gallery's spring show are by artists from the Marrow coast. Some of the paintings in the spring show are watercolours.\n\nWhich of the following can be properly concluded from the statements above?",
+   "correct_answer": "E",
+   "explanation": "The spring show contains some watercolours, and every painting in the show is by a Marrow coast artist, so those watercolours are by Marrow coast artists (E). D reverses the direction: some Marrow coast artists painted watercolours, but nothing shows that all of them do. C goes beyond the spring show to the whole gallery. A and B make claims about oils and proportions that the statements do not support.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) Artists from the Marrow coast rarely paint in oils.",
+    "B) Most paintings in the spring show are watercolours.",
+    "C) Every watercolour in the gallery is by a Marrow coast artist.",
+    "D) All artists from the Marrow coast paint in watercolour.",
+    "E) Some watercolours are by artists from the Marrow coast."
+   ],
+   "estimated_time_seconds": 90
+  },
+  "GM-VR-05-X016": {
+   "question_id": "GM-VR-05-X016",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-05",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Analyst: Our survey of 1,000 shoppers found that those who visit our stores weekly spend more per visit than those who visit monthly. Therefore, if we can persuade monthly shoppers to visit weekly, each of their visits will be worth more to us.\n\nThe analyst's reasoning is flawed in that it",
+   "correct_answer": "A",
+   "explanation": "Weekly shoppers' higher spending per visit need not transfer to monthly shoppers who are persuaded to visit weekly; they may simply spread the same spending over more trips (A). E is not a flaw: the conclusion is conditional ('if we can persuade'), so it need not say how persuasion would happen. A sample of 1,000 is not obviously too small (C), the argument makes no claim about incomes (B), and nothing turns on where the shoppers were surveyed (D).",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) assumes that a trait of one group will carry over to people who are moved into it",
+    "B) assumes that weekly shoppers spend more per visit because they have higher incomes",
+    "C) relies on a survey that is too small to tell us anything about the stores' shoppers",
+    "D) takes for granted that the weekly shoppers were surveyed in the very same stores",
+    "E) fails to say how the stores might persuade monthly shoppers to come more often"
+   ],
+   "estimated_time_seconds": 120
+  },
+  "GM-VR-05-X017": {
+   "question_id": "GM-VR-05-X017",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Some people argue that [online courses will soon replace traditional universities], since online courses cost far less. But this prediction is probably mistaken. Surveys show that [most students choose a university partly for its social life and the contacts it offers], which online courses cannot easily supply.\n\nIn the argument, the two portions in square brackets play which of the following roles?",
+   "correct_answer": "B",
+   "explanation": "The argument's conclusion is the unbracketed sentence 'this prediction is probably mistaken'. The first portion is that prediction, which the argument opposes; the second is survey evidence offered against it (B). A is the trap: the survey finding supports the conclusion but is not itself the conclusion. C and D misidentify the first portion, and E reverses the argument's stance on it.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) The first is a prediction the argument opposes; the second is the conclusion the argument draws.",
+    "B) The first is a prediction the argument opposes; the second is evidence used against that prediction.",
+    "C) The first is evidence for a view the argument opposes; the second is the argument's main conclusion.",
+    "D) The first is the argument's main conclusion; the second is evidence offered in support of it.",
+    "E) The first is a prediction the argument supports; the second is a consideration that weighs against it."
+   ],
+   "estimated_time_seconds": 135
+  },
+  "GM-VR-05-X018": {
+   "question_id": "GM-VR-05-X018",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-05",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Hospital administrator: Last year, 40 percent of our patients who suffered falls on the wards were over 80, although patients over 80 made up only 20 percent of our admissions. But the average stay of patients over 80 was three times that of other patients. So, per day on the ward, patients over 80 were no more likely to fall than other patients.\n\nWhich of the following, if true, would most undermine the administrator's conclusion?",
+   "correct_answer": "D",
+   "explanation": "The figures count patients who fell, not falls. Over-80s were 20 percent of admissions with three times the stay, so about 43 percent of patient-days, and 40 percent of the patients who fell; on those counts their rate per day is no higher. But if older fallers fell repeatedly far more often than other fallers (D), older patients account for well over 40 percent of falls, and their rate per day is higher than the administrator says. A might explain the rate but does not undermine the calculation; a slight rise in admissions (B) is already reflected in last year's 20 percent; C and E do not bear on how often patients fall.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) Patients over 80 receive more nursing attention per day than other patients do.",
+    "B) The hospital's admissions of patients over 80 rose slightly over the past year.",
+    "C) Most patients over 80 are admitted for longer-term care rather than for surgery.",
+    "D) Patients over 80 who fell were much more likely than other fallers to fall repeatedly.",
+    "E) Falls among younger patients are more likely to cause serious injury than falls among older ones."
+   ],
+   "estimated_time_seconds": 150
+  },
+  "GM-VR-05-X019": {
+   "question_id": "GM-VR-05-X019",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-05",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "In the town of Harrogate Vale, every resident who has a library card also has a council recycling bin. Some residents who have a recycling bin do not use it regularly. Every resident who uses a recycling bin regularly receives a council newsletter.\n\nIf the statements above are true, which of the following must be true?",
+   "correct_answer": "B",
+   "explanation": "The third statement says that every regular bin user receives the newsletter. So anyone who does not receive the newsletter cannot be a regular bin user, and that holds for library-card holders too, which is B. A reverses the third statement: newsletter readers need not be regular bin users. C does not follow because the residents who neglect their bins might all be people without library cards. D is not guaranteed because every newsletter reader might also hold a library card. E fails because the residents who use their bins irregularly might still receive the newsletter by some other route.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) Every resident who receives the council newsletter uses a recycling bin regularly.",
+    "B) No library-card holder who does not receive the newsletter uses a bin regularly.",
+    "C) Some residents who have a library card do not use their recycling bin regularly.",
+    "D) Some residents who receive the council newsletter do not have a library card.",
+    "E) Some residents who have a recycling bin do not receive the council newsletter."
+   ],
+   "estimated_time_seconds": 120
+  },
+  "GM-VR-05-X020": {
+   "question_id": "GM-VR-05-X020",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-05",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "stem": "Parent: My son's school says that homework helps children learn. But my son has done homework every night this term and has learned nothing from it. So homework does not help children learn.\n\nThe parent's argument is flawed because it",
+   "correct_answer": "D",
+   "explanation": "The conclusion is about children in general, but the only evidence is one child's experience, so D names the flaw. A is wrong because the parent does not rely on the school's claim; the parent rejects it. B is wrong because the parent makes no claim about what the son would have learned without homework. C is wrong because the argument never mentions teachers. E is wrong because the argument makes no comparison with other schools.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) relies on the school's claim without examining its evidence",
+    "B) assumes that the son would have learned more without homework",
+    "C) treats a claim made by the school as a claim made by its teachers",
+    "D) draws a general conclusion from the case of a single child",
+    "E) assumes that the school sets more homework than other schools"
+   ],
+   "estimated_time_seconds": 75
+  },
+  "GM-VR-05-X021": {
+   "question_id": "GM-VR-05-X021",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-05",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Manager: Our call centre's average call time fell from 8 minutes to 6 after we introduced a script for agents. [Shorter calls mean we can handle more customers with the same staff], so the script has improved our service. Some agents object that [customers now often have to call back because their problem was not solved the first time], but our records show that the share of repeat calls has not risen since the script was introduced, so this objection is mistaken.\n\nIn the manager's argument, the two portions in square brackets play which of the following roles?",
+   "correct_answer": "A",
+   "explanation": "The manager's conclusion is that the script has improved service. The first portion is a reason given for that conclusion. The second portion is the agents' objection, which the manager rejects by citing records on repeat calls. So A is correct. B and C misread the first portion, which is the manager's own reason, not an objection or a premise the agents dispute. D is wrong on both counts: the first portion is not the main conclusion, and the manager calls the objection mistaken rather than conceding it. E is wrong because the second portion counts against the conclusion, not for it.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) The first is a consideration offered for the conclusion; the second is an objection the manager rejects.",
+    "B) The first is an objection the manager tries to dismiss; the second is evidence in support of that objection.",
+    "C) The first is a premise the agents dispute; the second is the conclusion the agents draw from their experience.",
+    "D) The first is the manager's main conclusion; the second is an objection that the manager concedes is correct.",
+    "E) The first is a consideration offered for the conclusion; the second is further evidence for that conclusion."
+   ],
+   "estimated_time_seconds": 150
+  },
+  "GM-VR-05-X038": {
+   "question_id": "GM-VR-05-X038",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-05",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Gallery director: Visitors spend more time in front of paintings hung at eye level than in front of those hung higher up. So we should rehang our collection with every painting at eye level.\n\nWhich of the following would be most useful to know in order to evaluate the director's argument?",
+   "correct_answer": "A",
+   "explanation": "The director assumes that visitors linger less at the higher paintings because of where they hang. If the higher paintings are mostly by lesser-known artists, visitors may pass them quickly because of what they are, and moving them to eye level might change little; if not, the hanging height is a more likely cause. So the answer to A bears directly on the argument. How the paintings were acquired (B), ticket prices (C), other galleries' practice (D) and whether visitors are tourists (E) say nothing about why time spent differs with height.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) Whether the paintings hung higher up are mostly by lesser-known artists",
+    "B) Whether most of the gallery's paintings were bought or were donated to it",
+    "C) Whether the gallery's ticket prices have risen over the past five years",
+    "D) Whether other galleries in the city hang their paintings at eye level",
+    "E) Whether most visitors to the gallery are tourists rather than local people"
+   ],
+   "estimated_time_seconds": 105
+  }
+ }
+}

@@ -16,7 +16,8 @@ def _fill_gre(session: Session) -> None:
     """The real GRE bank (seed batch plus generated and written items), marked approved."""
     importer.import_items(session, importer.load_dir(exams.content_dir("gre") / "items"), "gre")
     session.query(QuestionVersion).filter(
-        QuestionVersion.question_id.like("GRE-%")).update({"status": "approved"})
+        QuestionVersion.question_id.like("GRE-%"),
+        QuestionVersion.status != "retired").update({"status": "approved"})
     session.flush()
 
 

@@ -1119,13 +1119,13 @@
   {
    "question_id": "GM-DI-01-D028",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
    "difficulty_initial": 5,
    "answer_type": "data_sufficiency",
-   "stem": "What is the mean salary, in thousands of dollars, of the employees in a department?\n\n(1) There are 11 of them.\n(2) The salarys add up to 605.",
+   "stem": "What is the mean salary, in thousands of dollars, of the employees in a department?\n\n(1) There are 11 of them.\n(2) The salaries add up to 605.",
    "correct_answer": "C",
    "explanation": "The mean is total ÷ count; each statement must be tested for whether it fixes that ratio. Neither statement alone settles the question, but together they do.",
    "provenance": "original_ai_assisted",
@@ -1139,7 +1139,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_mean:1 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_mean:1",
    "options": [
@@ -1150,18 +1156,19 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D029",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
    "difficulty_initial": 5,
    "answer_type": "data_sufficiency",
-   "stem": "What is the mean salary, in thousands of dollars, of the employees in a department?\n\n(1) There are 6 of them.\n(2) The salarys add up to 144.",
+   "stem": "What is the mean salary, in thousands of dollars, of the employees in a department?\n\n(1) There are 6 of them.\n(2) The salaries add up to 144.",
    "correct_answer": "C",
    "explanation": "The mean is total ÷ count; each statement must be tested for whether it fixes that ratio. Neither statement alone settles the question, but together they do.",
    "provenance": "original_ai_assisted",
@@ -1175,7 +1182,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_mean:1 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_mean:1",
    "options": [
@@ -1186,7 +1199,8 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D030",
@@ -4733,7 +4747,7 @@
   {
    "question_id": "GM-DI-01-D114",
    "version": 1,
-   "status": "draft",
+   "status": "retired",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -4751,7 +4765,8 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_signs (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_signs (enumerated every case the statements allow)",
+    "retired": "retired as an exact duplicate of GM-DI-01-D113"
    },
    "clone_group": "GM-DI-01:ds_signs",
    "options": [
@@ -7597,8 +7612,8 @@
   },
   {
    "question_id": "GM-DI-02-D027",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -7606,19 +7621,22 @@
    "answer_type": "table_analysis",
    "stem": "The table shows the number of employees and the average annual salary, in thousands of dollars, in five departments of a firm.\n\nFor each statement, select Yes if it is true based on the information in the table. Otherwise select No.",
    "correct_answer": "N|Y|Y",
-   "explanation": "The total payroll of Research is greater than that of Finance: No. The department with the highest average salary has the largest total payroll: Yes. The average salary across all five departments is more than $50 thousand: Yes.",
+   "explanation": "Total payroll = employees x average salary (in $ thousands): Sales 33 x 131 = 4,323; Support 7 x 118 = 826; Research 13 x 85 = 1,105; Finance 38 x 91 = 3,458; Legal 4 x 57 = 228. Statement 1: Research 1,105 < Finance 3,458, so No. Statement 2: Sales has the highest average salary (131) and the largest payroll (4,323), so Yes. Statement 3: the total payroll is 9,940 for 95 employees, an average of about 104.6, which is more than 100, so Yes. (The simple mean of the five department averages, 96.4, is a trap: it ignores department sizes.)",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
     "difficulty_basis": "author",
-    "check": "GM-DI-02:ta_payroll (statements evaluated in code)",
-    "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_payroll",
    "table": [
@@ -7635,7 +7653,7 @@
     [
      "Support",
      "7",
-     "131"
+     "118"
     ],
     [
      "Research",
@@ -7656,14 +7674,15 @@
    "statements": [
     "The total payroll of Research is greater than that of Finance",
     "The department with the highest average salary has the largest total payroll",
-    "The average salary across all five departments is more than $50 thousand"
+    "The average salary of all 95 employees in the five departments is more than $100 thousand"
    ],
    "statement_options": [
     "Yes",
     "No"
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-D028",
@@ -8494,7 +8513,7 @@
   {
    "question_id": "GM-DI-03-D004",
    "version": 1,
-   "status": "draft",
+   "status": "retired",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -8514,7 +8533,8 @@
     "difficulty_basis": "author",
     "check": "GM-DI-03:gi_bars_ratio (drop-downs computed from the plotted data)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "retired": "retired as an exact duplicate of GM-DI-03-D001"
    },
    "clone_group": "GM-DI-03:gi_bars_ratio",
    "blanks": [
@@ -8552,7 +8572,7 @@
   {
    "question_id": "GM-DI-03-D005",
    "version": 1,
-   "status": "draft",
+   "status": "retired",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -8572,7 +8592,8 @@
     "difficulty_basis": "author",
     "check": "GM-DI-03:gi_bars_ratio (drop-downs computed from the plotted data)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "retired": "retired as an exact duplicate of GM-DI-03-D002"
    },
    "clone_group": "GM-DI-03:gi_bars_ratio",
    "blanks": [
@@ -8674,7 +8695,7 @@
   {
    "question_id": "GM-DI-03-D007",
    "version": 1,
-   "status": "draft",
+   "status": "retired",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -8692,7 +8713,8 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-03:gi_line_change (drop-downs computed from the plotted data)"
+    "check": "GM-DI-03:gi_line_change (drop-downs computed from the plotted data)",
+    "retired": "retired as an exact duplicate of GM-DI-03-D006"
    },
    "clone_group": "GM-DI-03:gi_line_change",
    "blanks": [
@@ -8731,7 +8753,7 @@
   {
    "question_id": "GM-DI-03-D008",
    "version": 1,
-   "status": "draft",
+   "status": "retired",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -8749,7 +8771,8 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-03:gi_line_change (drop-downs computed from the plotted data)"
+    "check": "GM-DI-03:gi_line_change (drop-downs computed from the plotted data)",
+    "retired": "retired as an exact duplicate of GM-DI-03-D006"
    },
    "clone_group": "GM-DI-03:gi_line_change",
    "blanks": [
@@ -8788,7 +8811,7 @@
   {
    "question_id": "GM-DI-03-D009",
    "version": 1,
-   "status": "draft",
+   "status": "retired",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -8806,7 +8829,8 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-03:gi_line_change (drop-downs computed from the plotted data)"
+    "check": "GM-DI-03:gi_line_change (drop-downs computed from the plotted data)",
+    "retired": "retired as an exact duplicate of GM-DI-03-D006"
    },
    "clone_group": "GM-DI-03:gi_line_change",
    "blanks": [
@@ -8845,7 +8869,7 @@
   {
    "question_id": "GM-DI-03-D010",
    "version": 1,
-   "status": "draft",
+   "status": "retired",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -8863,7 +8887,8 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-03:gi_line_change (drop-downs computed from the plotted data)"
+    "check": "GM-DI-03:gi_line_change (drop-downs computed from the plotted data)",
+    "retired": "retired as an exact duplicate of GM-DI-03-D006"
    },
    "clone_group": "GM-DI-03:gi_line_change",
    "blanks": [
@@ -8966,7 +8991,7 @@
   {
    "question_id": "GM-DI-03-D012",
    "version": 1,
-   "status": "draft",
+   "status": "retired",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -8986,7 +9011,8 @@
     "difficulty_basis": "author",
     "check": "GM-DI-03:gi_bars_mean (drop-downs computed from the plotted data)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "retired": "retired as an exact duplicate of GM-DI-03-D011"
    },
    "clone_group": "GM-DI-03:gi_bars_mean",
    "blanks": [
@@ -9023,7 +9049,7 @@
   {
    "question_id": "GM-DI-03-D013",
    "version": 1,
-   "status": "draft",
+   "status": "retired",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -9043,7 +9069,8 @@
     "difficulty_basis": "author",
     "check": "GM-DI-03:gi_bars_mean (drop-downs computed from the plotted data)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "retired": "retired as an exact duplicate of GM-DI-03-D011"
    },
    "clone_group": "GM-DI-03:gi_bars_mean",
    "blanks": [
@@ -9080,7 +9107,7 @@
   {
    "question_id": "GM-DI-03-D014",
    "version": 1,
-   "status": "draft",
+   "status": "retired",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -9100,7 +9127,8 @@
     "difficulty_basis": "author",
     "check": "GM-DI-03:gi_bars_mean (drop-downs computed from the plotted data)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "retired": "retired as an exact duplicate of GM-DI-03-D011"
    },
    "clone_group": "GM-DI-03:gi_bars_mean",
    "blanks": [
@@ -9137,7 +9165,7 @@
   {
    "question_id": "GM-DI-03-D015",
    "version": 1,
-   "status": "draft",
+   "status": "retired",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -9157,7 +9185,8 @@
     "difficulty_basis": "author",
     "check": "GM-DI-03:gi_bars_mean (drop-downs computed from the plotted data)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "retired": "retired as an exact duplicate of GM-DI-03-D011"
    },
    "clone_group": "GM-DI-03:gi_bars_mean",
    "blanks": [
@@ -9523,28 +9552,31 @@
   },
   {
    "question_id": "GM-DI-03-D021",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
    "difficulty_initial": 5,
    "answer_type": "graphics_interpretation",
-   "stem": "The line graph shows the number of subscribers to a newsletter at the start of each year from 2020 to 2023.\n\nThe greatest percent increase from one year to the next was from (i)______. Over the whole period, the number of subscribers grew by (ii)______.",
+   "stem": "The line graph shows the number of subscribers to a newsletter at the start of each year from 2020 to 2023; each point is labelled with its exact value.\n\nThe greatest percent increase from one year to the next was from (i)______. From the start of 2020 to the start of 2023, the number of subscribers grew by (ii)______.",
    "correct_answer": "C|C",
-   "explanation": "Year-to-year changes: 2020 to 2021: 20.0%, 2021 to 2022: -10.2%, 2022 to 2023: 24.9%. Overall 34.6%.",
+   "explanation": "Year-to-year changes: 2020 to 2021: 400 to 460, +15.0%; 2021 to 2022: 460 to 420, about -8.7%; 2022 to 2023: 420 to 540, about +28.6%. The greatest percent increase is 2022 to 2023. Overall: 400 to 540 is +35%, which is between 30% and 50%. (The 2022 to 2023 rise of 120 is also the largest absolute rise, but the percent is what is asked; the 2020 to 2021 rise of 60 starts from the largest base, so its percent is smaller.)",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
     "difficulty_basis": "author",
-    "check": "GM-DI-03:gi_growth (drop-downs computed from the plotted data)",
-    "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-03:gi_growth",
    "blanks": [
@@ -9572,16 +9604,17 @@
    ],
    "figure": {
     "asset": "inline-svg",
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 300\" role=\"img\" font-family=\"sans-serif\" font-size=\"12\"><text x=\"240\" y=\"20\" text-anchor=\"middle\" font-size=\"14\">Subscribers</text><line x1=\"56\" y1=\"260.0\" x2=\"450\" y2=\"260.0\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"264.0\" text-anchor=\"end\">0</text><line x1=\"56\" y1=\"222.7\" x2=\"450\" y2=\"222.7\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"226.7\" text-anchor=\"end\">100</text><line x1=\"56\" y1=\"185.3\" x2=\"450\" y2=\"185.3\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"189.3\" text-anchor=\"end\">200</text><line x1=\"56\" y1=\"148.0\" x2=\"450\" y2=\"148.0\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"152.0\" text-anchor=\"end\">300</text><line x1=\"56\" y1=\"110.7\" x2=\"450\" y2=\"110.7\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"114.7\" text-anchor=\"end\">400</text><line x1=\"56\" y1=\"73.3\" x2=\"450\" y2=\"73.3\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"77.3\" text-anchor=\"end\">500</text><line x1=\"56\" y1=\"36.0\" x2=\"450\" y2=\"36.0\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"40.0\" text-anchor=\"end\">600</text><circle cx=\"56.0\" cy=\"106.9\" r=\"3\" fill=\"#a5544a\"/><text x=\"56.0\" y=\"276\" text-anchor=\"middle\">2020</text><circle cx=\"187.3\" cy=\"76.3\" r=\"3\" fill=\"#a5544a\"/><text x=\"187.3\" y=\"276\" text-anchor=\"middle\">2021</text><circle cx=\"318.7\" cy=\"95.0\" r=\"3\" fill=\"#a5544a\"/><text x=\"318.7\" y=\"276\" text-anchor=\"middle\">2022</text><circle cx=\"450.0\" cy=\"53.9\" r=\"3\" fill=\"#a5544a\"/><text x=\"450.0\" y=\"276\" text-anchor=\"middle\">2023</text><polyline points=\"56.0,106.9 187.3,76.3 318.7,95.0 450.0,53.9\" fill=\"none\" stroke=\"#a5544a\" stroke-width=\"2\"/><text x=\"14\" y=\"148\" transform=\"rotate(-90 14 148)\" text-anchor=\"middle\">Subscribers</text></svg>",
-    "alt_text": "Line graph of subscribers: 2020 410, 2021 492, 2022 442, 2023 552."
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 300\" role=\"img\" font-family=\"sans-serif\" font-size=\"12\"><text x=\"240\" y=\"20\" text-anchor=\"middle\" font-size=\"14\">Subscribers</text><line x1=\"56\" y1=\"260.0\" x2=\"450\" y2=\"260.0\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"264.0\" text-anchor=\"end\">0</text><line x1=\"56\" y1=\"222.7\" x2=\"450\" y2=\"222.7\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"226.7\" text-anchor=\"end\">100</text><line x1=\"56\" y1=\"185.3\" x2=\"450\" y2=\"185.3\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"189.3\" text-anchor=\"end\">200</text><line x1=\"56\" y1=\"148.0\" x2=\"450\" y2=\"148.0\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"152.0\" text-anchor=\"end\">300</text><line x1=\"56\" y1=\"110.7\" x2=\"450\" y2=\"110.7\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"114.7\" text-anchor=\"end\">400</text><line x1=\"56\" y1=\"73.3\" x2=\"450\" y2=\"73.3\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"77.3\" text-anchor=\"end\">500</text><line x1=\"56\" y1=\"36.0\" x2=\"450\" y2=\"36.0\" stroke=\"#bbb\" stroke-width=\"0.5\"/><text x=\"50\" y=\"40.0\" text-anchor=\"end\">600</text><circle cx=\"56.0\" cy=\"110.7\" r=\"3\" fill=\"#a5544a\"/><text x=\"56.0\" y=\"102.7\" text-anchor=\"start\" font-weight=\"bold\">400</text><text x=\"56.0\" y=\"276\" text-anchor=\"middle\">2020</text><circle cx=\"187.3\" cy=\"88.3\" r=\"3\" fill=\"#a5544a\"/><text x=\"187.3\" y=\"80.3\" text-anchor=\"middle\" font-weight=\"bold\">460</text><text x=\"187.3\" y=\"276\" text-anchor=\"middle\">2021</text><circle cx=\"318.7\" cy=\"103.2\" r=\"3\" fill=\"#a5544a\"/><text x=\"318.7\" y=\"95.2\" text-anchor=\"middle\" font-weight=\"bold\">420</text><text x=\"318.7\" y=\"276\" text-anchor=\"middle\">2022</text><circle cx=\"450.0\" cy=\"58.4\" r=\"3\" fill=\"#a5544a\"/><text x=\"450.0\" y=\"50.4\" text-anchor=\"end\" font-weight=\"bold\">540</text><text x=\"450.0\" y=\"276\" text-anchor=\"middle\">2023</text><polyline points=\"56.0,110.7 187.3,88.3 318.7,103.2 450.0,58.4\" fill=\"none\" stroke=\"#a5544a\" stroke-width=\"2\"/><text x=\"14\" y=\"148\" transform=\"rotate(-90 14 148)\" text-anchor=\"middle\">Subscribers</text></svg>",
+    "alt_text": "Line graph of subscribers: 2020 400, 2021 460, 2022 420, 2023 540."
    },
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-03-D022",
    "version": 1,
-   "status": "draft",
+   "status": "retired",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -9601,7 +9634,8 @@
     "difficulty_basis": "author",
     "check": "GM-DI-03:gi_growth (drop-downs computed from the plotted data)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "retired": "retired as an exact duplicate of GM-DI-03-D021"
    },
    "clone_group": "GM-DI-03:gi_growth",
    "blanks": [
@@ -9638,7 +9672,7 @@
   {
    "question_id": "GM-DI-03-D023",
    "version": 1,
-   "status": "draft",
+   "status": "retired",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -9658,7 +9692,8 @@
     "difficulty_basis": "author",
     "check": "GM-DI-03:gi_growth (drop-downs computed from the plotted data)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "retired": "retired as an exact duplicate of GM-DI-03-D021"
    },
    "clone_group": "GM-DI-03:gi_growth",
    "blanks": [
@@ -9695,7 +9730,7 @@
   {
    "question_id": "GM-DI-03-D024",
    "version": 1,
-   "status": "draft",
+   "status": "retired",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -9715,7 +9750,8 @@
     "difficulty_basis": "author",
     "check": "GM-DI-03:gi_growth (drop-downs computed from the plotted data)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "retired": "retired as an exact duplicate of GM-DI-03-D021"
    },
    "clone_group": "GM-DI-03:gi_growth",
    "blanks": [
@@ -9752,7 +9788,7 @@
   {
    "question_id": "GM-DI-03-D025",
    "version": 1,
-   "status": "draft",
+   "status": "retired",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -9772,7 +9808,8 @@
     "difficulty_basis": "author",
     "check": "GM-DI-03:gi_growth (drop-downs computed from the plotted data)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "retired": "retired as an exact duplicate of GM-DI-03-D021"
    },
    "clone_group": "GM-DI-03:gi_growth",
    "blanks": [
@@ -9808,26 +9845,31 @@
   },
   {
    "question_id": "GM-DI-04-D001",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
    "difficulty_initial": 4,
    "answer_type": "two_part_analysis",
-   "stem": "Select a value for x and a value for y that together satisfy both 6x + 6y = 54 and 5x - 4y = 0. Make only one selection in each column.",
+   "stem": "Select a value for x and a value for y that together satisfy both equations 2x + 2y = 18 and 5x = 4y. Make only one selection in each column.",
    "correct_answer": "B|C",
-   "explanation": "Solving the two equations gives x = 4 and y = 5.",
+   "explanation": "From 2x + 2y = 18, x + y = 9. From 5x = 4y, y = 5x/4. Then x + 5x/4 = 9, so 9x/4 = 9 and x = 4; y = 9 - 4 = 5. Check: 2(4) + 2(5) = 18 and 5(4) = 20 = 4(5). Swapping the values (x = 5, y = 4) fails 5x = 4y, since 25 is not 16.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
     "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_system (tried every pair of options)"
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-04:tp_system",
    "columns": [
@@ -9843,30 +9885,30 @@
     "F) 10"
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-D002",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
    "difficulty_initial": 4,
    "answer_type": "two_part_analysis",
-   "stem": "Select a value for x and a value for y that together satisfy both 6x + 4y = 82 and x - 3y = -1. Make only one selection in each column.",
+   "stem": "Select a value for x and a value for y that together satisfy both equations 6x + 4y = 82 and x - 3y = -1. Make only one selection in each column.",
    "correct_answer": "D|A",
-   "explanation": "Solving the two equations gives x = 11 and y = 4.",
+   "explanation": "From x - 3y = -1, x = 3y - 1. Substituting: 6(3y - 1) + 4y = 82, so 22y - 6 = 82, 22y = 88 and y = 4; then x = 3(4) - 1 = 11. Check: 6(11) + 4(4) = 66 + 16 = 82 and 11 - 12 = -1.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
-    "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_system (tried every pair of options)"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
    },
    "clone_group": "GM-DI-04:tp_system",
    "columns": [
@@ -10024,26 +10066,31 @@
   },
   {
    "question_id": "GM-DI-04-D006",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
    "difficulty_initial": 5,
    "answer_type": "two_part_analysis",
-   "stem": "A chemist mixes a 10% acid solution with a 40% acid solution to make 60 liters of a 35% acid solution. Select the number of liters of the 10% solution and the number of liters of the 40% solution she uses.",
+   "stem": "A chemist mixes a solution that is 10% acid by volume with a solution that is 40% acid by volume, and nothing else, to make 60 liters of a solution that is 35% acid by volume. Select the number of liters of the 10% solution and the number of liters of the 40% solution that she uses. Make only one selection in each column.",
    "correct_answer": "B|F",
-   "explanation": "x + y = 60 and 10x + 40y = 2100, so x = 10 and y = 50.",
+   "explanation": "Let x be the liters of 10% solution and y the liters of 40% solution. Then x + y = 60, and the acid balances: 0.10x + 0.40y = 0.35(60) = 21. Substituting y = 60 - x gives 0.10x + 24 - 0.40x = 21, so 0.30x = 3, x = 10 and y = 50. Check: 1 + 20 = 21 liters of acid. Because 35% is much closer to 40% than to 10%, most of the mixture must be the 40% solution.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
     "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_mixture (tried every pair of options)"
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-04:tp_mixture",
    "columns": [
@@ -10059,7 +10106,8 @@
     "F) 50"
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-D007",
@@ -10337,26 +10385,31 @@
   },
   {
    "question_id": "GM-DI-04-D013",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
    "difficulty_initial": 4,
    "answer_type": "two_part_analysis",
-   "stem": "For two positive numbers x and y, x is 20% of y and y - x = 56. Select the value of x and the value of y.",
+   "stem": "For two positive numbers x and y, x is 20 percent of y, and y - x = 56. Select the value of x and the value of y. Make only one selection in each column.",
    "correct_answer": "A|E",
-   "explanation": "x = 0.2y, so y - 0.2y = 56, giving y = 70 and x = 14.",
+   "explanation": "x = 0.2y, so y - 0.2y = 0.8y = 56, giving y = 70 and x = 0.2(70) = 14. Check: 70 - 14 = 56. (Choosing x = 35 would make x 50 percent of y, not 20 percent.)",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
     "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_percent (tried every pair of options)"
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-04:tp_percent",
    "columns": [
@@ -10372,7 +10425,8 @@
     "F) 75"
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-D014",

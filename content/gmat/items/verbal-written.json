@@ -781,8 +781,8 @@
   },
   {
    "question_id": "GM-VR-02-W012",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GM-VR-02",
@@ -790,29 +790,34 @@
    "answer_type": "multiple_choice",
    "stem": "According to the passage, ground-nesting birds are harmed mainly by",
    "correct_answer": "E",
-   "explanation": "'Earlier and more frequent mowing destroys nests before chicks can fledge.'",
+   "explanation": "The passage states that for birds that nest on the ground, 'earlier and more frequent mowing destroys nests before chicks can fledge' (E). A and D describe the problem for seed-eating birds, B the problem for insect-eating birds, and C is a scheme that did little for ground-nesting birds but is not said to harm them.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
     "difficulty_basis": "author",
-    "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
-    "A) ploughing soon after harvest",
-    "B) pesticides that kill insects",
-    "C) schemes that leave stubble",
-    "D) the loss of winter seeds",
-    "E) mowing that destroys nests before chicks fledge"
+    "A) ploughing of fields soon after the harvest",
+    "B) pesticides that kill the insects chicks eat",
+    "C) schemes that leave stubble over the winter",
+    "D) the loss of seeds they feed on in winter",
+    "E) mowing that is earlier and more frequent"
    ],
    "stimulus": "Bird populations in farmland have declined in many countries, and intensive agriculture is usually blamed. Yet the mechanisms differ by species. For seed-eating birds, the main problem appears to be the loss of winter food as fields are ploughed soon after harvest. For birds that nest on the ground, earlier and more frequent mowing destroys nests before chicks can fledge. Insect-eating birds suffer when pesticides reduce the insects their chicks need. Because the causes differ, a single policy is unlikely to help all species; schemes that pay farmers to leave stubble over winter, for example, have helped some seed-eaters but done little for ground-nesting birds.",
    "passage_id": "GM-P07",
-   "estimated_time_seconds": 105
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-02-W013",
@@ -900,8 +905,8 @@
   },
   {
    "question_id": "GM-VR-02-W014",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GM-VR-02",
@@ -909,29 +914,34 @@
    "answer_type": "multiple_choice",
    "stem": "Based on the passage, an ambitious first offer is most likely to succeed when the other party",
    "correct_answer": "B",
-   "explanation": "The passage says the effect is strongest 'when the other party has little sense of a fair price'.",
+   "explanation": "The passage says an ambitious first offer tends to pull the agreement toward the party that made it 'when the other party has little sense of a fair price' (B). E is the opposite case, in which an extreme opening is more easily dismissed. A describes the risk of backfiring, not success. C would mean the ambitious offer was not the first offer, and D is not discussed.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
     "difficulty_basis": "author",
-    "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
-    "A) is easily offended",
-    "B) knows little about what a fair price would be",
-    "C) made the first offer",
-    "D) has already agreed to a price",
-    "E) is well informed about the market"
+    "A) is easily offended by a demanding opening",
+    "B) has little idea what a fair price would be",
+    "C) has already made a first offer of its own",
+    "D) has already agreed in principle to a price",
+    "E) is well informed about prices in the market"
    ],
    "stimulus": "In negotiations, the first offer often has an outsized influence on the final agreement, a pattern researchers call anchoring. Even when both sides know the opening number is arbitrary, subsequent offers tend to cluster around it. Some negotiation coaches therefore advise always making the first offer, and making it ambitious. Others warn that an extreme opening can backfire, offending the other side or ending talks altogether. Research suggests the effect depends on information: when the other party has little sense of a fair price, an ambitious first offer tends to pull the final agreement toward the party that made it; when the other party is well informed, an extreme opening is more easily dismissed.",
    "passage_id": "GM-P08",
-   "estimated_time_seconds": 120
+   "estimated_time_seconds": 120,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-02-W015",
@@ -1389,8 +1399,8 @@
   },
   {
    "question_id": "GM-VR-02-W022",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GM-VR-02",
@@ -1398,29 +1408,34 @@
    "answer_type": "multiple_choice",
    "stem": "According to the passage, a failed extension close to a brand's core product is especially harmful because customers",
    "correct_answer": "A",
-   "explanation": "Customers 'see the failure as revealing something about the brand's main competence'.",
+   "explanation": "The passage says the risk is greatest for a close extension 'because customers then see the failure as revealing something about the brand's main competence', that is, what the brand does best (A). B is how customers treat a failed distant extension. C, D and E are not stated; D also contradicts the point that customers already recognise the name.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
     "difficulty_basis": "author",
-    "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) take it as evidence about what the brand does best",
-    "B) dismiss it as an experiment",
-    "C) prefer distant extensions",
-    "D) do not recognise the brand name",
-    "E) stop buying all branded goods"
+    "B) dismiss it as an odd experiment by the brand",
+    "C) prefer extensions far from the core product",
+    "D) do not recognise the brand name on the product",
+    "E) have rarely bought any of the parent brand's other goods"
    ],
    "stimulus": "Brand extensions, launching a new product under an established brand name, can lower the cost of introducing the product, since customers already recognise the name. But extensions carry a risk for the parent brand. If the new product disappoints, customers may think less of the original. The risk is greatest, studies suggest, when the extension is close to the parent's core product, because customers then see the failure as revealing something about the brand's main competence. A distant extension that fails, such as a clothing label launched by a carmaker, tends to be dismissed as an odd experiment.",
    "passage_id": "GM-P12",
-   "estimated_time_seconds": 120
+   "estimated_time_seconds": 120,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-02-W023",
@@ -1822,8 +1837,8 @@
   },
   {
    "question_id": "GM-VR-03-W004",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-03",
@@ -1831,25 +1846,32 @@
    "answer_type": "multiple_choice",
    "stem": "Hiring director: Candidates who score highly on our new aptitude test will perform well in the job, because the test measures the skills the job requires.\n\nWhich of the following is an assumption on which the director's argument depends?",
    "correct_answer": "A",
-   "explanation": "Having the tested skills guarantees good performance only if high scorers are not missing something else the job needs. The test need not be the only way to measure those skills.",
+   "explanation": "The director moves from 'high scorers have the skills the job requires' to 'high scorers will perform well'. That step holds only if high scorers are not generally missing other things the job needs, such as reliability or teamwork (A). C is not needed: the argument is about what this test shows, and it would hold even if another test measured the same skills better. B, D and E do not affect whether high scorers will do well in the job.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
-    "A) High scorers on the test do not generally lack other qualities that the job requires.",
-    "B) Candidates who want the job will study for the test before they take it.",
-    "C) The test is the only way to measure the skills that the job requires.",
-    "D) Most candidates who take the test will score poorly on it at first.",
-    "E) The test costs the firm less to run than interviewing every candidate."
+    "A) High scorers on the test seldom lack other qualities that the job calls for.",
+    "B) Candidates who want the job will usually study hard before they sit the test.",
+    "C) No other test measures the skills that the job requires as well as this one.",
+    "D) Most candidates who sit the test for the first time will score poorly on it.",
+    "E) Running the test costs the firm less than interviewing every single candidate."
    ],
-   "estimated_time_seconds": 105
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-03-W005",
@@ -1969,8 +1991,8 @@
   },
   {
    "question_id": "GM-VR-03-W008",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-03",
@@ -1978,27 +2000,32 @@
    "answer_type": "multiple_choice",
    "stem": "Because the new factory filters remove 95 percent of the pollutants the old filters let through, the town's air will be much cleaner once the filters are installed.\n\nThe argument assumes that",
    "correct_answer": "B",
-   "explanation": "If the factory contributes little of the pollution, even large reductions there will not make the air much cleaner.",
+   "explanation": "Removing most of the factory's pollutants makes the town's air much cleaner only if the factory causes a large share of that pollution (B). If most of it comes from traffic or other sources, the air will improve little. A, C and D do not bear on air quality. E is not assumed; if anything, higher output could work against the conclusion.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
     "difficulty_basis": "author",
-    "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
-    "A) the filters are expensive",
-    "B) the factory is a major source of the town's air pollution",
-    "C) residents support the factory",
-    "D) the old filters were installed recently",
-    "E) the factory will produce more goods"
+    "A) the new filters cost less to run than the old filters did",
+    "B) the factory causes a large share of the town's air pollution",
+    "C) most of the town's residents support the factory's owners",
+    "D) the old filters were installed at the factory only a few years ago",
+    "E) the factory will produce more goods after the change"
    ],
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-03-W009",
@@ -2236,8 +2263,8 @@
   },
   {
    "question_id": "GM-VR-03-W015",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-03",
@@ -2245,25 +2272,32 @@
    "answer_type": "multiple_choice",
    "stem": "A survey found that employees who use the company gym take fewer sick days. Management concludes that expanding the gym will reduce sick days across the company.\n\nThe conclusion depends on the assumption that",
    "correct_answer": "C",
-   "explanation": "Expansion helps only if it brings in new users who benefit.",
+   "explanation": "Expanding the gym can reduce sick days only if it leads some employees, new users or current ones, to exercise more and take fewer sick days as a result (C). If nobody would exercise more, or the extra exercise brought no health benefit, sick days would not fall. A is not needed, since a larger gym might attract new users even if the current one is not crowded. B would weaken the argument by suggesting age, not gym use, explains the survey result. D and E are not required.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) the gym is already too small for the employees who use it now",
-    "B) employees who use the gym are younger than those who do not use it",
-    "C) employees who do not use the gym now would use an expanded gym and gain similar benefits",
+    "B) employees who use the gym are on average younger than those who do not use it",
+    "C) a larger gym would lead some staff to exercise more and so be ill less often",
     "D) the expanded gym will stay open on weekends as well as on weekdays",
     "E) each sick day taken by an employee costs the company a large amount"
    ],
-   "estimated_time_seconds": 120
+   "estimated_time_seconds": 120,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-03-W016",
@@ -2733,69 +2767,79 @@
   },
   {
    "question_id": "GM-VR-04-W008",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-04",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "A pharmaceutical company argues that its new allergy drug is more effective than the leading brand, because patients taking the new drug reported fewer symptoms in a trial.\n\nWhich of the following, if true, most weakens the argument?",
+   "stem": "A pharmaceutical company argues that its new allergy drug is more effective than the leading brand, because patients in its trial of the new drug reported fewer symptoms than patients in earlier trials of the leading brand had reported.\n\nWhich of the following, if true, most weakens the argument?",
    "correct_answer": "C",
-   "explanation": "Different conditions between trials could explain fewer symptoms without the drug being better.",
+   "explanation": "The argument compares symptom reports from different trials. If the new drug's trial ran when pollen was low and the leading brand's trials ran when pollen was high, patients would report fewer symptoms with the new drug even if it worked no better. Doctors' habits, price and side effects do not bear on effectiveness, and earlier use of the leading brand by some patients does not explain the difference in symptoms.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
     "difficulty_basis": "author",
-    "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
-    "A) The leading brand has been sold for ten years, and many doctors are used to prescribing it to patients.",
-    "B) The new drug costs more than the leading brand, so fewer patients may be able to afford to take it.",
-    "C) The trial was held during a season with unusually low pollen counts, while the leading brand's trials were held in high-pollen seasons.",
-    "D) The new drug causes drowsiness in a few patients, which the leading brand rarely does.",
-    "E) Some patients in the trial had only mild allergies before they began taking the new drug."
+    "A) The leading brand has been on sale for ten years, and many doctors prefer to prescribe it.",
+    "B) The new drug costs more than the leading brand, so fewer patients may be able to afford it.",
+    "C) The new drug was tested in a mild pollen season, the leading brand in heavy pollen seasons.",
+    "D) The new drug makes a few patients drowsy, a side effect the leading brand rarely causes.",
+    "E) Several patients in the new drug's trial had used the leading brand in previous years."
    ],
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-04-W009",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-04",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
-   "stem": "Over the past decade, the number of people visiting the national museum has risen even though the museum began charging admission. The director claims that charging admission did not discourage visitors.\n\nWhich of the following, if true, most weakens the director's claim?",
+   "stem": "Over the past decade, the number of people visiting the national museum has risen, even though the museum began charging admission at the start of the decade. The director claims that charging admission did not discourage visitors.\n\nWhich of the following, if true, most weakens the director's claim?",
    "correct_answer": "A",
-   "explanation": "If similar free museums grew much faster, the charge may have held down growth.",
+   "explanation": "A rise in visits does not show the charge had no effect: visits might have risen even more without it. If comparable free museums grew far faster over the same years, the charge probably held down the national museum's growth, so it did discourage some visitors. Cheaper tickets than private museums, one price for all, the director's career and the share of tourists say nothing about whether the charge reduced visits below what they would have been; the director's background bears on the director, not on the claim.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
     "difficulty_basis": "author",
-    "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
-    "A) Over the same decade, visits to comparable free museums in the city rose by a much larger percentage.",
+    "A) Over the decade, visits to comparable free museums in the city rose far faster.",
     "B) Admission prices at the national museum are lower than those at the city's private museums.",
-    "C) The museum lets school groups in free, as it did before it began charging other visitors.",
-    "D) The museum's current director took office halfway through the decade, after the charge began.",
-    "E) Most of the museum's visitors are tourists who visit the city only once."
+    "C) The museum charges adults and students the same price for a standard admission ticket.",
+    "D) Before taking the post, the director worked at another museum that charged admission.",
+    "E) Most of the museum's visitors are tourists who come to the city only once in their lives."
    ],
-   "estimated_time_seconds": 150
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-04-W010",
@@ -2915,8 +2959,8 @@
   },
   {
    "question_id": "GM-VR-04-W013",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-04",
@@ -2924,30 +2968,37 @@
    "answer_type": "multiple_choice",
    "stem": "Agricultural scientist: Planting a strip of wildflowers beside crop fields increases crop yields, because the flowers attract insects that eat crop pests.\n\nWhich of the following, if true, most supports the scientist's claim?",
    "correct_answer": "D",
-   "explanation": "A pest gradient matching distance from strips supports the mechanism.",
+   "explanation": "If crops close to the strips have fewer pests and higher yields than crops farther away, the pattern fits the scientist's mechanism: insects drawn to the flowers eat pests nearby, and yields rise. Farmers' dislike and the cost of seed are irrelevant to whether the strips work, rainfall is a separate cause of yield changes, and insects that do not eat pests, if anything, weaken the claim.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
-    "A) Many farmers dislike wildflower strips because they take land away from crops.",
-    "B) Wildflower seeds are inexpensive and the strips need little care once planted.",
-    "C) Crop yields in the area vary from year to year with the amount of rainfall.",
-    "D) Fields with wildflower strips had fewer pests on the crops nearest the strips than on crops farther away.",
-    "E) Some of the insects that visit wildflowers do not eat any crop pests."
+    "A) Many farmers dislike wildflower strips because the strips take land away from crops.",
+    "B) Wildflower seeds are inexpensive, and the strips need little care once they have been planted.",
+    "C) Crop yields in the area vary a good deal from year to year with the amount of rainfall.",
+    "D) Crops beside wildflower strips had fewer pests and higher yields than crops far from them.",
+    "E) Some of the insects that visit wildflowers in the area do not eat any crop pests at all."
    ],
-   "estimated_time_seconds": 120
+   "estimated_time_seconds": 120,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-04-W014",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-04",
@@ -2955,27 +3006,32 @@
    "answer_type": "multiple_choice",
    "stem": "City officials claim that a new law limiting hotel construction downtown will raise hotel prices there.\n\nWhich of the following, if true, would most weaken the officials' claim?",
    "correct_answer": "D",
-   "explanation": "New competing supply could offset limited hotel construction.",
+   "explanation": "The officials reason that limiting new hotel rooms will restrict supply and so push prices up. If short-term apartment rentals are a fast-growing substitute, new supply will come from them instead, which can hold hotel prices down. Full hotels and growing tourism point to rising demand and so support the claim; renovations and the size of the council vote do not affect the balance of supply and demand.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
     "difficulty_basis": "author",
-    "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
-    "A) The cost of building new hotels downtown has risen sharply in recent years.",
-    "B) The law limiting hotel construction was passed by a large majority of the council.",
-    "C) Downtown hotels are already mostly full on most nights of the year.",
-    "D) Short-term rentals of apartments downtown are growing rapidly and compete directly with hotels for visitors.",
-    "E) Tourism to the city is expected to grow over the next ten years."
+    "A) Several older downtown hotels have recently been renovated by their owners at great cost.",
+    "B) The law limiting hotel construction was passed by a large majority of the city council.",
+    "C) Downtown hotels are already full on most nights of the year, even during the off-season.",
+    "D) Short-term apartment rentals downtown are growing fast and compete directly with hotels.",
+    "E) Tourism to the city is expected to grow steadily over the next ten years or more."
    ],
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-04-W015",
@@ -3175,8 +3231,8 @@
   },
   {
    "question_id": "GM-VR-04-W020",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-04",
@@ -3184,25 +3240,32 @@
    "answer_type": "multiple_choice",
    "stem": "Marketing head: Our new advertising campaign increased sales, because sales rose 15 percent while the campaign ran.\n\nWhich of the following, if true, most strengthens the marketing head's claim?",
    "correct_answer": "D",
-   "explanation": "Sales rising only where ads ran links the rise to the campaign.",
+   "explanation": "If sales rose only where the campaign was shown, the rise is tied to the campaign rather than to some cause affecting all regions. A yearly seasonal rise offers another explanation and weakens the claim; an award and the campaign's cost say nothing about its effect on sales; competitors' advertising does not show that this campaign raised sales.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
-    "A) Sales rise every year at this time.",
-    "B) The campaign won an industry award.",
-    "C) The campaign cost less than last year's.",
+    "A) Sales of the company's products rise every year at this season.",
+    "B) The campaign won a major industry award for its creative design.",
+    "C) The campaign cost the company less than last year's campaign did.",
     "D) Sales rose only in the regions where the campaign was shown.",
-    "E) Competitors also advertised."
+    "E) Several competitors also advertised heavily during the same period."
    ],
-   "estimated_time_seconds": 105
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-04-W021",
@@ -3400,34 +3463,41 @@
   },
   {
    "question_id": "GM-VR-05-W003",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-05",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "Plan: To raise test scores, the district will reward teachers whose students' scores improve most.\n\nWhich of the following would be most useful to evaluate whether the plan will raise scores?",
+   "stem": "Plan: To raise test scores, the district will reward teachers whose students' scores improve most.\n\nWhich of the following would be most useful to evaluate whether the plan will raise scores through better learning?",
    "correct_answer": "B",
-   "explanation": "If teachers can game the measure, scores may rise without real learning, or the plan's effects may be distorted.",
+   "explanation": "If teachers can lift scores by teaching only what is tested, the plan may raise scores without improving learning, so the answer to B bears directly on whether the plan works as intended. The number of teachers (A), the cost (C), past score levels (D) and parents' views (E) say nothing about how teachers would respond to the reward.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) how many teachers work in the district and how many of them would qualify for a reward",
-    "B) whether teachers can improve scores by means other than better teaching, such as focusing only on tested material",
+    "B) whether teachers could raise scores by narrowing their lessons to tested material",
     "C) how much the rewards will cost the district each year compared with its other spending",
     "D) whether students' scores in the district were higher ten years ago than they are now",
-    "E) whether parents of students in the district support the plan to reward teachers"
+    "E) whether parents of students in the district support the plan to reward the teachers"
    ],
-   "estimated_time_seconds": 105
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-05-W004",
@@ -3507,8 +3577,8 @@
   },
   {
    "question_id": "GM-VR-05-W006",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-05",
@@ -3516,25 +3586,32 @@
    "answer_type": "multiple_choice",
    "stem": "A start-up plans to raise revenue by doubling its price, reasoning that each customer will then pay twice as much.\n\nWhich of the following would be most useful to know in order to evaluate the plan?",
    "correct_answer": "D",
-   "explanation": "Revenue rises only if the loss of customers is less than half.",
+   "explanation": "Doubling the price raises revenue only if fewer than half of the start-up's customers stop buying, so the size of the customer loss decides whether the plan works. Rivals' products (A) might influence that loss, but only indirectly; salaries (B), advertising spend (C) and the firm's age (E) do not bear on the reasoning.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
-    "A) whether rivals have similar products",
-    "B) how the start-up sets its salaries",
-    "C) how much the start-up spends on advertising",
+    "A) whether the start-up's rivals sell products that look similar",
+    "B) how the start-up sets the salaries it pays to its own staff",
+    "C) how much the start-up currently spends on online advertising",
     "D) how many customers would stop buying if the price doubled",
-    "E) how long the start-up has been in business"
+    "E) how long the start-up has been selling its current product"
    ],
-   "estimated_time_seconds": 120
+   "estimated_time_seconds": 120,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-05-W007",

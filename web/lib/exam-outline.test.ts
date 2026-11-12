@@ -1,4 +1,4 @@
-// GRE and GMAT outlines build from their own blueprints even though they are not in the bundle.
+// GRE and GMAT outlines build from their own blueprints; both exams are listed (live) since 2026-11-12.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
@@ -9,13 +9,13 @@ const skillCount = (id: string) =>
   JSON.parse(readFileSync(`../content/${id}/blueprint/skills.json`, "utf8")).skills.length;
 
 for (const id of ["gre", "gmat"]) {
-  test(`${id} outline lists every skill once and stays out of the bundle`, () => {
+  test(`${id} outline lists every skill once and is in the bundle as a listed exam`, () => {
     const outline = buildExamOutline(id);
     const listed = outline.sections.flatMap((s: any) => s.domains.flatMap((d: any) => d.skills));
     assert.equal(listed.length, skillCount(id));
     assert.equal(new Set(listed.map((k: any) => k.id)).size, listed.length);
     assert.ok(outline.totals.lessons >= 2);
-    assert.ok(!exams.some((e) => e.id === id), "unlisted exams must not reach the web bundle");
+    assert.ok(exams.some((e) => e.id === id), "listed exams reach the web bundle");
   });
 }
 

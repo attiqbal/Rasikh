@@ -21,6 +21,14 @@ EXAMS = ("gre", "gmat")
 ARTEFACTS = [r"- -\d", r"\+ -\d", r"\(\w - -", r"(?<![\w.^])1x\b", r"\+ 0(?![.\d])", r"\^1(?!\d)", r"\bnan\b", r"\bNone\b(?! of)",
              r"\{|\}", r"  +", r"\b(\d+) hours?\b(?<=\b1 hours)", r"\band and\b", r"\w+ys\b(?<=salarys)|copys\b"]
 LENGTH_CUE = 1.3  # a key this much longer than the next-longest option gives the answer away
+# Gate false positives checked by hand on 2026-11-12: legitimate maths notation, not formatting artefacts.
+WAIVED_ARTEFACT = {
+    "GRE-QR-04-G015": "(5^2)^1 is the intended expression",
+    "GRE-QR-07-G027": "(4/9)^1 is the intended expression",
+    "GRE-QR-06-H007": "'400 + 0 + 0' is a real sum of squared deviations",
+    "GM-DI-01-Y008": "braces are set notation",
+    "GM-QR-05-H007": "braces are set notation",
+}
 SENSITIVE = re.compile(r"\b(suicide|murder|massacre|genocide|rape|terroris[tm]|abortion|trump|biden|obama)\b", re.I)
 
 
@@ -58,7 +66,7 @@ def gate_item(item: dict, schema: dict) -> list[str]:
     if len(item.get("explanation", "").strip()) < 10:
         fails.append("explanation_missing")
     text = visible_text(item) + " " + item.get("explanation", "")
-    if any(re.search(p, text) for p in ARTEFACTS):
+    if item["question_id"] not in WAIVED_ARTEFACT and any(re.search(p, text) for p in ARTEFACTS):
         fails.append("artefact")
     if SENSITIVE.search(visible_text(item)):
         fails.append("sensitive")
@@ -89,6 +97,8 @@ def exact_duplicates(bank: dict[str, dict]) -> dict[str, str]:
     seen: dict[str, str] = {}
     dup: dict[str, str] = {}
     for q, it in sorted(bank.items()):
+        if it["status"] == "retired":
+            continue
         key = re.sub(r"\W+", " ", visible_text(it).lower()).strip()
         if key in seen:
             dup[q] = seen[key]

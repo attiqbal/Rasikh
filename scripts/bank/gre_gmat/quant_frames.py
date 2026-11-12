@@ -614,11 +614,11 @@ def system_story(rng: R, fr: Frame) -> Q:
 
 
 BREAK_EVEN = [
-    dict(who="A bakery", item="cupcake", fixed="weekly costs of {F} for rent and equipment"),
-    dict(who="A T-shirt printer", item="shirt", fixed="a set-up cost of {F} for an order"),
-    dict(who="A food truck", item="meal", fixed="fixed daily costs of {F}"),
-    dict(who="A lemonade stand", item="cup", fixed="start-up costs of {F}"),
-    dict(who="A small publisher", item="copy", fixed="a printing set-up fee of {F}"),
+    dict(who="A bakery", item="cupcake", plural="cupcakes", fixed="weekly costs of {F} for rent and equipment"),
+    dict(who="A T-shirt printer", item="shirt", plural="shirts", fixed="a set-up cost of {F} for an order"),
+    dict(who="A food truck", item="meal", plural="meals", fixed="fixed daily costs of {F}"),
+    dict(who="A lemonade stand", item="cup", plural="cups", fixed="start-up costs of {F}"),
+    dict(who="A small publisher", item="copy", plural="copies", fixed="a printing set-up fee of {F}"),
 ]
 
 
@@ -631,7 +631,7 @@ def break_even_story(rng: R, fr: Frame) -> Q:
         if n < 3000:
             break
     return Q(4, f"{fr['who']} has {fr['fixed'].format(F=money(Fx))}. Each {fr['item']} costs {money(c)} to make and sells for {money(p)}. "
-             f"What is the least number of {fr['item']}s it must sell to make a profit?",
+             f"What is the least number of {fr['plural']} it must sell to make a profit?",
              f"Profit when {money(p)}n > {money(Fx)} + {money(c)}n, that is n > {money(Fx)}/{money(p - c)} = {float(Fx / (p - c)):g}. The least whole number is {n}.",
              answer=n, wrong=[n - 1, math.ceil(Fx / p), math.ceil(Fx / c) if c else n + 5, n + 10],
              lo=1, steps=[f"Margin per {fr['item']}: {money(p - c)}.", f"{money(Fx)} ÷ {money(p - c)} = {float(Fx / (p - c)):g}.", f"Least n: {n}."])
@@ -657,7 +657,7 @@ def area_quadratic(rng: R, fr: Frame) -> Q:
 TOLERANCE = [
     dict(lead="A machine makes bolts with a target length of {T} mm. A bolt is accepted if its length differs from the target by at most {e} mm."),
     dict(lead="A thermostat holds a room at {T} degrees, allowing the temperature to drift at most {e} degrees either way."),
-    dict(lead="A bakery's loaves should weigh {T} g; any loaf within {e} g of that passes inspection."),
+    dict(lead="A bakery's loaves should weigh {T} g; a loaf passes inspection if its weight differs from that by at most {e} g."),
     dict(lead="A pharmacy's tablets should contain {T} mg of a drug, with an allowed error of {e} mg either way."),
 ]
 
@@ -885,7 +885,7 @@ def at_least_story(rng: R, fr: Frame) -> Q:
 SPENT = [
     dict(who="Nadia", a="spent {a} of her money on a coat", b="then {b} of what was left on shoes", left="She had {L} left"),
     dict(who="A council", a="used {a} of its grant on roads", b="then {b} of the remainder on parks", left="It had {L} left"),
-    dict(who="A traveller", a="spent {a} of a budget on flights", b="and {b} of the rest on hotels", left="{L} was left"),
+    dict(who="A traveller", a="spent {a} of a budget on flights", b="{b} of the rest on hotels", left="{L} was left"),
     dict(who="A club", a="spent {a} of its funds on new kit", b="then {b} of what remained on travel", left="It had {L} remaining"),
 ]
 

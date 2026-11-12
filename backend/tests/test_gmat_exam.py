@@ -71,7 +71,8 @@ def _fill_gmat(session: Session) -> None:
     importer.import_items(session, importer.load_dir(exams.content_dir("gmat") / "items"),
                           "gmat")
     session.query(QuestionVersion).filter(
-        QuestionVersion.question_id.like("GM-%")).update({"status": "approved"})
+        QuestionVersion.question_id.like("GM-%"),
+        QuestionVersion.status != "retired").update({"status": "approved"})
     session.flush()
 
 

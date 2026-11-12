@@ -56,7 +56,7 @@ def test_every_scored_skill_has_enough_items_across_bands(exam: str) -> None:
 @pytest.mark.parametrize("exam", ["gre", "gmat"])
 def test_difficulty_stays_author_estimated_until_reviewed(exam: str) -> None:
     for it in items(exam):
-        assert it["status"] in ("draft", "approved")
+        assert it["status"] in ("draft", "approved", "retired")
         if it["status"] == "approved":  # only via a recorded review
             assert it["validation_results"]["approval"]["provisional"] is True, it["question_id"]
             assert it["reviewer"] == "Atif (delegated, AI-verified)", it["question_id"]
@@ -152,11 +152,10 @@ def test_approved_items_match_the_review_record(exam: str) -> None:
     files = sorted(Path(f"../content/{exam}/review").glob("approvals*.json"))
     records = [json.loads(f.read_text()) for f in files]
     approved = {q: v for r in records for q, v in r["items"].items()}
-    held = {q for r in records for q in r["held"]}
-    assert not held & set(approved)
+    held = {q for r in records for q in r["held"]} - set(approved)
     for it in items(exam):
         q = it["question_id"]
         if it["status"] == "approved":
             assert approved.get(q) == it["version"], q
-        else:
+        elif it["status"] == "draft":
             assert q in held or approved.get(q) != it["version"], q

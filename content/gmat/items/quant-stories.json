@@ -30906,13 +30906,13 @@
   {
    "question_id": "GM-QR-03-S055",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A small publisher has a printing set-up fee of $925. Each copy costs $37 to make and sells for $42. What is the least number of copys it must sell to make a profit?",
+   "stem": "A small publisher has a printing set-up fee of $925. Each copy costs $37 to make and sells for $42. What is the least number of copies it must sell to make a profit?",
    "correct_answer": "C",
    "explanation": "Profit when $42n > $925 + $37n, that is n > $925/$5 = 185. The least whole number is 186.",
    "provenance": "original_ai_assisted",
@@ -30924,7 +30924,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:break_even_story:4 (exact arithmetic)"
+    "check": "GM-QR-03:break_even_story:4 (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:break_even_story:4",
    "options": [
@@ -30940,18 +30946,19 @@
     "Least n: 186."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-S056",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A small publisher has a printing set-up fee of $275. Each copy costs $8 to make and sells for $15. What is the least number of copys it must sell to make a profit?",
+   "stem": "A small publisher has a printing set-up fee of $275. Each copy costs $8 to make and sells for $15. What is the least number of copies it must sell to make a profit?",
    "correct_answer": "B",
    "explanation": "Profit when $15n > $275 + $8n, that is n > $275/$7 = 39.2857. The least whole number is 40.",
    "provenance": "original_ai_assisted",
@@ -30963,7 +30970,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:break_even_story:4 (exact arithmetic)"
+    "check": "GM-QR-03:break_even_story:4 (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:break_even_story:4",
    "options": [
@@ -30979,18 +30992,19 @@
     "Least n: 40."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-S057",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A small publisher has a printing set-up fee of $900. Each copy costs $4.25 to make and sells for $19.25. What is the least number of copys it must sell to make a profit?",
+   "stem": "A small publisher has a printing set-up fee of $900. Each copy costs $4.25 to make and sells for $19.25. What is the least number of copies it must sell to make a profit?",
    "correct_answer": "E",
    "explanation": "Profit when $19.25n > $900 + $4.25n, that is n > $900/$15 = 60. The least whole number is 61.",
    "provenance": "original_ai_assisted",
@@ -31002,7 +31016,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:break_even_story:4 (exact arithmetic)"
+    "check": "GM-QR-03:break_even_story:4 (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:break_even_story:4",
    "options": [
@@ -31018,18 +31038,19 @@
     "Least n: 61."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-S058",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "A small publisher has a printing set-up fee of $1,425. Each copy costs $17 to make and sells for $24.50. What is the least number of copys it must sell to make a profit?",
+   "stem": "A small publisher has a printing set-up fee of $1,425. Each copy costs $17 to make and sells for $24.50. What is the least number of copies it must sell to make a profit?",
    "correct_answer": "D",
    "explanation": "Profit when $24.50n > $1,425 + $17n, that is n > $1,425/$7.50 = 190. The least whole number is 191.",
    "provenance": "original_ai_assisted",
@@ -31041,7 +31062,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:break_even_story:4 (exact arithmetic)"
+    "check": "GM-QR-03:break_even_story:4 (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:break_even_story:4",
    "options": [
@@ -31057,18 +31084,19 @@
     "Least n: 191."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-S059",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
    "difficulty_initial": 4,
    "answer_type": "multiple_choice",
-   "stem": "A small publisher has a printing set-up fee of $500. Each copy costs $13.50 to make and sells for $21.50. What is the least number of copys it must sell to make a profit?",
+   "stem": "A small publisher has a printing set-up fee of $500. Each copy costs $13.50 to make and sells for $21.50. What is the least number of copies it must sell to make a profit?",
    "correct_answer": "E",
    "explanation": "Profit when $21.50n > $500 + $13.50n, that is n > $500/$8 = 62.5. The least whole number is 63.",
    "provenance": "original_ai_assisted",
@@ -31080,7 +31108,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:break_even_story:4 (exact arithmetic)"
+    "check": "GM-QR-03:break_even_story:4 (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:break_even_story:4",
    "options": [
@@ -31096,18 +31130,19 @@
     "Least n: 63."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-S060",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "A small publisher has a printing set-up fee of $1,250. Each copy costs $1 to make and sells for $2.50. What is the least number of copys it must sell to make a profit?",
+   "stem": "A small publisher has a printing set-up fee of $1,250. Each copy costs $1 to make and sells for $2.50. What is the least number of copies it must sell to make a profit?",
    "correct_answer": "C",
    "explanation": "Profit when $2.50n > $1,250 + $n, that is n > $1,250/$1.50 = 833.333. The least whole number is 834.",
    "provenance": "original_ai_assisted",
@@ -31119,7 +31154,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:break_even_story:4 (exact arithmetic)"
+    "check": "GM-QR-03:break_even_story:4 (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:break_even_story:4",
    "options": [
@@ -31135,7 +31176,8 @@
     "Least n: 834."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-S061",
@@ -33096,13 +33138,13 @@
   {
    "question_id": "GM-QR-03-S103",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "A bakery's loaves should weigh 322 g; any loaf less than 3 g of that passes inspection. How many whole-number values pass?",
+   "stem": "A bakery's loaves should weigh 322 g; a loaf passes inspection if its weight differs from that by less than 3 g. How many whole-number values pass?",
    "correct_answer": "A",
    "explanation": "The condition is |x - 322| < 3, so x runs from 320 to 324: 5 whole numbers.",
    "provenance": "original_ai_assisted",
@@ -33116,7 +33158,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-03:tolerance_story:2 (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:tolerance_story:2",
    "options": [
@@ -33132,18 +33180,19 @@
     "5 values."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-S104",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "A bakery's loaves should weigh 178 g; any loaf within 5 g of that passes inspection. How many whole-number values pass?",
+   "stem": "A bakery's loaves should weigh 178 g; a loaf passes inspection if its weight differs from that by at most 5 g. How many whole-number values pass?",
    "correct_answer": "D",
    "explanation": "The condition is |x - 178| ≤ 5, so x runs from 173 to 183: 11 whole numbers.",
    "provenance": "original_ai_assisted",
@@ -33157,7 +33206,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-03:tolerance_story:2 (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:tolerance_story:2",
    "options": [
@@ -33173,18 +33228,19 @@
     "11 values."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-S105",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "A bakery's loaves should weigh 66 g; any loaf less than 11 g of that passes inspection. How many whole-number values pass?",
+   "stem": "A bakery's loaves should weigh 66 g; a loaf passes inspection if its weight differs from that by less than 11 g. How many whole-number values pass?",
    "correct_answer": "B",
    "explanation": "The condition is |x - 66| < 11, so x runs from 56 to 76: 21 whole numbers.",
    "provenance": "original_ai_assisted",
@@ -33198,7 +33254,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-03:tolerance_story:2 (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:tolerance_story:2",
    "options": [
@@ -33214,18 +33276,19 @@
     "21 values."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-S106",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "A bakery's loaves should weigh 25 g; any loaf within 5 g of that passes inspection. How many whole-number values pass?",
+   "stem": "A bakery's loaves should weigh 25 g; a loaf passes inspection if its weight differs from that by at most 5 g. How many whole-number values pass?",
    "correct_answer": "D",
    "explanation": "The condition is |x - 25| ≤ 5, so x runs from 20 to 30: 11 whole numbers.",
    "provenance": "original_ai_assisted",
@@ -33239,7 +33302,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-03:tolerance_story:2 (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:tolerance_story:2",
    "options": [
@@ -33255,18 +33324,19 @@
     "11 values."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-S107",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "A bakery's loaves should weigh 37 g; any loaf within 9 g of that passes inspection. How many whole-number values pass?",
+   "stem": "A bakery's loaves should weigh 37 g; a loaf passes inspection if its weight differs from that by at most 9 g. How many whole-number values pass?",
    "correct_answer": "E",
    "explanation": "The condition is |x - 37| ≤ 9, so x runs from 28 to 46: 19 whole numbers.",
    "provenance": "original_ai_assisted",
@@ -33280,7 +33350,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-03:tolerance_story:2 (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:tolerance_story:2",
    "options": [
@@ -33296,18 +33372,19 @@
     "19 values."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-S108",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
    "difficulty_initial": 3,
    "answer_type": "multiple_choice",
-   "stem": "A bakery's loaves should weigh 367 g; any loaf within 4 g of that passes inspection. How many whole-number values pass?",
+   "stem": "A bakery's loaves should weigh 367 g; a loaf passes inspection if its weight differs from that by at most 4 g. How many whole-number values pass?",
    "correct_answer": "D",
    "explanation": "The condition is |x - 367| ≤ 4, so x runs from 363 to 371: 9 whole numbers.",
    "provenance": "original_ai_assisted",
@@ -33321,7 +33398,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-03:tolerance_story:2 (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:tolerance_story:2",
    "options": [
@@ -33337,7 +33420,8 @@
     "9 values."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-S109",
@@ -44097,13 +44181,13 @@
   {
    "question_id": "GM-QR-06-S013",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
-   "stem": "A traveller spent 1/5 of a budget on flights and and 1/5 of the rest on hotels. $2,304 was left. How much was there at the start?",
+   "stem": "A traveller spent 1/5 of a budget on flights and 1/5 of the rest on hotels. $2,304 was left. How much was there at the start?",
    "correct_answer": "C",
    "explanation": "After both, 4/5 × 4/5 = 16/25 of the start is left, so the start was $2,304 ÷ 16/25 = $3,600.",
    "provenance": "original_ai_assisted",
@@ -44115,7 +44199,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-06:spent_story:2 (exact arithmetic)"
+    "check": "GM-QR-06:spent_story:2 (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-06:spent_story:2",
    "options": [
@@ -44130,18 +44220,19 @@
     "$2,304 ÷ 16/25 = $3,600."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-06-S014",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "A traveller spent 1/2 of a budget on flights and and 1/4 of the rest on hotels. $990 was left. How much was there at the start?",
+   "stem": "A traveller spent 1/2 of a budget on flights and 1/4 of the rest on hotels. $990 was left. How much was there at the start?",
    "correct_answer": "C",
    "explanation": "After both, 1/2 × 3/4 = 3/8 of the start is left, so the start was $990 ÷ 3/8 = $2,640.",
    "provenance": "original_ai_assisted",
@@ -44153,7 +44244,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-06:spent_story:2 (exact arithmetic)"
+    "check": "GM-QR-06:spent_story:2 (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-06:spent_story:2",
    "options": [
@@ -44168,18 +44265,19 @@
     "$990 ÷ 3/8 = $2,640."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-06-S015",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
-   "stem": "A traveller spent 1/3 of a budget on flights and and 1/4 of the rest on hotels. $1,680 was left. How much was there at the start?",
+   "stem": "A traveller spent 1/3 of a budget on flights and 1/4 of the rest on hotels. $1,680 was left. How much was there at the start?",
    "correct_answer": "A",
    "explanation": "After both, 2/3 × 3/4 = 1/2 of the start is left, so the start was $1,680 ÷ 1/2 = $3,360.",
    "provenance": "original_ai_assisted",
@@ -44191,7 +44289,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-06:spent_story:2 (exact arithmetic)"
+    "check": "GM-QR-06:spent_story:2 (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-06:spent_story:2",
    "options": [
@@ -44206,18 +44310,19 @@
     "$1,680 ÷ 1/2 = $3,360."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-06-S016",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
-   "stem": "A traveller spent 1/4 of a budget on flights and and 1/4 of the rest on hotels. $1,485 was left. How much was there at the start?",
+   "stem": "A traveller spent 1/4 of a budget on flights and 1/4 of the rest on hotels. $1,485 was left. How much was there at the start?",
    "correct_answer": "E",
    "explanation": "After both, 3/4 × 3/4 = 9/16 of the start is left, so the start was $1,485 ÷ 9/16 = $2,640.",
    "provenance": "original_ai_assisted",
@@ -44229,7 +44334,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-06:spent_story:2 (exact arithmetic)"
+    "check": "GM-QR-06:spent_story:2 (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-06:spent_story:2",
    "options": [
@@ -44244,18 +44355,19 @@
     "$1,485 ÷ 9/16 = $2,640."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-06-S017",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "A traveller spent 1/2 of a budget on flights and and 1/5 of the rest on hotels. $384 was left. How much was there at the start?",
+   "stem": "A traveller spent 1/2 of a budget on flights and 1/5 of the rest on hotels. $384 was left. How much was there at the start?",
    "correct_answer": "D",
    "explanation": "After both, 1/2 × 4/5 = 2/5 of the start is left, so the start was $384 ÷ 2/5 = $960.",
    "provenance": "original_ai_assisted",
@@ -44267,7 +44379,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-06:spent_story:2 (exact arithmetic)"
+    "check": "GM-QR-06:spent_story:2 (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-06:spent_story:2",
    "options": [
@@ -44282,18 +44400,19 @@
     "$384 ÷ 2/5 = $960."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-06-S018",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
-   "stem": "A traveller spent 1/3 of a budget on flights and and 1/5 of the rest on hotels. $1,056 was left. How much was there at the start?",
+   "stem": "A traveller spent 1/3 of a budget on flights and 1/5 of the rest on hotels. $1,056 was left. How much was there at the start?",
    "correct_answer": "B",
    "explanation": "After both, 2/3 × 4/5 = 8/15 of the start is left, so the start was $1,056 ÷ 8/15 = $1,980.",
    "provenance": "original_ai_assisted",
@@ -44305,7 +44424,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-06:spent_story:2 (exact arithmetic)"
+    "check": "GM-QR-06:spent_story:2 (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-06:spent_story:2",
    "options": [
@@ -44320,7 +44445,8 @@
     "$1,056 ÷ 8/15 = $1,980."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-06-S019",

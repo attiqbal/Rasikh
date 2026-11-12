@@ -112,9 +112,10 @@ def ds_mean(rng: R, fr: Frame) -> Q:
     cases = [(n, S) for n in range(2, 31) for S in range(20, 1801)]
     extra = rng.randint(10, 90)
     noun = fr["what"].split(",")[0]
+    noun_pl = noun[:-1] + "ies" if noun.endswith("y") and noun[-2] not in "aeiou" else noun + "s"
     pool: list[Stmt] = [
         (f"There are {n0} of them.", lambda c: c[0] == n0),
-        (f"The {noun}s add up to {S0}.", lambda c: c[1] == S0),
+        (f"The {noun_pl} add up to {S0}.", lambda c: c[1] == S0),
         (f"The total is {S0 - n0 * 10} more than 10 times the number of them.", lambda c: c[1] - 10 * c[0] == S0 - 10 * n0),
     ]
     new_mean = F(S0 + extra, n0 + 1)

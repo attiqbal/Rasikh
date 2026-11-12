@@ -2190,7 +2190,7 @@
   {
    "question_id": "GM-QR-05-H007",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
@@ -2202,12 +2202,18 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_hard2.py; needs subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) {2, 4, 6, 8, 10}",
@@ -2217,7 +2223,8 @@
     "E) {5, 5, 5, 15, 15}"
    ],
    "calculator_allowed": false,
-   "estimated_time_seconds": 150
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-05-H008",

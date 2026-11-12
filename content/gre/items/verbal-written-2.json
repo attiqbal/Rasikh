@@ -119,25 +119,31 @@
   },
   {
    "question_id": "GRE-VR-01-V004",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Text Completion and Sentence Equivalence",
    "skill_id": "GRE-VR-01",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "The critic's praise was so ______ that readers suspected she had not actually read the book.",
+   "stem": "The critic's praise, a single sentence of stock compliments that could have been attached to any novel, was so ______ that readers suspected she had not actually read the book.",
    "correct_answer": "D",
-   "explanation": "Praise that suggests no real reading is brief and routine: perfunctory.",
+   "explanation": "One sentence of stock compliments that fits any novel is praise given as a routine duty, with no engagement: perfunctory. Effusive praise is gushing and extended, which contradicts the single stock sentence; painstaking and discriminating suggest close reading, the opposite of what readers suspected; public does not explain the suspicion.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) public",
@@ -146,7 +152,8 @@
     "D) perfunctory",
     "E) effusive"
    ],
-   "estimated_time_seconds": 120
+   "estimated_time_seconds": 120,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GRE-VR-01-V005",

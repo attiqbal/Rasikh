@@ -4439,7 +4439,7 @@
   {
    "question_id": "GRE-QR-04-G015",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-04",
@@ -4457,7 +4457,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-04:power_qc (exact arithmetic)"
+    "check": "GRE-QR-04:power_qc (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GRE-QR-04:power_qc",
    "options": [
@@ -4467,7 +4473,8 @@
     "D) The relationship cannot be determined from the information given."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GRE-QR-04-G016",
@@ -7437,7 +7444,7 @@
   {
    "question_id": "GRE-QR-06-G022",
    "version": 1,
-   "status": "draft",
+   "status": "retired",
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-06",
@@ -7457,7 +7464,8 @@
     "difficulty_basis": "author",
     "check": "GRE-QR-06:at_least_one (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "retired": "retired as an exact duplicate of GM-QR-05-G019"
    },
    "clone_group": "GRE-QR-06:at_least_one",
    "options": [
@@ -7477,7 +7485,7 @@
   {
    "question_id": "GRE-QR-06-G023",
    "version": 1,
-   "status": "draft",
+   "status": "retired",
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-06",
@@ -7497,7 +7505,8 @@
     "difficulty_basis": "author",
     "check": "GRE-QR-06:at_least_one (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "retired": "retired as an exact duplicate of GM-QR-05-G020"
    },
    "clone_group": "GRE-QR-06:at_least_one",
    "options": [
@@ -7517,7 +7526,7 @@
   {
    "question_id": "GRE-QR-06-G024",
    "version": 1,
-   "status": "draft",
+   "status": "retired",
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-06",
@@ -7537,7 +7546,8 @@
     "difficulty_basis": "author",
     "check": "GRE-QR-06:at_least_one (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "retired": "retired as an exact duplicate of GM-QR-05-G021"
    },
    "clone_group": "GRE-QR-06:at_least_one",
    "options": [
@@ -7785,7 +7795,7 @@
   {
    "question_id": "GRE-QR-06-G030",
    "version": 1,
-   "status": "draft",
+   "status": "retired",
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-06",
@@ -7805,7 +7815,8 @@
     "difficulty_basis": "author",
     "check": "GRE-QR-06:codes (checked by listing every code)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "retired": "retired as an exact duplicate of GM-QR-05-G027"
    },
    "clone_group": "GRE-QR-06:codes",
    "options": [
@@ -12058,7 +12069,7 @@
   {
    "question_id": "GRE-QR-11-G001",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-11",
@@ -12066,7 +12077,7 @@
    "answer_type": "numeric_entry",
    "stem": "What is the slope of the line that passes through the points (-9, 1) and (-4, 2)?",
    "correct_answer": "1/5",
-   "explanation": "Slope = (2 - 1) / (-4 - -9) = 1/5.",
+   "explanation": "Slope = (2 - 1) / (-4 - (-9)) = 1/5.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -12076,7 +12087,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-11:slope_two_points (exact arithmetic)"
+    "check": "GRE-QR-11:slope_two_points (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GRE-QR-11:slope_two_points",
    "accepted_answers": [
@@ -12088,12 +12105,13 @@
     "1/5 = 1/5."
    ],
    "estimated_time_seconds": 90,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GRE-QR-11-G002",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-11",
@@ -12101,7 +12119,7 @@
    "answer_type": "multiple_choice",
    "stem": "What is the slope of the line that passes through the points (-4, -5) and (8, -2)?",
    "correct_answer": "E",
-   "explanation": "Slope = (-2 - -5) / (8 - -4) = 1/4.",
+   "explanation": "Slope = (-2 - (-5)) / (8 - (-4)) = 1/4.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -12111,7 +12129,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-11:slope_two_points (exact arithmetic)"
+    "check": "GRE-QR-11:slope_two_points (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GRE-QR-11:slope_two_points",
    "options": [
@@ -12126,12 +12150,13 @@
     "3/12 = 1/4."
    ],
    "estimated_time_seconds": 90,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GRE-QR-11-G003",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GRE-QR-11",
@@ -12139,7 +12164,7 @@
    "answer_type": "multiple_choice",
    "stem": "What is the slope of the line that passes through the points (6, -3) and (-3, -1)?",
    "correct_answer": "B",
-   "explanation": "Slope = (-1 - -3) / (-3 - 6) = -2/9.",
+   "explanation": "Slope = (-1 - (-3)) / (-3 - 6) = -2/9.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -12149,7 +12174,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-11:slope_two_points (exact arithmetic)"
+    "check": "GRE-QR-11:slope_two_points (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GRE-QR-11:slope_two_points",
    "options": [
@@ -12164,7 +12195,8 @@
     "2/-9 = -2/9."
    ],
    "estimated_time_seconds": 90,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GRE-QR-11-G004",
@@ -13545,7 +13577,7 @@
   {
    "question_id": "GRE-QR-07-G027",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GRE-QR-07",
@@ -13563,7 +13595,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GRE-QR-07:qc_fraction_powers (exact arithmetic)"
+    "check": "GRE-QR-07:qc_fraction_powers (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GRE-QR-07:qc_fraction_powers",
    "options": [
@@ -13573,7 +13611,8 @@
     "D) The relationship cannot be determined from the information given."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GRE-QR-08-G031",

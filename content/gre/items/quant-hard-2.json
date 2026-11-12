@@ -1413,7 +1413,7 @@
   {
    "question_id": "GRE-QR-06-H007",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-06",
@@ -1425,12 +1425,18 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in quant_hard2.py; needs subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Quantity A is greater.",
@@ -1439,7 +1445,8 @@
     "D) The relationship cannot be determined from the information given."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 150
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GRE-QR-06-H008",
@@ -2039,32 +2046,40 @@
   },
   {
    "question_id": "GRE-QR-10-H004",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-10",
    "difficulty_initial": 6,
    "answer_type": "numeric_entry",
+   "stimulus": "The table shows the annual budget of the town of Larkford for two years and the percent of each year's budget spent in each category.\n\nCategory | 2024 | 2025\nTotal budget | $40 million | $45 million\nHealth | 20% | 22%\nTransport | 15% | 16%\nEducation | 35% | 34%\nHousing | 18% | 17%\nOther | 12% | 11%",
    "stem": "Larkford's 2025 spending on Transport was what percent of its 2024 spending on Health?",
    "correct_answer": "90",
-   "explanation": "Transport 2025: 0.16 × 45 = $7.2 million. Health 2024: 0.20 × 40 = $8 million. 7.2/8 = 90%.",
+   "explanation": "Transport in 2025: 16% of $45 million = 0.16 × 45 = $7.2 million. Health in 2024: 20% of $40 million = 0.20 × 40 = $8 million. Then 7.2/8 = 0.9, so the answer is 90 percent.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "computed in quant_hard2.py; needs subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "accepted_answers": [
     "90",
     "90.0"
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GRE-QR-11-H005",
@@ -2145,37 +2160,48 @@
   },
   {
    "question_id": "GRE-QR-06-H011",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Data analysis",
    "skill_id": "GRE-QR-06",
    "difficulty_initial": 7,
    "answer_type": "multi_select",
-   "stem": "The data set 2, 5, 7, 10, 16 has mean 8. If one of the following numbers is added to the set, which would make the standard deviation smaller? Indicate all such numbers.",
+   "stem": "The data set 2, 5, 7, 10, 16 has mean 8. If one of the following numbers is added to the set, which would make the standard deviation of the set smaller? Indicate all such numbers.",
    "correct_answer": "B,C,D,E",
-   "explanation": "The variance is 114/5 = 22.8. A new value lowers the standard deviation only if its squared distance from the mean is under (6/5) × 22.8 = 27.36, that is, within about 5.2 of 8. So 3, 6, 11 and 13 work; 1 and 14 do not.",
+   "explanation": "The squared deviations from the mean are 36, 9, 1, 4 and 64, which sum to 114, so the variance is 114/5 = 22.8. Adding a value x changes the mean slightly, and the standard deviation falls exactly when (x - 8)^2 is less than (6/5) × 22.8 = 27.36, that is, when x is within about 5.2 of 8. The values 4 and 12 (squared distance 16) and 6 and 11 (squared distance 4 and 9) qualify; 1 (49) and 14 (36) do not. If the sample standard deviation is used instead, the cutoff is (6/5) × 28.5 = 34.2, which gives the same answer, so the result does not depend on the convention.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "computed in quant_hard2.py; needs subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) 1",
-    "B) 3",
+    "B) 4",
     "C) 6",
     "D) 11",
-    "E) 13",
+    "E) 12",
     "F) 14"
    ],
    "select_count": "any",
    "calculator_allowed": true,
-   "estimated_time_seconds": 150
+   "estimated_time_seconds": 150,
+   "distractor_rationales": {
+    "A": "1 is 7 from the mean; its squared distance 49 exceeds the cutoff, so the spread grows.",
+    "F": "14 is 6 from the mean; 36 exceeds both the population cutoff 27.36 and the sample cutoff 34.2, so the spread grows. Choosing it comes from thinking any value inside the original range lowers the standard deviation."
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GRE-QR-03-H005",

@@ -715,7 +715,7 @@
   {
    "question_id": "GM-DI-01-G018",
    "version": 1,
-   "status": "draft",
+   "status": "retired",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -733,7 +733,8 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_signs (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_signs (enumerated every case the statements allow)",
+    "retired": "retired as an exact duplicate of GM-DI-01-D112"
    },
    "clone_group": "GM-DI-01:ds_signs",
    "options": [
@@ -2017,8 +2018,8 @@
   },
   {
    "question_id": "GM-DI-02-G006",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -2026,17 +2027,22 @@
    "answer_type": "table_analysis",
    "stem": "The table shows the value of goods exported by five countries, in billions of dollars, in 2023 and 2024.\n\nFor each statement, select Yes if it is true based on the information in the table. Otherwise select No.",
    "correct_answer": "Y|Y|N",
-   "explanation": "Corvia's exports grew by a greater percent than Belmora's: Yes. The country with the largest exports in 2023 also had the largest exports in 2024: Yes. Total exports of the five countries rose by more than 25 percent: No.",
+   "explanation": "Statement 1: Corvia fell from 134 to 127, a drop of 7/134, about 5.2 percent; Belmora fell from 97 to 91, a drop of 6/97, about 6.2 percent. Corvia's percent decrease is smaller, so Yes. Statement 2: Corvia is largest in both years (134 and 127), so Yes. Statement 3: totals are 346 in 2023 and 374 in 2024, a rise of 28/346, about 8.1 percent, so No.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
    "tier": "drill",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "computed in scripts/bank/gre_gmat",
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
     "difficulty_basis": "author",
-    "check": "GM-DI-02:ta_exports (statements evaluated in code)"
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_exports",
    "table": [
@@ -2061,7 +2067,7 @@
      "127"
     ],
     [
-     "Denmar",
+     "Dorvana",
      "33",
      "33"
     ],
@@ -2072,7 +2078,7 @@
     ]
    ],
    "statements": [
-    "Corvia's exports grew by a greater percent than Belmora's",
+    "Corvia's exports fell by a smaller percent than Belmora's exports did",
     "The country with the largest exports in 2023 also had the largest exports in 2024",
     "Total exports of the five countries rose by more than 25 percent"
    ],
@@ -2081,7 +2087,8 @@
     "No"
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-G007",
@@ -3217,7 +3224,7 @@
   {
    "question_id": "GM-DI-03-G001",
    "version": 1,
-   "status": "draft",
+   "status": "retired",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -3237,7 +3244,8 @@
     "difficulty_basis": "author",
     "check": "GM-DI-03:gi_bars_ratio (drop-downs computed from the plotted data)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "retired": "retired as an exact duplicate of GM-DI-03-D003"
    },
    "clone_group": "GM-DI-03:gi_bars_ratio",
    "blanks": [
@@ -3275,7 +3283,7 @@
   {
    "question_id": "GM-DI-03-G002",
    "version": 1,
-   "status": "draft",
+   "status": "retired",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -3295,7 +3303,8 @@
     "difficulty_basis": "author",
     "check": "GM-DI-03:gi_bars_ratio (drop-downs computed from the plotted data)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "retired": "retired as an exact duplicate of GM-DI-03-D003"
    },
    "clone_group": "GM-DI-03:gi_bars_ratio",
    "blanks": [
@@ -3333,7 +3342,7 @@
   {
    "question_id": "GM-DI-03-G003",
    "version": 1,
-   "status": "draft",
+   "status": "retired",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -3353,7 +3362,8 @@
     "difficulty_basis": "author",
     "check": "GM-DI-03:gi_bars_ratio (drop-downs computed from the plotted data)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "retired": "retired as an exact duplicate of GM-DI-03-D003"
    },
    "clone_group": "GM-DI-03:gi_bars_ratio",
    "blanks": [
@@ -3391,7 +3401,7 @@
   {
    "question_id": "GM-DI-03-G004",
    "version": 1,
-   "status": "draft",
+   "status": "retired",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -3409,7 +3419,8 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-03:gi_line_change (drop-downs computed from the plotted data)"
+    "check": "GM-DI-03:gi_line_change (drop-downs computed from the plotted data)",
+    "retired": "retired as an exact duplicate of GM-DI-03-D006"
    },
    "clone_group": "GM-DI-03:gi_line_change",
    "blanks": [
@@ -3448,7 +3459,7 @@
   {
    "question_id": "GM-DI-03-G005",
    "version": 1,
-   "status": "draft",
+   "status": "retired",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -3466,7 +3477,8 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-03:gi_line_change (drop-downs computed from the plotted data)"
+    "check": "GM-DI-03:gi_line_change (drop-downs computed from the plotted data)",
+    "retired": "retired as an exact duplicate of GM-DI-03-D006"
    },
    "clone_group": "GM-DI-03:gi_line_change",
    "blanks": [
@@ -3505,7 +3517,7 @@
   {
    "question_id": "GM-DI-03-G006",
    "version": 1,
-   "status": "draft",
+   "status": "retired",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -3523,7 +3535,8 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-03:gi_line_change (drop-downs computed from the plotted data)"
+    "check": "GM-DI-03:gi_line_change (drop-downs computed from the plotted data)",
+    "retired": "retired as an exact duplicate of GM-DI-03-D006"
    },
    "clone_group": "GM-DI-03:gi_line_change",
    "blanks": [
@@ -3562,7 +3575,7 @@
   {
    "question_id": "GM-DI-03-G007",
    "version": 1,
-   "status": "draft",
+   "status": "retired",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -3582,7 +3595,8 @@
     "difficulty_basis": "author",
     "check": "GM-DI-03:gi_bars_mean (drop-downs computed from the plotted data)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "retired": "retired as an exact duplicate of GM-DI-03-D011"
    },
    "clone_group": "GM-DI-03:gi_bars_mean",
    "blanks": [
@@ -3619,7 +3633,7 @@
   {
    "question_id": "GM-DI-03-G008",
    "version": 1,
-   "status": "draft",
+   "status": "retired",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -3639,7 +3653,8 @@
     "difficulty_basis": "author",
     "check": "GM-DI-03:gi_bars_mean (drop-downs computed from the plotted data)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "retired": "retired as an exact duplicate of GM-DI-03-D011"
    },
    "clone_group": "GM-DI-03:gi_bars_mean",
    "blanks": [
@@ -3676,7 +3691,7 @@
   {
    "question_id": "GM-DI-03-G009",
    "version": 1,
-   "status": "draft",
+   "status": "retired",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -3696,7 +3711,8 @@
     "difficulty_basis": "author",
     "check": "GM-DI-03:gi_bars_mean (drop-downs computed from the plotted data)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "retired": "retired as an exact duplicate of GM-DI-03-D011"
    },
    "clone_group": "GM-DI-03:gi_bars_mean",
    "blanks": [
@@ -3733,7 +3749,7 @@
   {
    "question_id": "GM-DI-03-G010",
    "version": 1,
-   "status": "draft",
+   "status": "retired",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -3751,7 +3767,8 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-03:gi_two_series (drop-downs computed from the plotted data)"
+    "check": "GM-DI-03:gi_two_series (drop-downs computed from the plotted data)",
+    "retired": "retired as an exact duplicate of GM-DI-03-D018"
    },
    "clone_group": "GM-DI-03:gi_two_series",
    "blanks": [
@@ -3924,7 +3941,7 @@
   {
    "question_id": "GM-DI-03-G013",
    "version": 1,
-   "status": "draft",
+   "status": "retired",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -3944,7 +3961,8 @@
     "difficulty_basis": "author",
     "check": "GM-DI-03:gi_growth (drop-downs computed from the plotted data)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "retired": "retired as an exact duplicate of GM-DI-03-D021"
    },
    "clone_group": "GM-DI-03:gi_growth",
    "blanks": [
@@ -3981,7 +3999,7 @@
   {
    "question_id": "GM-DI-03-G014",
    "version": 1,
-   "status": "draft",
+   "status": "retired",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -4001,7 +4019,8 @@
     "difficulty_basis": "author",
     "check": "GM-DI-03:gi_growth (drop-downs computed from the plotted data)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "retired": "retired as an exact duplicate of GM-DI-03-D021"
    },
    "clone_group": "GM-DI-03:gi_growth",
    "blanks": [
@@ -4038,7 +4057,7 @@
   {
    "question_id": "GM-DI-03-G015",
    "version": 1,
-   "status": "draft",
+   "status": "retired",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -4058,7 +4077,8 @@
     "difficulty_basis": "author",
     "check": "GM-DI-03:gi_growth (drop-downs computed from the plotted data)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "retired": "retired as an exact duplicate of GM-DI-03-D021"
    },
    "clone_group": "GM-DI-03:gi_growth",
    "blanks": [

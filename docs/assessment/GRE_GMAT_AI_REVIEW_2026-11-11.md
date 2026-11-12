@@ -39,7 +39,7 @@ Data and scripts: `/mnt/project-files/review/gre-gmat-ai-approval-2026-11-11/` (
 ## Mock forms
 
 Forms are assembled from the bank at run time, so mocks are a property of the approved pool
-(`scripts/bank/mock_capacity.py`). Full mocks from approved items alone: **GRE 18, GMAT 10** (SAT 6).
+(`scripts/bank/mock_capacity.py`). Full mocks from approved items alone (after round 2): **GRE 19, GMAT 10** (SAT 6).
 `tests/test_ai_approved_mocks.py` builds two disjoint full forms per exam from approved items only and checks that every
 item in them is approved.
 
@@ -49,12 +49,25 @@ item in them is approved.
   several defensible options are where a human or outside model would most likely disagree.
 - Difficulty bands are author estimates (shifted one band down on 2026-11-11), not data.
 - Solvers set confidence 3 on nearly everything, so "confident" carries no extra signal.
-- Approving does not make an exam live. GRE and GMAT stay unlisted and "planned" in `content/exams.json`; nothing is
-  deployed.
+- Round 2 (below) made GRE and GMAT live in `content/exams.json`; nothing is deployed until Atif says so.
+
+## Round 2 (2026-11-12): rewrite, re-review, go live
+
+Atif: "rewrite and rereview all the pending questions, gre gmat scoring design looks fine. make them live".
+
+- 185 held items handled: 101 hand-written items rewritten as new versions (draft, version+1); 36 template items fixed
+  in the generators (plural nouns, "of the rest", tolerance wording, minus signs); 43 exact duplicates retired
+  (`retired-2026-11-12.json`, GRE 14, GMAT 29); 5 gate false positives (legitimate maths notation) waived by hand.
+- The 137 rewritten or fixed items were solved blind, without keys, by two models (Sonnet 5.5 and Fable 5). 134 matched
+  the key with no flag and were approved (`approvals-2026-11-12.json`), plus the 5 waived items.
+- **Held (3):** GM-DI-04-D002 (Sonnet disagreed on a two-part answer), GM-VR-03-P023 and GRE-VR-03-X025 (both solvers
+  flagged them AMBIGUOUS). They stay draft and need a human rewrite.
+- Result: GRE 2,151 approved, GMAT 2,261 approved, 3 draft, 43 retired.
+- Scoring design signed off by Atif on 2026-11-12. GRE and GMAT are `live` and `listed`.
+- Scripts: `scripts/review/make_approvals_gg_round2.py`. Same limits as above apply (one AI family, bands are estimates).
 
 ## Still needs Atif
 
-- Sign off the GRE and GMAT scoring design ([GRE_GMAT_SCORING.md](GRE_GMAT_SCORING.md)); until then scores
-  are not shown.
-- Say when to name the exams publicly and flip them live.
-- Decide on the 185 held items (rewrite and re-review, or retire).
+- Deploy: the code is on the branch; deploying to the server needs his explicit go-ahead.
+- Still SAT-only per ADDING_AN_EXAM.md: traps, videos, study plans (check what the app shows for GRE/GMAT).
+- Decide on the 3 held items; spot-check by a human or outside model remains the best extra evidence.

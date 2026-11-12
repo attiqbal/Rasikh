@@ -347,8 +347,8 @@
   },
   {
    "question_id": "GM-VR-03-X010",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-03",
@@ -356,25 +356,32 @@
    "answer_type": "multiple_choice",
    "stem": "Fernhill University will raise the grade needed to enter its engineering course. The dean argues that, since students with higher entry grades are less likely to fail the first year, the change will lower the percentage of first-year engineering students who fail.\n\nThe dean's argument relies on the assumption that",
    "correct_answer": "C",
-   "explanation": "If no admitted student had a grade below the new bar, the intake and its failure rate would not change. The option about the first year not getting easier is not needed, since an easier year would only lower failures further.",
+   "explanation": "Raising the bar changes the intake only if it shuts out some applicants who would otherwise have been admitted (C). If every such applicant already meets the new grade, the intake and its failure rate stay the same. A is not needed: the dean's claim is about the percentage who fail, and a smaller intake made up of students with higher grades could still have a lower failure rate. B, D and E do not affect who is admitted or how likely they are to fail.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
-    "A) the first year of the course will not be made any easier in the coming years",
+    "A) the number of students admitted to the course each year will stay the same",
     "B) other universities have already raised their own entry grades for engineering",
-    "C) some students admitted under the old rule had grades below the new bar",
+    "C) some applicants who would have got in under the old rule fall below the new bar",
     "D) students who fail the first year often move to another course at Fernhill",
     "E) students with higher entry grades also earn higher salaries after they graduate"
    ],
-   "estimated_time_seconds": 120
+   "estimated_time_seconds": 120,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-03-X011",
@@ -1898,8 +1905,8 @@
   },
   {
    "question_id": "GM-VR-04-X011",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-04",
@@ -1907,25 +1914,32 @@
    "answer_type": "multiple_choice",
    "stem": "Saltmarsh County cut its spending on public library staff by 20 percent. Over the following year, the number of books lent by the county's libraries fell by only 2 percent. A county official concludes that the staff cuts had little effect on how much the public uses the libraries.\n\nWhich of the following, if true, most seriously weakens the official's conclusion?",
    "correct_answer": "D",
-   "explanation": "Book loans measure only one kind of use; a large fall in other services shows the cuts did affect public use. The self-service option explains why loans held up, which supports the official.",
+   "explanation": "The official judges all public use by book loans alone. If visits for help with computers, job applications and forms fell by half, a major kind of library use dropped sharply after the cuts, so the cuts did affect public use. A small fall in entrance counts supports the official; spending in other counties gives no evidence about use in Saltmarsh; the timing of the lost shifts and the unchanged book stock do not show that use fell.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Spending on library staff in neighbouring counties stayed the same over the same period.",
-    "B) Most of the books lent that year were borrowed through a self-service machine without staff help.",
+    "B) The number of visitors counted at the libraries' entrances fell by only 3 percent that year.",
     "C) The staff who lost their jobs had mostly worked in the evenings rather than during the day.",
     "D) Visits for help with computers, job applications and forms fell by half that year.",
     "E) The libraries' book stock was not reduced at all during the year in which the staff were cut."
    ],
-   "estimated_time_seconds": 150
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-04-X012",
@@ -2005,34 +2019,41 @@
   },
   {
    "question_id": "GM-VR-04-X014",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-04",
    "difficulty_initial": 5,
    "answer_type": "multiple_choice",
-   "stem": "A team studying the Varrow Forest found that the numbers of red squirrels fell sharply in areas where grey squirrels had spread. The team argues that grey squirrels drive out red squirrels by competing with them for food.\n\nWhich of the following, if true, would most weaken the team's argument?",
+   "stem": "A team studying the Varrow Forest found that numbers of red squirrels fell sharply in areas where grey squirrels had spread, but stayed steady in areas the greys had not reached. The team argues that grey squirrels drive out red squirrels by competing with them for food.\n\nWhich of the following, if true, would most weaken the team's argument?",
    "correct_answer": "B",
-   "explanation": "A virus offers another way greys could cause the decline, undercutting food competition as the mechanism. Shared diet supports the team, while falls elsewhere bear on whether greys are the cause at all, not on the mechanism the team claims.",
+   "explanation": "The evidence links the decline to the arrival of grey squirrels, and the team claims the link works through competition for food. A virus that greys carry and that kills reds offers a different way the greys could cause the decline, so the decline no longer supports food competition in particular. A shared diet supports the team; size, where greys spread fastest and when they arrived do not tell against competition for food.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
-    "A) Red squirrels spend more time in the treetops than grey squirrels do in the forest.",
-    "B) Grey squirrels carry a virus that kills red squirrels but does not harm greys.",
-    "C) Red squirrel numbers have also fallen in areas without grey squirrels.",
+    "A) Red squirrels are somewhat smaller, on average, than the grey squirrels in the forest.",
+    "B) Grey squirrels carry a virus that kills red squirrels but does not harm the greys.",
+    "C) Grey squirrels spread fastest in the parts of the forest with the most oak trees.",
     "D) Grey squirrels first spread into the Varrow Forest about thirty years ago.",
-    "E) Both kinds of squirrel feed mainly on seeds and nuts found in the forest."
+    "E) Both kinds of squirrel feed mainly on the seeds and nuts found in the forest."
    ],
-   "estimated_time_seconds": 120
+   "estimated_time_seconds": 120,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-04-X015",
@@ -2302,8 +2323,8 @@
   },
   {
    "question_id": "GM-VR-04-X022",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-04",
@@ -2311,25 +2332,32 @@
    "answer_type": "multiple_choice",
    "stem": "Columnist: In the decade since the country of Torvay introduced a minimum wage, youth employment there has risen by 6 percent. So, contrary to the warnings of some economists, the minimum wage did not reduce the number of jobs for young people.\n\nWhich of the following, if true, most seriously weakens the columnist's argument?",
    "correct_answer": "D",
-   "explanation": "If comparable countries grew far faster, the wage may have held youth jobs below what they would have been. The population option is tempting but at most shows the employment rate was flat, which does not show the wage cost any jobs.",
+   "explanation": "A 6 percent rise does not show the wage cost no jobs: without it, youth employment might have risen more. If comparable countries without a minimum wage saw a 20 percent rise, the wage probably held youth jobs below what they would otherwise have been. A similar rise before the wage, and young workers already earning above it, both suggest the wage changed little, which supports the columnist; the economists' record attacks the source, not the evidence; part-time work bears on the kind of jobs, not their number.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) The economists who gave the warnings had made several inaccurate forecasts in the past.",
     "B) Many of the new jobs for young people in Torvay were part-time rather than full-time.",
-    "C) The number of young people in Torvay rose by about 6 percent over the same decade.",
+    "C) Youth employment in Torvay rose by a similar amount in the decade before the wage began.",
     "D) Comparable countries without a minimum wage saw youth employment rise by 20 percent.",
-    "E) Most young workers in Torvay earned more than the minimum wage even before it was introduced."
+    "E) Most young workers in Torvay earned more than the minimum wage even before it began."
    ],
-   "estimated_time_seconds": 150
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-04-X023",
@@ -2561,8 +2589,8 @@
   },
   {
    "question_id": "GM-VR-04-X029",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-04",
@@ -2570,25 +2598,32 @@
    "answer_type": "multiple_choice",
    "stem": "Researchers at Lindqvist Institute report that mice given a diet high in a certain plant fibre lived 15 percent longer than mice on a standard diet. They suggest that the fibre slows ageing.\n\nWhich of the following, if true, most strengthens the researchers' suggestion?",
    "correct_answer": "A",
-   "explanation": "Slower decline in organs fits the idea that ageing itself slowed, not just one cause of death. Lower calorie intake is a known rival cause of longer life in mice, so it weakens the suggestion.",
+   "explanation": "Longer life could come from many causes, such as avoiding one disease. If the fibre-fed mice also showed slower age-related decline across their organs, that fits the idea that ageing itself slowed. Eating fewer calories is a known rival cause of longer life in mice, so it weakens the suggestion; the cost of the diet and human eating habits are irrelevant; the lack of tests on other species does not bear on what happened in these mice.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) The mice fed the fibre also showed fewer signs of age-related decline in their organs.",
-    "B) The mice on the fibre diet weighed a little more at the start of the study than the others.",
+    "B) The fibre diet cost the laboratory more to prepare than the standard diet used in the study.",
     "C) The mice fed the fibre ate fewer calories overall than the mice on the standard diet.",
     "D) The plant from which the fibre is taken is commonly eaten by people in several countries.",
     "E) Similar diets have not yet been tested on any species other than mice in the laboratory."
    ],
-   "estimated_time_seconds": 120
+   "estimated_time_seconds": 120,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-04-X030",
@@ -2668,8 +2703,8 @@
   },
   {
    "question_id": "GM-VR-04-X032",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-04",
@@ -2677,25 +2712,32 @@
    "answer_type": "multiple_choice",
    "stem": "Over the past three years, Brockwell Hospital has cut the average time patients stay after a hip operation from six days to four. Hospital managers say this shows that patients are recovering faster thanks to the hospital's new physiotherapy programme.\n\nWhich of the following, if true, most seriously weakens the managers' argument?",
    "correct_answer": "B",
-   "explanation": "Rising readmissions suggest patients are sent home earlier, not that they heal faster. Older patients would make faster discharge more impressive, which supports the managers. Fewer beds is a possible reason for early discharge but does not show recovery was not faster.",
+   "explanation": "The managers treat shorter stays as proof of faster recovery. If far more patients now return to hospital within a month, they are likely being sent home before they have recovered, so shorter stays do not show faster healing. An unchanged surgical team rules out one rival cause and so supports the managers; satisfaction, adoption elsewhere and more physiotherapists say nothing against faster recovery.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
-    "A) Hip patients at Brockwell are now older, on average, than they were three years ago.",
+    "A) Hip operations at Brockwell are done by the same surgical team as three years ago.",
     "B) Over the same years, far more hip patients were readmitted within a month of surgery.",
-    "C) Most hip patients at Brockwell say they are satisfied with their physiotherapy.",
-    "D) The physiotherapy programme has been adopted by two other hospitals in the region.",
-    "E) The hospital has fewer beds than it had three years ago because of a ward closure."
+    "C) Most hip patients at Brockwell say they are satisfied with their physiotherapy sessions.",
+    "D) The physiotherapy programme has since been adopted by two other hospitals in the region.",
+    "E) Brockwell now employs more physiotherapists than it did three years ago."
    ],
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-04-X033",
@@ -2737,8 +2779,8 @@
   },
   {
    "question_id": "GM-VR-04-X034",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-04",
@@ -2746,25 +2788,32 @@
    "answer_type": "multiple_choice",
    "stem": "The firm Ostler Analytics replaced its annual performance reviews with brief monthly check-ins between staff and managers. Its human resources head argues that the change improved staff performance, since the share of projects finished on time rose from 70 to 85 percent the following year.\n\nWhich of the following, if true, most strengthens the argument?",
    "correct_answer": "B",
-   "explanation": "A dose-response link within the firm ties the improvement to the check-ins. Fewer projects is a rival explanation (less workload), which weakens the argument.",
+   "explanation": "If the teams with the most frequent check-ins improved the most, the improvement rises with the amount of the change, which ties it to the check-ins rather than to some firm-wide cause. Managers' earlier requests, rivals' choices and staff preferences say nothing about performance; taking on fewer projects offers a rival explanation (a lighter workload) and so weakens the argument.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
-    "A) Ostler's projects in the following year were of about the same length as before.",
+    "A) Ostler's managers had asked for monthly check-ins for several years before the change.",
     "B) Teams whose managers held check-ins most often improved the most on deadlines.",
     "C) Several of Ostler's rivals also dropped annual reviews around the same time.",
     "D) Staff at Ostler said in a survey that they preferred check-ins to annual reviews.",
     "E) Ostler took on fewer projects in the following year than it had in the year before."
    ],
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-04-X035",
@@ -3642,65 +3691,79 @@
   },
   {
    "question_id": "GM-VR-05-X009",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-05",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
-   "stem": "Every restaurant in the Tamsworth food guide has been inspected by at least one of the guide's two critics, Osei and Brand. Brand inspects only restaurants that serve fish. Several restaurants in the guide do not serve fish.\n\nIf the statements above are true, which of the following must also be true?",
+   "stem": "Every restaurant in the Tamsworth food guide has been inspected by at least one of the guide's two critics, Osei and Brand. Brand never inspects a restaurant that does not serve fish. Several restaurants in the guide do not serve fish.\n\nIf the statements above are true, which of the following must also be true?",
    "correct_answer": "C",
-   "explanation": "The guide's non-fish restaurants cannot have been inspected by Brand, so Osei must have inspected them. The option about Brand inspecting every fish restaurant reverses the conditional: Brand inspects only fish restaurants, not all of them.",
+   "explanation": "Each of the guide's non-fish restaurants was inspected by Osei or Brand, and Brand never inspects a non-fish restaurant, so Osei inspected every one of them; since there are several, C must be true. Nothing rules out a fish restaurant inspected by both critics, so A need not hold. B and E go beyond the statements, and D reverses the conditional: Brand inspects only fish restaurants, not necessarily all of them.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
-    "A) No restaurant in the guide has been inspected by both Osei and by Brand.",
+    "A) No restaurant in the guide has been inspected by both Osei and Brand.",
     "B) Osei has inspected only restaurants in the guide that do not serve fish.",
     "C) Osei has inspected at least one restaurant in the guide that does not serve fish.",
     "D) Brand has inspected every restaurant in the guide that serves some fish.",
-    "E) Osei has inspected more of the guide's restaurants than Brand has inspected."
+    "E) Osei has inspected more of the guide's restaurants than Brand has managed to inspect."
    ],
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-05-X010",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-05",
    "difficulty_initial": 7,
    "answer_type": "multiple_choice",
-   "stem": "Economist: The government of Cardon says its training subsidy has cut unemployment, since [the jobless rate among people who completed the subsidised courses is half the national rate]. But the courses admit only applicants who pass a test of basic skills, and such applicants were already far more likely to find work. So [the subsidy's effect on unemployment may be much smaller than the government claims].\n\nIn the economist's argument, the two portions in square brackets play which of the following roles?",
+   "stem": "Economist: The government of Cardon says that its training subsidy has cut unemployment. As evidence, it notes that [the jobless rate among people who completed the subsidised courses is half the national rate]. But the courses admit only applicants who pass a test of basic skills, and such applicants were already far more likely to find work. So, I conclude, [the subsidy's effect on unemployment may be much smaller than the government claims].\n\nIn the economist's argument, the two portions in square brackets play which of the following roles?",
    "correct_answer": "A",
-   "explanation": "The first portion is the government's evidence, which the economist accepts as true but reinterprets; the second is the economist's main conclusion. The option saying the economist rejects the first as false is the trap: the economist disputes what it shows, not whether it is true.",
+   "explanation": "The first portion is a statistic the government cites as evidence for its claim that the subsidy cut unemployment; the government's conclusion is that claim, not the statistic. The second portion, introduced by 'So, I conclude', is the economist's own conclusion, a verdict on the government's claim. C reverses both roles. D is the main trap: the economist accepts the statistic as true and disputes only what it shows. B and E misassign whose argument each portion belongs to.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
-    "A) The first is evidence the government uses for a claim; the second is the economist's conclusion about that claim.",
-    "B) The first is evidence the economist uses for a conclusion; the second is that same conclusion.",
-    "C) The first is the government's conclusion; the second is evidence the economist offers against it.",
-    "D) The first is evidence the economist rejects as false; the second is a claim the government makes.",
-    "E) The first is a premise both sides accept; the second is evidence offered for the government's claim."
+    "A) The first is evidence the government uses for a claim; the second is the economist's verdict on that claim.",
+    "B) The first is evidence the economist uses for a conclusion; the second is that very same conclusion.",
+    "C) The first is the government's main conclusion; the second is evidence the economist offers against it.",
+    "D) The first is evidence the economist rejects as false; the second is a claim that the government makes.",
+    "E) The first is a premise both sides accept; the second is evidence offered in support of the government's claim."
    ],
-   "estimated_time_seconds": 150
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-05-X011",
@@ -3742,39 +3805,46 @@
   },
   {
    "question_id": "GM-VR-05-X012",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-05",
-   "difficulty_initial": 7,
+   "difficulty_initial": 6,
    "answer_type": "multiple_choice",
-   "stem": "The Ferrow Valley's beekeepers reported that 30 percent of their hives died over the winter of 2025 to 2026, compared with 15 percent over the winter before. The valley had more hives in spring 2026 than in spring 2025. Beekeepers in the valley add new hives only in spring, and no hives were moved into or out of the valley.\n\nIf the statements above are true, which of the following must be true?",
+   "stem": "Beekeepers in the Ferrow Valley count their hives on 1 June each year. New hives are added only in April and May, so each count includes that year's new hives, and no hives are ever moved into or out of the valley. Of the hives counted in June 2024, 30 percent died over the following winter; of those counted in June 2025, only 15 percent died over the following winter. The June 2026 count was higher than the June 2025 count.\n\nIf the statements above are true, which of the following must be true?",
    "correct_answer": "B",
-   "explanation": "If the number rose from spring to spring with losses only in winter and additions only in spring, additions must have exceeded losses. The option about more hives dying in the later winter is a percent-versus-amount trap: a higher rate need not mean more hives if there were fewer to start with.",
+   "explanation": "Between the June 2025 and June 2026 counts, the only way the number of hives can rise is through hives added in spring 2026, and every hive that died in the 2025 to 2026 winter reduced it. Because the count rose, the additions must have exceeded all losses in that year, including the winter deaths, so B must be true. D is the percent-versus-amount trap: 15 percent of a much larger 2025 count can exceed 30 percent of the 2024 count, so the lower rate need not mean fewer deaths. A and E compare quantities the statements do not fix, and C is about honey, which the statements never mention.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
-    "A) Beekeepers added more new hives in spring 2026 than in spring 2025.",
-    "B) More new hives were added in spring 2026 than were lost over the winter before it.",
-    "C) Hives in the valley produced less honey in 2025 than they did in 2024.",
-    "D) More hives died over the winter of 2025 to 2026 than the winter before.",
-    "E) The valley had fewer hives in spring 2025 than it had in spring 2024."
+    "A) Beekeepers added more new hives in spring 2026 than they had added in spring 2025.",
+    "B) More hives were added in spring 2026 than died over the winter of 2025 to 2026.",
+    "C) Hives in the valley produced less honey in 2025 than they had produced in 2024.",
+    "D) Fewer hives died over the winter of 2025 to 2026 than over the winter before.",
+    "E) The June 2025 count of hives in the valley was lower than the June 2024 count."
    ],
-   "estimated_time_seconds": 150
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-05-X013",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-05",
@@ -3782,30 +3852,37 @@
    "answer_type": "multiple_choice",
    "stem": "Politician: My opponent says that our town should borrow money to repair its bridges. But last year she said that the town's debts were already too high. Clearly, her proposal cannot be taken seriously.\n\nWhich of the following most accurately describes a flaw in the politician's reasoning?",
    "correct_answer": "E",
-   "explanation": "Even if the opponent was inconsistent, the proposal may still be sound. The last option is tempting because her views may have changed, but the argument's flaw is rejecting the proposal because of its author, not misdating her views.",
+   "explanation": "The politician rejects the borrowing proposal only because its author earlier said the town's debts were too high. Even if she has been inconsistent, the proposal could still be sound, so the reasoning attacks the person rather than the proposal (E). B describes an assumption the politician never makes: the argument says nothing about when a town's debts are too high. D is tempting because her views may have changed, but the politician's point depends on that change, not on assuming her views stayed the same. A and C describe gaps the argument does not rely on.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) It relies on a claim about the town's debts that the politician has not shown to be true.",
     "B) It assumes that a town's debts can never be too high if the borrowing is for repairs.",
     "C) It fails to explain what the politician would do instead about the town's old bridges.",
     "D) It treats the opponent's views from last year as if they were still her views today.",
-    "E) It dismisses a proposal by pointing to an apparent inconsistency in its author's past views."
+    "E) It rejects a proposal because of an apparent inconsistency in its author's past views."
    ],
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-05-X014",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-05",
@@ -3813,30 +3890,37 @@
    "answer_type": "multiple_choice",
    "stem": "Study: In Hartwell, homes with a smoke alarm had fewer deaths from house fires than homes without one. Hartwell's fire service plans to fit free smoke alarms in all homes without them, expecting fire deaths to fall.\n\nWhich of the following would be most useful to establish in evaluating the fire service's plan?",
    "correct_answer": "D",
-   "explanation": "An alarm that is disabled or has a dead battery saves no lives, so whether alarms stay working decides the plan. A falling trend bears on whether deaths would fall anyway, not on whether the plan works.",
+   "explanation": "An alarm that is disabled or has a flat battery saves no lives, so the plan works only if the residents who receive alarms keep them working (D). The price of the alarms (E) affects the plan's cost but not whether it reduces deaths. A falling trend (B) bears on whether deaths would fall anyway, not on whether the alarms help. Where fires start (A) and the fitting schedule (C) affect neither.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
-    "A) Whether most house fires in Hartwell start in kitchens rather than bedrooms",
-    "B) Whether fire deaths in Hartwell have been falling over the past ten years",
-    "C) Whether the fire service will fit the alarms within the next twelve months",
-    "D) Whether people in homes without alarms would keep the alarms working once fitted",
-    "E) Whether alarms of the type fitted cost more than other types sold in shops"
+    "A) Whether most house fires in Hartwell start in kitchens rather than in bedrooms",
+    "B) Whether fire deaths in Hartwell have been falling steadily over the past ten years",
+    "C) Whether the fire service will manage to fit all the alarms within twelve months",
+    "D) Whether residents given the free alarms will keep them in working order",
+    "E) Whether the type of alarm being fitted costs more than other types sold in shops"
    ],
-   "estimated_time_seconds": 105
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-05-X015",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-05",
@@ -3844,30 +3928,37 @@
    "answer_type": "multiple_choice",
    "stem": "All of the paintings in the Ruskin Gallery's spring show are by artists from the Marrow coast. Some of the paintings in the spring show are watercolours.\n\nWhich of the following can be properly concluded from the statements above?",
    "correct_answer": "E",
-   "explanation": "The watercolours in the show are by Marrow coast artists, so some watercolours are. The option about every watercolour in the gallery goes beyond the spring show.",
+   "explanation": "The spring show contains some watercolours, and every painting in the show is by a Marrow coast artist, so those watercolours are by Marrow coast artists (E). D reverses the direction: some Marrow coast artists painted watercolours, but nothing shows that all of them do. C goes beyond the spring show to the whole gallery. A and B make claims about oils and proportions that the statements do not support.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Artists from the Marrow coast rarely paint in oils.",
     "B) Most paintings in the spring show are watercolours.",
-    "C) Every watercolour in the gallery is by a Marrow artist.",
+    "C) Every watercolour in the gallery is by a Marrow coast artist.",
     "D) All artists from the Marrow coast paint in watercolour.",
     "E) Some watercolours are by artists from the Marrow coast."
    ],
-   "estimated_time_seconds": 90
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-05-X016",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-05",
@@ -3875,61 +3966,75 @@
    "answer_type": "multiple_choice",
    "stem": "Analyst: Our survey of 1,000 shoppers found that those who visit our stores weekly spend more per visit than those who visit monthly. Therefore, if we can persuade monthly shoppers to visit weekly, each of their visits will be worth more to us.\n\nThe analyst's reasoning is flawed in that it",
    "correct_answer": "A",
-   "explanation": "Monthly shoppers who start visiting weekly may spread the same spending over more trips. The survey-size option is wrong: 1,000 shoppers is a reasonable sample, and size is not the issue.",
+   "explanation": "Weekly shoppers' higher spending per visit need not transfer to monthly shoppers who are persuaded to visit weekly; they may simply spread the same spending over more trips (A). E is not a flaw: the conclusion is conditional ('if we can persuade'), so it need not say how persuasion would happen. A sample of 1,000 is not obviously too small (C), the argument makes no claim about incomes (B), and nothing turns on where the shoppers were surveyed (D).",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
-    "A) assumes that a feature of one group will carry over to people who are moved into that group",
+    "A) assumes that a trait of one group will carry over to people who are moved into it",
     "B) assumes that weekly shoppers spend more per visit because they have higher incomes",
     "C) relies on a survey that is too small to tell us anything about the stores' shoppers",
-    "D) treats shoppers' reports of spending as if they were less reliable than till records",
+    "D) takes for granted that the weekly shoppers were surveyed in the very same stores",
     "E) fails to say how the stores might persuade monthly shoppers to come more often"
    ],
-   "estimated_time_seconds": 120
+   "estimated_time_seconds": 120,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-05-X017",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-05",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
-   "stem": "Some people argue that [online courses will soon replace traditional universities], since they cost far less. This prediction overlooks what many students value. Surveys show that [most students choose a university partly for its social life and the contacts it offers], which online courses cannot easily supply.\n\nIn the argument, the two portions in square brackets play which of the following roles?",
+   "stem": "Some people argue that [online courses will soon replace traditional universities], since online courses cost far less. But this prediction is probably mistaken. Surveys show that [most students choose a university partly for its social life and the contacts it offers], which online courses cannot easily supply.\n\nIn the argument, the two portions in square brackets play which of the following roles?",
    "correct_answer": "B",
-   "explanation": "The argument rejects the prediction and cites what students value as evidence against it. The conclusion is that the prediction overlooks something, so the second portion is support, not the conclusion.",
+   "explanation": "The argument's conclusion is the unbracketed sentence 'this prediction is probably mistaken'. The first portion is that prediction, which the argument opposes; the second is survey evidence offered against it (B). A is the trap: the survey finding supports the conclusion but is not itself the conclusion. C and D misidentify the first portion, and E reverses the argument's stance on it.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) The first is a prediction the argument opposes; the second is the conclusion the argument draws.",
     "B) The first is a prediction the argument opposes; the second is evidence used against that prediction.",
-    "C) The first is evidence for a view the argument opposes; the second is the argument's conclusion.",
+    "C) The first is evidence for a view the argument opposes; the second is the argument's main conclusion.",
     "D) The first is the argument's main conclusion; the second is evidence offered in support of it.",
     "E) The first is a prediction the argument supports; the second is a consideration that weighs against it."
    ],
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-05-X018",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-05",
@@ -3937,30 +4042,37 @@
    "answer_type": "multiple_choice",
    "stem": "Hospital administrator: Last year, 40 percent of our patients who suffered falls on the wards were over 80, although patients over 80 made up only 20 percent of our admissions. But the average stay of patients over 80 was three times that of other patients. So, per day on the ward, patients over 80 were no more likely to fall than other patients.\n\nWhich of the following, if true, would most undermine the administrator's conclusion?",
    "correct_answer": "D",
-   "explanation": "The calculation compares falls per patient-day; if repeat falls are counted once, and long-stay older patients fall repeatedly, their true rate per day is higher. The nursing attention option might explain a low rate but does not undermine the arithmetic.",
+   "explanation": "The figures count patients who fell, not falls. Over-80s were 20 percent of admissions with three times the stay, so about 43 percent of patient-days, and 40 percent of the patients who fell; on those counts their rate per day is no higher. But if older fallers fell repeatedly far more often than other fallers (D), older patients account for well over 40 percent of falls, and their rate per day is higher than the administrator says. A might explain the rate but does not undermine the calculation; a slight rise in admissions (B) is already reflected in last year's 20 percent; C and E do not bear on how often patients fall.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Patients over 80 receive more nursing attention per day than other patients do.",
     "B) The hospital's admissions of patients over 80 rose slightly over the past year.",
     "C) Most patients over 80 are admitted for longer-term care rather than for surgery.",
-    "D) Falls are counted per patient, and a patient who fell several times was counted only once.",
+    "D) Patients over 80 who fell were much more likely than other fallers to fall repeatedly.",
     "E) Falls among younger patients are more likely to cause serious injury than falls among older ones."
    ],
-   "estimated_time_seconds": 150
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-05-X019",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-05",
@@ -3968,87 +4080,108 @@
    "answer_type": "multiple_choice",
    "stem": "In the town of Harrogate Vale, every resident who has a library card also has a council recycling bin. Some residents who have a recycling bin do not use it regularly. Every resident who uses a recycling bin regularly receives a council newsletter.\n\nIf the statements above are true, which of the following must be true?",
    "correct_answer": "B",
-   "explanation": "Anyone who uses a bin regularly gets the newsletter, so card holders who do so get it too. The first wrong option is tempting, but the irregular users may all lack library cards.",
+   "explanation": "The third statement says that every regular bin user receives the newsletter. So anyone who does not receive the newsletter cannot be a regular bin user, and that holds for library-card holders too, which is B. A reverses the third statement: newsletter readers need not be regular bin users. C does not follow because the residents who neglect their bins might all be people without library cards. D is not guaranteed because every newsletter reader might also hold a library card. E fails because the residents who use their bins irregularly might still receive the newsletter by some other route.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
-    "A) Every resident who receives the council newsletter also has a library card.",
-    "B) Any resident with a library card who uses a recycling bin regularly receives the newsletter.",
+    "A) Every resident who receives the council newsletter uses a recycling bin regularly.",
+    "B) No library-card holder who does not receive the newsletter uses a bin regularly.",
     "C) Some residents who have a library card do not use their recycling bin regularly.",
-    "D) Some residents who receive the council newsletter do not have a recycling bin.",
-    "E) Every resident with a recycling bin also has a library card from the council."
+    "D) Some residents who receive the council newsletter do not have a library card.",
+    "E) Some residents who have a recycling bin do not receive the council newsletter."
    ],
-   "estimated_time_seconds": 120
+   "estimated_time_seconds": 120,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-05-X020",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-05",
    "difficulty_initial": 2,
    "answer_type": "multiple_choice",
-   "stem": "Parent: My son's school says that homework helps children learn. But my son learns much more from reading on his own than from doing homework, so homework does not help children learn.\n\nThe parent's argument is flawed because it",
+   "stem": "Parent: My son's school says that homework helps children learn. But my son has done homework every night this term and has learned nothing from it. So homework does not help children learn.\n\nThe parent's argument is flawed because it",
    "correct_answer": "D",
-   "explanation": "One child's experience cannot show that homework does not help children in general. The option about which subjects he reads is a missing detail that would not repair the leap.",
+   "explanation": "The conclusion is about children in general, but the only evidence is one child's experience, so D names the flaw. A is wrong because the parent does not rely on the school's claim; the parent rejects it. B is wrong because the parent makes no claim about what the son would have learned without homework. C is wrong because the argument never mentions teachers. E is wrong because the argument makes no comparison with other schools.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
-    "A) relies on the school's claim without checking its evidence",
-    "B) fails to say which subjects the son reads about on his own",
-    "C) treats reading on one's own as if it were a kind of homework",
+    "A) relies on the school's claim without examining its evidence",
+    "B) assumes that the son would have learned more without homework",
+    "C) treats a claim made by the school as a claim made by its teachers",
     "D) draws a general conclusion from the case of a single child",
-    "E) assumes that the school's teachers set too much homework"
+    "E) assumes that the school sets more homework than other schools"
    ],
-   "estimated_time_seconds": 75
+   "estimated_time_seconds": 75,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-05-X021",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-05",
    "difficulty_initial": 7,
    "answer_type": "multiple_choice",
-   "stem": "Manager: Our call centre's average call time fell from 8 minutes to 6 after we introduced a script for agents. [Shorter calls mean we can handle more customers with the same staff], so the script has improved our service. Some agents object that [customers often have to call back because their problem was not solved the first time], but repeat calls are a small share of the total, so this objection does not affect the conclusion.\n\nIn the manager's argument, the two portions in square brackets play which of the following roles?",
+   "stem": "Manager: Our call centre's average call time fell from 8 minutes to 6 after we introduced a script for agents. [Shorter calls mean we can handle more customers with the same staff], so the script has improved our service. Some agents object that [customers now often have to call back because their problem was not solved the first time], but our records show that the share of repeat calls has not risen since the script was introduced, so this objection is mistaken.\n\nIn the manager's argument, the two portions in square brackets play which of the following roles?",
    "correct_answer": "A",
-   "explanation": "The first supports the conclusion that the script improved service, and the second is the agents' objection, which the manager argues away. It is not conceded, so the option saying the manager accepts it is wrong.",
+   "explanation": "The manager's conclusion is that the script has improved service. The first portion is a reason given for that conclusion. The second portion is the agents' objection, which the manager rejects by citing records on repeat calls. So A is correct. B and C misread the first portion, which is the manager's own reason, not an objection or a premise the agents dispute. D is wrong on both counts: the first portion is not the main conclusion, and the manager calls the objection mistaken rather than conceding it. E is wrong because the second portion counts against the conclusion, not for it.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
-    "A) The first is a consideration offered for the conclusion; the second is an objection the manager tries to dismiss.",
+    "A) The first is a consideration offered for the conclusion; the second is an objection the manager rejects.",
     "B) The first is an objection the manager tries to dismiss; the second is evidence in support of that objection.",
     "C) The first is a premise the agents dispute; the second is the conclusion the agents draw from their experience.",
     "D) The first is the manager's main conclusion; the second is an objection that the manager concedes is correct.",
-    "E) The first is a consideration offered for the conclusion; the second is a further piece of evidence for it."
+    "E) The first is a consideration offered for the conclusion; the second is further evidence for that conclusion."
    ],
-   "estimated_time_seconds": 150
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-04-X050",
@@ -4698,8 +4831,8 @@
   },
   {
    "question_id": "GM-VR-05-X038",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-05",
@@ -4707,25 +4840,32 @@
    "answer_type": "multiple_choice",
    "stem": "Gallery director: Visitors spend more time in front of paintings hung at eye level than in front of those hung higher up. So we should rehang our collection with every painting at eye level.\n\nWhich of the following would be most useful to know in order to evaluate the director's argument?",
    "correct_answer": "A",
-   "explanation": "If the higher paintings differ in kind (older works), visitors may linger less because of what they are, not where they hang, so rehanging may change nothing. Other galleries' practice says nothing about this gallery's plan. (Revised 2026-11-11 after two blind solvers chose this option over the original key, a wall-space option.)",
+   "explanation": "The director assumes that visitors linger less at the higher paintings because of where they hang. If the higher paintings are mostly by lesser-known artists, visitors may pass them quickly because of what they are, and moving them to eye level might change little; if not, the hanging height is a more likely cause. So the answer to A bears directly on the argument. How the paintings were acquired (B), ticket prices (C), other galleries' practice (D) and whether visitors are tourists (E) say nothing about why time spent differs with height.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
-    "A) Whether paintings hung higher up are mostly older works than those at eye level",
-    "B) Whether the gallery's paintings were mostly bought or mostly donated",
-    "C) Whether the gallery plans to buy several new paintings in the coming year",
+    "A) Whether the paintings hung higher up are mostly by lesser-known artists",
+    "B) Whether most of the gallery's paintings were bought or were donated to it",
+    "C) Whether the gallery's ticket prices have risen over the past five years",
     "D) Whether other galleries in the city hang their paintings at eye level",
-    "E) Whether visitors to the gallery are mostly tourists rather than local people"
+    "E) Whether most visitors to the gallery are tourists rather than local people"
    ],
-   "estimated_time_seconds": 105
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-05-X039",

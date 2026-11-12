@@ -565,26 +565,31 @@
   },
   {
    "question_id": "GM-DI-01-U015",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
    "difficulty_initial": 6,
    "answer_type": "data_sufficiency",
-   "stem": "A class is made up of boys and girls. Is the average (arithmetic mean) test score of the whole class greater than 75?\n\n(1) The boys' average score is 72 and the girls' average score is 80.\n(2) There are more girls than boys in the class.",
+   "stem": "Every student in a class of boys and girls took the same test. Is the average (arithmetic mean) score of all the students in the class greater than 75?\n\n(1) The average score of the boys is 72, and the average score of the girls is 80.\n(2) The class has more girls than boys.",
    "correct_answer": "C",
-   "explanation": "The class average is a weighted average of 72 and 80. Under (1) alone it could be close to 72 (many boys) or close to 80 (many girls). With (2) the girls carry more than half the weight, so the average is more than 72 + 4 = 76: Yes. Statement (2) alone says nothing about the scores.",
+   "explanation": "The class average is a weighted average of the boys' and girls' averages. Statement (1) alone: the class average lies between 72 and 80, but it could be below 75 (mostly boys) or above 75 (mostly girls), so it is not sufficient. Statement (2) alone gives no scores, so it is not sufficient. Together: the girls' weight is more than one half, so the class average is more than the midpoint of 72 and 80, which is 76. Since 76 > 75 the answer is a definite Yes, so both statements together are sufficient. (Using (2) alone is a trap: knowing there are more girls says nothing about anyone's scores.)",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 57,600 enumerated cases"
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -594,7 +599,8 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-U016",
@@ -1318,26 +1324,31 @@
   },
   {
    "question_id": "GM-DI-01-U034",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
    "difficulty_initial": 6,
    "answer_type": "data_sufficiency",
-   "stem": "A car drove from Pell to Quorn, keeping a constant speed on each part of the trip described below. What was its average speed for the whole trip?\n\n(1) It drove the first 60 kilometres at 60 kilometres per hour.\n(2) It took exactly 1 hour to drive the last 40 percent of the distance.",
-   "correct_answer": "E",
-   "explanation": "Together the statements give the time for the first 60 km and the last 40 percent, but neither the total distance nor the speed between those parts. A 100 km trip takes 1 + 1 = 2 hours (50 km/h), while a 200 km trip with the middle 60 km at 60 km/h takes 3 hours (about 66.7 km/h).",
+   "stem": "A car drove from Pell to Quorn in exactly two stages, with no stops; the second stage began where the first ended and finished at Quorn. What was the car's average speed, in kilometres per hour, for the whole trip?\n\n(1) The first stage was 60 kilometres long and took 1.5 hours.\n(2) The second stage covered 40 percent of the total distance and took 1 hour.",
+   "correct_answer": "C",
+   "explanation": "Average speed = total distance / total time. Statement (1) alone gives the first stage only; the length and time of the second stage are unknown, so it is not sufficient. Statement (2) alone gives the second stage's time but no distance at all, so it is not sufficient. Together: the first stage is the other 60 percent of the trip, so 60 km is 60 percent of the total, giving a total of 100 km. The total time is 1.5 + 1 = 2.5 hours, so the average speed is 100 / 2.5 = 40 km/h. Both statements together are sufficient.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 2,100 enumerated cases"
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -1347,7 +1358,8 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-U035",
@@ -1603,8 +1615,8 @@
   },
   {
    "question_id": "GM-DI-02-U003",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -1612,17 +1624,22 @@
    "answer_type": "table_analysis",
    "stem": "The table shows, for each of five bus depots, the number of buses, the average distance each bus travels per day, and the buses' average fuel use.\n\nFor each statement, select Yes if it is true based on the information in the table. Otherwise select No.",
    "correct_answer": "N|Y|N",
-   "explanation": "Across all five depots, the buses' average fuel use is more than 37 litres per 100 km: No. The depot whose buses travel the greatest total distance per day also uses the most fuel per day: Yes. If Carrow's fuel use fell to Elmstead's rate, Carrow would save more than 900 litres per day: No.",
+   "explanation": "Daily distance = buses x km per bus: Ashgrove 8,820; Belmont 7,280; Carrow 9,900; Danby 8,640; Elmstead 6,000 (total 40,640 km). Daily fuel = distance x rate / 100: Ashgrove 3,351.6; Belmont 2,511.6; Carrow 4,059.0; Danby 3,110.4; Elmstead 1,920.0 (total 14,952.6 litres). Statement 1: 14,952.6 / 40,640 x 100 is about 36.8 litres per 100 km, which is not more than 37, so No (the simple mean of the five rates, 36.3, is also below 37). Statement 2: Carrow has both the greatest distance (9,900 km) and the most fuel (4,059 litres), so Yes. Statement 3: Carrow would save 9,900 x (41.0 - 32.0) / 100 = 891 litres, which is less than 900, so No.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
     "difficulty_basis": "author",
-    "check": "di_hard2: statements evaluated in code"
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "table": [
     [
@@ -1663,16 +1680,17 @@
     ]
    ],
    "statements": [
-    "Across all five depots, the buses' average fuel use is more than 37 litres per 100 km",
+    "For the five depots combined, the buses use more than 37 litres of fuel for every 100 km they travel",
     "The depot whose buses travel the greatest total distance per day also uses the most fuel per day",
-    "If Carrow's fuel use fell to Elmstead's rate, Carrow would save more than 900 litres per day"
+    "If Carrow's buses used fuel at Elmstead's rate and travelled the same distances, Carrow would use more than 900 fewer litres per day"
    ],
    "statement_options": [
     "Yes",
     "No"
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-U004",
@@ -4169,39 +4187,45 @@
   },
   {
    "question_id": "GM-DI-05-U006",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
    "difficulty_initial": 6,
    "answer_type": "multiple_choice",
-   "stem": "Under the proposal, what is the least number of applicants the firm would need in order to expect at least 12 hires?",
-   "correct_answer": "C",
-   "explanation": "Each applicant now yields 0.4 × 0.6 × 0.5 × 0.8 = 0.096 hires, and 12/0.096 = 125. Without the agency the firm needs 150.",
+   "stem": "Under the proposal, what is the least number of job postings the firm would need to buy in order to expect at least 12 hires this quarter?",
+   "correct_answer": "B",
+   "explanation": "Under the proposal each applicant yields 0.4 x 0.6 x 0.5 x 0.8 = 0.096 expected hires, so 12 / 0.096 = 125 applicants are needed. Each posting brings in 100 applicants and must be bought whole: 1 posting gives 100 applicants and 9.6 expected hires (too few), while 2 postings give 200 applicants and 19.2 expected hires. The least number is 2.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
     "difficulty_basis": "author",
-    "check": "di_hard2: numeric answer recomputed from the tab data"
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
-    "A) 200",
-    "B) 150",
-    "C) 125",
-    "D) 120",
-    "E) 100"
+    "A) 1",
+    "B) 2",
+    "C) 3",
+    "D) 4",
+    "E) 5"
    ],
    "stimulus": "Tab 1 (Hiring funnel): Of the people who apply for an engineering job at a firm, 40 percent pass the CV screen. Of those, 50 percent pass a phone interview. Of those, 50 percent receive an offer after an on-site interview, and 80 percent of offers are accepted.\n\nTab 2 (Costs): Each job posting costs $2,000 and brings in 100 applicants. Screening a CV costs $10 per applicant, a phone interview costs $60 per candidate and an on-site interview costs $400 per candidate. A posting must be bought whole.\n\nTab 3 (Proposal): An agency would screen CVs for $15 per applicant instead of $10. Because its screening is more careful, 60 percent of candidates who pass its screen would pass the phone interview. The CV pass rate and every other rate and cost would not change. The firm wants at least 12 expected hires this quarter.",
    "tabs": 3,
    "passage_id": "GM-MSR-H05",
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-05-U007",

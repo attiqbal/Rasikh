@@ -2964,7 +2964,7 @@
   {
    "question_id": "GM-QR-03-G016",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -2972,7 +2972,7 @@
    "answer_type": "multiple_choice",
    "stem": "If r and s are the two roots of x^2 - 5x - 6 = 0, what is the value of r^2 + s^2?",
    "correct_answer": "B",
-   "explanation": "r + s = 5 and rs = -6, so r^2 + s^2 = (r + s)^2 - 2rs = 25 - -12 = 37.",
+   "explanation": "r + s = 5 and rs = -6, so r^2 + s^2 = (r + s)^2 - 2rs = 25 - (-12) = 37.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original Examutor item generated from a parametric template. Not copied from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted, machine-verified)",
@@ -2984,7 +2984,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-03:roots_square_sum (exact arithmetic)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:roots_square_sum",
    "options": [
@@ -3000,7 +3006,8 @@
     "= 37."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G017",

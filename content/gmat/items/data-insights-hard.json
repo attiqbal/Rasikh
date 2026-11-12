@@ -286,7 +286,7 @@
   {
    "question_id": "GM-DI-01-Y008",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -298,13 +298,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard: ds_key over 1,620 enumerated cases"
+    "check": "di_hard: ds_key over 1,620 enumerated cases",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -314,7 +320,8 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-Y009",

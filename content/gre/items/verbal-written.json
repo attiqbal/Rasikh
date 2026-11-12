@@ -625,25 +625,31 @@
   },
   {
    "question_id": "GRE-VR-01-W017",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Text Completion and Sentence Equivalence",
    "skill_id": "GRE-VR-01",
    "difficulty_initial": 7,
    "answer_type": "multiple_choice",
-   "stem": "To call the agreement a triumph of diplomacy is to mistake ______ for resolution; the hardest questions were simply postponed.",
+   "stem": "To call the agreement a triumph of diplomacy is to mistake ______ for resolution: neither side yielded on anything, and the hardest questions were simply set aside for a later round of talks.",
    "correct_answer": "E",
-   "explanation": "Postponing the hard questions is deferral, which the sentence says was mistaken for resolution.",
+   "explanation": "Questions set aside for later talks have been put off, not settled: the agreement is deferral mistaken for resolution. Compromise and capitulation both require someone to yield, which the sentence rules out; reconciliation and candor are not described at all.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) candor",
@@ -652,7 +658,8 @@
     "D) capitulation",
     "E) deferral"
    ],
-   "estimated_time_seconds": 150
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GRE-VR-01-W018",
@@ -1158,49 +1165,56 @@
   },
   {
    "question_id": "GRE-VR-02-W001",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Text Completion and Sentence Equivalence",
    "skill_id": "GRE-VR-02",
    "difficulty_initial": 3,
    "answer_type": "text_completion",
-   "stem": "The town's new bridge was intended to (i)______ traffic in the centre, but because it opened onto the busiest street, it actually (ii)______ the congestion.",
+   "stem": "The town's new bridge was intended to (i)______ congestion in the centre, but because it opened onto the busiest street, it actually (ii)______ the problem.",
    "correct_answer": "C|A",
-   "explanation": "'Intended ... but actually' contrasts plan and result: meant to ease traffic, it worsened congestion.",
+   "explanation": "'Intended ... but actually' contrasts plan and result. A bridge is built to relieve congestion; opening onto the busiest street made the problem worse: aggravated. Measure and publicize are not aims a bridge serves, and resolved or disguised would not follow from feeding traffic onto the busiest street.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "blanks": [
     {
      "label": "i",
      "options": [
-      "divert",
       "measure",
-      "ease"
+      "publicize",
+      "relieve"
      ],
-     "correct": "ease",
+     "correct": "relieve",
      "correct_letter": "C"
     },
     {
      "label": "ii",
      "options": [
-      "worsened",
-      "relieved",
-      "concealed"
+      "aggravated",
+      "resolved",
+      "disguised"
      ],
-     "correct": "worsened",
+     "correct": "aggravated",
      "correct_letter": "A"
     }
    ],
-   "estimated_time_seconds": 90
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GRE-VR-02-W002",
@@ -1522,25 +1536,31 @@
   },
   {
    "question_id": "GRE-VR-02-W008",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Text Completion and Sentence Equivalence",
    "skill_id": "GRE-VR-02",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "text_completion",
-   "stem": "The economist's forecasts were not so much wrong as (i)______: by hedging every claim, she made predictions that no outcome could (ii)______.",
+   "stem": "The economist's forecasts were not so much wrong as (i)______: by hedging every claim until it was compatible with any result, she made predictions that no outcome could (ii)______.",
    "correct_answer": "B|A",
-   "explanation": "Hedged claims that no outcome could disprove are unfalsifiable; the matching verb is refute.",
+   "explanation": "Claims hedged until they fit any result cannot be shown false: they are unfalsifiable, and the matching verb is refute. Inaccurate contradicts 'not so much wrong'; pessimistic says nothing about hedging. Inspire and influence do not describe what an outcome does to a prediction.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "blanks": [
     {
@@ -1558,13 +1578,14 @@
      "options": [
       "refute",
       "inspire",
-      "confirm"
+      "influence"
      ],
      "correct": "refute",
      "correct_letter": "A"
     }
    ],
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GRE-VR-02-W009",

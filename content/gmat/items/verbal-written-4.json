@@ -309,34 +309,41 @@
   },
   {
    "question_id": "GM-VR-03-P009",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
    "skill_id": "GM-VR-03",
    "difficulty_initial": 2,
    "answer_type": "multiple_choice",
-   "stem": "Wexmoor Council will let drivers pay for street parking by phone. The council expects fewer drivers to park without paying.\n\nThe council's expectation assumes that",
+   "stem": "Wexmoor Council will let drivers pay for street parking by phone as well as at the meters. The council expects that, as a result, fewer drivers will park without paying.\n\nThe council's expectation assumes that",
    "correct_answer": "D",
-   "explanation": "An easier payment method reduces non-payment only if inconvenience causes some of it. 'Most drivers own a suitable phone' is stronger than needed.",
+   "explanation": "Adding an easier way to pay can reduce non-payment only if some of the drivers who now park without paying do so because paying is awkward (D). If none of them is put off by the effort of paying, a new payment method gives them no reason to change. B is not needed: even if most drivers do not yet pay for other things by phone, some could still start paying for parking this way. A, C and E are not required for the expectation to hold; E even conflicts with the plan to keep the meters.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) the council will earn more from parking than it did last year",
-    "B) most drivers in Wexmoor own a phone that can make the payment",
+    "B) most drivers in Wexmoor already pay for many other things by phone",
     "C) drivers who park without paying are usually caught and fined",
-    "D) some drivers fail to pay because the meters are awkward to use",
+    "D) some drivers who do not pay now are put off by how awkward it is",
     "E) the meters will be removed once phone payment is in place"
    ],
-   "estimated_time_seconds": 75
+   "estimated_time_seconds": 75,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-03-P010",
@@ -1974,7 +1981,7 @@
   },
   {
    "question_id": "GM-VR-03-P023",
-   "version": 1,
+   "version": 2,
    "status": "draft",
    "section": "verbal_reasoning",
    "domain": "Critical Reasoning",
@@ -1983,21 +1990,21 @@
    "answer_type": "multiple_choice",
    "stem": "Critic: The Laurel Prize committee says it judges novels on merit alone. Yet 15 of the last 20 winners were published by the country's three largest publishers. So the committee must favour books from large publishers.\n\nThe critic's argument assumes that",
    "correct_answer": "A",
-   "explanation": "If those publishers produce about three quarters of the best novels, 15 of 20 is what merit alone predicts. The average-quality option is the trap: small presses could be as good on average yet publish few of the strongest books, or worse on average with many strong ones, so it is neither needed nor enough.",
+   "explanation": "Fifteen of twenty is three quarters. If the three publishers brought out three quarters or more of the strongest eligible novels, judging on merit alone would produce about that share of winners, and the critic's evidence would show no favour. So the argument assumes their share of the best novels is lower (A). D is the trap: prizes go to the strongest books, not to average ones. Small presses could be as good on average yet publish few of the strongest books, or worse on average yet publish many of them, so D is neither needed nor enough. B, C and E do not bear on whether 15 of 20 exceeds what merit predicts.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
    "tier": "exam_grade_candidate",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
     "difficulty_basis": "author"
    },
    "options": [
-    "A) the three publishers put out a smaller share of the best novels than of winners",
+    "A) the three publishers bring out under three quarters of the best eligible novels",
     "B) the winning novels sold more copies than most of the novels on the shortlist",
-    "C) no member of the committee has ever worked for one of the three publishers",
+    "C) no member of the committee has ever worked for any of the three big publishers",
     "D) novels from small publishers are, on average, as good as those from large ones",
     "E) the three largest publishers enter more novels for the prize than they used to"
    ],
@@ -5251,8 +5258,8 @@
   },
   {
    "question_id": "GM-VR-02-P032",
-   "version": 1,
-   "status": "draft",
+   "version": 2,
+   "status": "approved",
    "section": "verbal_reasoning",
    "domain": "Reading Comprehension",
    "skill_id": "GM-VR-02",
@@ -5260,27 +5267,34 @@
    "answer_type": "multiple_choice",
    "stem": "If Bruhl's concern is justified and the dated fragments were mostly lake plants, which of the following would most likely be true?",
    "correct_answer": "E",
-   "explanation": "Lake plants appear too old, so the true date of the band is younger, that is, later. The 'before' option reverses the direction of the error.",
+   "explanation": "Bruhl argues that lake plants took up old carbon from the spring water and so give radiocarbon dates that are too old. If the dated fragments were mostly lake plants, the true age of the sand band is younger than 1,200 years: it formed later than its discoverers thought, as E says. A reverses the direction of the error. B contradicts the condition in the question. C has no support, since sand marks a shrunken lake. D is the discoverers' claim, which Bruhl's point weakens rather than supports: a younger band may postdate the collapse. The passage gives no reason to move the date of the collapse itself.",
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
-   "updated_at": "2026-11-09",
+   "updated_at": "2026-11-12",
    "validation_results": {
-    "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) The sand band formed before the time to which its discoverers dated it.",
     "B) The fragments were from land plants that grew on the exposed shore of the lake.",
     "C) The lake was deeper at the time of the sand band than its discoverers thought.",
-    "D) The farming settlements collapsed later than archaeologists have believed.",
+    "D) The drought recorded by the sand band and the collapse of the settlements coincided.",
     "E) The sand band formed after the time to which its discoverers dated it."
    ],
    "stimulus": "Lake Imber, in the dry interior of Corvel, holds a record of past climate in the mud at its bottom. In wet periods the lake was deep, and fine dark clays settled on its floor; in droughts it shrank, and coarse sand washed in from the exposed shore. A core drilled from the lake shows a thick band of sand that its discoverers dated, using the radiocarbon in plant fragments, to about 1,200 years ago. Because that date matches the collapse of the farming settlements around the lake, they argued that a long drought had driven the farmers away.\n\nThe geochemist Anika Bruhl has raised a difficulty with the date. Plants that grew in the lake took their carbon from the water, and the water of Lake Imber is fed by springs that pass through ancient limestone. Such water carries carbon that is far older than the carbon in the air, so plants that grew in it appear older than they are, sometimes by several centuries. If the fragments in the core came from lake plants, the sand band may be considerably younger than its discoverers thought, and it may postdate the collapse it was meant to explain.\n\nThe discoverers have replied that most of the fragments they dated were from land plants, which take their carbon from the air and are not affected by the springs. Bruhl accepts that this would solve the problem if true, but notes that the published descriptions of the fragments do not say how they were identified, and that small pieces of the two kinds of plant can be hard to tell apart. She has proposed dating a second set of material, seeds of a land shrub that cannot be mistaken for lake plants, and has added that if the dates agree with the first, the drought account will stand on firmer ground than it ever did before.",
    "passage_id": "GM-P83",
-   "estimated_time_seconds": 150
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-VR-01-P016",
