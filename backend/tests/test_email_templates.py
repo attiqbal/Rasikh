@@ -135,7 +135,7 @@ SAMPLE_SPEC = Spec(kind="t", subject="s", preheader="p", heading="h", category="
 def test_live_emails_are_branded_html_with_text_twin(client: TestClient,
                                                       mail: FakeEmailSender) -> None:
     """Sign-up goes out through the new templates (HTML plus plain text)."""
-    signup(client, mail, "brand@x.test")  # asserts the 202 and the token link
+    signup(client, mail, "brand@example.com")  # asserts the 202 and the token link
     msg = mail.sent[0]
     assert msg.subject == "Confirm your Examutor email"
     assert msg.html and "Confirm my email" in msg.html and "/verify-email?token=" in msg.text
