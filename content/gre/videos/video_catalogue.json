@@ -1,6 +1,6 @@
 {
  "catalogue_version": "series-4",
- "note": "GRE lecture videos (rendered 2026-11). Files are on the video host but the app does not list them yet: backend/app/modules/curriculum/videos.py reads SAT files only. All are drafts.",
+ "note": "GRE lecture videos (rendered 2026-11). Listed in the app by backend/app/modules/curriculum/videos.py, all as drafts until audio is signed off. Orientation and test-day videos show on the Mock tab, concept and trap videos on their skill's lesson.",
  "videos": [
   {
    "label": "GRE-AW-01_concept-01",

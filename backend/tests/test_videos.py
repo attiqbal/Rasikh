@@ -22,9 +22,10 @@ from tests.test_practice import bank, consented_student, new_set  # noqa: F401
 
 def test_every_video_is_in_the_exercise_file_and_every_skill_has_videos() -> None:
     known = {s.skill_id for s in skills.catalogue()}
-    found = videos.catalogue()
+    all_found = videos.catalogue()
+    assert len({v.label for v in all_found}) == len(all_found) == 216 + 56  # + 31 GRE, 25 GMAT
+    found = tuple(v for v in all_found if v.exam == "sat")
     assert len(found) == 216  # series 1 (102) + series 2 and 3 (102) + 12 series 4 hard
-    assert len({v.label for v in found}) == 216
     raw = json.loads(videos.EXERCISES.read_text())["exercises"]
     assert {r["video"] for r in raw} == {v.label for v in found}
     for v in found:
@@ -126,3 +127,42 @@ def test_a_video_practice_set_is_decided_by_the_server(
     r = client.post(f"/api/v1/students/{sid}/practice-sets", json={"exercise_id": "EXSET-NOPE"},
                     headers={"Idempotency-Key": "video-set-unknown", **csrf})
     assert r.status_code == 404
+
+
+@pytest.mark.parametrize(("exam", "total", "starts", "test_day"),
+                         [("gre", 31, 1, 3), ("gmat", 25, 1, 2)])
+def test_gre_and_gmat_videos_are_listed_per_exam(exam: str, total: int, starts: int,
+                                                 test_day: int) -> None:
+    mine = [v for v in videos.catalogue() if v.exam == exam]
+    assert len(mine) == total and all(v.draft for v in mine)
+    skill_ids = {s.skill_id for s in skills.catalogue(exam)}
+    assert all(v.skill_id in skill_ids for v in mine if v.skill_id)
+    assert len(videos.orientation(exam)) == starts
+    assert len(videos.library(exam)["test_day"]) == test_day
+    # no mixing: SAT lists hold no GRE/GMAT video and the reverse
+    sat_labels = {v.label for v in videos.orientation()} | {
+        v.label for vs in videos.library().values() for v in vs}
+    other = {v.label for v in videos.orientation(exam)} | {
+        v.label for vs in videos.library(exam).values() for v in vs}
+    assert not sat_labels & other
+    assert all(v.skill_id is None or videos.for_skill(v.skill_id) for v in mine)
+    assert videos.public(mine[0], Settings())["exam"] == exam
+
+
+def test_lessons_endpoint_returns_only_the_chosen_exams_videos(
+    client: TestClient, mail: FakeEmailSender
+) -> None:
+    sid, _csrf = consented_student(client, mail)
+    for exam, own in (("gre", "GRE-"), ("gmat", "GM-"), ("sat", "")):
+        body = client.get(f"/api/v1/students/{sid}/lessons?exam={exam}").json()
+        shown = body["orientation"] + [v for vs in body["library"].values() for v in vs]
+        assert shown
+        if own:
+            assert all(v["label"].startswith(own) and v["draft"] for v in shown)
+        else:
+            assert not any(v["label"].startswith(("GRE-", "GM-")) for v in shown)
+    lessons_gre = client.get(f"/api/v1/students/{sid}/lessons?exam=gre").json()["lessons"]
+    assert any(x["videos"] > 0 for x in lessons_gre)
+    one = next(x for x in lessons_gre if x["videos"] > 0)
+    detail = client.get(f"/api/v1/students/{sid}/lessons/{one['lesson_id']}").json()
+    assert detail["videos"] and all(v["exam"] == "gre" for v in detail["videos"])

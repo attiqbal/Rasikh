@@ -194,9 +194,9 @@ def list_lessons(
                     "videos_watched": sum(bool(watched.get(v.label) and
                                                watched[v.label].completed_at) for v in vids)})
     return {"lessons": out,
-            "orientation": [_video(v, settings, watched) for v in videos.orientation()],
+            "orientation": [_video(v, settings, watched) for v in videos.orientation(exam)],
             "library": {g: [_video(v, settings, watched) for v in vs]
-                        for g, vs in videos.library().items()}}
+                        for g, vs in videos.library(exam).items()}}
 
 
 @router.get("/students/{student_id}/lessons/{lesson_id}")
