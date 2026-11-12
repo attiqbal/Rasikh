@@ -1,4 +1,4 @@
-"""CFA items are approved exactly when an approval record names their current version (invariant 4)."""
+"""CFA items are approved exactly when a record names their current version (invariant 4)."""
 import json
 from pathlib import Path
 
