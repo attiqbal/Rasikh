@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import type { Video } from "@/lib/api";
-import { findStep, stepAfter, watchHref, type Area } from "@/lib/learning-path";
+import { examOfLabel, findStep, stepAfter, watchHref, type Area } from "@/lib/learning-path";
 import { GuideFrame, LearnFrame, useLearnData } from "@/components/learn-tracker";
 import { VideoStage } from "@/components/video";
 import { useTutorPage } from "@/components/tutor-dock";
@@ -11,14 +11,14 @@ import { Crumbs } from "@/components/app-nav";
 import { ErrorNote } from "@/components/ui";
 
 const GROUP_NAME: Record<string, string> = {
-  test_day: "Test-day skills", basics: "Basics", trap: "Trap shorts", app: "How to use Examutor", promo: "About Examutor", start: "How the digital SAT works",
+  test_day: "Test-day skills", basics: "Basics", trap: "Trap shorts", app: "How to use Examutor", promo: "About Examutor", start: "How the test works",
 };
 
 // Watch a video that is not part of one lesson. On Learn: a unit's basics videos and trap
 // shorts. On Mock: the exam-guide videos (how the digital SAT works, test-day skills) and the app
 // guides. The playlist is the unit (or library group) the video belongs to.
 export function WatchView({ id, label, area }: { id: string; label: string; area: Area }) {
-  const { lessons, view, error, markVideo } = useLearnData(id);
+  const { lessons, view, error, markVideo } = useLearnData(id, examOfLabel(label));
   const [current, setCurrent] = useState(label);
   const [seen, setSeen] = useState<Record<string, Video>>({});
 

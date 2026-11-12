@@ -14,16 +14,17 @@ import { minutes } from "@/components/video";
 // A sticky column on laptops; on phones a bar at the top that opens the same list in a drawer.
 
 /** Lessons + skill map for one student, folded into the learning path. */
-export function useLearnData(studentId: string) {
+export function useLearnData(studentId: string, exam = "sat") {
   const [lessons, setLessons] = useState<LessonList | null>(null);
   const [skills, setSkills] = useState<SkillMap | null>(null);
   const [error, setError] = useState<string | null>(null);
   const load = useCallback(() => {
-    get<LessonList>(`/students/${studentId}/lessons`)
+    const q = exam === "sat" ? "" : `?exam=${exam}`;
+    get<LessonList>(`/students/${studentId}/lessons${q}`)
       .then(setLessons)
       .catch((e) => setError(e instanceof ApiError ? e.message : "Could not load lessons."));
-    get<SkillMap>(`/students/${studentId}/skills`).then(setSkills).catch(() => setSkills(null));
-  }, [studentId]);
+    get<SkillMap>(`/students/${studentId}/skills${q}`).then(setSkills).catch(() => setSkills(null));
+  }, [studentId, exam]);
   useEffect(load, [load]);
   const view = useMemo(() => buildPath(studentId, lessons, skills), [studentId, lessons, skills]);
   /** Fold a video's new watch progress in, so the tracker ticks it off straight away. */

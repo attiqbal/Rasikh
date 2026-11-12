@@ -53,6 +53,7 @@ class Video:
     exercise: ExerciseSet | None
     group: str = "skill"
     draft: bool = False
+    exam: str = exams.DEFAULT_EXAM
 
 
 @lru_cache
@@ -60,6 +61,13 @@ def catalogue() -> tuple[Video, ...]:
     videos = json.loads(CATALOGUE.read_text())["videos"]
     videos = [{**v, "group": "skill" if v["skill_id"] else "start"} for v in videos]
     videos += json.loads(EXTRA.read_text())["videos"]
+    # Other exams keep their own catalogue beside their lessons (content/<exam>/videos/). Their
+    # files are all drafts until audio is signed off, and the study plans never read them.
+    for e in exams.all_exams():
+        extra = exams.content_dir(e.id) / "videos/video_catalogue.json"
+        if e.id != exams.DEFAULT_EXAM and extra.is_file():
+            videos += [{**v, "exam": e.id, "draft": True}
+                       for v in json.loads(extra.read_text())["videos"]]
     rows = {r["video"]: r for r in json.loads(EXERCISES.read_text())["exercises"]}
     out = []
     for v in videos:
@@ -70,7 +78,7 @@ def catalogue() -> tuple[Video, ...]:
             int(row.get("order", 999)),
             ExerciseSet(ex["id"], v["label"], v["skill_id"], ex["purpose"], int(ex["questions"]),
                         int(ex["difficulty_min"]), int(ex["difficulty_max"])) if ex else None,
-            v["group"], bool(v.get("draft", False))))
+            v["group"], bool(v.get("draft", False)), v.get("exam", exams.DEFAULT_EXAM)))
     return tuple(sorted(out, key=lambda x: x.order))
 
 
@@ -79,13 +87,14 @@ def for_skill(skill_id: str) -> list[Video]:
                   key=lambda v: (KIND_ORDER.get(v.kind, 9), v.label))
 
 
-def orientation() -> list[Video]:
-    return [v for v in catalogue() if v.group == "start"]
+def orientation(exam: str = exams.DEFAULT_EXAM) -> list[Video]:
+    return [v for v in catalogue() if v.group == "start" and v.exam == exam]
 
 
-def library() -> dict[str, list[Video]]:
-    """Videos that belong to no skill (strategy, basics, app guides, promos), by group."""
-    return {g: [v for v in catalogue() if v.group == g] for g in GROUPS if g != "start"}
+def library(exam: str = exams.DEFAULT_EXAM) -> dict[str, list[Video]]:
+    """One exam's videos that belong to no skill (strategy, basics, app guides), by group."""
+    return {g: [v for v in catalogue() if v.group == g and v.exam == exam]
+            for g in GROUPS if g != "start"}
 
 
 def trap_short(code: str) -> Video | None:
@@ -112,7 +121,8 @@ def public(video: Video, settings: Settings) -> dict[str, Any]:
     base = settings.video_base_url.rstrip("/")
     out: dict[str, Any] = {
         "label": video.label, "skill_id": video.skill_id, "kind": video.kind,
-        "title": video.title, "seconds": video.seconds, "group": video.group, "draft": video.draft,
+        "exam": video.exam, "title": video.title, "seconds": video.seconds,
+        "group": video.group, "draft": video.draft,
         "status": "ready" if ready else "coming",
         "src": f"{base}/{video.label}.mp4" if ready else None,
         "captions": f"{base}/{video.label}.vtt" if ready else None,

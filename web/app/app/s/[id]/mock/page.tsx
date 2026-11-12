@@ -28,7 +28,8 @@ export default function MockHub({ params, searchParams }: {
   const [busy, setBusy] = useState(false);
   const sections = catalogue.sections;
   const total = sections.reduce((n, s) => n + s.minutes, 0) + 10;
-  const { lessons, view } = useLearnData(id);
+  const otherExam = examParam === "gre" || student?.exams?.[0] === "gre" ? "gre" : gmat ? "gmat" : "sat";
+  const { lessons, view } = useLearnData(id, otherExam);
   const guide = view.guide;
 
   async function start(mode: "mock" | "practice") {
@@ -99,7 +100,14 @@ export default function MockHub({ params, searchParams }: {
           <Tip icon={<ListChecks />}>Afterwards you get counts by section, module and skill, with every question explained.</Tip>
         </ul>
       </Card>
-      {lessons && !gmat && ( // the exam guide and app videos are about the digital SAT
+      {lessons && otherExam !== "sat" && (
+        <section aria-labelledby="know-the-test" className="flex flex-col gap-4">
+          <h2 id="know-the-test" className="font-display text-4xl uppercase leading-[0.85] tracking-[-0.04em]">Know the test</h2>
+          <VideoShelf name="How the test works" blurb="What the test is, how it is scored and how to pace it." videos={lessons.orientation} href={(l) => watchHref(id, l, "mock")} />
+          <VideoShelf name="Test-day skills" blurb="Pacing, guessing and staying calm on the day." videos={lessons.library?.test_day ?? []} href={(l) => watchHref(id, l, "mock")} />
+        </section>
+      )}
+      {lessons && otherExam === "sat" && ( // the exam guide and app videos are about the digital SAT
         <section aria-labelledby="know-the-test" className="flex flex-col gap-4">
           <div className="flex flex-col gap-1">
             <h2 id="know-the-test" className="font-display text-4xl uppercase leading-[0.85] tracking-[-0.04em]">{guide.title}</h2>
