@@ -13,6 +13,7 @@ Run from the repo root: python3 scripts/bank/rw_open_pd.py
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -435,7 +436,10 @@ def build() -> list[dict]:
 
 
 if __name__ == "__main__":
-    items = build()
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from common import apply_approvals  # noqa: E402
+
+    items = apply_approvals(build())  # approved only through content/sat/review/approvals*.json
     OUT.write_text(json.dumps({
         "batch": "rw-open-public-domain",
         "note": ("Reading and Writing questions on public-domain literary excerpts. Drafts: keys are "
