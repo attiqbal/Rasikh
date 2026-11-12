@@ -224,11 +224,52 @@ def apply_audit_bands(items: list[dict]) -> list[dict]:
     return items
 
 
+def apply_approvals(items: list[dict]) -> list[dict]:
+    """Stamp `approved` on every item whose current version is in a content/<exam>/review/approvals-*.json record.
+
+    Same rule as scripts/bank/common.py for the SAT bank: a record names the exact version a reviewer approved, so an
+    edit (new version) returns the item to draft until it is reviewed again (invariant 4)."""
+    records: dict[str, list[dict]] = {}
+    for it in items:
+        exam = {"GRE": "gre", "GM": "gmat"}[it["question_id"].split("-")[0]]
+        if exam not in records:
+            files = sorted((ROOT / "content" / exam / "review").glob("approvals*.json"))
+            records[exam] = [json.loads(f.read_text()) for f in files]
+        rec = next((r for r in records[exam] if r["items"].get(it["question_id"]) == it["version"]), None)
+        if rec is None:
+            continue
+        it["status"] = "approved"
+        it["reviewer"] = rec["reviewer"]
+        it.setdefault("validation_results", {})["approval"] = {
+            "approval_id": rec["approval_id"], "date": rec["date"], "method": rec["method_id"], "provisional": True}
+        if it.get("tier") == "exam_grade_candidate" and not it.get("clone_group"):
+            it["tier"] = "exam_grade"  # individually written and independently solved; provisional until pilot statistics
+    return items
+
+
+def stamp_batch001(check: bool) -> int:
+    """batch-001.json files are hand-kept (not generated): stamp approvals into them in place."""
+    bad = 0
+    for exam in ("gre", "gmat"):
+        path = ROOT / "content" / exam / "items" / "batch-001.json"
+        doc = json.loads(path.read_text())
+        apply_approvals(doc["items"])
+        want = json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
+        if check:
+            if path.read_text() != want:
+                print(f"stale: {path.relative_to(ROOT)}")  # noqa: T201
+                bad = 1
+        else:
+            path.write_text(want)
+    return bad
+
+
 def main(argv: list[str]) -> int:
     check = "--check" in argv
     bad = 0
     for path, (batch, note, items) in outputs().items():
         apply_audit_bands(items)
+        apply_approvals(items)
         if check:
             import json
             want = json.dumps({"batch": batch, "status": "draft_ai_assisted", "note": note,
@@ -239,7 +280,7 @@ def main(argv: list[str]) -> int:
         else:
             write_batch(path, batch, note, items)
             print(f"{path.relative_to(ROOT)}: {len(items)} items")  # noqa: T201
-    return bad
+    return bad | stamp_batch001(check)
 
 
 if __name__ == "__main__":

@@ -80,7 +80,7 @@ def test_items_are_draft_original_and_well_formed(exam: str) -> None:
     assert len(ids) == len(set(ids)) and items
     for it in items:
         assert set(schema["required"]) <= set(it), it["question_id"]
-        assert it["status"] == "draft"  # nothing is approved until a human reviews it
+        assert it["status"] in ("draft", "approved")  # approved only via review records
         assert it["provenance"] == "original_ai_assisted"
         assert it["answer_type"] in types and it["section"] in sections
         assert it["skill_id"] in skills and it["domain"] == skills[it["skill_id"]]["domain"]

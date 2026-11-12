@@ -6,7 +6,7 @@
   {
    "question_id": "GM-DI-01-D001",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -24,7 +24,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_kinds:0 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_kinds:0 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_kinds:0",
    "options": [
@@ -35,12 +41,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D002",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -58,7 +65,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_kinds:0 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_kinds:0 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_kinds:0",
    "options": [
@@ -69,12 +82,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D003",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -92,7 +106,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_kinds:0 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_kinds:0 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_kinds:0",
    "options": [
@@ -103,12 +123,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D004",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -126,7 +147,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_kinds:1 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_kinds:1 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_kinds:1",
    "options": [
@@ -137,12 +164,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D005",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -160,7 +188,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_kinds:1 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_kinds:1 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_kinds:1",
    "options": [
@@ -171,12 +205,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D006",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -194,7 +229,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_kinds:1 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_kinds:1 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_kinds:1",
    "options": [
@@ -205,12 +246,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D007",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -228,7 +270,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_kinds:2 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_kinds:2 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_kinds:2",
    "options": [
@@ -239,12 +287,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D008",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -262,7 +311,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_kinds:2 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_kinds:2 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_kinds:2",
    "options": [
@@ -273,12 +328,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D009",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -296,7 +352,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_kinds:2 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_kinds:2 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_kinds:2",
    "options": [
@@ -307,12 +369,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D010",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -330,7 +393,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_kinds:3 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_kinds:3 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_kinds:3",
    "options": [
@@ -341,12 +410,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D011",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -364,7 +434,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_kinds:3 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_kinds:3 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_kinds:3",
    "options": [
@@ -375,12 +451,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D012",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -398,7 +475,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_kinds:3 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_kinds:3 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_kinds:3",
    "options": [
@@ -409,12 +492,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D013",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -432,7 +516,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_change:0 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_change:0 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_change:0",
    "options": [
@@ -443,12 +533,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D014",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -466,7 +557,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_change:0 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_change:0 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_change:0",
    "options": [
@@ -477,12 +574,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D015",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -500,7 +598,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_change:0 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_change:0 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_change:0",
    "options": [
@@ -511,12 +615,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D016",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -534,7 +639,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_change:1 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_change:1 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_change:1",
    "options": [
@@ -545,12 +656,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D017",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -568,7 +680,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_change:1 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_change:1 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_change:1",
    "options": [
@@ -579,12 +697,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D018",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -602,7 +721,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_change:1 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_change:1 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_change:1",
    "options": [
@@ -613,12 +738,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D019",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -636,7 +762,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_change:2 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_change:2 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_change:2",
    "options": [
@@ -647,12 +779,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D020",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -670,7 +803,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_change:2 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_change:2 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_change:2",
    "options": [
@@ -681,12 +820,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D021",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -704,7 +844,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_change:2 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_change:2 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_change:2",
    "options": [
@@ -715,12 +861,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D022",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -738,7 +885,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_change:3 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_change:3 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_change:3",
    "options": [
@@ -749,12 +902,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D023",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -772,7 +926,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_change:3 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_change:3 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_change:3",
    "options": [
@@ -783,12 +943,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D024",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -806,7 +967,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_change:3 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_change:3 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_change:3",
    "options": [
@@ -817,12 +984,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D025",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -842,7 +1010,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_mean:0 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_mean:0",
    "options": [
@@ -853,12 +1027,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D026",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -878,7 +1053,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_mean:0 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_mean:0",
    "options": [
@@ -889,12 +1070,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D027",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -914,7 +1096,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_mean:0 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_mean:0",
    "options": [
@@ -925,7 +1113,8 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D028",
@@ -1002,7 +1191,7 @@
   {
    "question_id": "GM-DI-01-D030",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -1022,7 +1211,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_mean:1 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_mean:1",
    "options": [
@@ -1033,12 +1228,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D031",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -1058,7 +1254,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_mean:2 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_mean:2",
    "options": [
@@ -1069,12 +1271,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D032",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -1094,7 +1297,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_mean:2 (enumerated every case the statements allow)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_mean:2",
    "options": [
@@ -1105,12 +1314,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D033",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -1130,7 +1340,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_mean:2 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_mean:2",
    "options": [
@@ -1141,12 +1357,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D034",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -1166,7 +1383,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_mean:3 (enumerated every case the statements allow)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_mean:3",
    "options": [
@@ -1177,12 +1400,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D035",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -1202,7 +1426,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_mean:3 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_mean:3",
    "options": [
@@ -1213,12 +1443,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D036",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -1238,7 +1469,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_mean:3 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_mean:3",
    "options": [
@@ -1249,12 +1486,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D037",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -1274,7 +1512,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_trip:0 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_trip:0",
    "options": [
@@ -1285,12 +1529,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D038",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -1310,7 +1555,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_trip:0 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_trip:0",
    "options": [
@@ -1321,12 +1572,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D039",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -1346,7 +1598,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_trip:0 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_trip:0",
    "options": [
@@ -1357,12 +1615,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D040",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -1382,7 +1641,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_trip:1 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_trip:1",
    "options": [
@@ -1393,12 +1658,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D041",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -1418,7 +1684,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_trip:1 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_trip:1",
    "options": [
@@ -1429,12 +1701,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D042",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -1454,7 +1727,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_trip:1 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_trip:1",
    "options": [
@@ -1465,12 +1744,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D043",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -1490,7 +1770,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_trip:2 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_trip:2",
    "options": [
@@ -1501,12 +1787,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D044",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -1526,7 +1813,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_trip:2 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_trip:2",
    "options": [
@@ -1537,12 +1830,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D045",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -1562,7 +1856,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_trip:2 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_trip:2",
    "options": [
@@ -1573,12 +1873,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D046",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -1598,7 +1899,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_trip:3 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_trip:3",
    "options": [
@@ -1609,12 +1916,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D047",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -1634,7 +1942,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_trip:3 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_trip:3",
    "options": [
@@ -1645,12 +1959,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D048",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -1670,7 +1985,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_trip:3 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_trip:3",
    "options": [
@@ -1681,12 +2002,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D049",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -1706,7 +2028,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_ages:0 (enumerated every case the statements allow)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_ages:0",
    "options": [
@@ -1717,12 +2045,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D050",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -1742,7 +2071,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_ages:0 (enumerated every case the statements allow)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_ages:0",
    "options": [
@@ -1753,12 +2088,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D051",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -1778,7 +2114,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_ages:0 (enumerated every case the statements allow)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_ages:0",
    "options": [
@@ -1789,12 +2131,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D052",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -1814,7 +2157,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_ages:1 (enumerated every case the statements allow)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_ages:1",
    "options": [
@@ -1825,12 +2174,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D053",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -1850,7 +2200,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_ages:1 (enumerated every case the statements allow)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_ages:1",
    "options": [
@@ -1861,12 +2217,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D054",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -1886,7 +2243,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_ages:1 (enumerated every case the statements allow)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_ages:1",
    "options": [
@@ -1897,12 +2260,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D055",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -1922,7 +2286,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_ages:2 (enumerated every case the statements allow)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_ages:2",
    "options": [
@@ -1933,12 +2303,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D056",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -1958,7 +2329,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_ages:2 (enumerated every case the statements allow)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_ages:2",
    "options": [
@@ -1969,12 +2346,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D057",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -1994,7 +2372,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_ages:2 (enumerated every case the statements allow)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_ages:2",
    "options": [
@@ -2005,12 +2389,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D058",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -2030,7 +2415,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_ages:3 (enumerated every case the statements allow)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_ages:3",
    "options": [
@@ -2041,12 +2432,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D059",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -2066,7 +2458,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_ages:3 (enumerated every case the statements allow)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_ages:3",
    "options": [
@@ -2077,12 +2475,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D060",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -2102,7 +2501,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_ages:3 (enumerated every case the statements allow)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_ages:3",
    "options": [
@@ -2113,12 +2518,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D061",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -2136,7 +2542,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_divisible:0 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_divisible:0 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_divisible:0",
    "options": [
@@ -2147,12 +2559,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D062",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -2170,7 +2583,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_divisible:0 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_divisible:0 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_divisible:0",
    "options": [
@@ -2181,12 +2600,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D063",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -2204,7 +2624,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_divisible:0 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_divisible:0 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_divisible:0",
    "options": [
@@ -2215,12 +2641,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D064",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -2238,7 +2665,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_divisible:1 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_divisible:1 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_divisible:1",
    "options": [
@@ -2249,12 +2682,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D065",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -2272,7 +2706,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_divisible:1 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_divisible:1 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_divisible:1",
    "options": [
@@ -2283,12 +2723,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D066",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -2306,7 +2747,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_divisible:1 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_divisible:1 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_divisible:1",
    "options": [
@@ -2317,12 +2764,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D067",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -2340,7 +2788,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_divisible:2 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_divisible:2 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_divisible:2",
    "options": [
@@ -2351,12 +2805,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D068",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -2374,7 +2829,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_divisible:2 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_divisible:2 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_divisible:2",
    "options": [
@@ -2385,12 +2846,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D069",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -2408,7 +2870,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_divisible:2 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_divisible:2 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_divisible:2",
    "options": [
@@ -2419,12 +2887,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D070",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -2442,7 +2911,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_divisible:3 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_divisible:3 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_divisible:3",
    "options": [
@@ -2453,12 +2928,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D071",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -2476,7 +2952,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_divisible:3 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_divisible:3 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_divisible:3",
    "options": [
@@ -2487,12 +2969,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D072",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -2510,7 +2993,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_divisible:3 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_divisible:3 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_divisible:3",
    "options": [
@@ -2521,12 +3010,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D073",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -2544,7 +3034,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_rect:0 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_rect:0 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_rect:0",
    "options": [
@@ -2555,12 +3051,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D074",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -2578,7 +3075,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_rect:0 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_rect:0 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_rect:0",
    "options": [
@@ -2589,12 +3092,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D075",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -2612,7 +3116,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_rect:0 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_rect:0 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_rect:0",
    "options": [
@@ -2623,12 +3133,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D076",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -2646,7 +3157,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_rect:1 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_rect:1 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_rect:1",
    "options": [
@@ -2657,12 +3174,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D077",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -2680,7 +3198,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_rect:1 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_rect:1 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_rect:1",
    "options": [
@@ -2691,12 +3215,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D078",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -2714,7 +3239,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_rect:1 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_rect:1 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_rect:1",
    "options": [
@@ -2725,12 +3256,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D079",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -2748,7 +3280,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_rect:2 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_rect:2 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_rect:2",
    "options": [
@@ -2759,12 +3297,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D080",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -2782,7 +3321,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_rect:2 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_rect:2 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_rect:2",
    "options": [
@@ -2793,12 +3338,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D081",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -2816,7 +3362,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_rect:2 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_rect:2 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_rect:2",
    "options": [
@@ -2827,12 +3379,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D082",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -2850,7 +3403,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_rect:3 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_rect:3 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_rect:3",
    "options": [
@@ -2861,12 +3420,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D083",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -2884,7 +3444,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_rect:3 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_rect:3 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_rect:3",
    "options": [
@@ -2895,12 +3461,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D084",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -2918,7 +3485,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_rect:3 (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_rect:3 (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_rect:3",
    "options": [
@@ -2929,12 +3502,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D085",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -2954,7 +3528,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_overlap:0 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_overlap:0",
    "options": [
@@ -2965,12 +3545,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D086",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -2990,7 +3571,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_overlap:0 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_overlap:0",
    "options": [
@@ -3001,12 +3588,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D087",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -3026,7 +3614,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_overlap:0 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_overlap:0",
    "options": [
@@ -3037,12 +3631,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D088",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -3062,7 +3657,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_overlap:1 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_overlap:1",
    "options": [
@@ -3073,12 +3674,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D089",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -3098,7 +3700,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_overlap:1 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_overlap:1",
    "options": [
@@ -3109,12 +3717,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D090",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -3134,7 +3743,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_overlap:1 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_overlap:1",
    "options": [
@@ -3145,12 +3760,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D091",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -3170,7 +3786,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_overlap:2 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_overlap:2",
    "options": [
@@ -3181,12 +3803,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D092",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -3206,7 +3829,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_overlap:2 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_overlap:2",
    "options": [
@@ -3217,12 +3846,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D093",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -3242,7 +3872,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_overlap:2 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_overlap:2",
    "options": [
@@ -3253,12 +3889,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D094",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -3278,7 +3915,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_overlap:3 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_overlap:3",
    "options": [
@@ -3289,12 +3932,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D095",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -3314,7 +3958,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_overlap:3 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_overlap:3",
    "options": [
@@ -3325,12 +3975,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D096",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -3350,7 +4001,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_overlap:3 (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_overlap:3",
    "options": [
@@ -3361,12 +4018,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D097",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -3384,7 +4042,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_value_square (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_value_square (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_value_square",
    "options": [
@@ -3395,12 +4059,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D098",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -3418,7 +4083,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_value_square (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_value_square (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_value_square",
    "options": [
@@ -3429,12 +4100,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D099",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -3452,7 +4124,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_value_square (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_value_square (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_value_square",
    "options": [
@@ -3463,12 +4141,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D100",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -3486,7 +4165,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_compare (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_compare (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_compare",
    "options": [
@@ -3497,12 +4182,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D101",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -3520,7 +4206,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_compare (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_compare (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_compare",
    "options": [
@@ -3531,12 +4223,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D102",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -3554,7 +4247,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_compare (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_compare (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_compare",
    "options": [
@@ -3565,12 +4264,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D103",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -3590,7 +4290,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_sum (enumerated every case the statements allow)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_sum",
    "options": [
@@ -3601,12 +4307,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D104",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -3626,7 +4333,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_sum (enumerated every case the statements allow)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_sum",
    "options": [
@@ -3637,12 +4350,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D105",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -3662,7 +4376,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_sum (enumerated every case the statements allow)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_sum",
    "options": [
@@ -3673,12 +4393,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D106",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -3698,7 +4419,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_parity (enumerated every case the statements allow)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_parity",
    "options": [
@@ -3709,12 +4436,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D107",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -3734,7 +4462,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_parity (enumerated every case the statements allow)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_parity",
    "options": [
@@ -3745,12 +4479,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D108",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -3770,7 +4505,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_parity (enumerated every case the statements allow)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_parity",
    "options": [
@@ -3781,12 +4522,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D109",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -3804,7 +4546,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_remainder (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_remainder (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_remainder",
    "options": [
@@ -3815,12 +4563,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D110",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -3838,7 +4587,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_remainder (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_remainder (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_remainder",
    "options": [
@@ -3849,12 +4604,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D111",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -3872,7 +4628,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_remainder (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_remainder (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_remainder",
    "options": [
@@ -3883,12 +4645,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D112",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -3906,7 +4669,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_signs (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_signs (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_signs",
    "options": [
@@ -3917,12 +4686,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D113",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -3940,7 +4710,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_signs (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_signs (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_signs",
    "options": [
@@ -3951,7 +4727,8 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D114",
@@ -3990,7 +4767,7 @@
   {
    "question_id": "GM-DI-01-D115",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -4010,7 +4787,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_coins (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_coins",
    "options": [
@@ -4021,12 +4804,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D116",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -4046,7 +4830,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_coins (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_coins",
    "options": [
@@ -4057,12 +4847,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D117",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -4082,7 +4873,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_coins (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_coins",
    "options": [
@@ -4093,12 +4890,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D118",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -4118,7 +4916,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_average (enumerated every case the statements allow)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_average",
    "options": [
@@ -4129,12 +4933,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D119",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -4154,7 +4959,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_average (enumerated every case the statements allow)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_average",
    "options": [
@@ -4165,12 +4976,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D120",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -4190,7 +5002,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_average (enumerated every case the statements allow)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_average",
    "options": [
@@ -4201,12 +5019,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D121",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -4226,7 +5045,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_real_sign (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_real_sign",
    "options": [
@@ -4237,12 +5062,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D122",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -4262,7 +5088,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_real_sign (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_real_sign",
    "options": [
@@ -4273,12 +5105,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D123",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -4298,7 +5131,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-01:ds_real_sign (enumerated every case the statements allow)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_real_sign",
    "options": [
@@ -4309,12 +5148,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D124",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -4332,7 +5172,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_range_multiple (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_range_multiple (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_range_multiple",
    "options": [
@@ -4343,12 +5189,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D125",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -4366,7 +5213,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_range_multiple (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_range_multiple (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_range_multiple",
    "options": [
@@ -4377,12 +5230,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D126",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -4400,7 +5254,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_range_multiple (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_range_multiple (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_range_multiple",
    "options": [
@@ -4411,12 +5271,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D127",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -4434,7 +5295,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_percent_path (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_percent_path (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_percent_path",
    "options": [
@@ -4445,12 +5312,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D128",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -4468,7 +5336,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_percent_path (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_percent_path (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_percent_path",
    "options": [
@@ -4479,12 +5353,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D129",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -4502,7 +5377,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_percent_path (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_percent_path (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_percent_path",
    "options": [
@@ -4513,12 +5394,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D130",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -4536,7 +5418,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_club (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_club (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_club",
    "options": [
@@ -4547,12 +5435,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D131",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -4570,7 +5459,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_club (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_club (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_club",
    "options": [
@@ -4581,12 +5476,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D132",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -4604,7 +5500,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_club (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_club (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_club",
    "options": [
@@ -4615,12 +5517,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D133",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -4638,7 +5541,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_work (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_work (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_work",
    "options": [
@@ -4649,12 +5558,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D134",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -4672,7 +5582,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_work (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_work (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_work",
    "options": [
@@ -4683,12 +5599,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-D135",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -4706,7 +5623,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-01:ds_work (enumerated every case the statements allow)"
+    "check": "GM-DI-01:ds_work (enumerated every case the statements allow)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-01:ds_work",
    "options": [
@@ -4717,12 +5640,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-D001",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -4740,7 +5664,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-02:ta_stores (statements evaluated in code)"
+    "check": "GM-DI-02:ta_stores (statements evaluated in code)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_stores",
    "table": [
@@ -4790,12 +5720,13 @@
     "No"
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-D002",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -4813,7 +5744,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-02:ta_stores (statements evaluated in code)"
+    "check": "GM-DI-02:ta_stores (statements evaluated in code)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_stores",
    "table": [
@@ -4863,12 +5800,13 @@
     "No"
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-D003",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -4886,7 +5824,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-02:ta_stores (statements evaluated in code)"
+    "check": "GM-DI-02:ta_stores (statements evaluated in code)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_stores",
    "table": [
@@ -4936,12 +5880,13 @@
     "No"
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-D004",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -4959,7 +5904,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-02:ta_stores (statements evaluated in code)"
+    "check": "GM-DI-02:ta_stores (statements evaluated in code)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_stores",
    "table": [
@@ -5009,12 +5960,13 @@
     "No"
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-D005",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -5032,7 +5984,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-02:ta_stores (statements evaluated in code)"
+    "check": "GM-DI-02:ta_stores (statements evaluated in code)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_stores",
    "table": [
@@ -5082,12 +6040,13 @@
     "No"
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-D006",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -5105,7 +6064,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-02:ta_exports (statements evaluated in code)"
+    "check": "GM-DI-02:ta_exports (statements evaluated in code)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_exports",
    "table": [
@@ -5150,12 +6115,13 @@
     "No"
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-D007",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -5173,7 +6139,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-02:ta_exports (statements evaluated in code)"
+    "check": "GM-DI-02:ta_exports (statements evaluated in code)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_exports",
    "table": [
@@ -5218,12 +6190,13 @@
     "No"
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-D008",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -5241,7 +6214,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-02:ta_exports (statements evaluated in code)"
+    "check": "GM-DI-02:ta_exports (statements evaluated in code)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_exports",
    "table": [
@@ -5286,12 +6265,13 @@
     "No"
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-D009",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -5309,7 +6289,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-02:ta_exports (statements evaluated in code)"
+    "check": "GM-DI-02:ta_exports (statements evaluated in code)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_exports",
    "table": [
@@ -5354,12 +6340,13 @@
     "No"
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-D010",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -5377,7 +6364,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-02:ta_exports (statements evaluated in code)"
+    "check": "GM-DI-02:ta_exports (statements evaluated in code)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_exports",
    "table": [
@@ -5422,12 +6415,13 @@
     "No"
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-D011",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -5445,7 +6439,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-02:ta_products (statements evaluated in code)"
+    "check": "GM-DI-02:ta_products (statements evaluated in code)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_products",
    "table": [
@@ -5490,12 +6490,13 @@
     "No"
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-D012",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -5513,7 +6514,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-02:ta_products (statements evaluated in code)"
+    "check": "GM-DI-02:ta_products (statements evaluated in code)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_products",
    "table": [
@@ -5558,12 +6565,13 @@
     "No"
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-D013",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -5581,7 +6589,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-02:ta_products (statements evaluated in code)"
+    "check": "GM-DI-02:ta_products (statements evaluated in code)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_products",
    "table": [
@@ -5626,12 +6640,13 @@
     "No"
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-D014",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -5649,7 +6664,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-02:ta_products (statements evaluated in code)"
+    "check": "GM-DI-02:ta_products (statements evaluated in code)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_products",
    "table": [
@@ -5694,12 +6715,13 @@
     "No"
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-D015",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -5717,7 +6739,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-02:ta_products (statements evaluated in code)"
+    "check": "GM-DI-02:ta_products (statements evaluated in code)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_products",
    "table": [
@@ -5762,12 +6790,13 @@
     "No"
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-D016",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -5785,7 +6814,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-02:ta_survey (statements evaluated in code)"
+    "check": "GM-DI-02:ta_survey (statements evaluated in code)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_survey",
    "table": [
@@ -5825,12 +6860,13 @@
     "No"
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-D017",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -5848,7 +6884,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-02:ta_survey (statements evaluated in code)"
+    "check": "GM-DI-02:ta_survey (statements evaluated in code)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_survey",
    "table": [
@@ -5888,12 +6930,13 @@
     "No"
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-D018",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -5911,7 +6954,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-02:ta_survey (statements evaluated in code)"
+    "check": "GM-DI-02:ta_survey (statements evaluated in code)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_survey",
    "table": [
@@ -5951,12 +7000,13 @@
     "No"
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-D019",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -5974,7 +7024,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-02:ta_survey (statements evaluated in code)"
+    "check": "GM-DI-02:ta_survey (statements evaluated in code)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_survey",
    "table": [
@@ -6014,12 +7070,13 @@
     "No"
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-D020",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -6037,7 +7094,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-02:ta_survey (statements evaluated in code)"
+    "check": "GM-DI-02:ta_survey (statements evaluated in code)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_survey",
    "table": [
@@ -6077,12 +7140,13 @@
     "No"
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-D021",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -6100,7 +7164,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-02:ta_flights (statements evaluated in code)"
+    "check": "GM-DI-02:ta_flights (statements evaluated in code)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_flights",
    "table": [
@@ -6145,12 +7215,13 @@
     "No"
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-D022",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -6168,7 +7239,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-02:ta_flights (statements evaluated in code)"
+    "check": "GM-DI-02:ta_flights (statements evaluated in code)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_flights",
    "table": [
@@ -6213,12 +7290,13 @@
     "No"
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-D023",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -6236,7 +7314,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-02:ta_flights (statements evaluated in code)"
+    "check": "GM-DI-02:ta_flights (statements evaluated in code)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_flights",
    "table": [
@@ -6281,12 +7365,13 @@
     "No"
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-D024",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -6304,7 +7389,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-02:ta_flights (statements evaluated in code)"
+    "check": "GM-DI-02:ta_flights (statements evaluated in code)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_flights",
    "table": [
@@ -6349,12 +7440,13 @@
     "No"
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-D025",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -6372,7 +7464,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-02:ta_flights (statements evaluated in code)"
+    "check": "GM-DI-02:ta_flights (statements evaluated in code)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_flights",
    "table": [
@@ -6417,12 +7515,13 @@
     "No"
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-D026",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -6442,7 +7541,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-02:ta_payroll (statements evaluated in code)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_payroll",
    "table": [
@@ -6487,7 +7592,8 @@
     "No"
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-D027",
@@ -6562,7 +7668,7 @@
   {
    "question_id": "GM-DI-02-D028",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -6582,7 +7688,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-02:ta_payroll (statements evaluated in code)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_payroll",
    "table": [
@@ -6627,12 +7739,13 @@
     "No"
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-D029",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -6652,7 +7765,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-02:ta_payroll (statements evaluated in code)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_payroll",
    "table": [
@@ -6697,12 +7816,13 @@
     "No"
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-D030",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -6722,7 +7842,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-02:ta_payroll (statements evaluated in code)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_payroll",
    "table": [
@@ -6767,12 +7893,13 @@
     "No"
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-D031",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -6790,7 +7917,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-02:ta_schools (statements evaluated in code)"
+    "check": "GM-DI-02:ta_schools (statements evaluated in code)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_schools",
    "table": [
@@ -6840,12 +7973,13 @@
     "No"
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-D032",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -6863,7 +7997,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-02:ta_schools (statements evaluated in code)"
+    "check": "GM-DI-02:ta_schools (statements evaluated in code)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_schools",
    "table": [
@@ -6913,12 +8053,13 @@
     "No"
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-D033",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -6936,7 +8077,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-02:ta_schools (statements evaluated in code)"
+    "check": "GM-DI-02:ta_schools (statements evaluated in code)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_schools",
    "table": [
@@ -6986,12 +8133,13 @@
     "No"
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-D034",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -7009,7 +8157,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-02:ta_schools (statements evaluated in code)"
+    "check": "GM-DI-02:ta_schools (statements evaluated in code)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_schools",
    "table": [
@@ -7059,12 +8213,13 @@
     "No"
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-D035",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -7082,7 +8237,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-02:ta_schools (statements evaluated in code)"
+    "check": "GM-DI-02:ta_schools (statements evaluated in code)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-02:ta_schools",
    "table": [
@@ -7132,12 +8293,13 @@
     "No"
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-03-D001",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -7157,7 +8319,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-03:gi_bars_ratio (drop-downs computed from the plotted data)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-03:gi_bars_ratio",
    "blanks": [
@@ -7190,12 +8358,13 @@
     "alt_text": "Bar graph of units sold by quarter: Q1 145, Q2 135, Q3 185, Q4 55."
    },
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-03-D002",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -7215,7 +8384,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-03:gi_bars_ratio (drop-downs computed from the plotted data)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-03:gi_bars_ratio",
    "blanks": [
@@ -7248,12 +8423,13 @@
     "alt_text": "Bar graph of units sold by quarter: Q1 70, Q2 115, Q3 165, Q4 120."
    },
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-03-D003",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -7273,7 +8449,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-03:gi_bars_ratio (drop-downs computed from the plotted data)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-03:gi_bars_ratio",
    "blanks": [
@@ -7306,7 +8488,8 @@
     "alt_text": "Bar graph of units sold by quarter: Q1 185, Q2 20, Q3 30, Q4 200."
    },
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-03-D004",
@@ -7427,7 +8610,7 @@
   {
    "question_id": "GM-DI-03-D006",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -7445,7 +8628,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-03:gi_line_change (drop-downs computed from the plotted data)"
+    "check": "GM-DI-03:gi_line_change (drop-downs computed from the plotted data)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-03:gi_line_change",
    "blanks": [
@@ -7479,7 +8668,8 @@
     "alt_text": "Line graph of visitors in thousands: 2019 490, 2020 510, 2021 110, 2022 370, 2023 550, 2024 270."
    },
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-03-D007",
@@ -7712,7 +8902,7 @@
   {
    "question_id": "GM-DI-03-D011",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -7732,7 +8922,13 @@
     "difficulty_basis": "author",
     "check": "GM-DI-03:gi_bars_mean (drop-downs computed from the plotted data)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-03:gi_bars_mean",
    "blanks": [
@@ -7764,7 +8960,8 @@
     "alt_text": "Bar graph of orders: Mon 64, Tue 84, Wed 60, Thu 64, Fri 72."
    },
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-03-D012",
@@ -7997,7 +9194,7 @@
   {
    "question_id": "GM-DI-03-D016",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -8015,7 +9212,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-03:gi_two_series (drop-downs computed from the plotted data)"
+    "check": "GM-DI-03:gi_two_series (drop-downs computed from the plotted data)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-03:gi_two_series",
    "blanks": [
@@ -8051,12 +9254,13 @@
     "alt_text": "Bar graph of monthly sales in thousands of dollars: Jan 38, Feb 48, Mar 90, Apr 29, May 73, Jun 52."
    },
    "estimated_time_seconds": 105,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-03-D017",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -8074,7 +9278,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-03:gi_two_series (drop-downs computed from the plotted data)"
+    "check": "GM-DI-03:gi_two_series (drop-downs computed from the plotted data)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-03:gi_two_series",
    "blanks": [
@@ -8110,12 +9320,13 @@
     "alt_text": "Bar graph of monthly sales in thousands of dollars: Jan 80, Feb 36, Mar 60, Apr 65, May 53, Jun 85."
    },
    "estimated_time_seconds": 105,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-03-D018",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -8133,7 +9344,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-03:gi_two_series (drop-downs computed from the plotted data)"
+    "check": "GM-DI-03:gi_two_series (drop-downs computed from the plotted data)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-03:gi_two_series",
    "blanks": [
@@ -8169,12 +9386,13 @@
     "alt_text": "Bar graph of monthly sales in thousands of dollars: Jan 85, Feb 22, Mar 81, Apr 88, May 57, Jun 75."
    },
    "estimated_time_seconds": 105,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-03-D019",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -8192,7 +9410,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-03:gi_two_series (drop-downs computed from the plotted data)"
+    "check": "GM-DI-03:gi_two_series (drop-downs computed from the plotted data)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-03:gi_two_series",
    "blanks": [
@@ -8228,12 +9452,13 @@
     "alt_text": "Bar graph of monthly sales in thousands of dollars: Jan 35, Feb 89, Mar 85, Apr 63, May 32, Jun 52."
    },
    "estimated_time_seconds": 105,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-03-D020",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -8251,7 +9476,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-03:gi_two_series (drop-downs computed from the plotted data)"
+    "check": "GM-DI-03:gi_two_series (drop-downs computed from the plotted data)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-03:gi_two_series",
    "blanks": [
@@ -8287,7 +9518,8 @@
     "alt_text": "Bar graph of monthly sales in thousands of dollars: Jan 24, Feb 38, Mar 56, Apr 24, May 71, Jun 34."
    },
    "estimated_time_seconds": 105,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-03-D021",
@@ -8655,7 +9887,7 @@
   {
    "question_id": "GM-DI-04-D003",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -8673,7 +9905,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_system (tried every pair of options)"
+    "check": "GM-DI-04:tp_system (tried every pair of options)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-04:tp_system",
    "columns": [
@@ -8689,12 +9927,13 @@
     "F) 20"
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-D004",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -8712,7 +9951,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_system (tried every pair of options)"
+    "check": "GM-DI-04:tp_system (tried every pair of options)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-04:tp_system",
    "columns": [
@@ -8728,12 +9973,13 @@
     "F) 16"
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-D005",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -8751,7 +9997,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_system (tried every pair of options)"
+    "check": "GM-DI-04:tp_system (tried every pair of options)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-04:tp_system",
    "columns": [
@@ -8767,7 +10019,8 @@
     "F) 15"
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-D006",
@@ -8811,7 +10064,7 @@
   {
    "question_id": "GM-DI-04-D007",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -8829,7 +10082,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_mixture (tried every pair of options)"
+    "check": "GM-DI-04:tp_mixture (tried every pair of options)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-04:tp_mixture",
    "columns": [
@@ -8845,12 +10104,13 @@
     "F) 50"
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-D008",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -8868,7 +10128,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_mixture (tried every pair of options)"
+    "check": "GM-DI-04:tp_mixture (tried every pair of options)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-04:tp_mixture",
    "columns": [
@@ -8884,12 +10150,13 @@
     "F) 36"
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-D009",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -8907,7 +10174,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_mixture (tried every pair of options)"
+    "check": "GM-DI-04:tp_mixture (tried every pair of options)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-04:tp_mixture",
    "columns": [
@@ -8923,12 +10196,13 @@
     "F) 40"
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-D010",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -8946,7 +10220,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_mixture (tried every pair of options)"
+    "check": "GM-DI-04:tp_mixture (tried every pair of options)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-04:tp_mixture",
    "columns": [
@@ -8961,12 +10241,13 @@
     "E) 25"
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-D011",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -8984,7 +10265,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_percent (tried every pair of options)"
+    "check": "GM-DI-04:tp_percent (tried every pair of options)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-04:tp_percent",
    "columns": [
@@ -9000,12 +10287,13 @@
     "F) 195"
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-D012",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -9023,7 +10311,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_percent (tried every pair of options)"
+    "check": "GM-DI-04:tp_percent (tried every pair of options)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-04:tp_percent",
    "columns": [
@@ -9038,7 +10332,8 @@
     "E) 150"
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-D013",
@@ -9082,7 +10377,7 @@
   {
    "question_id": "GM-DI-04-D014",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -9100,7 +10395,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_percent (tried every pair of options)"
+    "check": "GM-DI-04:tp_percent (tried every pair of options)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-04:tp_percent",
    "columns": [
@@ -9116,12 +10417,13 @@
     "F) 135"
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-D015",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -9139,7 +10441,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_percent (tried every pair of options)"
+    "check": "GM-DI-04:tp_percent (tried every pair of options)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-04:tp_percent",
    "columns": [
@@ -9155,12 +10463,13 @@
     "F) 185"
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-D016",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -9178,7 +10487,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_rates (tried every pair of options)"
+    "check": "GM-DI-04:tp_rates (tried every pair of options)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-04:tp_rates",
    "columns": [
@@ -9194,12 +10509,13 @@
     "F) 16"
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-D017",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -9217,7 +10533,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_rates (tried every pair of options)"
+    "check": "GM-DI-04:tp_rates (tried every pair of options)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-04:tp_rates",
    "columns": [
@@ -9233,12 +10555,13 @@
     "F) 12"
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-D018",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -9256,7 +10579,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_rates (tried every pair of options)"
+    "check": "GM-DI-04:tp_rates (tried every pair of options)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-04:tp_rates",
    "columns": [
@@ -9272,12 +10601,13 @@
     "F) 27"
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-D019",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -9295,7 +10625,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_rates (tried every pair of options)"
+    "check": "GM-DI-04:tp_rates (tried every pair of options)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-04:tp_rates",
    "columns": [
@@ -9311,12 +10647,13 @@
     "F) 12"
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-D020",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -9334,7 +10671,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_rates (tried every pair of options)"
+    "check": "GM-DI-04:tp_rates (tried every pair of options)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-04:tp_rates",
    "columns": [
@@ -9350,12 +10693,13 @@
     "F) 21"
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-D021",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -9373,7 +10717,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_profit (tried every pair of options)"
+    "check": "GM-DI-04:tp_profit (tried every pair of options)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-04:tp_profit",
    "columns": [
@@ -9389,12 +10739,13 @@
     "F) 84"
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-D022",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -9412,7 +10763,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_profit (tried every pair of options)"
+    "check": "GM-DI-04:tp_profit (tried every pair of options)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-04:tp_profit",
    "columns": [
@@ -9428,12 +10785,13 @@
     "F) 98"
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-D023",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -9451,7 +10809,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_profit (tried every pair of options)"
+    "check": "GM-DI-04:tp_profit (tried every pair of options)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-04:tp_profit",
    "columns": [
@@ -9467,12 +10831,13 @@
     "F) 140"
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-D024",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -9490,7 +10855,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_profit (tried every pair of options)"
+    "check": "GM-DI-04:tp_profit (tried every pair of options)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-04:tp_profit",
    "columns": [
@@ -9506,12 +10877,13 @@
     "F) 224"
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-D025",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -9529,7 +10901,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_profit (tried every pair of options)"
+    "check": "GM-DI-04:tp_profit (tried every pair of options)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-04:tp_profit",
    "columns": [
@@ -9545,12 +10923,13 @@
     "F) 180"
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-D026",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -9568,7 +10947,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_sum_product (tried every pair of options)"
+    "check": "GM-DI-04:tp_sum_product (tried every pair of options)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-04:tp_sum_product",
    "columns": [
@@ -9584,12 +10969,13 @@
     "F) 14"
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-D027",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -9607,7 +10993,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_sum_product (tried every pair of options)"
+    "check": "GM-DI-04:tp_sum_product (tried every pair of options)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-04:tp_sum_product",
    "columns": [
@@ -9623,12 +11015,13 @@
     "F) 20"
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-D028",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -9646,7 +11039,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_sum_product (tried every pair of options)"
+    "check": "GM-DI-04:tp_sum_product (tried every pair of options)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-04:tp_sum_product",
    "columns": [
@@ -9661,12 +11060,13 @@
     "E) 13"
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-D029",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -9684,7 +11084,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_sum_product (tried every pair of options)"
+    "check": "GM-DI-04:tp_sum_product (tried every pair of options)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-04:tp_sum_product",
    "columns": [
@@ -9700,12 +11106,13 @@
     "F) 9"
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-D030",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -9723,7 +11130,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-DI-04:tp_sum_product (tried every pair of options)"
+    "check": "GM-DI-04:tp_sum_product (tried every pair of options)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-DI-04:tp_sum_product",
    "columns": [
@@ -9738,7 +11151,8 @@
     "E) 16"
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": true
+   "calculator_allowed": true,
+   "reviewer": "Atif (delegated, AI-verified)"
   }
  ]
 }

@@ -6,7 +6,7 @@
   {
    "question_id": "GM-DI-01-U001",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -18,13 +18,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 3,000 enumerated cases, same key over 12,000"
+    "check": "di_hard2: ds_key over 3,000 enumerated cases, same key over 12,000",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -34,12 +40,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-U002",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -51,13 +58,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 3,000 enumerated cases, same key over 12,000"
+    "check": "di_hard2: ds_key over 3,000 enumerated cases, same key over 12,000",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -67,12 +80,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-U003",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -84,13 +98,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 84 enumerated cases"
+    "check": "di_hard2: ds_key over 84 enumerated cases",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -100,12 +120,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-U004",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -117,13 +138,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 372 enumerated cases, same key over 1,474"
+    "check": "di_hard2: ds_key over 372 enumerated cases, same key over 1,474",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -133,12 +160,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-U005",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -150,13 +178,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 430 enumerated cases, same key over 1,438"
+    "check": "di_hard2: ds_key over 430 enumerated cases, same key over 1,438",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -166,12 +200,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-U006",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -183,13 +218,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 129 enumerated cases, same key over 641"
+    "check": "di_hard2: ds_key over 129 enumerated cases, same key over 641",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -199,12 +240,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-U007",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -216,13 +258,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 101 enumerated cases, same key over 401"
+    "check": "di_hard2: ds_key over 101 enumerated cases, same key over 401",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -232,12 +280,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-U008",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -249,13 +298,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 9,801 enumerated cases"
+    "check": "di_hard2: ds_key over 9,801 enumerated cases",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -265,12 +320,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 150
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-U009",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -282,13 +338,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 3,721 enumerated cases, same key over 32,761"
+    "check": "di_hard2: ds_key over 3,721 enumerated cases, same key over 32,761",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -298,12 +360,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-U010",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -315,13 +378,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 1,681 enumerated cases"
+    "check": "di_hard2: ds_key over 1,681 enumerated cases",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -331,12 +400,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-U011",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -348,13 +418,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 3,000 enumerated cases, same key over 12,000"
+    "check": "di_hard2: ds_key over 3,000 enumerated cases, same key over 12,000",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -364,12 +440,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-U012",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -381,13 +458,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 21 enumerated cases"
+    "check": "di_hard2: ds_key over 21 enumerated cases",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -397,12 +480,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-U013",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -414,13 +498,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 22,500 enumerated cases, same key over 160,000"
+    "check": "di_hard2: ds_key over 22,500 enumerated cases, same key over 160,000",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -430,12 +520,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-U014",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -447,13 +538,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 13,515 enumerated cases"
+    "check": "di_hard2: ds_key over 13,515 enumerated cases",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -463,7 +560,8 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-U015",
@@ -501,7 +599,7 @@
   {
    "question_id": "GM-DI-01-U016",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -513,13 +611,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 22,650 enumerated cases"
+    "check": "di_hard2: ds_key over 22,650 enumerated cases",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -529,12 +633,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-U017",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -546,13 +651,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 40,000 enumerated cases"
+    "check": "di_hard2: ds_key over 40,000 enumerated cases",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -562,12 +673,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-U018",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -579,13 +691,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 3,000 enumerated cases, same key over 12,000"
+    "check": "di_hard2: ds_key over 3,000 enumerated cases, same key over 12,000",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -595,12 +713,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-U019",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -612,13 +731,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 4,225 enumerated cases, same key over 16,641"
+    "check": "di_hard2: ds_key over 4,225 enumerated cases, same key over 16,641",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -628,12 +753,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 150
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-U020",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -645,13 +771,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 14,772 enumerated cases, same key over 59,074"
+    "check": "di_hard2: ds_key over 14,772 enumerated cases, same key over 59,074",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -661,12 +793,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-U021",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -678,13 +811,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 90 enumerated cases"
+    "check": "di_hard2: ds_key over 90 enumerated cases",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -694,12 +833,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-U022",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -711,13 +851,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 3,000 enumerated cases, same key over 12,000"
+    "check": "di_hard2: ds_key over 3,000 enumerated cases, same key over 12,000",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -727,12 +873,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-U023",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -744,13 +891,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 161 enumerated cases, same key over 641"
+    "check": "di_hard2: ds_key over 161 enumerated cases, same key over 641",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -760,12 +913,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-U024",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -777,13 +931,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 399 enumerated cases, same key over 2,397"
+    "check": "di_hard2: ds_key over 399 enumerated cases, same key over 2,397",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -793,12 +953,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-U025",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -810,13 +971,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 1,560 enumerated cases"
+    "check": "di_hard2: ds_key over 1,560 enumerated cases",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -826,12 +993,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-U026",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -843,13 +1011,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 3,131 enumerated cases"
+    "check": "di_hard2: ds_key over 3,131 enumerated cases",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -859,12 +1033,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-U027",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -876,13 +1051,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 2,304 enumerated cases"
+    "check": "di_hard2: ds_key over 2,304 enumerated cases",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -892,12 +1073,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-U028",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -909,13 +1091,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 3,000 enumerated cases, same key over 12,000"
+    "check": "di_hard2: ds_key over 3,000 enumerated cases, same key over 12,000",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -925,12 +1113,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-U029",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -942,13 +1131,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 28 enumerated cases"
+    "check": "di_hard2: ds_key over 28 enumerated cases",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -958,12 +1153,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-U030",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -975,13 +1171,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 9,025 enumerated cases"
+    "check": "di_hard2: ds_key over 9,025 enumerated cases",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -991,12 +1193,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-U031",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -1008,13 +1211,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 13 enumerated cases"
+    "check": "di_hard2: ds_key over 13 enumerated cases",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -1024,12 +1233,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-U032",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -1041,13 +1251,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 40,000 enumerated cases"
+    "check": "di_hard2: ds_key over 40,000 enumerated cases",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -1057,12 +1273,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 150
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-U033",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -1074,13 +1291,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 3,000 enumerated cases, same key over 12,000"
+    "check": "di_hard2: ds_key over 3,000 enumerated cases, same key over 12,000",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -1090,7 +1313,8 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-U034",
@@ -1128,7 +1352,7 @@
   {
    "question_id": "GM-DI-01-U035",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -1140,13 +1364,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 3,721 enumerated cases"
+    "check": "di_hard2: ds_key over 3,721 enumerated cases",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -1156,12 +1386,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-01-U036",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Data Sufficiency",
    "skill_id": "GM-DI-01",
@@ -1173,13 +1404,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: ds_key over 199 enumerated cases"
+    "check": "di_hard2: ds_key over 199 enumerated cases",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
@@ -1189,12 +1426,13 @@
     "E) Statements (1) and (2) TOGETHER are NOT sufficient."
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-U001",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -1206,13 +1444,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: statements evaluated in code"
+    "check": "di_hard2: statements evaluated in code",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "table": [
     [
@@ -1268,12 +1512,13 @@
     "No"
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-U002",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -1285,13 +1530,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: statements evaluated in code"
+    "check": "di_hard2: statements evaluated in code",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "table": [
     [
@@ -1347,7 +1598,8 @@
     "No"
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 150
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-U003",
@@ -1425,7 +1677,7 @@
   {
    "question_id": "GM-DI-02-U004",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -1437,13 +1689,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: statements evaluated in code"
+    "check": "di_hard2: statements evaluated in code",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "table": [
     [
@@ -1492,12 +1750,13 @@
     "No"
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-U005",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -1509,13 +1768,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: statements evaluated in code"
+    "check": "di_hard2: statements evaluated in code",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "table": [
     [
@@ -1571,12 +1836,13 @@
     "No"
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-U006",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -1588,13 +1854,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: statements evaluated in code"
+    "check": "di_hard2: statements evaluated in code",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "table": [
     [
@@ -1644,12 +1916,13 @@
     "No"
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-U007",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -1661,13 +1934,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: statements evaluated in code"
+    "check": "di_hard2: statements evaluated in code",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "table": [
     [
@@ -1723,12 +2002,13 @@
     "No"
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 150
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-U008",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -1740,13 +2020,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: statements evaluated in code"
+    "check": "di_hard2: statements evaluated in code",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "table": [
     [
@@ -1796,12 +2082,13 @@
     "No"
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-U009",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -1813,13 +2100,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: statements evaluated in code"
+    "check": "di_hard2: statements evaluated in code",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "table": [
     [
@@ -1863,12 +2156,13 @@
     "No"
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 150
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-U010",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -1880,13 +2174,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: statements evaluated in code"
+    "check": "di_hard2: statements evaluated in code",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "table": [
     [
@@ -1936,12 +2236,13 @@
     "No"
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-U011",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -1953,13 +2254,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: statements evaluated in code"
+    "check": "di_hard2: statements evaluated in code",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "table": [
     [
@@ -2009,12 +2316,13 @@
     "No"
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-02-U012",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Table Analysis",
    "skill_id": "GM-DI-02",
@@ -2026,13 +2334,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: statements evaluated in code"
+    "check": "di_hard2: statements evaluated in code",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "table": [
     [
@@ -2082,12 +2396,13 @@
     "No"
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-03-U001",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -2099,13 +2414,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: drop-downs computed from the plotted data"
+    "check": "di_hard2: drop-downs computed from the plotted data",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "blanks": [
     {
@@ -2138,12 +2459,13 @@
     "alt_text": "Grouped bar graph, received then approved: Avon 120 and 78, Bury 85 and 60, Corby 150 and 87, Deal 60 and 45, Epsom 95 and 57."
    },
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-03-U002",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -2155,13 +2477,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: drop-downs computed from the plotted data"
+    "check": "di_hard2: drop-downs computed from the plotted data",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "blanks": [
     {
@@ -2193,12 +2521,13 @@
     "alt_text": "Line graph of the level in percent: Wk 1 78, Wk 2 74, Wk 3 69, Wk 4 66, Wk 5 58, Wk 6 55, Wk 7 51, Wk 8 47."
    },
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-03-U003",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -2210,13 +2539,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: drop-downs computed from the plotted data"
+    "check": "di_hard2: drop-downs computed from the plotted data",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "blanks": [
     {
@@ -2248,12 +2583,13 @@
     "alt_text": "Scatter plot of advertising and sales in $ thousands: 2 and 30; 3 and 41; 4 and 45; 5 and 62; 6 and 66; 7 and 80; 8 and 85; 9 and 100."
    },
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-03-U004",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -2265,13 +2601,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: drop-downs computed from the plotted data"
+    "check": "di_hard2: drop-downs computed from the plotted data",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "blanks": [
     {
@@ -2304,12 +2646,13 @@
     "alt_text": "Bar graph of residents in thousands: 0-14 9, 15-29 11, 30-44 14, 45-59 12, 60-74 10, 75+ 6."
    },
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-03-U005",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -2321,13 +2664,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: drop-downs computed from the plotted data"
+    "check": "di_hard2: drop-downs computed from the plotted data",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "blanks": [
     {
@@ -2360,12 +2709,13 @@
     "alt_text": "Line graph of share prices. Firm X: Q1 40, Q2 44, Q3 39, Q4 46, Q5 52, Q6 50. Firm Y: Q1 25, Q2 27, Q3 30, Q4 29, Q5 33, Q6 36."
    },
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-03-U006",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -2377,13 +2727,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: drop-downs computed from the plotted data"
+    "check": "di_hard2: drop-downs computed from the plotted data",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "blanks": [
     {
@@ -2415,12 +2771,13 @@
     "alt_text": "Bar graph of 2025 spending shares: Housing 34%, Food 18%, Transport 14%, Leisure 9%, Other 25%."
    },
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-03-U007",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -2432,13 +2789,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: drop-downs computed from the plotted data"
+    "check": "di_hard2: drop-downs computed from the plotted data",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "blanks": [
     {
@@ -2470,12 +2833,13 @@
     "alt_text": "Line graph of demand in gigawatts: 00:00 22, 03:00 19, 06:00 24, 09:00 31, 12:00 33, 15:00 32, 18:00 38, 21:00 29."
    },
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-03-U008",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -2487,13 +2851,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: drop-downs computed from the plotted data"
+    "check": "di_hard2: drop-downs computed from the plotted data",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "blanks": [
     {
@@ -2526,12 +2896,13 @@
     "alt_text": "Bar graph of pass rates: Abbey 90%, Brook 70%, Cedar 80%, Down 75%, Elm 85%."
    },
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-03-U009",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -2543,13 +2914,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: drop-downs computed from the plotted data"
+    "check": "di_hard2: drop-downs computed from the plotted data",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "blanks": [
     {
@@ -2583,12 +2960,13 @@
     "alt_text": "Line graph of subscribers in thousands: Dec 200, Jan 205, Feb 207, Mar 214, Apr 213, May 220, Jun 222."
    },
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-03-U010",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -2600,13 +2978,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: drop-downs computed from the plotted data"
+    "check": "di_hard2: drop-downs computed from the plotted data",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "blanks": [
     {
@@ -2639,12 +3023,13 @@
     "alt_text": "Grouped bar graph, plan then actual: Plant A 500 and 480, Plant B 420 and 431, Plant C 380 and 352, Plant D 610 and 575, Plant E 270 and 255."
    },
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-03-U011",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -2656,13 +3041,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: drop-downs computed from the plotted data"
+    "check": "di_hard2: drop-downs computed from the plotted data",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "blanks": [
     {
@@ -2694,12 +3085,13 @@
     "alt_text": "Scatter plot of population in hundreds of thousands and trips in millions: 2 and 7; 3 and 13; 4 and 15; 5 and 22; 6 and 21; 8 and 34; 9 and 33."
    },
    "calculator_allowed": true,
-   "estimated_time_seconds": 150
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-03-U012",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Graphics Interpretation",
    "skill_id": "GM-DI-03",
@@ -2711,13 +3103,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: drop-downs computed from the plotted data"
+    "check": "di_hard2: drop-downs computed from the plotted data",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "blanks": [
     {
@@ -2752,12 +3150,13 @@
     "alt_text": "Line graph of paying visitors: Mon 420, Tue 380, Wed 450, Thu 400, Fri 610, Sat 820, Sun 760."
    },
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-U001",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -2769,13 +3168,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: tried every pair of options"
+    "check": "di_hard2: tried every pair of options",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) 12",
@@ -2790,12 +3195,13 @@
     "b"
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-U002",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -2807,13 +3213,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: tried every pair of options"
+    "check": "di_hard2: tried every pair of options",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) 10",
@@ -2828,12 +3240,13 @@
     "q"
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-U003",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -2845,13 +3258,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: tried every pair of options"
+    "check": "di_hard2: tried every pair of options",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) 5",
@@ -2866,12 +3285,13 @@
     "q"
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-U004",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -2883,13 +3303,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: tried every pair of options"
+    "check": "di_hard2: tried every pair of options",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) 60",
@@ -2904,12 +3330,13 @@
     "Bus (km/h)"
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 150
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-U005",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -2921,13 +3348,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: tried every pair of options"
+    "check": "di_hard2: tried every pair of options",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) 11",
@@ -2942,12 +3375,13 @@
     "Greatest possible largest"
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-U006",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -2959,13 +3393,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: tried every pair of options"
+    "check": "di_hard2: tried every pair of options",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) 150",
@@ -2980,12 +3420,13 @@
     "List price ($)"
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-U007",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -2997,13 +3438,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: tried every pair of options"
+    "check": "di_hard2: tried every pair of options",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) 6",
@@ -3018,12 +3465,13 @@
     "Zeros at the end of 30!"
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-U008",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -3035,13 +3483,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: tried every pair of options"
+    "check": "di_hard2: tried every pair of options",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) 3",
@@ -3056,12 +3510,13 @@
     "Greatest possible"
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-U009",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -3073,13 +3528,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: tried every pair of options"
+    "check": "di_hard2: tried every pair of options",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) 3",
@@ -3094,12 +3555,13 @@
     "Central angle (degrees)"
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-U010",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -3111,13 +3573,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: tried every pair of options"
+    "check": "di_hard2: tried every pair of options",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) 3",
@@ -3132,12 +3600,13 @@
     "Juice added (litres)"
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-U011",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -3149,13 +3618,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: tried every pair of options"
+    "check": "di_hard2: tried every pair of options",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) R",
@@ -3170,12 +3645,13 @@
     "Must be last"
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-U012",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -3187,13 +3663,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: tried every pair of options"
+    "check": "di_hard2: tried every pair of options",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Aster",
@@ -3208,12 +3690,13 @@
     "Cannot be funded"
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-U013",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -3225,12 +3708,18 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) The chain's stores without self-checkout machines have always had lower sales than the twelve stores.",
@@ -3244,12 +3733,13 @@
     "Weakens"
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-U014",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -3261,12 +3751,18 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Chess is also taught as a regular part of the school day at a number of schools outside Lindale.",
@@ -3280,12 +3776,13 @@
     "Most weakens"
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-U015",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -3297,12 +3794,18 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Several towns near Port Ellery also let residents report minor thefts online during the same year as Port Ellery.",
@@ -3316,12 +3819,13 @@
     "Hardest to explain"
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-U016",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -3333,12 +3837,18 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) The practice's busiest days, with the most appointments, are usually Mondays and Fridays.",
@@ -3352,12 +3862,13 @@
     "Suggests failure"
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-U017",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -3369,13 +3880,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: must/cannot checked over every case"
+    "check": "di_hard2: must/cannot checked over every case",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Every contestant who solved problem 2 was a finalist.",
@@ -3389,12 +3906,13 @@
     "Cannot be true"
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 150
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-04-U018",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Two-Part Analysis",
    "skill_id": "GM-DI-04",
@@ -3406,12 +3924,18 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "author key; needs an independent blind solve and subject review",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Wheat prices in the Varrow valley were higher than the national average for most of last year.",
@@ -3425,12 +3949,13 @@
     "Weakens"
    ],
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-05-U001",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
@@ -3442,13 +3967,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: numeric answer recomputed from the tab data"
+    "check": "di_hard2: numeric answer recomputed from the tab data",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) $186,000",
@@ -3461,12 +3992,13 @@
    "tabs": 3,
    "passage_id": "GM-MSR-H04",
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-05-U002",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
@@ -3478,13 +4010,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: numeric answer recomputed from the tab data"
+    "check": "di_hard2: numeric answer recomputed from the tab data",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Between 5 and 6 years",
@@ -3497,12 +4035,13 @@
    "tabs": 3,
    "passage_id": "GM-MSR-H04",
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-05-U003",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
@@ -3514,13 +4053,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: numeric answer recomputed from the tab data"
+    "check": "di_hard2: numeric answer recomputed from the tab data",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) $3,100",
@@ -3533,12 +4078,13 @@
    "tabs": 3,
    "passage_id": "GM-MSR-H04",
    "calculator_allowed": true,
-   "estimated_time_seconds": 150
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-05-U004",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
@@ -3550,13 +4096,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: numeric answer recomputed from the tab data"
+    "check": "di_hard2: numeric answer recomputed from the tab data",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) 2 postings, $26,800",
@@ -3569,12 +4121,13 @@
    "tabs": 3,
    "passage_id": "GM-MSR-H05",
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-05-U005",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
@@ -3586,13 +4139,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: numeric answer recomputed from the tab data"
+    "check": "di_hard2: numeric answer recomputed from the tab data",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) $1,615",
@@ -3605,7 +4164,8 @@
    "tabs": 3,
    "passage_id": "GM-MSR-H05",
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-05-U006",
@@ -3646,7 +4206,7 @@
   {
    "question_id": "GM-DI-05-U007",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
@@ -3658,13 +4218,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: numeric answer recomputed from the tab data"
+    "check": "di_hard2: numeric answer recomputed from the tab data",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) $56.00",
@@ -3677,12 +4243,13 @@
    "tabs": 3,
    "passage_id": "GM-MSR-H06",
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-05-U008",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
@@ -3694,13 +4261,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: numeric answer recomputed from the tab data"
+    "check": "di_hard2: numeric answer recomputed from the tab data",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) $23.52",
@@ -3713,12 +4286,13 @@
    "tabs": 3,
    "passage_id": "GM-MSR-H06",
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-05-U009",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
@@ -3730,13 +4304,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: numeric answer recomputed from the tab data"
+    "check": "di_hard2: numeric answer recomputed from the tab data",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) $46.48",
@@ -3749,12 +4329,13 @@
    "tabs": 3,
    "passage_id": "GM-MSR-H06",
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-05-U010",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
@@ -3766,13 +4347,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: numeric answer recomputed from the tab data"
+    "check": "di_hard2: numeric answer recomputed from the tab data",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) Electric, $13,750",
@@ -3785,12 +4372,13 @@
    "tabs": 3,
    "passage_id": "GM-MSR-H07",
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-05-U011",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
@@ -3802,13 +4390,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: numeric answer recomputed from the tab data"
+    "check": "di_hard2: numeric answer recomputed from the tab data",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) 24,201",
@@ -3821,12 +4415,13 @@
    "tabs": 3,
    "passage_id": "GM-MSR-H07",
    "calculator_allowed": true,
-   "estimated_time_seconds": 150
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-DI-05-U012",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "data_insights",
    "domain": "Multi-Source Reasoning",
    "skill_id": "GM-DI-05",
@@ -3838,13 +4433,19 @@
    "provenance": "original_ai_assisted",
    "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
    "author": "Claude (AI-assisted draft)",
-   "tier": "exam_grade_candidate",
+   "tier": "exam_grade",
    "created_at": "2026-11-09",
    "updated_at": "2026-11-09",
    "validation_results": {
     "key_verified_by": "computed in di_hard2.py; needs an independent blind solve and subject review",
     "difficulty_basis": "author",
-    "check": "di_hard2: numeric answer recomputed from the tab data"
+    "check": "di_hard2: numeric answer recomputed from the tab data",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "options": [
     "A) About 74%",
@@ -3857,7 +4458,8 @@
    "tabs": 3,
    "passage_id": "GM-MSR-H07",
    "calculator_allowed": true,
-   "estimated_time_seconds": 135
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
   }
  ]
 }

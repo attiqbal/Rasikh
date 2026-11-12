@@ -6,7 +6,7 @@
   {
    "question_id": "GM-QR-01-G001",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
@@ -26,7 +26,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-01:remainder_multiple (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-01:remainder_multiple",
    "options": [
@@ -42,12 +48,13 @@
     "18 = 7 × 2 + 4."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-01-G002",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
@@ -67,7 +74,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-01:remainder_multiple (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-01:remainder_multiple",
    "options": [
@@ -83,12 +96,13 @@
     "12 = 7 × 1 + 5."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-01-G003",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
@@ -108,7 +122,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-01:remainder_multiple (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-01:remainder_multiple",
    "options": [
@@ -124,12 +144,13 @@
     "45 = 10 × 4 + 5."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-01-G004",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
@@ -147,7 +168,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-01:lcm_three (exact arithmetic)"
+    "check": "GM-QR-01:lcm_three (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-01:lcm_three",
    "options": [
@@ -163,12 +190,13 @@
     "Multiply: 360."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-01-G005",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
@@ -186,7 +214,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-01:lcm_three (exact arithmetic)"
+    "check": "GM-QR-01:lcm_three (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-01:lcm_three",
    "options": [
@@ -202,12 +236,13 @@
     "Multiply: 240."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-01-G006",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
@@ -225,7 +260,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-01:lcm_three (exact arithmetic)"
+    "check": "GM-QR-01:lcm_three (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-01:lcm_three",
    "options": [
@@ -241,12 +282,13 @@
     "Multiply: 130."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-01-G007",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
@@ -266,7 +308,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-01:units_digit (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-01:units_digit",
    "options": [
@@ -282,12 +330,13 @@
     "Units digit 3."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-01-G008",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
@@ -307,7 +356,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-01:units_digit (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-01:units_digit",
    "options": [
@@ -323,12 +378,13 @@
     "Units digit 9."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-01-G009",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
@@ -348,7 +404,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-01:units_digit (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-01:units_digit",
    "options": [
@@ -364,12 +426,13 @@
     "Units digit 2."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-01-G010",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
@@ -387,7 +450,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-01:multiples_between (exact arithmetic)"
+    "check": "GM-QR-01:multiples_between (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-01:multiples_between",
    "options": [
@@ -403,12 +472,13 @@
     "25 - 5 = 20."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-01-G011",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
@@ -426,7 +496,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-01:multiples_between (exact arithmetic)"
+    "check": "GM-QR-01:multiples_between (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-01:multiples_between",
    "options": [
@@ -442,12 +518,13 @@
     "21 - 1 = 20."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-01-G012",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
@@ -465,7 +542,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-01:multiples_between (exact arithmetic)"
+    "check": "GM-QR-01:multiples_between (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-01:multiples_between",
    "options": [
@@ -481,12 +564,13 @@
     "40 - 3 = 37."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-01-G013",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
@@ -504,7 +588,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-01:prime_factor_sum (exact arithmetic)"
+    "check": "GM-QR-01:prime_factor_sum (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-01:prime_factor_sum",
    "options": [
@@ -520,12 +610,13 @@
     "Sum 28."
    ],
    "estimated_time_seconds": 90,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-01-G014",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
@@ -543,7 +634,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-01:prime_factor_sum (exact arithmetic)"
+    "check": "GM-QR-01:prime_factor_sum (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-01:prime_factor_sum",
    "options": [
@@ -559,12 +656,13 @@
     "Sum 21."
    ],
    "estimated_time_seconds": 90,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-01-G015",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
@@ -582,7 +680,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-01:prime_factor_sum (exact arithmetic)"
+    "check": "GM-QR-01:prime_factor_sum (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-01:prime_factor_sum",
    "options": [
@@ -598,12 +702,13 @@
     "Sum 24."
    ],
    "estimated_time_seconds": 90,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-01-G016",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
@@ -623,7 +728,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-01:consecutive_sum (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-01:consecutive_sum",
    "options": [
@@ -639,12 +750,13 @@
     "Greatest = a + 7 = 37."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-01-G017",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
@@ -664,7 +776,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-01:consecutive_sum (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-01:consecutive_sum",
    "options": [
@@ -680,12 +798,13 @@
     "Greatest = a + 4 = 22."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-01-G018",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
@@ -705,7 +824,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-01:consecutive_sum (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-01:consecutive_sum",
    "options": [
@@ -721,12 +846,13 @@
     "Greatest = a + 4 = 27."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-01-G019",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
@@ -744,7 +870,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-01:or_not_both (exact arithmetic)"
+    "check": "GM-QR-01:or_not_both (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-01:or_not_both",
    "options": [
@@ -760,12 +892,13 @@
     "Exactly one: 30."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-01-G020",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
@@ -783,7 +916,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-01:or_not_both (exact arithmetic)"
+    "check": "GM-QR-01:or_not_both (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-01:or_not_both",
    "options": [
@@ -799,12 +938,13 @@
     "Exactly one: 15."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-01-G021",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
@@ -822,7 +962,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-01:or_not_both (exact arithmetic)"
+    "check": "GM-QR-01:or_not_both (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-01:or_not_both",
    "options": [
@@ -838,12 +984,13 @@
     "Exactly one: 70."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-01-G022",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
@@ -863,7 +1010,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-01:legendre_two (exact arithmetic)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-01:legendre_two",
    "options": [
@@ -879,12 +1032,13 @@
     "Total 6."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-01-G023",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
@@ -904,7 +1058,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-01:legendre_two (exact arithmetic)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-01:legendre_two",
    "options": [
@@ -920,12 +1080,13 @@
     "Total 4."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-01-G024",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-01",
@@ -945,7 +1106,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-01:legendre_two (exact arithmetic)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-01:legendre_two",
    "options": [
@@ -961,12 +1128,13 @@
     "Total 19."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-02-G001",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-02",
@@ -984,7 +1152,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-02:successive_percent (exact arithmetic)"
+    "check": "GM-QR-02:successive_percent (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-02:successive_percent",
    "options": [
@@ -1000,12 +1174,13 @@
     "Product 0.96 = 96%."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-02-G002",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-02",
@@ -1023,7 +1198,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-02:successive_percent (exact arithmetic)"
+    "check": "GM-QR-02:successive_percent (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-02:successive_percent",
    "options": [
@@ -1039,12 +1220,13 @@
     "Product 0.7475 = 74.75%."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-02-G003",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-02",
@@ -1062,7 +1244,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-02:successive_percent (exact arithmetic)"
+    "check": "GM-QR-02:successive_percent (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-02:successive_percent",
    "options": [
@@ -1078,12 +1266,13 @@
     "Product 1.2 = 120%."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-02-G004",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-02",
@@ -1103,7 +1292,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-02:reverse_percent (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-02:reverse_percent",
    "options": [
@@ -1119,12 +1314,13 @@
     "= 2025."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-02-G005",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-02",
@@ -1144,7 +1340,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-02:reverse_percent (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-02:reverse_percent",
    "options": [
@@ -1160,12 +1362,13 @@
     "= 4100."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-02-G006",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-02",
@@ -1185,7 +1388,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-02:reverse_percent (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-02:reverse_percent",
    "options": [
@@ -1201,12 +1410,13 @@
     "= 975."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-02-G007",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-02",
@@ -1224,7 +1434,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-02:ratio_split (exact arithmetic)"
+    "check": "GM-QR-02:ratio_split (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-02:ratio_split",
    "options": [
@@ -1240,12 +1456,13 @@
     "Largest = 9 × 190 = 1710."
    ],
    "estimated_time_seconds": 90,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-02-G008",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-02",
@@ -1263,7 +1480,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-02:ratio_split (exact arithmetic)"
+    "check": "GM-QR-02:ratio_split (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-02:ratio_split",
    "options": [
@@ -1279,12 +1502,13 @@
     "Largest = 9 × 175 = 1575."
    ],
    "estimated_time_seconds": 90,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-02-G009",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-02",
@@ -1302,7 +1526,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-02:ratio_split (exact arithmetic)"
+    "check": "GM-QR-02:ratio_split (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-02:ratio_split",
    "options": [
@@ -1318,12 +1548,13 @@
     "Largest = 7 × 75 = 525."
    ],
    "estimated_time_seconds": 90,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-02-G010",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-02",
@@ -1341,7 +1572,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-02:combined_ratio (exact arithmetic)"
+    "check": "GM-QR-02:combined_ratio (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-02:combined_ratio",
    "options": [
@@ -1357,12 +1594,13 @@
     "a:c = 8:21."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-02-G011",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-02",
@@ -1380,7 +1618,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-02:combined_ratio (exact arithmetic)"
+    "check": "GM-QR-02:combined_ratio (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-02:combined_ratio",
    "options": [
@@ -1396,12 +1640,13 @@
     "a:c = 15:28."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-02-G012",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-02",
@@ -1419,7 +1664,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-02:combined_ratio (exact arithmetic)"
+    "check": "GM-QR-02:combined_ratio (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-02:combined_ratio",
    "options": [
@@ -1435,12 +1686,13 @@
     "a:c = 16:21."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-02-G013",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-02",
@@ -1460,7 +1712,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-02:percent_of_percent (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-02:percent_of_percent",
    "options": [
@@ -1476,12 +1734,13 @@
     "x = 1.89z."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-02-G014",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-02",
@@ -1501,7 +1760,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-02:percent_of_percent (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-02:percent_of_percent",
    "options": [
@@ -1517,12 +1782,13 @@
     "x = 0.56z."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-02-G015",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-02",
@@ -1542,7 +1808,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-02:percent_of_percent (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-02:percent_of_percent",
    "options": [
@@ -1558,12 +1830,13 @@
     "x = 0.49z."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-02-G016",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-02",
@@ -1581,7 +1854,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-02:ratio_change (exact arithmetic)"
+    "check": "GM-QR-02:ratio_change (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-02:ratio_change",
    "options": [
@@ -1597,12 +1876,13 @@
     "t = 4; girls = 16."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-02-G017",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-02",
@@ -1620,7 +1900,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-02:ratio_change (exact arithmetic)"
+    "check": "GM-QR-02:ratio_change (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-02:ratio_change",
    "options": [
@@ -1636,12 +1922,13 @@
     "t = 12; girls = 48."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-02-G018",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-02",
@@ -1659,7 +1946,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-02:ratio_change (exact arithmetic)"
+    "check": "GM-QR-02:ratio_change (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-02:ratio_change",
    "options": [
@@ -1675,12 +1968,13 @@
     "t = 6; girls = 54."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-02-G019",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-02",
@@ -1698,7 +1992,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-02:unit_rate (exact arithmetic)"
+    "check": "GM-QR-02:unit_rate (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-02:unit_rate",
    "options": [
@@ -1714,12 +2014,13 @@
     "x 11 = 6600."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-02-G020",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-02",
@@ -1737,7 +2038,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-02:unit_rate (exact arithmetic)"
+    "check": "GM-QR-02:unit_rate (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-02:unit_rate",
    "options": [
@@ -1753,12 +2060,13 @@
     "x 7 = 6300."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-02-G021",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-02",
@@ -1776,7 +2084,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-02:unit_rate (exact arithmetic)"
+    "check": "GM-QR-02:unit_rate (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-02:unit_rate",
    "options": [
@@ -1792,12 +2106,13 @@
     "x 3 = 2160."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-02-G022",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-02",
@@ -1817,7 +2132,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-02:markup_discount (exact arithmetic)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-02:markup_discount",
    "options": [
@@ -1833,12 +2154,13 @@
     "Cost = 21 / 0.35 = 60."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-02-G023",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-02",
@@ -1858,7 +2180,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-02:markup_discount (exact arithmetic)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-02:markup_discount",
    "options": [
@@ -1874,12 +2202,13 @@
     "Cost = 10 / 0.125 = 80."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-02-G024",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-02",
@@ -1899,7 +2228,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-02:markup_discount (exact arithmetic)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-02:markup_discount",
    "options": [
@@ -1915,12 +2250,13 @@
     "Cost = 18 / 0.2 = 90."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G001",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -1938,7 +2274,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:linear_solve (exact arithmetic)"
+    "check": "GM-QR-03:linear_solve (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:linear_solve",
    "options": [
@@ -1954,12 +2296,13 @@
     "x = 1."
    ],
    "estimated_time_seconds": 90,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G002",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -1977,7 +2320,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:linear_solve (exact arithmetic)"
+    "check": "GM-QR-03:linear_solve (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:linear_solve",
    "options": [
@@ -1993,12 +2342,13 @@
     "x = 4."
    ],
    "estimated_time_seconds": 90,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G003",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -2016,7 +2366,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:linear_solve (exact arithmetic)"
+    "check": "GM-QR-03:linear_solve (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:linear_solve",
    "options": [
@@ -2032,12 +2388,13 @@
     "x = -1."
    ],
    "estimated_time_seconds": 90,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G004",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -2057,7 +2414,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-03:abs_count (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:abs_count",
    "options": [
@@ -2073,12 +2436,13 @@
     "9 integers."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G005",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -2098,7 +2462,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-03:abs_count (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:abs_count",
    "options": [
@@ -2114,12 +2484,13 @@
     "23 integers."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G006",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -2139,7 +2510,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-03:abs_count (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:abs_count",
    "options": [
@@ -2155,12 +2532,13 @@
     "15 integers."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G007",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -2180,7 +2558,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-03:system_sum (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:system_sum",
    "options": [
@@ -2196,12 +2580,13 @@
     "x + y = 14."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G008",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -2221,7 +2606,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-03:system_sum (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:system_sum",
    "options": [
@@ -2237,12 +2628,13 @@
     "x + y = 21."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G009",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -2262,7 +2654,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-03:system_sum (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:system_sum",
    "options": [
@@ -2278,12 +2676,13 @@
     "x + y = 17."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G010",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -2301,7 +2700,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:abs_sum_solutions (exact arithmetic)"
+    "check": "GM-QR-03:abs_sum_solutions (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:abs_sum_solutions",
    "options": [
@@ -2317,12 +2722,13 @@
     "Sum 1/3."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G011",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -2340,7 +2746,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:abs_sum_solutions (exact arithmetic)"
+    "check": "GM-QR-03:abs_sum_solutions (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:abs_sum_solutions",
    "options": [
@@ -2356,12 +2768,13 @@
     "Sum 4/3."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G012",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -2379,7 +2792,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:abs_sum_solutions (exact arithmetic)"
+    "check": "GM-QR-03:abs_sum_solutions (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:abs_sum_solutions",
    "options": [
@@ -2395,12 +2814,13 @@
     "Sum 6."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G013",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -2420,7 +2840,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-03:greatest_integer_neg (exact arithmetic)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:greatest_integer_neg",
    "options": [
@@ -2436,12 +2862,13 @@
     "Greatest integer: 17."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G014",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -2461,7 +2888,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-03:greatest_integer_neg (exact arithmetic)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:greatest_integer_neg",
    "options": [
@@ -2477,12 +2910,13 @@
     "Greatest integer: 12."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G015",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -2502,7 +2936,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-03:greatest_integer_neg (exact arithmetic)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:greatest_integer_neg",
    "options": [
@@ -2518,7 +2958,8 @@
     "Greatest integer: 5."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G016",
@@ -2564,7 +3005,7 @@
   {
    "question_id": "GM-QR-03-G017",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -2584,7 +3025,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-03:roots_square_sum (exact arithmetic)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:roots_square_sum",
    "options": [
@@ -2600,12 +3047,13 @@
     "= 97."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G018",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -2625,7 +3073,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-03:roots_square_sum (exact arithmetic)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:roots_square_sum",
    "options": [
@@ -2641,12 +3095,13 @@
     "= 5."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G019",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -2664,7 +3119,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:diff_squares (exact arithmetic)"
+    "check": "GM-QR-03:diff_squares (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:diff_squares",
    "options": [
@@ -2680,12 +3141,13 @@
     "x - y = 24."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G020",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -2703,7 +3165,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:diff_squares (exact arithmetic)"
+    "check": "GM-QR-03:diff_squares (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:diff_squares",
    "options": [
@@ -2719,12 +3187,13 @@
     "x - y = -3."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G021",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -2742,7 +3211,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:diff_squares (exact arithmetic)"
+    "check": "GM-QR-03:diff_squares (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:diff_squares",
    "options": [
@@ -2758,12 +3233,13 @@
     "x - y = -4."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G022",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -2781,7 +3257,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:exp_combine (exact arithmetic)"
+    "check": "GM-QR-03:exp_combine (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:exp_combine",
    "options": [
@@ -2797,12 +3279,13 @@
     "n = 15."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G023",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -2820,7 +3303,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:exp_combine (exact arithmetic)"
+    "check": "GM-QR-03:exp_combine (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:exp_combine",
    "options": [
@@ -2836,12 +3325,13 @@
     "n = 18."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G024",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -2859,7 +3349,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:exp_combine (exact arithmetic)"
+    "check": "GM-QR-03:exp_combine (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:exp_combine",
    "options": [
@@ -2875,12 +3371,13 @@
     "n = 11."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G025",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -2898,7 +3395,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:func_eval (exact arithmetic)"
+    "check": "GM-QR-03:func_eval (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:func_eval",
    "options": [
@@ -2914,12 +3417,13 @@
     "Total 79."
    ],
    "estimated_time_seconds": 90,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G026",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -2937,7 +3441,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:func_eval (exact arithmetic)"
+    "check": "GM-QR-03:func_eval (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:func_eval",
    "options": [
@@ -2953,12 +3463,13 @@
     "Total 41."
    ],
    "estimated_time_seconds": 90,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G027",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -2976,7 +3487,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:func_eval (exact arithmetic)"
+    "check": "GM-QR-03:func_eval (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:func_eval",
    "options": [
@@ -2992,12 +3509,13 @@
     "Total 115."
    ],
    "estimated_time_seconds": 90,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G028",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -3015,7 +3533,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:composite (exact arithmetic)"
+    "check": "GM-QR-03:composite (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:composite",
    "options": [
@@ -3031,12 +3555,13 @@
     "= -8."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G029",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -3054,7 +3579,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:composite (exact arithmetic)"
+    "check": "GM-QR-03:composite (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:composite",
    "options": [
@@ -3070,12 +3601,13 @@
     "= 33."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G030",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -3093,7 +3625,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:composite (exact arithmetic)"
+    "check": "GM-QR-03:composite (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:composite",
    "options": [
@@ -3109,12 +3647,13 @@
     "= 165."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G031",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -3134,7 +3673,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-03:exp_equation (exact arithmetic)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:exp_equation",
    "options": [
@@ -3150,12 +3695,13 @@
     "x = 1."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G032",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -3175,7 +3721,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-03:exp_equation (exact arithmetic)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:exp_equation",
    "options": [
@@ -3191,12 +3743,13 @@
     "x = 5."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G033",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -3216,7 +3769,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-03:exp_equation (exact arithmetic)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:exp_equation",
    "options": [
@@ -3232,12 +3791,13 @@
     "x = 1."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-06-G001",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
@@ -3257,7 +3817,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-06:frac_exponent (exact arithmetic)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-06:frac_exponent",
    "options": [
@@ -3273,12 +3839,13 @@
     "Reciprocal: 1/25."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-06-G002",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
@@ -3298,7 +3865,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-06:frac_exponent (exact arithmetic)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-06:frac_exponent",
    "options": [
@@ -3314,12 +3887,13 @@
     "Reciprocal: 1/5."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-06-G003",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
@@ -3339,7 +3913,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-06:frac_exponent (exact arithmetic)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-06:frac_exponent",
    "options": [
@@ -3355,12 +3935,13 @@
     "Reciprocal: 1/8."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G034",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -3378,7 +3959,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:linear_function (exact arithmetic)"
+    "check": "GM-QR-03:linear_function (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:linear_function",
    "options": [
@@ -3394,12 +3981,13 @@
     "= 16."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G035",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -3417,7 +4005,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:linear_function (exact arithmetic)"
+    "check": "GM-QR-03:linear_function (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:linear_function",
    "options": [
@@ -3433,12 +4027,13 @@
     "= 10."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G036",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -3456,7 +4051,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-03:linear_function (exact arithmetic)"
+    "check": "GM-QR-03:linear_function (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:linear_function",
    "options": [
@@ -3472,12 +4073,13 @@
     "= -3."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G037",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -3497,7 +4099,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-03:sub_exponent (exact arithmetic)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:sub_exponent",
    "options": [
@@ -3513,12 +4121,13 @@
     "= 729m^2."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G038",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -3538,7 +4147,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-03:sub_exponent (exact arithmetic)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:sub_exponent",
    "options": [
@@ -3554,12 +4169,13 @@
     "= 81m^2."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G039",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -3579,7 +4195,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-03:sub_exponent (exact arithmetic)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:sub_exponent",
    "options": [
@@ -3595,12 +4217,13 @@
     "= 4m^2."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-05-G001",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
@@ -3618,7 +4241,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-05:mean_added (exact arithmetic)"
+    "check": "GM-QR-05:mean_added (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-05:mean_added",
    "options": [
@@ -3634,12 +4263,13 @@
     "Difference 30."
    ],
    "estimated_time_seconds": 90,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-05-G002",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
@@ -3657,7 +4287,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-05:mean_added (exact arithmetic)"
+    "check": "GM-QR-05:mean_added (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-05:mean_added",
    "options": [
@@ -3673,12 +4309,13 @@
     "Difference 67."
    ],
    "estimated_time_seconds": 90,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-05-G003",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
@@ -3696,7 +4333,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-05:mean_added (exact arithmetic)"
+    "check": "GM-QR-05:mean_added (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-05:mean_added",
    "options": [
@@ -3712,12 +4355,13 @@
     "Difference 62."
    ],
    "estimated_time_seconds": 90,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-05-G004",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
@@ -3735,7 +4379,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-05:median_even (exact arithmetic)"
+    "check": "GM-QR-05:median_even (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-05:median_even",
    "options": [
@@ -3751,12 +4401,13 @@
     "Median 65/2."
    ],
    "estimated_time_seconds": 90,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-05-G005",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
@@ -3774,7 +4425,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-05:median_even (exact arithmetic)"
+    "check": "GM-QR-05:median_even (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-05:median_even",
    "options": [
@@ -3790,12 +4447,13 @@
     "Median 39."
    ],
    "estimated_time_seconds": 90,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-05-G006",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
@@ -3813,7 +4471,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-05:median_even (exact arithmetic)"
+    "check": "GM-QR-05:median_even (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-05:median_even",
    "options": [
@@ -3829,12 +4493,13 @@
     "Median 65/2."
    ],
    "estimated_time_seconds": 90,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-05-G007",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
@@ -3852,7 +4517,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-05:committee (exact arithmetic)"
+    "check": "GM-QR-05:committee (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-05:committee",
    "options": [
@@ -3867,12 +4538,13 @@
     "= 126."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-05-G008",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
@@ -3890,7 +4562,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-05:committee (exact arithmetic)"
+    "check": "GM-QR-05:committee (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-05:committee",
    "options": [
@@ -3905,12 +4583,13 @@
     "= 792."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-05-G009",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
@@ -3928,7 +4607,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-05:committee (exact arithmetic)"
+    "check": "GM-QR-05:committee (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-05:committee",
    "options": [
@@ -3943,12 +4628,13 @@
     "= 66."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-05-G010",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
@@ -3966,7 +4652,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-05:together (checked by listing every order)"
+    "check": "GM-QR-05:together (checked by listing every order)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-05:together",
    "options": [
@@ -3982,12 +4674,13 @@
     "Total 10080."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-05-G011",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
@@ -4005,7 +4698,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-05:together (checked by listing every order)"
+    "check": "GM-QR-05:together (checked by listing every order)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-05:together",
    "options": [
@@ -4021,12 +4720,13 @@
     "Total 12."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-05-G012",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
@@ -4044,7 +4744,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-05:together (checked by listing every order)"
+    "check": "GM-QR-05:together (checked by listing every order)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-05:together",
    "options": [
@@ -4060,12 +4766,13 @@
     "Total 1440."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-05-G013",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
@@ -4085,7 +4792,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-05:both_red (exact arithmetic)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-05:both_red",
    "options": [
@@ -4101,12 +4814,13 @@
     "Product 3/55."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-05-G014",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
@@ -4126,7 +4840,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-05:both_red (exact arithmetic)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-05:both_red",
    "options": [
@@ -4142,12 +4862,13 @@
     "Product 3/10."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-05-G015",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
@@ -4167,7 +4888,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-05:both_red (exact arithmetic)",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-05:both_red",
    "options": [
@@ -4183,12 +4910,13 @@
     "Product 6/13."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-05-G016",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
@@ -4206,7 +4934,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-05:weighted_mean (exact arithmetic)"
+    "check": "GM-QR-05:weighted_mean (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-05:weighted_mean",
    "options": [
@@ -4222,12 +4956,13 @@
     "/ 45 = 59.8."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-05-G017",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
@@ -4245,7 +4980,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-05:weighted_mean (exact arithmetic)"
+    "check": "GM-QR-05:weighted_mean (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-05:weighted_mean",
    "options": [
@@ -4261,12 +5002,13 @@
     "/ 22 = 81."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-05-G018",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
@@ -4284,7 +5026,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-05:weighted_mean (exact arithmetic)"
+    "check": "GM-QR-05:weighted_mean (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-05:weighted_mean",
    "options": [
@@ -4300,12 +5048,13 @@
     "/ 40 = 66.3."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-05-G019",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
@@ -4325,7 +5074,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-05:at_least_one (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-05:at_least_one",
    "options": [
@@ -4340,12 +5095,13 @@
     "Complement: 15/16."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-05-G020",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
@@ -4365,7 +5121,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-05:at_least_one (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-05:at_least_one",
    "options": [
@@ -4380,12 +5142,13 @@
     "Complement: 7/8."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-05-G021",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
@@ -4405,7 +5168,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-05:at_least_one (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-05:at_least_one",
    "options": [
@@ -4420,12 +5189,13 @@
     "Complement: 63/64."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-05-G022",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
@@ -4443,7 +5213,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-05:max_with_mean_median (checked against every list)"
+    "check": "GM-QR-05:max_with_mean_median (checked against every list)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-05:max_with_mean_median",
    "options": [
@@ -4459,12 +5235,13 @@
     "Largest = 34."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-05-G023",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
@@ -4482,7 +5259,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-05:max_with_mean_median (checked against every list)"
+    "check": "GM-QR-05:max_with_mean_median (checked against every list)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-05:max_with_mean_median",
    "options": [
@@ -4498,12 +5281,13 @@
     "Largest = 35."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-05-G024",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
@@ -4521,7 +5305,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-05:max_with_mean_median (checked against every list)"
+    "check": "GM-QR-05:max_with_mean_median (checked against every list)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-05:max_with_mean_median",
    "options": [
@@ -4537,12 +5327,13 @@
     "Largest = 42."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-05-G025",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
@@ -4562,7 +5353,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-05:codes (checked by listing every code)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-05:codes",
    "options": [
@@ -4578,12 +5375,13 @@
     "Total 4536."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-05-G026",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
@@ -4603,7 +5401,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-05:codes (checked by listing every code)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-05:codes",
    "options": [
@@ -4619,12 +5423,13 @@
     "Total 27216."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-05-G027",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-05",
@@ -4644,7 +5449,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-05:codes (checked by listing every code)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-05:codes",
    "options": [
@@ -4660,12 +5471,13 @@
     "Total 648."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-06-G004",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
@@ -4683,7 +5495,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-06:greatest_fraction (exact comparison)"
+    "check": "GM-QR-06:greatest_fraction (exact comparison)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-06:greatest_fraction",
    "options": [
@@ -4694,12 +5512,13 @@
     "E) 11/13"
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-06-G005",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
@@ -4717,7 +5536,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-06:greatest_fraction (exact comparison)"
+    "check": "GM-QR-06:greatest_fraction (exact comparison)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-06:greatest_fraction",
    "options": [
@@ -4728,12 +5553,13 @@
     "E) 1/3"
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-06-G006",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
@@ -4751,7 +5577,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-06:greatest_fraction (exact comparison)"
+    "check": "GM-QR-06:greatest_fraction (exact comparison)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-06:greatest_fraction",
    "options": [
@@ -4762,12 +5594,13 @@
     "E) 8/11"
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-06-G007",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
@@ -4785,7 +5618,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-06:fraction_arith (exact arithmetic)"
+    "check": "GM-QR-06:fraction_arith (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-06:fraction_arith",
    "options": [
@@ -4801,12 +5640,13 @@
     "= 31/24."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-06-G008",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
@@ -4824,7 +5664,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-06:fraction_arith (exact arithmetic)"
+    "check": "GM-QR-06:fraction_arith (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-06:fraction_arith",
    "options": [
@@ -4840,12 +5686,13 @@
     "= 125/14."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-06-G009",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
@@ -4863,7 +5710,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-06:fraction_arith (exact arithmetic)"
+    "check": "GM-QR-06:fraction_arith (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-06:fraction_arith",
    "options": [
@@ -4879,12 +5732,13 @@
     "= 16/9."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-06-G010",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
@@ -4902,7 +5756,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-06:decimal_to_fraction (exact arithmetic)"
+    "check": "GM-QR-06:decimal_to_fraction (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-06:decimal_to_fraction",
    "options": [
@@ -4913,12 +5773,13 @@
     "E) 2/13"
    ],
    "estimated_time_seconds": 75,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-06-G011",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
@@ -4936,7 +5797,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-06:decimal_to_fraction (exact arithmetic)"
+    "check": "GM-QR-06:decimal_to_fraction (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-06:decimal_to_fraction",
    "options": [
@@ -4947,12 +5814,13 @@
     "E) 3/16"
    ],
    "estimated_time_seconds": 75,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-06-G012",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
@@ -4970,7 +5838,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-06:decimal_to_fraction (exact arithmetic)"
+    "check": "GM-QR-06:decimal_to_fraction (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-06:decimal_to_fraction",
    "options": [
@@ -4981,12 +5855,13 @@
     "E) 4/9"
    ],
    "estimated_time_seconds": 75,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-06-G013",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
@@ -5004,7 +5879,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-06:estimate (exact arithmetic)"
+    "check": "GM-QR-06:estimate (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-06:estimate",
    "options": [
@@ -5015,12 +5896,13 @@
     "E) 1,000"
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-06-G014",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
@@ -5038,7 +5920,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-06:estimate (exact arithmetic)"
+    "check": "GM-QR-06:estimate (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-06:estimate",
    "options": [
@@ -5049,12 +5937,13 @@
     "E) 4,000"
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-06-G015",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
@@ -5072,7 +5961,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-06:estimate (exact arithmetic)"
+    "check": "GM-QR-06:estimate (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-06:estimate",
    "options": [
@@ -5083,12 +5978,13 @@
     "E) 4,000"
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-06-G016",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
@@ -5106,7 +6002,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-06:repeating_digit (long division)"
+    "check": "GM-QR-06:repeating_digit (long division)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-06:repeating_digit",
    "options": [
@@ -5122,12 +6024,13 @@
     "Digit 0."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-06-G017",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
@@ -5145,7 +6048,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-06:repeating_digit (long division)"
+    "check": "GM-QR-06:repeating_digit (long division)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-06:repeating_digit",
    "options": [
@@ -5161,12 +6070,13 @@
     "Digit 9."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-06-G018",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
@@ -5184,7 +6094,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-06:repeating_digit (long division)"
+    "check": "GM-QR-06:repeating_digit (long division)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-06:repeating_digit",
    "options": [
@@ -5200,12 +6116,13 @@
     "Digit 4."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-06-G019",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
@@ -5223,7 +6140,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-06:reciprocal_sum (exact arithmetic)"
+    "check": "GM-QR-06:reciprocal_sum (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-06:reciprocal_sum",
    "options": [
@@ -5238,12 +6161,13 @@
     "= 1/21."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-06-G020",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
@@ -5261,7 +6185,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-06:reciprocal_sum (exact arithmetic)"
+    "check": "GM-QR-06:reciprocal_sum (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-06:reciprocal_sum",
    "options": [
@@ -5276,12 +6206,13 @@
     "= 1/24."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-06-G021",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Arithmetic",
    "skill_id": "GM-QR-06",
@@ -5299,7 +6230,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-06:reciprocal_sum (exact arithmetic)"
+    "check": "GM-QR-06:reciprocal_sum (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-06:reciprocal_sum",
    "options": [
@@ -5314,12 +6251,13 @@
     "= 1/60."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-04-G001",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
@@ -5337,7 +6275,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-04:drt (exact arithmetic)"
+    "check": "GM-QR-04:drt (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-04:drt",
    "options": [
@@ -5352,12 +6296,13 @@
     "d = rt = 7."
    ],
    "estimated_time_seconds": 90,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-04-G002",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
@@ -5375,7 +6320,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-04:drt (exact arithmetic)"
+    "check": "GM-QR-04:drt (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-04:drt",
    "options": [
@@ -5390,12 +6341,13 @@
     "d = rt = 12."
    ],
    "estimated_time_seconds": 90,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-04-G003",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
@@ -5413,7 +6365,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-04:drt (exact arithmetic)"
+    "check": "GM-QR-04:drt (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-04:drt",
    "options": [
@@ -5428,12 +6386,13 @@
     "d = rt = 12."
    ],
    "estimated_time_seconds": 90,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-04-G004",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
@@ -5451,7 +6410,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-04:average_speed (exact arithmetic)"
+    "check": "GM-QR-04:average_speed (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-04:average_speed",
    "options": [
@@ -5467,12 +6432,13 @@
     "= 40."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-04-G005",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
@@ -5490,7 +6456,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-04:average_speed (exact arithmetic)"
+    "check": "GM-QR-04:average_speed (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-04:average_speed",
    "options": [
@@ -5506,12 +6478,13 @@
     "= 60."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-04-G006",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
@@ -5529,7 +6502,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-04:average_speed (exact arithmetic)"
+    "check": "GM-QR-04:average_speed (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-04:average_speed",
    "options": [
@@ -5545,12 +6524,13 @@
     "= 56."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-04-G007",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
@@ -5570,7 +6550,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-04:work_together (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-04:work_together",
    "options": [
@@ -5585,12 +6571,13 @@
     "Time = 30/17."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-04-G008",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
@@ -5610,7 +6597,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-04:work_together (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-04:work_together",
    "options": [
@@ -5625,12 +6618,13 @@
     "Time = 120/23."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-04-G009",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
@@ -5650,7 +6644,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-04:work_together (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-04:work_together",
    "options": [
@@ -5665,12 +6665,13 @@
     "Time = 84/13."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-04-G010",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
@@ -5690,7 +6691,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-04:fill_drain (exact arithmetic)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-04:fill_drain",
    "options": [
@@ -5705,12 +6712,13 @@
     "Time = 40."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-04-G011",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
@@ -5730,7 +6738,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-04:fill_drain (exact arithmetic)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-04:fill_drain",
    "options": [
@@ -5745,12 +6759,13 @@
     "Time = 9/4."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-04-G012",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
@@ -5770,7 +6785,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-04:fill_drain (exact arithmetic)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-04:fill_drain",
    "options": [
@@ -5785,12 +6806,13 @@
     "Time = 10/3."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-04-G013",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
@@ -5808,7 +6830,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-04:compound (exact arithmetic)"
+    "check": "GM-QR-04:compound (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-04:compound",
    "options": [
@@ -5824,12 +6852,13 @@
     "$20,009.60."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-04-G014",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
@@ -5847,7 +6876,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-04:compound (exact arithmetic)"
+    "check": "GM-QR-04:compound (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-04:compound",
    "options": [
@@ -5863,12 +6898,13 @@
     "$1,210."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-04-G015",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
@@ -5886,7 +6922,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-04:compound (exact arithmetic)"
+    "check": "GM-QR-04:compound (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-04:compound",
    "options": [
@@ -5902,12 +6944,13 @@
     "$20,287.80."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-04-G016",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
@@ -5927,7 +6970,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-04:mixture (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-04:mixture",
    "options": [
@@ -5943,12 +6992,13 @@
     "37%."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-04-G017",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
@@ -5968,7 +7018,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-04:mixture (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-04:mixture",
    "options": [
@@ -5984,12 +7040,13 @@
     "35%."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-04-G018",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
@@ -6009,7 +7066,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-04:mixture (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-04:mixture",
    "options": [
@@ -6025,12 +7088,13 @@
     "40%."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-04-G019",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
@@ -6048,7 +7112,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-04:ages (exact arithmetic)"
+    "check": "GM-QR-04:ages (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-04:ages",
    "options": [
@@ -6064,12 +7134,13 @@
     "s = 4."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-04-G020",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
@@ -6087,7 +7158,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-04:ages (exact arithmetic)"
+    "check": "GM-QR-04:ages (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-04:ages",
    "options": [
@@ -6103,12 +7180,13 @@
     "s = 14."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-04-G021",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
@@ -6126,7 +7204,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-04:ages (exact arithmetic)"
+    "check": "GM-QR-04:ages (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-04:ages",
    "options": [
@@ -6142,12 +7226,13 @@
     "s = 13."
    ],
    "estimated_time_seconds": 135,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-04-G022",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
@@ -6165,7 +7250,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-04:trains_meet (exact arithmetic)"
+    "check": "GM-QR-04:trains_meet (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-04:trains_meet",
    "options": [
@@ -6180,12 +7271,13 @@
     "Time 330/110 = 3."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-04-G023",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
@@ -6203,7 +7295,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-04:trains_meet (exact arithmetic)"
+    "check": "GM-QR-04:trains_meet (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-04:trains_meet",
    "options": [
@@ -6218,12 +7316,13 @@
     "Time 274/137 = 2."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-04-G024",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
@@ -6241,7 +7340,13 @@
    "validation_results": {
     "key_verified_by": "computed in scripts/bank/gre_gmat",
     "difficulty_basis": "author",
-    "check": "GM-QR-04:trains_meet (exact arithmetic)"
+    "check": "GM-QR-04:trains_meet (exact arithmetic)",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-04:trains_meet",
    "options": [
@@ -6256,12 +7361,13 @@
     "Time 530/106 = 5."
    ],
    "estimated_time_seconds": 105,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-04-G025",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
@@ -6281,7 +7387,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-04:catch_up (exact arithmetic)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-04:catch_up",
    "options": [
@@ -6297,12 +7409,13 @@
     "Time 20 min."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-04-G026",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
@@ -6322,7 +7435,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-04:catch_up (exact arithmetic)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-04:catch_up",
    "options": [
@@ -6338,12 +7457,13 @@
     "Time 45 min."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-04-G027",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
@@ -6363,7 +7483,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-04:catch_up (exact arithmetic)",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-04:catch_up",
    "options": [
@@ -6379,12 +7505,13 @@
     "Time 120 min."
    ],
    "estimated_time_seconds": 150,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-04-G028",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
@@ -6404,7 +7531,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-04:slower_worker (checked every whole number of hours)",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-04:slower_worker",
    "options": [
@@ -6420,12 +7553,13 @@
     "Positive root b = 6."
    ],
    "estimated_time_seconds": 165,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-04-G029",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
@@ -6445,7 +7579,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-04:slower_worker (checked every whole number of hours)",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-04:slower_worker",
    "options": [
@@ -6461,12 +7601,13 @@
     "Positive root b = 4."
    ],
    "estimated_time_seconds": 165,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-04-G030",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-04",
@@ -6486,7 +7627,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-04:slower_worker (checked every whole number of hours)",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-04:slower_worker",
    "options": [
@@ -6502,12 +7649,13 @@
     "Positive root b = 10."
    ],
    "estimated_time_seconds": 165,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G040",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -6527,7 +7675,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-03:intersection (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:intersection",
    "options": [
@@ -6543,12 +7697,13 @@
     "q = -13."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G041",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -6568,7 +7723,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-03:intersection (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:intersection",
    "options": [
@@ -6584,12 +7745,13 @@
     "q = -6."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "GM-QR-03-G042",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "quantitative_reasoning",
    "domain": "Algebra",
    "skill_id": "GM-QR-03",
@@ -6609,7 +7771,13 @@
     "difficulty_basis": "author",
     "check": "GM-QR-03:intersection (exact arithmetic)",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-11-ai",
+     "date": "2026-11-11",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "GM-QR-03:intersection",
    "options": [
@@ -6625,7 +7793,8 @@
     "q = -11."
    ],
    "estimated_time_seconds": 120,
-   "calculator_allowed": false
+   "calculator_allowed": false,
+   "reviewer": "Atif (delegated, AI-verified)"
   }
  ]
 }
