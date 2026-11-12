@@ -1,0 +1,36 @@
+# Email templates
+
+Built 2026-11-12. All customer and student email uses one branded layout in `backend/app/core/mail/`. Nothing is sent for real: the provider is still undecided and `EXAMUTOR_EMAIL_PROVIDER` stays `console`, which logs only recipient and subject.
+
+## How it works
+- `layout.py` renders a `Spec` (heading, paragraphs, steps, facts, one button, callout) into inline-CSS HTML and a plain-text twin, so the two cannot drift. Poster palette (black, cream, lime, orange), phone width, dark mode, hidden preheader, bulletproof button, escaped input, no tracking pixels.
+- `catalog.py` holds one builder per email and the `CATALOG` table (status `live` = the app sends it today, `ready` = template waits for its feature).
+- Images are PNGs in `web/public/email/` (served at `/email/...`; email clients block SVG). Redraw with `python3 scripts/email/make_assets.py`. The images must be reachable at `EXAMUTOR_PUBLIC_BASE_URL` before real sending.
+- Footer: category reason, exam-specific non-affiliation line (from `content/exams.json`), the "estimates, never official scores, we never ask for your official score" line on mock-report emails, support and privacy addresses, and legal name, address, Terms and Privacy links when configured (`EXAMUTOR_LEGAL_ENTITY`, `_LEGAL_ADDRESS`, `_TERMS_URL`, `_PRIVACY_URL`, `_SUPPORT_EMAIL`, `_PRIVACY_EMAIL`).
+- Study emails use the provider's `broadcast` stream; everything else is transactional.
+
+## The emails
+| Kind | Status | Sent when |
+| --- | --- | --- |
+| verify_email | live | After sign-up |
+| reset_password | live | Forgot password |
+| account_exists | live | Sign-up with an email already in use |
+| guardian_consent | live | Parent adds a student under 18 |
+| child_invite | live | After consent, to the child's own email |
+| exam_feedback | live | About 14 days after the exam date (off until enabled) |
+| welcome, password_changed, guardian_consent_received, child_joined, turning_18 | ready | Account and family events |
+| access_granted, purchase_receipt, refund_issued, plan_ending_soon | ready | Vouchers, Paddle payments, pass expiry |
+| study_reminder, mock_report_ready | ready | Study plan and mock exams |
+| data_export_ready, deletion_requested, deletion_complete, support_reply | ready | Privacy requests and support |
+
+"Ready" templates are tested and previewed but not called yet; each feature wires its own call through `IdentityService._deliver`.
+
+## Preview
+`PYTHONPATH=. uv run python scripts/preview_emails.py /tmp/previews` then `node ../scripts/email/shoot.mjs /tmp/previews`.
+
+## Open points
+- Terms and Privacy pages do not exist on the web app yet, so the footer links stay off until `EXAMUTOR_TERMS_URL` / `_PRIVACY_URL` are set.
+- Legal entity name and postal address are not in the repo; many countries require a postal address in marketing email.
+- Terms 9.2 still says subscriptions renew; PRICING.md says one-time passes. Receipts follow PRICING.md.
+- Unsubscribe: study emails link to the account for preferences. Before sending them in bulk, add one-click List-Unsubscribe once the provider is chosen.
+- Welcome email and others need their triggers; payment emails need Paddle.

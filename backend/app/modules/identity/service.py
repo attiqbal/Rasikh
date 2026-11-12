@@ -4,6 +4,7 @@ profiles and consent. Everything that decides who someone is, or who may see wha
 """
 
 import re
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
 from typing import Any
@@ -14,7 +15,9 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.config import Settings
-from app.core.email import EmailMessage, EmailSender
+from app.core.email import EmailSender
+from app.core.mail import ExamInfo, MailContext, Spec
+from app.core.mail import catalog as mail
 from app.modules.admin_audit import service as audit
 from app.modules.curriculum import exams
 from app.modules.identity import age, security
@@ -54,23 +57,6 @@ GOOGLE_INTENTS = ("sign_in", "sign_up", "accept_invite")
 NICKNAME_RE = re.compile(r"^[\w .'-]{1,40}$")
 ACCOUNT_TYPES = ("parent", "learner")
 OUTCOMES = ("passed", "not_passed", "declined")
-
-
-def build_results_email(nickname: str, exam_name: str, link: str) -> tuple[str, str]:
-    """Subject and text of the "how did your exam go?" email. Pure, so it can be tested without a
-    mail server. It carries no scores and no tokens: the link opens the signed-in app, where the
-    learner chooses an answer (invariants 7 and 8). Answering is optional."""
-    subject = f"How did your {exam_name} exam go?"
-    text = (
-        f"Hi {nickname},\n\n"
-        f"You told us you were sitting the {exam_name} exam. When you are ready, tell us how it "
-        "went. It takes one tap, it is optional, and you can choose \"prefer not to say\".\n\n"
-        f"{link}\n\n"
-        "Your answer helps us check whether Examutor practice matches real results. It is never "
-        "shown to anyone else and does not change your practice scores.\n\n"
-        "Examutor is an independent practice service, not affiliated with the exam provider."
-    )
-    return subject, text
 
 
 class AuthError(Exception):
@@ -153,11 +139,7 @@ class IdentityService:
         security.check_password_policy(password, email)
         existing = self._user_by_email(email)
         if existing is not None:
-            self._send(email, "You already have an Examutor account",
-                       "Someone tried to create an account with this email. If it was you, "
-                       "sign in or reset your password at "
-                       f"{self.settings.public_base_url}/sign-in. "
-                       "If not, you can ignore this message.")
+            self._deliver(email, mail.account_exists(self._mail))
             return
         user = User(email=email, password_hash=security.hash_password(password), role="guardian",
                     account_type=account_type)
@@ -167,9 +149,10 @@ class IdentityService:
             self._record_consent(user.id, None, kind, True, "in_app")
         if account_type == "learner":
             self._add_profile(user, own_name, "18+", None, "standard", exam_code, is_self=True)
-        self._issue_email_link(user, "verify_email", email, "/verify-email",
-                               "Confirm your Examutor email",
-                               "Confirm your email to finish creating your account.")
+        self._issue_email_link(
+            user, "verify_email", email, "/verify-email",
+            lambda link: mail.verify_email(
+                self._mail, link=link, hours_valid=self._hours("verify_email")))
 
     def verify_email(self, token: str) -> None:
         row = self._consume(token, "verify_email")
@@ -249,10 +232,10 @@ class IdentityService:
         user = self._user_by_email(email)
         if user is None or user.status in ("suspended", "closed"):
             return
-        self._issue_email_link(user, "reset_password", email, "/reset-password",
-                               "Reset your Examutor password",
-                               "Use this link to choose a new password. It works once for an hour. "
-                               "If you did not ask for it, ignore this email.")
+        self._issue_email_link(
+            user, "reset_password", email, "/reset-password",
+            lambda link: mail.reset_password(
+                self._mail, link=link, minutes_valid=self._hours("reset_password") * 60))
 
     def reset_password(self, token: str, new_password: str) -> None:
         row = self._consume(token, "reset_password", mark_used=False)
@@ -312,11 +295,13 @@ class IdentityService:
         profile = self._add_profile(guardian, nickname, age_band, turns_18_month,
                                     timing_profile, exam_code, is_self=False)
         profile.invite_email = invite_to
-        self._issue_email_link(guardian, "guardian_consent", guardian.email,
-                               f"/consent/{profile.id}", "Confirm consent for your student",
-                               f"Review what Examutor collects and confirm consent for "
-                               f"{profile.nickname}. Until you confirm, they cannot save progress.",
-                               profile_id=profile.id)
+        self._issue_email_link(
+            guardian, "guardian_consent", guardian.email, f"/consent/{profile.id}",
+            lambda link: mail.guardian_consent(
+                self._mail, student=profile.nickname, link=link,
+                days_valid=self._hours("guardian_consent") // 24,
+                exam=self._exam_info(exam_code)),
+            profile_id=profile.id)
         audit.record(self.db, guardian.id, "student_created", "student_profile", str(profile.id))
         return profile
 
@@ -592,14 +577,15 @@ class IdentityService:
             if to is None:
                 continue
             try:
-                exam_name = exams.live(row.exam_code).name
+                exams.live(row.exam_code)
             except exams.UnknownExam:
                 continue
             link = f"{self.settings.public_base_url}/app/results?exam={row.exam_code}"
-            subject, text = build_results_email(profile.nickname, exam_name, link)
+            spec = mail.exam_feedback(self._mail, nickname=profile.nickname,
+                                      exam=self._exam_info(row.exam_code), link=link)
             row.result_email_sent_at = now()  # mark first so a mail failure never double-sends
             self.db.flush()
-            self._send(to, subject, text)
+            self._deliver(to, spec)
             sent += 1
         return sent
 
@@ -709,12 +695,14 @@ class IdentityService:
         if guardian is None or not profile.invite_email:
             return
         self._cancel_invites(profile.id)
-        self._issue_email_link(guardian, "child_invite", profile.invite_email, "/join",
-                               "Your Examutor sign-in is ready",
-                               f"A parent or guardian set up Examutor for you as "
-                               f"{profile.nickname}. Open this link to choose how you sign in "
-                               "(a password, or Continue with Google). It works for 7 days.",
-                               profile_id=profile.id)
+        codes = self.enrolments(profile.id)
+        self._issue_email_link(
+            guardian, "child_invite", profile.invite_email, "/join",
+            lambda link: mail.child_invite(
+                self._mail, nickname=profile.nickname, link=link,
+                days_valid=self._hours("child_invite") // 24,
+                exam=self._exam_info(codes[0]) if codes else None),
+            profile_id=profile.id)
 
     def _cancel_invites(self, profile_id: UUID) -> None:
         for row in self.db.scalars(select(EmailToken).where(
@@ -791,16 +779,15 @@ class IdentityService:
                                   granted=granted, method=method, detail=detail))
         self.db.flush()
 
-    def _issue_email_link(self, user: User, purpose: str, to: str, path: str, subject: str,
-                          intro: str, profile_id: UUID | None = None) -> None:
+    def _issue_email_link(self, user: User, purpose: str, to: str, path: str,
+                          build: Callable[[str], Spec], profile_id: UUID | None = None) -> None:
         token = security.new_token()
         self.db.add(EmailToken(user_id=user.id, student_profile_id=profile_id, purpose=purpose,
                                target_email=to, token_hash=security.token_hash(token),
                                expires_at=now() + TOKEN_TTL[purpose]))
         self.db.flush()
         link = f"{self.settings.public_base_url}{path}?token={token}"
-        self._send(to, subject, f"{intro}\n\n{link}\n\nExamutor is an independent SAT practice "
-                   "service, not affiliated with College Board.")
+        self._deliver(to, build(link))
 
     def _consume(self, token: str, purpose: str, mark_used: bool = True) -> EmailToken:
         row = self.db.scalar(
@@ -813,5 +800,19 @@ class IdentityService:
             row.used_at = now()
         return row
 
-    def _send(self, to: str, subject: str, text: str) -> None:
-        self.mailer.send(EmailMessage(to=to, subject=subject, text=text))
+    @property
+    def _mail(self) -> MailContext:
+        return MailContext.from_settings(self.settings)
+
+    @staticmethod
+    def _hours(purpose: str) -> int:
+        return int(TOKEN_TTL[purpose].total_seconds() // 3600)
+
+    @staticmethod
+    def _exam_info(exam_code: str) -> ExamInfo:
+        e = exams.get(exam_code)
+        return ExamInfo(id=e.id, name=e.name, short=e.short, disclaimer=e.disclaimer)
+
+    def _deliver(self, to: str, spec: Spec) -> None:
+        """Render a template and hand it to the mailer. Sending itself is the provider's job."""
+        self.mailer.send(mail.to_message(self._mail, to, spec))

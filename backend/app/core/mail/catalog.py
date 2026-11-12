@@ -1,0 +1,433 @@
+"""Every email Examutor sends or will send, as one builder per kind.
+
+`status` says whether the app calls the builder today ("live") or the template is ready for a
+feature that is not built yet ("ready"). Nothing here sends mail. Wording rules:
+- Plain and formal, second person, no hype. Never promise a score gain.
+- No scores in the body. Mock results emails say a report is ready and link to it.
+- Mock results are labelled estimates, and students are never asked for an official score.
+- One-time passes: nothing renews by itself, so there is no "your subscription renewed" email.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from dataclasses import dataclass
+from typing import Any
+
+from app.config import Settings
+from app.core.email import EmailMessage
+from app.core.mail.layout import Brand, Button, ExamInfo, Spec, render_html, render_text
+
+
+def clean(text: str) -> str:
+    """Single-line, trimmed. Names go into subjects, so they must not carry line breaks."""
+    return " ".join(text.split())
+
+
+@dataclass(frozen=True)
+class MailContext:
+    brand: Brand
+
+    @classmethod
+    def from_settings(cls, s: Settings) -> MailContext:
+        base = s.public_base_url.rstrip("/")
+        return cls(Brand(
+            base_url=base, support_email=s.support_email, privacy_email=s.privacy_email,
+            legal_entity=s.legal_entity, legal_address=s.legal_address, terms_url=s.terms_url,
+            privacy_url=s.privacy_url, preferences_url=f"{base}/app",
+        ))
+
+    def url(self, path: str) -> str:
+        return f"{self.brand.base_url}{path}"
+
+
+def _hi(name: str) -> str:
+    n = clean(name)
+    return f"Hi {n}," if n else "Hello,"
+
+
+def _days(n: int) -> str:
+    return f"{n} day" if n == 1 else f"{n} days"
+
+
+# --- Account and sign-in ---------------------------------------------------------------------
+
+
+def verify_email(ctx: MailContext, *, link: str, hours_valid: int = 48) -> Spec:
+    return Spec(
+        kind="verify_email", subject="Confirm your Examutor email", category="account",
+        icon="mail", preheader="One tap to finish creating your account.",
+        heading="Confirm your email", greeting="Hello,",
+        paragraphs=("Thank you for creating an Examutor account. Please confirm that this is your "
+                    "email address to finish setting it up.",),
+        button=Button("Confirm my email", link),
+        after=(f"This link works once and expires in {hours_valid} hours. If you did not create "
+               "an account, you can ignore this email and nothing will happen.",),
+    )
+
+
+def welcome(ctx: MailContext, *, name: str, exam: ExamInfo | None, link: str,
+            is_parent: bool = False) -> Spec:
+    exam_name = exam.name if exam else "your exam"
+    if is_parent:
+        first = ("Add your child from the family page. We will email you to confirm consent "
+                 "before they can save any progress.")
+    else:
+        first = (f"Take the short starting check for {exam_name}. It shows which skills to work "
+                 "on first and builds your study plan.")
+    return Spec(
+        kind="welcome", subject="Welcome to Examutor", category="account", icon="spark",
+        preheader="Your account is ready. Here is where to start.",
+        heading="Welcome to Examutor", greeting=_hi(name), exam=exam,
+        paragraphs=("Your email is confirmed and your account is ready.", first),
+        steps=("Do the starting check or add a student.", "Learn each skill with a short lesson "
+               "and video, then practise it.", "Sit a timed mock exam when you feel ready. The "
+               "clock runs on our server, as in the real test."),
+        button=Button("Open Examutor", link),
+        after=("Lessons, practice questions, flashcards and the built-in tutor are free.",),
+    )
+
+
+def reset_password(ctx: MailContext, *, link: str, minutes_valid: int = 60) -> Spec:
+    return Spec(
+        kind="reset_password", subject="Reset your Examutor password", category="security",
+        icon="key", preheader="Choose a new password. The link works for one hour.",
+        heading="Reset your password", greeting="Hello,",
+        paragraphs=("We received a request to reset the password for your Examutor account. "
+                    "Use the button below to choose a new one.",),
+        button=Button("Choose a new password", link),
+        note=("Did not ask for this?", f"Ignore this email. The link works once and expires in "
+              f"{minutes_valid} minutes, and your password stays the same until you use it."),
+    )
+
+
+def password_changed(ctx: MailContext, *, when: str) -> Spec:
+    return Spec(
+        kind="password_changed", subject="Your Examutor password was changed",
+        category="security", icon="shield", preheader="If this was not you, act now.",
+        heading="Your password was changed", greeting="Hello,",
+        paragraphs=("The password for your Examutor account was changed. You have been signed "
+                    "out on other devices.",),
+        facts=(("When", when),),
+        button=Button("Reset my password", ctx.url("/sign-in")),
+        note=("Was this not you?", "Reset your password straight away using the button above, "
+              f"then write to {ctx.brand.support_email} so we can check the account."),
+    )
+
+
+def account_exists(ctx: MailContext) -> Spec:
+    return Spec(
+        kind="account_exists", subject="You already have an Examutor account",
+        category="security", icon="lock", preheader="Someone tried to sign up with your email.",
+        heading="You already have an account", greeting="Hello,",
+        paragraphs=("Someone tried to create an Examutor account with this email address, but "
+                    "an account already exists. If it was you, sign in, or reset your password "
+                    "if you have forgotten it.",),
+        button=Button("Sign in", ctx.url("/sign-in")),
+        after=("If it was not you, you can ignore this message. Nothing has changed on your "
+               "account.",),
+    )
+
+
+# --- Family and consent ----------------------------------------------------------------------
+
+
+def guardian_consent(ctx: MailContext, *, student: str, link: str, days_valid: int = 7,
+                     exam: ExamInfo | None = None) -> Spec:
+    s = clean(student)
+    return Spec(
+        kind="guardian_consent", subject="Confirm consent for your student",
+        category="account", icon="family", exam=exam,
+        preheader=f"{s} cannot save progress until you confirm.",
+        heading="Confirm consent for your student", greeting="Hello,",
+        paragraphs=(f"You added {s} to Examutor. Because they are under 18, we need a parent "
+                    "or guardian to review what we collect and confirm consent before they can "
+                    "save any progress.",
+                    "Examutor keeps a nickname, a login, and the answers and results from "
+                    "practice. We do not sell personal information, show ads, or ask for an "
+                    "official score, school, phone number or location."),
+        facts=(("Student", s), ("Link valid for", _days(days_valid))),
+        button=Button("Review and confirm", link),
+        after=("You can see, export or delete the data, and withdraw consent, at any time from "
+               "your family page. The AI tutor and other optional choices stay off unless you "
+               "turn them on.",),
+        note=("Did not expect this?", "Do not click the link. Write to "
+              f"{ctx.brand.privacy_email} and we will delete the pending account."),
+    )
+
+
+def guardian_consent_received(ctx: MailContext, *, student: str, when: str) -> Spec:
+    s = clean(student)
+    return Spec(
+        kind="guardian_consent_received", subject=f"Consent recorded for {s}",
+        category="account", icon="check", preheader=f"{s} can now save progress.",
+        heading="Consent recorded", greeting="Hello,",
+        paragraphs=(f"Thank you. We have recorded your consent for {s}, and they can now save "
+                    "progress, take practice questions and sit mock exams.",),
+        facts=(("Student", s), ("Recorded", when)),
+        button=Button("Open the family page", ctx.url("/app")),
+        after=("You can change optional choices or withdraw consent at any time from the family "
+               "page.",),
+    )
+
+
+def child_invite(ctx: MailContext, *, nickname: str, link: str, days_valid: int = 7,
+                 exam: ExamInfo | None = None) -> Spec:
+    n = clean(nickname)
+    return Spec(
+        kind="child_invite", subject="Your Examutor sign-in is ready", category="account",
+        icon="spark", exam=exam, preheader="Choose how you sign in.",
+        heading="Your sign-in is ready", greeting=_hi(n),
+        paragraphs=(f"A parent or guardian set up Examutor for you as {n}. Open the link below "
+                    "to choose how you sign in: with a password, or with Continue with Google.",
+                    "Your parent or guardian can see your progress and manage your account. "
+                    "Practice results are Examutor estimates, never official scores."),
+        facts=(("Link valid for", _days(days_valid)),),
+        button=Button("Set up my sign-in", link),
+        after=("If you were not expecting this, you can ignore it.",),
+    )
+
+
+def child_joined(ctx: MailContext, *, student: str) -> Spec:
+    s = clean(student)
+    return Spec(
+        kind="child_joined", subject=f"{s} has set up their sign-in", category="account",
+        icon="check", preheader="Their account is ready.",
+        heading=f"{s} is signed up", greeting="Hello,",
+        paragraphs=(f"{s} has chosen how to sign in to Examutor. You can follow their progress, "
+                    "study plan and mock results from your family page.",),
+        button=Button("Open the family page", ctx.url("/app")),
+    )
+
+
+def turning_18(ctx: MailContext, *, student: str, is_guardian: bool, days: int = 30) -> Spec:
+    s = clean(student)
+    who = f"{s} turns" if is_guardian else "You turn"
+    return Spec(
+        kind="turning_18", subject="Your Examutor account is changing hands soon"
+        if not is_guardian else f"{s} is turning 18",
+        category="account", icon="family",
+        preheader="At 18 the learner takes over their own account.",
+        heading="A change at age 18", greeting=_hi("" if is_guardian else s),
+        paragraphs=(f"{who} 18 in about {_days(days)}. At 18 the learner takes over their own "
+                    "account and reviews its settings. Guardian control then ends unless the "
+                    "learner asks to keep the guardian linked.",),
+        button=Button("Review settings", ctx.url("/app")),
+    )
+
+
+# --- Billing and access ----------------------------------------------------------------------
+
+
+def access_granted(ctx: MailContext, *, name: str, plan: str, ends: str, source: str,
+                   exam: ExamInfo | None = None) -> Spec:
+    return Spec(
+        kind="access_granted", subject=f"{plan} is now active", category="billing",
+        icon="ticket", exam=exam, preheader=f"Your {plan} access runs until {ends}.",
+        heading=f"{plan} is active", greeting=_hi(name),
+        paragraphs=(f"Your {plan} access is now active.",),
+        facts=(("Plan", plan), ("Active until", ends), ("How you got it", source)),
+        button=Button("Start studying", ctx.url("/app/plan")),
+        after=("This is a one-time pass. It does not renew by itself and nothing more will be "
+               "charged.",),
+    )
+
+
+def purchase_receipt(ctx: MailContext, *, name: str, plan: str, amount: str, order_ref: str,
+                     paid_on: str, ends: str, exam: ExamInfo | None = None) -> Spec:
+    return Spec(
+        kind="purchase_receipt", subject=f"Your Examutor receipt ({order_ref})",
+        category="billing", icon="receipt", exam=exam,
+        preheader=f"Thank you. {plan} is active until {ends}.",
+        heading="Thank you for your purchase", greeting=_hi(name),
+        paragraphs=(f"We have received your payment and {plan} is now active. This email is "
+                    "your receipt; the payment provider also sends its own invoice.",),
+        facts=(("Item", plan), ("Amount", amount), ("Paid on", paid_on),
+               ("Order reference", order_ref), ("Active until", ends)),
+        button=Button("Start studying", ctx.url("/app/plan")),
+        after=("A plan is a one-time pass. It does not renew by itself. If something is wrong "
+               f"with this order, write to {ctx.brand.support_email} and quote the reference.",),
+    )
+
+
+def refund_issued(ctx: MailContext, *, name: str, plan: str, amount: str, order_ref: str) -> Spec:
+    return Spec(
+        kind="refund_issued", subject=f"Your refund for {order_ref}", category="billing",
+        icon="receipt", preheader=f"{amount} is on its way back to you.",
+        heading="Your refund is on its way", greeting=_hi(name),
+        paragraphs=(f"We have refunded your order for {plan}. The money returns to your original "
+                    "payment method; your bank decides how long that takes, usually a few "
+                    "working days.",),
+        facts=(("Item", plan), ("Refunded", amount), ("Order reference", order_ref)),
+        after=(f"Paid access for this order has ended. Questions? Write to "
+               f"{ctx.brand.support_email}.",),
+    )
+
+
+def plan_ending_soon(ctx: MailContext, *, name: str, plan: str, ends: str, days_left: int,
+                     exam: ExamInfo | None = None) -> Spec:
+    return Spec(
+        kind="plan_ending_soon", subject=f"{plan} ends in {_days(days_left)}",
+        category="billing", icon="clock", exam=exam,
+        preheader=f"Your access runs until {ends}.",
+        heading=f"{plan} ends soon", greeting=_hi(name),
+        paragraphs=(f"Your {plan} access ends on {ends}, in {_days(days_left)}. Nothing renews "
+                    "by itself. Your progress, notes and history stay in your account, and the "
+                    "free lessons, practice and flashcards remain available.",),
+        button=Button("See options", ctx.url("/app/packages")),
+    )
+
+
+# --- Studying --------------------------------------------------------------------------------
+
+
+def study_reminder(ctx: MailContext, *, name: str, exam: ExamInfo, minutes: int,
+                   focus: str, streak_days: int = 0) -> Spec:
+    facts = [("Exam", exam.name), ("Today", f"{minutes} minutes"), ("Focus", focus)]
+    if streak_days > 1:
+        facts.append(("Streak", f"{streak_days} days"))
+    return Spec(
+        kind="study_reminder", subject=f"Your {exam.short} study plan for today",
+        category="learning", icon="clock", exam=exam,
+        preheader=f"{minutes} minutes on {focus}.", heading="Today's study plan",
+        greeting=_hi(name),
+        paragraphs=("A short, regular session beats a long, rare one. Here is today's plan.",),
+        facts=tuple(facts), button=Button("Start today's session", ctx.url("/app/plan")),
+    )
+
+
+def mock_report_ready(ctx: MailContext, *, name: str, exam: ExamInfo, mock_name: str,
+                      link: str) -> Spec:
+    return Spec(
+        kind="mock_report_ready", subject=f"Your {exam.short} mock report is ready",
+        category="learning", icon="chart", exam=exam, estimate_notice=True,
+        preheader="See where you gained and what to practise next.",
+        heading="Your mock report is ready", greeting=_hi(name),
+        paragraphs=(f"You finished {mock_name}. The report shows your results by skill, the "
+                    "questions to review and what to practise next. It is a labelled estimate "
+                    "that can be off by tens of points, and the method may improve over time.",),
+        button=Button("Open my report", link),
+    )
+
+
+def exam_feedback(ctx: MailContext, *, nickname: str, exam: ExamInfo, link: str) -> Spec:
+    n = clean(nickname)
+    return Spec(
+        kind="exam_feedback", subject=f"How did your {exam.name} exam go?",
+        category="learning", icon="chat", exam=exam,
+        preheader="One optional tap, and you can choose “prefer not to say”.",
+        heading="How did your exam go?", greeting=_hi(n),
+        paragraphs=(f"You told us you were sitting the {exam.name} exam. When you are ready, tell "
+                    "us how it went. It takes one tap, it is optional, and you can choose "
+                    "\"prefer not to say\".",),
+        button=Button("Tell us how it went", link),
+        after=("Your answer helps us check whether Examutor practice matches real results. It "
+               "is never shown to anyone else and does not change your practice scores.",),
+    )
+
+
+# --- Data and support ------------------------------------------------------------------------
+
+
+def data_export_ready(ctx: MailContext, *, link: str, hours_valid: int = 24) -> Spec:
+    return Spec(
+        kind="data_export_ready", subject="Your Examutor data export is ready",
+        category="security", icon="download", preheader="Download it while the link is valid.",
+        heading="Your data export is ready", greeting="Hello,",
+        paragraphs=("You asked for a copy of the data Examutor holds. It is ready to download "
+                    "after you sign in.",),
+        facts=(("Link valid for", f"{hours_valid} hours"),),
+        button=Button("Download my data", link),
+        note=("Keep it safe", "The file contains personal information. Do not forward this "
+              "email, and delete the file when you no longer need it."),
+    )
+
+
+def deletion_requested(ctx: MailContext, *, link: str, subject_of: str = "your account",
+                       days_to_delete: int = 30) -> Spec:
+    return Spec(
+        kind="deletion_requested", subject="Confirm deleting your Examutor data",
+        category="security", icon="shield", preheader="Nothing is deleted until you confirm.",
+        heading="Confirm deletion", greeting="Hello,",
+        paragraphs=(f"We received a request to delete {subject_of} and its data. Nothing is "
+                    "deleted until you confirm with the button below.",),
+        button=Button("Confirm deletion", link),
+        note=("Did not ask for this?", "Ignore this email and nothing will be deleted. "
+              "Consider resetting your password."),
+        after=(f"After you confirm we delete the data within {_days(days_to_delete)}, as set out "
+               "in our retention policy, and email you once it is done.",),
+    )
+
+
+def deletion_complete(ctx: MailContext) -> Spec:
+    return Spec(
+        kind="deletion_complete", subject="Your Examutor data has been deleted",
+        category="security", icon="check", preheader="This is the last email we will send.",
+        heading="Your data has been deleted", greeting="Hello,",
+        paragraphs=("As requested, we have deleted the account and its personal data. Records "
+                    "the law requires us to keep, such as tax and billing records, remain only "
+                    "for that purpose. Backups are overwritten on their normal schedule.",
+                    "This is the last email we will send about this account."),
+        after=(f"Questions? Write to {ctx.brand.privacy_email}.",),
+    )
+
+
+def support_reply(ctx: MailContext, *, name: str, case_ref: str, reply: str) -> Spec:
+    return Spec(
+        kind="support_reply", subject=f"Re: your Examutor question ({case_ref})",
+        category="account", icon="chat", preheader="A reply from Examutor support.",
+        heading="A reply from support", greeting=_hi(name),
+        paragraphs=tuple(p for p in reply.split("\n\n") if p.strip()),
+        facts=(("Case", case_ref),),
+        after=(f"Reply to this email or write to {ctx.brand.support_email} and quote the case "
+               "reference.",),
+    )
+
+
+@dataclass(frozen=True)
+class Template:
+    build: Callable[..., Spec]
+    status: str  # "live" = the app sends it today, "ready" = waiting for its feature
+    when: str  # one line for docs/product/EMAILS.md
+
+
+CATALOG: dict[str, Template] = {
+    "verify_email": Template(verify_email, "live", "Right after sign-up"),
+    "welcome": Template(welcome, "ready", "After the email is confirmed"),
+    "reset_password": Template(reset_password, "live", "Forgot password"),
+    "password_changed": Template(password_changed, "ready", "After a password change"),
+    "account_exists": Template(account_exists, "live", "Sign-up with an email already in use"),
+    "guardian_consent": Template(guardian_consent, "live", "Parent adds a student under 18"),
+    "guardian_consent_received": Template(guardian_consent_received, "ready",
+                                          "Parent confirms consent"),
+    "child_invite": Template(child_invite, "live", "After consent, to the child's own email"),
+    "child_joined": Template(child_joined, "ready", "Child finishes sign-in, to the parent"),
+    "turning_18": Template(turning_18, "ready", "About 30 days before a student turns 18"),
+    "access_granted": Template(access_granted, "ready", "Voucher or admin grant activates a plan"),
+    "purchase_receipt": Template(purchase_receipt, "ready", "Payment confirmed (Paddle, later)"),
+    "refund_issued": Template(refund_issued, "ready", "Refund processed (Paddle, later)"),
+    "plan_ending_soon": Template(plan_ending_soon, "ready", "A few days before a pass ends"),
+    "study_reminder": Template(study_reminder, "ready", "Daily or weekly, if the learner opts in"),
+    "mock_report_ready": Template(mock_report_ready, "ready", "A mock exam is finished"),
+    "exam_feedback": Template(exam_feedback, "live", "About 14 days after the exam date"),
+    "data_export_ready": Template(data_export_ready, "ready", "A data export is prepared"),
+    "deletion_requested": Template(deletion_requested, "ready", "Deletion asked for"),
+    "deletion_complete": Template(deletion_complete, "ready", "Deletion finished"),
+    "support_reply": Template(support_reply, "ready", "Staff reply to a support case"),
+}
+
+
+def to_message(ctx: MailContext, to: str, spec: Spec) -> EmailMessage:
+    return EmailMessage(to=to, subject=spec.subject, text=render_text(spec, ctx.brand),
+                        html=render_html(spec, ctx.brand), stream=_stream(spec))
+
+
+def _stream(spec: Spec) -> str:
+    # Postmark message streams: transactional by default; study emails go to the broadcast stream
+    # so they can have their own unsubscribe handling once a provider is chosen.
+    return "broadcast" if spec.category == "learning" else "outbound"
+
+
+def build(ctx: MailContext, kind: str, to: str, **data: Any) -> EmailMessage:
+    """Build the message for one kind. Raises KeyError for an unknown kind."""
+    return to_message(ctx, to, CATALOG[kind].build(ctx, **data))
