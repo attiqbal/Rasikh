@@ -152,15 +152,16 @@ def test_gre_and_gmat_videos_are_listed_per_exam(exam: str, total: int, starts: 
 def test_lessons_endpoint_returns_only_the_chosen_exams_videos(
     client: TestClient, mail: FakeEmailSender
 ) -> None:
+    app.dependency_overrides[get_settings] = lambda: Settings(serve_unreviewed_items=True)
     sid, _csrf = consented_student(client, mail)
-    for exam, own in (("gre", "GRE-"), ("gmat", "GM-"), ("sat", "")):
+    for exam, own in (("gre", "GRE-"), ("gmat", "GM"), ("sat", "")):
         body = client.get(f"/api/v1/students/{sid}/lessons?exam={exam}").json()
         shown = body["orientation"] + [v for vs in body["library"].values() for v in vs]
         assert shown
         if own:
             assert all(v["label"].startswith(own) and v["draft"] for v in shown)
         else:
-            assert not any(v["label"].startswith(("GRE-", "GM-")) for v in shown)
+            assert not any(v["label"].startswith(("GRE-", "GM")) for v in shown)
     lessons_gre = client.get(f"/api/v1/students/{sid}/lessons?exam=gre").json()["lessons"]
     assert any(x["videos"] > 0 for x in lessons_gre)
     one = next(x for x in lessons_gre if x["videos"] > 0)

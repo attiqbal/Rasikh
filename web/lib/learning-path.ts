@@ -68,8 +68,8 @@ const videoStatus = (v: Video | undefined): Status =>
 /** Where a video plays: exam-guide videos on the Mock tab, everything else on Learn. */
 export const watchHref = (studentId: string, label: string, area: Area = "learn") =>
   area === "mock" ? `/app/s/${studentId}/mock/watch/${label}` : `/app/s/${studentId}/watch/${label}`;
-/** Which course a video belongs to, from its label (GRE-..., GM-...); anything else is SAT. */
-export const examOfLabel = (label: string): string => (label.startsWith("GRE-") ? "gre" : label.startsWith("GM-") ? "gmat" : "sat");
+/** Which course a video belongs to, from its label (GRE-..., GM-..., GMAT-...); anything else is SAT. */
+export const examOfLabel = (label: string): string => (label.startsWith("GRE-") ? "gre" : label.startsWith("GM") ? "gmat" : "sat");
 export const lessonHref = (studentId: string, lessonId: string) => `/app/s/${studentId}/lessons/${lessonId}`;
 
 const sum = (units: UnitView[], k: "done" | "total") => units.reduce((n, u) => n + u[k], 0);
