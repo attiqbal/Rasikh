@@ -44,7 +44,7 @@ def test_set_is_whole(set_id: str) -> None:
 
 @pytest.mark.parametrize("item", ITEMS, ids=lambda i: i["question_id"])
 def test_item_is_well_formed(item: dict) -> None:
-    assert item["status"] == "draft" and item["version"] == 1
+    assert item["status"] in ("draft", "approved") and item["version"] == 1
     assert item["skill_id"] in SKILL_IDS
     assert SKILL_IDS[item["skill_id"]]["section"] == item["section"]
     assert [o[:2] for o in item["options"]] == ["A)", "B)", "C)"]

@@ -19,6 +19,9 @@ sys.path.insert(0, str(Path(__file__).parent))
 import level2_sets as ls  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import approvals  # noqa: E402
+
 OUT = ROOT / "content" / "cfa-l2" / "items" / "batch-001.json"
 SKILLS = {s["name"]: s for s in json.loads(
     (ROOT / "content/cfa-l2/blueprint/skills.json").read_text())["skills"]}
@@ -133,6 +136,7 @@ def main() -> None:
             made += 1
     drop = dropped_sets()
     items = [i for i in items if i["set_id"] not in drop]
+    items = approvals.stamp(items, "cfa-l2")
     text = json.dumps({"exam": "cfa-l2", "batch": 1, "items": items}, indent=1, ensure_ascii=False) + "\n"
     if args.check:
         assert OUT.read_text() == text, "batch-001.json is out of date: rerun build_level2.py"

@@ -1,0 +1,567 @@
+{
+ "exam": "gmat",
+ "tag": "AQ2",
+ "note": "40 original GMAT Focus Quant problem-solving items: 20 on equations, inequalities, absolute value and quadratics, 20 on work, rate, distance, interest and set word problems; 30 hard, 10 medium.",
+ "items": [
+  {
+   "kind": "mc",
+   "skill": "GM-QR-03",
+   "diff": 6,
+   "stem": "If |2x - 5| = x + 1, what is the sum of all values of x that satisfy the equation?",
+   "key": "22/3",
+   "wrong": [
+    "6",
+    "8",
+    "14/3",
+    "26/3"
+   ],
+   "explanation": "Case 2x - 5 = x + 1 gives x = 6; case 2x - 5 = -(x + 1) gives x = 4/3, and both make x + 1 nonnegative, so the sum is 22/3. Keeping only the positive case gives 6, and negating only the 1 gives x = 2 and a sum of 8."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-03",
+   "diff": 7,
+   "stem": "How many integers x satisfy |x - 3| + |x + 2| < 9?",
+   "key": "8",
+   "wrong": [
+    "9",
+    "10",
+    "7",
+    "6"
+   ],
+   "explanation": "The left side is the total distance from x to 3 and to -2; it equals 5 on [-2, 3], equals 2x - 1 for x > 3 (so x < 5) and 1 - 2x for x < -2 (so x > -4). The integers -3 through 4 give 8; including an endpoint such as -4 or 5 gives 9."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-03",
+   "diff": 6,
+   "stem": "The equation x^2 - kx + 24 = 0, where k is a constant, has two roots that are both positive integers. How many different values of k are possible?",
+   "key": "4",
+   "wrong": [
+    "8",
+    "3",
+    "5",
+    "6"
+   ],
+   "explanation": "The roots multiply to 24 and add to k, so the root pairs are {1, 24}, {2, 12}, {3, 8}, {4, 6}, giving k = 25, 14, 11, 10. Counting ordered pairs of roots doubles this to the trap answer 8."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-03",
+   "diff": 6,
+   "stem": "If r and s are the two roots of x^2 - 6x + 4 = 0, what is the value of r/s + s/r?",
+   "key": "7",
+   "wrong": [
+    "9",
+    "8",
+    "3/2",
+    "5/2"
+   ],
+   "explanation": "r/s + s/r = (r^2 + s^2)/(rs), and r^2 + s^2 = (r + s)^2 - 2rs = 36 - 8 = 28, so the value is 28/4 = 7. Forgetting to subtract 2rs gives 36/4 = 9."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-03",
+   "diff": 6,
+   "stem": "How many integers n with -10 <= n <= 10 satisfy (n - 2)(n + 5)(n - 9) < 0?",
+   "key": "11",
+   "wrong": [
+    "10",
+    "12",
+    "6",
+    "9"
+   ],
+   "explanation": "The product is negative for n < -5 and for 2 < n < 9, so the integers are -10 through -6 (5 values) and 3 through 8 (6 values), 11 in total. Counting only the middle interval gives 6, and including a zero such as 2 or 9 gives 12."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-03",
+   "diff": 6,
+   "stem": "For how many integer values of k does the equation x^2 + kx + 9 = 0 have no real solutions?",
+   "key": "11",
+   "wrong": [
+    "10",
+    "12",
+    "5",
+    "13"
+   ],
+   "explanation": "No real solutions requires k^2 - 36 < 0, so -6 < k < 6, which holds for the integers -5 through 5. Forgetting negative k gives 5, and including k = 6 and k = -6 (where there is one repeated root) gives 13."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-03",
+   "diff": 6,
+   "stem": "How many ordered pairs of positive integers (x, y) satisfy x^2 - y^2 = 45?",
+   "key": "3",
+   "wrong": [
+    "6",
+    "2",
+    "4",
+    "5"
+   ],
+   "explanation": "Write (x - y)(x + y) = 45 with x + y > x - y > 0: the factor pairs (1, 45), (3, 15), (5, 9) give (23, 22), (9, 6), (7, 2). Factors must have equal parity, which all odd pairs do; swapping factor order would make y negative, so 6 is a trap."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-03",
+   "diff": 6,
+   "stem": "If x < 0, which of the following is equal to sqrt((x - 4)^2) + |x| ?",
+   "key": "4 - 2x",
+   "wrong": [
+    "4",
+    "2x - 4",
+    "4 + 2x",
+    "-4"
+   ],
+   "explanation": "Since x < 0, x - 4 is negative, so sqrt((x - 4)^2) = 4 - x, and |x| = -x; the sum is 4 - 2x. Treating the root as x - 4 gives -4, and treating |x| as x gives 4."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-03",
+   "diff": 4,
+   "stem": "The equation x^2 + bx + 16 = 0, where b > 0, has exactly one real solution. What is that solution?",
+   "key": "-4",
+   "wrong": [
+    "4",
+    "-8",
+    "8",
+    "-2"
+   ],
+   "explanation": "Exactly one solution means b^2 = 64, so b = 8 and the equation is (x + 4)^2 = 0, giving x = -4. The trap is answering 8 (the value of b) or 4 (dropping the sign)."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-03",
+   "diff": 5,
+   "stem": "If (x + 1)/(x - 2) = (x + 5)/(x + 1), what is the value of x?",
+   "key": "11",
+   "wrong": [
+    "-11",
+    "9",
+    "3",
+    "7"
+   ],
+   "explanation": "Cross-multiplying gives x^2 + 2x + 1 = x^2 + 3x - 10, so x = 11, which does not make any denominator zero. Sign slips while expanding (x + 5)(x - 2) lead to -11 or 9."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-03",
+   "diff": 6,
+   "stem": "If x and y are integers such that xy = -12 and x + y > 0, how many ordered pairs (x, y) are possible?",
+   "key": "6",
+   "wrong": [
+    "3",
+    "12",
+    "4",
+    "5"
+   ],
+   "explanation": "The unordered pairs with product -12 and positive sum are {12, -1}, {6, -2}, {4, -3}, and each can be ordered two ways, giving 6. Forgetting order gives 3; ignoring the sum condition gives 12."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-03",
+   "diff": 6,
+   "stem": "If |x + 1| <= 4 and |y - 2| <= 3, what is the difference between the greatest possible value and the least possible value of x - y?",
+   "key": "14",
+   "wrong": [
+    "4",
+    "10",
+    "7",
+    "12"
+   ],
+   "explanation": "The conditions give -5 <= x <= 3 and -1 <= y <= 5, so x - y ranges from -5 - 5 = -10 to 3 - (-1) = 4, a difference of 14. Stopping at the greatest value gives 4 and at the size of the least value gives 10."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-03",
+   "diff": 5,
+   "stem": "One root of the equation 2x^2 + kx - 15 = 0, where k is a constant, is 3. What is the other root?",
+   "key": "-5/2",
+   "wrong": [
+    "-5",
+    "5/2",
+    "-3/2",
+    "5"
+   ],
+   "explanation": "The product of the roots is -15/2, so the other root is (-15/2)/3 = -5/2 (equivalently k = -1 and 2x^2 - x - 15 = (x - 3)(2x + 5)). Forgetting to divide by the leading coefficient 2 gives -5."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-03",
+   "diff": 5,
+   "stem": "How many integers x satisfy x^2 < 5x + 14?",
+   "key": "8",
+   "wrong": [
+    "9",
+    "7",
+    "10",
+    "6"
+   ],
+   "explanation": "Rearranged, (x - 7)(x + 2) < 0, so -2 < x < 7, which contains the integers -1 through 6, that is 8 integers. Including one endpoint gives 9 and both gives 10."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-03",
+   "diff": 6,
+   "stem": "How many real numbers x satisfy ||x - 2| - 3| = 1 ?",
+   "key": "4",
+   "wrong": [
+    "2",
+    "3",
+    "1",
+    "0"
+   ],
+   "explanation": "The equation means |x - 2| - 3 = 1 or -1, so |x - 2| = 4 or 2, giving x = 6, -2, 4, 0. Taking only the positive branch at either level gives 2."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-03",
+   "diff": 7,
+   "stem": "If x + 1/x = 5, what is the value of x^3 + 1/x^3 ?",
+   "key": "110",
+   "wrong": [
+    "125",
+    "115",
+    "120",
+    "95"
+   ],
+   "explanation": "Cubing gives x^3 + 1/x^3 + 3(x + 1/x) = 125, so x^3 + 1/x^3 = 125 - 15 = 110. Ignoring the cross terms when cubing gives the trap answer 125."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-03",
+   "diff": 6,
+   "stem": "What is the product of all real solutions of x^2 - 7|x| + 10 = 0 ?",
+   "key": "100",
+   "wrong": [
+    "10",
+    "-100",
+    "0",
+    "49"
+   ],
+   "explanation": "Since x^2 = |x|^2, the equation is (|x| - 2)(|x| - 5) = 0, so x = 2, -2, 5, -5 and the product is (-4)(-25) = 100. Treating it as x^2 - 7x + 10 = 0 gives only 2 and 5 and the product 10."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-03",
+   "diff": 6,
+   "stem": "If -3 < a < 2 and -1 < b < 4, which of the following could be the value of ab?",
+   "key": "-11",
+   "wrong": [
+    "8",
+    "-12",
+    "9",
+    "12"
+   ],
+   "explanation": "The extreme products come from the endpoints: (-3)(4) = -12 and (2)(4) = 8, both excluded because the inequalities are strict, so ab lies strictly between -12 and 8; -11 works with a = -2.8 and b = 55/14, about 3.93. The trap is choosing an endpoint value such as 8 or -12."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-03",
+   "diff": 5,
+   "stem": "If x + y = 7 and x^2 + y^2 = 29, what is the value of |x - y| ?",
+   "key": "3",
+   "wrong": [
+    "9",
+    "1",
+    "5",
+    "7"
+   ],
+   "explanation": "From (x + y)^2 = 49, xy = (49 - 29)/2 = 10, so (x - y)^2 = 29 - 20 = 9 and |x - y| = 3. Stopping at (x - y)^2 gives 9."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-03",
+   "diff": 7,
+   "stem": "The solution set of the inequality x^2 + bx + c < 0, where b and c are constants, is -3 < x < 5. What is the value of b + c?",
+   "key": "-17",
+   "wrong": [
+    "17",
+    "-13",
+    "13",
+    "-2"
+   ],
+   "explanation": "The quadratic must be (x + 3)(x - 5) = x^2 - 2x - 15, so b = -2 and c = -15 and b + c = -17. Using (x - 3)(x + 5) instead gives b = 2 and b + c = -13."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-04",
+   "diff": 6,
+   "stem": "Working together at their constant rates, Ines and Tobias can sort a shipment in 6 hours. Working alone, Ines needs 5 fewer hours than Tobias needs alone. How many hours does Ines need to sort the shipment alone?",
+   "key": "10",
+   "wrong": [
+    "15",
+    "12",
+    "9",
+    "8"
+   ],
+   "explanation": "With Ines taking a hours, 1/a + 1/(a + 5) = 1/6 gives a^2 - 7a - 30 = 0, so a = 10 (Tobias takes 15). Answering 15 gives Tobias's time, and 12 comes from doubling the joint time."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-04",
+   "diff": 6,
+   "stem": "Pipe X alone fills a tank in 12 hours and pipe Y alone fills it in 18 hours. Starting with an empty tank, both pipes are opened for 3 hours, and then pipe X is shut off. How many more hours does pipe Y need to fill the tank?",
+   "key": "10.5",
+   "wrong": [
+    "7",
+    "9",
+    "12",
+    "13.5"
+   ],
+   "explanation": "In 3 hours both fill 3(1/12 + 1/18) = 5/12 of the tank, leaving 7/12, which Y fills in (7/12)(18) = 10.5 hours. Ignoring Y's work in the first 3 hours leaves 3/4 of the tank and gives 13.5."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-04",
+   "diff": 6,
+   "stem": "An inlet valve can fill an empty pool in 6 hours, and a drain can empty a full pool in 10 hours. The pool is one-third full when both the inlet and the drain are opened at the same time. How many hours will it take for the pool to become full?",
+   "key": "10",
+   "wrong": [
+    "15",
+    "5",
+    "7.5",
+    "12"
+   ],
+   "explanation": "The net rate is 1/6 - 1/10 = 1/15 pool per hour, and 2/3 of the pool remains, so it takes (2/3)(15) = 10 hours. Forgetting the pool is already one-third full gives 15, and adding the rates gives 2.5-type answers."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-04",
+   "diff": 6,
+   "stem": "A courier drives a route made of three segments of equal length. She drives the first segment at 30 miles per hour, the second at 40 miles per hour, and the third at 60 miles per hour. What is her average speed, in miles per hour, for the whole route?",
+   "key": "40",
+   "wrong": [
+    "130/3",
+    "45",
+    "42",
+    "36"
+   ],
+   "explanation": "Average speed is total distance over total time: with each segment 120 miles, the times are 4, 3, and 2 hours, so the speed is 360/9 = 40. Averaging the three speeds directly gives 130/3."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-04",
+   "diff": 4,
+   "stem": "A cyclist leaves a town at 9:00 a.m. riding at a constant 12 miles per hour. At 10:30 a.m., a van leaves the same point and follows the same road at a constant 48 miles per hour. At what time does the van catch up with the cyclist?",
+   "key": "11:00 a.m.",
+   "wrong": [
+    "11:30 a.m.",
+    "10:45 a.m.",
+    "11:15 a.m.",
+    "12:00 noon"
+   ],
+   "explanation": "By 10:30 the cyclist is 18 miles ahead, and the van closes the gap at 48 - 12 = 36 miles per hour, taking half an hour. Dividing the head start by 48 instead of the relative speed 36 gives a time that is too early."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-04",
+   "diff": 4,
+   "stem": "A boat travels 36 kilometers downstream in 2 hours and returns the same 36 kilometers upstream in 3 hours. If the boat's speed in still water and the speed of the current are both constant, what is the speed of the current, in kilometers per hour?",
+   "key": "3",
+   "wrong": [
+    "6",
+    "15",
+    "2",
+    "4"
+   ],
+   "explanation": "Downstream speed is 18 and upstream speed is 12, so the current is half their difference, (18 - 12)/2 = 3. Taking the full difference gives 6, and 15 is the boat's still-water speed."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-04",
+   "diff": 6,
+   "stem": "Two trains run toward each other on parallel tracks between stations 380 miles apart. The first leaves its station at 1:00 p.m. at 50 miles per hour; the second leaves the other station at 2:00 p.m. at 60 miles per hour. How far from the first train's station are they when they pass each other?",
+   "key": "200",
+   "wrong": [
+    "180",
+    "190",
+    "150",
+    "230"
+   ],
+   "explanation": "By 2:00 the first train has gone 50 miles, leaving 330 miles that close at 110 miles per hour, which takes 3 hours, so the first train has gone 50 + 150 = 200 miles. Ignoring the head start gives 380(50/110), about 173, and omitting the first hour's distance gives 150."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-04",
+   "diff": 6,
+   "stem": "A deposit of $5,000 earns 8 percent annual interest compounded semiannually. How many dollars more interest does it earn in one year than it would earn at 8 percent simple annual interest?",
+   "key": "8",
+   "wrong": [
+    "16",
+    "4",
+    "32",
+    "0"
+   ],
+   "explanation": "Semiannual compounding applies 4 percent twice: 5,000(1.04)^2 = 5,408, so interest is $408 versus $400 simple, a difference of $8. Assuming compounding makes no difference within one year gives 0."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-04",
+   "diff": 5,
+   "stem": "An investor divides $12,000 between two accounts, one paying 5 percent and the other 8 percent simple annual interest. After one year the two accounts together have earned $831 in interest. How many dollars were placed in the 8 percent account?",
+   "key": "7700",
+   "wrong": [
+    "4300",
+    "6000",
+    "7200",
+    "8300"
+   ],
+   "explanation": "If x dollars earn 8 percent, then 0.05(12,000 - x) + 0.08x = 831, so 600 + 0.03x = 831 and x = 7,700. Solving for the 5 percent account instead gives 4,300."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-04",
+   "diff": 5,
+   "stem": "A savings bond worth $2,500 grows to $3,025 in two years at a fixed annual interest rate compounded annually. What is the annual interest rate?",
+   "key": "10%",
+   "wrong": [
+    "10.5%",
+    "21%",
+    "11%",
+    "9%"
+   ],
+   "explanation": "3,025/2,500 = 1.21 = (1.1)^2, so the annual rate is 10 percent. Treating the 21 percent total gain as one year gives 21%, and splitting it as simple interest gives 10.5%."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-04",
+   "diff": 6,
+   "stem": "Of the 80 students in a language program, 44 study French, 36 study Spanish, and 18 study neither language. How many students study exactly one of the two languages?",
+   "key": "44",
+   "wrong": [
+    "62",
+    "26",
+    "18",
+    "36"
+   ],
+   "explanation": "Students studying at least one language number 80 - 18 = 62, so both = 44 + 36 - 62 = 18, and exactly one = 62 - 18 = 44. Answering 62 counts those taking both, and 18 is the overlap itself."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-04",
+   "diff": 7,
+   "stem": "At a firm of 100 employees, 50 use spreadsheet software, 45 use design software, and 40 use database software. Ten employees use all three, and 8 use none of the three. How many employees use exactly two of the three?",
+   "key": "23",
+   "wrong": [
+    "33",
+    "43",
+    "13",
+    "28"
+   ],
+   "explanation": "92 employees use at least one; the counts 50 + 45 + 40 = 135 count exactly-two users twice and all-three users three times, so 135 - 92 = (exactly two) + 2(10), giving 23. Forgetting the second extra count for the triple group gives 33."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-04",
+   "diff": 6,
+   "stem": "Of the 60 members of a club, 38 enjoy hiking and 31 enjoy kayaking. What is the difference between the greatest possible and the least possible number of members who enjoy both activities?",
+   "key": "22",
+   "wrong": [
+    "31",
+    "9",
+    "29",
+    "7"
+   ],
+   "explanation": "The overlap is at most 31 (all kayakers hike) and at least 38 + 31 - 60 = 9, so the difference is 22. Assuming the least overlap is 0 gives 31, and 9 is only the minimum."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-04",
+   "diff": 4,
+   "stem": "Six painters working at the same constant rate can paint 4 identical houses in 10 days. At that rate, how many days would 5 painters need to paint 3 such houses?",
+   "key": "9",
+   "wrong": [
+    "10",
+    "8",
+    "12",
+    "7.5"
+   ],
+   "explanation": "One house takes 6(10)/4 = 15 painter-days, so 3 houses take 45 painter-days, or 9 days for 5 painters. Scaling only for houses gives 7.5, and scaling only for painters gives 12."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-04",
+   "diff": 6,
+   "stem": "A driver covers a 200-mile trip at a constant speed. Had the speed been 10 miles per hour faster, the trip would have taken 1 hour less. What was the driver's actual speed, in miles per hour?",
+   "key": "40",
+   "wrong": [
+    "50",
+    "30",
+    "45",
+    "35"
+   ],
+   "explanation": "200/v - 200/(v + 10) = 1 gives v^2 + 10v - 2,000 = 0, so v = 40 (the trip takes 5 hours instead of 4). Answering 50 gives the faster hypothetical speed."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-04",
+   "diff": 7,
+   "stem": "Rosa can assemble a cabinet in 4 hours and Dev can assemble it in 6 hours, each working alone at a constant rate. They take turns working one hour each, Rosa first, with only one person working at a time. How long does it take to assemble the cabinet?",
+   "key": "4 hours 40 minutes",
+   "wrong": [
+    "4 hours 48 minutes",
+    "5 hours",
+    "4 hours 30 minutes",
+    "2 hours 24 minutes"
+   ],
+   "explanation": "Each two-hour cycle completes 1/4 + 1/6 = 5/12, so after 4 hours 10/12 is done; Rosa then needs (2/12)/(1/4) = 2/3 hour, for 4 hours 40 minutes. Assuming Dev works the final stretch gives 5 hours, and working simultaneously gives 2 hours 24 minutes."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-04",
+   "diff": 6,
+   "stem": "Two runners start together from the same point on a 400-meter circular track and run in the same direction at constant speeds of 5 meters per second and 3 meters per second. After how many seconds are both runners next at the starting point at the same time?",
+   "key": "400",
+   "wrong": [
+    "200",
+    "240",
+    "1200",
+    "80"
+   ],
+   "explanation": "The faster runner is at the start every 80 seconds and the slower every 400/3 seconds; the first common time is when 5t and 3t are both multiples of 400, which is t = 400. The time for the faster runner to lap the slower (400/2 = 200) is the trap."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-04",
+   "diff": 6,
+   "stem": "An amount invested at simple annual interest grows to $5,900 after 3 years and to $6,500 after 5 years. What is the annual interest rate?",
+   "key": "6%",
+   "wrong": [
+    "5%",
+    "12%",
+    "4%",
+    "7.5%"
+   ],
+   "explanation": "Interest is $600 over 2 years, or $300 per year, so the principal is 5,900 - 3(300) = 5,000 and the rate is 300/5,000 = 6%. Dividing 300 by 6,500 or 5,900 gives about 5%, and using the two-year interest gives 12%."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-04",
+   "diff": 7,
+   "stem": "In a survey, the ratio of respondents who own a bicycle to those who do not is 3 to 2. One-third of the bicycle owners and three-fourths of the non-owners own a scooter. If 120 respondents own a scooter, how many people were surveyed?",
+   "key": "240",
+   "wrong": [
+    "200",
+    "180",
+    "300",
+    "288"
+   ],
+   "explanation": "With 3k owners and 2k non-owners, scooter owners number k + 1.5k = 2.5k = 120, so k = 48 and 5k = 240. The main trap is applying each fraction to the whole survey rather than to its own group."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-04",
+   "diff": 6,
+   "stem": "Lena can complete a job in 8 days and Omar in 12 days, each working alone at a constant rate. They work together for 2 days, after which Lena leaves and Omar finishes the job alone. If the $600 fee is divided in proportion to the work each did, how many dollars does Lena receive?",
+   "key": "150",
+   "wrong": [
+    "240",
+    "300",
+    "360",
+    "200"
+   ],
+   "explanation": "Lena works only 2 days at 1/8 job per day, completing 1/4 of the job, so she gets 600/4 = $150. Splitting by rates (3:2) gives 360 for Lena, and splitting evenly gives 300."
+  }
+ ]
+}

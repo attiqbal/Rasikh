@@ -1,0 +1,583 @@
+{
+ "exam": "gmat",
+ "tag": "AR2",
+ "note": "Ten original GMAT Focus Reading Comprehension passages (invented topics, 150-250 words) with 36 questions on main idea, detail, inference, function and evaluation.",
+ "items": [
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 2,
+   "stem": "The primary purpose of the passage is to",
+   "key": "explain why an expected pattern of colonization did not occur on one island",
+   "wrong": [
+    "argue that mosses are generally poor colonizers of newly formed volcanic land",
+    "describe the methods that ecologists use to survey newly formed islands",
+    "compare how well several lichen species tolerate sulfur compounds",
+    "challenge the view that wind is the main way spores reach islands"
+   ],
+   "explanation": "The passage opens with an expectation (mosses first) that failed on Teralune and spends the rest explaining why. The passage does not generalize about mosses everywhere, and the sulfur and wind details serve the main explanation rather than being its purpose.",
+   "stimulus": "When the volcanic island of Teralune emerged from the sea in the 1960s, ecologists expected mosses to be its first plant-like colonizers, as they had been on several comparable islands. Instead, surveys during the island's first two decades found that crustose lichens dominated bare lava surfaces, while mosses remained confined to a few damp crevices. Botanist Halvard Okonjo proposed that the difference lay not in the arrival of spores, which wind delivered to Teralune in abundance, but in the surface itself. Teralune's lava had cooled into a glassy, nearly impermeable crust that held almost no water after rain. Mosses, which absorb moisture directly through their leaves, could not persist on such surfaces through dry spells, whereas lichens can suspend their metabolism when dried out and resume it within minutes of wetting.\n\nOkonjo's account was initially doubted because lichens also dominated Teralune's few porous ash fields, where water retention should have favored mosses. Later work resolved the puzzle: the ash fields were rich in sulfur compounds that inhibited moss growth but that the dominant lichen species tolerated. Thus the ash fields did not contradict Okonjo's explanation so much as add a chemical barrier to the physical one he had identified. Researchers now caution that the order in which organisms colonize new land may depend less on which species arrive first than on which can survive the conditions they find.",
+   "passage_id": "AR2-P01"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 2,
+   "stem": "According to the passage, lichens were able to persist on Teralune's glassy lava because they",
+   "key": "can resume their metabolism shortly after being wetted again",
+   "wrong": [
+    "absorb moisture directly through their leaves during heavy rain",
+    "reached the island well before any moss spores arrived",
+    "produce chemical compounds that slowly break down the lava crust",
+    "grow mainly in the damp crevices that the lava contains"
+   ],
+   "explanation": "The passage states lichens suspend metabolism when dry and resume it within minutes of wetting. Absorbing moisture through leaves is what mosses do, and the passage explicitly denies that order of arrival explains the pattern.",
+   "stimulus": "When the volcanic island of Teralune emerged from the sea in the 1960s, ecologists expected mosses to be its first plant-like colonizers, as they had been on several comparable islands. Instead, surveys during the island's first two decades found that crustose lichens dominated bare lava surfaces, while mosses remained confined to a few damp crevices. Botanist Halvard Okonjo proposed that the difference lay not in the arrival of spores, which wind delivered to Teralune in abundance, but in the surface itself. Teralune's lava had cooled into a glassy, nearly impermeable crust that held almost no water after rain. Mosses, which absorb moisture directly through their leaves, could not persist on such surfaces through dry spells, whereas lichens can suspend their metabolism when dried out and resume it within minutes of wetting.\n\nOkonjo's account was initially doubted because lichens also dominated Teralune's few porous ash fields, where water retention should have favored mosses. Later work resolved the puzzle: the ash fields were rich in sulfur compounds that inhibited moss growth but that the dominant lichen species tolerated. Thus the ash fields did not contradict Okonjo's explanation so much as add a chemical barrier to the physical one he had identified. Researchers now caution that the order in which organisms colonize new land may depend less on which species arrive first than on which can survive the conditions they find.",
+   "passage_id": "AR2-P01"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 4,
+   "stem": "It can be inferred from the passage that if Teralune's ash fields had contained no sulfur compounds, researchers would have expected",
+   "key": "mosses to compete more successfully there than on the glassy lava",
+   "wrong": [
+    "lichens to be entirely absent from both the ash fields and the lava",
+    "moss spores to reach the ash fields in smaller numbers",
+    "the lava surfaces to retain more water after rainfall",
+    "lichens to dominate the porous ash fields even more completely"
+   ],
+   "explanation": "The ash fields are porous and retain water, which 'should have favored mosses'; sulfur was the only added barrier. Without it, Okonjo's water-based account predicts mosses would do better there than on dry lava. The trap is assuming lichens win everywhere regardless of conditions.",
+   "stimulus": "When the volcanic island of Teralune emerged from the sea in the 1960s, ecologists expected mosses to be its first plant-like colonizers, as they had been on several comparable islands. Instead, surveys during the island's first two decades found that crustose lichens dominated bare lava surfaces, while mosses remained confined to a few damp crevices. Botanist Halvard Okonjo proposed that the difference lay not in the arrival of spores, which wind delivered to Teralune in abundance, but in the surface itself. Teralune's lava had cooled into a glassy, nearly impermeable crust that held almost no water after rain. Mosses, which absorb moisture directly through their leaves, could not persist on such surfaces through dry spells, whereas lichens can suspend their metabolism when dried out and resume it within minutes of wetting.\n\nOkonjo's account was initially doubted because lichens also dominated Teralune's few porous ash fields, where water retention should have favored mosses. Later work resolved the puzzle: the ash fields were rich in sulfur compounds that inhibited moss growth but that the dominant lichen species tolerated. Thus the ash fields did not contradict Okonjo's explanation so much as add a chemical barrier to the physical one he had identified. Researchers now caution that the order in which organisms colonize new land may depend less on which species arrive first than on which can survive the conditions they find.",
+   "passage_id": "AR2-P01"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 3,
+   "stem": "The author mentions that wind delivered spores to Teralune 'in abundance' primarily in order to",
+   "key": "rule out one possible explanation for the scarcity of mosses",
+   "wrong": [
+    "show that lichens arrived on the island before mosses did",
+    "explain how the ash fields came to contain sulfur compounds",
+    "suggest that Teralune's climate differs from that of similar islands",
+    "support the claim that mosses absorb water through their leaves"
+   ],
+   "explanation": "Okonjo argues the difference lay 'not in the arrival of spores'; noting abundant wind-borne spores eliminates spore supply as the cause. The detail says nothing about arrival order, sulfur or climate.",
+   "stimulus": "When the volcanic island of Teralune emerged from the sea in the 1960s, ecologists expected mosses to be its first plant-like colonizers, as they had been on several comparable islands. Instead, surveys during the island's first two decades found that crustose lichens dominated bare lava surfaces, while mosses remained confined to a few damp crevices. Botanist Halvard Okonjo proposed that the difference lay not in the arrival of spores, which wind delivered to Teralune in abundance, but in the surface itself. Teralune's lava had cooled into a glassy, nearly impermeable crust that held almost no water after rain. Mosses, which absorb moisture directly through their leaves, could not persist on such surfaces through dry spells, whereas lichens can suspend their metabolism when dried out and resume it within minutes of wetting.\n\nOkonjo's account was initially doubted because lichens also dominated Teralune's few porous ash fields, where water retention should have favored mosses. Later work resolved the puzzle: the ash fields were rich in sulfur compounds that inhibited moss growth but that the dominant lichen species tolerated. Thus the ash fields did not contradict Okonjo's explanation so much as add a chemical barrier to the physical one he had identified. Researchers now caution that the order in which organisms colonize new land may depend less on which species arrive first than on which can survive the conditions they find.",
+   "passage_id": "AR2-P01"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 2,
+   "stem": "Which of the following best states the main point of the passage?",
+   "key": "A commonly used source gives an incomplete picture of the canal's later traffic.",
+   "wrong": [
+    "The canal's decline was caused by its toll policy rather than by rail competition.",
+    "Lock-keepers' logbooks are generally less reliable sources than the canal's toll ledgers.",
+    "The new rail line had no effect at all on the canal's freight business.",
+    "The canal company introduced annual permits in order to compete with the new railway."
+   ],
+   "explanation": "Satch argues the toll ledgers understate post-1852 traffic, i.e., they are incomplete. The passage says the decline was smaller than believed, not absent or caused by tolls, and it treats the logbooks as the more complete source.",
+   "stimulus": "Historians of the Brennick Canal, which carried goods through an inland river valley for much of the nineteenth century, have long relied on its toll ledgers to estimate how much freight it moved. Because tolls were charged by weight, the ledgers seem to offer a direct record of tonnage. Economic historian Mirela Satch argues, however, that the ledgers systematically understate the canal's traffic in its later decades. Beginning in 1852, the canal company offered a flat annual permit to boat operators who made frequent trips; permit holders paid once a year, and their individual voyages were no longer entered in the toll books. Since the permit was attractive mainly to the busiest operators, the ledgers after 1852 omit precisely the boats that carried the most freight.\n\nSatch's evidence comes from lock-keepers' logbooks, which recorded every boat passing through a lock regardless of how it paid. Comparing these logbooks with the toll ledgers for the years 1853 to 1860, she finds roughly a third more passages than the ledgers imply. If her estimate is correct, the canal's apparent decline in the 1850s, often attributed to competition from a new rail line, was considerably smaller than previously believed, though Satch acknowledges that the logbooks record passages, not the weight each boat carried.",
+   "passage_id": "AR2-P02"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 3,
+   "stem": "According to the passage, the voyages of permit holders were not entered in the toll books after 1852 because permit holders",
+   "key": "paid a single yearly fee rather than a toll on each trip",
+   "wrong": [
+    "were mainly operators of small boats that carried light loads",
+    "used routes that did not pass through any of the locks",
+    "had their cargoes weighed by lock-keepers instead of clerks",
+    "were exempted from paying for the canal after the rail line opened"
+   ],
+   "explanation": "The passage says permit holders 'paid once a year, and their individual voyages were no longer entered in the toll books.' Permit holders were the busiest operators, not small ones, and their boats did pass through locks, which is why the logbooks caught them.",
+   "stimulus": "Historians of the Brennick Canal, which carried goods through an inland river valley for much of the nineteenth century, have long relied on its toll ledgers to estimate how much freight it moved. Because tolls were charged by weight, the ledgers seem to offer a direct record of tonnage. Economic historian Mirela Satch argues, however, that the ledgers systematically understate the canal's traffic in its later decades. Beginning in 1852, the canal company offered a flat annual permit to boat operators who made frequent trips; permit holders paid once a year, and their individual voyages were no longer entered in the toll books. Since the permit was attractive mainly to the busiest operators, the ledgers after 1852 omit precisely the boats that carried the most freight.\n\nSatch's evidence comes from lock-keepers' logbooks, which recorded every boat passing through a lock regardless of how it paid. Comparing these logbooks with the toll ledgers for the years 1853 to 1860, she finds roughly a third more passages than the ledgers imply. If her estimate is correct, the canal's apparent decline in the 1850s, often attributed to competition from a new rail line, was considerably smaller than previously believed, though Satch acknowledges that the logbooks record passages, not the weight each boat carried.",
+   "passage_id": "AR2-P02"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 4,
+   "stem": "Satch's acknowledgment in the final sentence suggests that her finding of roughly a third more passages",
+   "key": "may not translate into an equally large increase in estimated freight",
+   "wrong": [
+    "probably understates the number of boats that used the canal",
+    "was derived from the toll ledgers rather than from the logbooks",
+    "proves that the rail line had little effect on the canal's traffic",
+    "applies only to boats whose operators did not hold annual permits"
+   ],
+   "explanation": "Because the logbooks count passages, not weight, a third more passages need not mean a third more tonnage. The finding came from logbooks, and the passage says the decline was smaller, not that rail had little effect.",
+   "stimulus": "Historians of the Brennick Canal, which carried goods through an inland river valley for much of the nineteenth century, have long relied on its toll ledgers to estimate how much freight it moved. Because tolls were charged by weight, the ledgers seem to offer a direct record of tonnage. Economic historian Mirela Satch argues, however, that the ledgers systematically understate the canal's traffic in its later decades. Beginning in 1852, the canal company offered a flat annual permit to boat operators who made frequent trips; permit holders paid once a year, and their individual voyages were no longer entered in the toll books. Since the permit was attractive mainly to the busiest operators, the ledgers after 1852 omit precisely the boats that carried the most freight.\n\nSatch's evidence comes from lock-keepers' logbooks, which recorded every boat passing through a lock regardless of how it paid. Comparing these logbooks with the toll ledgers for the years 1853 to 1860, she finds roughly a third more passages than the ledgers imply. If her estimate is correct, the canal's apparent decline in the 1850s, often attributed to competition from a new rail line, was considerably smaller than previously believed, though Satch acknowledges that the logbooks record passages, not the weight each boat carried.",
+   "passage_id": "AR2-P02"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 3,
+   "stem": "It can be inferred from the passage that before 1852 the toll ledgers",
+   "key": "recorded the voyages of the canal's busiest operators",
+   "wrong": [
+    "omitted voyages made by boats carrying light cargoes",
+    "were kept by the lock-keepers at each of the locks",
+    "showed a sharp decline in the freight the canal carried",
+    "recorded the number of passages but not cargo weight"
+   ],
+   "explanation": "The omission began with the 1852 permits, which mostly drew the busiest operators; before then those operators paid per-voyage tolls that were entered in the ledgers. Tolls were charged by weight, so the ledgers did record weight, and the decline is placed in the 1850s.",
+   "stimulus": "Historians of the Brennick Canal, which carried goods through an inland river valley for much of the nineteenth century, have long relied on its toll ledgers to estimate how much freight it moved. Because tolls were charged by weight, the ledgers seem to offer a direct record of tonnage. Economic historian Mirela Satch argues, however, that the ledgers systematically understate the canal's traffic in its later decades. Beginning in 1852, the canal company offered a flat annual permit to boat operators who made frequent trips; permit holders paid once a year, and their individual voyages were no longer entered in the toll books. Since the permit was attractive mainly to the busiest operators, the ledgers after 1852 omit precisely the boats that carried the most freight.\n\nSatch's evidence comes from lock-keepers' logbooks, which recorded every boat passing through a lock regardless of how it paid. Comparing these logbooks with the toll ledgers for the years 1853 to 1860, she finds roughly a third more passages than the ledgers imply. If her estimate is correct, the canal's apparent decline in the 1850s, often attributed to competition from a new rail line, was considerably smaller than previously believed, though Satch acknowledges that the logbooks record passages, not the weight each boat carried.",
+   "passage_id": "AR2-P02"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 2,
+   "stem": "The primary purpose of the passage is to",
+   "key": "describe a change in a firm's production methods and assess its results",
+   "wrong": [
+    "argue that handmade furniture can no longer be made and sold profitably",
+    "explain why most customers now prefer modular to custom furniture",
+    "contrast the management approaches of two successive directors",
+    "criticize a firm for abandoning its long and admired tradition of craftsmanship"
+   ],
+   "explanation": "The passage describes Larkfield's move to interchangeable components and weighs its costs and benefits, concluding the results were favorable. It neither condemns the change nor claims handmade work is unprofitable; only one director is discussed.",
+   "stimulus": "For most of its history, Larkfield Joinery built dining tables and cabinets to order, each piece assembled by a single craftsman. In 2019 the firm's new director, Tomas Reyhani, reorganized production around a small set of interchangeable components (legs, panels and frames) that could be combined into dozens of finished designs. Critics within the firm predicted that customers who valued handmade work would leave, and in the first year sales of the firm's most expensive lines did fall slightly.\n\nThe overall results, however, favored the change. Because components could be made in advance and stored, the time between a customer's order and delivery fell from eleven weeks to three, and many customers who had previously abandoned orders because of long waits now completed them. Inventory costs rose, since finished components had to be held in a warehouse, but these costs were more than offset by a reduction in idle time among workers, who no longer waited for a particular craftsman to finish a piece before beginning the next stage.\n\nReyhani has been careful not to present the change as a rejection of craft. Each finished piece is still inspected and fitted by hand, and the firm continues to accept a limited number of fully custom commissions each year, priced well above its modular lines.",
+   "passage_id": "AR2-P03"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 2,
+   "stem": "According to the passage, which of the following was a cost of the reorganization?",
+   "key": "Higher storage costs for components",
+   "wrong": [
+    "Longer waits between a customer's order and delivery",
+    "More idle time among the firm's production workers",
+    "The end of all fully custom commissions at the firm",
+    "A sharp decline in the firm's total sales of furniture"
+   ],
+   "explanation": "The passage states inventory costs rose because components had to be held in a warehouse. Delivery times and idle time fell, custom commissions continue, and only the most expensive lines fell 'slightly'.",
+   "stimulus": "For most of its history, Larkfield Joinery built dining tables and cabinets to order, each piece assembled by a single craftsman. In 2019 the firm's new director, Tomas Reyhani, reorganized production around a small set of interchangeable components (legs, panels and frames) that could be combined into dozens of finished designs. Critics within the firm predicted that customers who valued handmade work would leave, and in the first year sales of the firm's most expensive lines did fall slightly.\n\nThe overall results, however, favored the change. Because components could be made in advance and stored, the time between a customer's order and delivery fell from eleven weeks to three, and many customers who had previously abandoned orders because of long waits now completed them. Inventory costs rose, since finished components had to be held in a warehouse, but these costs were more than offset by a reduction in idle time among workers, who no longer waited for a particular craftsman to finish a piece before beginning the next stage.\n\nReyhani has been careful not to present the change as a rejection of craft. Each finished piece is still inspected and fitted by hand, and the firm continues to accept a limited number of fully custom commissions each year, priced well above its modular lines.",
+   "passage_id": "AR2-P03"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 3,
+   "stem": "It can be inferred from the passage that before 2019 some of Larkfield's potential customers",
+   "key": "gave up on orders because delivery took too long",
+   "wrong": [
+    "assembled furniture at home from parts the firm supplied",
+    "paid less for fully custom pieces than customers do at present",
+    "complained that finished pieces were not inspected by hand",
+    "preferred modular designs to pieces built entirely to order"
+   ],
+   "explanation": "The passage says customers 'who had previously abandoned orders because of long waits now completed them,' so before the change long waits deterred some buyers. Nothing supports the claims about prices, inspection complaints or a prior preference for modular designs.",
+   "stimulus": "For most of its history, Larkfield Joinery built dining tables and cabinets to order, each piece assembled by a single craftsman. In 2019 the firm's new director, Tomas Reyhani, reorganized production around a small set of interchangeable components (legs, panels and frames) that could be combined into dozens of finished designs. Critics within the firm predicted that customers who valued handmade work would leave, and in the first year sales of the firm's most expensive lines did fall slightly.\n\nThe overall results, however, favored the change. Because components could be made in advance and stored, the time between a customer's order and delivery fell from eleven weeks to three, and many customers who had previously abandoned orders because of long waits now completed them. Inventory costs rose, since finished components had to be held in a warehouse, but these costs were more than offset by a reduction in idle time among workers, who no longer waited for a particular craftsman to finish a piece before beginning the next stage.\n\nReyhani has been careful not to present the change as a rejection of craft. Each finished piece is still inspected and fitted by hand, and the firm continues to accept a limited number of fully custom commissions each year, priced well above its modular lines.",
+   "passage_id": "AR2-P03"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 4,
+   "stem": "The final paragraph primarily serves to",
+   "key": "qualify a possible reading of the change described earlier",
+   "wrong": [
+    "present evidence that the critics' predictions about customers were largely correct",
+    "explain why the firm's inventory costs rose after the reorganization",
+    "suggest that the firm will soon give up its modular production lines",
+    "offer an additional reason that delivery times became much shorter"
+   ],
+   "explanation": "The last paragraph heads off reading the change as a 'rejection of craft' by noting hand inspection and continued custom work. It does not vindicate the critics, discuss inventory, or predict reversal.",
+   "stimulus": "For most of its history, Larkfield Joinery built dining tables and cabinets to order, each piece assembled by a single craftsman. In 2019 the firm's new director, Tomas Reyhani, reorganized production around a small set of interchangeable components (legs, panels and frames) that could be combined into dozens of finished designs. Critics within the firm predicted that customers who valued handmade work would leave, and in the first year sales of the firm's most expensive lines did fall slightly.\n\nThe overall results, however, favored the change. Because components could be made in advance and stored, the time between a customer's order and delivery fell from eleven weeks to three, and many customers who had previously abandoned orders because of long waits now completed them. Inventory costs rose, since finished components had to be held in a warehouse, but these costs were more than offset by a reduction in idle time among workers, who no longer waited for a particular craftsman to finish a piece before beginning the next stage.\n\nReyhani has been careful not to present the change as a rejection of craft. Each finished piece is still inspected and fitted by hand, and the firm continues to accept a limited number of fully custom commissions each year, priced well above its modular lines.",
+   "passage_id": "AR2-P03"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 2,
+   "stem": "According to the passage, the authors compared perishable and durable goods in order to",
+   "key": "separate stockpiling from a change in what shoppers expect to pay",
+   "wrong": [
+    "determine which kind of goods the cooperative should discount more often",
+    "show that shoppers buy more durable goods than perishable goods overall",
+    "measure how quickly the prices of perishable goods return to normal levels",
+    "test whether discounts raise sales of goods that cannot be stored at home"
+   ],
+   "explanation": "The passage says the comparison was made 'to separate these effects', namely stockpiling and a lowered reference price. The other options describe aims the passage never mentions.",
+   "stimulus": "Economists have long observed that shoppers judge a price partly by comparing it with a reference price: the price they expect to pay, often based on what they paid before. A study of the Vellmar Growers' Cooperative, which operates a chain of produce markets, examined how such expectations respond to temporary discounts. When the cooperative cut the price of a product for a single week, sales rose sharply, as expected. But in the weeks after the price returned to normal, sales fell below their pre-discount level and stayed there for some time.\n\nThe study's authors, Priya Lindqvist and Owen Matabe, attribute this dip to two effects. Some shoppers had simply bought extra during the discount and needed less afterward. Others, the authors argue, had lowered their reference price: having paid less once, they now regarded the regular price as expensive. To separate these effects, the authors compared perishable goods, such as berries, which cannot be stockpiled, with durable goods, such as dried beans, which can. The post-discount dip appeared for both kinds of goods, though it was larger for beans. The authors conclude that frequent short discounts may cost a seller more than their immediate boost in sales suggests.",
+   "passage_id": "AR2-P04"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 4,
+   "stem": "The finding that a post-discount dip occurred for berries most directly supports which of the following?",
+   "key": "Some shoppers lowered their reference price after a discount.",
+   "wrong": [
+    "Many shoppers stockpiled berries during the week of the discount.",
+    "Discounts on berries produced no rise in sales that week.",
+    "Reference prices matter more for dried beans than for fresh berries.",
+    "Shoppers seldom noticed when a discount had come to an end."
+   ],
+   "explanation": "Berries cannot be stockpiled, so a dip for berries cannot come from stockpiling and points to a lowered reference price. The larger dip for beans reflects stockpiling added on top, not a stronger reference-price effect.",
+   "stimulus": "Economists have long observed that shoppers judge a price partly by comparing it with a reference price: the price they expect to pay, often based on what they paid before. A study of the Vellmar Growers' Cooperative, which operates a chain of produce markets, examined how such expectations respond to temporary discounts. When the cooperative cut the price of a product for a single week, sales rose sharply, as expected. But in the weeks after the price returned to normal, sales fell below their pre-discount level and stayed there for some time.\n\nThe study's authors, Priya Lindqvist and Owen Matabe, attribute this dip to two effects. Some shoppers had simply bought extra during the discount and needed less afterward. Others, the authors argue, had lowered their reference price: having paid less once, they now regarded the regular price as expensive. To separate these effects, the authors compared perishable goods, such as berries, which cannot be stockpiled, with durable goods, such as dried beans, which can. The post-discount dip appeared for both kinds of goods, though it was larger for beans. The authors conclude that frequent short discounts may cost a seller more than their immediate boost in sales suggests.",
+   "passage_id": "AR2-P04"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 3,
+   "stem": "The authors of the study would most likely agree that a seller",
+   "key": "should count later lost sales when judging a short discount",
+   "wrong": [
+    "should never offer discounts on products that shoppers are able to stockpile",
+    "can use repeated discounts as a way to raise shoppers' reference prices",
+    "gains the most from discounts when they are applied to perishable goods",
+    "should discount products every week in order to keep sales steady"
+   ],
+   "explanation": "The authors conclude short discounts 'may cost a seller more than their immediate boost in sales suggests', i.e., the later dip must be counted. 'Never' is too strong, and discounts lower rather than raise reference prices.",
+   "stimulus": "Economists have long observed that shoppers judge a price partly by comparing it with a reference price: the price they expect to pay, often based on what they paid before. A study of the Vellmar Growers' Cooperative, which operates a chain of produce markets, examined how such expectations respond to temporary discounts. When the cooperative cut the price of a product for a single week, sales rose sharply, as expected. But in the weeks after the price returned to normal, sales fell below their pre-discount level and stayed there for some time.\n\nThe study's authors, Priya Lindqvist and Owen Matabe, attribute this dip to two effects. Some shoppers had simply bought extra during the discount and needed less afterward. Others, the authors argue, had lowered their reference price: having paid less once, they now regarded the regular price as expensive. To separate these effects, the authors compared perishable goods, such as berries, which cannot be stockpiled, with durable goods, such as dried beans, which can. The post-discount dip appeared for both kinds of goods, though it was larger for beans. The authors conclude that frequent short discounts may cost a seller more than their immediate boost in sales suggests.",
+   "passage_id": "AR2-P04"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 3,
+   "stem": "The passage is primarily concerned with",
+   "key": "presenting competing explanations for a puzzling observation",
+   "wrong": [
+    "describing how brown dwarfs differ from planets and stars",
+    "arguing that dust rings are rare around very old objects",
+    "explaining why astronomers rejected a proposed companion",
+    "tracing the history of research on brown dwarfs in general"
+   ],
+   "explanation": "The passage reports an unexpected infrared excess around an old brown dwarf and lays out two rival accounts and how they might be tested. The brown dwarf definition is background, and the companion idea has not been rejected.",
+   "stimulus": "Astronomers observing the brown dwarf KR-418, an object too massive to be a planet but too small to sustain the nuclear fusion that powers ordinary stars, detected a faint excess of infrared light suggesting a ring of dust in orbit around it. Dust rings around young stars are common and are usually interpreted as debris from collisions among small rocky bodies. But KR-418 is estimated to be several billion years old, and dust from collisions should be cleared away, either drawn inward by gravity or pushed outward by radiation, within a few million years unless it is constantly replenished.\n\nOne team, led by astronomer Saskia Ndlovu, has proposed that the dust is replenished by ongoing collisions in a belt of rocky bodies, much as dust is maintained in the solar system's asteroid belt. A competing proposal holds that the infrared excess comes not from a ring at all but from an unseen companion object warm enough to emit infrared light. The two proposals make different predictions: a ring viewed edge-on should absorb some of the brown dwarf's light at certain wavelengths, while a companion would produce a regular wobble in the brown dwarf's motion. Observations to date have found no such wobble, but KR-418's orientation makes the absorption test impossible from Earth.",
+   "passage_id": "AR2-P05"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 2,
+   "stem": "According to the passage, dust produced by collisions would ordinarily",
+   "key": "be cleared away within a few million years unless replenished",
+   "wrong": [
+    "remain in orbit around its source for several billion years",
+    "absorb most of the infrared light that a brown dwarf emits",
+    "cause a regular wobble in the motion of the object it orbits",
+    "be found only around objects massive enough to sustain fusion"
+   ],
+   "explanation": "The passage says collision dust 'should be cleared away ... within a few million years unless it is constantly replenished.' The wobble is the companion's prediction, and the ring absorbs light only edge-on at certain wavelengths.",
+   "stimulus": "Astronomers observing the brown dwarf KR-418, an object too massive to be a planet but too small to sustain the nuclear fusion that powers ordinary stars, detected a faint excess of infrared light suggesting a ring of dust in orbit around it. Dust rings around young stars are common and are usually interpreted as debris from collisions among small rocky bodies. But KR-418 is estimated to be several billion years old, and dust from collisions should be cleared away, either drawn inward by gravity or pushed outward by radiation, within a few million years unless it is constantly replenished.\n\nOne team, led by astronomer Saskia Ndlovu, has proposed that the dust is replenished by ongoing collisions in a belt of rocky bodies, much as dust is maintained in the solar system's asteroid belt. A competing proposal holds that the infrared excess comes not from a ring at all but from an unseen companion object warm enough to emit infrared light. The two proposals make different predictions: a ring viewed edge-on should absorb some of the brown dwarf's light at certain wavelengths, while a companion would produce a regular wobble in the brown dwarf's motion. Observations to date have found no such wobble, but KR-418's orientation makes the absorption test impossible from Earth.",
+   "passage_id": "AR2-P05"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 4,
+   "stem": "It can be inferred from the passage that the absence of any detected wobble in KR-418's motion",
+   "key": "fits the ring proposal better than the companion proposal",
+   "wrong": [
+    "confirms that the dust is replenished by collisions in a rocky belt",
+    "shows that KR-418 is much younger than astronomers had previously estimated",
+    "would be expected if neither a ring nor a companion were present",
+    "indicates that the absorption test has already been carried out"
+   ],
+   "explanation": "A companion predicts a wobble; none has been seen, which tells against the companion and so favors the ring. It does not confirm the specific collision mechanism, and the passage says the absorption test is impossible from Earth.",
+   "stimulus": "Astronomers observing the brown dwarf KR-418, an object too massive to be a planet but too small to sustain the nuclear fusion that powers ordinary stars, detected a faint excess of infrared light suggesting a ring of dust in orbit around it. Dust rings around young stars are common and are usually interpreted as debris from collisions among small rocky bodies. But KR-418 is estimated to be several billion years old, and dust from collisions should be cleared away, either drawn inward by gravity or pushed outward by radiation, within a few million years unless it is constantly replenished.\n\nOne team, led by astronomer Saskia Ndlovu, has proposed that the dust is replenished by ongoing collisions in a belt of rocky bodies, much as dust is maintained in the solar system's asteroid belt. A competing proposal holds that the infrared excess comes not from a ring at all but from an unseen companion object warm enough to emit infrared light. The two proposals make different predictions: a ring viewed edge-on should absorb some of the brown dwarf's light at certain wavelengths, while a companion would produce a regular wobble in the brown dwarf's motion. Observations to date have found no such wobble, but KR-418's orientation makes the absorption test impossible from Earth.",
+   "passage_id": "AR2-P05"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 3,
+   "stem": "The reference to the solar system's asteroid belt serves mainly to",
+   "key": "offer a familiar example of the process that one team proposes",
+   "wrong": [
+    "show that dust rings are common around young stars",
+    "explain why KR-418 cannot be observed edge-on from Earth",
+    "contrast the age of the solar system with that of KR-418",
+    "provide direct evidence against the companion proposal"
+   ],
+   "explanation": "Ndlovu's team proposes replenishment by collisions 'much as dust is maintained in the solar system's asteroid belt', an analogy that illustrates the mechanism. It has nothing to do with orientation or ages, and it is not evidence about the companion.",
+   "stimulus": "Astronomers observing the brown dwarf KR-418, an object too massive to be a planet but too small to sustain the nuclear fusion that powers ordinary stars, detected a faint excess of infrared light suggesting a ring of dust in orbit around it. Dust rings around young stars are common and are usually interpreted as debris from collisions among small rocky bodies. But KR-418 is estimated to be several billion years old, and dust from collisions should be cleared away, either drawn inward by gravity or pushed outward by radiation, within a few million years unless it is constantly replenished.\n\nOne team, led by astronomer Saskia Ndlovu, has proposed that the dust is replenished by ongoing collisions in a belt of rocky bodies, much as dust is maintained in the solar system's asteroid belt. A competing proposal holds that the infrared excess comes not from a ring at all but from an unseen companion object warm enough to emit infrared light. The two proposals make different predictions: a ring viewed edge-on should absorb some of the brown dwarf's light at certain wavelengths, while a companion would produce a regular wobble in the brown dwarf's motion. Observations to date have found no such wobble, but KR-418's orientation makes the absorption test impossible from Earth.",
+   "passage_id": "AR2-P05"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 2,
+   "stem": "According to the passage, the five-year-olds in Varga's study",
+   "key": "usually treated the final part of a compound as naming its category",
+   "wrong": [
+    "learned the invented compounds as single units, like ordinary words",
+    "chose pictures of cups more often than the three-year-olds did",
+    "were unable to name cups and birds when asked about them directly",
+    "performed about as consistently as the three-year-olds on the task"
+   ],
+   "explanation": "Five-year-olds 'reliably chose a picture of a bird', taking the second part to name the kind of thing. The three-year-olds chose cups more often and performed less consistently; no one failed the direct naming question.",
+   "stimulus": "When young children meet an unfamiliar compound word such as 'boatshed', do they interpret it by combining the meanings of its parts, or do they learn it as a single unit, as they would a word like 'barn'? Linguist Ines Varga studied this question by teaching three- and five-year-olds invented compounds, such as 'cupbird', and asking them to pick the matching picture. Five-year-olds reliably chose a picture of a bird, often one shaped like a cup or sitting in one, indicating that they took the second part of the compound to name the kind of thing referred to. Three-year-olds performed far less consistently; many chose a picture of a cup.\n\nVarga's interpretation is that the younger children understood each part but had not yet learned the rule, common to English compounds, that the final element names the category. In support, she notes that when the same three-year-olds were shown pictures and asked 'Is this a cup or a bird?' they answered accurately, so their errors could not reflect ignorance of the individual words. Some researchers have suggested instead that the three-year-olds simply chose whichever object was mentioned first. Varga replies that the younger children chose the cup in only about half of trials, a rate more consistent with uncertainty than with a fixed strategy.",
+   "passage_id": "AR2-P06"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 4,
+   "stem": "Varga points out that the three-year-olds chose the cup in only about half of trials in order to",
+   "key": "argue against the view that they always picked the first-named object",
+   "wrong": [
+    "show that they knew what each of the individual words meant",
+    "support her claim that the five-year-olds had learned the rule",
+    "suggest that the invented compounds were too hard for children",
+    "demonstrate that they learned the invented compounds as single unanalyzed units"
+   ],
+   "explanation": "Critics proposed the younger children always picked the first-mentioned object; a roughly 50 percent rate is inconsistent with such a fixed strategy. Knowledge of the individual words was shown by a different test, the direct question.",
+   "stimulus": "When young children meet an unfamiliar compound word such as 'boatshed', do they interpret it by combining the meanings of its parts, or do they learn it as a single unit, as they would a word like 'barn'? Linguist Ines Varga studied this question by teaching three- and five-year-olds invented compounds, such as 'cupbird', and asking them to pick the matching picture. Five-year-olds reliably chose a picture of a bird, often one shaped like a cup or sitting in one, indicating that they took the second part of the compound to name the kind of thing referred to. Three-year-olds performed far less consistently; many chose a picture of a cup.\n\nVarga's interpretation is that the younger children understood each part but had not yet learned the rule, common to English compounds, that the final element names the category. In support, she notes that when the same three-year-olds were shown pictures and asked 'Is this a cup or a bird?' they answered accurately, so their errors could not reflect ignorance of the individual words. Some researchers have suggested instead that the three-year-olds simply chose whichever object was mentioned first. Varga replies that the younger children chose the cup in only about half of trials, a rate more consistent with uncertainty than with a fixed strategy.",
+   "passage_id": "AR2-P06"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 3,
+   "stem": "Varga cites the three-year-olds' answers to the question 'Is this a cup or a bird?' as evidence that their errors were not caused by",
+   "key": "not knowing what the individual words meant",
+   "wrong": [
+    "a habit of choosing the object named first",
+    "difficulty in seeing the pictures clearly",
+    "unfamiliarity with the compound 'boatshed'",
+    "a general preference for pictures of animals"
+   ],
+   "explanation": "The passage says their accurate answers showed 'their errors could not reflect ignorance of the individual words.' The first-mentioned strategy is addressed by a separate argument (the roughly half-of-trials rate).",
+   "stimulus": "When young children meet an unfamiliar compound word such as 'boatshed', do they interpret it by combining the meanings of its parts, or do they learn it as a single unit, as they would a word like 'barn'? Linguist Ines Varga studied this question by teaching three- and five-year-olds invented compounds, such as 'cupbird', and asking them to pick the matching picture. Five-year-olds reliably chose a picture of a bird, often one shaped like a cup or sitting in one, indicating that they took the second part of the compound to name the kind of thing referred to. Three-year-olds performed far less consistently; many chose a picture of a cup.\n\nVarga's interpretation is that the younger children understood each part but had not yet learned the rule, common to English compounds, that the final element names the category. In support, she notes that when the same three-year-olds were shown pictures and asked 'Is this a cup or a bird?' they answered accurately, so their errors could not reflect ignorance of the individual words. Some researchers have suggested instead that the three-year-olds simply chose whichever object was mentioned first. Varga replies that the younger children chose the cup in only about half of trials, a rate more consistent with uncertainty than with a fixed strategy.",
+   "passage_id": "AR2-P06"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 2,
+   "stem": "Which of the following best expresses the main idea of the passage?",
+   "key": "A bird seen as harmful to oaks may in fact help them spread.",
+   "wrong": [
+    "Jays eat a much smaller share of acorns than foresters have long assumed.",
+    "Rodents are the main threat to oak seedlings in the Ambrel Hills.",
+    "Reducing jay numbers is the best way to protect acorn crops.",
+    "Oak forests regrow fastest in years when acorns are scarce."
+   ],
+   "explanation": "Kerrigan reframes the jay from seed predator to 'a partner in their spread'. The passage concedes jays eat most acorns they handle, and it argues reducing jays would slow regrowth.",
+   "stimulus": "The ridge jay, a bird of the upland oak forests of the Ambrel Hills, buries thousands of acorns each autumn and retrieves many of them during winter. Foresters have long regarded the jay as a seed predator, since it eats most of the acorns it handles. A ten-year study by ecologist Rafael Kerrigan suggests a different view. Kerrigan found that the jay fails to recover roughly a fifth of its caches, and that acorns buried by jays germinate far more often than acorns that simply fall to the ground, where they are exposed to drying and to rodents. Moreover, jays tend to bury acorns in open clearings at the forest edge, precisely where young oaks grow best.\n\nKerrigan calculates that, in the Ambrel Hills, most new oak seedlings in clearings originate from jay caches. He concludes that the jay is less a predator of oaks than a partner in their spread, and that efforts to reduce jay numbers to protect acorn crops would likely slow the forest's regrowth. He cautions, however, that the balance may differ in years when acorns are scarce: when food is short, jays recover a larger share of their caches, leaving fewer to germinate.",
+   "passage_id": "AR2-P07"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 2,
+   "stem": "According to the passage, acorns that fall to the ground germinate less often than acorns buried by jays because fallen acorns",
+   "key": "are exposed to drying and to rodents",
+   "wrong": [
+    "are usually retrieved by jays in winter",
+    "tend to land in heavily shaded ground",
+    "are smaller than those that jays select",
+    "are rarely found near forest clearings"
+   ],
+   "explanation": "The passage states fallen acorns are 'exposed to drying and to rodents'. Shade, size and distance from clearings are never given as reasons, and jays retrieve their own caches, not fallen acorns.",
+   "stimulus": "The ridge jay, a bird of the upland oak forests of the Ambrel Hills, buries thousands of acorns each autumn and retrieves many of them during winter. Foresters have long regarded the jay as a seed predator, since it eats most of the acorns it handles. A ten-year study by ecologist Rafael Kerrigan suggests a different view. Kerrigan found that the jay fails to recover roughly a fifth of its caches, and that acorns buried by jays germinate far more often than acorns that simply fall to the ground, where they are exposed to drying and to rodents. Moreover, jays tend to bury acorns in open clearings at the forest edge, precisely where young oaks grow best.\n\nKerrigan calculates that, in the Ambrel Hills, most new oak seedlings in clearings originate from jay caches. He concludes that the jay is less a predator of oaks than a partner in their spread, and that efforts to reduce jay numbers to protect acorn crops would likely slow the forest's regrowth. He cautions, however, that the balance may differ in years when acorns are scarce: when food is short, jays recover a larger share of their caches, leaving fewer to germinate.",
+   "passage_id": "AR2-P07"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 4,
+   "stem": "The passage suggests that in a year when acorns are scarce, compared with a typical year,",
+   "key": "jay caches would probably give rise to fewer new oak seedlings",
+   "wrong": [
+    "jays would probably bury their acorns farther from clearings",
+    "fallen acorns would germinate more often than buried acorns",
+    "foresters would be justified in reducing the number of jays",
+    "jays would still fail to recover about a fifth of their caches"
+   ],
+   "explanation": "Kerrigan says that when food is short jays recover more caches, 'leaving fewer to germinate'. The one-fifth figure is the typical rate and would drop; nothing suggests a change in where jays bury acorns or a reversal in germination rates.",
+   "stimulus": "The ridge jay, a bird of the upland oak forests of the Ambrel Hills, buries thousands of acorns each autumn and retrieves many of them during winter. Foresters have long regarded the jay as a seed predator, since it eats most of the acorns it handles. A ten-year study by ecologist Rafael Kerrigan suggests a different view. Kerrigan found that the jay fails to recover roughly a fifth of its caches, and that acorns buried by jays germinate far more often than acorns that simply fall to the ground, where they are exposed to drying and to rodents. Moreover, jays tend to bury acorns in open clearings at the forest edge, precisely where young oaks grow best.\n\nKerrigan calculates that, in the Ambrel Hills, most new oak seedlings in clearings originate from jay caches. He concludes that the jay is less a predator of oaks than a partner in their spread, and that efforts to reduce jay numbers to protect acorn crops would likely slow the forest's regrowth. He cautions, however, that the balance may differ in years when acorns are scarce: when food is short, jays recover a larger share of their caches, leaving fewer to germinate.",
+   "passage_id": "AR2-P07"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 4,
+   "stem": "Kerrigan would most likely agree with which of the following statements?",
+   "key": "An animal's effect on a plant cannot be judged only by how many seeds it eats.",
+   "wrong": [
+    "Jays bury acorns in clearings mainly because they prefer to feed in open ground.",
+    "Young oaks grow about as well in shaded forest as they do in open clearings.",
+    "Rodents probably contribute more to the spread of oaks than jays do in most years of the study.",
+    "Foresters should give jays extra food so that the birds bury more acorns each year."
+   ],
+   "explanation": "Kerrigan grants that jays eat most acorns they handle yet argues they aid oaks through uneaten, well-placed caches, so seed consumption alone is a misleading measure. Extra food is not discussed, and since abundance changes recovery rates its effect is unclear; the other options contradict or go beyond the passage.",
+   "stimulus": "The ridge jay, a bird of the upland oak forests of the Ambrel Hills, buries thousands of acorns each autumn and retrieves many of them during winter. Foresters have long regarded the jay as a seed predator, since it eats most of the acorns it handles. A ten-year study by ecologist Rafael Kerrigan suggests a different view. Kerrigan found that the jay fails to recover roughly a fifth of its caches, and that acorns buried by jays germinate far more often than acorns that simply fall to the ground, where they are exposed to drying and to rodents. Moreover, jays tend to bury acorns in open clearings at the forest edge, precisely where young oaks grow best.\n\nKerrigan calculates that, in the Ambrel Hills, most new oak seedlings in clearings originate from jay caches. He concludes that the jay is less a predator of oaks than a partner in their spread, and that efforts to reduce jay numbers to protect acorn crops would likely slow the forest's regrowth. He cautions, however, that the balance may differ in years when acorns are scarce: when food is short, jays recover a larger share of their caches, leaving fewer to germinate.",
+   "passage_id": "AR2-P07"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 3,
+   "stem": "The passage is primarily concerned with",
+   "key": "explaining why one interpretation of a business trend was doubted",
+   "wrong": [
+    "arguing that annual subscription plans reduce a firm's revenue",
+    "describing how a firm improved the quality of its software",
+    "comparing the pricing strategies of several software firms",
+    "recommending that a firm discontinue its monthly subscription plan"
+   ],
+   "explanation": "The passage presents the managers' reading of falling cancellations and Ostrova's reasons and evidence for rejecting it. It says revenue became more predictable, not lower, and makes no recommendation.",
+   "stimulus": "Quillmark, a small firm that sells scheduling software to dental clinics, for years offered its product only under a monthly subscription that customers could cancel at any time. In 2021 the firm added an annual plan priced at ten months' worth of monthly fees. Within a year, roughly forty percent of new customers chose the annual plan, and the firm's overall rate of cancellations fell substantially.\n\nSome of Quillmark's managers took the lower cancellation rate as evidence that the software itself had become more valuable to clinics. The firm's analyst, Dana Ostrova, was skeptical. She pointed out that annual customers could not cancel mid-year, so the plan mechanically removed eleven monthly opportunities to cancel, and that the clinics choosing the annual plan were likely those already most committed to the product. To test the managers' claim, she examined only customers who remained on monthly plans. Their cancellation rate had not changed since before the annual plan was introduced. Ostrova concluded that the decline in cancellations reflected the plan's structure and the self-selection of committed customers rather than any change in how clinics valued the software, though she noted that the discount had nonetheless made the firm's revenue more predictable.",
+   "passage_id": "AR2-P08"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 4,
+   "stem": "Ostrova's examination of customers who remained on monthly plans was relevant to the managers' claim because",
+   "key": "a real rise in the software's value should have reduced their cancellations",
+   "wrong": [
+    "these customers were the clinics most committed to using the firm's software",
+    "these customers paid more per year for the software than annual customers did",
+    "the annual plan was offered only to clinics that had been on monthly plans",
+    "cancellations by customers on annual plans could not be measured accurately"
+   ],
+   "explanation": "Monthly customers are unaffected by the annual plan's lock-in and self-selection, so any rise in the software's value should show up as fewer cancellations among them; it did not. The passage says the most committed clinics chose the annual plan, not the monthly one.",
+   "stimulus": "Quillmark, a small firm that sells scheduling software to dental clinics, for years offered its product only under a monthly subscription that customers could cancel at any time. In 2021 the firm added an annual plan priced at ten months' worth of monthly fees. Within a year, roughly forty percent of new customers chose the annual plan, and the firm's overall rate of cancellations fell substantially.\n\nSome of Quillmark's managers took the lower cancellation rate as evidence that the software itself had become more valuable to clinics. The firm's analyst, Dana Ostrova, was skeptical. She pointed out that annual customers could not cancel mid-year, so the plan mechanically removed eleven monthly opportunities to cancel, and that the clinics choosing the annual plan were likely those already most committed to the product. To test the managers' claim, she examined only customers who remained on monthly plans. Their cancellation rate had not changed since before the annual plan was introduced. Ostrova concluded that the decline in cancellations reflected the plan's structure and the self-selection of committed customers rather than any change in how clinics valued the software, though she noted that the discount had nonetheless made the firm's revenue more predictable.",
+   "passage_id": "AR2-P08"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 2,
+   "stem": "According to the passage, Ostrova identified which of the following as a benefit of the annual plan?",
+   "key": "It made the firm's revenue more predictable.",
+   "wrong": [
+    "It increased how much clinics valued the software.",
+    "It lowered cancellations among monthly customers.",
+    "It attracted clinics new to scheduling software.",
+    "It let customers cancel at any time of the year."
+   ],
+   "explanation": "Ostrova noted the discount 'had nonetheless made the firm's revenue more predictable.' She denied the value increase, monthly cancellations were unchanged, and annual customers could not cancel mid-year.",
+   "stimulus": "Quillmark, a small firm that sells scheduling software to dental clinics, for years offered its product only under a monthly subscription that customers could cancel at any time. In 2021 the firm added an annual plan priced at ten months' worth of monthly fees. Within a year, roughly forty percent of new customers chose the annual plan, and the firm's overall rate of cancellations fell substantially.\n\nSome of Quillmark's managers took the lower cancellation rate as evidence that the software itself had become more valuable to clinics. The firm's analyst, Dana Ostrova, was skeptical. She pointed out that annual customers could not cancel mid-year, so the plan mechanically removed eleven monthly opportunities to cancel, and that the clinics choosing the annual plan were likely those already most committed to the product. To test the managers' claim, she examined only customers who remained on monthly plans. Their cancellation rate had not changed since before the annual plan was introduced. Ostrova concluded that the decline in cancellations reflected the plan's structure and the self-selection of committed customers rather than any change in how clinics valued the software, though she noted that the discount had nonetheless made the firm's revenue more predictable.",
+   "passage_id": "AR2-P08"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 2,
+   "stem": "According to the passage, the bacteria in self-healing concrete seal cracks by",
+   "key": "depositing limestone after water revives them",
+   "wrong": [
+    "consuming the steel bars inside the concrete",
+    "producing a nutrient that strengthens concrete",
+    "drawing water out of cracks before it reaches the steel",
+    "dissolving the limestone already in the concrete"
+   ],
+   "explanation": "The passage says water revives the spores, which consume the nutrient and deposit limestone that seals the crack. The nutrient is added, not produced, and it weakens rather than strengthens the concrete.",
+   "stimulus": "Concrete cracks as it ages, and water entering the cracks can corrode the steel bars that reinforce it. Engineers have therefore experimented with concrete that repairs itself. In one approach, dormant bacterial spores and a calcium-based nutrient are mixed into the concrete when it is poured. When a crack lets in water, the spores revive, consume the nutrient and deposit limestone that can seal the crack.\n\nA trial by materials engineer Leona Castellan at a coastal test site found that cracks narrower than about half a millimeter sealed within several weeks, while wider cracks did not. Castellan also found a drawback: the nutrient weakened the concrete, reducing its strength by roughly ten percent compared with ordinary concrete of the same mix. She argues that the trade-off is still worthwhile for structures, such as parking decks and sea walls, in which corrosion rather than load is the main cause of failure, but not for structures whose design depends on full compressive strength.\n\nCritics note that the bacteria must survive for years inside the concrete before they are needed, and that Castellan's trial lasted only eighteen months. Castellan acknowledges this and has begun testing samples that were cast five years ago and kept dry, to see whether spores in older concrete still revive.",
+   "passage_id": "AR2-P09"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 4,
+   "stem": "Based on the passage, Castellan would be most likely to recommend self-healing concrete for which of the following?",
+   "key": "A drainage channel most at risk from rusting steel",
+   "wrong": [
+    "A bridge support designed to carry loads close to its full strength",
+    "A slab in which cracks typically grow to several millimeters wide",
+    "A temporary platform that will be removed after a few months of use",
+    "A tall column whose design requires maximum compressive strength"
+   ],
+   "explanation": "Castellan favors the material where 'corrosion rather than load is the main cause of failure'; a channel at risk of rusting steel fits. Load-critical structures are excluded, wide cracks do not seal, and a short-lived platform gains little from long-term protection against corrosion.",
+   "stimulus": "Concrete cracks as it ages, and water entering the cracks can corrode the steel bars that reinforce it. Engineers have therefore experimented with concrete that repairs itself. In one approach, dormant bacterial spores and a calcium-based nutrient are mixed into the concrete when it is poured. When a crack lets in water, the spores revive, consume the nutrient and deposit limestone that can seal the crack.\n\nA trial by materials engineer Leona Castellan at a coastal test site found that cracks narrower than about half a millimeter sealed within several weeks, while wider cracks did not. Castellan also found a drawback: the nutrient weakened the concrete, reducing its strength by roughly ten percent compared with ordinary concrete of the same mix. She argues that the trade-off is still worthwhile for structures, such as parking decks and sea walls, in which corrosion rather than load is the main cause of failure, but not for structures whose design depends on full compressive strength.\n\nCritics note that the bacteria must survive for years inside the concrete before they are needed, and that Castellan's trial lasted only eighteen months. Castellan acknowledges this and has begun testing samples that were cast five years ago and kept dry, to see whether spores in older concrete still revive.",
+   "passage_id": "AR2-P09"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 3,
+   "stem": "Castellan's tests on samples cast five years ago are intended mainly to address",
+   "key": "a concern about whether bacteria stay viable for years",
+   "wrong": [
+    "the loss of strength caused by adding the nutrient",
+    "the failure of cracks wider than about half a millimeter to seal",
+    "the effect of seawater on the limestone the bacteria deposit",
+    "the cost of mixing spores into concrete as it is poured"
+   ],
+   "explanation": "Critics note the bacteria must survive for years but the trial lasted 18 months; testing older samples checks whether spores still revive. The strength loss and wide-crack failure are separate findings not addressed by these tests.",
+   "stimulus": "Concrete cracks as it ages, and water entering the cracks can corrode the steel bars that reinforce it. Engineers have therefore experimented with concrete that repairs itself. In one approach, dormant bacterial spores and a calcium-based nutrient are mixed into the concrete when it is poured. When a crack lets in water, the spores revive, consume the nutrient and deposit limestone that can seal the crack.\n\nA trial by materials engineer Leona Castellan at a coastal test site found that cracks narrower than about half a millimeter sealed within several weeks, while wider cracks did not. Castellan also found a drawback: the nutrient weakened the concrete, reducing its strength by roughly ten percent compared with ordinary concrete of the same mix. She argues that the trade-off is still worthwhile for structures, such as parking decks and sea walls, in which corrosion rather than load is the main cause of failure, but not for structures whose design depends on full compressive strength.\n\nCritics note that the bacteria must survive for years inside the concrete before they are needed, and that Castellan's trial lasted only eighteen months. Castellan acknowledges this and has begun testing samples that were cast five years ago and kept dry, to see whether spores in older concrete still revive.",
+   "passage_id": "AR2-P09"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 3,
+   "stem": "The passage indicates which of the following about Castellan's coastal trial?",
+   "key": "Cracks wider than about half a millimeter did not seal.",
+   "wrong": [
+    "It ran for five years before results were reported.",
+    "It showed that the nutrient made the concrete stronger.",
+    "It confirmed that spores survive for years in dry concrete.",
+    "Every crack in the test concrete sealed within weeks."
+   ],
+   "explanation": "The passage states narrower cracks sealed 'while wider cracks did not.' The trial lasted eighteen months, the nutrient reduced strength, and spore survival over years is exactly what remains untested.",
+   "stimulus": "Concrete cracks as it ages, and water entering the cracks can corrode the steel bars that reinforce it. Engineers have therefore experimented with concrete that repairs itself. In one approach, dormant bacterial spores and a calcium-based nutrient are mixed into the concrete when it is poured. When a crack lets in water, the spores revive, consume the nutrient and deposit limestone that can seal the crack.\n\nA trial by materials engineer Leona Castellan at a coastal test site found that cracks narrower than about half a millimeter sealed within several weeks, while wider cracks did not. Castellan also found a drawback: the nutrient weakened the concrete, reducing its strength by roughly ten percent compared with ordinary concrete of the same mix. She argues that the trade-off is still worthwhile for structures, such as parking decks and sea walls, in which corrosion rather than load is the main cause of failure, but not for structures whose design depends on full compressive strength.\n\nCritics note that the bacteria must survive for years inside the concrete before they are needed, and that Castellan's trial lasted only eighteen months. Castellan acknowledges this and has begun testing samples that were cast five years ago and kept dry, to see whether spores in older concrete still revive.",
+   "passage_id": "AR2-P09"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 4,
+   "stem": "According to the passage, Fournier's method can establish",
+   "key": "the earliest year in which certain paintings could have been made",
+   "wrong": [
+    "the exact year in which each of Marrow's paintings was finished",
+    "which of Marrow's paintings were completed before the year 1824",
+    "the town in which Marrow bought the pigments for her paintings",
+    "the reason Marrow preferred mixed greens for her subtler shades"
+   ],
+   "explanation": "The pigment's presence 'sets only an earliest possible date'. The tempting trap is the pre-1824 option, but the passage says absence of the pigment does not prove a painting is earlier than 1824.",
+   "stimulus": "The landscape painter Elsbeth Marrow, who worked in the coastal town of Hollin during the early nineteenth century, rarely dated her canvases, and scholars have struggled to arrange her work in sequence. Conservator Adaeze Fournier has proposed using a particular green pigment as a guide. Chemical analysis shows that some of Marrow's paintings use a green she mixed from blue and yellow, whereas others contain a ready-made green pigment that, according to the records of Hollin's only color merchant, first went on sale there in 1824. Fournier argues that the paintings containing the ready-made green must therefore date from 1824 or later.\n\nFournier is careful to note what the method cannot do. The presence of the new pigment sets only an earliest possible date; it cannot show how long after 1824 a painting was made. Nor does the absence of the pigment prove that a painting is earlier than 1824, since Marrow may have continued to mix her own greens for some works, perhaps for subtler shades than the ready-made color could supply. Fournier also concedes that Marrow could have bought the pigment elsewhere before it reached Hollin, although surviving letters suggest that she seldom traveled.",
+   "passage_id": "AR2-P10"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 4,
+   "stem": "Which of the following, if true, would most seriously weaken Fournier's dating of the paintings that contain the ready-made green?",
+   "key": "Marrow spent 1821 in a city that already sold the ready-made green.",
+   "wrong": [
+    "Marrow used the ready-made green in only a small number of her landscape works.",
+    "Hollin's color merchant also sold the blue and yellow Marrow mixed.",
+    "Some paintings with mixed greens were made by Marrow after 1824.",
+    "Marrow's surviving letters seldom mention the materials she used."
+   ],
+   "explanation": "Fournier's inference assumes Marrow could only obtain the pigment in Hollin from 1824; a pre-1824 stay where it was sold opens the possibility of earlier use. Post-1824 mixed-green works are already allowed for by Fournier and do not affect the dating of ready-made-green works.",
+   "stimulus": "The landscape painter Elsbeth Marrow, who worked in the coastal town of Hollin during the early nineteenth century, rarely dated her canvases, and scholars have struggled to arrange her work in sequence. Conservator Adaeze Fournier has proposed using a particular green pigment as a guide. Chemical analysis shows that some of Marrow's paintings use a green she mixed from blue and yellow, whereas others contain a ready-made green pigment that, according to the records of Hollin's only color merchant, first went on sale there in 1824. Fournier argues that the paintings containing the ready-made green must therefore date from 1824 or later.\n\nFournier is careful to note what the method cannot do. The presence of the new pigment sets only an earliest possible date; it cannot show how long after 1824 a painting was made. Nor does the absence of the pigment prove that a painting is earlier than 1824, since Marrow may have continued to mix her own greens for some works, perhaps for subtler shades than the ready-made color could supply. Fournier also concedes that Marrow could have bought the pigment elsewhere before it reached Hollin, although surviving letters suggest that she seldom traveled.",
+   "passage_id": "AR2-P10"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 3,
+   "stem": "The author mentions 'subtler shades' primarily in order to",
+   "key": "suggest why Marrow might mix greens after 1824",
+   "wrong": [
+    "explain why the ready-made pigment became popular",
+    "show that the ready-made green was sold before 1824",
+    "describe the chemical analysis Fournier used",
+    "argue that Marrow's later work was less skillful"
+   ],
+   "explanation": "The phrase gives a possible reason Marrow kept mixing her own greens even after the ready-made pigment was available, which is why absence of the pigment does not prove an early date. It says nothing about popularity, earlier sale or analysis methods.",
+   "stimulus": "The landscape painter Elsbeth Marrow, who worked in the coastal town of Hollin during the early nineteenth century, rarely dated her canvases, and scholars have struggled to arrange her work in sequence. Conservator Adaeze Fournier has proposed using a particular green pigment as a guide. Chemical analysis shows that some of Marrow's paintings use a green she mixed from blue and yellow, whereas others contain a ready-made green pigment that, according to the records of Hollin's only color merchant, first went on sale there in 1824. Fournier argues that the paintings containing the ready-made green must therefore date from 1824 or later.\n\nFournier is careful to note what the method cannot do. The presence of the new pigment sets only an earliest possible date; it cannot show how long after 1824 a painting was made. Nor does the absence of the pigment prove that a painting is earlier than 1824, since Marrow may have continued to mix her own greens for some works, perhaps for subtler shades than the ready-made color could supply. Fournier also concedes that Marrow could have bought the pigment elsewhere before it reached Hollin, although surviving letters suggest that she seldom traveled.",
+   "passage_id": "AR2-P10"
+  }
+ ]
+}

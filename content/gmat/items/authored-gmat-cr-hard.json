@@ -1,0 +1,1762 @@
+{
+ "batch": "GMAT-A-AC1",
+ "status": "draft_ai_assisted",
+ "note": "45 original GMAT Focus Critical Reasoning items (assumption, strengthen/weaken, flaw/evaluate, inference/paradox/role), 30 hard and 15 medium.",
+ "items": [
+  {
+   "question_id": "GM-VR-03-AC1001",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Lanport's water utility plans to replace all of its aging cast-iron water pipes with polymer pipes over the next decade, and it predicts that this will cut the total volume of water the utility loses to leaks by at least half. In support, the utility notes that polymer pipes installed in the nearby town of Harrowgate twenty years ago have leaked at less than a third of the rate of the cast-iron pipes they replaced.\n\nThe utility's prediction depends on which of the following assumptions?",
+   "correct_answer": "A",
+   "explanation": "Even if polymer cuts pipe leakage to a third, total losses fall by half only if pipes account for a large share of losses (at least three quarters); if most leakage came from tanks or valves, total losses would fall by at most a third. The cost, alternative-material and year-by-year options are not required for the prediction.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Most of the water Lanport loses to leaks escapes from its pipes rather than from tanks, valves or other parts of the system.",
+    "B) Replacing the pipes with polymer will cost Lanport no more than its cast-iron pipes cost when they were originally laid decades ago.",
+    "C) No pipe material other than polymer would reduce Lanport's leakage by a larger amount than polymer would.",
+    "D) Lanport's cast-iron pipes leak at a higher rate than Harrowgate's cast-iron pipes did before they were replaced.",
+    "E) Harrowgate's polymer pipes have leaked a little less in each successive year since they were installed."
+   ],
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-03-AC1002",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Researchers studying the Velmar finch found that males with longer tail feathers attract mates earlier in the breeding season than males with shorter tail feathers. Because chicks hatched early in the season are more likely to survive their first winter than chicks hatched later, the researchers concluded that the average tail-feather length of male Velmar finches will tend to increase over successive generations.\n\nThe researchers' conclusion depends on which of the following assumptions?",
+   "correct_answer": "C",
+   "explanation": "The argument shows that long-tailed fathers leave more surviving offspring; this raises average tail length in later generations only if the trait is inherited. Higher adult survival, mate choice being mainly about tails, and late chicks rarely surviving are all stronger than the argument needs.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Most female Velmar finches mate with only a single male in any one breeding season.",
+    "B) Female Velmar finches choose mates mainly on the basis of tail length rather than song.",
+    "C) A male Velmar finch's tail-feather length is to some degree passed on to his offspring.",
+    "D) Long-tailed male Velmar finches survive the winter at a higher rate than short-tailed males do.",
+    "E) Velmar finch chicks hatched late in the breeding season rarely survive their first winter."
+   ],
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-03-AC1003",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-03",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Brennick Foods, a mail-order grocer, plans to stop mailing its monthly paper catalogue to every customer. Instead, it will e-mail every customer a monthly newsletter featuring the same products, and it will mail a paper catalogue only to customers who request one. Brennick's marketing director argues that this change will reduce the company's costs.\n\nThe director's argument depends on which of the following assumptions?",
+   "correct_answer": "C",
+   "explanation": "If the newsletter plus the catalogues still mailed on request cost as much as or more than the current mailing, costs would not fall, so this must be assumed. The 'fewer than half' option is a trap: costs could fall even if more than half requested catalogues, so long as the combined cost is lower.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Fewer than half of Brennick's customers will ask the company to continue mailing them a paper catalogue each month.",
+    "B) The newsletter will feature a wider range of products than the paper catalogue currently does.",
+    "C) Producing the newsletter and mailing requested catalogues will cost less than mailing a catalogue to every customer.",
+    "D) Brennick's main competitors have not already replaced their paper catalogues with e-mail newsletters.",
+    "E) Most of Brennick's customers prefer reading product descriptions on a screen rather than on paper."
+   ],
+   "estimated_time_seconds": 120,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-03-AC1004",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-03",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Over the past five years, the share of Tessaly's adult residents who report cycling to work at least once a week has risen from 4 percent to 9 percent. Over the same period, the number of cyclists treated in Tessaly's hospitals for injuries suffered in traffic collisions has stayed almost constant. Transport officials conclude that cycling in Tessaly has become considerably safer per trip over the period.\n\nThe officials' conclusion depends on which of the following assumptions?",
+   "correct_answer": "B",
+   "explanation": "The evidence shows more commuting by bicycle, but safety per trip improved only if total cycling trips rose; if leisure and errand cycling fell enough to offset the commuting rise, constant injuries over constant trips would show no gain. The clinic option is a trap: it would undermine the conclusion, so it is the opposite of an assumption.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Cycling in Tessaly is now safer per trip than cycling is in the regions that border Tessaly.",
+    "B) The rise in cycling to work has not been offset by a comparable decline in cycling for other purposes.",
+    "C) The number of motor vehicles on Tessaly's roads has not increased over the five-year period.",
+    "D) Injured cyclists in Tessaly are now more likely than before to be treated at clinics rather than hospitals.",
+    "E) Most of the cyclists treated in Tessaly's hospitals were injured while they were cycling to work."
+   ],
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-03-AC1005",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-03",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Corvane Labs gave a new allergy medication to 400 volunteers in an eight-week trial during the spring pollen season. By the end of the trial, 70 percent of the volunteers reported fewer allergy symptoms than they had experienced in the eight weeks before the trial. Because the regional pollen count during the trial was no lower than in the eight weeks before it, Corvane concludes that the improvement was due to the medication rather than to reduced exposure to pollen.\n\nCorvane's reasoning depends on which of the following assumptions?",
+   "correct_answer": "C",
+   "explanation": "The regional pollen count measures pollen in the air, not each volunteer's exposure; if the volunteers stayed indoors much more during the trial, their exposure could have fallen even though the count did not. The other options are irrelevant comparisons or details the conclusion does not need.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Most of the volunteers had never taken an allergy medication of any kind before the trial began.",
+    "B) None of the volunteers who reported no improvement stopped taking the medication early.",
+    "C) The volunteers did not spend substantially less time outdoors during the trial than in the weeks before it.",
+    "D) The new medication relieves allergy symptoms more effectively than any allergy medication currently on the market.",
+    "E) Pollen counts in the region are usually higher in spring than in any other season of the year."
+   ],
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-03-AC1006",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-03",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "At Grevin Orchard, a block of apple trees treated this season with a new fungicide yielded 18 percent more fruit than an adjacent untreated block of the same variety. Grevin's manager concludes that applying the fungicide to every block in the orchard next season will raise the orchard's total yield.\n\nThe manager's conclusion depends on which of the following assumptions?",
+   "correct_answer": "E",
+   "explanation": "If the treated block was already much more productive, the 18 percent gap would reflect a prior difference rather than the fungicide, so the conclusion needs this assumption. Fungal disease need not be the main cause of low yield, and the decade-long and same-variety options are far stronger than required.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Fungal disease was the single most important cause of reduced yield in the untreated block.",
+    "B) The new fungicide costs less per tree than the other fungicides that Grevin could use instead.",
+    "C) Trees treated with the fungicide will go on yielding more fruit than untreated trees for at least the next ten years.",
+    "D) Every block in Grevin Orchard is planted with exactly the same variety of apple tree.",
+    "E) The treated trees were not already much more productive than the untreated trees before the fungicide was used."
+   ],
+   "estimated_time_seconds": 120,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-03-AC1007",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-03",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Pelling University's library will move the 40 percent of its print books that have been borrowed least often over the past ten years to an off-site storage facility, from which any book can be delivered within two days of a request. The library director argues that the move will free shelf space for new study areas without significantly inconveniencing the library's users.\n\nThe director's argument depends on which of the following assumptions?",
+   "correct_answer": "D",
+   "explanation": "The books were selected by borrowing records, which miss in-library use; if users often consult these books on the shelves, removing them would significantly inconvenience users. The 'any book' and 'not even once' options are stronger than needed, and the capacity and usage options do not bear on inconvenience.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Most of the library's users will be willing to wait two days for any book that they wish to borrow from the library.",
+    "B) None of the books to be moved to storage has been borrowed even once in the past five years.",
+    "C) The off-site storage facility has room for more than 40 percent of the library's print books.",
+    "D) The books chosen for storage are not ones that users often consult inside the library without borrowing them.",
+    "E) The new study areas will be used more heavily than the shelves that they will replace."
+   ],
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-03-AC1008",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-03",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Last year the city of Ostrel installed speed cameras at the twenty intersections that had recorded the most collisions in the previous year. This year the number of collisions at those twenty intersections fell by 35 percent. Ostrel's traffic office concluded that the cameras caused the decline and that installing cameras at other intersections would reduce collisions there as well.\n\nThe traffic office's reasoning depends on which of the following assumptions?",
+   "correct_answer": "D",
+   "explanation": "The intersections were chosen for their worst year; if that year was a fluke, collisions would tend to fall back the next year anyway, and the cameras would not explain the decline. Requiring collisions elsewhere to have increased, or speeding to be the main cause, is stronger than the argument needs.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) The cameras issued fines to most of the drivers who exceeded the speed limit at the twenty intersections.",
+    "B) The number of collisions at intersections without cameras increased this year.",
+    "C) Installing cameras at other intersections in Ostrel would cost no more per intersection than installing them at the original twenty did.",
+    "D) The twenty intersections did not have an unusually high number of collisions in the year they were selected, relative to a typical year.",
+    "E) Speeding is the most common cause of collisions at intersections in Ostrel."
+   ],
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-03-AC1009",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-03",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Marlo's Bakery currently sells most of its loaves in plastic bags and a few in waxed-paper bags. It has found that loaves sold in waxed-paper bags stay fresh about a day longer than loaves sold in plastic bags. The owner concludes that switching all loaves to waxed-paper bags will reduce the number of customer complaints about stale bread.\n\nThe owner's conclusion depends on which of the following assumptions?",
+   "correct_answer": "E",
+   "explanation": "If no complaints concerned loaves in plastic bags, switching those loaves to waxed paper could not reduce complaints, so the argument needs this. Appearance, cost and how common such complaints are do not affect whether the switch reduces them.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Customers prefer the appearance of waxed-paper bags to that of plastic bags.",
+    "B) Loaves sold in waxed-paper bags stay fresh for at least a full week.",
+    "C) Stale bread is the most frequent subject of complaints at Marlo's Bakery.",
+    "D) Waxed-paper bags cost Marlo's Bakery no more per loaf than plastic bags do.",
+    "E) At least some of the complaints about stale bread concern loaves that were sold in plastic bags."
+   ],
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-04-AC1001",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Kelvane Airlines introduced a fee for checked bags on its domestic routes, and over the following year its on-time departure rate on those routes rose from 78 percent to 86 percent. Kelvane's operations chief attributes the improvement to faster loading of aircraft holds, since passengers now check fewer bags.\n\nWhich of the following, if true, most seriously weakens the chief's explanation?",
+   "correct_answer": "C",
+   "explanation": "A similar improvement on routes without the fee points to some other cause, such as an airline-wide change, undermining the bag-fee explanation. A slight rise in passengers would, if anything, make the improvement harder to achieve, and competitors' fees and satisfaction are irrelevant to Kelvane's departures.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Domestic passengers who paid the bag fee reported lower satisfaction with Kelvane than before.",
+    "B) Before the fee was introduced, Kelvane's on-time rate was lower than the industry average.",
+    "C) Over the same year, Kelvane's on-time rate on its international routes, which have no bag fee, rose by about as much.",
+    "D) Several of Kelvane's competitors introduced similar fees for checked bags during the same year.",
+    "E) The number of passengers flying on Kelvane's domestic routes rose slightly over the year after the bag fee was introduced."
+   ],
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-04-AC1002",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Archaeologists excavating the ancient settlement of Hesk found grinding stones bearing residues of the seeds of a wild grass in houses dated to about 9,000 years ago. Some archaeologists argue that Hesk's inhabitants cultivated this grass rather than merely gathering it from the wild.\n\nWhich of the following, if true, most strongly supports this argument?",
+   "correct_answer": "A",
+   "explanation": "Seeds growing larger over time and exceeding the wild form suggest selective planting, a typical sign of cultivation. Wild stands nearby and the bones of hunted animals point, if anything, toward gathering, and the design of the stones and the need to grind the seeds say nothing about cultivation.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Seeds in Hesk's later houses are larger on average than those in earlier houses and than the wild grass's seeds today.",
+    "B) The seeds of the grass would have had to be ground before they could be eaten.",
+    "C) Grinding stones similar in design to those at Hesk have been found at sites far from Hesk.",
+    "D) The same grass still grows wild today in the hills that surround the site of Hesk.",
+    "E) Hesk's houses also contained the bones of wild goats and deer that the inhabitants had hunted in the surrounding hills."
+   ],
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-04-AC1003",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-04",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "To reduce waiting times at its crowded central branch, Fenmore Bank plans to open a second branch two kilometres away and to waive monthly account fees for customers who transfer their accounts there. Bank planners expect the plan to cut waiting times at the central branch substantially.\n\nWhich of the following, if true, most strongly suggests that the plan will fail to achieve its goal?",
+   "correct_answer": "C",
+   "explanation": "If waits stem from too few tellers and half are transferred, the central branch would need to lose more than half its customers just to keep waits the same, which is unlikely. The customer requests and the size of the waived fees suggest the plan will attract customers, so they support it, while opening hours and regional trends do not bear on the outcome.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Waiting times at banks throughout the region have generally risen over the past few years.",
+    "B) The new branch will keep the same opening hours as the central branch currently keeps.",
+    "C) Waits at the central branch stem mainly from a teller shortage, and half its tellers will move to the new branch.",
+    "D) The monthly fees to be waived are a significant expense for many of the bank's customers.",
+    "E) Many customers of the central branch have asked the bank to open a branch that is closer to where they live and work."
+   ],
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-04-AC1004",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-04",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Last year, employees of Taskel Logistics who completed a voluntary time-management course were promoted within twelve months at nearly twice the rate of employees who did not take the course. Taskel's training director concludes that taking the course improves an employee's chances of promotion.\n\nWhich of the following, if true, most strengthens the director's conclusion?",
+   "correct_answer": "A",
+   "explanation": "The main alternative explanation is self-selection: ambitious employees both volunteer and get promoted. If people who volunteered but could not attend did no better than non-volunteers, the course itself, not the type of person who volunteers, seems to explain the difference; the ambition option weakens instead.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Employees who signed up but could not attend because the course was full were promoted at the same rate as non-volunteers.",
+    "B) Employees who completed the course gave it high ratings in surveys taken at the end of the course.",
+    "C) Taskel promoted more employees last year than it had in any previous year of its history.",
+    "D) The course was held in the evenings, outside the regular working hours of most employees.",
+    "E) Employees who take voluntary courses at Taskel tend to be more ambitious, and more eager for promotion, than those who do not."
+   ],
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-04-AC1005",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-04",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "A study of 2,000 adults in the city of Brask found that those who drank at least three cups of green tea a day had lower average blood pressure than those who drank none. The study's authors concluded that drinking green tea lowers blood pressure.\n\nWhich of the following, if true, most seriously weakens the authors' conclusion?",
+   "correct_answer": "E",
+   "explanation": "Lower salt intake is a known alternative cause of lower blood pressure, so the correlation may not reflect any effect of tea. The laboratory finding strengthens the conclusion, and the other options do not show that the two groups differ in a relevant way.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Some of the study participants who drank no green tea drank black tea or coffee instead.",
+    "B) Green tea contains several compounds that have been shown to relax blood vessels in laboratory tests on animals.",
+    "C) The study participants ranged in age from 25 to 70 and included both men and women.",
+    "D) Blood pressure tends to rise with age among adults in Brask, as it does in other cities.",
+    "E) In Brask, daily green-tea drinkers also eat much less salt, on average, than people who never drink green tea."
+   ],
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-04-AC1006",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-04",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "The town of Wellbrook plans to reduce the litter in its main park by removing all of the park's litter bins, on the theory that visitors who find no bins will carry their rubbish home.\n\nWhich of the following, if true, most strongly supports the prediction that the plan will reduce litter in the park?",
+   "correct_answer": "D",
+   "explanation": "If much litter comes from the bins themselves, removing them eliminates that source regardless of how visitors respond, which makes success likely. The last option weakens the prediction, and seasonal visits, cost and complaints about appearance say nothing about litter levels after removal.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Emptying the park's bins each week costs Wellbrook's council a significant amount of money.",
+    "B) Visitors who cannot find a bin in the park often leave their rubbish on the ground at the spot where a bin used to stand.",
+    "C) Wellbrook's main park receives many more visitors in the summer months than in the winter months.",
+    "D) Much of the park's litter is rubbish that spills from overflowing bins or that birds and foxes scatter from the bins.",
+    "E) Some visitors to the park have complained to the council that the bins are ugly and smell bad."
+   ],
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-04-AC1007",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-04",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Last year in the region of Corvia, sales of electric bicycles rose by 60 percent while sales of conventional bicycles fell by 10 percent. A market analyst concluded that many consumers who would otherwise have bought conventional bicycles bought electric bicycles instead.\n\nWhich of the following, if true, most seriously weakens the analyst's conclusion?",
+   "correct_answer": "D",
+   "explanation": "If the whole decline came from a category with no electric alternative, the fall cannot reflect buyers switching to electric models. Prior ownership of a conventional bicycle slightly supports substitution, and price, earlier trends and new shops leave the substitution claim untouched.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Several new shops selling only electric bicycles opened in Corvia during the course of last year.",
+    "B) Sales of electric bicycles in Corvia had also risen substantially in each of the three years before last year.",
+    "C) Electric bicycles sold in Corvia cost, on average, about three times as much as conventional bicycles.",
+    "D) The entire fall in conventional bicycle sales was in children's bicycles, a category with no electric models.",
+    "E) Most people in Corvia who bought an electric bicycle last year had owned a conventional bicycle before."
+   ],
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-04-AC1008",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-04",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Ecologists have found that the population of the Lisk salamander in the lakes of the Tamar Plateau has fallen sharply over the past decade. Some have proposed that the decline is due to a fungal infection that has spread among amphibians in other regions.\n\nWhich of the following, if true, most strongly supports this proposal?",
+   "correct_answer": "A",
+   "explanation": "Finding the fungus much more often in salamanders after the decline began directly links the infection to the deaths. Spread elsewhere is already given, rising water temperature suggests a rival cause, and stable frog populations, if anything, cast doubt on the fungus.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Dead Lisk salamanders found in the lakes this decade carried the fungus far more often than ones sampled before the decline.",
+    "B) Water temperatures in the Tamar Plateau's lakes have risen steadily over the past decade.",
+    "C) Populations of frogs in the Tamar Plateau's lakes have remained stable throughout the decade.",
+    "D) The fungal infection has been found in several species of amphibians living in regions far from the Tamar Plateau, including salamanders.",
+    "E) The Lisk salamander is found nowhere in the world except in the lakes of the Tamar Plateau."
+   ],
+   "estimated_time_seconds": 120,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-04-AC1009",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-04",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Last spring, the Harlow Theatre Company began offering half-price tickets to residents under the age of 25. Over the following season, attendance by people under 25 rose by 40 percent. The company's director concludes that the discount caused the rise.\n\nWhich of the following, if true, most seriously weakens the director's conclusion?",
+   "correct_answer": "B",
+   "explanation": "A production that students had to see for exams is an alternative cause of the rise in young attendance. Complaints about price and the lack of competing discounts support the director, stable adult attendance is consistent with the discount working, and revenue per ticket is irrelevant to what caused the rise.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) The discount lowered the company's average revenue per ticket sold over the season.",
+    "B) That season the company staged a play set for local school exams, and most under-25 attendance was for that play.",
+    "C) Attendance by people aged 25 and over remained roughly constant across the season in which the discount was offered.",
+    "D) No other theatre in the Harlow region offered a similar discount during the season.",
+    "E) Most under-25 residents of Harlow had previously named ticket prices as their reason for staying away."
+   ],
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-05-AC1001",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Raventon's city council plans to turn one of the two car lanes in each direction on Corran Avenue into a lane for buses only. The council argues that faster buses will draw enough commuters out of their cars to make up for the lost lane, so that car traffic on the avenue will flow no worse than it does now.\n\nWhich of the following would it be most useful to determine in order to evaluate the council's argument?",
+   "correct_answer": "C",
+   "explanation": "The argument works only if a substantial number of drivers can switch to buses serving their trips; if few car trips match bus routes, faster buses will draw few drivers and traffic will worsen. The age of buses, other cities' bicycle lanes, drivers' opinions and the road's history do not affect whether enough drivers will switch.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Whether other cities have recently turned car lanes on their main roads into lanes reserved for bicycles only",
+    "B) Whether most of the bus drivers employed by Raventon's transit service support the plan",
+    "C) Whether many of the car trips made on Corran Avenue could be made instead on bus routes that use the avenue",
+    "D) Whether the buses that run on Corran Avenue are newer than the buses used elsewhere in Raventon",
+    "E) Whether Corran Avenue was originally built with fewer lanes than it has at present"
+   ],
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-05-AC1002",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-05",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Critic: The Velden Arts Council claims that its grants now reach more first-time applicants than ever before. But last year only 18 percent of the council's grants went to first-time applicants, whereas five years ago 25 percent did. So the council's claim is false.\n\nThe critic's reasoning is most vulnerable to criticism on the grounds that it",
+   "correct_answer": "A",
+   "explanation": "If the council now gives many more grants in total, 18 percent could be a larger number of grants than 25 percent was five years ago, so the falling share does not refute the claim. The two-year point is a trap: one earlier year with a larger number would be enough to refute 'more than ever', so the real problem is the confusion of share with number.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) treats a decline in the share of grants going to a group as proof of a decline in the number it receives",
+    "B) takes for granted that first-time applicants deserve a larger share of the council's grants",
+    "C) fails to consider whether first-time applicants tend to submit weaker proposals than others",
+    "D) attacks the council's motives for making the claim instead of the content of the claim itself",
+    "E) relies on figures from only two separate years to draw a conclusion about a trend that spans a long period"
+   ],
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-05-AC1003",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-05",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Every chef who has won the Marrow Prize trained for at least three years in an established restaurant before opening a restaurant of their own. Jalen Ostrowe trained for four years in an established restaurant before opening his own. So Ostrowe is likely to win the Marrow Prize at some point.\n\nWhich of the following most accurately describes a flaw in the reasoning above?",
+   "correct_answer": "B",
+   "explanation": "Long training is something all winners share, which makes it close to a requirement, but many chefs may meet it without winning, so meeting it does not make winning likely. The argument does not generalize from one chef, and the number of restaurants or the comparison of four years with three is not what the conclusion rests on.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) It assumes that a prize awarded in the past will also continue to be awarded in the future.",
+    "B) It treats a condition that every winner has met as though meeting it made winning likely.",
+    "C) It overlooks the possibility that Ostrowe trained at more than one established restaurant.",
+    "D) It generalizes from the career of a single chef to the careers of chefs in general.",
+    "E) It presumes that four years of training must be more valuable than three years of training."
+   ],
+   "estimated_time_seconds": 120,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-05-AC1004",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the Glenmoor school district, students who eat the free breakfast served at school score higher on average on tests given in the morning than students who do not eat it. The district proposes to require every student to eat the school breakfast, expecting morning test scores to rise.\n\nWhich of the following would it be most useful to determine in evaluating the district's proposal?",
+   "correct_answer": "D",
+   "explanation": "If students who skip the school breakfast mostly eat at home, they are not going hungry, so the score gap must have another cause and making them eat at school would probably not raise scores. If they mostly skip breakfast altogether, the proposal looks more promising; the other options do not bear on this.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Whether the menu of the school breakfast has changed at any point during the past year",
+    "B) Whether teachers in the district generally prefer to give their tests in the morning or in the afternoon",
+    "C) Whether the cost of the district's breakfast program has risen over the past few years",
+    "D) Whether most students who skip the school breakfast already eat breakfast at home before they arrive",
+    "E) Whether neighbouring school districts also serve a free breakfast to their students"
+   ],
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-05-AC1005",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-05",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Kestrel Hiking Magazine posted a poll on its website asking visitors whether they considered the Rindle Trail the most scenic trail in the region. Of those who responded, 72 percent said yes. The magazine concluded that most hikers in the region consider the Rindle Trail the most scenic trail there.\n\nThe magazine's reasoning is flawed because it",
+   "correct_answer": "D",
+   "explanation": "Website visitors who choose to answer a poll are self-selected and may differ from hikers in general, so the sample may not represent the region's hikers. The conclusion concerns only opinions of hikers in the region and draws on no expert, popularity or claim about actual scenery.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) assumes that what holds for hikers in the region also holds for hikers elsewhere",
+    "B) presumes that the Rindle Trail really is the most scenic trail in the region",
+    "C) confuses a trail's being considered scenic with its being popular with hikers",
+    "D) fails to consider that the people who chose to answer may not be typical of the region's hikers",
+    "E) treats the opinion of a recognised expert as if it settled the question"
+   ],
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-05-AC1006",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the province of Mareth, districts that have more public libraries per resident also have higher rates of adult literacy. A provincial official argues that building more libraries in the districts with the lowest literacy rates will raise literacy rates in those districts.\n\nThe official's argument is most vulnerable to the criticism that it",
+   "correct_answer": "E",
+   "explanation": "Districts with more readers may build more libraries, or wealth may produce both, so the correlation does not show that libraries raise literacy. The conclusion is itself about districts, so there is no slide from districts to individuals, and cost is not a flaw in the reasoning about literacy.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) treats an average for the whole province as if it applied equally to every district",
+    "B) draws a conclusion about individual residents from data that concern whole districts rather than people",
+    "C) assumes that every resident of a district makes equal use of that district's libraries",
+    "D) ignores the cost of building and staffing new libraries in the districts concerned",
+    "E) takes for granted that a correlation between two things shows that one of them causes the other"
+   ],
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-05-AC1007",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-05",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Harnwell Dairy launched a new cheese last month. At stores where the cheese was displayed beside the deli counter, the entire supply sold out within the month; at stores where it was displayed in the regular dairy aisle, only 40 percent of the supply sold. Harnwell's marketing team proposes displaying the cheese beside the deli counter in every store in order to maximize sales.\n\nWhich of the following would it be most useful to know in evaluating the team's proposal?",
+   "correct_answer": "B",
+   "explanation": "Selling out and selling 40 percent are percentages of different supplies: if the deli-counter stores received far smaller supplies, they may have sold fewer units than the dairy-aisle stores. Price, bread purchases, competitors and advertising in all regions apply equally to both groups and do not test the comparison.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Whether the competitors of Harnwell Dairy also display their cheeses beside deli counters",
+    "B) Whether the stores displaying the cheese beside the deli counter received smaller supplies of it than other stores",
+    "C) Whether the new cheese was advertised on television in all of the regions where it was being sold during its first month",
+    "D) Whether customers who buy cheese at a deli counter tend also to buy bread on the same visit",
+    "E) Whether the new cheese is priced higher than the other cheeses that Harnwell Dairy produces"
+   ],
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-05-AC1008",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-05",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Each of the eight engineers on Halvorsen's design team is an expert in a different area of engineering, and each is regarded as among the best in the firm in that area. Therefore the team will produce the best bridge design the firm has ever made.\n\nThe reasoning above is flawed because it",
+   "correct_answer": "A",
+   "explanation": "Individual excellence does not guarantee that the group will work well together, so the conclusion about the team's product does not follow from facts about its members. The argument relies on the reputations rather than doubting them, and it says nothing about who holds those opinions.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) assumes that a group whose members each excel individually will excel when working as a group",
+    "B) assumes that the engineers' reputations within the firm are not deserved",
+    "C) relies on the opinions of people who are not themselves qualified engineers",
+    "D) overlooks the possibility that some engineers are experts in more than one area",
+    "E) treats the firm's best design as the only design that could be acceptable"
+   ],
+   "estimated_time_seconds": 120,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-05-AC1009",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Critical Reasoning",
+   "skill_id": "GM-VR-05",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Researcher: Three large studies have found that bees exposed to the pesticide Trevil at the doses used in orchards live just as long and are just as healthy as bees that are not exposed. Therefore, orchard growers in the Calder Valley can use Trevil at those doses without reducing the pollination of their trees.\n\nThe researcher's reasoning is most vulnerable to the criticism that it",
+   "correct_answer": "E",
+   "explanation": "Healthy, long-lived bees could still pollinate less if, for example, Trevil discourages them from visiting treated trees, so evidence about bee health does not establish that pollination is unaffected. The argument cites positive evidence at orchard doses, so the absence-of-evidence and every-dose options misdescribe it, and the funding point is speculation not in the argument.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) assumes that what holds for bees at one dose of Trevil holds at every possible dose",
+    "B) fails to establish that pollination by bees matters for the yields of orchard trees",
+    "C) treats the absence of evidence that Trevil is harmful as evidence that it is not harmful",
+    "D) relies on studies that may have been paid for by the company that makes Trevil",
+    "E) overlooks the possibility that Trevil could reduce pollination without harming the bees' health"
+   ],
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-02-AC1001",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Reading Comprehension",
+   "skill_id": "GM-VR-02",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Last year, 15 percent of the households in Pellam County had rooftop solar panels. Of those households, 60 percent bought an electric vehicle during the year. Of the households without solar panels, 10 percent bought an electric vehicle during the year.\n\nIf the statements above are true, which of the following must also be true?",
+   "correct_answer": "B",
+   "explanation": "Solar households buying an electric vehicle make up 0.15 x 0.60 = 9 percent of all households, and other buyers 0.85 x 0.10 = 8.5 percent, so solar households are just over half of buyers. The six-to-one option confuses rates with numbers, the total is 17.5 percent, and the causal claim does not follow from a correlation.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Having rooftop solar panels made Pellam County households more likely to buy an electric vehicle.",
+    "B) Households with solar panels made up more than half of the county's households that bought an electric vehicle last year.",
+    "C) Most of the households in Pellam County that had solar panels did not buy an electric vehicle last year.",
+    "D) Among households that bought an electric vehicle last year, those with solar panels outnumbered those without by six to one.",
+    "E) Fewer than 10 percent of all the households in Pellam County bought an electric vehicle last year."
+   ],
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-02-AC1002",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Reading Comprehension",
+   "skill_id": "GM-VR-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "To compete in the Ashby Rowing Club's spring regatta, a member must attend at least ten club training sessions in March. Only members who took the club's fitness test in February may attend March training sessions. This year, some members who took the February fitness test attended no March training sessions at all.\n\nIf the statements above are true, which of the following must also be true?",
+   "correct_answer": "A",
+   "explanation": "Members who took the test but attended no March sessions cannot meet the ten-session requirement, so they cannot compete. The second option reverses the condition (ten sessions are required, not enough), the first and third contradict the statements, and nothing tells us what most members did.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Some members who took the February fitness test will not compete in this year's spring regatta.",
+    "B) Some members who will compete in the spring regatta did not take the February fitness test.",
+    "C) Most members of the Ashby Rowing Club took the fitness test in February this year.",
+    "D) Every member who took the February fitness test attended at least one March training session.",
+    "E) Every member who attends ten or more March training sessions will compete in the spring regatta."
+   ],
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-02-AC1003",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Reading Comprehension",
+   "skill_id": "GM-VR-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "At Corley's Hardware, every item in the garden department that is on sale this week is priced below 20 dollars. Some items in the garden department are made by Ferro Tools, and no item made by Ferro Tools is priced below 20 dollars.\n\nIf the statements above are true, which of the following must also be true?",
+   "correct_answer": "C",
+   "explanation": "Garden sale items are under 20 dollars and Ferro items are not, so no Ferro item in the garden department is on sale. The statements say nothing about the store's other departments, the converse does not follow, and nothing establishes that any garden item is on sale at all.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) No item made by Ferro Tools is on sale anywhere in Corley's Hardware this week.",
+    "B) Most items in the garden department are made by companies other than Ferro Tools.",
+    "C) None of the Ferro Tools items in the garden department is on sale this week.",
+    "D) Every item in the garden department priced below 20 dollars is on sale this week.",
+    "E) Some items on sale in the garden department are made by companies other than Ferro Tools."
+   ],
+   "estimated_time_seconds": 120,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-02-AC1004",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Reading Comprehension",
+   "skill_id": "GM-VR-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "The Halden Museum charges no admission on Thursdays. Last year, the museum's total attendance on Thursdays was higher than its total attendance on any other day of the week, but its gift shop's total revenue on Thursdays was lower than on any other day of the week.\n\nIf the statements above are true, which of the following must also be true?",
+   "correct_answer": "C",
+   "explanation": "Revenue per visitor is total revenue divided by attendance; with the lowest revenue and the highest attendance, Thursday's figure must be the lowest. The causal and opening-hours options are possible explanations, not consequences, and the share of visitors who bought anything cannot be determined.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Free admission lowered the amount that the typical visitor spent in the gift shop last year.",
+    "B) Most of last year's Thursday visitors would not have come to the museum if admission had been charged.",
+    "C) Last year the gift shop took in less revenue per museum visitor on Thursdays than on any other day of the week.",
+    "D) Last year the gift shop was open for fewer hours on Thursdays than on the other days of the week.",
+    "E) Fewer than half of last year's Thursday visitors bought anything at all in the gift shop."
+   ],
+   "estimated_time_seconds": 120,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-02-AC1005",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Reading Comprehension",
+   "skill_id": "GM-VR-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "In the nation of Corsa, every company whose annual revenue exceeds 10 million must publish an audited annual report. Any company that publishes an audited annual report and also employs more than 200 people must, in addition, publish a staff diversity summary. Last year, Velo Systems, a Corsan company with fewer than 200 employees, published a staff diversity summary.\n\nIf the statements above are true, which of the following must also be true?",
+   "correct_answer": "E",
+   "explanation": "The only rule described that requires a diversity summary applies to companies with more than 200 employees, which Velo lacks, so its summary was not required by those rules. Nothing fixes Velo's revenue or whether it published an audited report, so the options about revenue and audited reports do not follow, and Velo itself contradicts the last option.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Every company in Corsa that publishes a staff diversity summary employs more than 200 people in total.",
+    "B) Some Corsan companies with fewer than 200 employees publish audited annual reports.",
+    "C) Velo Systems' annual revenue did not exceed 10 million last year.",
+    "D) Velo Systems did not publish an audited annual report last year.",
+    "E) Velo Systems was not required by the rules described to publish a staff diversity summary last year."
+   ],
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-02-AC1006",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Reading Comprehension",
+   "skill_id": "GM-VR-02",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Over the past decade the number of licensed taxis in the city of Brevan has stayed the same, while the number of taxi trips taken per year has risen by 30 percent. Over the same period the average duration of a taxi trip has not changed, and the average number of hours each taxi spends on the road per year has risen by 10 percent.\n\nIf the statements above are true, which of the following must also be true?",
+   "correct_answer": "B",
+   "explanation": "Time carrying passengers per taxi rose 30 percent while total road time rose only 10 percent, so the share rose. Empty time falls only if passenger time was more than a third of road time to begin with, which is not given, and trips per road hour rose by 1.3/1.1, about 18 percent, not 20.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) A typical taxi now spends fewer hours per year on the road without any passengers than it did a decade ago.",
+    "B) The share of a typical taxi's road time that is spent carrying passengers has increased.",
+    "C) The number of people who use taxis in Brevan has grown faster than the city's population.",
+    "D) Taxi drivers in Brevan earn more per year on average than they did a decade ago.",
+    "E) The average number of trips per taxi for each hour on the road has risen by exactly 20 percent."
+   ],
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-02-AC1007",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Reading Comprehension",
+   "skill_id": "GM-VR-02",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "All of the paintings in the east wing of the Ormond Gallery were made before 1900. Some of the paintings in the east wing are by artists from Lesk Province.\n\nIf the statements above are true, which of the following must also be true?",
+   "correct_answer": "C",
+   "explanation": "The east-wing paintings by Lesk artists were made before 1900, so at least some Lesk paintings predate 1900. The statements cover only the east wing and only some Lesk paintings, so the broader options do not follow, and the last contradicts the first statement.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Most of the paintings in the east wing are by artists from Lesk Province.",
+    "B) No painting made after 1900 is displayed anywhere in the Ormond Gallery.",
+    "C) Some paintings by artists from Lesk Province were made before 1900.",
+    "D) All paintings by artists from Lesk Province were made before 1900.",
+    "E) Some of the paintings in the east wing were made after the year 1900."
+   ],
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-02-AC1008",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Reading Comprehension",
+   "skill_id": "GM-VR-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "When the city of Tarrow doubled the hourly fee at its downtown parking meters, the number of cars parked at those meters each day fell by only about 10 percent. Nevertheless, the city's total daily revenue from the downtown meters fell.\n\nWhich of the following, if true, most helps to explain why revenue fell?",
+   "correct_answer": "A",
+   "explanation": "Revenue depends on hours paid for, not just cars: 90 percent as many cars staying under half as long means under 45 percent of the hours, which at double the rate yields under 90 percent of the revenue. The bus option explains only the 10 percent drop in cars, which alone would still leave revenue higher.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) After the increase, drivers parking at the downtown meters stayed less than half as long, on average, as before.",
+    "B) Several neighbouring cities raised the fees at their own parking meters at about the same time.",
+    "C) Most drivers who park at the downtown meters do so on weekdays rather than at weekends.",
+    "D) Many of the drivers who stopped parking at the downtown meters began travelling into the city centre by bus instead.",
+    "E) The city spent part of its parking revenue on installing newer meters in the downtown area."
+   ],
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-02-AC1009",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Reading Comprehension",
+   "skill_id": "GM-VR-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The pharmacy chain Medrow began offering a free blood-pressure check at some of its stores. Over the following year, those stores' sales of home blood-pressure monitors rose, even though the free check gave customers a way to measure their blood pressure without owning a monitor.\n\nWhich of the following, if true, most helps to explain the rise in sales of home monitors?",
+   "correct_answer": "B",
+   "explanation": "The free check revealed a problem that called for daily monitoring, which a once-off check in the store cannot provide, so it created demand for home monitors. The other options either do not concern the stores with the check or do not explain an increase in monitor sales.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) The free blood-pressure check takes only a few minutes and requires no appointment in advance.",
+    "B) Many customers learned from the free check that their blood pressure was high and were told to check it daily at home.",
+    "C) Home blood-pressure monitors are also sold by many pharmacies and other shops that are not part of the Medrow chain.",
+    "D) Some of the customers who used the free check already owned a home blood-pressure monitor.",
+    "E) Medrow stores that did not offer the free check sold more cold remedies than usual that year."
+   ],
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-02-AC1010",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Reading Comprehension",
+   "skill_id": "GM-VR-02",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Trials in the region of Fenn showed that, on the same land, a drought-resistant strain of barley yields more per hectare than the traditional strain in dry years and about the same in wet years. Yet over the past decade, farmers in Fenn who switched to the drought-resistant strain have received less revenue per hectare from barley than farmers who kept the traditional strain, even though both strains sold at the same price.\n\nWhich of the following, if true, most helps to resolve the apparent discrepancy?",
+   "correct_answer": "E",
+   "explanation": "The trials compared strains on the same land, but the farmers who switched farm worse land, so lower revenue per hectare reflects the land, not the strain. More dry years deepens the puzzle, and seed and fertilizer costs affect profit, not revenue.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Some farmers in Fenn grow the drought-resistant and traditional strains on different fields.",
+    "B) Over the past decade, the region of Fenn has had considerably more dry years than wet years.",
+    "C) Seed of the drought-resistant strain costs farmers slightly more than seed of the traditional strain.",
+    "D) The drought-resistant strain needs more fertilizer per hectare than the traditional strain, which raises farmers' costs.",
+    "E) The farmers who switched mostly have poorer land, which yields less barley of either strain than other farmers' land."
+   ],
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-02-AC1011",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Reading Comprehension",
+   "skill_id": "GM-VR-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "The Daxton Public Library extended its weekday closing time from 6 p.m. to 9 p.m. Over the following year, the total number of visits to the library rose by 25 percent, yet the number of print books borrowed from the library fell slightly.\n\nWhich of the following, if true, most helps to explain the fall in print borrowing?",
+   "correct_answer": "E",
+   "explanation": "If regular borrowers shifted to e-books, print borrowing could fall even as longer hours brought more visits. Staffing, other libraries and the earlier trend in visits do not explain the drop, and a larger print collection makes it more puzzling.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Visits to the library had been rising slowly for several years before the hours were extended.",
+    "B) The library's collection of print books grew by several thousand new titles over the course of that same year.",
+    "C) Public libraries in nearby towns kept their weekday closing times unchanged during that year.",
+    "D) The library did not hire any additional staff when it extended its weekday opening hours.",
+    "E) That year the library began lending e-books, which many regular borrowers now use in place of print books."
+   ],
+   "estimated_time_seconds": 120,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-02-AC1012",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Reading Comprehension",
+   "skill_id": "GM-VR-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "In the Corrao Valley, vines on north-facing slopes, which receive less sunlight, produce grapes with less sugar than vines on south-facing slopes. Yet wines from the valley's north-facing vineyards consistently sell for higher prices than wines from its south-facing vineyards.\n\nWhich of the following, if true, most helps to explain the price difference?",
+   "correct_answer": "D",
+   "explanation": "In a very hot climate, less sunlight prevents overripening, so lower-sugar grapes make better-balanced and more valued wine. Alcohol content, shared ownership, skin colour and buyers' tasting experience do not explain why the north-facing wines command higher prices.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) The amount of sunlight that vines receive also affects the colour of the grapes' skins.",
+    "B) Wines made from grapes with more sugar generally have a higher alcohol content than wines made from other grapes.",
+    "C) Some vintners in the Corrao Valley own vineyards on both north-facing and south-facing slopes.",
+    "D) The valley is so hot that south-facing grapes usually overripen, yielding wines that buyers find unbalanced.",
+    "E) Wine buyers in the valley's main markets have tasted wines from both kinds of slopes."
+   ],
+   "estimated_time_seconds": 120,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-02-AC1013",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Reading Comprehension",
+   "skill_id": "GM-VR-02",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "The glass studio Ferrin sells hand-blown vases in two sizes. Last year Ferrin cut the price of its large vases by 15 percent and left the price of its small vases unchanged. Afterward, sales of the large vases rose, and sales of the small vases also rose, although nothing about the small vases had changed.\n\nWhich of the following, if true, most helps to explain the rise in sales of small vases?",
+   "correct_answer": "C",
+   "explanation": "If small vases are bought as companions to large ones, more large-vase sales bring more small-vase sales. Switching from small to large vases would lower small-vase sales, and the other options do not affect demand for small vases.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) The price of the glass that Ferrin uses to make its vases rose slightly during the past year.",
+    "B) Ferrin's glassblowers can make several small vases in the time it takes to make one large vase.",
+    "C) Most customers who buy a large Ferrin vase also buy small vases in the same style to display beside it.",
+    "D) Some customers who used to buy small vases switched to buying large vases after the price cut.",
+    "E) Ferrin's small vases were already much less expensive than its large vases, even before the price cut was made."
+   ],
+   "estimated_time_seconds": 120,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-02-AC1014",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Reading Comprehension",
+   "skill_id": "GM-VR-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Columnist: The Hollis city council argues that its new rule restricting delivery trucks to night-time hours will reduce daytime traffic congestion. It is true that delivery trucks are large and slow to manoeuvre. But congestion in Hollis occurs almost entirely on the ring road, which delivery trucks rarely use, since most deliveries in Hollis are to shops in the pedestrian zone, reached by side streets. So the rule is unlikely to have much effect on congestion.\n\nIn the columnist's argument, the statement that delivery trucks are large and slow to manoeuvre plays which of the following roles?",
+   "correct_answer": "C",
+   "explanation": "'It is true that' signals a concession: large, slow trucks would seem to support the council's rule, which the columnist then argues will have little effect. It does not support the columnist's conclusion, and the columnist accepts rather than disputes it.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) It is the main conclusion that the columnist's argument is meant to establish.",
+    "B) It is a claim attributed to the council that the columnist argues is false.",
+    "C) It concedes a point that favours the position the columnist goes on to reject.",
+    "D) It is evidence the columnist offers in direct support of the main conclusion.",
+    "E) It is an intermediate conclusion supported by the claim about the ring road."
+   ],
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-02-AC1015",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Reading Comprehension",
+   "skill_id": "GM-VR-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Ecologist: Some biologists claim that the decline of the marsh warbler in the Delling Wetlands is due to [the drainage of nearby farmland, which has reduced the warblers' breeding habitat]. But the warbler population has fallen just as much in parts of the wetlands far from any drained land. [A more likely cause is the spread of an invasive reed that crowds out the native plants whose seeds the warblers eat], for the reed has spread throughout the wetlands at about the same rate as the warblers have declined.\n\nIn the ecologist's argument, the two bracketed portions play which of the following roles?",
+   "correct_answer": "D",
+   "explanation": "The ecologist rejects the drainage explanation using the decline far from drained land, then puts forward the reed explanation as the conclusion, supported by the 'for' clause about the matching spread. The second portion is what is supported, not the support.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) The first and the second are both explanations that the ecologist argues against.",
+    "B) The first is evidence offered for the ecologist's main conclusion; the second is that conclusion.",
+    "C) The first is an explanation the ecologist argues against; the second is evidence for the main conclusion.",
+    "D) The first is an explanation the ecologist argues against; the second is the ecologist's main conclusion.",
+    "E) The first is an explanation the ecologist partly accepts; the second is an intermediate conclusion."
+   ],
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-02-AC1016",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Reading Comprehension",
+   "skill_id": "GM-VR-02",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Planner: Traffic studies show that the existing bridge over the river is congested only for about an hour each morning and evening. [Such brief congestion could be eliminated far more cheaply than by building a second bridge, by staggering the start times of the town's two largest employers]. Both employers have said they would agree to this. Since a much cheaper solution is available, [the cost of a second bridge cannot be justified]. The council should therefore use the money set aside for the bridge to repair the town's existing roads.\n\nIn the planner's argument, the two bracketed portions play which of the following roles?",
+   "correct_answer": "B",
+   "explanation": "The cheaper alternative supports the claim that a second bridge cannot be justified, and that claim in turn supports the final recommendation to spend the money on roads, which is the main conclusion. Choosing the second portion as the main conclusion is the trap, since 'therefore' marks the last sentence as what the argument establishes.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) The first is a claim the planner rejects; the second is offered in support of the main conclusion.",
+    "B) The first supports the second; the second is offered in support of the argument's main conclusion.",
+    "C) The first and the second each independently support a conclusion the planner rejects.",
+    "D) The first supports the second; the second is the main conclusion of the argument.",
+    "E) The first is the main conclusion of the argument; the second is evidence that supports it."
+   ],
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-02-AC1017",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Reading Comprehension",
+   "skill_id": "GM-VR-02",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Nutritionist: The food maker Pellow claims that its new breakfast cereal is a healthy choice because it contains added vitamins. But the cereal contains more sugar per serving than most sweets. Any benefit from the vitamins is likely to be outweighed by the harm from the sugar, especially since the added vitamins are ones that most people already get in sufficient amounts from an ordinary diet. So consumers should not regard the cereal as a healthy choice.\n\nIn the nutritionist's argument, the statement that most people already get the added vitamins in sufficient amounts plays which of the following roles?",
+   "correct_answer": "E",
+   "explanation": "'Especially since' attaches the statement to the claim that the vitamins' benefit is outweighed by the sugar, which in turn supports the conclusion that the cereal is not a healthy choice. The statement is the nutritionist's own support, not Pellow's claim or an objection, and it has nothing to do with sugar content.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) It is offered as evidence that the cereal contains more sugar than most sweets.",
+    "B) It is the main conclusion that the nutritionist's argument is meant to establish.",
+    "C) It is a claim made by Pellow that the nutritionist goes on to dispute.",
+    "D) It is an objection to the main conclusion that the nutritionist then answers.",
+    "E) It supports a claim that the argument in turn uses to support its main conclusion."
+   ],
+   "estimated_time_seconds": 135,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-VR-02-AC1018",
+   "version": 1,
+   "status": "approved",
+   "section": "verbal_reasoning",
+   "domain": "Reading Comprehension",
+   "skill_id": "GM-VR-02",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "Historian: Records from the port of Saltmere show that [imports of silk to the port fell by half between 1720 and 1740], even though demand for silk among the town's merchants stayed strong throughout that period. Some have attributed the fall to new import taxes. But those taxes applied equally to wool, and wool imports rose over the same period. [The more probable explanation is that silting of the harbour during those decades kept out the large ships of the eastern trade, which carried most of the silk], while the small coastal vessels that carried wool could still enter.\n\nIn the historian's argument, the two bracketed portions play which of the following roles?",
+   "correct_answer": "C",
+   "explanation": "The fall in silk imports is the puzzle, and the silting explanation is the historian's conclusion about it. The evidence that rules out the tax explanation is the separate point about wool, so the option describing the second portion as such evidence confuses it with that point.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-cr-hard.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) The first is a development the historian seeks to explain; the second is evidence ruling out a rival explanation.",
+    "B) The first is a development the historian seeks to explain; the second is an explanation the historian rejects.",
+    "C) The first is a development the historian seeks to explain; the second is the explanation the historian favours.",
+    "D) The first is a consideration supporting the historian's conclusion; the second is one that weakens it.",
+    "E) The first is evidence against the explanation the historian rejects; the second is the historian's main conclusion."
+   ],
+   "estimated_time_seconds": 150,
+   "reviewer": "Atif (delegated, AI-verified)"
+  }
+ ]
+}

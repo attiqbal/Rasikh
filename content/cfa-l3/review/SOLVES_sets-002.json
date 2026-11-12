@@ -1,0 +1,11 @@
+{
+ "solvers": [
+  "sonnet",
+  "fable"
+ ],
+ "dropped_sets": [
+  "CFA3-PM-S5b2f46c2",
+  "CFA3-PMK-Sfecaa321"
+ ],
+ "note": "Two Claude models (Sonnet 5.5 and Fable 5) solved blind; items/sets where either disagreed with the key or flagged the item as ambiguous were removed rather than patched. Same-family bias applies: agreement shows keys are consistent, not that CFA Institute would grade them the same."
+}

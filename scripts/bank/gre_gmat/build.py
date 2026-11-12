@@ -14,6 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import authored  # noqa: E402
 import di  # noqa: E402
 import di_hard  # noqa: E402
 import di_hard2  # noqa: E402
@@ -127,7 +128,7 @@ def outputs() -> dict[Path, tuple[str, str, list]]:
     gm_v = verbal_gmat.build()
     gm_di = di.build()
     gm_di2 = data_insights_more(gm_di)
-    return {
+    out = {
         ROOT / "content/gre/items/quant-generated.json": (
             "GRE-QG1", "Generated GRE Quantitative drafts: parametric templates, keys computed exactly. "
             "Three number variants per template share a clone_group. Needs subject review before approval.",
@@ -206,6 +207,12 @@ def outputs() -> dict[Path, tuple[str, str, list]]:
             "Author keys: each needs an independent blind solve and review.",
             verbal_gmat4.build().items),
     }
+    # 2026-11-12 expansion: hand-authored files in authored/*.json, one output file each
+    for path in authored.files():
+        bank, doc = authored.build(path)
+        out[ROOT / f"content/{doc['exam']}/items/authored-{path.stem}.json"] = (
+            f"{doc['exam'].upper()}-A-{doc['tag']}", doc["note"], bank.items)
+    return out
 
 
 AUDIT = json.loads((Path(__file__).resolve().parent / "audit_bands.json").read_text())

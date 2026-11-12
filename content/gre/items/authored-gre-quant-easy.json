@@ -1,0 +1,2335 @@
+{
+ "batch": "GRE-A-AQ1",
+ "status": "draft_ai_assisted",
+ "note": "Original GRE Quantitative multiple-choice items (5 options, single answer) at easy and medium difficulty across arithmetic, algebra, geometry, data analysis, percents and ratios, counting and probability, and word problems.",
+ "items": [
+  {
+   "question_id": "GRE-QR-07-AQ1001",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-07",
+   "difficulty_initial": 1,
+   "answer_type": "multiple_choice",
+   "stem": "What is the value of 3/4 + 5/6 ?",
+   "correct_answer": "B",
+   "explanation": "Using the common denominator 12: 9/12 + 10/12 = 19/12. Adding numerators and denominators separately gives 8/10, a common error.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 4/5",
+    "B) 19/12",
+    "C) 8/10",
+    "D) 15/24",
+    "E) 17/12"
+   ],
+   "estimated_time_seconds": 60,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-01-AQ1001",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-01",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "stem": "How many positive divisors does 72 have?",
+   "correct_answer": "D",
+   "explanation": "72 = 2^3 x 3^2, so it has (3+1)(2+1) = 12 positive divisors. Forgetting to add 1 to each exponent gives 6.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 10",
+    "B) 6",
+    "C) 8",
+    "D) 12",
+    "E) 14"
+   ],
+   "estimated_time_seconds": 75,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-01-AQ1002",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-01",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "stem": "What is the remainder when 3^20 is divided by 5?",
+   "correct_answer": "C",
+   "explanation": "Powers of 3 leave remainders 3, 4, 2, 1 on division by 5, repeating every 4. Since 20 is a multiple of 4, the remainder is 1.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 4",
+    "B) 3",
+    "C) 1",
+    "D) 2",
+    "E) 0"
+   ],
+   "estimated_time_seconds": 75,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-01-AQ1003",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-01",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "What is the sum of all integers from 15 to 45, inclusive?",
+   "correct_answer": "C",
+   "explanation": "There are 45 - 15 + 1 = 31 integers with average (15 + 45)/2 = 30, so the sum is 31 x 30 = 930. Counting only 30 terms gives 900.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 900",
+    "B) 945",
+    "C) 930",
+    "D) 915",
+    "E) 960"
+   ],
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-01-AQ1004",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-01",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "What is the smallest positive integer n such that 360n is the cube of an integer?",
+   "correct_answer": "B",
+   "explanation": "360 = 2^3 x 3^2 x 5, so n must supply one more 3 and two more 5s: n = 3 x 25 = 75. Supplying only one 3 and one 5 gives 15, which is not enough.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 45",
+    "B) 75",
+    "C) 150",
+    "D) 15",
+    "E) 25"
+   ],
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-01-AQ1005",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-01",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "If x is the greatest common divisor of 84 and 126, and y is the least common multiple of 84 and 126, what is x + y ?",
+   "correct_answer": "B",
+   "explanation": "gcd(84, 126) = 42 and lcm = 84 x 126 / 42 = 252, so x + y = 294. Choosing 252 reports only the LCM.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 252",
+    "B) 294",
+    "C) 378",
+    "D) 210",
+    "E) 336"
+   ],
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-01-AQ1006",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-01",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "How many integers from 1 to 100, inclusive, are multiples of 4 or multiples of 6, or both?",
+   "correct_answer": "C",
+   "explanation": "There are 25 multiples of 4 and 16 multiples of 6; the 8 multiples of 12 are counted twice, so 25 + 16 - 8 = 33. Not subtracting the overlap gives 41.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 41",
+    "B) 37",
+    "C) 33",
+    "D) 29",
+    "E) 25"
+   ],
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-01-AQ1007",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-01",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "What is the units digit of (7^43)(4^10) ?",
+   "correct_answer": "B",
+   "explanation": "Units digits of powers of 7 cycle 7, 9, 3, 1, so 7^43 ends in 3; even powers of 4 end in 6. Since 3 x 6 = 18, the units digit is 8.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 2",
+    "B) 8",
+    "C) 6",
+    "D) 4",
+    "E) 1"
+   ],
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-07-AQ1002",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-07",
+   "difficulty_initial": 1,
+   "answer_type": "multiple_choice",
+   "stem": "What is the value of (0.25 x 48) / 0.5 ?",
+   "correct_answer": "E",
+   "explanation": "0.25 x 48 = 12, and 12 / 0.5 = 24. Multiplying by 0.5 instead of dividing gives 6.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 12",
+    "B) 48",
+    "C) 96",
+    "D) 6",
+    "E) 24"
+   ],
+   "estimated_time_seconds": 60,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-03-AQ1001",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-03",
+   "difficulty_initial": 1,
+   "answer_type": "multiple_choice",
+   "stem": "If 4x - 7 = 21, what is the value of x ?",
+   "correct_answer": "A",
+   "explanation": "Adding 7 gives 4x = 28, so x = 7. Choosing 28 stops at the value of 4x; subtracting 7 instead gives 3.5.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 7",
+    "B) 6",
+    "C) 8",
+    "D) 3.5",
+    "E) 28"
+   ],
+   "estimated_time_seconds": 60,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-03-AQ1002",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-03",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "stem": "If x + y = 12 and x - y = 4, what is the value of xy ?",
+   "correct_answer": "B",
+   "explanation": "Adding the equations gives 2x = 16, so x = 8 and y = 4, and xy = 32.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 36",
+    "B) 32",
+    "C) 48",
+    "D) 16",
+    "E) 24"
+   ],
+   "estimated_time_seconds": 75,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-03-AQ1003",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-03",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "stem": "What is the sum of the two solutions of the equation x^2 - 5x - 14 = 0 ?",
+   "correct_answer": "A",
+   "explanation": "The equation factors as (x - 7)(x + 2) = 0, so the solutions are 7 and -2, whose sum is 5. A sign error gives -5.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 5",
+    "B) -14",
+    "C) 14",
+    "D) -5",
+    "E) 9"
+   ],
+   "estimated_time_seconds": 75,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-04-AQ1001",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-04",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "If 2^(x+3) = 32^2, what is the value of x ?",
+   "correct_answer": "A",
+   "explanation": "32^2 = (2^5)^2 = 2^10, so x + 3 = 10 and x = 7. Writing 32^2 as 2^9 leads to 6, and forgetting the +3 gives 10.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 7",
+    "B) 6",
+    "C) 5",
+    "D) 13",
+    "E) 10"
+   ],
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-02-AQ1001",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-02",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "If a/b = 3/5 and b/c = 10/7, what is the value of a/c ?",
+   "correct_answer": "E",
+   "explanation": "a/c = (a/b)(b/c) = (3/5)(10/7) = 30/35 = 6/7. Dividing the ratios instead of multiplying gives 21/50.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 7/6",
+    "B) 15/14",
+    "C) 3/7",
+    "D) 21/50",
+    "E) 6/7"
+   ],
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-04-AQ1002",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-04",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "If f(x) = x^2 - 3x, which of the following is equal to f(a + 1) - f(a) ?",
+   "correct_answer": "B",
+   "explanation": "f(a + 1) = a^2 + 2a + 1 - 3a - 3, so subtracting a^2 - 3a leaves 2a - 2. Forgetting to apply the -3x term to (a + 1) gives 2a + 1.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) a - 2",
+    "B) 2a - 2",
+    "C) 2a - 3",
+    "D) 2a + 1",
+    "E) 2a + 2"
+   ],
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-03-AQ1004",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-03",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "How many integers x satisfy |2x - 5| < 7 ?",
+   "correct_answer": "E",
+   "explanation": "The inequality means -7 < 2x - 5 < 7, so -1 < x < 6, and the integers 0, 1, 2, 3, 4, 5 qualify. Including an endpoint gives 7.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 12",
+    "B) 7",
+    "C) 8",
+    "D) 5",
+    "E) 6"
+   ],
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-03-AQ1005",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-03",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "If 3x + 2y = 19 and x + 4y = 13, what is the value of x + y ?",
+   "correct_answer": "C",
+   "explanation": "Doubling the first equation gives 6x + 4y = 38; subtracting the second gives 5x = 25, so x = 5 and y = 2. The trap is answering x = 5.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 9",
+    "B) 6",
+    "C) 7",
+    "D) 5",
+    "E) 8"
+   ],
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-03-AQ1006",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-03",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "If 3 - 2x >= -9, what is the greatest possible value of x ?",
+   "correct_answer": "E",
+   "explanation": "Subtracting 3 gives -2x >= -12, and dividing by -2 reverses the inequality: x <= 6. Forgetting to reverse it leads to -6 as a bound.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 3",
+    "B) 5",
+    "C) 12",
+    "D) -6",
+    "E) 6"
+   ],
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-05-AQ1001",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Geometry",
+   "skill_id": "GRE-QR-05",
+   "difficulty_initial": 1,
+   "answer_type": "multiple_choice",
+   "stem": "A rectangle has a perimeter of 30 and a length of 9. What is its area?",
+   "correct_answer": "C",
+   "explanation": "The width is (30 - 2 x 9)/2 = 6, so the area is 9 x 6 = 54. Using 30 - 9 - 9 = 12 as the width without halving is a common slip.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 63",
+    "B) 48",
+    "C) 54",
+    "D) 36",
+    "E) 45"
+   ],
+   "estimated_time_seconds": 60,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-05-AQ1002",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Geometry",
+   "skill_id": "GRE-QR-05",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "stem": "A right triangle has legs of length 9 and 12. What is the length of its hypotenuse?",
+   "correct_answer": "B",
+   "explanation": "The hypotenuse is sqrt(81 + 144) = sqrt(225) = 15, a 3-4-5 triangle scaled by 3. Adding the legs gives 21.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 18",
+    "B) 15",
+    "C) 13",
+    "D) 17",
+    "E) 21"
+   ],
+   "estimated_time_seconds": 75,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-05-AQ1003",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Geometry",
+   "skill_id": "GRE-QR-05",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "stem": "A circle has a circumference of 10π. What is its area?",
+   "correct_answer": "D",
+   "explanation": "Circumference 2πr = 10π gives r = 5, so the area is πr^2 = 25π. Using 10 as the radius gives 100π.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 50π",
+    "B) 10π",
+    "C) 100π",
+    "D) 25π",
+    "E) 20π"
+   ],
+   "estimated_time_seconds": 75,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-05-AQ1004",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Geometry",
+   "skill_id": "GRE-QR-05",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "What is the measure, in degrees, of each interior angle of a regular octagon?",
+   "correct_answer": "D",
+   "explanation": "The interior angles of an octagon sum to (8 - 2) x 180 = 1080 degrees, and 1080 / 8 = 135. The other choices belong to regular polygons with 5, 6, 9 and 10 sides.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 140",
+    "B) 108",
+    "C) 120",
+    "D) 135",
+    "E) 144"
+   ],
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-05-AQ1005",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Geometry",
+   "skill_id": "GRE-QR-05",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "What is the distance between the points (-2, 3) and (4, 11) in the xy-plane?",
+   "correct_answer": "D",
+   "explanation": "The horizontal change is 6 and the vertical change is 8, so the distance is sqrt(36 + 64) = 10. Adding the changes gives 14.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 8",
+    "B) 14",
+    "C) 6",
+    "D) 10",
+    "E) 12"
+   ],
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-05-AQ1006",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Geometry",
+   "skill_id": "GRE-QR-05",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "A square is inscribed in a circle of radius 5. What is the area of the square?",
+   "correct_answer": "C",
+   "explanation": "The diagonal of the square is a diameter, 10, so each side is 10/sqrt(2) and the area is 100/2 = 50. Treating 10 as the side length gives 100.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 75",
+    "B) 25",
+    "C) 50",
+    "D) 40",
+    "E) 100"
+   ],
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-05-AQ1007",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Geometry",
+   "skill_id": "GRE-QR-05",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "A triangle has two sides of length 7, and the length of the third side is an integer. How many different lengths are possible for the third side?",
+   "correct_answer": "D",
+   "explanation": "By the triangle inequality, the third side x satisfies 0 < x < 14, so x can be any integer from 1 to 13. Allowing x = 14 (a flat triangle) gives 14.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 6",
+    "B) 7",
+    "C) 14",
+    "D) 13",
+    "E) 12"
+   ],
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-05-AQ1008",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Geometry",
+   "skill_id": "GRE-QR-05",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "A line passes through the points (2, 5) and (6, 13). What is the x-coordinate of the point where the line crosses the x-axis?",
+   "correct_answer": "C",
+   "explanation": "The slope is 8/4 = 2, so the line is y = 2x + 1, which equals 0 when x = -1/2. Reporting the y-intercept, 1, is the main trap.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) -2",
+    "B) 1",
+    "C) -1/2",
+    "D) 1/2",
+    "E) -1"
+   ],
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-05-AQ1009",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Geometry",
+   "skill_id": "GRE-QR-05",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "A right circular cylinder has radius 3 and height 4. What is its volume?",
+   "correct_answer": "D",
+   "explanation": "Volume is πr^2h = π x 9 x 4 = 36π. Using 2r instead of r^2 gives 24π.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 72π",
+    "B) 48π",
+    "C) 24π",
+    "D) 36π",
+    "E) 12π"
+   ],
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-05-AQ1010",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Geometry",
+   "skill_id": "GRE-QR-05",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "An isosceles right triangle has a hypotenuse of length 8. What is the area of the triangle?",
+   "correct_answer": "C",
+   "explanation": "Each leg is 8/sqrt(2), so the area is (1/2)(64/2) = 16. Treating 8 as a leg gives 32.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 32",
+    "B) 12",
+    "C) 16",
+    "D) 24",
+    "E) 8"
+   ],
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-06-AQ1001",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-06",
+   "difficulty_initial": 1,
+   "answer_type": "multiple_choice",
+   "stem": "What is the arithmetic mean of 4, 8, 10, 13 and 15 ?",
+   "correct_answer": "D",
+   "explanation": "The sum is 50 and there are 5 values, so the mean is 10. Dividing by 4 instead of 5 gives 12.5.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 10.5",
+    "B) 12.5",
+    "C) 9",
+    "D) 10",
+    "E) 11"
+   ],
+   "estimated_time_seconds": 60,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-06-AQ1002",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-06",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "stem": "What is the median of the list 12, 7, 3, 9, 15, 4 ?",
+   "correct_answer": "E",
+   "explanation": "Sorted, the list is 3, 4, 7, 9, 12, 15; the median is the average of 7 and 9, which is 8. Taking the middle of the unsorted list (3 and 9) gives a wrong value.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 8.5",
+    "B) 7",
+    "C) 10.5",
+    "D) 9",
+    "E) 8"
+   ],
+   "estimated_time_seconds": 75,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-06-AQ1003",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-06",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "stem": "The average of five numbers is 20. Four of the numbers are 12, 18, 25 and 21. What is the fifth number?",
+   "correct_answer": "C",
+   "explanation": "The five numbers total 5 x 20 = 100, and the four given sum to 76, so the fifth is 24. Assuming the fifth equals the average gives 20.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 26",
+    "B) 22",
+    "C) 24",
+    "D) 20",
+    "E) 19"
+   ],
+   "estimated_time_seconds": 75,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-06-AQ1004",
+   "version": 1,
+   "status": "retired",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-06",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "The average of six numbers is 14. When one of the numbers is removed, the average of the remaining five numbers is 12. What number was removed?",
+   "correct_answer": "C",
+   "explanation": "The six numbers total 84 and the remaining five total 60, so the removed number is 24. Subtracting the averages gives 2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "retired": "held by the 2026-11-12 blind solve: strong solver disagreed or flagged: sonnet=A  "
+   },
+   "options": [
+    "A) 26",
+    "B) 2",
+    "C) 24",
+    "D) 18",
+    "E) 13"
+   ],
+   "estimated_time_seconds": 90
+  },
+  {
+   "question_id": "GRE-QR-06-AQ1005",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-06",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "In a class, 12 boys have an average score of 80 and 18 girls have an average score of 70. What is the average score of all 30 students?",
+   "correct_answer": "B",
+   "explanation": "The total is 12 x 80 + 18 x 70 = 2220, and 2220 / 30 = 74. Averaging 80 and 70 directly gives 75, ignoring the group sizes.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 73",
+    "B) 74",
+    "C) 75",
+    "D) 72",
+    "E) 76"
+   ],
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-06-AQ1006",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-06",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "The list 3, 5, 8, x has a mean equal to its median. If x > 8, what is the value of x ?",
+   "correct_answer": "E",
+   "explanation": "With x > 8 the median is (5 + 8)/2 = 6.5, so the sum must be 4 x 6.5 = 26, giving x = 10. Choosing 6.5 gives the median, not x.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 11",
+    "B) 6.5",
+    "C) 12",
+    "D) 9",
+    "E) 10"
+   ],
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-06-AQ1007",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-06",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "stem": "A data set is normally distributed with mean 50 and standard deviation 5. What value lies exactly 2 standard deviations below the mean?",
+   "correct_answer": "C",
+   "explanation": "Two standard deviations is 2 x 5 = 10, and 50 - 10 = 40. Choosing 45 moves only one standard deviation.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 55",
+    "B) 60",
+    "C) 40",
+    "D) 48",
+    "E) 45"
+   ],
+   "estimated_time_seconds": 75,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-06-AQ1008",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-06",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "In a survey of 20 households, 4 households have 1 pet, 7 have 2 pets, 5 have 3 pets and 4 have 4 pets. By how much does the mean number of pets per household exceed the median?",
+   "correct_answer": "D",
+   "explanation": "The median is the average of the 10th and 11th values, both 2. The mean is (4 + 14 + 15 + 16)/20 = 2.45, so the difference is 0.45.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 0.55",
+    "B) 0.25",
+    "C) 0.5",
+    "D) 0.45",
+    "E) 0.05"
+   ],
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-02-AQ1002",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-02",
+   "difficulty_initial": 1,
+   "answer_type": "multiple_choice",
+   "stem": "What is 15% of 240 ?",
+   "correct_answer": "D",
+   "explanation": "10% of 240 is 24 and 5% is 12, so 15% is 36. Choosing 24 stops at 10%.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 30",
+    "B) 32",
+    "C) 48",
+    "D) 36",
+    "E) 24"
+   ],
+   "estimated_time_seconds": 60,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-02-AQ1003",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-02",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "stem": "The price of a lamp is $80. It is increased by 25%, and the new price is then decreased by 20%. What is the final price?",
+   "correct_answer": "D",
+   "explanation": "80 x 1.25 = 100, and 100 x 0.80 = 80. Netting the percents to +5% gives $84, which ignores that the 20% applies to a larger base.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) $84",
+    "B) $82",
+    "C) $78",
+    "D) $80",
+    "E) $76"
+   ],
+   "estimated_time_seconds": 75,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-02-AQ1004",
+   "version": 1,
+   "status": "retired",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-02",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "stem": "In a club of 40 members, the ratio of juniors to seniors is 3 to 5. How many members are seniors?",
+   "correct_answer": "A",
+   "explanation": "The ratio has 3 + 5 = 8 parts, each worth 5 members, so seniors number 5 x 5 = 25. Choosing 15 gives the juniors.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "retired": "held by the 2026-11-12 blind solve: strong solver disagreed or flagged: sonnet=D  "
+   },
+   "options": [
+    "A) 25",
+    "B) 20",
+    "C) 24",
+    "D) 15",
+    "E) 30"
+   ],
+   "estimated_time_seconds": 75
+  },
+  {
+   "question_id": "GRE-QR-02-AQ1005",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-02",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "After a 30% discount, the price of a backpack is $56. What was the price before the discount?",
+   "correct_answer": "B",
+   "explanation": "$56 is 70% of the original price, so the original is 56 / 0.7 = $80. Adding 30% of $56 gives $72.80, which uses the wrong base.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) $84",
+    "B) $80",
+    "C) $86",
+    "D) $70",
+    "E) $72.80"
+   ],
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-02-AQ1006",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-02",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "A quantity increases from 40 to 52. By what percent did it increase?",
+   "correct_answer": "A",
+   "explanation": "The increase is 12 and 12/40 = 0.30, so the increase is 30%. Choosing 130% gives the new value as a percent of the old.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 30%",
+    "B) 24%",
+    "C) 12%",
+    "D) 28%",
+    "E) 130%"
+   ],
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-02-AQ1007",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-02",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "A solution of 20 liters is 30% acid. How many liters of pure acid must be added to make the solution 50% acid?",
+   "correct_answer": "E",
+   "explanation": "The solution holds 6 liters of acid; (6 + x)/(20 + x) = 0.5 gives x = 8. Choosing 4 adds 20% of 20 liters without accounting for the larger volume.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 6",
+    "B) 4",
+    "C) 12",
+    "D) 10",
+    "E) 8"
+   ],
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-02-AQ1008",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-02",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "If a:b = 2:3 and b:c = 4:5, what is a:c ?",
+   "correct_answer": "A",
+   "explanation": "Rewriting with b = 12: a:b = 8:12 and b:c = 12:15, so a:c = 8:15. Combining 2 and 5 directly, as if b were the same in both ratios, gives 2:5.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 8:15",
+    "B) 6:10",
+    "C) 4:9",
+    "D) 2:5",
+    "E) 12:15"
+   ],
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-02-AQ1009",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-02",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "The population of a town increases by 10% in one year and by another 10% the next year. By what percent did the population increase over the two years?",
+   "correct_answer": "B",
+   "explanation": "The population is multiplied by 1.1 x 1.1 = 1.21, a 21% increase. Simply adding the two increases gives 20%.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 22%",
+    "B) 21%",
+    "C) 19%",
+    "D) 20%",
+    "E) 121%"
+   ],
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-02-AQ1010",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Arithmetic",
+   "skill_id": "GRE-QR-02",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "How much simple interest does $2,000 earn in 3 years at an annual rate of 4%?",
+   "correct_answer": "C",
+   "explanation": "Simple interest is 2000 x 0.04 x 3 = $240. Compounding annually instead gives $249.73.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) $320",
+    "B) $80",
+    "C) $240",
+    "D) $160",
+    "E) $249.73"
+   ],
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-06-AQ1009",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-06",
+   "difficulty_initial": 1,
+   "answer_type": "multiple_choice",
+   "stem": "A fair six-sided die is rolled once. What is the probability that the number rolled is greater than 4?",
+   "correct_answer": "E",
+   "explanation": "Only 5 and 6 are greater than 4, so the probability is 2/6 = 1/3. Including 4 gives 1/2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 1/4",
+    "B) 1/2",
+    "C) 2/3",
+    "D) 1/6",
+    "E) 1/3"
+   ],
+   "estimated_time_seconds": 60,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-06-AQ1010",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-06",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "stem": "Priya has 5 shirts, 3 pairs of trousers and 2 hats. An outfit is one shirt, one pair of trousers and one hat. How many different outfits are possible?",
+   "correct_answer": "A",
+   "explanation": "By the multiplication principle, 5 x 3 x 2 = 30 outfits. Adding the counts gives 10.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 30",
+    "B) 25",
+    "C) 15",
+    "D) 10",
+    "E) 60"
+   ],
+   "estimated_time_seconds": 75,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-06-AQ1011",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-06",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "stem": "A bag contains 4 red marbles and 6 blue marbles. Two marbles are drawn at random without replacement. What is the probability that both are red?",
+   "correct_answer": "E",
+   "explanation": "The probability is (4/10)(3/9) = 12/90 = 2/15. Drawing with replacement would give (4/10)^2 = 4/25.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 1/15",
+    "B) 2/5",
+    "C) 1/5",
+    "D) 4/25",
+    "E) 2/15"
+   ],
+   "estimated_time_seconds": 75,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-06-AQ1012",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-06",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "In how many ways can a committee of 3 people be chosen from a group of 7 people?",
+   "correct_answer": "C",
+   "explanation": "Order does not matter, so the count is C(7,3) = 7 x 6 x 5 / 6 = 35. Counting ordered selections gives 210.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 21",
+    "B) 42",
+    "C) 35",
+    "D) 343",
+    "E) 210"
+   ],
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-06-AQ1013",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-06",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "How many distinct arrangements can be made of all the letters in the word PEPPER?",
+   "correct_answer": "B",
+   "explanation": "PEPPER has 6 letters with P repeated 3 times and E repeated 2 times, so there are 6!/(3! x 2!) = 60 arrangements. Ignoring the repeated E gives 120.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 180",
+    "B) 60",
+    "C) 120",
+    "D) 720",
+    "E) 360"
+   ],
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-06-AQ1014",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-06",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "A fair coin is tossed 4 times. What is the probability of getting at least 3 heads?",
+   "correct_answer": "D",
+   "explanation": "There are C(4,3) + C(4,4) = 4 + 1 = 5 favorable outcomes out of 16. Counting only exactly 3 heads gives 4/16 = 1/4.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 1/4",
+    "B) 1/2",
+    "C) 11/16",
+    "D) 5/16",
+    "E) 3/8"
+   ],
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-06-AQ1015",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-06",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "An integer is chosen at random from 1 to 30, inclusive. What is the probability that it is divisible by 3 or by 5?",
+   "correct_answer": "A",
+   "explanation": "There are 10 multiples of 3 and 6 multiples of 5, with 2 (15 and 30) counted twice, so 14 of 30 qualify: 7/15. Forgetting the overlap gives 16/30 = 8/15.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 7/15",
+    "B) 1/3",
+    "C) 1/2",
+    "D) 8/15",
+    "E) 2/5"
+   ],
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-06-AQ1016",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-06",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Five friends sit in a row of five chairs. If two particular friends, Ines and Bo, must sit next to each other, how many seating arrangements are possible?",
+   "correct_answer": "B",
+   "explanation": "Treat Ines and Bo as one unit: 4! = 24 orders of the units, times 2 orders within the pair, gives 48. Forgetting the 2 orders within the pair gives 24.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 96",
+    "B) 48",
+    "C) 72",
+    "D) 36",
+    "E) 24"
+   ],
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-06-AQ1017",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-06",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "Events A and B are independent, with P(A) = 0.4 and P(B) = 0.5. What is the probability that at least one of A and B occurs?",
+   "correct_answer": "B",
+   "explanation": "P(A or B) = 0.4 + 0.5 - (0.4)(0.5) = 0.7. Adding the probabilities without subtracting the overlap gives 0.9.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 0.8",
+    "B) 0.7",
+    "C) 0.6",
+    "D) 0.2",
+    "E) 0.9"
+   ],
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-08-AQ1001",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-08",
+   "difficulty_initial": 1,
+   "answer_type": "multiple_choice",
+   "stem": "A car travels 180 miles in 3 hours. At the same rate, how many miles will it travel in 5 hours?",
+   "correct_answer": "B",
+   "explanation": "The rate is 180/3 = 60 miles per hour, and 60 x 5 = 300 miles.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 280",
+    "B) 300",
+    "C) 240",
+    "D) 270",
+    "E) 360"
+   ],
+   "estimated_time_seconds": 60,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-08-AQ1002",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-08",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "stem": "Pipe A can fill a tank in 6 hours and pipe B can fill the same tank in 3 hours. Working together, how many hours do the two pipes take to fill the tank?",
+   "correct_answer": "C",
+   "explanation": "Together they fill 1/6 + 1/3 = 1/2 of the tank per hour, so they need 2 hours. Averaging the two times gives 4.5.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 1.5",
+    "B) 2.5",
+    "C) 2",
+    "D) 9",
+    "E) 4.5"
+   ],
+   "estimated_time_seconds": 75,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-08-AQ1003",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-08",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "Mara is 4 times as old as her nephew Theo. In 6 years, Mara will be 2.5 times as old as Theo. How old is Mara now?",
+   "correct_answer": "A",
+   "explanation": "With Theo's age T, 4T + 6 = 2.5(T + 6) gives 1.5T = 9, so T = 6 and Mara is 24. Answering 6 gives Theo's age; 30 is Mara's age in 6 years.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 24",
+    "B) 18",
+    "C) 6",
+    "D) 20",
+    "E) 30"
+   ],
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-08-AQ1004",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-08",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "A cyclist rides from a village to a lake at 60 kilometers per hour and returns along the same road at 40 kilometers per hour. What is the cyclist's average speed for the whole round trip, in kilometers per hour?",
+   "correct_answer": "B",
+   "explanation": "For a distance d each way, total time is d/60 + d/40 = d/24, so the average speed is 2d/(d/24) = 48. Averaging 60 and 40 gives 50, which ignores the longer time spent at the slower speed.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 52",
+    "B) 48",
+    "C) 46",
+    "D) 50",
+    "E) 45"
+   ],
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-08-AQ1005",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-08",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "A theater sold 50 tickets, some adult tickets at $12 each and the rest child tickets at $7 each, for a total of $460. How many child tickets were sold?",
+   "correct_answer": "B",
+   "explanation": "If c tickets were for children, 12(50 - c) + 7c = 460, so 600 - 5c = 460 and c = 28. Choosing 22 gives the number of adult tickets.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 32",
+    "B) 28",
+    "C) 30",
+    "D) 25",
+    "E) 22"
+   ],
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GRE-QR-08-AQ1006",
+   "version": 1,
+   "status": "approved",
+   "section": "quantitative_reasoning",
+   "domain": "Algebra",
+   "skill_id": "GRE-QR-08",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Working at the same constant rate, 4 painters can paint 3 houses in 9 days. At this rate, how many days would 6 painters need to paint 5 houses?",
+   "correct_answer": "E",
+   "explanation": "Painting 3 houses takes 4 x 9 = 36 painter-days, so each house takes 12 painter-days. Five houses take 60 painter-days, which is 10 days for 6 painters.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gre-quant-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) 7.5",
+    "B) 8",
+    "C) 15",
+    "D) 12",
+    "E) 10"
+   ],
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
+  }
+ ]
+}

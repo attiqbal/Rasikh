@@ -18,6 +18,9 @@ sys.path.insert(0, str(Path(__file__).parent))
 import level1_families as lf  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import approvals  # noqa: E402
+
 OUT = ROOT / "content" / "cfa-l1" / "items" / "batch-001.json"
 SKILLS = {s["name"]: s for s in json.loads(
     (ROOT / "content/cfa-l1/blueprint/skills.json").read_text())["skills"]}
@@ -104,6 +107,7 @@ def main() -> None:
             seen.add(it["stem"])
             items.append(it)
             made += 1
+    items = approvals.stamp(items, "cfa-l1")
     text = json.dumps({"exam": "cfa-l1", "batch": 1, "items": items}, indent=1,
                       ensure_ascii=False) + "\n"
     if args.check:
