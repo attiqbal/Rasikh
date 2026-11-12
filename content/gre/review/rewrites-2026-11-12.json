@@ -1,0 +1,1908 @@
+{
+ "note": "Rewritten 2026-11-12 after the delegated AI review held these items (one new version each, draft until re-reviewed).",
+ "items": {
+  "GRE-B001-010": {
+   "question_id": "GRE-B001-010",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Reading Comprehension",
+   "skill_id": "GRE-VR-06",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "A library extended its opening hours, and loans rose by 15 percent over the next quarter. The head librarian concluded that the longer hours caused more people to borrow. Which of the following, if true, most weakens the librarian's conclusion?",
+   "correct_answer": "A",
+   "explanation": "A popular new programme launched at the same time offers a rival cause for the rise in loans, so the longer hours need not be responsible. B and C do not bear on what caused the rise, D slightly supports the librarian by showing loans did not rise elsewhere, and E is compatible with an overall increase.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
+   "author": "Claude (AI-assisted draft)",
+   "estimated_time_seconds": 75,
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "options": [
+    "A) In the same month, the library launched a popular children's reading programme.",
+    "B) The extended hours were announced on the library's website and in two local papers.",
+    "C) The library now employs more part-time staff than it did a decade ago.",
+    "D) Neighbouring libraries that kept their hours unchanged saw loans fall slightly that quarter.",
+    "E) Several long-standing members borrowed fewer books than in the previous quarter."
+   ],
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   }
+  },
+  "GRE-B001-011": {
+   "question_id": "GRE-B001-011",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Reading Comprehension",
+   "skill_id": "GRE-VR-06",
+   "difficulty_initial": 3,
+   "answer_type": "multiple_choice",
+   "stem": "After a school moved its start time 30 minutes later, average first-period test scores rose. A researcher argues that the later start raised scores by giving students more sleep. Which of the following, if true, most strengthens the researcher's argument?",
+   "correct_answer": "E",
+   "explanation": "The argument depends on students actually sleeping more after the change; survey evidence of 40 extra minutes a night confirms that link. A, B and C are irrelevant to sleep, and D weakens the argument by suggesting the rise continued an existing trend.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material.",
+   "author": "Claude (AI-assisted draft)",
+   "estimated_time_seconds": 70,
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "options": [
+    "A) The school also moved its final bell 30 minutes later, so the school day kept its length.",
+    "B) The school's lunch break was shortened by ten minutes in the same term as the change.",
+    "C) Most students at the school travel to classes by bus rather than on foot or by car.",
+    "D) Test scores at the school had been rising slowly for about a decade before the change.",
+    "E) Surveys show students slept about 40 minutes more per night after the change."
+   ],
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   }
+  },
+  "GRE-QR-06-H011": {
+   "question_id": "GRE-QR-06-H011",
+   "version": 2,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-06",
+   "difficulty_initial": 7,
+   "answer_type": "multi_select",
+   "stem": "The data set 2, 5, 7, 10, 16 has mean 8. If one of the following numbers is added to the set, which would make the standard deviation of the set smaller? Indicate all such numbers.",
+   "correct_answer": "B,C,D,E",
+   "explanation": "The squared deviations from the mean are 36, 9, 1, 4 and 64, which sum to 114, so the variance is 114/5 = 22.8. Adding a value x changes the mean slightly, and the standard deviation falls exactly when (x - 8)^2 is less than (6/5) × 22.8 = 27.36, that is, when x is within about 5.2 of 8. The values 4 and 12 (squared distance 16) and 6 and 11 (squared distance 4 and 9) qualify; 1 (49) and 14 (36) do not. If the sample standard deviation is used instead, the cutoff is (6/5) × 28.5 = 34.2, which gives the same answer, so the result does not depend on the convention.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) 1",
+    "B) 4",
+    "C) 6",
+    "D) 11",
+    "E) 12",
+    "F) 14"
+   ],
+   "select_count": "any",
+   "calculator_allowed": true,
+   "estimated_time_seconds": 150,
+   "distractor_rationales": {
+    "A": "1 is 7 from the mean; its squared distance 49 exceeds the cutoff, so the spread grows.",
+    "F": "14 is 6 from the mean; 36 exceeds both the population cutoff 27.36 and the sample cutoff 34.2, so the spread grows. Choosing it comes from thinking any value inside the original range lowers the standard deviation."
+   }
+  },
+  "GRE-QR-10-H004": {
+   "question_id": "GRE-QR-10-H004",
+   "version": 2,
+   "status": "draft",
+   "section": "quantitative_reasoning",
+   "domain": "Data analysis",
+   "skill_id": "GRE-QR-10",
+   "difficulty_initial": 6,
+   "answer_type": "numeric_entry",
+   "stimulus": "The table shows the annual budget of the town of Larkford for two years and the percent of each year's budget spent in each category.\n\nCategory | 2024 | 2025\nTotal budget | $40 million | $45 million\nHealth | 20% | 22%\nTransport | 15% | 16%\nEducation | 35% | 34%\nHousing | 18% | 17%\nOther | 12% | 11%",
+   "stem": "Larkford's 2025 spending on Transport was what percent of its 2024 spending on Health?",
+   "correct_answer": "90",
+   "explanation": "Transport in 2025: 16% of $45 million = 0.16 × 45 = $7.2 million. Health in 2024: 20% of $40 million = 0.20 × 40 = $8 million. Then 7.2/8 = 0.9, so the answer is 90 percent.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "accepted_answers": [
+    "90",
+    "90.0"
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 135
+  },
+  "GRE-VR-01-B005": {
+   "question_id": "GRE-VR-01-B005",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-01",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Though the treaty's language was ______, the two governments managed to read it in such different ways that the dispute soon resumed; neither side could point to a single clause that admitted two meanings.",
+   "correct_answer": "D",
+   "explanation": "'Though' needs a word that contrasts with the governments' divergent readings, and the final clause confirms that no clause admitted two meanings, so the language was unambiguous. Vague and contradictory would explain the disagreement rather than contrast with it, and both are ruled out by the final clause; hasty and elaborate set up no contrast.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) contradictory",
+    "B) hasty",
+    "C) elaborate",
+    "D) unambiguous",
+    "E) vague"
+   ],
+   "estimated_time_seconds": 120
+  },
+  "GRE-VR-01-B010": {
+   "question_id": "GRE-VR-01-B010",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-01",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "The inspector's report was ______: it listed every crack and loose tile in neutral language but drew no conclusion about whether the building was safe.",
+   "correct_answer": "E",
+   "explanation": "Thorough detail with no verdict on safety is noncommittal. Superficial contradicts 'every crack', conclusive contradicts 'no conclusion', and sensationalist and inflammatory contradict 'neutral language'.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) superficial",
+    "B) conclusive",
+    "C) sensationalist",
+    "D) inflammatory",
+    "E) noncommittal"
+   ],
+   "estimated_time_seconds": 105
+  },
+  "GRE-VR-01-B013": {
+   "question_id": "GRE-VR-01-B013",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-01",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Long dismissed as a ______ figure in the town's history, the mill owner is now recognised as the person who shaped it more than any other.",
+   "correct_answer": "E",
+   "explanation": "'Long dismissed ... now recognised' sets up a reversal: the old view treated him as unimportant, the new one as the town's main shaper. Marginal gives that contrast. Celebrated, pivotal, dominant and central all describe the new view, and no one is dismissed as pivotal or central.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) celebrated",
+    "B) pivotal",
+    "C) dominant",
+    "D) central",
+    "E) marginal"
+   ],
+   "estimated_time_seconds": 105
+  },
+  "GRE-VR-01-B014": {
+   "question_id": "GRE-VR-01-B014",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-01",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "The engineers' optimism was ______ by the first winter: cracks appeared in the new road within weeks of the first frost, and whole sections had to be relaid by spring.",
+   "correct_answer": "B",
+   "explanation": "Here confounded means proved wrong: cracks within weeks and sections relaid by spring show the optimism was mistaken. Vindicated and rewarded imply the optimism was borne out, the reverse of what happened; shared and inspired do not fit a winter that damaged the road.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) shared",
+    "B) confounded",
+    "C) vindicated",
+    "D) rewarded",
+    "E) inspired"
+   ],
+   "estimated_time_seconds": 120
+  },
+  "GRE-VR-01-B023": {
+   "question_id": "GRE-VR-01-B023",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-01",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "The museum's new wing, intended to ______ the old building, instead overshadows it.",
+   "correct_answer": "D",
+   "explanation": "'Instead overshadows' contrasts with the intention, so the wing was meant to go well with the old building: complement. Overpower and outshine describe what actually happened, so they create no contrast; replicate and supplant are not the opposite of overshadowing.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) replicate",
+    "B) overpower",
+    "C) supplant",
+    "D) complement",
+    "E) outshine"
+   ],
+   "estimated_time_seconds": 105
+  },
+  "GRE-VR-01-K010": {
+   "question_id": "GRE-VR-01-K010",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-01",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Hardly the docile ______ the press made her out to be, the minister had in fact voted against her own party more often than any colleague of her generation.",
+   "correct_answer": "C",
+   "explanation": "'Hardly' rejects the press image, and a record of voting against her party contradicts the picture of a docile party loyalist: apparatchik. Dissident, firebrand, maverick and troublemaker describe what she actually was, so 'hardly' would make no sense with them, and none of them can be docile.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) dissident",
+    "B) firebrand",
+    "C) apparatchik",
+    "D) maverick",
+    "E) troublemaker"
+   ],
+   "estimated_time_seconds": 135
+  },
+  "GRE-VR-01-K013": {
+   "question_id": "GRE-VR-01-K013",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The opera's first critics were less hostile than ______: their reviews read less like attacks than like admissions that none of them yet had a vocabulary for what the work was attempting.",
+   "correct_answer": "E",
+   "explanation": "Reviews that read like admissions of lacking a vocabulary for the work show critics who were baffled: bewildered. Vindictive repeats the hostility the sentence sets aside; condescending and indifferent do not fit admissions of incomprehension; enraptured has no support.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) enraptured",
+    "B) vindictive",
+    "C) condescending",
+    "D) indifferent",
+    "E) bewildered"
+   ],
+   "estimated_time_seconds": 135
+  },
+  "GRE-VR-01-K014": {
+   "question_id": "GRE-VR-01-K014",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Her reputation for ______ rests largely on a single famous refusal; in the many disputes that never reached the newspapers, she gave way as readily as anyone.",
+   "correct_answer": "A",
+   "explanation": "One famous refusal built a reputation for being unbending, which her readiness to give way in private disputes contradicts: intransigence. Accommodation is what she actually showed; equivocation, magnanimity and evenhandedness do not follow from a famous refusal.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) intransigence",
+    "B) equivocation",
+    "C) magnanimity",
+    "D) accommodation",
+    "E) evenhandedness"
+   ],
+   "estimated_time_seconds": 135
+  },
+  "GRE-VR-01-K018": {
+   "question_id": "GRE-VR-01-K018",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-01",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "That the two manuscripts share a dozen errors would ordinarily suggest that one was copied from the other; that each also contains errors absent from the other makes descent from a lost common source the more ______ explanation.",
+   "correct_answer": "A",
+   "explanation": "A copy inherits its exemplar's errors, so if either manuscript had been copied from the other, the copy would contain all of the other's errors. Errors unique to each rule out direct copying in either direction, leaving a lost common source as the plausible account of the shared errors. Improbable reverses the logic, and the evidence makes the explanation neither more fashionable, superfluous nor speculative.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) plausible",
+    "B) improbable",
+    "C) fashionable",
+    "D) superfluous",
+    "E) speculative"
+   ],
+   "estimated_time_seconds": 150
+  },
+  "GRE-VR-01-K023": {
+   "question_id": "GRE-VR-01-K023",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-01",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Readers have praised the novel's ending as ______, as if it had occurred to the author only in the final pages, but her notebooks show that she wrote it first and built everything else to arrive at it.",
+   "correct_answer": "E",
+   "explanation": "'As if it had occurred to the author only in the final pages' shows readers took the ending to be unplanned, and 'but' sets that against notebooks proving careful planning: spontaneous. Heartrending praises the ending's effect but says nothing about planning, so it sets up no contrast; deliberate is what the notebooks show; contrived is not praise; inevitable fits a planned ending rather than contrasting with one.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) heartrending",
+    "B) deliberate",
+    "C) contrived",
+    "D) inevitable",
+    "E) spontaneous"
+   ],
+   "estimated_time_seconds": 135
+  },
+  "GRE-VR-01-V004": {
+   "question_id": "GRE-VR-01-V004",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-01",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "The critic's praise, a single sentence of stock compliments that could have been attached to any novel, was so ______ that readers suspected she had not actually read the book.",
+   "correct_answer": "D",
+   "explanation": "One sentence of stock compliments that fits any novel is praise given as a routine duty, with no engagement: perfunctory. Effusive praise is gushing and extended, which contradicts the single stock sentence; painstaking and discriminating suggest close reading, the opposite of what readers suspected; public does not explain the suspicion.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) public",
+    "B) painstaking",
+    "C) discriminating",
+    "D) perfunctory",
+    "E) effusive"
+   ],
+   "estimated_time_seconds": 120
+  },
+  "GRE-VR-01-W017": {
+   "question_id": "GRE-VR-01-W017",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-01",
+   "difficulty_initial": 7,
+   "answer_type": "multiple_choice",
+   "stem": "To call the agreement a triumph of diplomacy is to mistake ______ for resolution: neither side yielded on anything, and the hardest questions were simply set aside for a later round of talks.",
+   "correct_answer": "E",
+   "explanation": "Questions set aside for later talks have been put off, not settled: the agreement is deferral mistaken for resolution. Compromise and capitulation both require someone to yield, which the sentence rules out; reconciliation and candor are not described at all.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) candor",
+    "B) reconciliation",
+    "C) compromise",
+    "D) capitulation",
+    "E) deferral"
+   ],
+   "estimated_time_seconds": 150
+  },
+  "GRE-VR-01-X022": {
+   "question_id": "GRE-VR-01-X022",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-01",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Although the two theories are often presented as ______, they in fact fit together well: each explains data the other cannot, and jointly they account for nearly all the observations.",
+   "correct_answer": "C",
+   "explanation": "'Although' sets the usual presentation against the claim that the theories fit together, so they are usually presented as unable to coexist: incompatible. Plausible, complicated, speculative and original do not contrast with fitting together.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) plausible",
+    "B) complicated",
+    "C) incompatible",
+    "D) speculative",
+    "E) original"
+   ],
+   "estimated_time_seconds": 105
+  },
+  "GRE-VR-01-X023": {
+   "question_id": "GRE-VR-01-X023",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-01",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Those who had expected the new chair to ______ her predecessor's policies, as she had promised to do throughout her campaign, were surprised: once in office she kept every one of them, merely renaming a few.",
+   "correct_answer": "E",
+   "explanation": "The surprise is that she kept every policy, so people had expected the opposite, which her campaign promise supports: overturn. Retain and rename describe what she actually did, so expecting them would cause no surprise; praise and publicise do not conflict with keeping the policies.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) publicise",
+    "B) rename",
+    "C) praise",
+    "D) retain",
+    "E) overturn"
+   ],
+   "estimated_time_seconds": 120
+  },
+  "GRE-VR-01-X039": {
+   "question_id": "GRE-VR-01-X039",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-01",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Critics who dismissed the legislator as a rigid ______ had ignored her record: she had changed parties twice, and her votes on trade had shifted with every election.",
+   "correct_answer": "C",
+   "explanation": "Her record of switching parties and shifting votes is evidence against rigid commitment to a doctrine, so the critics were wrong to call her a rigid ideologue. Opportunist, turncoat and pragmatist all fit her record, so the record would not refute those labels; novice is unrelated to it.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) pragmatist",
+    "B) opportunist",
+    "C) ideologue",
+    "D) turncoat",
+    "E) novice"
+   ],
+   "estimated_time_seconds": 135
+  },
+  "GRE-VR-02-A005": {
+   "question_id": "GRE-VR-02-A005",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-02",
+   "difficulty_initial": 2,
+   "answer_type": "text_completion",
+   "stem": "The storm was (i)______, uprooting trees across the city, but it passed quickly, and by the afternoon the streets were (ii)______ again.",
+   "correct_answer": "A|A",
+   "explanation": "A storm that uproots trees across a city is violent, and 'but it passed quickly' sets that force against its short life. 'Again' points back to the normal state of the streets: calm. Mild contradicts the uprooted trees; chaotic and flooded are not states the streets return to.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "blanks": [
+    {
+     "label": "i",
+     "options": [
+      "violent",
+      "mild",
+      "distant"
+     ],
+     "correct": "violent",
+     "correct_letter": "A"
+    },
+    {
+     "label": "ii",
+     "options": [
+      "calm",
+      "chaotic",
+      "flooded"
+     ],
+     "correct": "calm",
+     "correct_letter": "A"
+    }
+   ],
+   "estimated_time_seconds": 75
+  },
+  "GRE-VR-02-B002": {
+   "question_id": "GRE-VR-02-B002",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-02",
+   "difficulty_initial": 5,
+   "answer_type": "text_completion",
+   "stem": "The planners had so little faith in the new tram line that they expected residents to (i)______ it and drew up plans to close it within a year; instead, ridership has been so (ii)______ that a second line is already being built.",
+   "correct_answer": "A|B",
+   "explanation": "Planners with little faith who prepared to close the line expected residents to avoid it: shun. 'Instead' reverses that expectation, and a second line under construction means ridership is strong: robust. Welcome and fund do not fit planners preparing a closure; meagre and erratic would not justify a second line.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "blanks": [
+    {
+     "label": "i",
+     "options": [
+      "shun",
+      "fund",
+      "welcome"
+     ],
+     "correct": "shun",
+     "correct_letter": "A"
+    },
+    {
+     "label": "ii",
+     "options": [
+      "meagre",
+      "robust",
+      "erratic"
+     ],
+     "correct": "robust",
+     "correct_letter": "B"
+    }
+   ],
+   "estimated_time_seconds": 120
+  },
+  "GRE-VR-02-B022": {
+   "question_id": "GRE-VR-02-B022",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-02",
+   "difficulty_initial": 5,
+   "answer_type": "text_completion",
+   "stem": "The senator's speech was (i)______ in its praise of the bill, calling it the finest measure of the session, yet her vote against it was (ii)______ to anyone who had read her (iii)______ remarks in committee the week before, where she had called its funding plan reckless and promised to oppose it.",
+   "correct_answer": "A|C|C",
+   "explanation": "Calling the bill the finest measure of the session is lavish praise, which 'yet' sets against her vote. Remarks calling the funding plan reckless are scathing, and a reader who knew she had promised to oppose the bill would find the vote predictable, not shocking or incomprehensible.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "blanks": [
+    {
+     "label": "i",
+     "options": [
+      "lavish",
+      "muted",
+      "grudging"
+     ],
+     "correct": "lavish",
+     "correct_letter": "A"
+    },
+    {
+     "label": "ii",
+     "options": [
+      "incomprehensible",
+      "shocking",
+      "predictable"
+     ],
+     "correct": "predictable",
+     "correct_letter": "C"
+    },
+    {
+     "label": "iii",
+     "options": [
+      "inaudible",
+      "admiring",
+      "scathing"
+     ],
+     "correct": "scathing",
+     "correct_letter": "C"
+    }
+   ],
+   "estimated_time_seconds": 120
+  },
+  "GRE-VR-02-B024": {
+   "question_id": "GRE-VR-02-B024",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-02",
+   "difficulty_initial": 5,
+   "answer_type": "text_completion",
+   "stem": "The novelist refuses to let any character be (i)______: even her villains are given motives that make them (ii)______, and her heroes have failings that keep readers from simply (iii)______ them.",
+   "correct_answer": "B|B|C",
+   "explanation": "Villains with motives and heroes with failings are rounded, so the novelist refuses to let characters be flat. Motives make villains understandable: intelligible. Failings stop readers from idolising the heroes. Complex and sympathetic contradict the examples that follow the colon.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "blanks": [
+    {
+     "label": "i",
+     "options": [
+      "sympathetic",
+      "flat",
+      "complex"
+     ],
+     "correct": "flat",
+     "correct_letter": "B"
+    },
+    {
+     "label": "ii",
+     "options": [
+      "monstrous",
+      "intelligible",
+      "forgettable"
+     ],
+     "correct": "intelligible",
+     "correct_letter": "B"
+    },
+    {
+     "label": "iii",
+     "options": [
+      "resenting",
+      "pitying",
+      "idolising"
+     ],
+     "correct": "idolising",
+     "correct_letter": "C"
+    }
+   ],
+   "estimated_time_seconds": 120
+  },
+  "GRE-VR-02-B028": {
+   "question_id": "GRE-VR-02-B028",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-02",
+   "difficulty_initial": 5,
+   "answer_type": "text_completion",
+   "stem": "Most commentators read the governing party's sweeping gain in seats as a (i)______ of its policies, yet its share of the vote barely (ii)______; what had changed was the (iii)______ of the opposition, which had split into three rival groups.",
+   "correct_answer": "C|A|A",
+   "explanation": "Commentators took a sweeping gain in seats as a sign that voters endorsed the party's policies: a vindication. 'Yet' introduces the correction: its vote share barely changed. The seats came from the opposition splitting into three groups: fragmentation. Rejection contradicts a sweeping gain; reunification contradicts the split.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "blanks": [
+    {
+     "label": "i",
+     "options": [
+      "rejection",
+      "formality",
+      "vindication"
+     ],
+     "correct": "vindication",
+     "correct_letter": "C"
+    },
+    {
+     "label": "ii",
+     "options": [
+      "changed",
+      "doubled",
+      "collapsed"
+     ],
+     "correct": "changed",
+     "correct_letter": "A"
+    },
+    {
+     "label": "iii",
+     "options": [
+      "fragmentation",
+      "reunification",
+      "silence"
+     ],
+     "correct": "fragmentation",
+     "correct_letter": "A"
+    }
+   ],
+   "estimated_time_seconds": 120
+  },
+  "GRE-VR-02-K001": {
+   "question_id": "GRE-VR-02-K001",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-02",
+   "difficulty_initial": 6,
+   "answer_type": "text_completion",
+   "stem": "Because the reviewer confined her praise to the novel's typography and binding, the author took the review to be (i)______; that a critic so (ii)______ with praise in her other reviews should find nothing else to admire could not, he thought, be an accident.",
+   "correct_answer": "B|A",
+   "explanation": "The narrow praise looks deliberate only if the critic usually praises freely, so she must be generous with praise elsewhere, and the author reads the review as a pointed snub. A grudging critic's silence would be her normal habit, not evidence of intent; 'could not be an accident' rules out an oversight, and praise of the binding alone is no tribute.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "blanks": [
+    {
+     "label": "i",
+     "options": [
+      "a tribute",
+      "a pointed snub",
+      "an oversight"
+     ],
+     "correct": "a pointed snub",
+     "correct_letter": "B"
+    },
+    {
+     "label": "ii",
+     "options": [
+      "generous",
+      "grudging",
+      "anonymous"
+     ],
+     "correct": "generous",
+     "correct_letter": "A"
+    }
+   ],
+   "estimated_time_seconds": 135
+  },
+  "GRE-VR-02-K002": {
+   "question_id": "GRE-VR-02-K002",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-02",
+   "difficulty_initial": 5,
+   "answer_type": "text_completion",
+   "stem": "The new governor's early appointments struck observers at the time as (i)______, since they seemed to follow no pattern, but in retrospect they show a (ii)______ purpose: each removed from the cabinet someone who might later have opposed the budget.",
+   "correct_answer": "A|B",
+   "explanation": "Appointments that seemed to follow no pattern looked capricious; 'but in retrospect' contrasts that impression with a single design, a consistent purpose. Calculated describes the retrospective view, not the first impression, and partisan does not fit choices that seemed patternless.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "blanks": [
+    {
+     "label": "i",
+     "options": [
+      "capricious",
+      "partisan",
+      "calculated"
+     ],
+     "correct": "capricious",
+     "correct_letter": "A"
+    },
+    {
+     "label": "ii",
+     "options": [
+      "muddled",
+      "consistent",
+      "charitable"
+     ],
+     "correct": "consistent",
+     "correct_letter": "B"
+    }
+   ],
+   "estimated_time_seconds": 135
+  },
+  "GRE-VR-02-K004": {
+   "question_id": "GRE-VR-02-K004",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-02",
+   "difficulty_initial": 6,
+   "answer_type": "text_completion",
+   "stem": "What the board hailed as a strategic (i)______ was in fact a retreat: the firm had not chosen to narrow its attention to its core market so much as it had been (ii)______ from every other.",
+   "correct_answer": "A|B",
+   "explanation": "The board's flattering word must describe narrowing attention to one core market, which is consolidation; diversification and expansion mean the reverse. The reality behind the spin is that the firm was forced out of its other markets: ousted. Rewarded and recruited do not describe a retreat.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "blanks": [
+    {
+     "label": "i",
+     "options": [
+      "consolidation",
+      "diversification",
+      "expansion"
+     ],
+     "correct": "consolidation",
+     "correct_letter": "A"
+    },
+    {
+     "label": "ii",
+     "options": [
+      "rewarded",
+      "ousted",
+      "recruited"
+     ],
+     "correct": "ousted",
+     "correct_letter": "B"
+    }
+   ],
+   "estimated_time_seconds": 135
+  },
+  "GRE-VR-02-K007": {
+   "question_id": "GRE-VR-02-K007",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-02",
+   "difficulty_initial": 7,
+   "answer_type": "text_completion",
+   "stem": "Credulity is not the only danger in archival work: a historian who (i)______ her sources too readily may, by (ii)______ every document that flatters its author, discard precisely the self-serving accounts that best reveal what their authors wished to conceal.",
+   "correct_answer": "A|C",
+   "explanation": "'Credulity is not the only danger' signals the opposite failing, excessive suspicion, so (i) is suspects; trusting sources would be credulity itself and would not lead her to discard anything. 'Discard' requires (ii) to mean giving the documents little weight: discounting. Quoting and publishing would keep the documents in play.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "blanks": [
+    {
+     "label": "i",
+     "options": [
+      "suspects",
+      "trusts",
+      "catalogues"
+     ],
+     "correct": "suspects",
+     "correct_letter": "A"
+    },
+    {
+     "label": "ii",
+     "options": [
+      "quoting",
+      "publishing",
+      "discounting"
+     ],
+     "correct": "discounting",
+     "correct_letter": "C"
+    }
+   ],
+   "estimated_time_seconds": 150
+  },
+  "GRE-VR-02-K027": {
+   "question_id": "GRE-VR-02-K027",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-02",
+   "difficulty_initial": 6,
+   "answer_type": "text_completion",
+   "stem": "The firm's founders were (i)______ about profit, never mentioning it in public and describing the company as a public service that merely happened to pay; their successors, less (ii)______, have quietly raised prices and closed the branches serving the poorest districts, though they still (iii)______ the founders' language in every annual report.",
+   "correct_answer": "B|A|B",
+   "explanation": "Founders who never mentioned profit and called the firm a public service were reticent about it; boastful and exultant both imply dwelling on profit. Successors who raise prices on the poor are less high-minded, and 'though they still' shows they keep using the old language: invoke.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "blanks": [
+    {
+     "label": "i",
+     "options": [
+      "boastful",
+      "reticent",
+      "exultant"
+     ],
+     "correct": "reticent",
+     "correct_letter": "B"
+    },
+    {
+     "label": "ii",
+     "options": [
+      "high-minded",
+      "mercenary",
+      "entrepreneurial"
+     ],
+     "correct": "high-minded",
+     "correct_letter": "A"
+    },
+    {
+     "label": "iii",
+     "options": [
+      "ridicule",
+      "invoke",
+      "abandon"
+     ],
+     "correct": "invoke",
+     "correct_letter": "B"
+    }
+   ],
+   "estimated_time_seconds": 135
+  },
+  "GRE-VR-02-W001": {
+   "question_id": "GRE-VR-02-W001",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-02",
+   "difficulty_initial": 3,
+   "answer_type": "text_completion",
+   "stem": "The town's new bridge was intended to (i)______ congestion in the centre, but because it opened onto the busiest street, it actually (ii)______ the problem.",
+   "correct_answer": "C|A",
+   "explanation": "'Intended ... but actually' contrasts plan and result. A bridge is built to relieve congestion; opening onto the busiest street made the problem worse: aggravated. Measure and publicize are not aims a bridge serves, and resolved or disguised would not follow from feeding traffic onto the busiest street.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "blanks": [
+    {
+     "label": "i",
+     "options": [
+      "measure",
+      "publicize",
+      "relieve"
+     ],
+     "correct": "relieve",
+     "correct_letter": "C"
+    },
+    {
+     "label": "ii",
+     "options": [
+      "aggravated",
+      "resolved",
+      "disguised"
+     ],
+     "correct": "aggravated",
+     "correct_letter": "A"
+    }
+   ],
+   "estimated_time_seconds": 90
+  },
+  "GRE-VR-02-W008": {
+   "question_id": "GRE-VR-02-W008",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-02",
+   "difficulty_initial": 5,
+   "answer_type": "text_completion",
+   "stem": "The economist's forecasts were not so much wrong as (i)______: by hedging every claim until it was compatible with any result, she made predictions that no outcome could (ii)______.",
+   "correct_answer": "B|A",
+   "explanation": "Claims hedged until they fit any result cannot be shown false: they are unfalsifiable, and the matching verb is refute. Inaccurate contradicts 'not so much wrong'; pessimistic says nothing about hedging. Inspire and influence do not describe what an outcome does to a prediction.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "blanks": [
+    {
+     "label": "i",
+     "options": [
+      "pessimistic",
+      "unfalsifiable",
+      "inaccurate"
+     ],
+     "correct": "unfalsifiable",
+     "correct_letter": "B"
+    },
+    {
+     "label": "ii",
+     "options": [
+      "refute",
+      "inspire",
+      "influence"
+     ],
+     "correct": "refute",
+     "correct_letter": "A"
+    }
+   ],
+   "estimated_time_seconds": 135
+  },
+  "GRE-VR-02-X009": {
+   "question_id": "GRE-VR-02-X009",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-02",
+   "difficulty_initial": 4,
+   "answer_type": "text_completion",
+   "stem": "Though (i)______ among friends, who could seldom get a word in, the actor was famously (ii)______ with reporters, rarely answering more than one question.",
+   "correct_answer": "A|B",
+   "explanation": "Rarely answering more than one question is curt. Friends who can seldom get a word in, and the contrast signalled by 'though', show that in private the actor was talkative: garrulous. Taciturn and solemn fail the contrast and the clue.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "blanks": [
+    {
+     "label": "i",
+     "options": [
+      "garrulous",
+      "taciturn",
+      "solemn"
+     ],
+     "correct": "garrulous",
+     "correct_letter": "A"
+    },
+    {
+     "label": "ii",
+     "options": [
+      "effusive",
+      "curt",
+      "patient"
+     ],
+     "correct": "curt",
+     "correct_letter": "B"
+    }
+   ],
+   "estimated_time_seconds": 120
+  },
+  "GRE-VR-02-X012": {
+   "question_id": "GRE-VR-02-X012",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-02",
+   "difficulty_initial": 6,
+   "answer_type": "text_completion",
+   "stem": "The journal's editors, anxious not to appear to (i)______ the controversial paper's conclusions, printed it only alongside a (ii)______ from its strongest critic.",
+   "correct_answer": "C|B",
+   "explanation": "Printing a critic's reply beside the paper is a way of signalling that the journal does not stand behind it, so the editors feared seeming to endorse its conclusions; the critic's piece is a rebuttal. Dismiss fails because a rebuttal would make them look more dismissive, not less; misread has no link to the critic's reply.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "blanks": [
+    {
+     "label": "i",
+     "options": [
+      "dismiss",
+      "misread",
+      "endorse"
+     ],
+     "correct": "endorse",
+     "correct_letter": "C"
+    },
+    {
+     "label": "ii",
+     "options": [
+      "tribute",
+      "rebuttal",
+      "summary"
+     ],
+     "correct": "rebuttal",
+     "correct_letter": "B"
+    }
+   ],
+   "estimated_time_seconds": 135
+  },
+  "GRE-VR-02-X026": {
+   "question_id": "GRE-VR-02-X026",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-02",
+   "difficulty_initial": 6,
+   "answer_type": "text_completion",
+   "stem": "For decades the drug was (i)______ as a cure-all, prescribed for ailments it could not possibly affect. When trials finally showed its benefits to be (ii)______, the reaction among doctors, many of whom had long suspected as much, was less (iii)______ than embarrassment.",
+   "correct_answer": "C|C|C",
+   "explanation": "Promoted as a cure-all, the drug was touted; trials found little benefit: negligible. Doctors who had long suspected the result could not be surprised by it, so their reaction was less surprise than embarrassment at having prescribed it. Gratitude and relief do not fit a finding that a widely prescribed drug barely works.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "blanks": [
+    {
+     "label": "i",
+     "options": [
+      "ignored",
+      "banned",
+      "touted"
+     ],
+     "correct": "touted",
+     "correct_letter": "C"
+    },
+    {
+     "label": "ii",
+     "options": [
+      "immediate",
+      "enormous",
+      "negligible"
+     ],
+     "correct": "negligible",
+     "correct_letter": "C"
+    },
+    {
+     "label": "iii",
+     "options": [
+      "gratitude",
+      "relief",
+      "surprise"
+     ],
+     "correct": "surprise",
+     "correct_letter": "C"
+    }
+   ],
+   "estimated_time_seconds": 135
+  },
+  "GRE-VR-02-X036": {
+   "question_id": "GRE-VR-02-X036",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-02",
+   "difficulty_initial": 7,
+   "answer_type": "text_completion",
+   "stem": "Her critics charge her with (i)______ because she eventually reversed her position, yet the record shows the opposite fault: she clung to her early forecasts long after the evidence had (ii)______ them, and her reversal, far from hasty, was (iii)______.",
+   "correct_answer": "A|C|B",
+   "explanation": "Critics who fault her for reversing her position accuse her of changeability: inconstancy. The record shows the opposite fault, clinging to forecasts, which is obstinacy; that is the trap, since it names what the record shows, not the charge. Evidence had undermined the forecasts, and a reversal 'far from hasty' was belated.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "blanks": [
+    {
+     "label": "i",
+     "options": [
+      "inconstancy",
+      "obstinacy",
+      "modesty"
+     ],
+     "correct": "inconstancy",
+     "correct_letter": "A"
+    },
+    {
+     "label": "ii",
+     "options": [
+      "anticipated",
+      "confirmed",
+      "undermined"
+     ],
+     "correct": "undermined",
+     "correct_letter": "C"
+    },
+    {
+     "label": "iii",
+     "options": [
+      "precipitate",
+      "belated",
+      "premature"
+     ],
+     "correct": "belated",
+     "correct_letter": "B"
+    }
+   ],
+   "estimated_time_seconds": 150
+  },
+  "GRE-VR-02-X038": {
+   "question_id": "GRE-VR-02-X038",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-02",
+   "difficulty_initial": 3,
+   "answer_type": "text_completion",
+   "stem": "Though the river had been (i)______ for decades by runoff from the mills, a (ii)______ clean-up campaign, waged openly by volunteers for more than twenty years, has made it fit for swimming, and fish not seen since the 1950s have (iii)______.",
+   "correct_answer": "C|A|A",
+   "explanation": "Mill runoff pollutes a river. A campaign waged for more than twenty years is sustained, which rules out short-lived; clandestine has no support in a campaign run by volunteers in public view. Fish 'not seen since the 1950s' in a cleaned river have come back: returned.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "blanks": [
+    {
+     "label": "i",
+     "options": [
+      "protected",
+      "diverted",
+      "polluted"
+     ],
+     "correct": "polluted",
+     "correct_letter": "C"
+    },
+    {
+     "label": "ii",
+     "options": [
+      "sustained",
+      "short-lived",
+      "clandestine"
+     ],
+     "correct": "sustained",
+     "correct_letter": "A"
+    },
+    {
+     "label": "iii",
+     "options": [
+      "returned",
+      "perished",
+      "dwindled"
+     ],
+     "correct": "returned",
+     "correct_letter": "A"
+    }
+   ],
+   "estimated_time_seconds": 90
+  },
+  "GRE-VR-03-A035": {
+   "question_id": "GRE-VR-03-A035",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-03",
+   "difficulty_initial": 3,
+   "answer_type": "multi_select",
+   "stem": "The camera footage ______ the suspect's account of his evening: it showed him at the station at exactly the time he had said he was there.",
+   "correct_answer": "D,E",
+   "explanation": "Footage that matches his account supports it: verified and substantiated give the same meaning. Contradicted and undermined are the opposite of what the colon's evidence shows; changed and recorded have no partner with the same meaning.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) contradicted",
+    "B) undermined",
+    "C) changed",
+    "D) verified",
+    "E) substantiated",
+    "F) recorded"
+   ],
+   "select_count": 2,
+   "estimated_time_seconds": 90
+  },
+  "GRE-VR-03-B021": {
+   "question_id": "GRE-VR-03-B021",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-03",
+   "difficulty_initial": 4,
+   "answer_type": "multi_select",
+   "stem": "The new software was meant to ______ the billing process; instead, staff found that it added three steps to every invoice.",
+   "correct_answer": "B,E",
+   "explanation": "'Meant to ... instead' contrasts the aim with the result. Adding steps is the result, so the aim was to make billing easier: simplify and streamline. Complicate and encumber describe what actually happened, not the intention; prolong and audit have no partner with the same meaning.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) complicate",
+    "B) simplify",
+    "C) prolong",
+    "D) encumber",
+    "E) streamline",
+    "F) audit"
+   ],
+   "select_count": 2,
+   "estimated_time_seconds": 105
+  },
+  "GRE-VR-03-K002": {
+   "question_id": "GRE-VR-03-K002",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-03",
+   "difficulty_initial": 6,
+   "answer_type": "multi_select",
+   "stem": "Although her students assumed that the professor's digressions were ______, those asides were in fact the most carefully prepared part of her lectures, each planted to anticipate a question the main argument would later raise.",
+   "correct_answer": "B,D",
+   "explanation": "The students' assumption is contrasted with what the digressions really were, carefully prepared, so the blank needs the opposite: extemporaneous, impromptu. Deliberate and premeditated are a pair, but they describe what the digressions actually were, not the mistaken assumption. Costly and inaudible have no partner and no support.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) costly",
+    "B) extemporaneous",
+    "C) deliberate",
+    "D) impromptu",
+    "E) inaudible",
+    "F) premeditated"
+   ],
+   "select_count": 2,
+   "estimated_time_seconds": 135
+  },
+  "GRE-VR-03-K007": {
+   "question_id": "GRE-VR-03-K007",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-03",
+   "difficulty_initial": 7,
+   "answer_type": "multi_select",
+   "stem": "The committee's unanimous vote should not be mistaken for ______; several members later admitted that they had voted yes only because opposition seemed futile.",
+   "correct_answer": "D,E",
+   "explanation": "Members who voted yes only because opposition seemed futile gave no real support, so the vote should not be mistaken for eager backing: ardour, enthusiasm. Resignation and reluctance describe what the vote actually reflected, so they cannot be what it is mistaken for. Secrecy and negligence have no support in the sentence.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) secrecy",
+    "B) resignation",
+    "C) reluctance",
+    "D) ardour",
+    "E) enthusiasm",
+    "F) negligence"
+   ],
+   "select_count": 2,
+   "estimated_time_seconds": 150
+  },
+  "GRE-VR-03-K015": {
+   "question_id": "GRE-VR-03-K015",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-03",
+   "difficulty_initial": 6,
+   "answer_type": "multi_select",
+   "stem": "The general's reputation for ______ was largely unearned: although she won a long string of victories, each was won with forces so much larger than her opponents' that she never had to take a serious risk.",
+   "correct_answer": "B,C",
+   "explanation": "The reputation is called unearned because she never had to take a risk, so it must be a reputation for boldness: daring, intrepidity. Prudence and caution are a pair, but never taking a risk would support a reputation for them, not show it to be unearned. Cruelty and punctuality have no partner and no support.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) prudence",
+    "B) daring",
+    "C) intrepidity",
+    "D) caution",
+    "E) cruelty",
+    "F) punctuality"
+   ],
+   "select_count": 2,
+   "estimated_time_seconds": 135
+  },
+  "GRE-VR-03-X020": {
+   "question_id": "GRE-VR-03-X020",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-03",
+   "difficulty_initial": 5,
+   "answer_type": "multi_select",
+   "stem": "The author presumably added the second edition's new chapters to ______ her thesis, but they in fact undermine it, presenting evidence that she never reconciles with her argument.",
+   "correct_answer": "A,D",
+   "explanation": "The 'but' contrasts the chapters' expected purpose with their actual effect, undermining the thesis, so the blank needs the opposite: buttress, bolster. Subvert and weaken are a pair, but they repeat what the chapters actually do, so they cannot be the contrasting purpose. Revise and summarise each have no partner.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) buttress",
+    "B) revise",
+    "C) subvert",
+    "D) bolster",
+    "E) weaken",
+    "F) summarise"
+   ],
+   "select_count": 2,
+   "estimated_time_seconds": 120
+  },
+  "GRE-VR-03-X022": {
+   "question_id": "GRE-VR-03-X022",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-03",
+   "difficulty_initial": 6,
+   "answer_type": "multi_select",
+   "stem": "Though it ran to several thousand words, the critic's review was not so much hostile as ______: it scarcely engaged with the book's arguments at all.",
+   "correct_answer": "A,E",
+   "explanation": "A review that scarcely engages with the book's arguments, despite its length, is shallow: superficial, cursory. Scathing and vitriolic are a pair, but 'not so much hostile' rules them out. Admiring and laudatory are also a pair, but praise does not fit a review that barely engages with the book.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) superficial",
+    "B) admiring",
+    "C) laudatory",
+    "D) scathing",
+    "E) cursory",
+    "F) vitriolic"
+   ],
+   "select_count": 2,
+   "estimated_time_seconds": 135
+  },
+  "GRE-VR-03-X025": {
+   "question_id": "GRE-VR-03-X025",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-03",
+   "difficulty_initial": 6,
+   "answer_type": "multi_select",
+   "stem": "Critics who denounced the reformer's proposals as ______ had plainly not read them: nearly every measure had already succeeded in neighbouring provinces.",
+   "correct_answer": "D,E",
+   "explanation": "Measures already proven in neighbouring provinces are anything but extreme new departures, so critics calling them radical or extreme cannot have read them. Derivative and imitative are a pair, but reading the proposals would confirm those labels, not refute them. Untested is also refuted by the evidence but has no partner, and costly has no support.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) derivative",
+    "B) imitative",
+    "C) untested",
+    "D) radical",
+    "E) extreme",
+    "F) costly"
+   ],
+   "select_count": 2,
+   "estimated_time_seconds": 135
+  },
+  "GRE-VR-03-X028": {
+   "question_id": "GRE-VR-03-X028",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Text Completion and Sentence Equivalence",
+   "skill_id": "GRE-VR-03",
+   "difficulty_initial": 6,
+   "answer_type": "multi_select",
+   "stem": "The minister's apology could hardly be called ______: it named no wrong, admitted no fault and blamed the whole affair on her critics.",
+   "correct_answer": "C,E",
+   "explanation": "An apology that admits no fault and blames others shows no remorse: it is hardly penitent or contrite. Evasive and equivocal are a pair, but they describe what the apology actually was, so 'hardly' rules them out. Brief and spontaneous have no partner and no support.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) evasive",
+    "B) brief",
+    "C) penitent",
+    "D) spontaneous",
+    "E) contrite",
+    "F) equivocal"
+   ],
+   "select_count": 2,
+   "estimated_time_seconds": 135
+  },
+  "GRE-VR-05-X004": {
+   "question_id": "GRE-VR-05-X004",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Reading Comprehension",
+   "skill_id": "GRE-VR-05",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "The author's conclusion would be most seriously weakened if it were found that",
+   "correct_answer": "C",
+   "explanation": "The author infers that the scale insects' sap drain offsets the ants' protection because shrubs with large colonies grow no faster than shrubs with no ants. If large colonies occur mainly on shrubs in very poor soil, the soil could explain the slow growth, and the cost of the scales would not be shown. The other findings are either consistent with the author's account or irrelevant to it: A and D concern where the ants live, B concerns nectar, and E confirms that the ants' protection matters.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) Pheidra colonies are found on other kinds of shrub as well",
+    "B) large colonies collect more nectar than small colonies do",
+    "C) large colonies occur mainly on shrubs growing in very poor soil",
+    "D) Pheidra workers rarely leave the shrub on which their colony nests",
+    "E) shrubs with no ants suffer heavy leaf damage from chewing insects"
+   ],
+   "stimulus": "The thorny shrub Calluma ferox houses colonies of the ant Pheidra in swollen hollow spines and feeds them with sugary nectar from glands on its leaves. In return, the ants attack insects that chew the leaves. Such arrangements are usually described as mutualisms, partnerships in which both parties gain. Field work on the Ostral plateau complicates the picture. Where Pheidra colonies are large, they tend scale insects on the shrub's stems and harvest the scales' honeydew, and the scales draw sap that the shrub would otherwise use for growth. On shrubs with such colonies, leaf damage is low but growth is no faster than on shrubs with no ants at all. The partnership, it seems, benefits the shrub only while colonies are small; beyond a certain size, the ants' protection is offset by the cost of the parasites they farm.",
+   "passage_id": "GRE-P42",
+   "estimated_time_seconds": 135
+  },
+  "GRE-VR-06-A012": {
+   "question_id": "GRE-VR-06-A012",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Reading Comprehension",
+   "skill_id": "GRE-VR-06",
+   "difficulty_initial": 2,
+   "answer_type": "multiple_choice",
+   "stem": "Which of the following, if true, most seriously weakens the critic's argument?",
+   "correct_answer": "D",
+   "explanation": "If the regional awards were created only three years ago, the theatre could have won them in only one of the previous ten years, so the comparison says little about quality. Running costs, the director's past job, ticket prices and long-serving actors do not bear on whether the productions improved.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) The new director has also reduced the theatre's running costs.",
+    "B) The new director previously worked at a much larger theatre.",
+    "C) Ticket prices at the Lantern have risen in the last two years.",
+    "D) The regional awards were created only three years ago.",
+    "E) Some actors at the theatre have worked there for many years."
+   ],
+   "stimulus": "Critic: The Lantern Theatre's new director has clearly improved its productions. In the two years since she arrived, the theatre's plays have won four regional awards, more than in the previous ten years combined.",
+   "estimated_time_seconds": 75
+  },
+  "GRE-VR-06-B001": {
+   "question_id": "GRE-VR-06-B001",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Reading Comprehension",
+   "skill_id": "GRE-VR-06",
+   "difficulty_initial": 4,
+   "answer_type": "multiple_choice",
+   "stem": "Which of the following, if true, most seriously weakens the manager's conclusion?",
+   "correct_answer": "A",
+   "explanation": "Unusually rainy weather offers another cause for the rise in the same month, so the new location need not explain it. Steady earlier sales and a previously remote display, if anything, make the jump look like the move's doing. A side door and slightly higher prices do not explain a sudden rise.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) That month had twice as many rainy days as the same month usually has.",
+    "B) Umbrella sales at Keffler's had been steady for each of the past three years.",
+    "C) Many customers enter the store through a side door next to the car park.",
+    "D) Umbrellas at Keffler's cost slightly more than those sold at nearby shops.",
+    "E) Before the move, the umbrella display had stood on the store's top floor."
+   ],
+   "stimulus": "Sales of umbrellas at Keffler's department store rose by forty percent in the month after the store moved its umbrella display next to the main entrance. The manager concludes that the new location caused the rise.",
+   "estimated_time_seconds": 105
+  },
+  "GRE-VR-06-B014": {
+   "question_id": "GRE-VR-06-B014",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Reading Comprehension",
+   "skill_id": "GRE-VR-06",
+   "difficulty_initial": 5,
+   "answer_type": "multiple_choice",
+   "stem": "Which of the following, if true, most helps to explain this?",
+   "correct_answer": "A",
+   "explanation": "The off-peak share could rise either because peak riders switched or because new riders joined off-peak. If most new off-peak passengers had never used the line, the share rises while peak numbers stay the same. Advertising, train frequency, unchanged peak fares and complaints do not explain why peak numbers held steady.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) Most new off-peak passengers had never travelled on the line before.",
+    "B) The off-peak fare was widely advertised in newspapers and at each station.",
+    "C) Off-peak trains on the line run less often than its peak trains do.",
+    "D) Peak fares on the Wrexley line were left unchanged when the new fare began.",
+    "E) Some peak passengers complained that the new fare was unfair to them."
+   ],
+   "stimulus": "After the Wrexley railway line introduced a cheaper off-peak fare, the share of its passengers travelling off-peak rose sharply, yet the number of passengers on its peak trains did not fall.",
+   "estimated_time_seconds": 120
+  },
+  "GRE-VR-06-K003": {
+   "question_id": "GRE-VR-06-K003",
+   "version": 2,
+   "status": "draft",
+   "section": "verbal_reasoning",
+   "domain": "Reading Comprehension",
+   "skill_id": "GRE-VR-06",
+   "difficulty_initial": 6,
+   "answer_type": "multiple_choice",
+   "stem": "Which of the following, if true, most strengthens the park authority's conclusion?",
+   "correct_answer": "A",
+   "explanation": "Because staff chose which benches to coat, the coated ones might simply have stood where rot is less likely. If they stood in the shadiest, dampest parts of the park and still rotted less, the difference cannot be put down to better conditions. Cost, future plans, reasons for replacement and visitors' tastes do not bear on whether the coating works.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any ETS GRE material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade_candidate",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-12",
+   "validation_results": {
+    "key_verified_by": "rewritten 2026-11-12; needs an independent blind solve",
+    "difficulty_basis": "author"
+   },
+   "options": [
+    "A) The benches picked for coating stood in the shadiest, dampest parts of the park.",
+    "B) The coating costs more per bench than the paint the park authority used before.",
+    "C) The park authority plans to apply the coating to the remaining benches next year.",
+    "D) Rot is the most common reason that benches in the park have to be replaced.",
+    "E) Some visitors say that they prefer the look of the uncoated benches in the park."
+   ],
+   "stimulus": "Park staff chose half of the wooden benches in Ennerby Park to be treated with a new antifungal coating. After one year, the coated benches show far less rot than the uncoated ones. The park authority concludes that the coating protects the wood from rot.",
+   "estimated_time_seconds": 135
+  }
+ }
+}

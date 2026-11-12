@@ -56,7 +56,10 @@ def test_every_scored_skill_has_enough_items_across_bands(exam: str) -> None:
 @pytest.mark.parametrize("exam", ["gre", "gmat"])
 def test_difficulty_stays_author_estimated_until_reviewed(exam: str) -> None:
     for it in items(exam):
-        assert it["status"] == "draft"
+        assert it["status"] in ("draft", "approved", "retired")
+        if it["status"] == "approved":  # only via a recorded review
+            assert it["validation_results"]["approval"]["provisional"] is True, it["question_id"]
+            assert it["reviewer"] == "Atif (delegated, AI-verified)", it["question_id"]
         basis = (it.get("validation_results") or {}).get("difficulty_basis", "author")
         assert basis == "author", it["question_id"]
 
@@ -138,3 +141,21 @@ def test_issue_prompts_are_original_drafts() -> None:
     for p in d["prompts"]:
         assert p["status"] == "draft" and p["provenance"] == "original_ai_assisted"
         assert p["skill_id"] == "GRE-AW-01" and p["claim"] and p["instruction"]
+
+
+@pytest.mark.parametrize("exam", ["gre", "gmat"])
+def test_approved_items_match_the_review_record(exam: str) -> None:
+    """Invariant 4: approved only at the exact version a review record names; held stay draft."""
+    import json
+    from pathlib import Path
+
+    files = sorted(Path(f"../content/{exam}/review").glob("approvals*.json"))
+    records = [json.loads(f.read_text()) for f in files]
+    approved = {q: v for r in records for q, v in r["items"].items()}
+    held = {q for r in records for q in r["held"]} - set(approved)
+    for it in items(exam):
+        q = it["question_id"]
+        if it["status"] == "approved":
+            assert approved.get(q) == it["version"], q
+        elif it["status"] == "draft":
+            assert q in held or approved.get(q) != it["version"], q

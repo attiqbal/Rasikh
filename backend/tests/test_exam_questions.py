@@ -27,13 +27,15 @@ def test_other_exam_items_import_with_their_exam_code(session: Session, exam: st
 def test_selection_never_mixes_exams(session: Session) -> None:
     importer.import_items(session, _load("gre"), "gre")
     session.query(QuestionVersion).filter(
-        QuestionVersion.question_id.like("GRE-%")).update({"status": "approved"})
+        QuestionVersion.question_id.like("GRE-%"),
+        QuestionVersion.status != "retired").update({"status": "approved"})
     session.flush()
     gre_skills = {s["skill_id"] for s in json.loads(
         (exams.content_dir("gre") / "blueprint/skills.json").read_text())["skills"]}
     assert service.count_by_skill(session, Settings()) .keys().isdisjoint(gre_skills)
     got = service._eligible(session, Settings(), service.Selection(exam="gre"))
-    assert len(got) == len(_load("gre")) and {g[3] for g in got} <= gre_skills
+    live = sum(i["status"] != "retired" for i in _load("gre"))
+    assert len(got) == live and {g[3] for g in got} <= gre_skills
 
 
 @pytest.mark.parametrize("exam", ["gre", "gmat"])

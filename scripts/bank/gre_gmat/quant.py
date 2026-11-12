@@ -404,7 +404,7 @@ def roots_square_sum(rng: R) -> Q:
     ps = f"+ {P}" if P >= 0 else f"- {-P}"
     Ss = f"- {S}x" if S >= 0 else f"+ {-S}x"
     return Q(6, f"If r and s are the two roots of x^2 {Ss} {ps} = 0, what is the value of r^2 + s^2?",
-             f"r + s = {S} and rs = {P}, so r^2 + s^2 = (r + s)^2 - 2rs = {S * S} - {2 * P} = {ans}.",
+             f"r + s = {S} and rs = {P}, so r^2 + s^2 = (r + s)^2 - 2rs = {S * S} - {par(2 * P)} = {ans}.",
              answer=ans, wrong=[S * S, S * S + 2 * P, S * S - P, abs(S)],
              steps=[f"r + s = {S}, rs = {P}.", "r^2 + s^2 = (r + s)^2 - 2rs.", f"= {ans}."])
 
@@ -1227,7 +1227,7 @@ def slope_two_points(rng: R) -> Q:
             break
     m = F(y2 - y1, x2 - x1)
     return Q(2, f"What is the slope of the line that passes through the points ({x1}, {y1}) and ({x2}, {y2})?",
-             f"Slope = ({y2} - {y1}) / ({x2} - {x1}) = {num(m)}.",
+             f"Slope = ({y2} - {par(y1)}) / ({x2} - {par(x1)}) = {num(m)}.",
              answer=m, wrong=[1 / m, -m, F(y2 + y1, x2 + x1) if x1 + x2 else m + 1, -1 / m],
              steps=["Rise over run.", f"{y2 - y1}/{x2 - x1} = {num(m)}."])
 

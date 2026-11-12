@@ -53,7 +53,7 @@ def test_learner_sign_up_rules(client: TestClient) -> None:
     base = {"email": "me@example.com", "password": GOOD, "accepted_terms": True,
             "is_adult": True, "account_type": "learner", "nickname": "Ali"}
     for bad in ({"is_adult": False}, {"nickname": ""}, {"nickname": None},
-                {"exam": "gre"}, {"exam": "nope"}, {"account_type": "teacher"}):
+                {"exam": "cfa-l1"}, {"exam": "nope"}, {"account_type": "teacher"}):
         assert client.post("/api/v1/auth/register", json={**base, **bad}).status_code == 422
 
 
@@ -105,7 +105,7 @@ def test_enrolment_is_idempotent_and_only_for_live_exams(
     for _ in range(2):
         r = client.put(f"/api/v1/students/{sid}/enrolments", json={"exam": "sat"}, headers=csrf)
         assert r.status_code == 200 and r.json() == {"exams": ["sat"]}
-    planned = client.put(f"/api/v1/students/{sid}/enrolments", json={"exam": "gmat"},
+    planned = client.put(f"/api/v1/students/{sid}/enrolments", json={"exam": "cfa-l1"},
                          headers=csrf)
     assert planned.status_code == 422
 
@@ -131,5 +131,5 @@ def test_exam_registry_points_at_existing_content() -> None:
         if e.status == "live":
             folder = exams.content_dir(e.id)
             for sub in ("blueprint/skills.json", "blueprint/test_structure.json", "items",
-                        "lessons", "plans", "traps"):
+                        "lessons"):  # plans and traps are SAT-only for now (ADDING_AN_EXAM.md)
                 assert (folder / sub).exists(), f"{e.id}: missing {sub}"
