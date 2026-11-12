@@ -13,7 +13,11 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-OUT = ROOT / "content" / "cfa-l1" / "items" / "authored-001.json"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import approvals  # noqa: E402
+
+BATCH = sys.argv[2] if len(sys.argv) > 2 else "001"
+OUT = ROOT / "content" / "cfa-l1" / "items" / f"authored-{BATCH}.json"
 SKILLS = {s["skill_id"]: s for s in json.loads(
     (ROOT / "content/cfa-l1/blueprint/skills.json").read_text())["skills"]}
 BANNED = re.compile(r"\b(all of the above|none of the above|cannot be determined|which of the following is not|except)\b", re.I)
@@ -49,6 +53,12 @@ def problems(it: dict, topic: str) -> list[str]:
     return out
 
 
+def dropped() -> set[str]:
+    """Items removed after the blind solves (a solver disagreed or flagged the item as ambiguous)."""
+    rv = ROOT / "content" / "cfa-l1" / "review" / f"SOLVES_authored-{BATCH}.json"
+    return set(json.loads(rv.read_text()).get("dropped_after_review", [])) if rv.exists() else set()
+
+
 def main(src: Path) -> None:
     items, rejected, seen = [], [], set()
     for path in sorted(src.glob("*.json")):
@@ -64,6 +74,8 @@ def main(src: Path) -> None:
             seen.add(stem_key)
             sk = SKILLS[it["skill_id"]]
             qid = f"CFA1-{topic}-A{hashlib.sha1(it['stem'].encode()).hexdigest()[:8]}"
+            if qid in dropped():
+                continue
             items.append({
                 "question_id": qid, "version": 1, "status": "draft", "section": topic,
                 "domain": sk["domain"], "skill_id": it["skill_id"],
@@ -74,7 +86,8 @@ def main(src: Path) -> None:
                 "provenance": "Written by a Claude model from a brief; own scenarios; checked by code and blind solves",
                 "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
                 "author": "claude-authored"})
-    OUT.write_text(json.dumps({"exam": "cfa-l1", "batch": "authored-001", "items": items},
+    approvals.stamp(items, "cfa-l1")
+    OUT.write_text(json.dumps({"exam": "cfa-l1", "batch": f"authored-{BATCH}", "items": items},
                               indent=1, ensure_ascii=False) + "\n")
     print("kept", len(items), "rejected", len(rejected))
     for r in rejected:

@@ -17769,7 +17769,7 @@
   {
    "question_id": "EX-M-GEO04H3-0001",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
@@ -17800,7 +17800,13 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "MATH-GEO-04:g4_complete_square",
    "hints": [
@@ -17816,12 +17822,13 @@
     "A": "m-extra",
     "B": "m-slip",
     "C": "m-slip"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04H3-0002",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
@@ -17844,7 +17851,13 @@
    ],
    "validation_results": {
     "key_verified_by": "sympy",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "MATH-GEO-04:g4_complete_square",
    "hints": [
@@ -17855,12 +17868,13 @@
    "solution_steps": [
     "Complete the square: (x - 6)^2 + (y + 5)^2 = 36 + 25 - (52) = 9.",
     "The radius is sqrt(9) = 3."
-   ]
+   ],
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04H3-0003",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
@@ -17891,7 +17905,13 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "MATH-GEO-04:g4_complete_square",
    "hints": [
@@ -17907,12 +17927,13 @@
     "B": "m-slip",
     "C": "m-factor",
     "D": "m-slip"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04H3-0004",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
@@ -17935,7 +17956,13 @@
    ],
    "validation_results": {
     "key_verified_by": "sympy",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "MATH-GEO-04:g4_complete_square",
    "hints": [
@@ -17946,12 +17973,13 @@
    "solution_steps": [
     "Complete the square: (x - 6)^2 + (y + 1)^2 = 36 + 1 - (-63) = 100.",
     "The radius is sqrt(100) = 10."
-   ]
+   ],
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04H3-0005",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
@@ -17974,7 +18002,13 @@
    ],
    "validation_results": {
     "key_verified_by": "sympy",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "MATH-GEO-04:g4_complete_square",
    "hints": [
@@ -17985,12 +18019,13 @@
    "solution_steps": [
     "Complete the square: (x + 1)^2 + (y - 3)^2 = 1 + 9 - (-54) = 64.",
     "The radius is sqrt(64) = 8."
-   ]
+   ],
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04H3-0006",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
@@ -18021,7 +18056,13 @@
    "validation_results": {
     "key_verified_by": "computed",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "MATH-GEO-04:g4_inscribed_arc",
    "hints": [
@@ -18037,12 +18078,13 @@
     "B": "m-slip",
     "C": "m-sign",
     "D": "m-extra"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04H3-0007",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
@@ -18073,7 +18115,13 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "MATH-GEO-04:g4_complete_square",
    "hints": [
@@ -18089,12 +18137,13 @@
     "A": "m-factor",
     "B": "m-slip",
     "D": "m-sign"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04H3-0008",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
@@ -18117,7 +18166,13 @@
    ],
    "validation_results": {
     "key_verified_by": "sympy",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "MATH-GEO-04:g4_complete_square",
    "hints": [
@@ -18128,12 +18183,13 @@
    "solution_steps": [
     "Complete the square: (x + 4)^2 + (y + 8)^2 = 16 + 64 - (44) = 36.",
     "The radius is sqrt(36) = 6."
-   ]
+   ],
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04H3-0009",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
@@ -18156,7 +18212,13 @@
    ],
    "validation_results": {
     "key_verified_by": "sympy",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "MATH-GEO-04:g4_complete_square",
    "hints": [
@@ -18167,12 +18229,13 @@
    "solution_steps": [
     "Complete the square: (x + 2)^2 + (y - 8)^2 = 4 + 64 - (-76) = 144.",
     "The radius is sqrt(144) = 12."
-   ]
+   ],
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04H3-0010",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
@@ -18195,7 +18258,13 @@
    ],
    "validation_results": {
     "key_verified_by": "sympy",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "MATH-GEO-04:g4_complete_square",
    "hints": [
@@ -18206,12 +18275,13 @@
    "solution_steps": [
     "Complete the square: (x - 6)^2 + (y - 4)^2 = 36 + 16 - (43) = 9.",
     "The radius is sqrt(9) = 3."
-   ]
+   ],
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03H4-0001",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -18241,7 +18311,13 @@
    },
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "MATH-GEO-03:h4_complement",
    "hints": [
@@ -18257,12 +18333,13 @@
     "A": "m-formula",
     "C": "m-formula",
     "D": "m-formula"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03H4-0002",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -18293,7 +18370,13 @@
    "validation_results": {
     "key_verified_by": "computed",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "MATH-GEO-03:h4_altitude",
    "hints": [
@@ -18309,12 +18392,13 @@
     "B": "m-sign",
     "C": "m-slip",
     "D": "m-extra"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03H4-0003",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -18345,7 +18429,13 @@
    "validation_results": {
     "key_verified_by": "computed",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "MATH-GEO-03:h4_special",
    "hints": [
@@ -18361,12 +18451,13 @@
     "A": "m-slip",
     "B": "m-slip",
     "C": "m-slip"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03H4-0004",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -18396,7 +18487,13 @@
    },
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "MATH-GEO-03:h4_complement",
    "hints": [
@@ -18412,12 +18509,13 @@
     "A": "m-formula",
     "B": "m-formula",
     "C": "m-formula"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03H4-0005",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -18440,7 +18538,13 @@
    ],
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "MATH-GEO-03:h4_altitude",
    "hints": [
@@ -18451,12 +18555,13 @@
    "solution_steps": [
     "The altitude to the hypotenuse is the geometric mean of the two segments.",
     "√(9*16) = √144 = 12."
-   ]
+   ],
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03H4-0006",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -18487,7 +18592,13 @@
    "validation_results": {
     "key_verified_by": "computed",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "MATH-GEO-03:h4_special",
    "hints": [
@@ -18503,12 +18614,13 @@
     "B": "m-sign",
     "C": "m-slip",
     "D": "m-extra"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03H4-0007",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -18538,7 +18650,13 @@
    },
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "MATH-GEO-03:h4_complement",
    "hints": [
@@ -18554,12 +18672,13 @@
     "A": "m-formula",
     "B": "m-formula",
     "C": "m-formula"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03H4-0008",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -18582,7 +18701,13 @@
    ],
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "MATH-GEO-03:h4_altitude",
    "hints": [
@@ -18593,12 +18718,13 @@
    "solution_steps": [
     "The altitude to the hypotenuse is the geometric mean of the two segments.",
     "√(27*48) = √1296 = 36."
-   ]
+   ],
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03H4-0009",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -18621,7 +18747,13 @@
    ],
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "MATH-GEO-03:h4_special",
    "hints": [
@@ -18632,12 +18764,13 @@
    "solution_steps": [
     "The height splits the triangle into two 30-60-90 triangles; the height is (√3/2) times the side.",
     "The side is 20 and the perimeter is 60."
-   ]
+   ],
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03H4-0010",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -18667,7 +18800,13 @@
    },
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "MATH-GEO-03:h4_complement",
    "hints": [
@@ -18683,12 +18822,13 @@
     "A": "m-formula",
     "B": "m-formula",
     "C": "m-formula"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03H4-0011",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -18711,7 +18851,13 @@
    ],
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "MATH-GEO-03:h4_altitude",
    "hints": [
@@ -18722,12 +18868,13 @@
    "solution_steps": [
     "The altitude to the hypotenuse is the geometric mean of the two segments.",
     "√(45*80) = √3600 = 60."
-   ]
+   ],
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03H4-0012",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -18758,7 +18905,13 @@
    "validation_results": {
     "key_verified_by": "computed",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "MATH-GEO-03:h4_special",
    "hints": [
@@ -18774,12 +18927,13 @@
     "A": "m-slip",
     "B": "m-sign",
     "C": "m-slip"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03H4-0013",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -18809,7 +18963,13 @@
    },
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "MATH-GEO-03:h4_complement",
    "hints": [
@@ -18825,12 +18985,13 @@
     "A": "m-formula",
     "C": "m-formula",
     "D": "m-formula"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03H4-0014",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -18861,7 +19022,13 @@
    "validation_results": {
     "key_verified_by": "computed",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "MATH-GEO-03:h4_special",
    "hints": [
@@ -18877,12 +19044,13 @@
     "A": "m-factor",
     "B": "m-slip",
     "C": "m-slip"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03H4-0015",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -18912,7 +19080,13 @@
    },
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "MATH-GEO-03:h4_complement",
    "hints": [
@@ -18928,12 +19102,13 @@
     "A": "m-formula",
     "C": "m-formula",
     "D": "m-formula"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03H4-0016",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -18964,7 +19139,13 @@
    "validation_results": {
     "key_verified_by": "computed",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "MATH-GEO-03:h4_special",
    "hints": [
@@ -18980,12 +19161,13 @@
     "B": "m-slip",
     "C": "m-slip",
     "D": "m-sign"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03H4-0017",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -19015,7 +19197,13 @@
    },
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "MATH-GEO-03:h4_complement",
    "hints": [
@@ -19031,12 +19219,13 @@
     "A": "m-formula",
     "B": "m-formula",
     "C": "m-formula"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03H4-0018",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -19059,7 +19248,13 @@
    ],
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "MATH-GEO-03:h4_altitude",
    "hints": [
@@ -19070,12 +19265,13 @@
    "solution_steps": [
     "The altitude to the hypotenuse is the geometric mean of the two segments.",
     "√(54*96) = √5184 = 72."
-   ]
+   ],
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03H4-0019",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -19106,7 +19302,13 @@
    "validation_results": {
     "key_verified_by": "computed",
     "distractors": "auto-generated numeric slips; not item-specific",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "MATH-GEO-03:h4_special",
    "hints": [
@@ -19122,12 +19324,13 @@
     "A": "m-slip",
     "C": "m-factor",
     "D": "m-slip"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03H4-0020",
    "version": 1,
-   "status": "draft",
+   "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
@@ -19157,7 +19360,13 @@
    },
    "validation_results": {
     "key_verified_by": "computed",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "clone_group": "MATH-GEO-03:h4_complement",
    "hints": [
@@ -19173,7 +19382,8 @@
     "B": "m-formula",
     "C": "m-formula",
     "D": "m-formula"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   }
  ]
 }

@@ -1,0 +1,567 @@
+{
+ "exam": "gmat",
+ "tag": "AQ1",
+ "note": "Forty original GMAT Focus Quantitative problem-solving items: 20 on number properties, divisibility, primes and counting (GM-QR-01) and 20 on percents, ratios, rates and mixtures (GM-QR-02), mostly hard.",
+ "items": [
+  {
+   "kind": "mc",
+   "skill": "GM-QR-01",
+   "diff": 6,
+   "stem": "How many positive integers less than 1,000 are divisible by 6 or by 15 but are not divisible by 10?",
+   "key": "166",
+   "wrong": [
+    "199",
+    "133",
+    "149",
+    "183"
+   ],
+   "explanation": "There are 166 multiples of 6 and 66 multiples of 15 below 1,000, with 33 multiples of 30 counted twice, giving 199. A multiple of 6 or 15 is divisible by 10 exactly when it is a multiple of 30, so remove those 33 to get 166. Removing the overlap only once (199) or twice (133) are the usual slips."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-01",
+   "diff": 7,
+   "stem": "If n is the smallest positive integer for which 360n is the cube of an integer, how many positive divisors does n have?",
+   "key": "6",
+   "wrong": [
+    "4",
+    "8",
+    "9",
+    "12"
+   ],
+   "explanation": "360 = 2^3 x 3^2 x 5, so each exponent must be raised to a multiple of 3: n = 3 x 5^2 = 75. 75 = 3^1 x 5^2 has (1+1)(2+1) = 6 divisors. Choosing 8 or 12 usually comes from building n incorrectly, such as including an extra factor of 2."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-01",
+   "diff": 6,
+   "stem": "What is the greatest integer k such that 12^k is a factor of 40! (the product of the integers from 1 through 40)?",
+   "key": "18",
+   "wrong": [
+    "19",
+    "13",
+    "38",
+    "9"
+   ],
+   "explanation": "12^k = 2^(2k) x 3^k. 40! contains 2 to the power 20+10+5+2+1 = 38 and 3 to the power 13+4+1 = 18. The 2s allow k = 19, but the 3s allow only k = 18, so 3 is the limiting prime; picking 19 uses the wrong limiting factor."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-01",
+   "diff": 5,
+   "stem": "What is the remainder when 3^50 + 7^50 is divided by 5?",
+   "key": "3",
+   "wrong": [
+    "0",
+    "1",
+    "2",
+    "4"
+   ],
+   "explanation": "Powers of 3 modulo 5 cycle 3, 4, 2, 1 and powers of 7 (which is 2 modulo 5) cycle 2, 4, 3, 1. Since 50 leaves remainder 2 when divided by 4, each term is 4 modulo 5, and 4 + 4 = 8 leaves remainder 3. Answering 4 forgets to add the two terms."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-01",
+   "diff": 6,
+   "stem": "How many four-digit positive integers have digits that strictly increase from left to right and include the digit 5?",
+   "key": "56",
+   "wrong": [
+    "126",
+    "84",
+    "70",
+    "35"
+   ],
+   "explanation": "Strictly increasing digits cannot include 0 (it would have to lead), so each such number is a choice of 4 distinct digits from 1 to 9 written in increasing order. With 5 required, choose the other 3 from the remaining 8 digits: C(8,3) = 56. 126 counts all increasing numbers without the 5 condition."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-01",
+   "diff": 6,
+   "stem": "For how many integers n from 1 to 100, inclusive, is n^2 + n divisible by 6?",
+   "key": "66",
+   "wrong": [
+    "33",
+    "50",
+    "67",
+    "34"
+   ],
+   "explanation": "n^2 + n = n(n+1) is always even, so it is divisible by 6 exactly when it is divisible by 3, that is when n leaves remainder 0 or 2 on division by 3. There are 33 of each type from 1 to 100, giving 66. Counting only multiples of 3 gives 33."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-01",
+   "diff": 7,
+   "stem": "A project team of 4 people will be chosen from 5 engineers and 4 designers. The team must include at least one designer, and two of the engineers, Ravel and Sunter, refuse to serve together. How many different teams are possible?",
+   "key": "103",
+   "wrong": [
+    "121",
+    "105",
+    "100",
+    "85"
+   ],
+   "explanation": "Teams with at least one designer: C(9,4) - C(5,4) = 126 - 5 = 121. Of these, the teams containing both Ravel and Sunter add 2 more people from the other 7 with at least one designer: C(7,2) - C(3,2) = 18. So 121 - 18 = 103; subtracting all 21 teams with both engineers (to get 100) double-removes the all-engineer cases."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-01",
+   "diff": 6,
+   "stem": "Six people, including Abel, Bryn, and Cato, will sit in a row of six chairs. If Cato must sit in one of the two end chairs and Abel and Bryn may not sit next to each other, how many seating arrangements are possible?",
+   "key": "144",
+   "wrong": [
+    "240",
+    "96",
+    "192",
+    "120"
+   ],
+   "explanation": "With Cato at an end there are 2 x 5! = 240 arrangements. In those, Abel and Bryn are adjacent in 2 x (4! x 2) = 96 arrangements (treat the pair as one block among the other 5 chairs). So 240 - 96 = 144; 96 is the number of forbidden arrangements, not the allowed ones."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-01",
+   "diff": 6,
+   "stem": "The positive integer k is of the form 2^a x 3^b, where a and b are positive integers, and k has exactly 12 positive divisors. How many such integers k are less than 1,000?",
+   "key": "4",
+   "wrong": [
+    "2",
+    "3",
+    "5",
+    "6"
+   ],
+   "explanation": "The divisor count is (a+1)(b+1) = 12 with a, b >= 1, so (a, b) is (1,5), (5,1), (2,3) or (3,2), giving k = 486, 96, 108 and 72. All four are below 1,000. Answering 2 usually comes from treating (2,3) and (3,2), or (1,5) and (5,1), as the same case."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-01",
+   "diff": 6,
+   "stem": "Two positive integers have a greatest common divisor of 12 and a least common multiple of 360. What is the smallest possible value of their sum?",
+   "key": "132",
+   "wrong": [
+    "372",
+    "156",
+    "204",
+    "96"
+   ],
+   "explanation": "Write the numbers as 12x and 12y with x and y relatively prime and xy = 360/12 = 30. The coprime splits of 30 are 1x30, 2x15, 3x10 and 5x6, so the sums are 372, 204, 156 and 132. The smallest is 12(5+6) = 132; 372 is what results from simply adding 12 and 360."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-01",
+   "diff": 5,
+   "stem": "When the positive integer n is divided by 7 the remainder is 3, and when n is divided by 9 the remainder is 5. What is the remainder when n is divided by 63?",
+   "key": "59",
+   "wrong": [
+    "8",
+    "15",
+    "32",
+    "38"
+   ],
+   "explanation": "Numbers with remainder 5 on division by 9 are 5, 14, 23, 32, 41, 50, 59, ...; the first one that leaves remainder 3 on division by 7 is 59. Because 7 and 9 are relatively prime, every such n is 59 more than a multiple of 63. 8 is just 3 + 5, a common guess."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-01",
+   "diff": 6,
+   "stem": "How many integers from 1 to 500, inclusive, are divisible by none of 2, 3, and 5?",
+   "key": "134",
+   "wrong": [
+    "133",
+    "136",
+    "150",
+    "166"
+   ],
+   "explanation": "Inclusion-exclusion gives 250 + 166 + 100 - 83 - 50 - 33 + 16 = 366 integers divisible by at least one of 2, 3, 5, so 500 - 366 = 134 are divisible by none. Estimating 500 x (1/2)(2/3)(4/5) gives 133.3, and rounding that estimate leads to 133."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-01",
+   "diff": 6,
+   "stem": "How many positive divisors of 10,800 are perfect squares?",
+   "key": "12",
+   "wrong": [
+    "8",
+    "18",
+    "24",
+    "60"
+   ],
+   "explanation": "10,800 = 2^4 x 3^3 x 5^2. A square divisor needs even exponents: 0, 2 or 4 for 2; 0 or 2 for 3; 0 or 2 for 5. That gives 3 x 2 x 2 = 12. 60 is the total number of divisors, squares or not."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-01",
+   "diff": 5,
+   "stem": "What is the units digit of 17^23 + 23^17?",
+   "key": "6",
+   "wrong": [
+    "9",
+    "0",
+    "2",
+    "4"
+   ],
+   "explanation": "Units digits of powers of 7 cycle 7, 9, 3, 1, and 23 leaves remainder 3 when divided by 4, so 17^23 ends in 3. Powers of 3 cycle 3, 9, 7, 1, and 17 leaves remainder 1, so 23^17 ends in 3. The sum ends in 3 + 3 = 6; 9 comes from multiplying the units digits instead of adding."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-01",
+   "diff": 7,
+   "stem": "If n is an odd integer greater than 1 and n is not divisible by 3, what is the greatest of the following integers that must be a divisor of n^4 - 1?",
+   "key": "48",
+   "wrong": [
+    "16",
+    "24",
+    "96",
+    "240"
+   ],
+   "explanation": "n^4 - 1 = (n^2 - 1)(n^2 + 1). For odd n not divisible by 3, n^2 - 1 is divisible by 24, and n^2 + 1 is even, so the product is divisible by 48. It need not be divisible by 96 or 240: n = 5 gives 624 = 48 x 13. Stopping at 24 ignores the extra factor of 2 from n^2 + 1."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-01",
+   "diff": 7,
+   "stem": "The letters A, A, B, B, B, and C are arranged in a row. In how many distinguishable arrangements are no two of the B's next to each other?",
+   "key": "12",
+   "wrong": [
+    "60",
+    "24",
+    "4",
+    "18"
+   ],
+   "explanation": "First arrange A, A, C in 3!/2! = 3 ways; this creates 4 gaps (including the ends). The three identical B's must go in 3 different gaps: C(4,3) = 4 ways. So 3 x 4 = 12. 60 is the total number of arrangements with no restriction."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-01",
+   "diff": 6,
+   "stem": "For how many prime numbers p is p^2 + 2 also a prime number?",
+   "key": "1",
+   "wrong": [
+    "0",
+    "2",
+    "3",
+    "More than 3"
+   ],
+   "explanation": "If p is a prime other than 3, then p^2 leaves remainder 1 on division by 3, so p^2 + 2 is a multiple of 3 greater than 3 and is not prime. Only p = 3 works, giving 11. Checking only small cases such as p = 3 and stopping, or assuming the pattern continues, leads to the wrong counts."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-01",
+   "diff": 7,
+   "stem": "In the five-digit integer 7A4B2, A and B represent digits (not necessarily different). For how many pairs of digits (A, B) is 7A4B2 divisible by 36?",
+   "key": "6",
+   "wrong": [
+    "3",
+    "5",
+    "9",
+    "10"
+   ],
+   "explanation": "Divisibility by 4 requires the two-digit ending B2 to be a multiple of 4, so B is odd. Divisibility by 9 requires 13 + A + B to be a multiple of 9, so A + B = 5 or 14. With B odd this gives (4,1), (2,3), (0,5), (9,5), (7,7), (5,9): 6 pairs. Answering 3 misses the sum 14."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-01",
+   "diff": 4,
+   "stem": "How many multiples of 7 are between 100 and 300?",
+   "key": "28",
+   "wrong": [
+    "29",
+    "27",
+    "42",
+    "43"
+   ],
+   "explanation": "The smallest multiple of 7 above 100 is 105 = 7 x 15 and the largest below 300 is 294 = 7 x 42. So the count is 42 - 15 + 1 = 28. Forgetting the +1 gives 27, and 29 comes from starting at 7 x 14 = 98."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-01",
+   "diff": 4,
+   "stem": "What is the sum of the distinct prime factors of 2,002?",
+   "key": "33",
+   "wrong": [
+    "31",
+    "24",
+    "20",
+    "35"
+   ],
+   "explanation": "2,002 = 2 x 7 x 11 x 13, so the sum of the distinct prime factors is 2 + 7 + 11 + 13 = 33. Starting from 1,001 = 7 x 11 x 13 and forgetting the factor 2 gives 31."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-02",
+   "diff": 6,
+   "stem": "The price of a lamp was increased by 25 percent. The new price was then reduced by x percent, and the final price was 10 percent less than the original price. What is the value of x?",
+   "key": "28",
+   "wrong": [
+    "35",
+    "15",
+    "25",
+    "30"
+   ],
+   "explanation": "Let the original price be 100. After the increase it is 125, and the final price is 90, so the reduction is 35 out of 125, which is 28 percent. Answering 35 uses the dollar drop as if it were a percent of 100 rather than of 125."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-02",
+   "diff": 6,
+   "stem": "A tank holds 30 liters of a solution that is 20 percent acid by volume. How many liters of the solution must be drained and replaced with an equal volume of pure acid so that the tank holds 30 liters of a solution that is 40 percent acid?",
+   "key": "7.5",
+   "wrong": [
+    "6",
+    "10",
+    "12",
+    "7"
+   ],
+   "explanation": "Draining r liters removes 0.2r liters of acid, and adding r liters of pure acid adds r, so the acid becomes 6 + 0.8r = 0.40 x 30 = 12, giving r = 7.5. Answering 6 forgets that the drained liquid already contained acid."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-02",
+   "diff": 6,
+   "stem": "Inlet pipe P alone can fill an empty tank in 6 hours, and inlet pipe Q alone can fill it in 9 hours. An outlet drain alone can empty a full tank in 12 hours. If both pipes and the drain are opened at the same time when the tank is empty, how many hours will it take to fill the tank?",
+   "key": "36/7",
+   "wrong": [
+    "18/5",
+    "36/13",
+    "4",
+    "5"
+   ],
+   "explanation": "The net rate is 1/6 + 1/9 - 1/12 = (6 + 4 - 3)/36 = 7/36 of the tank per hour, so filling takes 36/7 hours. Ignoring the drain gives 18/5 hours, and adding the drain's rate instead of subtracting it gives 36/13."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-02",
+   "diff": 7,
+   "stem": "Working together at their constant rates, Lena and Omar can complete a mural in 12 days. Lena worked alone on the mural for 5 days, and then Omar joined her; working together, they finished the mural in 9 more days. How many days would it take Lena, working alone, to complete the whole mural?",
+   "key": "20",
+   "wrong": [
+    "30",
+    "15",
+    "24",
+    "18"
+   ],
+   "explanation": "In the 9 joint days they complete 9/12 = 3/4 of the mural, so Lena's 5 solo days completed 1/4. Her rate is therefore 1/20 per day, and she needs 20 days alone. Answering 30 is Omar's time: his rate is 1/12 - 1/20 = 1/30."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-02",
+   "diff": 6,
+   "stem": "A driver covered the first 40 percent of the distance of a trip at an average speed of 48 miles per hour and the remaining distance at an average speed of 72 miles per hour. What was the driver's average speed, in miles per hour, for the entire trip?",
+   "key": "60",
+   "wrong": [
+    "62.4",
+    "64",
+    "58",
+    "66"
+   ],
+   "explanation": "For a 120-mile trip, the first 48 miles take 1 hour and the remaining 72 miles take 1 hour, so 120 miles take 2 hours: 60 mph. Weighting the speeds by distance (0.4 x 48 + 0.6 x 72 = 62.4) is the trap, because the speeds must be weighted by time."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-02",
+   "diff": 7,
+   "stem": "In a hiking club, the ratio of junior members to senior members was 3 to 5. After 6 junior members joined and 2 senior members left, the ratio of junior to senior members became 2 to 3. How many members did the club have before these changes?",
+   "key": "176",
+   "wrong": [
+    "88",
+    "160",
+    "180",
+    "96"
+   ],
+   "explanation": "Let the original numbers be 3k and 5k. Then (3k + 6)/(5k - 2) = 2/3 gives 9k + 18 = 10k - 4, so k = 22 and the club had 8k = 176 members. 180 is the membership after the changes (72 juniors and 108 seniors)."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-02",
+   "diff": 5,
+   "stem": "A shop prices a jacket 40 percent above its cost and then sells it at a 15 percent discount off that price. The shop's profit on the sale is what percent of the jacket's cost?",
+   "key": "19",
+   "wrong": [
+    "25",
+    "21",
+    "15",
+    "34"
+   ],
+   "explanation": "With cost 100, the marked price is 140 and the sale price is 0.85 x 140 = 119, so the profit is 19 percent of cost. Subtracting the percents (40 - 15 = 25) ignores that the discount applies to the larger marked price."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-02",
+   "diff": 5,
+   "stem": "Account M pays 10 percent annual interest compounded semiannually, and account N pays 10 percent annual interest compounded annually. If $8,000 is deposited in each account, how many more dollars will account M hold than account N at the end of one year?",
+   "key": "20",
+   "wrong": [
+    "40",
+    "0",
+    "400",
+    "80"
+   ],
+   "explanation": "Account M grows to 8,000 x 1.05^2 = 8,820 dollars, and account N to 8,000 x 1.10 = 8,800 dollars. The difference is 20 dollars, the interest earned on the first half-year's interest of 400 dollars. Answering 0 treats the two compounding schedules as equivalent."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-02",
+   "diff": 7,
+   "stem": "Alloy X is copper and zinc in the ratio 3 to 2 by weight, and alloy Y is copper and zinc in the ratio 1 to 3 by weight. In what ratio, by weight, must alloys X and Y be combined to produce an alloy with equal weights of copper and zinc?",
+   "key": "5 to 2",
+   "wrong": [
+    "2 to 5",
+    "3 to 1",
+    "5 to 3",
+    "2 to 1"
+   ],
+   "explanation": "Copper makes up 3/5 of X and 1/4 of Y, and the target is 1/2. The weights of X and Y must be in the inverse ratio of their distances from the target: (1/2 - 1/4) : (3/5 - 1/2) = 1/4 : 1/10 = 5 : 2. Reversing the ratio (2 to 5) is the main trap."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-02",
+   "diff": 6,
+   "stem": "In a survey of commuters, 60 percent own a bicycle, and 25 percent of the bicycle owners also own a scooter. Of the commuters who do not own a bicycle, 12.5 percent own a scooter. What percent of the scooter owners own a bicycle?",
+   "key": "75",
+   "wrong": [
+    "25",
+    "60",
+    "15",
+    "80"
+   ],
+   "explanation": "Out of 100 commuters, 0.25 x 60 = 15 own both and 0.125 x 40 = 5 own a scooter but no bicycle. So 15 of the 20 scooter owners, 75 percent, own a bicycle. Answering 25 reverses the conditional (scooter owners among bicycle owners)."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-02",
+   "diff": 5,
+   "stem": "Car A left a depot at 9:00 a.m. traveling at a constant 50 miles per hour. Car B left the same depot at 10:30 a.m., traveling the same route at a constant 65 miles per hour. At what time did Car B catch up with Car A?",
+   "key": "3:30 p.m.",
+   "wrong": [
+    "2:00 p.m.",
+    "4:00 p.m.",
+    "3:00 p.m.",
+    "5:00 p.m."
+   ],
+   "explanation": "When Car B starts, Car A is 1.5 x 50 = 75 miles ahead, and B closes the gap at 65 - 50 = 15 mph, taking 75/15 = 5 hours. So B catches A at 10:30 a.m. + 5 hours = 3:30 p.m. Adding the 5 hours to 9:00 a.m. instead gives 2:00 p.m."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-02",
+   "diff": 5,
+   "stem": "A bakery raised the price of its bread by p percent. As a result, the number of loaves sold fell by 20 percent, but the bakery's revenue from bread rose by 4 percent. What is the value of p?",
+   "key": "30",
+   "wrong": [
+    "24",
+    "25",
+    "16",
+    "20"
+   ],
+   "explanation": "Revenue is price times quantity, so (1 + p/100)(0.80) = 1.04, giving 1 + p/100 = 1.30 and p = 30. Adding the percent changes (20 + 4 = 24) treats a product of factors as a sum."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-02",
+   "diff": 6,
+   "stem": "Three partners invested in a shop: Ada invested $4,000 for 12 months, Bo invested $6,000 for 8 months, and Cal invested $10,000 for 6 months. They agreed to divide the first-year profit of $13,000 in proportion to each partner's amount invested multiplied by the number of months invested. What was Cal's share of the profit, in dollars?",
+   "key": "5,000",
+   "wrong": [
+    "6,500",
+    "4,000",
+    "6,000",
+    "4,500"
+   ],
+   "explanation": "The capital-months are 48,000, 48,000 and 60,000, a ratio of 4 : 4 : 5, so Cal receives 5/13 of 13,000 = 5,000 dollars. Splitting by capital alone (10,000/20,000 of the profit) gives 6,500, which ignores time."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-02",
+   "diff": 6,
+   "stem": "A 60-kilogram batch of fresh herbs is 95 percent water by weight. After drying, the batch is 90 percent water by weight. What is the weight of the dried batch, in kilograms?",
+   "key": "30",
+   "wrong": [
+    "57",
+    "54",
+    "6",
+    "33"
+   ],
+   "explanation": "The non-water part is 5 percent of 60 = 3 kg and does not change. After drying it is 10 percent of the batch, so the batch weighs 3/0.10 = 30 kg. Answering 57 assumes 5 percent of the total weight was removed."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-02",
+   "diff": 4,
+   "stem": "Six identical machines, working together at the same constant rate, produce 270 widgets in 3 hours. At this rate, how many hours would it take 10 such machines to produce 600 widgets?",
+   "key": "4",
+   "wrong": [
+    "6",
+    "3",
+    "5",
+    "2"
+   ],
+   "explanation": "Each machine produces 270/(6 x 3) = 15 widgets per hour, so 10 machines produce 150 per hour and need 600/150 = 4 hours. 6 hours results from keeping the 6-machine rate of 90 per hour and only scaling the output."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-02",
+   "diff": 6,
+   "stem": "Mira earns 25 percent more than Theo, Theo earns 20 percent less than Uma, and Uma earns 50 percent more than Vic. Mira's earnings are what percent greater than Vic's?",
+   "key": "50",
+   "wrong": [
+    "55",
+    "45",
+    "60",
+    "35"
+   ],
+   "explanation": "Relative to Vic = 100, Uma earns 150, Theo earns 0.8 x 150 = 120, and Mira earns 1.25 x 120 = 150, so Mira earns 50 percent more than Vic. Adding the percents (25 - 20 + 50 = 55) is the trap, since a 25 percent increase and a 20 percent decrease cancel exactly."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-02",
+   "diff": 7,
+   "stem": "A boat moves at 15 miles per hour in still water. It travels 36 miles downstream and then 36 miles back upstream, and the round trip takes 5 hours. What is the speed of the current, in miles per hour?",
+   "key": "3",
+   "wrong": [
+    "2",
+    "4",
+    "5",
+    "1.5"
+   ],
+   "explanation": "The times give 36/(15 + c) + 36/(15 - c) = 5, so 36 x 30 = 5(225 - c^2), 1,080 = 1,125 - 5c^2, c^2 = 9 and c = 3. Check: the legs take 36/18 = 2 hours and 36/12 = 3 hours; assuming the current cancels out over a round trip (so the trip would take 4.8 hours at 15 mph) is the trap."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-02",
+   "diff": 6,
+   "stem": "The students in Section A averaged 72 points on a test, and the students in Section B averaged 84 points. The two sections combined averaged 79 points. If Section B has 10 more students than Section A, how many students are in the two sections combined?",
+   "key": "60",
+   "wrong": [
+    "50",
+    "70",
+    "24",
+    "35"
+   ],
+   "explanation": "From 72a + 84b = 79(a + b), 7a = 5b, so A : B = 5 : 7. A difference of 10 students corresponds to 2 parts, so a part is 5 students, giving 25 and 35 and 60 in total. Treating each part as 10 students, instead of the 2-part difference, leads to wrong totals."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-02",
+   "diff": 6,
+   "stem": "During a sale, a store offers 'buy 3 items, get a 4th identical item free,' and it also takes 10 percent off the amount paid. For a customer who takes 4 identical items, the total paid is what percent less than the regular price of the 4 items?",
+   "key": "32.5",
+   "wrong": [
+    "35",
+    "25",
+    "27.5",
+    "30"
+   ],
+   "explanation": "The customer pays for 3 of 4 items, 75 percent of the regular total, and then 90 percent of that: 0.75 x 0.90 = 0.675. That is 32.5 percent less than the regular price. Adding the discounts (25 + 10 = 35) overstates the saving."
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-QR-02",
+   "diff": 7,
+   "stem": "A crew of 12 workers, each working at the same constant rate, can complete a job in 20 days. After the crew had worked for 5 days, 3 workers left. After another 5 days, 6 new workers who work at the same rate joined the remaining workers. In total, how many days did the job take, starting from the first day?",
+   "key": "19",
+   "wrong": [
+    "20",
+    "25",
+    "21",
+    "18"
+   ],
+   "explanation": "The job is 12 x 20 = 240 worker-days. The first 5 days use 60 and the next 5 days use 9 x 5 = 45, leaving 135 worker-days for 15 workers, or 9 days, so the total is 5 + 5 + 9 = 19 days. Answering 25 ignores the 6 new workers."
+  }
+ ]
+}

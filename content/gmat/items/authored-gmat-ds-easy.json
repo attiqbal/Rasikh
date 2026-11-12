@@ -1,0 +1,2007 @@
+{
+ "batch": "GMAT-A-AD1",
+ "status": "draft_ai_assisted",
+ "note": "50 original GMAT Focus Data Sufficiency items, mostly easy (40 at diff 2-3, 10 at diff 4), mixed topics, keys spread evenly A-E.",
+ "items": [
+  {
+   "question_id": "GM-DI-01-AD1001",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 3,
+   "answer_type": "data_sufficiency",
+   "stem": "What is the average (arithmetic mean) age of the 12 members of a choir?\n\n(1) The average age of the 5 youngest members is 20.\n(2) The average age of the other 7 members is 32.",
+   "correct_answer": "C",
+   "explanation": "Each statement gives the total for only part of the group. Together the total is 100 + 224 = 324, so the mean is 27.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1002",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 2,
+   "answer_type": "data_sufficiency",
+   "stem": "Priya took four tests. What is the average (arithmetic mean) of her four scores?\n\n(1) Her highest score was 95.\n(2) Her lowest score was 70.",
+   "correct_answer": "E",
+   "explanation": "Together the two middle scores are still unknown: 95, 90, 90, 70 and 95, 75, 75, 70 have different means.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 75,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1003",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 4,
+   "answer_type": "data_sufficiency",
+   "stem": "If n is a positive integer, what is the units digit of 3^n?\n\n(1) n is a multiple of 3.\n(2) n is a multiple of 4.",
+   "correct_answer": "B",
+   "explanation": "Units digits of 3^n cycle 3, 9, 7, 1. (2): n = 4k gives units digit 1. (1): n = 3 gives 7 and n = 6 gives 9.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1004",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 2,
+   "answer_type": "data_sufficiency",
+   "stem": "A machine produces bolts at a constant rate. How many bolts does it produce in 8 hours?\n\n(1) The machine produces 30 bolts in 2 hours.\n(2) The machine produces 75 bolts in 5 hours.",
+   "correct_answer": "D",
+   "explanation": "Each statement gives the rate of 15 bolts per hour, so 8 hours yields 120 bolts.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 75,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1005",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 2,
+   "answer_type": "data_sufficiency",
+   "stem": "In triangle ABC, what is the measure of angle C?\n\n(1) Angle A measures 50 degrees.\n(2) The sum of the measures of angles A and B is 115 degrees.",
+   "correct_answer": "B",
+   "explanation": "(2): C = 180 - 115 = 65 degrees. (1) leaves angle B unknown.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 75,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1006",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 4,
+   "answer_type": "data_sufficiency",
+   "stem": "If k is an integer with 10 < k < 20, what is the value of k?\n\n(1) k is a prime number.\n(2) When k is divided by 5, the remainder is 1.",
+   "correct_answer": "C",
+   "explanation": "(1) allows 11, 13, 17, 19. (2) allows 11 and 16. Only 11 satisfies both.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1007",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 3,
+   "answer_type": "data_sufficiency",
+   "stem": "If n is an integer, is n even?\n\n(1) n + 3 is odd.\n(2) n^2 + n is even.",
+   "correct_answer": "A",
+   "explanation": "(1): odd minus 3 is even, so n is even. (2): n^2 + n = n(n + 1) is a product of consecutive integers and is always even, so it says nothing about n.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1008",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 2,
+   "answer_type": "data_sufficiency",
+   "stem": "Of the 200 members of a hiking club, how many own a bicycle?\n\n(1) More than 40 percent of the members own a bicycle.\n(2) 35 percent of the members do not own a bicycle.",
+   "correct_answer": "B",
+   "explanation": "(2): 65 percent own one, and 0.65 x 200 = 130. (1) gives only a lower bound of 80.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 75,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1009",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 4,
+   "answer_type": "data_sufficiency",
+   "stem": "Is x an integer?\n\n(1) 2x is an integer.\n(2) 3x is an integer.",
+   "correct_answer": "C",
+   "explanation": "(1): x could be 1 or 1/2. (2): x could be 1 or 1/3. Together x = 3x - 2x is a difference of integers, so x is an integer.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1010",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 2,
+   "answer_type": "data_sufficiency",
+   "stem": "By what percent did the price of a bicycle increase from March to April?\n\n(1) The March price was more than $500.\n(2) The April price was $40 more than the March price.",
+   "correct_answer": "E",
+   "explanation": "Together, a $40 rise on $600 is about 6.7 percent but on $800 it is 5 percent; without the exact March price the percent is unknown.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 75,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1011",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 4,
+   "answer_type": "data_sufficiency",
+   "stem": "If n is a positive integer, what is the units digit of n?\n\n(1) The units digit of n^2 is 6.\n(2) n is even.",
+   "correct_answer": "E",
+   "explanation": "(1) allows units digit 4 or 6 (4^2 = 16, 6^2 = 36). Both are even, so (2) removes neither: n = 4 and n = 6 satisfy both.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1012",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 3,
+   "answer_type": "data_sufficiency",
+   "stem": "Is x > y?\n\n(1) x - z > 0\n(2) z - y > 0",
+   "correct_answer": "C",
+   "explanation": "(1) relates x only to z and (2) relates y only to z. Together x > z > y, so yes.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1013",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 2,
+   "answer_type": "data_sufficiency",
+   "stem": "What is the value of x?\n\n(1) x + y = 8\n(2) 2x + 2y = 16",
+   "correct_answer": "E",
+   "explanation": "(2) is (1) multiplied by 2, so together there is still one equation in two unknowns; x = 1 and x = 3 both fit.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 75,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1014",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 4,
+   "answer_type": "data_sufficiency",
+   "stem": "If n is a positive integer, what is the remainder when n is divided by 4?\n\n(1) When n is divided by 8, the remainder is 3.\n(2) n + 1 is divisible by 4.",
+   "correct_answer": "D",
+   "explanation": "(1): n = 8k + 3 = 4(2k) + 3, remainder 3. (2): n = 4m - 1 = 4(m - 1) + 3, remainder 3. Each alone works.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1015",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 3,
+   "answer_type": "data_sufficiency",
+   "stem": "Is a > b?\n\n(1) a > c\n(2) b > c",
+   "correct_answer": "E",
+   "explanation": "Together a and b are both greater than c, but nothing compares them: a = 5, b = 3, c = 1 gives yes and a = 3, b = 5, c = 1 gives no.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1016",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 2,
+   "answer_type": "data_sufficiency",
+   "stem": "Is x > 5?\n\n(1) x - 3 > 4\n(2) x^2 > 25",
+   "correct_answer": "A",
+   "explanation": "(1) gives x > 7, so the answer is yes. (2) allows x > 5 or x < -5, so the answer could be yes or no.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 75,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1017",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 3,
+   "answer_type": "data_sufficiency",
+   "stem": "A community theater sold adult tickets for $12 each and child tickets for $7 each for one show. How many child tickets were sold?\n\n(1) More than 50 tickets were sold for the show.\n(2) Ticket revenue was $570, and the number of adult tickets sold equaled the number of child tickets sold.",
+   "correct_answer": "B",
+   "explanation": "(2): 12c + 7c = 19c = 570, so c = 30. (1) gives only a lower bound on the total.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1018",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 2,
+   "answer_type": "data_sufficiency",
+   "stem": "What is the value of xy?\n\n(1) x + y = 10\n(2) x - y = 2",
+   "correct_answer": "C",
+   "explanation": "Each equation alone has infinitely many solutions with different products. Together, x = 6 and y = 4, so xy = 24.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 75,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1019",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 2,
+   "answer_type": "data_sufficiency",
+   "stem": "A firm has 300 employees. How many of them work remotely?\n\n(1) 30 percent of the employees work remotely.\n(2) 210 of the employees do not work remotely.",
+   "correct_answer": "D",
+   "explanation": "(1): 0.3 x 300 = 90. (2): 300 - 210 = 90. Each alone gives 90.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 75,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1020",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 3,
+   "answer_type": "data_sufficiency",
+   "stem": "Line k passes through the origin in the xy-plane. What is the slope of line k?\n\n(1) Line k passes through a point in Quadrant I.\n(2) Line k passes through the point (4, 10).",
+   "correct_answer": "B",
+   "explanation": "(2): slope = 10/4 = 2.5. (1) says only that the slope is positive.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1021",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 2,
+   "answer_type": "data_sufficiency",
+   "stem": "What is the value of x?\n\n(1) 3x - 7 = 11\n(2) x^2 = 36",
+   "correct_answer": "A",
+   "explanation": "(1) gives 3x = 18, so x = 6. (2) allows x = 6 or x = -6, so it is not sufficient; the trap is forgetting the negative root.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 75,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1022",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 2,
+   "answer_type": "data_sufficiency",
+   "stem": "What is the value of 2a + b?\n\n(1) 4a + 2b = 18\n(2) 6a + 3b = 27",
+   "correct_answer": "D",
+   "explanation": "(1): dividing by 2 gives 2a + b = 9. (2): dividing by 3 gives 2a + b = 9. Each is sufficient even though a and b are unknown.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 75,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1023",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 3,
+   "answer_type": "data_sufficiency",
+   "stem": "What is the area of rectangle R?\n\n(1) One side of R has length 8 and a diagonal of R has length 10.\n(2) The perimeter of R is 28.",
+   "correct_answer": "A",
+   "explanation": "(1): the other side is sqrt(100 - 64) = 6, so the area is 48. (2) gives only length + width = 14; 7 by 7 and 8 by 6 have different areas.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1024",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 2,
+   "answer_type": "data_sufficiency",
+   "stem": "If n is an integer, is n divisible by 8?\n\n(1) n is divisible by 2.\n(2) n is divisible by 4.",
+   "correct_answer": "E",
+   "explanation": "Together n is a multiple of 4, but 4 is not divisible by 8 while 8 is, so the answer can be no or yes.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 75,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1025",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 3,
+   "answer_type": "data_sufficiency",
+   "stem": "What is the area of rectangle W?\n\n(1) The perimeter of W is 20.\n(2) The length of W is greater than its width.",
+   "correct_answer": "E",
+   "explanation": "Together, length + width = 10 with length > width still allows 6 by 4 (area 24) or 7 by 3 (area 21).",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1026",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 4,
+   "answer_type": "data_sufficiency",
+   "stem": "A right triangle has legs of lengths a and b and a hypotenuse of length 13. What is the area of the triangle?\n\n(1) a = 5\n(2) a + b = 17",
+   "correct_answer": "D",
+   "explanation": "(1): b = sqrt(169 - 25) = 12, area 30. (2): (a + b)^2 = a^2 + b^2 + 2ab, so 289 = 169 + 2ab, ab = 60 and the area is 30 without finding a and b.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1027",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 3,
+   "answer_type": "data_sufficiency",
+   "stem": "Ana is 4 years older than Ben. How old is Ben now?\n\n(1) In 3 years, the sum of their ages will be 30.\n(2) Two years ago, Ana's age was 1.5 times Ben's age.",
+   "correct_answer": "D",
+   "explanation": "(1): (b + 7) + (b + 3) = 30 gives b = 10. (2): b + 2 = 1.5(b - 2) gives b = 10. Each alone is sufficient.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1028",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 3,
+   "answer_type": "data_sufficiency",
+   "stem": "Pipe X fills a tank at a constant rate. How many hours does it take pipe X alone to fill the empty tank?\n\n(1) In 3 hours, pipe X fills more than half of the tank.\n(2) In 2 hours, pipe X fills 40 percent of the tank.",
+   "correct_answer": "B",
+   "explanation": "(2): 40 percent per 2 hours is 20 percent per hour, so 5 hours. (1) says only that the time is under 6 hours.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1029",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 4,
+   "answer_type": "data_sufficiency",
+   "stem": "If x is not 0, is x^3 > x?\n\n(1) x > 1\n(2) x^2 > 1",
+   "correct_answer": "A",
+   "explanation": "(1): for x > 1, x^3 = x * x^2 > x, so yes. (2) also allows x < -1, where x^3 is more negative than x (e.g. x = -2: -8 < -2), so the answer could be no.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1030",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 2,
+   "answer_type": "data_sufficiency",
+   "stem": "What is the perimeter of rectangle T?\n\n(1) The area of T is 24.\n(2) The length of T is 6.",
+   "correct_answer": "C",
+   "explanation": "(1) allows 4 by 6 or 3 by 8, with different perimeters; (2) gives no width. Together the width is 4 and the perimeter is 20.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 75,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1031",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 3,
+   "answer_type": "data_sufficiency",
+   "stem": "Is y negative?\n\n(1) 3y + 4 < 1\n(2) y^3 < 0",
+   "correct_answer": "D",
+   "explanation": "(1): 3y < -3, so y < -1, which is negative. (2): a cube is negative exactly when the number is negative.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1032",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 3,
+   "answer_type": "data_sufficiency",
+   "stem": "A chess club has only junior and senior members. How many senior members does it have?\n\n(1) 40 percent of the members are seniors.\n(2) The club has 18 junior members.",
+   "correct_answer": "C",
+   "explanation": "(1) gives a ratio only; (2) gives no information about seniors. Together juniors are 60 percent, so the club has 30 members and 12 seniors.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1033",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 3,
+   "answer_type": "data_sufficiency",
+   "stem": "A stall sells shirts for $15 each and hats for $8 each. On Saturday, how many hats did the stall sell?\n\n(1) On Saturday the stall sold 20 items in total, for total revenue of $244.\n(2) On Saturday the stall sold more shirts than hats.",
+   "correct_answer": "A",
+   "explanation": "(1): s + h = 20 and 15s + 8h = 244 give 300 - 7h = 244, so h = 8. (2) gives only an inequality with no totals, so many counts are possible.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1034",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 3,
+   "answer_type": "data_sufficiency",
+   "stem": "If m is a positive integer, is m odd?\n\n(1) m is a prime number.\n(2) m + 1 is divisible by 4.",
+   "correct_answer": "B",
+   "explanation": "(2): m + 1 is even, so m is odd. (1): m = 2 is prime and even, while m = 3 is prime and odd; forgetting 2 is the trap.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1035",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 2,
+   "answer_type": "data_sufficiency",
+   "stem": "A jar contains only red and blue marbles. How many red marbles are in the jar?\n\n(1) The ratio of red to blue marbles is 3 to 2.\n(2) There are more than 10 marbles in the jar.",
+   "correct_answer": "E",
+   "explanation": "Together, the total is a multiple of 5 greater than 10, such as 15 (9 red) or 20 (12 red), so the count is not fixed.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 75,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1036",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 4,
+   "answer_type": "data_sufficiency",
+   "stem": "If n is a positive integer, what is the remainder when n is divided by 6?\n\n(1) When n is divided by 12, the remainder is 5.\n(2) When n is divided by 3, the remainder is 2.",
+   "correct_answer": "A",
+   "explanation": "(1): n = 12k + 5 = 6(2k) + 5, so the remainder is 5. (2): n could be 2 (remainder 2) or 5 (remainder 5), so it is not sufficient.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1037",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 3,
+   "answer_type": "data_sufficiency",
+   "stem": "A train travels from Ardmoor to Bexley without stopping. How many hours does the trip take?\n\n(1) The train travels the first 100 kilometers at 80 kilometers per hour.\n(2) The distance from Ardmoor to Bexley is 300 kilometers.",
+   "correct_answer": "E",
+   "explanation": "Together, the first 100 km take 1.25 hours, but the speed over the remaining 200 km is never given, so the total time is unknown.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1038",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 3,
+   "answer_type": "data_sufficiency",
+   "stem": "Lena has only nickels and dimes, worth $1.00 in total. How many dimes does she have?\n\n(1) Lena has 14 coins.\n(2) Lena has more nickels than dimes.",
+   "correct_answer": "A",
+   "explanation": "(1): n + d = 14 and 5n + 10d = 100 give 70 + 5d = 100, so d = 6. (2): n = 20 - 2d > d allows d = 0 through 6, so it is not sufficient.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1039",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 3,
+   "answer_type": "data_sufficiency",
+   "stem": "If n is an integer, is n even?\n\n(1) n^2 is even.\n(2) n + 1 is odd.",
+   "correct_answer": "D",
+   "explanation": "(1): the square of an odd integer is odd, so n must be even. (2): n = (n + 1) - 1 is odd minus 1, which is even.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1040",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 2,
+   "answer_type": "data_sufficiency",
+   "stem": "If n is an integer, is n divisible by 15?\n\n(1) n is divisible by 3.\n(2) n is divisible by 5.",
+   "correct_answer": "C",
+   "explanation": "(1) alone: 3 no, 15 yes. (2) alone: 5 no, 15 yes. Together, since 3 and 5 share no factor, n is divisible by 15.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 75,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1041",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 2,
+   "answer_type": "data_sufficiency",
+   "stem": "If p is a positive integer, what is the value of p?\n\n(1) p is a factor of 20.\n(2) 5p - 2 = 3p + 8",
+   "correct_answer": "B",
+   "explanation": "(2): 2p = 10, so p = 5. (1) allows 1, 2, 4, 5, 10 or 20.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 75,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1042",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 2,
+   "answer_type": "data_sufficiency",
+   "stem": "A lamp was sold at a discount from its original price. What was the sale price of the lamp?\n\n(1) The original price of the lamp was $60.\n(2) The discount was 15 percent of the original price.",
+   "correct_answer": "C",
+   "explanation": "Neither the price alone nor the discount rate alone fixes the sale price. Together: 60 x 0.85 = $51.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 75,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1043",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 3,
+   "answer_type": "data_sufficiency",
+   "stem": "What is the average (arithmetic mean) of a, b and c?\n\n(1) a + b + c = 24\n(2) The average of a and b is 7, and c = 10.",
+   "correct_answer": "D",
+   "explanation": "(1): mean = 24/3 = 8. (2): a + b = 14, so the sum is 24 and the mean is 8.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1044",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 4,
+   "answer_type": "data_sufficiency",
+   "stem": "Is xy > 0?\n\n(1) x + y > 0\n(2) x - y > 0",
+   "correct_answer": "E",
+   "explanation": "Together x > |y|, so x is positive but y can have either sign: x = 3, y = 1 gives yes and x = 3, y = -1 gives no.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1045",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 3,
+   "answer_type": "data_sufficiency",
+   "stem": "What is the value of x?\n\n(1) x^2 - 5x + 6 = 0\n(2) x^2 = 4",
+   "correct_answer": "C",
+   "explanation": "(1) gives x = 2 or 3; (2) gives x = 2 or -2. The only value satisfying both is x = 2.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1046",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 2,
+   "answer_type": "data_sufficiency",
+   "stem": "The price of a jacket was reduced by p percent. What is the value of p?\n\n(1) The jacket's original price was $80 and its reduced price was $60.\n(2) The price reduction was $20.",
+   "correct_answer": "A",
+   "explanation": "(1): the reduction is 20/80 = 25 percent. (2) gives the dollar amount of the cut but not the original price, so the percent is unknown.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 75,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1047",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 3,
+   "answer_type": "data_sufficiency",
+   "stem": "What is the area of circle O?\n\n(1) The circumference of circle O is 10 pi.\n(2) The numerical value of the area of circle O is 2.5 times the numerical value of its circumference.",
+   "correct_answer": "D",
+   "explanation": "(1): 2 pi r = 10 pi gives r = 5, area 25 pi. (2): pi r^2 = 2.5(2 pi r) gives r = 5 (r > 0), so area 25 pi as well.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 90,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1048",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 2,
+   "answer_type": "data_sufficiency",
+   "stem": "What is the average (arithmetic mean) of x, y and z?\n\n(1) x + y = 14\n(2) x + y + z = 27",
+   "correct_answer": "B",
+   "explanation": "(2): the mean is 27/3 = 9. (1) leaves z unknown.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 75,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1049",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 2,
+   "answer_type": "data_sufficiency",
+   "stem": "Tomas drove from Pellridge to Quarry Falls. What was his average speed for the whole trip?\n\n(1) Tomas covered the 150-mile trip in exactly 3 hours.\n(2) Tomas drove the first half of the distance at 40 miles per hour.",
+   "correct_answer": "A",
+   "explanation": "(1): average speed = 150/3 = 50 mph. (2) says nothing about the second half or the total distance, so the overall average cannot be found.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 75,
+   "reviewer": "Atif (delegated, AI-verified)"
+  },
+  {
+   "question_id": "GM-DI-01-AD1050",
+   "version": 1,
+   "status": "approved",
+   "section": "data_insights",
+   "domain": "Data Sufficiency",
+   "skill_id": "GM-DI-01",
+   "difficulty_initial": 4,
+   "answer_type": "data_sufficiency",
+   "stem": "Is |x| > |y|?\n\n(1) x + y > 0\n(2) x^2 - y^2 > 0",
+   "correct_answer": "B",
+   "explanation": "(2): x^2 > y^2 is equivalent to |x| > |y|, so yes. (1): x = 5, y = -1 gives yes but x = 1, y = 5 gives no.",
+   "provenance": "original_ai_assisted",
+   "copyright_declaration": "Original text written for Examutor. Not copied or closely paraphrased from any GMAC GMAT material or prep book.",
+   "author": "Claude (AI-assisted draft)",
+   "tier": "exam_grade",
+   "created_at": "2026-11-09",
+   "updated_at": "2026-11-09",
+   "validation_results": {
+    "key_verified_by": "author key; needs an independent blind solve and subject review",
+    "difficulty_basis": "author",
+    "check": "author key (authored/gmat-ds-easy.json); blind solve decides approval",
+    "approval": {
+     "approval_id": "approved-2026-11-12-authored",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
+   },
+   "options": [
+    "A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.",
+    "B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.",
+    "C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+    "D) EACH statement ALONE is sufficient.",
+    "E) Statements (1) and (2) TOGETHER are NOT sufficient."
+   ],
+   "calculator_allowed": true,
+   "estimated_time_seconds": 105,
+   "reviewer": "Atif (delegated, AI-verified)"
+  }
+ ]
+}

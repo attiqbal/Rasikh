@@ -101,6 +101,9 @@ def report(exam: str) -> dict:
 def main(argv: list[str]) -> int:
     exams = [e["id"] for e in json.loads((ROOT / "content/exams.json").read_text())["exams"]
              if (ROOT / "content" / e["content_dir"] / "items").is_dir()]
+    # CFA uses linear item-set forms (no "sections" blueprint); covered by cfa/bank_readiness.py.
+    exams = [e for e in exams
+             if "sections" in json.loads((ROOT / "content" / e / "blueprint/test_structure.json").read_text())]
     reports = [report(e) for e in exams]
     if "--json" in argv:
         print(json.dumps(reports, indent=1))  # noqa: T201

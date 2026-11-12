@@ -1,0 +1,407 @@
+{
+ "exam": "gmat",
+ "tag": "AD2",
+ "note": "Forty original GMAT Focus Data Sufficiency items (30 hard, 10 medium) built on hidden integer/sign constraints, yes/no vs value traps and combined-statement reasoning, each key verified by brute-force enumeration.",
+ "items": [
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 6,
+   "stem": "If n is an integer, is n divisible by 12?",
+   "s1": "n^2 is divisible by 36.",
+   "s2": "n^3 is divisible by 16.",
+   "key": "C",
+   "explanation": "(1) means n is divisible by 6 (n = 6 gives no, n = 12 gives yes). (2) means n is divisible by 4, since n^3 needs at least four factors of 2 and so n needs at least two (n = 4 no, n = 12 yes). Together n is divisible by lcm(6, 4) = 12. The trap is reading (1) as 'n divisible by 36' or (2) as 'n divisible by 16'."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 5,
+   "stem": "If x is a positive integer, what is the remainder when x is divided by 6?",
+   "s1": "When x is divided by 3, the remainder is 2.",
+   "s2": "When x is divided by 4, the remainder is 0.",
+   "key": "C",
+   "explanation": "(1) allows remainders 2 or 5 on division by 6 (x = 2, 5). (2) allows 0, 2 or 4 (x = 12, 8, 4). Together x leaves remainder 8 on division by 12, so x = 12k + 8 and the remainder on division by 6 is always 2."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 6,
+   "stem": "At a stationery stall, pens cost $4 each and notebooks cost $9 each. Kira bought at least one pen and at least one notebook and nothing else. How many notebooks did Kira buy?",
+   "s1": "Kira spent exactly $47.",
+   "s2": "Kira bought 8 items in total.",
+   "key": "A",
+   "explanation": "(1): 4p + 9n = 47 forces n to be odd, and n = 1 or 5 leave 38 or 2, which are not multiples of 4; only n = 3 (p = 5) works, so (1) is sufficient. (2) allows any split of 8 items. Many test-takers pick C, missing that the integer constraint in (1) already pins down the answer."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 5,
+   "stem": "If x and y are nonzero numbers, is xy < 0?",
+   "s1": "x^2 * y^3 < 0",
+   "s2": "x^3 * y < 0",
+   "key": "B",
+   "explanation": "(1): x^2 is positive, so it only says y < 0; x can have either sign. (2): x^3 has the same sign as x, so x^3 * y has the same sign as xy, which is negative. The trap is treating the even power in (1) as informative about x."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 6,
+   "stem": "If k is an integer, is k odd?",
+   "s1": "k(k + 3) is even.",
+   "s2": "k^2 - k + 7 is odd.",
+   "key": "E",
+   "explanation": "k and k + 3 have opposite parity, so k(k + 3) is always even; k^2 - k = k(k - 1) is always even, so k^2 - k + 7 is always odd. Neither statement, nor both, says anything about k (k = 1 and k = 2 satisfy both)."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 6,
+   "stem": "Is x > 1?",
+   "s1": "x^3 > x",
+   "s2": "x^2 > x",
+   "key": "E",
+   "explanation": "(1) holds for x > 1 and for -1 < x < 0. (2) holds for x > 1 and for x < 0. Together x > 1 or -1 < x < 0, so x = 2 (yes) and x = -1/2 (no) both remain. Testing only positive values wrongly suggests C or D."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 6,
+   "stem": "If x is a positive integer, what is the value of x?",
+   "s1": "x^2 - 5x - 14 = 0",
+   "s2": "(x - 7)(2x - 1)(x + 3) = 0",
+   "key": "D",
+   "explanation": "(1) gives x = 7 or x = -2, and only 7 is positive. (2) gives x = 7, 1/2 or -3, and only 7 is a positive integer. Each statement alone gives x = 7; ignoring the stem's condition leads to E or C."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 7,
+   "stem": "If x and y are positive integers, is x + y divisible by 3?",
+   "s1": "x - y is divisible by 3.",
+   "s2": "x^2 + y^2 is divisible by 3.",
+   "key": "B",
+   "explanation": "Squares leave remainder 0 or 1 on division by 3, so x^2 + y^2 is a multiple of 3 only if both squares leave 0, meaning x and y are both multiples of 3; then x + y is a multiple of 3. (1) only says x and y leave the same remainder: x = 3, y = 6 gives yes, but x = 1, y = 4 gives no."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 5,
+   "stem": "If n is an integer, is n^2 - 1 divisible by 8?",
+   "s1": "n is odd.",
+   "s2": "n is a prime number.",
+   "key": "A",
+   "explanation": "For odd n, n^2 - 1 = (n - 1)(n + 1) is a product of consecutive even integers, one of them a multiple of 4, so it is divisible by 8. (2) allows n = 2, giving 3, and n = 3, giving 8; the even prime is the trap."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 6,
+   "stem": "If n is a positive integer, what is the remainder when n is divided by 4?",
+   "s1": "When n^2 is divided by 4, the remainder is 1.",
+   "s2": "When 2n is divided by 8, the remainder is 2.",
+   "key": "B",
+   "explanation": "(1) only says n is odd, so the remainder is 1 or 3 (n = 1 or 3). (2): 2n = 8k + 2 means n = 4k + 1, so the remainder is 1. The trap is assuming (2) is as weak as (1)."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 5,
+   "stem": "A jar contains only red and blue marbles, at least one of each. What fraction of the marbles in the jar are red?",
+   "s1": "If 6 red marbles were added to the jar, it would contain equal numbers of red and blue marbles.",
+   "s2": "The jar contains three times as many blue marbles as red marbles.",
+   "key": "B",
+   "explanation": "(2) gives red : blue = 1 : 3, so red is 1/4 of the marbles whatever the total. (1) says blue = red + 6, which allows 1 red and 7 blue (1/8) or 2 red and 8 blue (1/5). The trap is thinking a fraction needs actual counts."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 6,
+   "stem": "If x and y are integers, is x > y?",
+   "s1": "x - y > -1",
+   "s2": "x is not equal to y.",
+   "key": "C",
+   "explanation": "Because x - y is an integer, (1) means x - y is 0 or more, so x could equal y (no) or exceed it (yes). (2) alone allows either order. Together x - y is at least 1, so x > y. Treating x and y as any real numbers would lead to E."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 5,
+   "stem": "What is the value of xy?",
+   "s1": "(x + y)^2 = x^2 + y^2 + 24",
+   "s2": "x^2 + y^2 = 25",
+   "key": "A",
+   "explanation": "Expanding (1) gives x^2 + 2xy + y^2 = x^2 + y^2 + 24, so 2xy = 24 and xy = 12. (2) allows x = 3, y = 4 (xy = 12) or x = 5, y = 0 (xy = 0). The trap is assuming one equation in two unknowns cannot fix a product."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 7,
+   "stem": "If n is a positive integer, what is the units digit of 7^n?",
+   "s1": "When n is divided by 8, the remainder is 2.",
+   "s2": "When n^2 is divided by 16, the remainder is 4.",
+   "key": "D",
+   "explanation": "Units digits of powers of 7 repeat 7, 9, 3, 1 with period 4, so only n mod 4 matters. (1) gives n = 8k + 2, so n leaves 2 mod 4: units digit 9. (2): n^2 is even, so n = 2m and 4m^2 leaves 4 mod 16, meaning m^2 leaves 1 mod 4, so m is odd and n leaves 2 mod 4: units digit 9."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 6,
+   "stem": "If p is an integer greater than 1, is p a prime number?",
+   "s1": "p^2 - 1 is divisible by 24.",
+   "s2": "p^2 has exactly three positive divisors.",
+   "key": "B",
+   "explanation": "(1) holds for every prime above 3, but also for p = 25 (624 = 24 x 26), which is not prime. (2): a square with exactly three divisors must be the square of a prime (its divisors are 1, p, p^2), so p is prime."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 6,
+   "stem": "Is |x| < 1?",
+   "s1": "x^2 < x",
+   "s2": "x^4 < x^2",
+   "key": "D",
+   "explanation": "(1): x^2 < x means x(x - 1) < 0, so 0 < x < 1: yes. (2): x^4 < x^2 means x^2(x^2 - 1) < 0, so x is nonzero and x^2 < 1: yes. Each is sufficient; a common slip is to say (2) allows x > 1."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 5,
+   "stem": "If x and y are integers, is x + y even?",
+   "s1": "x^2 - y^2 is even.",
+   "s2": "3x + 5y is even.",
+   "key": "D",
+   "explanation": "x^2 - y^2 = (x - y)(x + y), and x - y and x + y have the same parity, so the product is even exactly when x + y is even. 3x + 5y differs from x + y by 2x + 4y, which is even, so they share parity. Each statement alone answers yes."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 6,
+   "stem": "If t is a two-digit positive integer, what is the value of t?",
+   "s1": "t is equal to 4 times the sum of its digits.",
+   "s2": "The units digit of t is more than 1 greater than its tens digit.",
+   "key": "E",
+   "explanation": "With digits a and b, (1) gives 10a + b = 4a + 4b, so b = 2a: t = 12, 24, 36 or 48. (2) adds b - a > 1, i.e. a > 1, leaving 24, 36 and 48. Even together, t is not determined."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 6,
+   "stem": "Set S consists of the four integers 6, 10, 14 and x. Is the median of S greater than the mean of S?",
+   "s1": "x is a multiple of 4, and 10 < x < 20.",
+   "s2": "x > 10",
+   "key": "A",
+   "explanation": "(1) gives x = 12 (median 11, mean 10.5) or x = 16 (median 12, mean 11.5): yes both times. (2) fails at x = 18, where median and mean are both 12, and at larger x the mean overtakes the median. The trap is assuming that pushing x up always raises the median above the mean."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 6,
+   "stem": "Each of the 60 members of a hobby club plays chess, go, both, or neither. How many members play both games?",
+   "s1": "Exactly 40 members play exactly one of the two games, and the number who play neither game equals the number who play both.",
+   "s2": "35 members play chess and 25 members play go.",
+   "key": "A",
+   "explanation": "(1): if b play both, then 40 + b + b = 60, so b = 10. (2): chess + go = 60 counts the both-group twice, and without more information b can be anything from 0 to 25 (e.g. 0 with nobody in neither, or 10 with 10 in neither). Many test-takers reach for (2) or for C."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 6,
+   "stem": "If x is a positive integer, what is the value of x?",
+   "s1": "3 < 12/x < 5",
+   "s2": "2^x + x = 11",
+   "key": "D",
+   "explanation": "(1): 12/x between 3 and 5 means x is between 2.4 and 4, so x = 3. (2): 2^x + x increases with x, and x = 3 gives 8 + 3 = 11, so x = 3. Each alone is sufficient."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 7,
+   "stem": "If p and q are integers between 1 and 99, inclusive, the price of a lamp was increased by p percent and the new price was then decreased by q percent. Is the final price greater than the original price?",
+   "s1": "p > q",
+   "s2": "q = 20",
+   "key": "E",
+   "explanation": "The final price is (1 + p/100)(1 - q/100) times the original. (1): p = 20, q = 10 gives 1.08 (yes), but p = 50, q = 40 gives 0.90 (no). With q = 20, the price rises only if 1 + p/100 > 1.25, i.e. p > 25; together p = 21 (no) and p = 30 (yes) both fit. The trap is believing a larger increase than decrease always means a net gain."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 5,
+   "stem": "A warehouse holds only type A crates and type B crates. The average mass of the type A crates is 60 kilograms and the average mass of the type B crates is 75 kilograms. What is the average mass of all the crates in the warehouse?",
+   "s1": "There are 12 type A crates.",
+   "s2": "There are twice as many type B crates as type A crates.",
+   "key": "B",
+   "explanation": "The overall average depends only on the ratio of the counts. (2) gives a 1 : 2 ratio, so the average is (60 + 2 x 75)/3 = 70 kilograms. (1) gives a count of type A crates but no information on type B."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 6,
+   "stem": "If n is an integer, what is the value of n?",
+   "s1": "2 < the square root of n < 3",
+   "s2": "n^2 < 30 and n^3 > 100",
+   "key": "B",
+   "explanation": "(1) gives 4 < n < 9, so n could be 5, 6, 7 or 8. (2): n^2 < 30 limits n to -5 through 5, and n^3 > 100 requires n of at least 5, so n = 5."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 5,
+   "stem": "Is the average (arithmetic mean) of x, y and z greater than y?",
+   "s1": "x > y",
+   "s2": "x + z > 2y",
+   "key": "B",
+   "explanation": "The mean exceeds y exactly when x + y + z > 3y, i.e. x + z > 2y, which is (2). (1) says nothing about z: x = 2, y = 1, z = 1 gives yes, while x = 2, y = 1, z = -5 gives no."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 7,
+   "stem": "If a and b are positive integers, what is the greatest common divisor of a and b?",
+   "s1": "ab = 180",
+   "s2": "The least common multiple of a and b is 30.",
+   "key": "C",
+   "explanation": "For positive integers, gcd x lcm = ab. (1): a = 1, b = 180 gives gcd 1, while a = 6, b = 30 gives gcd 6. (2): a = 1, b = 30 gives gcd 1, while a = 6, b = 30 gives gcd 6. Together gcd = 180/30 = 6."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 7,
+   "stem": "The positive integers a, b and c satisfy a <= b <= c, and their average (arithmetic mean) is 10. What is the value of b?",
+   "s1": "c = 3a",
+   "s2": "c - a = 12",
+   "key": "C",
+   "explanation": "a + b + c = 30. (1): b = 30 - 4a with a <= b <= 3a, so a is 5 or 6, giving b = 10 or 6. (2): b = 18 - 2a with a <= b <= a + 12, so a is 2 to 6 and b varies. Together 3a - a = 12, so a = 6, c = 18 and b = 6."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 5,
+   "stem": "A choir has only tenors and altos. What is the ratio of the number of tenors to the number of altos?",
+   "s1": "If 4 more tenors joined the choir, there would be equal numbers of tenors and altos.",
+   "s2": "If 6 altos left the choir, the ratio of tenors to altos would be 3 : 2.",
+   "key": "C",
+   "explanation": "(1): a = t + 4, which allows 1 : 5, 2 : 6 and so on. (2): 2t = 3(a - 6), which also allows many ratios. Together 2t = 3(t - 2), so t = 6 and a = 10: ratio 3 : 5."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 6,
+   "stem": "In a board game, a player holds only 5-point tokens and 10-point tokens. Mira holds at least one token. How many 10-point tokens does Mira hold?",
+   "s1": "Mira's tokens are worth a total of 85 points.",
+   "s2": "Mira holds more 5-point tokens than 10-point tokens.",
+   "key": "E",
+   "explanation": "(1): a + 2b = 17 for a five-pointers and b ten-pointers, so b can be 0 to 8. (2) adds a > b, i.e. 17 - 2b > b, so b can still be 0 to 5. Even together the count is not fixed."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 7,
+   "stem": "If y is not equal to 0, is x > y?",
+   "s1": "x/y > 1",
+   "s2": "x^2 > y^2",
+   "key": "E",
+   "explanation": "(1) means x and y have the same sign and |x| > |y|. If both are positive, x > y; if both are negative (x = -4, y = -2), x < y. (2) only restates |x| > |y|, which (1) already implies, so even together both cases survive."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 6,
+   "stem": "A teacher divides the students in a class into groups. How many students are in the class?",
+   "s1": "When the students are put into groups of 4, there are 3 students left over, and there are fewer than 30 students in the class.",
+   "s2": "When the students are put into groups of 6, there are 5 students left over.",
+   "key": "E",
+   "explanation": "(1) allows 3, 7, 11, 15, 19, 23 and 27. (2) allows 5, 11, 17, 23, 29, ... Together the number leaves 11 on division by 12 and is below 30, so it is 11 or 23."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 7,
+   "stem": "If n is a positive integer, is n a multiple of 3?",
+   "s1": "n^2 + 2 is not divisible by 3.",
+   "s2": "(n + 1)(n + 2) is not divisible by 3.",
+   "key": "D",
+   "explanation": "Squares leave 0 or 1 on division by 3. (1): n^2 + 2 is not a multiple of 3 only if n^2 leaves 0, so n is a multiple of 3: yes. (2): one of any three consecutive integers n, n + 1, n + 2 is a multiple of 3; since neither n + 1 nor n + 2 is, n must be: yes."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 6,
+   "stem": "Is a > b?",
+   "s1": "a^2 > b^2",
+   "s2": "a + b > 0",
+   "key": "C",
+   "explanation": "(1) only says |a| > |b| (a = 3, b = 1 yes; a = -3, b = 1 no). (2) alone allows either order. Together a^2 - b^2 = (a - b)(a + b) > 0 with a + b > 0, so a - b > 0: yes."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 6,
+   "stem": "If k is an integer, is k divisible by 6?",
+   "s1": "k^2 - k is divisible by 6.",
+   "s2": "k is even.",
+   "key": "E",
+   "explanation": "k^2 - k = k(k - 1) is always even, so (1) says only that k or k - 1 is a multiple of 3. With (2), k = 6 gives yes but k = 4 (4 x 3 = 12) gives no. The trap is reading (1) as 'k is divisible by 6'."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 7,
+   "stem": "Lena drove from Arden to Belford at a constant speed. How many hours did the trip take?",
+   "s1": "Had she driven 10 kilometres per hour faster, the trip would have taken 30 minutes less.",
+   "s2": "Had she driven 10 kilometres per hour slower, the trip would have taken 40 minutes more.",
+   "key": "C",
+   "explanation": "With distance d and speed v, (1) gives 10d/(v(v + 10)) = 1/2 and (2) gives 10d/(v(v - 10)) = 2/3, each satisfied by many (v, d) pairs. Dividing, (v - 10)/(v + 10) = 3/4, so v = 70, then d = 280 and the trip took 4 hours."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 7,
+   "stem": "The length and width of rectangle R, in centimetres, are both integers. What is the area of R, in square centimetres?",
+   "s1": "The diagonal of R is 10 centimetres long.",
+   "s2": "The perimeter of R is 28 centimetres.",
+   "key": "A",
+   "explanation": "(1): length^2 + width^2 = 100 with positive integer sides has only the solution 6 and 8, so the area is 48. (2): length + width = 14 allows 6 x 8 = 48 or 7 x 7 = 49. Ignoring the integer condition leads to C."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 6,
+   "stem": "A triangle has sides of lengths 4, 9 and x, where x is an integer. What is the value of x?",
+   "s1": "x is a multiple of 5.",
+   "s2": "x is even.",
+   "key": "A",
+   "explanation": "By the triangle inequality 5 < x < 13, so x is 6 to 12. (1): the only multiple of 5 in that range is 10. (2) allows 6, 8, 10 and 12. Forgetting the triangle inequality makes (1) look like it allows 5 as well."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 5,
+   "stem": "What is the value of x?",
+   "s1": "4^x = 2^(x + 3)",
+   "s2": "9^x = 27^(x - 1)",
+   "key": "D",
+   "explanation": "(1): 2^(2x) = 2^(x + 3), so 2x = x + 3 and x = 3. (2): 3^(2x) = 3^(3x - 3), so 2x = 3x - 3 and x = 3. Rewriting each side with a common base fixes x."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 7,
+   "stem": "If n is a positive integer, what is the remainder when n^2 is divided by 5?",
+   "s1": "When n is divided by 5, the remainder is either 2 or 3.",
+   "s2": "n^2 + 1 is divisible by 10.",
+   "key": "D",
+   "explanation": "(1): remainder 2 gives n^2 leaving 4, and remainder 3 gives 9, which also leaves 4: sufficient even though n is not pinned down. (2): n^2 ends in 9, so n^2 leaves 4 on division by 5. The trap is thinking a two-way case split in (1) cannot be sufficient."
+  },
+  {
+   "kind": "ds",
+   "skill": "GM-DI-01",
+   "diff": 7,
+   "stem": "In an arithmetic sequence a1, a2, a3, ..., each term after the first is the previous term plus a constant d. What is the value of a10?",
+   "s1": "a3 + a17 = 40",
+   "s2": "a5 = 12",
+   "key": "A",
+   "explanation": "a3 + a17 = (a1 + 2d) + (a1 + 16d) = 2(a1 + 9d) = 2 x a10, so a10 = 20. (2) gives one equation, a1 + 4d = 12, which leaves a10 = 12 + 5d undetermined. The trap is assuming two unknowns always need two equations."
+  }
+ ]
+}

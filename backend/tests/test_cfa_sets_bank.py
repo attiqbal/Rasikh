@@ -36,7 +36,7 @@ def test_sets_are_whole_reviewed_and_clean(
         assert [q["set_position"] for q in qs] == [1, 2, 3, 4], set_id
         assert len({q["stimulus"] for q in qs}) == 1 and len({q["section"] for q in qs}) == 1
     for it in items:
-        assert it["status"] == "draft" and it["set_size"] == 4
+        assert it["status"] in ("draft", "approved") and it["set_size"] == 4
         assert it["skill_id"] in skills
         assert skills[it["skill_id"]]["section"] == it["section"]
         assert [o[:2] for o in it["options"]] == ["A)", "B)", "C)"]

@@ -1,0 +1,3000 @@
+{
+ "exam": "gmat",
+ "tag": "AT1",
+ "note": "40 original GMAT Focus Table Analysis items (20 easy, 20 medium) on varied invented datasets; every statement verified in python.",
+ "items": [
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 2,
+   "stem": "A small bakery chain recorded the number of units it sold of six products in each quarter of last year. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Product",
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4"
+    ],
+    [
+     "Rye loaf",
+     "420",
+     "465",
+     "510",
+     "480"
+    ],
+    [
+     "Seeded roll",
+     "610",
+     "590",
+     "655",
+     "700"
+    ],
+    [
+     "Oat bar",
+     "300",
+     "340",
+     "325",
+     "360"
+    ],
+    [
+     "Fig tart",
+     "150",
+     "185",
+     "210",
+     "240"
+    ],
+    [
+     "Plain bagel",
+     "720",
+     "705",
+     "690",
+     "735"
+    ],
+    [
+     "Cheese scone",
+     "260",
+     "255",
+     "300",
+     "310"
+    ]
+   ],
+   "statements": [
+    [
+     "Oat bar's unit sales increased from each quarter to the next.",
+     false
+    ],
+    [
+     "Fig tart's Q4 unit sales were at least double its Q1 unit sales.",
+     false
+    ],
+    [
+     "Plain bagel had the highest unit sales of the six products in every quarter.",
+     true
+    ]
+   ],
+   "explanation": "Plain bagel leads every quarter (720, 705, 690, 735; the closest rival is Seeded roll at most 700). Fig tart rose from 150 to 240, a 60% increase, short of the 300 needed to double. Oat bar fell from 340 in Q2 to 325 in Q3, so it did not rise every quarter."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 2,
+   "stem": "The table shows annual figures for six branches of a city library system. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Branch",
+     "Card holders",
+     "Books lent (thousands)",
+     "Events held",
+     "Staff"
+    ],
+    [
+     "Alder Street",
+     "12,400",
+     "96",
+     "48",
+     "14"
+    ],
+    [
+     "Brookfield",
+     "8,950",
+     "71",
+     "62",
+     "10"
+    ],
+    [
+     "Cedar Point",
+     "15,200",
+     "118",
+     "55",
+     "18"
+    ],
+    [
+     "Dunmore",
+     "6,300",
+     "44",
+     "30",
+     "7"
+    ],
+    [
+     "Elm Hollow",
+     "10,750",
+     "83",
+     "41",
+     "12"
+    ],
+    [
+     "Fairgrove",
+     "9,880",
+     "79",
+     "66",
+     "11"
+    ]
+   ],
+   "statements": [
+    [
+     "Fairgrove held more events than any other branch.",
+     true
+    ],
+    [
+     "The branch with the most staff also lent the most books.",
+     true
+    ],
+    [
+     "Dunmore lent fewer than 6,000 books per staff member.",
+     false
+    ]
+   ],
+   "explanation": "Cedar Point has the most staff (18) and lent the most books (118 thousand). Fairgrove's 66 events top Brookfield's 62. Dunmore lent 44,000 books with 7 staff, about 6,286 per staff member, which is more than 6,000."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 3,
+   "stem": "The table gives data for seven solar farms operated by one regional utility. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Farm",
+     "Year opened",
+     "Capacity (MW)",
+     "Annual output (GWh)",
+     "Land (hectares)"
+    ],
+    [
+     "Ridgeback",
+     "2015",
+     "40",
+     "72",
+     "80"
+    ],
+    [
+     "Saltmarsh",
+     "2018",
+     "25",
+     "41",
+     "55"
+    ],
+    [
+     "Copperline",
+     "2020",
+     "60",
+     "115",
+     "110"
+    ],
+    [
+     "Haverly",
+     "2012",
+     "18",
+     "30",
+     "40"
+    ],
+    [
+     "Tamsin Flats",
+     "2021",
+     "75",
+     "128",
+     "150"
+    ],
+    [
+     "Wexcombe",
+     "2017",
+     "32",
+     "58",
+     "62"
+    ],
+    [
+     "Orrin Vale",
+     "2019",
+     "50",
+     "84",
+     "95"
+    ]
+   ],
+   "statements": [
+    [
+     "Copperline had the highest annual output per MW of capacity.",
+     true
+    ],
+    [
+     "Saltmarsh uses more hectares of land per MW of capacity than Copperline does.",
+     true
+    ],
+    [
+     "Exactly two farms have a capacity greater than 45 MW.",
+     false
+    ]
+   ],
+   "explanation": "Copperline produces about 1.92 GWh per MW; the next best are Wexcombe (about 1.81) and Ridgeback (1.80). Three farms (Copperline 60, Tamsin Flats 75, Orrin Vale 50) exceed 45 MW, not two. Saltmarsh uses 2.2 hectares per MW versus about 1.83 for Copperline."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 2,
+   "stem": "The table shows schedule and fare information for six passenger ferry routes run by a coastal ferry operator. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Route",
+     "Crossing time (min)",
+     "Daily departures",
+     "Adult fare ($)",
+     "Vehicle spaces"
+    ],
+    [
+     "North Quay–Pell Island",
+     "35",
+     "12",
+     "9.50",
+     "40"
+    ],
+    [
+     "Harbor Gate–Linnet Cove",
+     "50",
+     "8",
+     "12.00",
+     "55"
+    ],
+    [
+     "Stroud–Marrow Bay",
+     "80",
+     "5",
+     "18.00",
+     "90"
+    ],
+    [
+     "East Pier–Gull Rock",
+     "20",
+     "16",
+     "6.00",
+     "0"
+    ],
+    [
+     "Kestrel Point–Amberlee",
+     "65",
+     "6",
+     "15.50",
+     "70"
+    ],
+    [
+     "Saltford–Brindle Isle",
+     "45",
+     "10",
+     "11.00",
+     "45"
+    ]
+   ],
+   "statements": [
+    [
+     "Harbor Gate–Linnet Cove has the lowest adult fare per minute of crossing time.",
+     false
+    ],
+    [
+     "The route with the shortest crossing time has the most daily departures.",
+     true
+    ],
+    [
+     "Every route with a crossing time of more than 60 minutes has an adult fare above $15.",
+     true
+    ]
+   ],
+   "explanation": "East Pier–Gull Rock is both the shortest crossing (20 min) and the most frequent (16 departures). The two routes over 60 minutes charge $18.00 and $15.50, both above $15. Harbor Gate–Linnet Cove costs $0.24 per minute, but Stroud–Marrow Bay costs only $0.225 per minute."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 3,
+   "stem": "Six orchards in a growers' association reported their harvests (in tonnes) and the number of seasonal workers employed. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Orchard",
+     "Apples (t)",
+     "Pears (t)",
+     "Plums (t)",
+     "Workers"
+    ],
+    [
+     "Bellwether",
+     "120",
+     "40",
+     "25",
+     "14"
+    ],
+    [
+     "Cranmoor",
+     "85",
+     "55",
+     "30",
+     "12"
+    ],
+    [
+     "Dapple Hill",
+     "150",
+     "30",
+     "18",
+     "16"
+    ],
+    [
+     "Fenwick",
+     "60",
+     "72",
+     "40",
+     "11"
+    ],
+    [
+     "Greystone",
+     "98",
+     "45",
+     "22",
+     "10"
+    ],
+    [
+     "Hollin",
+     "110",
+     "38",
+     "35",
+     "13"
+    ]
+   ],
+   "statements": [
+    [
+     "Greystone harvested more tonnes of fruit per worker than Dapple Hill did.",
+     true
+    ],
+    [
+     "The six orchards together harvested more than 650 tonnes of apples.",
+     false
+    ],
+    [
+     "At Fenwick, pears made up more than 40% of the total tonnage of the three fruits.",
+     true
+    ]
+   ],
+   "explanation": "Fenwick's pears are 72 of 172 tonnes, about 41.9%. Greystone harvested 165 t with 10 workers (16.5 t each) versus Dapple Hill's 198 t with 16 workers (about 12.4 t each). Apples total 623 t, below 650."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 2,
+   "stem": "The table shows monthly attendance, in thousands of visitors, at five museums in one city. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Museum",
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May"
+    ],
+    [
+     "Harbor Maritime",
+     "14",
+     "12",
+     "18",
+     "22",
+     "27"
+    ],
+    [
+     "Lindqvist Art House",
+     "20",
+     "19",
+     "21",
+     "24",
+     "23"
+    ],
+    [
+     "Old Mill Science",
+     "31",
+     "28",
+     "26",
+     "30",
+     "35"
+    ],
+    [
+     "Prairie History",
+     "9",
+     "11",
+     "13",
+     "12",
+     "15"
+    ],
+    [
+     "Riverside Textile",
+     "6",
+     "7",
+     "9",
+     "10",
+     "12"
+    ]
+   ],
+   "statements": [
+    [
+     "Old Mill Science had the highest attendance of the five museums in every month shown.",
+     true
+    ],
+    [
+     "Riverside Textile's May attendance was more than twice its January attendance.",
+     false
+    ],
+    [
+     "Total attendance at the five museums was higher in April than in May.",
+     false
+    ]
+   ],
+   "explanation": "Old Mill Science leads every month, including March (26 vs 21) where it is lowest. Riverside Textile went from 6 thousand to 12 thousand, exactly double and therefore not more than double. April totals 98 thousand while May totals 112 thousand, so April was lower."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 3,
+   "stem": "A distribution company recorded last month's results for its seven warehouses. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Warehouse",
+     "Orders shipped",
+     "Late orders",
+     "Damaged orders",
+     "Avg. packing time (min)"
+    ],
+    [
+     "Northgate",
+     "4,800",
+     "192",
+     "24",
+     "6.5"
+    ],
+    [
+     "Southmere",
+     "3,200",
+     "160",
+     "41",
+     "7.2"
+    ],
+    [
+     "Eastwick",
+     "6,500",
+     "195",
+     "39",
+     "5.8"
+    ],
+    [
+     "Westholm",
+     "2,750",
+     "55",
+     "11",
+     "8.1"
+    ],
+    [
+     "Midvale",
+     "5,100",
+     "306",
+     "30",
+     "6.0"
+    ],
+    [
+     "Lakeport",
+     "3,900",
+     "117",
+     "52",
+     "7.5"
+    ],
+    [
+     "Hillcrest",
+     "4,400",
+     "88",
+     "18",
+     "6.9"
+    ]
+   ],
+   "statements": [
+    [
+     "The warehouse with the shortest average packing time also had the lowest percentage of damaged orders.",
+     false
+    ],
+    [
+     "Westholm and Hillcrest had the same percentage of late orders.",
+     true
+    ],
+    [
+     "Midvale had the highest percentage of late orders.",
+     true
+    ]
+   ],
+   "explanation": "Midvale's late rate is 306/5,100 = 6%, above Southmere's 5%. Westholm (55/2,750) and Hillcrest (88/4,400) are both exactly 2%. Eastwick packs fastest (5.8 min) but its damage rate is 0.6%, higher than Westholm's 0.4%."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 2,
+   "stem": "The table shows last season's figures for six farms in a coffee-growing cooperative. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Farm",
+     "Altitude (m)",
+     "Hectares",
+     "Harvest (kg)",
+     "Price per kg ($)"
+    ],
+    [
+     "Las Brumas",
+     "1,450",
+     "12",
+     "9,600",
+     "4.20"
+    ],
+    [
+     "Monte Claro",
+     "1,820",
+     "8",
+     "7,200",
+     "5.10"
+    ],
+    [
+     "Piedra Azul",
+     "1,600",
+     "15",
+     "10,500",
+     "4.60"
+    ],
+    [
+     "Rio Verde",
+     "1,200",
+     "20",
+     "13,000",
+     "3.80"
+    ],
+    [
+     "San Tomé",
+     "1,950",
+     "6",
+     "5,700",
+     "5.60"
+    ],
+    [
+     "Valle Alto",
+     "1,700",
+     "10",
+     "8,500",
+     "4.90"
+    ]
+   ],
+   "statements": [
+    [
+     "Rio Verde harvested more kg per hectare than any other farm.",
+     false
+    ],
+    [
+     "The farm at the highest altitude received the highest price per kg.",
+     true
+    ],
+    [
+     "Piedra Azul's revenue (harvest multiplied by price per kg) was greater than $50,000.",
+     false
+    ]
+   ],
+   "explanation": "San Tomé is highest (1,950 m) and gets the top price ($5.60). Rio Verde has the largest total harvest but the lowest yield per hectare (650 kg); San Tomé's 950 kg per hectare is the highest. Piedra Azul earned 10,500 × $4.60 = $48,300, under $50,000."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 3,
+   "stem": "The table shows figures for March (31 nights) at six hotels in one resort town. Occupancy rate = occupied room-nights ÷ (rooms × 31). For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Hotel",
+     "Rooms",
+     "Occupied room-nights",
+     "Avg. nightly rate ($)",
+     "Guest rating"
+    ],
+    [
+     "Bayview Lodge",
+     "80",
+     "1,984",
+     "140",
+     "4.3"
+    ],
+    [
+     "Crescent Inn",
+     "120",
+     "2,604",
+     "115",
+     "3.9"
+    ],
+    [
+     "Driftwood House",
+     "60",
+     "1,674",
+     "165",
+     "4.6"
+    ],
+    [
+     "Granite Hall",
+     "150",
+     "3,720",
+     "98",
+     "4.0"
+    ],
+    [
+     "Juniper Suites",
+     "95",
+     "2,356",
+     "132",
+     "4.4"
+    ],
+    [
+     "Marigold Court",
+     "70",
+     "1,519",
+     "120",
+     "4.1"
+    ]
+   ],
+   "statements": [
+    [
+     "Driftwood House had the highest occupancy rate in March.",
+     true
+    ],
+    [
+     "Every hotel with a guest rating of at least 4.3 had an average nightly rate above $135.",
+     false
+    ],
+    [
+     "Granite Hall earned more room revenue in March (occupied room-nights × average rate) than Crescent Inn did.",
+     true
+    ]
+   ],
+   "explanation": "Driftwood House was 90% occupied (1,674 of 1,860 room-nights); the others were 70% or 80%. Granite Hall earned 3,720 × $98 = $364,560 versus Crescent Inn's 2,604 × $115 = $299,460. Juniper Suites is rated 4.4 but charges only $132."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 2,
+   "stem": "The table shows one week of usage at six stations of a city bike-share program. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Station",
+     "Docks",
+     "Weekday trips",
+     "Weekend trips",
+     "Repairs logged"
+    ],
+    [
+     "Canal Walk",
+     "24",
+     "410",
+     "380",
+     "12"
+    ],
+    [
+     "Depot Square",
+     "30",
+     "520",
+     "300",
+     "9"
+    ],
+    [
+     "Fern Park",
+     "18",
+     "260",
+     "340",
+     "7"
+    ],
+    [
+     "Granary Row",
+     "20",
+     "300",
+     "210",
+     "15"
+    ],
+    [
+     "Market Steps",
+     "36",
+     "640",
+     "450",
+     "18"
+    ],
+    [
+     "Tilly Bridge",
+     "15",
+     "190",
+     "260",
+     "5"
+    ]
+   ],
+   "statements": [
+    [
+     "Granary Row had more weekday trips per dock than Canal Walk.",
+     false
+    ],
+    [
+     "Depot Square has more docks than any other station.",
+     false
+    ],
+    [
+     "Fern Park and Tilly Bridge are the only stations that had more weekend trips than weekday trips.",
+     true
+    ]
+   ],
+   "explanation": "Market Steps has the most docks (36), not Depot Square (30). Only Fern Park (340 vs 260) and Tilly Bridge (260 vs 190) had more weekend than weekday trips. Granary Row averaged 15 weekday trips per dock, fewer than Canal Walk's about 17.1."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 3,
+   "stem": "The table shows average yields, in tonnes per hectare, for seven crops grown in Larkspur County from 2021 to 2024. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Crop",
+     "2021",
+     "2022",
+     "2023",
+     "2024"
+    ],
+    [
+     "Wheat",
+     "3.2",
+     "3.5",
+     "2.9",
+     "3.8"
+    ],
+    [
+     "Barley",
+     "2.8",
+     "3.0",
+     "3.1",
+     "3.3"
+    ],
+    [
+     "Oats",
+     "2.4",
+     "2.2",
+     "2.6",
+     "2.5"
+    ],
+    [
+     "Canola",
+     "1.9",
+     "2.1",
+     "1.6",
+     "2.3"
+    ],
+    [
+     "Field peas",
+     "2.0",
+     "2.4",
+     "2.2",
+     "2.7"
+    ],
+    [
+     "Potatoes",
+     "38.0",
+     "41.5",
+     "36.2",
+     "44.0"
+    ],
+    [
+     "Sugar beet",
+     "61.0",
+     "58.5",
+     "64.0",
+     "66.5"
+    ]
+   ],
+   "statements": [
+    [
+     "Every crop had a lower yield in 2023 than in 2022.",
+     false
+    ],
+    [
+     "The potato yield in 2024 was more than 15% higher than the potato yield in 2023.",
+     true
+    ],
+    [
+     "Barley's yield increased every year from 2021 to 2024.",
+     true
+    ]
+   ],
+   "explanation": "Barley rose 2.8, 3.0, 3.1, 3.3. Barley, oats and sugar beet all rose from 2022 to 2023, so not every crop fell. Potatoes went from 36.2 to 44.0, an increase of about 21.5%."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 2,
+   "stem": "The table describes five locations of a fitness club chain. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Location",
+     "Members",
+     "Monthly fee ($)",
+     "Classes per week",
+     "Trainers"
+    ],
+    [
+     "Ashby",
+     "1,250",
+     "45",
+     "42",
+     "9"
+    ],
+    [
+     "Brenton",
+     "860",
+     "39",
+     "30",
+     "6"
+    ],
+    [
+     "Colwick",
+     "1,540",
+     "52",
+     "55",
+     "12"
+    ],
+    [
+     "Dorrington",
+     "640",
+     "35",
+     "24",
+     "5"
+    ],
+    [
+     "Easton Mill",
+     "1,100",
+     "48",
+     "38",
+     "8"
+    ]
+   ],
+   "statements": [
+    [
+     "Colwick has the most members, the highest monthly fee, and the most classes per week.",
+     true
+    ],
+    [
+     "Easton Mill's monthly fee revenue (members × monthly fee) is greater than Ashby's.",
+     false
+    ],
+    [
+     "Dorrington has more members per trainer than Brenton.",
+     false
+    ]
+   ],
+   "explanation": "Colwick leads in members (1,540), fee ($52) and classes (55). Easton Mill's higher fee does not make up for fewer members: it takes in 1,100 × $48 = $52,800 versus Ashby's 1,250 × $45 = $56,250. Dorrington has 128 members per trainer, fewer than Brenton's about 143."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 3,
+   "stem": "The table shows annual statistics for six cargo ports in one country. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Port",
+     "Ships docked",
+     "Containers (thousands)",
+     "Avg. dwell time (days)",
+     "Cranes"
+    ],
+    [
+     "Port Halden",
+     "420",
+     "840",
+     "3.4",
+     "14"
+    ],
+    [
+     "Merrow Harbor",
+     "310",
+     "590",
+     "4.1",
+     "10"
+    ],
+    [
+     "Sable Bay",
+     "560",
+     "1,230",
+     "2.9",
+     "20"
+    ],
+    [
+     "Tarnwick",
+     "280",
+     "476",
+     "5.0",
+     "8"
+    ],
+    [
+     "Varrow Sound",
+     "390",
+     "702",
+     "3.8",
+     "12"
+    ],
+    [
+     "Westerby",
+     "350",
+     "735",
+     "3.2",
+     "11"
+    ]
+   ],
+   "statements": [
+    [
+     "The ports that docked fewer than 400 ships handled a combined total of more than 2.7 million containers.",
+     false
+    ],
+    [
+     "The port with the most cranes also had the shortest average dwell time.",
+     true
+    ],
+    [
+     "Sable Bay handled more containers per ship docked than any other port.",
+     true
+    ]
+   ],
+   "explanation": "Sable Bay averaged about 2,196 containers per ship, ahead of Westerby's 2,100. Sable Bay has the most cranes (20) and the shortest dwell time (2.9 days). The four ports under 400 ships handled 590 + 476 + 702 + 735 = 2,503 thousand containers, about 2.5 million, below 2.7 million."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 2,
+   "stem": "The table shows figures for seven academic departments at a university. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Department",
+     "Faculty",
+     "Undergraduates",
+     "Graduate students",
+     "Research grants ($ millions)"
+    ],
+    [
+     "Biology",
+     "42",
+     "960",
+     "180",
+     "14.5"
+    ],
+    [
+     "Chemistry",
+     "35",
+     "610",
+     "150",
+     "12.8"
+    ],
+    [
+     "Economics",
+     "28",
+     "1,150",
+     "95",
+     "3.2"
+    ],
+    [
+     "History",
+     "22",
+     "480",
+     "60",
+     "1.1"
+    ],
+    [
+     "Linguistics",
+     "12",
+     "210",
+     "40",
+     "0.9"
+    ],
+    [
+     "Mathematics",
+     "30",
+     "540",
+     "110",
+     "4.6"
+    ],
+    [
+     "Physics",
+     "33",
+     "450",
+     "140",
+     "11.2"
+    ]
+   ],
+   "statements": [
+    [
+     "Linguistics has the lowest ratio of undergraduates to faculty.",
+     false
+    ],
+    [
+     "Economics has more undergraduates than any other department.",
+     true
+    ],
+    [
+     "Every department with more than $10 million in research grants has at least 140 graduate students.",
+     true
+    ]
+   ],
+   "explanation": "Economics has 1,150 undergraduates, more than Biology's 960. Linguistics has the fewest undergraduates but 17.5 per faculty member; Physics has the lowest ratio at about 13.6. The three departments above $10 million (Biology, Chemistry, Physics) have 180, 150 and 140 graduate students."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 3,
+   "stem": "A courier company tracked six of its delivery vans over one quarter. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Van",
+     "Model year",
+     "Distance (km)",
+     "Fuel used (L)",
+     "Deliveries"
+    ],
+    [
+     "V-01",
+     "2019",
+     "12,000",
+     "1,080",
+     "1,500"
+    ],
+    [
+     "V-02",
+     "2021",
+     "9,600",
+     "720",
+     "1,200"
+    ],
+    [
+     "V-03",
+     "2018",
+     "14,400",
+     "1,440",
+     "1,600"
+    ],
+    [
+     "V-04",
+     "2022",
+     "8,000",
+     "560",
+     "1,000"
+    ],
+    [
+     "V-05",
+     "2020",
+     "11,000",
+     "935",
+     "1,250"
+    ],
+    [
+     "V-06",
+     "2021",
+     "10,500",
+     "840",
+     "1,400"
+    ]
+   ],
+   "statements": [
+    [
+     "The oldest van used the most fuel per 100 km.",
+     true
+    ],
+    [
+     "V-05 averaged more kilometres per delivery than V-01.",
+     true
+    ],
+    [
+     "Every van with a model year of 2021 or later used less than 8 litres of fuel per 100 km.",
+     false
+    ]
+   ],
+   "explanation": "V-03 (2018) used 10.0 L per 100 km, the highest; the next is V-01 at 9.0. V-06 (2021) used exactly 8.0 L per 100 km, which is not less than 8. V-05 averaged 8.8 km per delivery versus 8.0 for V-01."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 2,
+   "stem": "The table shows results for six productions staged by a regional theater company this season. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Production",
+     "Performances",
+     "Seats per performance",
+     "Tickets sold",
+     "Avg. ticket price ($)"
+    ],
+    [
+     "The Glass Orchard",
+     "24",
+     "400",
+     "8,640",
+     "42"
+    ],
+    [
+     "Lantern Street",
+     "18",
+     "400",
+     "5,040",
+     "38"
+    ],
+    [
+     "Moth and Meadow",
+     "30",
+     "250",
+     "6,750",
+     "30"
+    ],
+    [
+     "North of Nowhere",
+     "12",
+     "600",
+     "6,480",
+     "55"
+    ],
+    [
+     "Paper Kites",
+     "20",
+     "300",
+     "4,800",
+     "35"
+    ],
+    [
+     "Tidewater",
+     "16",
+     "500",
+     "6,000",
+     "48"
+    ]
+   ],
+   "statements": [
+    [
+     "Exactly three productions sold at least 90% of their available seats.",
+     true
+    ],
+    [
+     "North of Nowhere had the highest average ticket price.",
+     true
+    ],
+    [
+     "Lantern Street sold fewer tickets than any other production.",
+     false
+    ]
+   ],
+   "explanation": "North of Nowhere charged $55, the highest. Paper Kites sold 4,800 tickets, fewer than Lantern Street's 5,040. The Glass Orchard, Moth and Meadow and North of Nowhere each sold exactly 90% of seats; the other three sold 70%, 80% and 75%."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 3,
+   "stem": "Six recycling centers reported the tonnage of four materials collected last year. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Center",
+     "Paper (t)",
+     "Plastic (t)",
+     "Glass (t)",
+     "Metal (t)"
+    ],
+    [
+     "Ashgrove",
+     "220",
+     "95",
+     "60",
+     "25"
+    ],
+    [
+     "Birchmount",
+     "180",
+     "110",
+     "75",
+     "35"
+    ],
+    [
+     "Corley",
+     "260",
+     "80",
+     "90",
+     "30"
+    ],
+    [
+     "Dunhaven",
+     "140",
+     "70",
+     "45",
+     "20"
+    ],
+    [
+     "Elsworth",
+     "300",
+     "120",
+     "70",
+     "40"
+    ],
+    [
+     "Foxley",
+     "190",
+     "105",
+     "50",
+     "15"
+    ]
+   ],
+   "statements": [
+    [
+     "Elsworth collected more of each of the four materials than any other center.",
+     false
+    ],
+    [
+     "Dunhaven's total tonnage was less than 60% of Elsworth's total tonnage.",
+     true
+    ],
+    [
+     "At every center, paper made up at least half of the total tonnage of the four materials.",
+     false
+    ]
+   ],
+   "explanation": "Birchmount's paper is 180 of 400 t (45%), so not every center reaches half. Elsworth leads in paper, plastic and metal, but Corley collected more glass (90 vs 70). Dunhaven's 275 t is about 52% of Elsworth's 530 t."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 2,
+   "stem": "The table shows enrollment and completion data for six online courses offered by an adult-education provider. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Course",
+     "Enrolled",
+     "Completed",
+     "Avg. rating",
+     "Length (hours)"
+    ],
+    [
+     "Intro to Spreadsheets",
+     "2,400",
+     "1,440",
+     "4.5",
+     "12"
+    ],
+    [
+     "Watercolor Basics",
+     "1,800",
+     "900",
+     "4.7",
+     "8"
+    ],
+    [
+     "Beginner Spanish",
+     "3,600",
+     "1,260",
+     "4.2",
+     "30"
+    ],
+    [
+     "Home Bread Baking",
+     "1,500",
+     "1,050",
+     "4.8",
+     "6"
+    ],
+    [
+     "Basic Bookkeeping",
+     "2,000",
+     "1,100",
+     "4.1",
+     "15"
+    ],
+    [
+     "Garden Design",
+     "1,200",
+     "780",
+     "4.6",
+     "10"
+    ]
+   ],
+   "statements": [
+    [
+     "Home Bread Baking had the highest completion rate (completed ÷ enrolled).",
+     true
+    ],
+    [
+     "The course with the most enrollments also had the most completions.",
+     false
+    ],
+    [
+     "The longest course had the lowest completion rate.",
+     true
+    ]
+   ],
+   "explanation": "Home Bread Baking completed 70%, ahead of Garden Design's 65%. Beginner Spanish had the most enrollments (3,600) but only 1,260 completions, fewer than Intro to Spreadsheets' 1,440. Beginner Spanish is also the longest course (30 hours) and has the lowest completion rate (35%)."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 3,
+   "stem": "The table shows the capacity of seven reservoirs and the volume of water each held on two dates last year, all in millions of cubic metres. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Reservoir",
+     "Capacity",
+     "Volume on Jan 1",
+     "Volume on Jul 1",
+     "Surface area (km²)"
+    ],
+    [
+     "Brackwater",
+     "120",
+     "102",
+     "84",
+     "9.5"
+    ],
+    [
+     "Colden",
+     "85",
+     "68",
+     "51",
+     "6.2"
+    ],
+    [
+     "Hartsfell",
+     "200",
+     "150",
+     "164",
+     "14.8"
+    ],
+    [
+     "Kestle",
+     "60",
+     "54",
+     "39",
+     "4.1"
+    ],
+    [
+     "Mirefield",
+     "150",
+     "105",
+     "90",
+     "11.3"
+    ],
+    [
+     "Rowan Tarn",
+     "45",
+     "36",
+     "40",
+     "3.0"
+    ],
+    [
+     "Stillmoor",
+     "95",
+     "76",
+     "57",
+     "7.4"
+    ]
+   ],
+   "statements": [
+    [
+     "Mirefield lost a greater volume of water between January 1 and July 1 than Brackwater did.",
+     false
+    ],
+    [
+     "On January 1, Brackwater was the fullest reservoir as a percentage of its capacity.",
+     false
+    ],
+    [
+     "Exactly two reservoirs held more water on July 1 than on January 1.",
+     true
+    ]
+   ],
+   "explanation": "Only Hartsfell (150 to 164) and Rowan Tarn (36 to 40) gained water. Brackwater was 85% full on January 1, but Kestle was fuller at 90%. Mirefield lost 15 million m³, less than Brackwater's 18 million m³."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 2,
+   "stem": "The table shows one week of sales and staffing for five food trucks that share a downtown lot. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Truck",
+     "Mon–Fri sales ($)",
+     "Saturday sales ($)",
+     "Sunday sales ($)",
+     "Staff hours"
+    ],
+    [
+     "Curbside Curry",
+     "4,200",
+     "1,500",
+     "1,100",
+     "90"
+    ],
+    [
+     "Taco Tide",
+     "5,100",
+     "1,900",
+     "1,400",
+     "110"
+    ],
+    [
+     "Noodle Nook",
+     "3,800",
+     "1,100",
+     "900",
+     "80"
+    ],
+    [
+     "Wrap Rover",
+     "2,900",
+     "1,250",
+     "1,050",
+     "80"
+    ],
+    [
+     "Pierogi Point",
+     "3,300",
+     "1,700",
+     "1,750",
+     "85"
+    ]
+   ],
+   "statements": [
+    [
+     "Pierogi Point's weekend (Saturday plus Sunday) sales were greater than those of every other truck.",
+     true
+    ],
+    [
+     "Taco Tide had the highest total sales for the week.",
+     true
+    ],
+    [
+     "Wrap Rover had higher total sales per staff hour than Curbside Curry.",
+     false
+    ]
+   ],
+   "explanation": "Taco Tide totaled $8,400, the most. Pierogi Point's weekend sales were $3,450, ahead of Taco Tide's $3,300. Wrap Rover made $5,200 in 80 hours ($65 per hour), less than Curbside Curry's $6,800 in 90 hours (about $75.56 per hour)."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 4,
+   "stem": "The table shows annual revenue, in millions of dollars, and employee counts for the seven sales regions of a manufacturing company. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Region",
+     "2023 revenue ($M)",
+     "2024 revenue ($M)",
+     "Employees (2024)"
+    ],
+    [
+     "Northern",
+     "48.0",
+     "54.2",
+     "320"
+    ],
+    [
+     "Coastal",
+     "36.5",
+     "35.0",
+     "250"
+    ],
+    [
+     "Central",
+     "52.0",
+     "57.2",
+     "400"
+    ],
+    [
+     "Highlands",
+     "18.4",
+     "22.1",
+     "110"
+    ],
+    [
+     "Southern",
+     "41.0",
+     "44.3",
+     "290"
+    ],
+    [
+     "Delta",
+     "25.0",
+     "31.0",
+     "160"
+    ],
+    [
+     "Lakes",
+     "30.0",
+     "29.1",
+     "210"
+    ]
+   ],
+   "statements": [
+    [
+     "The median 2024 revenue of the seven regions is higher than the median 2023 revenue.",
+     false
+    ],
+    [
+     "In 2024, Central accounted for more than 18% of the company's total revenue across the seven regions.",
+     true
+    ],
+    [
+     "Exactly two regions increased their revenue by more than 15% from 2023 to 2024.",
+     true
+    ]
+   ],
+   "explanation": "The 2024 median is Coastal's $35.0M while the 2023 median is Coastal's $36.5M, so the median fell even though total revenue rose; that is the trap. Only Highlands (about +20.1%) and Delta (+24%) grew more than 15%; Northern is next at about 12.9%. Central's $57.2M is about 21% of the $272.9M total."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 5,
+   "stem": "A city surveyed residents of six neighborhoods about their main way of commuting to work. Percentages are of each neighborhood's respondents. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Neighborhood",
+     "Respondents",
+     "Car (%)",
+     "Transit (%)",
+     "Bicycle (%)",
+     "Walk (%)"
+    ],
+    [
+     "Ashford Heights",
+     "400",
+     "55",
+     "25",
+     "8",
+     "12"
+    ],
+    [
+     "Bramble Park",
+     "250",
+     "40",
+     "30",
+     "18",
+     "12"
+    ],
+    [
+     "Cooper's Mill",
+     "600",
+     "62",
+     "20",
+     "6",
+     "12"
+    ],
+    [
+     "Dunlin Quay",
+     "150",
+     "30",
+     "34",
+     "20",
+     "16"
+    ],
+    [
+     "Everhill",
+     "500",
+     "48",
+     "32",
+     "10",
+     "10"
+    ],
+    [
+     "Foundry District",
+     "300",
+     "25",
+     "40",
+     "15",
+     "20"
+    ]
+   ],
+   "statements": [
+    [
+     "More respondents in Bramble Park than in Cooper's Mill reported commuting by bicycle.",
+     true
+    ],
+    [
+     "More respondents in Cooper's Mill than in Everhill reported commuting by transit.",
+     false
+    ],
+    [
+     "Of all respondents in the six neighborhoods combined, more than half commute by car.",
+     false
+    ]
+   ],
+   "explanation": "Cooper's Mill has 20% of 600 = 120 transit commuters, fewer than Everhill's 32% of 500 = 160. Car commuters total 1,052 of 2,200 respondents, about 47.8%, so not more than half. Bramble Park has 18% of 250 = 45 cyclists versus 6% of 600 = 36 in Cooper's Mill; percentages must be converted to counts."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 4,
+   "stem": "The table shows training data for the six departments of a manufacturing plant last year. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Department",
+     "Headcount",
+     "Avg. training hours",
+     "Safety course completed (%)",
+     "Avg. tenure (years)"
+    ],
+    [
+     "Assembly",
+     "120",
+     "18",
+     "95",
+     "6.5"
+    ],
+    [
+     "Logistics",
+     "80",
+     "12",
+     "85",
+     "4.2"
+    ],
+    [
+     "Quality",
+     "40",
+     "24",
+     "100",
+     "8.1"
+    ],
+    [
+     "Maintenance",
+     "60",
+     "20",
+     "90",
+     "9.0"
+    ],
+    [
+     "Administration",
+     "30",
+     "8",
+     "70",
+     "5.5"
+    ],
+    [
+     "Sales",
+     "70",
+     "10",
+     "80",
+     "3.8"
+    ]
+   ],
+   "statements": [
+    [
+     "More employees in Logistics than in Maintenance did not complete the safety course.",
+     true
+    ],
+    [
+     "The department with the longest average tenure also had the highest safety-course completion rate.",
+     false
+    ],
+    [
+     "The average number of training hours per employee, across all employees of the six departments, was greater than 14.",
+     true
+    ]
+   ],
+   "explanation": "Total training hours are 6,220 for 400 employees, about 15.6 hours each. Logistics has 15% of 80 = 12 non-completers, Maintenance 10% of 60 = 6. Maintenance has the longest tenure (9.0 years) but Quality has the highest completion rate (100%)."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 5,
+   "stem": "An online home-goods retailer recorded last quarter's sales and returns for seven product lines. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Product line",
+     "Units sold",
+     "Units returned",
+     "Price per unit ($)"
+    ],
+    [
+     "Desk lamps",
+     "2,500",
+     "125",
+     "40"
+    ],
+    [
+     "Floor rugs",
+     "1,200",
+     "96",
+     "150"
+    ],
+    [
+     "Kettles",
+     "3,400",
+     "102",
+     "35"
+    ],
+    [
+     "Office chairs",
+     "900",
+     "81",
+     "220"
+    ],
+    [
+     "Shelving kits",
+     "1,600",
+     "64",
+     "85"
+    ],
+    [
+     "Wall clocks",
+     "2,000",
+     "50",
+     "28"
+    ],
+    [
+     "Throw pillows",
+     "4,000",
+     "280",
+     "18"
+    ]
+   ],
+   "statements": [
+    [
+     "Throw pillows had the highest return rate (units returned ÷ units sold).",
+     false
+    ],
+    [
+     "The median return rate of the seven product lines is 5%.",
+     true
+    ],
+    [
+     "The sales value of returned units (units returned × price) was greater for floor rugs than for office chairs.",
+     false
+    ]
+   ],
+   "explanation": "Return rates are 5%, 8%, 3%, 9%, 4%, 2.5% and 7%, so throw pillows, despite the most returned units (280), have only a 7% rate; office chairs are highest at 9%. Sorted, the rates are 2.5, 3, 4, 5, 7, 8, 9, so the median is 5%. Returned rugs are worth 96 × $150 = $14,400, less than returned chairs at 81 × $220 = $17,820."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 4,
+   "stem": "The table shows long-term climate averages for seven weather stations in one mountain region. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Station",
+     "Elevation (m)",
+     "Jan avg. temp (°C)",
+     "Jul avg. temp (°C)",
+     "Annual precipitation (mm)",
+     "Sunny days"
+    ],
+    [
+     "Arlo Ridge",
+     "820",
+     "-4.5",
+     "14.0",
+     "1,450",
+     "140"
+    ],
+    [
+     "Blackfen",
+     "45",
+     "3.2",
+     "19.5",
+     "620",
+     "175"
+    ],
+    [
+     "Corrie Gap",
+     "1,240",
+     "-8.0",
+     "11.5",
+     "1,980",
+     "118"
+    ],
+    [
+     "Drumlow",
+     "310",
+     "0.5",
+     "17.2",
+     "880",
+     "160"
+    ],
+    [
+     "Eskmouth",
+     "12",
+     "4.8",
+     "18.8",
+     "710",
+     "182"
+    ],
+    [
+     "Fallow Cross",
+     "560",
+     "-2.0",
+     "15.4",
+     "1,120",
+     "150"
+    ],
+    [
+     "Gorsefield",
+     "150",
+     "2.1",
+     "18.0",
+     "760",
+     "168"
+    ]
+   ],
+   "statements": [
+    [
+     "The median July average temperature of the seven stations is at least 18.0 °C.",
+     false
+    ],
+    [
+     "Every station above 500 m elevation receives more than 1,000 mm of precipitation per year.",
+     true
+    ],
+    [
+     "The station with the greatest difference between its July and January average temperatures is also the station at the highest elevation.",
+     true
+    ]
+   ],
+   "explanation": "Corrie Gap has the largest July-January gap (11.5 − (−8.0) = 19.5 °C; Arlo Ridge is next at 18.5) and the highest elevation. The three stations above 500 m receive 1,450, 1,980 and 1,120 mm. Sorted July values are 11.5, 14.0, 15.4, 17.2, 18.0, 18.8, 19.5, so the median is 17.2 °C."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 5,
+   "stem": "The table shows the annual percent returns of six investment funds offered by one fictional fund company, with each fund's annual expense ratio. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Fund",
+     "2021 (%)",
+     "2022 (%)",
+     "2023 (%)",
+     "2024 (%)",
+     "Expense ratio (%)"
+    ],
+    [
+     "Alder Growth",
+     "12",
+     "-10",
+     "15",
+     "6",
+     "0.85"
+    ],
+    [
+     "Basalt Income",
+     "5",
+     "2",
+     "4",
+     "3",
+     "0.40"
+    ],
+    [
+     "Cobalt Balanced",
+     "8",
+     "-4",
+     "9",
+     "7",
+     "0.60"
+    ],
+    [
+     "Driftwood Value",
+     "10",
+     "-6",
+     "12",
+     "4",
+     "0.75"
+    ],
+    [
+     "Ember Index",
+     "11",
+     "-8",
+     "14",
+     "9",
+     "0.10"
+    ],
+    [
+     "Fjord Global",
+     "9",
+     "-5",
+     "10",
+     "8",
+     "0.95"
+    ]
+   ],
+   "statements": [
+    [
+     "Basalt Income had the smallest range (highest annual return minus lowest annual return) of the six funds over 2021–2024.",
+     true
+    ],
+    [
+     "$1,000 invested in Alder Growth at the start of 2021 would have been worth more than $1,150 at the end of 2024, if the annual returns compounded as shown.",
+     true
+    ],
+    [
+     "Ember Index had a higher return than Cobalt Balanced in every year from 2021 to 2024.",
+     false
+    ]
+   ],
+   "explanation": "Alder Growth grows by 1.12 × 0.90 × 1.15 × 1.06, about 1.229, so $1,000 becomes about $1,229. Basalt Income ranges only from 2% to 5% (3 points); the next smallest range is Cobalt Balanced's 13 points. In 2022 Ember Index lost 8% while Cobalt Balanced lost only 4%."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 4,
+   "stem": "The table shows staffing and library data for six public schools in one district. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "School",
+     "Enrollment",
+     "Teachers",
+     "Library books"
+    ],
+    [
+     "Ashbury Elementary",
+     "420",
+     "24",
+     "9,800"
+    ],
+    [
+     "Beacon Hill Elementary",
+     "360",
+     "18",
+     "8,400"
+    ],
+    [
+     "Clearwater Middle",
+     "680",
+     "34",
+     "12,200"
+    ],
+    [
+     "Dovecote Middle",
+     "540",
+     "30",
+     "10,800"
+    ],
+    [
+     "Elmstead High",
+     "1,300",
+     "62",
+     "21,000"
+    ],
+    [
+     "Fairhaven High",
+     "980",
+     "56",
+     "15,600"
+    ]
+   ],
+   "statements": [
+    [
+     "Elmstead High has the highest ratio of students to teachers.",
+     true
+    ],
+    [
+     "Taken together, the two high schools have fewer than 18 students per teacher.",
+     false
+    ],
+    [
+     "The two elementary schools have the same number of library books per student.",
+     true
+    ]
+   ],
+   "explanation": "Elmstead High has about 21.0 students per teacher, ahead of Beacon Hill and Clearwater at 20.0. Ashbury (9,800/420) and Beacon Hill (8,400/360) both have 70/3, about 23.3 books per student. The high schools together have 2,280 students and 118 teachers, about 19.3 per teacher, which is not fewer than 18."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 5,
+   "stem": "The table shows the number of spaces at seven airport parking lots, each lot's average occupancy on weekdays and on weekend days, and its daily rate. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Lot",
+     "Spaces",
+     "Weekday occupancy (%)",
+     "Weekend occupancy (%)",
+     "Daily rate ($)"
+    ],
+    [
+     "Lot A",
+     "400",
+     "85",
+     "60",
+     "24"
+    ],
+    [
+     "Lot B",
+     "650",
+     "70",
+     "55",
+     "18"
+    ],
+    [
+     "Lot C",
+     "300",
+     "92",
+     "70",
+     "26"
+    ],
+    [
+     "Economy East",
+     "1,600",
+     "60",
+     "90",
+     "9"
+    ],
+    [
+     "Economy West",
+     "900",
+     "65",
+     "85",
+     "10"
+    ],
+    [
+     "Garage 1",
+     "800",
+     "80",
+     "64",
+     "30"
+    ],
+    [
+     "Garage 2",
+     "550",
+     "75",
+     "50",
+     "22"
+    ]
+   ],
+   "statements": [
+    [
+     "On an average weekday, Garage 1 takes in more in parking fees (occupied spaces × daily rate) than Lot A and Lot C combined.",
+     true
+    ],
+    [
+     "On an average weekday, more cars are parked in Lot C than in Lot A.",
+     false
+    ],
+    [
+     "Taking all seven lots together, a greater share of spaces is occupied on an average weekend day than on an average weekday.",
+     true
+    ]
+   ],
+   "explanation": "Lot C has 92% of 300 = 276 cars versus 85% of 400 = 340 for Lot A. Although most lots are fuller on weekdays, the two large economy lots are much fuller on weekends: about 3,800 cars on a weekend day versus about 3,669 on a weekday; averaging the seven percentages without weighting gives the wrong answer. Garage 1 takes in 640 × $30 = $19,200, more than Lot A ($8,160) plus Lot C ($7,176) = $15,336."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 4,
+   "stem": "The table shows data for six community gardens managed by a city parks department. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Garden",
+     "Plots",
+     "Plots rented",
+     "Annual fee per plot ($)",
+     "Waitlist"
+    ],
+    [
+     "Bluebell Lane",
+     "40",
+     "38",
+     "60",
+     "12"
+    ],
+    [
+     "Carver Street",
+     "64",
+     "48",
+     "45",
+     "0"
+    ],
+    [
+     "Dell Commons",
+     "30",
+     "30",
+     "75",
+     "25"
+    ],
+    [
+     "Elm Terrace",
+     "50",
+     "46",
+     "55",
+     "5"
+    ],
+    [
+     "Fieldside",
+     "80",
+     "60",
+     "40",
+     "0"
+    ],
+    [
+     "Greenhaven",
+     "24",
+     "22",
+     "80",
+     "18"
+    ]
+   ],
+   "statements": [
+    [
+     "Fieldside collected more in plot fees (plots rented × annual fee) than any other garden.",
+     false
+    ],
+    [
+     "Across all six gardens, more than 80% of plots are rented.",
+     true
+    ],
+    [
+     "Every garden with people on its waitlist has at least 90% of its plots rented.",
+     true
+    ]
+   ],
+   "explanation": "The four gardens with waitlists are 95%, 100%, 92% and about 91.7% rented. Fieldside rents the most plots but collects $2,400, less than Elm Terrace's 46 × $55 = $2,530. In total 244 of 288 plots are rented, about 84.7%."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 5,
+   "stem": "A tree nursery planted seedlings of six species and tracked survival. Year-2 survival is given as a percentage of the seedlings alive at the end of year 1. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Species",
+     "Seedlings planted",
+     "Survived year 1 (%)",
+     "Survived year 2 (% of year-1 survivors)",
+     "Cost per seedling ($)"
+    ],
+    [
+     "Silver birch",
+     "1,200",
+     "80",
+     "90",
+     "1.20"
+    ],
+    [
+     "Scots pine",
+     "2,000",
+     "90",
+     "85",
+     "0.80"
+    ],
+    [
+     "Sessile oak",
+     "800",
+     "75",
+     "96",
+     "2.50"
+    ],
+    [
+     "Rowan",
+     "1,500",
+     "85",
+     "80",
+     "1.10"
+    ],
+    [
+     "Wild cherry",
+     "600",
+     "70",
+     "90",
+     "1.80"
+    ],
+    [
+     "Hazel",
+     "1,000",
+     "95",
+     "88",
+     "0.90"
+    ]
+   ],
+   "statements": [
+    [
+     "Silver birch and Sessile oak had the same overall two-year survival rate.",
+     true
+    ],
+    [
+     "Scots pine had more seedlings alive at the end of year 2 than any other species.",
+     true
+    ],
+    [
+     "Wild cherry's planting cost per seedling alive at the end of year 2 was more than three times Scots pine's.",
+     false
+    ]
+   ],
+   "explanation": "Both have 72% two-year survival (0.80 × 0.90 and 0.75 × 0.96). Scots pine ends with 2,000 × 0.9 × 0.85 = 1,530 seedlings, well ahead of Rowan's 1,020. Cost per survivor is $1.80/0.63 ≈ $2.86 for wild cherry and $0.80/0.765 ≈ $1.05 for Scots pine, a ratio of about 2.7, not more than 3."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 4,
+   "stem": "The table shows last year's energy use for seven office buildings owned by one property company. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Building",
+     "Floor area (m²)",
+     "Electricity (MWh)",
+     "Gas (MWh)",
+     "Occupants"
+    ],
+    [
+     "Arden House",
+     "5,000",
+     "600",
+     "230",
+     "300"
+    ],
+    [
+     "Belmont Tower",
+     "12,000",
+     "1,560",
+     "480",
+     "800"
+    ],
+    [
+     "Calder Court",
+     "3,500",
+     "385",
+     "210",
+     "180"
+    ],
+    [
+     "Dalton Works",
+     "8,000",
+     "1,120",
+     "560",
+     "350"
+    ],
+    [
+     "Eastgate Plaza",
+     "15,000",
+     "1,650",
+     "600",
+     "1,000"
+    ],
+    [
+     "Fernley Centre",
+     "6,500",
+     "845",
+     "260",
+     "400"
+    ],
+    [
+     "Grove Point",
+     "4,200",
+     "504",
+     "168",
+     "240"
+    ]
+   ],
+   "statements": [
+    [
+     "Gas accounts for more than 30% of total energy use in exactly three buildings.",
+     false
+    ],
+    [
+     "Dalton Works has the highest electricity use per occupant.",
+     true
+    ],
+    [
+     "Eastgate Plaza has the lowest total energy use (electricity plus gas) per square metre of floor area.",
+     true
+    ]
+   ],
+   "explanation": "Eastgate Plaza uses 2,250 MWh over 15,000 m² (150 kWh per m²); the next lowest is Grove Point at 160. Dalton Works uses 3.2 MWh of electricity per occupant; no other building exceeds about 2.14. Gas exceeds 30% only at Calder Court (about 35%) and Dalton Works (about 33%), which is two buildings; Arden House is about 27.7%."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 5,
+   "stem": "The table shows first-year sales data for six titles from a small independent publisher. Royalty is paid to the author as a percentage of list price on each copy sold. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Title",
+     "Copies printed",
+     "Copies sold",
+     "List price ($)",
+     "Royalty rate (%)"
+    ],
+    [
+     "Salt and Lanterns",
+     "8,000",
+     "6,400",
+     "18",
+     "10"
+    ],
+    [
+     "The Quiet Engine",
+     "5,000",
+     "4,750",
+     "24",
+     "12"
+    ],
+    [
+     "Winter Orchard",
+     "12,000",
+     "7,200",
+     "15",
+     "8"
+    ],
+    [
+     "A Map of Small Rivers",
+     "3,000",
+     "2,850",
+     "30",
+     "15"
+    ],
+    [
+     "Clockwork Gardens",
+     "6,000",
+     "4,500",
+     "20",
+     "10"
+    ],
+    [
+     "Northern Kitchens",
+     "10,000",
+     "9,000",
+     "35",
+     "12"
+    ]
+   ],
+   "statements": [
+    [
+     "The author of A Map of Small Rivers earned more in royalties than the author of The Quiet Engine.",
+     false
+    ],
+    [
+     "Two titles share the highest sell-through rate (copies sold as a percentage of copies printed).",
+     true
+    ],
+    [
+     "Winter Orchard had more unsold copies than the other five titles combined.",
+     true
+    ]
+   ],
+   "explanation": "The Quiet Engine and A Map of Small Rivers both sold 95% of their print runs. Royalties are 2,850 × $30 × 15% = $12,825 versus 4,750 × $24 × 12% = $13,680, so the higher rate and price do not make up for fewer copies. Winter Orchard has 4,800 unsold copies; the others have 1,600 + 250 + 150 + 1,500 + 1,000 = 4,500."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 4,
+   "stem": "The table shows weekday operating data for seven bus routes in a city transit system. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Route",
+     "Length (km)",
+     "Daily trips",
+     "Avg. riders per trip",
+     "Operating cost per trip ($)"
+    ],
+    [
+     "Route 3",
+     "14",
+     "40",
+     "35",
+     "120"
+    ],
+    [
+     "Route 7",
+     "22",
+     "28",
+     "42",
+     "180"
+    ],
+    [
+     "Route 12",
+     "9",
+     "60",
+     "22",
+     "80"
+    ],
+    [
+     "Route 15",
+     "18",
+     "32",
+     "30",
+     "150"
+    ],
+    [
+     "Route 21",
+     "26",
+     "20",
+     "50",
+     "210"
+    ],
+    [
+     "Route 28",
+     "11",
+     "48",
+     "25",
+     "95"
+    ],
+    [
+     "Route 34",
+     "16",
+     "36",
+     "28",
+     "130"
+    ]
+   ],
+   "statements": [
+    [
+     "Route 12 carries more riders per day than any other route.",
+     false
+    ],
+    [
+     "Route 21's total daily operating cost is greater than Route 12's.",
+     false
+    ],
+    [
+     "Route 15 has the highest operating cost per rider.",
+     true
+    ]
+   ],
+   "explanation": "Route 12 runs the most trips but carries 60 × 22 = 1,320 riders a day, fewer than Route 3's 40 × 35 = 1,400. Route 15 costs $150/30 = $5.00 per rider; the next highest is Route 34 at about $4.64. Route 21 costs 20 × $210 = $4,200 a day, less than Route 12's 60 × $80 = $4,800, even though its cost per trip is the highest."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 5,
+   "stem": "The table shows results for eight members of a chess club in last season's club league. A win scores 1 point, a draw 1/2 point and a loss 0 points. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Player",
+     "Games",
+     "Wins",
+     "Draws",
+     "Losses",
+     "Rating"
+    ],
+    [
+     "Amara",
+     "20",
+     "11",
+     "6",
+     "3",
+     "1820"
+    ],
+    [
+     "Bastian",
+     "18",
+     "9",
+     "4",
+     "5",
+     "1765"
+    ],
+    [
+     "Corin",
+     "22",
+     "8",
+     "10",
+     "4",
+     "1790"
+    ],
+    [
+     "Delphine",
+     "16",
+     "10",
+     "2",
+     "4",
+     "1840"
+    ],
+    [
+     "Emrys",
+     "20",
+     "6",
+     "10",
+     "4",
+     "1700"
+    ],
+    [
+     "Farida",
+     "24",
+     "12",
+     "4",
+     "8",
+     "1810"
+    ],
+    [
+     "Gideon",
+     "14",
+     "8",
+     "5",
+     "1",
+     "1755"
+    ],
+    [
+     "Halina",
+     "18",
+     "5",
+     "8",
+     "5",
+     "1690"
+    ]
+   ],
+   "statements": [
+    [
+     "More than half of the eight players drew at least 25% of their games.",
+     true
+    ],
+    [
+     "Gideon scored the highest percentage of available points (points ÷ games).",
+     true
+    ],
+    [
+     "Farida scored more points than any other player.",
+     false
+    ]
+   ],
+   "explanation": "Gideon scored 10.5 of 14 points (75%), ahead of Amara's 14 of 20 (70%). Farida's 14 points tie Amara's 14, so she did not score more than every other player. Amara (30%), Corin (about 45%), Emrys (50%), Gideon (about 36%) and Halina (about 44%) drew at least 25% of their games, five of eight."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 4,
+   "stem": "The table shows last month's results for six customer-support teams at one company. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Team",
+     "Tickets received",
+     "Resolved within 24 h",
+     "Avg. handling time (min)",
+     "Satisfaction score"
+    ],
+    [
+     "Aster",
+     "1,200",
+     "1,020",
+     "14",
+     "4.2"
+    ],
+    [
+     "Birch",
+     "950",
+     "760",
+     "18",
+     "4.0"
+    ],
+    [
+     "Cypress",
+     "1,600",
+     "1,200",
+     "11",
+     "3.7"
+    ],
+    [
+     "Dahlia",
+     "700",
+     "637",
+     "22",
+     "4.6"
+    ],
+    [
+     "Elder",
+     "1,350",
+     "1,080",
+     "15",
+     "4.1"
+    ],
+    [
+     "Fennel",
+     "1,050",
+     "840",
+     "16",
+     "4.0"
+    ]
+   ],
+   "statements": [
+    [
+     "The team with the longest average handling time had the lowest satisfaction score.",
+     false
+    ],
+    [
+     "Across all six teams, more than 78% of tickets received were resolved within 24 hours.",
+     true
+    ],
+    [
+     "Exactly three teams resolved 80% of their tickets within 24 hours.",
+     true
+    ]
+   ],
+   "explanation": "Birch (760/950), Elder (1,080/1,350) and Fennel (840/1,050) each resolved exactly 80%. Dahlia has the longest handling time (22 min) but the highest satisfaction score (4.6); Cypress has the lowest. Overall 5,537 of 6,850 tickets, about 80.8%, were resolved within 24 hours."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 5,
+   "stem": "The table shows monthly figures for seven apartment buildings owned by one landlord. Rent is collected only on occupied units. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Building",
+     "Units",
+     "Vacant units",
+     "Monthly rent per unit ($)",
+     "Monthly maintenance cost ($)",
+     "Year built"
+    ],
+    [
+     "Ashcombe",
+     "48",
+     "3",
+     "1,450",
+     "9,600",
+     "1998"
+    ],
+    [
+     "Birchwood",
+     "120",
+     "12",
+     "1,200",
+     "21,000",
+     "1975"
+    ],
+    [
+     "Carrow",
+     "36",
+     "0",
+     "1,800",
+     "8,100",
+     "2015"
+    ],
+    [
+     "Denholm",
+     "80",
+     "6",
+     "1,350",
+     "14,400",
+     "1988"
+    ],
+    [
+     "Everly",
+     "64",
+     "8",
+     "1,600",
+     "12,800",
+     "2008"
+    ],
+    [
+     "Fallowfield",
+     "100",
+     "5",
+     "1,150",
+     "16,000",
+     "1969"
+    ],
+    [
+     "Granger",
+     "54",
+     "9",
+     "1,500",
+     "10,800",
+     "2001"
+    ]
+   ],
+   "statements": [
+    [
+     "The building with the highest vacancy rate (vacant units ÷ units) was built after 2000.",
+     true
+    ],
+    [
+     "Carrow collects more rent per month than Granger does.",
+     false
+    ],
+    [
+     "The oldest building has the lowest maintenance cost per unit.",
+     true
+    ]
+   ],
+   "explanation": "Granger (9 of 54, about 16.7%) has the highest vacancy rate, ahead of Everly's 12.5%, and was built in 2001. Carrow has no vacancies and the highest rent but collects 36 × $1,800 = $64,800, less than Granger's 45 × $1,500 = $67,500. Fallowfield (1969) spends $160 per unit, the lowest; Birchwood is next at $175."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 4,
+   "stem": "The table shows specifications and first-year sales for six models of wireless earbuds made by a single fictional manufacturer. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Model",
+     "Price ($)",
+     "Battery life (h)",
+     "Weight per bud (g)",
+     "Units sold (thousands)",
+     "Avg. rating"
+    ],
+    [
+     "K1",
+     "49",
+     "6",
+     "5.2",
+     "220",
+     "4.0"
+    ],
+    [
+     "K2",
+     "79",
+     "8",
+     "4.8",
+     "180",
+     "4.3"
+    ],
+    [
+     "K3",
+     "119",
+     "10",
+     "5.5",
+     "95",
+     "4.5"
+    ],
+    [
+     "L1",
+     "59",
+     "6.5",
+     "4.1",
+     "160",
+     "4.1"
+    ],
+    [
+     "L2",
+     "99",
+     "9",
+     "6.0",
+     "130",
+     "4.4"
+    ],
+    [
+     "M1",
+     "149",
+     "12",
+     "5.8",
+     "60",
+     "4.7"
+    ]
+   ],
+   "statements": [
+    [
+     "The lightest model offers more hours of battery life per dollar of price than any other model.",
+     false
+    ],
+    [
+     "Every model priced above $90 has a battery life of at least 9 hours.",
+     true
+    ],
+    [
+     "The model with the highest sales revenue (price × units sold) is the model with the second-highest number of units sold.",
+     true
+    ]
+   ],
+   "explanation": "K2 has the highest revenue (79 × 180 = $14,220 thousand) and the second-highest unit sales (180 thousand, behind K1's 220). The models above $90 (K3, L2, M1) last 10, 9 and 12 hours. L1 is lightest but gives about 0.110 hours per dollar, less than K1's about 0.122."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 5,
+   "stem": "The table shows one year of operating data for seven fishing vessels in a cooperative fleet. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Vessel",
+     "Days at sea",
+     "Catch (tonnes)",
+     "Crew",
+     "Fuel cost ($ thousands)"
+    ],
+    [
+     "Marlowe",
+     "120",
+     "360",
+     "8",
+     "180"
+    ],
+    [
+     "Sea Thistle",
+     "95",
+     "266",
+     "6",
+     "133"
+    ],
+    [
+     "Grey Heron",
+     "140",
+     "392",
+     "10",
+     "238"
+    ],
+    [
+     "Northwind",
+     "80",
+     "248",
+     "5",
+     "104"
+    ],
+    [
+     "Kittiwake",
+     "110",
+     "297",
+     "7",
+     "165"
+    ],
+    [
+     "Sandpiper",
+     "100",
+     "310",
+     "6",
+     "150"
+    ],
+    [
+     "Bright Shoal",
+     "130",
+     "351",
+     "8",
+     "221"
+    ]
+   ],
+   "statements": [
+    [
+     "Grey Heron had the lowest catch per crew member.",
+     true
+    ],
+    [
+     "Northwind had a higher catch per day at sea than every other vessel.",
+     false
+    ],
+    [
+     "Every vessel's fuel cost per tonne of catch was below $500.",
+     false
+    ]
+   ],
+   "explanation": "Northwind and Sandpiper tie at 3.1 tonnes per day, so Northwind is not higher than every other vessel. Grey Heron's 39.2 tonnes per crew member is lowest; Kittiwake is next at about 42.4. Several vessels exceed $500 per tonne, for example Grey Heron at about $607 and Bright Shoal at about $630."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 4,
+   "stem": "The table shows size, use and facilities for six parks in one town. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Park",
+     "Area (ha)",
+     "Weekly visitors",
+     "Trees",
+     "Benches"
+    ],
+    [
+     "Ashlea Green",
+     "12",
+     "4,800",
+     "600",
+     "40"
+    ],
+    [
+     "Bowling Meadow",
+     "30",
+     "9,000",
+     "1,800",
+     "75"
+    ],
+    [
+     "Copse Hill",
+     "8",
+     "2,400",
+     "720",
+     "20"
+    ],
+    [
+     "Dunstan Gardens",
+     "5",
+     "3,500",
+     "250",
+     "35"
+    ],
+    [
+     "Elder Common",
+     "45",
+     "11,250",
+     "3,150",
+     "90"
+    ],
+    [
+     "Fiddler's Field",
+     "18",
+     "5,400",
+     "900",
+     "45"
+    ]
+   ],
+   "statements": [
+    [
+     "Dunstan Gardens has the most weekly visitors per hectare.",
+     true
+    ],
+    [
+     "The park with the most trees per hectare has the fewest benches.",
+     true
+    ],
+    [
+     "Exactly two parks have 300 weekly visitors per hectare.",
+     false
+    ]
+   ],
+   "explanation": "Dunstan Gardens has 700 visitors per hectare, far above Ashlea Green's 400. Three parks (Bowling Meadow, Copse Hill, Fiddler's Field) have exactly 300 visitors per hectare, not two. Copse Hill has the most trees per hectare (90) and the fewest benches (20)."
+  },
+  {
+   "kind": "ta",
+   "skill": "GM-DI-02",
+   "diff": 5,
+   "stem": "The table shows production and defect counts for six plants of a parts manufacturer in the first two quarters of the year. For each statement, select True if it is true based on the information in the table; otherwise select False.",
+   "table": [
+    [
+     "Plant",
+     "Q1 units produced",
+     "Q1 defective units",
+     "Q2 units produced",
+     "Q2 defective units"
+    ],
+    [
+     "Arnhold",
+     "40,000",
+     "800",
+     "44,000",
+     "660"
+    ],
+    [
+     "Calloway",
+     "25,000",
+     "750",
+     "20,000",
+     "500"
+    ],
+    [
+     "Durnford",
+     "60,000",
+     "900",
+     "62,000",
+     "1,240"
+    ],
+    [
+     "Esterly",
+     "18,000",
+     "540",
+     "24,000",
+     "480"
+    ],
+    [
+     "Holcombe",
+     "32,000",
+     "480",
+     "40,000",
+     "480"
+    ],
+    [
+     "Ingleby",
+     "50,000",
+     "1,250",
+     "50,000",
+     "1,000"
+    ]
+   ],
+   "statements": [
+    [
+     "Holcombe produced fewer defective units in Q2 than in Q1.",
+     false
+    ],
+    [
+     "Durnford was the only plant whose defect rate was higher in Q2 than in Q1.",
+     true
+    ],
+    [
+     "The combined defect rate of all six plants was lower in Q2 than in Q1.",
+     true
+    ]
+   ],
+   "explanation": "Durnford's rate rose from 1.5% to 2.0%; every other plant's rate fell (for example Holcombe from 1.5% to 1.2%). Combined, Q1 is 4,720/225,000 ≈ 2.10% and Q2 is 4,360/240,000 ≈ 1.82%. Holcombe's defect rate fell, but its count of defective units stayed at 480; a lower rate is not the same as fewer defects."
+  }
+ ]
+}

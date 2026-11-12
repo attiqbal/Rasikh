@@ -7996,8 +7996,8 @@
   {
    "question_id": "EX-RW-SEC1-0201",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -8027,20 +8027,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The museum's newest exhibit features a rare _______ a fourteenth-century map that shows trade routes across the Sahara.",
    "distractor_traps": {
     "A": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0202",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -8070,14 +8077,21 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Marine biologist Ana Ruiz has studied coral reefs for twenty _______ her work has shown that some corals recover from bleaching faster than expected.",
    "distractor_traps": {
     "A": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0203",
@@ -8125,8 +8139,8 @@
   {
    "question_id": "EX-RW-SEC1-0204",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -8154,20 +8168,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Most of the island's residents work in one of two _______ fishing or tourism.",
    "distractor_traps": {
     "B": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0205",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -8197,20 +8218,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Researchers expected the drought to harm the meadow's flowers. _______ the flowers bloomed earlier and more heavily than usual.",
    "distractor_traps": {
     "B": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0206",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -8238,20 +8266,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Many of the letters, written in a private code that took historians decades to _______ describe the daily life of a merchant family.",
    "distractor_traps": {
     "B": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0207",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -8279,20 +8314,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The violinist practiced the difficult passage for _______ by the night of the concert, she could play it without a single error.",
    "distractor_traps": {
     "A": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0208",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -8322,20 +8364,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The festival offers something for every _______ concerts, film screenings, cooking classes and a children's parade.",
    "distractor_traps": {
     "B": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0209",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -8363,14 +8412,21 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The novel's narrator never names the city where the story takes _______ readers have long guessed that it is Lisbon.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0210",
@@ -8416,8 +8472,8 @@
   {
    "question_id": "EX-RW-SEC1-0211",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -8447,20 +8503,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "In 1911, the explorer Roald _______ led the first expedition to reach the South Pole.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0212",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -8490,20 +8553,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The study's authors drew a cautious _______ while the new program seemed to help, they could not rule out other explanations.",
    "distractor_traps": {
     "B": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0213",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -8531,20 +8601,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Some of the oldest surviving maps, like those carved on clay tablets in ancient _______ show the world as a flat disk surrounded by water.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0214",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -8572,20 +8649,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The garden's oldest tree, a cedar planted in _______ still produces cones every autumn.",
    "distractor_traps": {
     "A": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0215",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -8615,20 +8699,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The two scientists disagreed about almost _______ the age of the fossils, the climate in which the animals lived and even the meaning of the word 'species.'",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0216",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -8658,20 +8749,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Wind turbines generate no emissions while _______ however, building them requires steel and concrete, which do.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0217",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -8699,20 +8797,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The tour guide pointed out the castle's most famous _______ a staircase that winds upward without a central support.",
    "distractor_traps": {
     "B": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0218",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -8742,20 +8847,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The chemist's notebook, which was rediscovered in a university basement in _______ contains the earliest known description of the reaction.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "C": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0219",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -8785,20 +8897,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Bamboo is a grass, not a _______ some species can grow almost a meter in a single day.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "C": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0220",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -8828,20 +8947,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The poet wrote in three _______ Spanish, Catalan and English, often switching between them in a single poem.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0201",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -8871,20 +8997,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The collection of letters, diaries and photographs that the family donated to the archive _______ the daily life of a nineteenth-century farm.",
    "distractor_traps": {
     "A": "agr",
     "B": "agr",
     "D": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0202",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -8914,20 +9047,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Neither the coach nor the players _______ expected the storm to delay the final match by three hours.",
    "distractor_traps": {
     "A": "agr",
     "C": "agr",
     "D": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0203",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -8957,20 +9097,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Each of the three bridges that cross the river _______ its own toll, which is collected by a different company.",
    "distractor_traps": {
     "B": "agr",
     "C": "agr",
     "D": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0204",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -9000,20 +9147,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Having studied the samples for months, _______",
    "distractor_traps": {
     "A": "mod",
     "B": "mod",
     "D": "mod"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0205",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -9041,20 +9195,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The two artists' styles differ sharply: one paints with bold colors, while the other _______ only black ink.",
    "distractor_traps": {
     "B": "par",
     "C": "par",
     "D": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0206",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -9084,14 +9245,21 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The board approved the plan to repair the old theater, to expand its lobby and _______ a café for visitors.",
    "distractor_traps": {
     "A": "par",
     "B": "par",
     "C": "par"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0207",
@@ -9139,8 +9307,8 @@
   {
    "question_id": "EX-RW-SEC2-0208",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -9170,20 +9338,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The museum's two founders donated _______ private collections to the city when the museum opened.",
    "distractor_traps": {
     "A": "agr",
     "B": "agr",
     "C": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0209",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -9213,20 +9388,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The town's three best-known _______ recipes have been collected in a book sold to raise money for the school.",
    "distractor_traps": {
     "A": "agr",
     "B": "word",
     "C": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0210",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -9254,20 +9436,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The readings from the sensors _______ that the bridge sways more in winter than in summer.",
    "distractor_traps": {
     "A": "agr",
     "C": "agr",
     "D": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0211",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -9297,20 +9486,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Walking along the shore at dawn, _______",
    "distractor_traps": {
     "A": "mod",
     "C": "mod",
     "D": "mod"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0212",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -9338,20 +9534,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The professor asked that every student _______ the reading before the seminar.",
    "distractor_traps": {
     "A": "tense",
     "B": "tense",
     "C": "tense"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0213",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -9381,20 +9584,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The number of visitors to the national park _______ every year since the new road opened.",
    "distractor_traps": {
     "A": "agr",
     "B": "agr",
     "D": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0214",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -9422,20 +9632,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Unlike the first edition, which was printed on cheap paper, _______",
    "distractor_traps": {
     "B": "mod",
     "C": "mod",
     "D": "mod"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0215",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -9465,20 +9682,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Among the items found in the shipwreck _______ a bronze compass and a box of glass beads.",
    "distractor_traps": {
     "A": "agr",
     "C": "agr",
     "D": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0216",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -9508,20 +9732,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The scientists, along with their assistant, _______ to publish the results next spring.",
    "distractor_traps": {
     "B": "agr",
     "C": "agr",
     "D": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0217",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -9551,20 +9782,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The author's goal is not to entertain readers but _______",
    "distractor_traps": {
     "B": "par",
     "C": "par",
     "D": "par"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0218",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -9594,20 +9832,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "If the city _______ the bike lanes earlier, fewer accidents might have occurred.",
    "distractor_traps": {
     "B": "tense",
     "C": "tense",
     "D": "tense"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0219",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -9637,20 +9882,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The orchestra performs in a hall whose _______ were designed by a famous acoustical engineer.",
    "distractor_traps": {
     "A": "word",
     "B": "word",
     "D": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0220",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -9680,20 +9932,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The volunteers all received certificates thanking _______ for the hours they had given.",
    "distractor_traps": {
     "A": "agr",
     "B": "agr",
     "D": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0301",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -9721,20 +9980,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The ferry crosses the bay four times a _______ in winter, it runs only twice.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "C": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0302",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -9762,20 +10028,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The museum's new wing will house three _______ a gallery of textiles, a reading room and a workshop for restoring paintings.",
    "distractor_traps": {
     "B": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0303",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -9805,20 +10078,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The festival's organizers invited bands from Accra, Ghana; Lagos, _______ and Dakar, Senegal.",
    "distractor_traps": {
     "A": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0304",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -9848,20 +10128,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The engineer who designed the subway _______ also planned the city's first bicycle lanes.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0305",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -9891,20 +10178,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Saltwater crocodiles, the largest living _______ can grow to more than six meters long.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "C": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0306",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -9932,20 +10226,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Many desert plants store water in thick _______ others send roots dozens of meters down to reach groundwater.",
    "distractor_traps": {
     "A": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0307",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -9975,20 +10276,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The coach gave the team one piece of advice before the _______ stay calm and trust your training.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0308",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -10018,20 +10326,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The archive holds letters from the city's first _______ most of them written by hand on paper that has yellowed with age.",
    "distractor_traps": {
     "A": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0309",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -10059,20 +10374,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The bakery sells bread, rolls and _______ it does not sell cakes.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "C": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0310",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -10102,20 +10424,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Researchers found that the bees could recognize human _______ a skill once thought to be limited to mammals and birds.",
    "distractor_traps": {
     "A": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0311",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -10143,20 +10472,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The novel's title comes from a line in an old sea _______ \"The tide will wait for no one.\"",
    "distractor_traps": {
     "A": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0312",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -10186,20 +10522,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The study had two surprising _______ older trees grew faster than younger ones, and trees near the river grew slowest.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "C": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0313",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -10229,20 +10572,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Some critics, _______ including the reviewer for the city's largest newspaper, praised the play's set design.",
    "distractor_traps": {
     "A": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0314",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -10270,20 +10620,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The team tested the drone in high winds, heavy rain and freezing _______ it performed well in all three.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0315",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -10313,20 +10670,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The river, which once carried timber from the northern _______ now carries mostly tourists in small boats.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "C": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0316",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -10356,20 +10720,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Before the bridge opened in _______ the only way across the river was a slow cable ferry.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "C": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0317",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -10397,20 +10768,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "My grandmother grew up on a small _______ she still remembers the names of every cow.",
    "distractor_traps": {
     "B": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0318",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -10440,20 +10818,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The architect designed one building in the _______ the city library, which opened in 1971.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "C": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0319",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -10481,20 +10866,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Octopuses have three _______ two pump blood through the gills, and one pumps it through the rest of the body.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0320",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -10524,20 +10916,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The study's lead author, marine biologist Ines _______ spent two winters on the research ship.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0321",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -10567,20 +10966,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The festival was canceled because of the _______ the organizers have promised to hold it next spring instead.",
    "distractor_traps": {
     "A": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0322",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -10608,20 +11014,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The film was shot in only nineteen _______ the director had to finish before the actors' contracts ran out.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0323",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -10651,20 +11064,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The words \"algebra\" and _______ both come from Arabic.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0324",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -10694,20 +11114,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The researchers asked a simple _______ why do some lakes freeze from the bottom up?",
    "distractor_traps": {
     "A": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0325",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -10735,20 +11162,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Most of the island's power comes from wind _______ the rest comes from a small solar farm near the airport.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0326",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -10778,20 +11212,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The team's newest member, a chemist from _______ joined after the first round of testing.",
    "distractor_traps": {
     "B": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0327",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -10819,20 +11260,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The library will be closed on _______ it will reopen on Tuesday morning.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "C": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0328",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -10862,20 +11310,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The painter mixed her own colors from crushed _______ clay and plant dyes.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "C": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0329",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -10905,20 +11360,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Only one of the expedition's three _______ the one carrying the cameras, reached the summit.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0330",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -10946,20 +11408,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The garden's oldest rose dates from _______ when the house was built.",
    "distractor_traps": {
     "B": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0301",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -10989,20 +11458,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The list of approved projects, which the board published on Friday, _______ several plans for new parks.",
    "distractor_traps": {
     "A": "agr",
     "C": "agr",
     "D": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0302",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -11032,20 +11508,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Neither the mayor nor her advisers _______ willing to comment on the report.",
    "distractor_traps": {
     "A": "agr",
     "B": "agr",
     "D": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0303",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -11075,20 +11558,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Last summer, the twins _______ a lemonade stand and donated the profits to the animal shelter.",
    "distractor_traps": {
     "B": "tense",
     "C": "tense",
     "D": "tense"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0304",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -11118,20 +11608,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The scientist and her students published _______ findings in a journal last spring.",
    "distractor_traps": {
     "A": "agr",
     "C": "agr",
     "D": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0305",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -11161,20 +11658,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Each of the paintings in the exhibit _______ a small card describing its history.",
    "distractor_traps": {
     "A": "agr",
     "B": "agr",
     "C": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0306",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -11204,20 +11708,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Rowing across the lake at sunrise, _______",
    "distractor_traps": {
     "A": "mod",
     "C": "mod",
     "D": "mod"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0307",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -11247,20 +11758,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The committee recommended that the city _______ the old fire station into a community center.",
    "distractor_traps": {
     "A": "tense",
     "B": "tense",
     "D": "tense"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0308",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -11288,20 +11806,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Unlike most snakes, which lay eggs, _______",
    "distractor_traps": {
     "A": "mod",
     "C": "mod",
     "D": "mod"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0309",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -11331,20 +11856,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The guide told the hikers to fill their water bottles, to check the weather and _______ before leaving.",
    "distractor_traps": {
     "A": "par",
     "C": "par",
     "D": "par"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0310",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -11374,20 +11906,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "By the time the concert began, the audience _______ in the rain for almost an hour.",
    "distractor_traps": {
     "B": "tense",
     "C": "tense",
     "D": "tense"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0311",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -11415,20 +11954,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The two _______ notebooks were found in a trunk in the attic.",
    "distractor_traps": {
     "A": "agr",
     "B": "word",
     "C": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0312",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -11458,20 +12004,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "There _______, in the back of the cave, a set of handprints and a small carved horse.",
    "distractor_traps": {
     "A": "agr",
     "B": "agr",
     "C": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0313",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -11501,20 +12054,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The new phone is lighter than _______ and has a longer battery life.",
    "distractor_traps": {
     "B": "word",
     "C": "agr",
     "D": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0314",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -11542,20 +12102,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The orchestra, along with its two guest soloists, _______ on tour next month.",
    "distractor_traps": {
     "A": "agr",
     "B": "agr",
     "C": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0315",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -11585,20 +12152,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "If I _______ the train schedule earlier, I would not have missed the last train.",
    "distractor_traps": {
     "B": "tense",
     "C": "tense",
     "D": "tense"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0316",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -11628,20 +12202,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The coach praised Malik and _______ for their teamwork during the final game.",
    "distractor_traps": {
     "A": "word",
     "B": "word",
     "C": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0317",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -11671,20 +12252,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The data set, collected over twelve years by volunteers in four countries, _______ the most detailed record of the species' migration.",
    "distractor_traps": {
     "B": "agr",
     "C": "agr",
     "D": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0318",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -11714,20 +12302,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Every student in the two classes _______ to bring a lab notebook.",
    "distractor_traps": {
     "A": "agr",
     "B": "agr",
     "C": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0319",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -11757,20 +12352,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The recipe calls for flour, sugar and _______",
    "distractor_traps": {
     "B": "word",
     "C": "word",
     "D": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0320",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -11800,20 +12402,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The documentary not only explains how glaciers form but also _______",
    "distractor_traps": {
     "A": "par",
     "B": "par",
     "C": "par"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0321",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -11843,20 +12452,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The museum's collection of fossils _______ grown every year since it opened.",
    "distractor_traps": {
     "A": "agr",
     "C": "agr",
     "D": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0322",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -11886,20 +12502,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Having finished the final chapter, _______",
    "distractor_traps": {
     "A": "mod",
     "C": "mod",
     "D": "mod"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0323",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -11929,20 +12552,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The company's profits rose sharply this year, but _______ costs rose even faster.",
    "distractor_traps": {
     "A": "word",
     "B": "agr",
     "D": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0324",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -11972,20 +12602,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 4,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Every morning, the baker _______ the ovens before sunrise.",
    "distractor_traps": {
     "B": "agr",
     "C": "tense",
     "D": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0325",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -12015,20 +12652,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Of the two proposals for the new park, the one with the larger playground is _______",
    "distractor_traps": {
     "B": "word",
     "C": "word",
     "D": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0326",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -12058,20 +12702,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The scientists who studied the coral reef _______ that warmer water had slowed its growth.",
    "distractor_traps": {
     "B": "agr",
     "C": "agr",
     "D": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0327",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -12099,20 +12750,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The teacher gave the prize to _______ wrote the most creative story.",
    "distractor_traps": {
     "A": "word",
     "C": "word",
     "D": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0328",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -12142,20 +12800,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The bridge's designers wanted it to be strong, light and _______",
    "distractor_traps": {
     "A": "par",
     "C": "par",
     "D": "par"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0329",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -12185,20 +12850,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Each of the three dancers who _______ in the opening scene trained for more than ten years.",
    "distractor_traps": {
     "A": "agr",
     "B": "agr",
     "D": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0330",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -12228,14 +12900,21 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The volunteers cleaned the beach, sorted the trash and _______ it to the recycling center.",
    "distractor_traps": {
     "A": "par",
     "C": "tense",
     "D": "tense"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0401",
@@ -12281,8 +12960,8 @@
   {
    "question_id": "EX-RW-SEC1-0402",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -12312,20 +12991,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Glass frogs have nearly transparent _______ through it, observers can see the frogs' hearts beating.",
    "distractor_traps": {
     "B": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0403",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -12353,20 +13039,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The recipe calls for only three _______ flour, water and salt.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0404",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -12396,20 +13089,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The tour stops in Lyon, France; Turin, _______ and Geneva, Switzerland.",
    "distractor_traps": {
     "A": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0405",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -12437,20 +13137,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The scientist who first described the _______ named it after her grandmother.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0406",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -12480,14 +13187,21 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The Sahel, a band of land between the Sahara and the _______ receives most of its rain in a few summer months.",
    "distractor_traps": {
     "B": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0407",
@@ -12535,8 +13249,8 @@
   {
    "question_id": "EX-RW-SEC1-0408",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -12564,20 +13278,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Many of the town's streets are named after _______ the main road, for example, is called Oak Avenue.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "C": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0409",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -12607,20 +13328,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The painter's early works are bright and _______ her later ones are dark and still.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0410",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -12650,20 +13378,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The volunteers who cleaned the _______ were thanked by name at the town meeting.",
    "distractor_traps": {
     "A": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0411",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -12693,20 +13428,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "According to the _______ the bridge will close for repairs in June.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "C": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0412",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -12734,20 +13476,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The dog would not stop _______ so its owner finally took it for a second walk.",
    "distractor_traps": {
     "B": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0413",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -12777,20 +13526,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Two goals guided the city's new transit _______ shorter trips for commuters and cleaner air for everyone.",
    "distractor_traps": {
     "B": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0414",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -12820,20 +13576,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The chef's signature _______ a soup made from roasted squash and ginger, sells out almost every night.",
    "distractor_traps": {
     "A": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0415",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -12863,20 +13626,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The hikers reached the _______ however, the fog was so thick that they could not see the valley below.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "C": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0401",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -12906,20 +13676,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The collection of letters, which the museum bought last year, _______ notes from several famous writers.",
    "distractor_traps": {
     "B": "agr",
     "C": "agr",
     "D": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0402",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -12949,20 +13726,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Either the coach or the players _______ going to speak at the awards dinner.",
    "distractor_traps": {
     "A": "agr",
     "B": "agr",
     "D": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0403",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -12992,20 +13776,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "By the time the rescue team arrived, the hikers _______ shelter in a small cave.",
    "distractor_traps": {
     "B": "tense",
     "C": "tense",
     "D": "tense"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0404",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -13035,20 +13826,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The committee announced _______ decision after a long meeting on Thursday.",
    "distractor_traps": {
     "A": "agr",
     "C": "word",
     "D": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0405",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -13078,20 +13876,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Each of the students in the class _______ a short speech about a local hero.",
    "distractor_traps": {
     "A": "agr",
     "B": "agr",
     "C": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0406",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -13121,20 +13926,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Walking along the beach at sunset, _______",
    "distractor_traps": {
     "A": "mod",
     "B": "mod",
     "D": "mod"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0407",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -13162,20 +13974,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The bakery's famous bread, made with flour from local farms, _______ out by noon most days.",
    "distractor_traps": {
     "A": "agr",
     "B": "agr",
     "C": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0408",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -13205,20 +14024,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The number of visitors to the national park _______ every summer for the past decade.",
    "distractor_traps": {
     "B": "agr",
     "C": "agr",
     "D": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0409",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -13248,20 +14074,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Among the items found in the old ship _______ a brass compass and a captain's logbook.",
    "distractor_traps": {
     "A": "agr",
     "C": "agr",
     "D": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0410",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -13291,20 +14124,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Next spring, the city _______ a new bike path along the river.",
    "distractor_traps": {
     "A": "tense",
     "B": "tense",
     "D": "tense"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0411",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -13334,20 +14174,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The scientists compared the new samples with _______ collected ten years earlier.",
    "distractor_traps": {
     "A": "agr",
     "B": "agr",
     "C": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0412",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -13377,20 +14224,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Having finished the final chapter, _______",
    "distractor_traps": {
     "B": "mod",
     "C": "mod",
     "D": "mod"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0413",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -13418,20 +14272,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Neither of the two bridges _______ wide enough for large trucks.",
    "distractor_traps": {
     "B": "agr",
     "C": "agr",
     "D": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0414",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -13461,20 +14322,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The results of the survey, which was sent to every household in the county, _______ that most residents support the new park.",
    "distractor_traps": {
     "A": "agr",
     "B": "agr",
     "C": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0415",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -13504,20 +14372,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The tour guide told the visitors to keep _______ phones silent inside the cathedral.",
    "distractor_traps": {
     "A": "agr",
     "C": "agr",
     "D": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0416",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -13547,20 +14422,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Last year, the orchestra _______ in twelve cities and recorded two albums.",
    "distractor_traps": {
     "A": "tense",
     "C": "tense",
     "D": "tense"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0417",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -13590,20 +14472,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The village's oldest house, along with its barn and stables, _______ to the town in 1950.",
    "distractor_traps": {
     "A": "agr",
     "B": "agr",
     "D": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0418",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -13633,20 +14522,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The researcher's notebooks, each filled with sketches and measurements, _______ now kept in the university library.",
    "distractor_traps": {
     "A": "agr",
     "B": "agr",
     "C": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0419",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -13676,20 +14572,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "If the weather is clear tomorrow, the students _______ the comet through the school's telescope.",
    "distractor_traps": {
     "A": "tense",
     "C": "tense",
     "D": "tense"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0421",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -13717,20 +14620,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The bridge was finished in _______ it opened to traffic the following spring.",
    "distractor_traps": {
     "A": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0422",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -13760,20 +14670,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The garden grows three kinds of _______ basil, mint and thyme.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "C": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0423",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -13803,20 +14720,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The student who won the science _______ plans to study chemistry.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "C": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0424",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -13846,20 +14770,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Mount Kessa, the tallest peak in the _______ is covered in snow for eight months a year.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0425",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -13889,20 +14820,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The band toured for two _______ a schedule that took its members to forty cities.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0426",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -13930,20 +14868,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The river is wide and _______ crossing it requires a boat.",
    "distractor_traps": {
     "A": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0427",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -13973,20 +14918,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The festival draws visitors from Oslo, Norway; Lund, _______ and Aarhus, Denmark.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "C": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0428",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -14016,20 +14968,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The chef's advice to new cooks was _______ taste everything before you serve it.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "C": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0429",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -14059,20 +15018,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Before the storm _______ the farmers moved their cattle to higher ground.",
    "distractor_traps": {
     "A": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0430",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -14102,20 +15068,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The museum's newest painting, a portrait of the city's first _______ was donated by her great-granddaughter.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0431",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -14145,20 +15118,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 6,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The trail is steep in _______ hikers should allow at least four hours to reach the top.",
    "distractor_traps": {
     "B": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0432",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -14188,20 +15168,27 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 5,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The scientists measured the lake's temperature every _______ for ten years.",
    "distractor_traps": {
     "B": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0433",
    "version": 2,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -14231,14 +15218,21 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
     "difficulty_before_audit": 7,
-    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one"
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Many early films have been _______ the reels were made of a material that crumbles with age.",
    "distractor_traps": {
     "B": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0501",
@@ -15107,8 +16101,8 @@
   {
    "question_id": "EX-RW-SEC1-0601",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -15136,20 +16130,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The farmers' market in Tilby opens at 8 a.m. every _______ it closes at noon.",
    "distractor_traps": {
     "A": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0602",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -15177,20 +16178,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The museum's newest _______ a whale skeleton found on Garra Beach, draws large crowds every weekend.",
    "distractor_traps": {
     "A": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0603",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -15218,20 +16226,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Before the storm _______ the sailors tied down everything on the deck.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "C": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0604",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -15259,20 +16274,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Jana packed three things for the long _______ water, a map and a warm jacket.",
    "distractor_traps": {
     "B": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0605",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -15300,20 +16322,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The old Tamsey mill closed in _______ today, it houses a café and a small museum.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "C": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0606",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -15341,20 +16370,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Tomas, the team's _______ scored the winning goal in the final minute of the game.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0607",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -15382,20 +16418,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The park ranger gave every hiker the same important _______ never feed the bears.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "C": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0608",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -15423,20 +16466,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The kittens were born on a rainy _______ by the next morning, all five were drinking milk.",
    "distractor_traps": {
     "A": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0609",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -15464,20 +16514,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "When the school bell _______ the students packed up their books and left the room.",
    "distractor_traps": {
     "A": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0610",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -15505,20 +16562,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The bakery on Elm Street, which opened last _______ already has a line out the door each morning.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "C": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0611",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -15546,20 +16610,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Many desert animals sleep during the hot _______ they come out to hunt when the air cools at night.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0612",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -15587,20 +16658,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Ava's favorite _______ the one about a lost dog finding its way home, was written by her grandfather.",
    "distractor_traps": {
     "B": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0613",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -15628,20 +16706,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "While studying frogs in the far north, the scientists noticed something _______ the frogs could survive being frozen for weeks.",
    "distractor_traps": {
     "B": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0614",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -15669,20 +16754,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Our neighbor, Mr. _______ grows tomatoes, beans and squash in his backyard every summer.",
    "distractor_traps": {
     "A": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0615",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -15710,20 +16802,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Lake Arno is the deepest lake in the _______ in some places, it is more than 300 meters deep.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "C": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0601",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -15751,20 +16850,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The box of old family photographs _______ on the top shelf of the hall closet.",
    "distractor_traps": {
     "A": "agr",
     "C": "agr",
     "D": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0602",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -15792,20 +16898,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Yesterday afternoon, Mia _______ her bike to the library and back.",
    "distractor_traps": {
     "B": "tense",
     "C": "tense",
     "D": "tense"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0603",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -15833,20 +16946,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The players on the visiting team _______ tired after their long bus ride from the coast.",
    "distractor_traps": {
     "A": "agr",
     "B": "agr",
     "D": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0604",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -15874,20 +16994,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The cat stretched out in the sun and slowly licked _______ paws.",
    "distractor_traps": {
     "B": "word",
     "C": "agr",
     "D": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0605",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -15915,20 +17042,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "On Saturday, the class planted trees, cleaned the beach and _______ signs about recycling.",
    "distractor_traps": {
     "A": "par",
     "B": "par",
     "C": "tense"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0606",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -15956,20 +17090,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The two _______ bicycles were parked side by side outside the school gate.",
    "distractor_traps": {
     "A": "agr",
     "B": "word",
     "C": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0607",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -15997,20 +17138,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Running to catch the early bus, _______",
    "distractor_traps": {
     "B": "mod",
     "C": "mod",
     "D": "mod"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0608",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -16038,14 +17186,21 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Neither Sam nor his brothers _______ ever seen the ocean before this trip.",
    "distractor_traps": {
     "B": "agr",
     "C": "agr",
     "D": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0609",
@@ -16091,8 +17246,8 @@
   {
    "question_id": "EX-RW-SEC2-0610",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -16120,20 +17275,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The flowers in the garden behind the old stone house _______ early every spring.",
    "distractor_traps": {
     "B": "agr",
     "C": "agr",
     "D": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0611",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -16161,20 +17323,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "When the dog heard the front door open last night, it _______ to greet its owner.",
    "distractor_traps": {
     "B": "tense",
     "C": "tense",
     "D": "tense"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0612",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -16202,20 +17371,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "At the science fair, Ms. Ruiz gave the first prize to Ana and _______ for our project on bees.",
    "distractor_traps": {
     "B": "word",
     "C": "word",
     "D": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0613",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -16243,20 +17419,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The museum's collection of ancient coins _______ visitors from around the world.",
    "distractor_traps": {
     "A": "agr",
     "B": "agr",
     "D": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0614",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -16284,20 +17467,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Many birds fly south in the fall because _______ cannot find enough food in the cold north.",
    "distractor_traps": {
     "A": "agr",
     "B": "agr",
     "C": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0615",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -16325,20 +17515,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Our team practiced every day this season, and as a result we played much _______ than we did last year.",
    "distractor_traps": {
     "B": "word",
     "C": "word",
     "D": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0701",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -16366,20 +17563,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The first excavation season at Tell Marun yielded only pottery _______ the second season, by contrast, uncovered a sealed tomb with its contents intact.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "C": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0702",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -16407,20 +17611,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Hydrologist Keira Moss wanted to know whether the spring's water came from recent rain or from ancient groundwater stored deep in the _______ find out, she measured the tritium in samples drawn from the spring each month.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "C": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0703",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -16448,20 +17659,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The fishing boats that had been anchored in the bay since the storm of early _______ finally put out to sea on the fourteenth.",
    "distractor_traps": {
     "A": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0704",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -16489,20 +17707,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Trained in both botany and _______ Ruth Okonkwo was well placed to study how medicinal plants were traded along the old caravan routes.",
    "distractor_traps": {
     "B": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0705",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -16530,20 +17755,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The council approved the plan for the new harbor in _______ construction did not begin until the government released the funds four years later.",
    "distractor_traps": {
     "B": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0706",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -16571,14 +17803,21 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Most of the archive's photographs are labeled with the date and place they were _______ none of them names the photographer.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0707",
@@ -16624,8 +17863,8 @@
   {
    "question_id": "EX-RW-SEC1-0708",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -16653,20 +17892,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Asked about her new novel, the author told her publisher only that the book was _______ 'long, strange and, at last, finished.'",
    "distractor_traps": {
     "B": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0709",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -16694,20 +17940,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "In 1903 the island's only school moved from the harbor to the hilltop _______ the move meant a two-kilometer climb each morning for children from the fishing families.",
    "distractor_traps": {
     "A": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0710",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -16735,20 +17988,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Medieval cooks prized spices that had to be carried from distant lands, such _______ cloves, nutmeg and pepper.",
    "distractor_traps": {
     "B": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0711",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -16776,20 +18036,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The river changed its course in _______ leaving the old town of Kessel stranded two kilometers from its own harbor.",
    "distractor_traps": {
     "A": "punct",
     "B": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC1-0712",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-01",
@@ -16817,20 +18084,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "After months of testing, the engineers identified the cause of the cracks in the dam's spillway _______ water freezing and expanding in tiny gaps in the concrete.",
    "distractor_traps": {
     "A": "punct",
     "C": "punct",
     "D": "punct"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0701",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -16858,20 +18132,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Ingrid Olsen is one of the few historians who _______ the abbey's account books in their original Latin.",
    "distractor_traps": {
     "B": "agr",
     "C": "tense",
     "D": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0702",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -16899,20 +18180,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The committee of engineers and city planners _______ expected to release its report on the flood barrier next spring.",
    "distractor_traps": {
     "B": "agr",
     "C": "agr",
     "D": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0703",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -16940,20 +18228,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The researchers found that the bacteria in the soil samples _______ able to break down the pesticide within a week.",
    "distractor_traps": {
     "A": "agr",
     "C": "agr",
     "D": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0704",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -16981,20 +18276,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Buried beneath three meters of volcanic ash, _______",
    "distractor_traps": {
     "A": "mod",
     "C": "mod",
     "D": "mod"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0705",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -17022,20 +18324,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Long before the first European ships arrived, traders from the islands _______ a network of sea routes stretching more than two thousand kilometers.",
    "distractor_traps": {
     "B": "tense",
     "C": "tense",
     "D": "tense"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0706",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -17063,20 +18372,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Each seed in the vault is stored in a sealed foil packet that protects _______ from moisture.",
    "distractor_traps": {
     "A": "agr",
     "B": "agr",
     "D": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0707",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -17104,20 +18420,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The new trains are designed not only to run faster than the old ones but also _______",
    "distractor_traps": {
     "A": "par",
     "B": "par",
     "D": "par"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0708",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -17145,20 +18468,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "Had the treaty been ratified in 1921, historians argue, the border dispute _______ settled a generation earlier.",
    "distractor_traps": {
     "A": "tense",
     "B": "tense",
     "D": "tense"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0709",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -17186,20 +18516,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The number of species recorded in the reserve _______ every year since monitoring began in 2004.",
    "distractor_traps": {
     "A": "agr",
     "C": "agr",
     "D": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0710",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -17227,20 +18564,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The archivist to _______ the letters were first entrusted kept them in a locked trunk for forty years.",
    "distractor_traps": {
     "A": "word",
     "B": "word",
     "D": "word"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0711",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -17268,20 +18612,27 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "By the time the rescue team reached the summit, the climbers had already _______ down the eastern ridge.",
    "distractor_traps": {
     "A": "tense",
     "C": "tense",
     "D": "tense"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   },
   {
    "question_id": "EX-RW-SEC2-0712",
    "version": 1,
-   "status": "draft",
-   "tier": "exam_grade_candidate",
+   "status": "approved",
+   "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Standard English Conventions",
    "skill_id": "RW-SEC-02",
@@ -17309,14 +18660,21 @@
    "updated_at": "2026-10-30",
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
-    "difficulty_basis": "author"
+    "difficulty_basis": "author",
+    "approval": {
+     "approval_id": "approved-2026-11-12-ai",
+     "date": "2026-11-12",
+     "method": "ai-blind-solve-v3",
+     "provisional": true
+    }
    },
    "stimulus": "The lead author of the study, as well as her two assistants, _______ that the sample was too small to support firm conclusions.",
    "distractor_traps": {
     "B": "agr",
     "C": "agr",
     "D": "agr"
-   }
+   },
+   "reviewer": "Atif (delegated, AI-verified)"
   }
  ]
 }

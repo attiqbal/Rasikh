@@ -13,6 +13,10 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import approvals  # noqa: E402
+
+BATCH = sys.argv[2] if len(sys.argv) > 2 else "001"
 BANNED = re.compile(r"\b(all of the above|none of the above|cannot be determined|which of the following is not|except)\b", re.I)
 PROVIDERS = re.compile(r"\b(schweser|kaplan|wiley|analystprep|bionic turtle|mark meldrum)\b", re.I)
 
@@ -45,7 +49,7 @@ def question_problems(q: dict, skills: dict, topic: str) -> list[str]:
 
 def dropped(exam: str) -> set[str]:
     """Sets removed after the blind solves (a solver disagreed or flagged a defect)."""
-    rv = ROOT / "content" / exam / "review" / "SOLVES_sets-001.json"
+    rv = ROOT / "content" / exam / "review" / f"SOLVES_sets-{BATCH}.json"
     return set(json.loads(rv.read_text()).get("dropped_sets", [])) if rv.exists() else set()
 
 
@@ -89,9 +93,10 @@ def main(src: Path) -> None:
                     "copyright_declaration": "Original to Examutor. No CFA Institute or prep-provider text.",
                     "author": "claude-authored"})
     for exam, items in by_exam.items():
-        out = ROOT / "content" / exam / "items" / "sets-001.json"
+        approvals.stamp(items, exam)
+        out = ROOT / "content" / exam / "items" / f"sets-{BATCH}.json"
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(json.dumps({"exam": exam, "batch": "sets-001", "items": items},
+        out.write_text(json.dumps({"exam": exam, "batch": f"sets-{BATCH}", "items": items},
                                   indent=1, ensure_ascii=False) + "\n")
         print(exam, "kept", len(items) // 4, "sets")
     for r in rejected:

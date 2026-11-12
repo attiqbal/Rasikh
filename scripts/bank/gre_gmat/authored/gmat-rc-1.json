@@ -1,0 +1,647 @@
+{
+ "exam": "gmat",
+ "tag": "AR1",
+ "note": "Ten original GMAT Focus Reading Comprehension passages (science, social science, business, humanities) with four questions each on main idea/structure (GM-VR-01) and inference/detail (GM-VR-02).",
+ "items": [
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 6,
+   "stem": "The primary purpose of the passage is to",
+   "key": "challenge an accepted explanation of a trait and note a weakness in the proposed alternative",
+   "wrong": [
+    "defend the thermal melanism hypothesis against an objection drawn from recent field surveys",
+    "argue that dark pigmentation in alpine beetles provides no thermal benefit to the insects",
+    "compare laboratory and field methods for measuring how coloration affects insect body temperature",
+    "explain why ultraviolet radiation becomes more intense as altitude increases on mountain slopes"
+   ],
+   "explanation": "The passage presents Odell's challenge to the thermal melanism hypothesis, her shield alternative, and critics' reply that the alternative is equally indirect. The trap is the 'no thermal benefit' option: the passage says explicitly that Odell does not claim thermal benefits are illusory.",
+   "stimulus": "For decades, the darker coloration of beetles living at high altitude was explained by the thermal melanism hypothesis: dark bodies absorb more solar radiation, allowing insects in cold environments to reach active body temperatures sooner. The explanation is elegant, and laboratory measurements confirm that dark cuticles do warm faster under artificial light. Yet field ecologist Maren Odell has argued that the hypothesis has been accepted on the strength of its plausibility rather than its predictions. If warmth were the main benefit of darkness, Odell reasons, populations at the same altitude should be darker on shaded, north-facing slopes, where sunlight is scarce and every gain in absorption matters, than on sunny south-facing slopes. Her surveys of a ground beetle across eleven mountain ranges found the opposite pattern: the darkest individuals occurred on the most exposed slopes.\n\nOdell proposes that pigmentation in these beetles serves chiefly as a shield. The melanin that darkens the cuticle also absorbs ultraviolet radiation, which intensifies with altitude and is greatest where cover is least. On this view, the correlation between darkness and cold is incidental: high places are both colder and brighter, and the beetles are responding to brightness.\n\nOdell does not claim that thermal benefits are illusory. Her own data show that dark beetles on exposed slopes begin foraging earlier in the morning than pale ones do. Her point is narrower: a trait can confer an advantage without that advantage being the one that maintains it. Critics reply that ultraviolet damage to an insect protected by a hard cuticle has never been directly measured, and until it is, the shield hypothesis rests on an inference no less indirect than the one it seeks to replace.",
+   "passage_id": "AR1-P01"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 7,
+   "stem": "Which of the following findings would Odell most likely regard as support for the claim that warmth is the primary benefit maintaining dark coloration in the beetles?",
+   "key": "At a given altitude, beetles on shaded slopes are darker than beetles on sunny slopes.",
+   "wrong": [
+    "Dark beetles on exposed slopes begin foraging earlier in the morning than pale beetles do.",
+    "Dark cuticles warm faster than pale cuticles when both are placed under artificial light.",
+    "Beetle populations at higher altitudes are darker on average than those at lower altitudes.",
+    "Ultraviolet radiation is more intense on exposed slopes than on slopes with more cover."
+   ],
+   "explanation": "Odell states that if warmth were the main benefit, beetles at the same altitude should be darker on shaded slopes; that finding is the prediction she treats as decisive. Earlier foraging shows an advantage but, by her own argument, not which advantage maintains the trait, and the altitude correlation she calls incidental.",
+   "stimulus": "For decades, the darker coloration of beetles living at high altitude was explained by the thermal melanism hypothesis: dark bodies absorb more solar radiation, allowing insects in cold environments to reach active body temperatures sooner. The explanation is elegant, and laboratory measurements confirm that dark cuticles do warm faster under artificial light. Yet field ecologist Maren Odell has argued that the hypothesis has been accepted on the strength of its plausibility rather than its predictions. If warmth were the main benefit of darkness, Odell reasons, populations at the same altitude should be darker on shaded, north-facing slopes, where sunlight is scarce and every gain in absorption matters, than on sunny south-facing slopes. Her surveys of a ground beetle across eleven mountain ranges found the opposite pattern: the darkest individuals occurred on the most exposed slopes.\n\nOdell proposes that pigmentation in these beetles serves chiefly as a shield. The melanin that darkens the cuticle also absorbs ultraviolet radiation, which intensifies with altitude and is greatest where cover is least. On this view, the correlation between darkness and cold is incidental: high places are both colder and brighter, and the beetles are responding to brightness.\n\nOdell does not claim that thermal benefits are illusory. Her own data show that dark beetles on exposed slopes begin foraging earlier in the morning than pale ones do. Her point is narrower: a trait can confer an advantage without that advantage being the one that maintains it. Critics reply that ultraviolet damage to an insect protected by a hard cuticle has never been directly measured, and until it is, the shield hypothesis rests on an inference no less indirect than the one it seeks to replace.",
+   "passage_id": "AR1-P01"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 6,
+   "stem": "The author mentions that dark beetles on exposed slopes 'begin foraging earlier in the morning than pale ones do' primarily in order to",
+   "key": "acknowledge evidence that fits the view Odell questions while clarifying the limits of her claim",
+   "wrong": [
+    "present evidence that undermines the shield hypothesis that Odell proposes in the second paragraph",
+    "suggest that Odell has abandoned her objection to the thermal melanism hypothesis in later work",
+    "explain how exposure to ultraviolet radiation changes the daily activity patterns of the beetles",
+    "offer a new prediction that would allow researchers to decide between the two competing hypotheses"
+   ],
+   "explanation": "The foraging data show a thermal advantage exists, which the author cites to make clear that Odell's claim is narrower: the advantage may not be what maintains darkness. It does not undermine her view, since she accepts that a trait can have several advantages.",
+   "stimulus": "For decades, the darker coloration of beetles living at high altitude was explained by the thermal melanism hypothesis: dark bodies absorb more solar radiation, allowing insects in cold environments to reach active body temperatures sooner. The explanation is elegant, and laboratory measurements confirm that dark cuticles do warm faster under artificial light. Yet field ecologist Maren Odell has argued that the hypothesis has been accepted on the strength of its plausibility rather than its predictions. If warmth were the main benefit of darkness, Odell reasons, populations at the same altitude should be darker on shaded, north-facing slopes, where sunlight is scarce and every gain in absorption matters, than on sunny south-facing slopes. Her surveys of a ground beetle across eleven mountain ranges found the opposite pattern: the darkest individuals occurred on the most exposed slopes.\n\nOdell proposes that pigmentation in these beetles serves chiefly as a shield. The melanin that darkens the cuticle also absorbs ultraviolet radiation, which intensifies with altitude and is greatest where cover is least. On this view, the correlation between darkness and cold is incidental: high places are both colder and brighter, and the beetles are responding to brightness.\n\nOdell does not claim that thermal benefits are illusory. Her own data show that dark beetles on exposed slopes begin foraging earlier in the morning than pale ones do. Her point is narrower: a trait can confer an advantage without that advantage being the one that maintains it. Critics reply that ultraviolet damage to an insect protected by a hard cuticle has never been directly measured, and until it is, the shield hypothesis rests on an inference no less indirect than the one it seeks to replace.",
+   "passage_id": "AR1-P01"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 6,
+   "stem": "The critics mentioned in the last sentence would most likely agree with which of the following?",
+   "key": "The shield hypothesis depends on a harm that has not yet been directly observed.",
+   "wrong": [
+    "The slope surveys covered too few mountain ranges to support any conclusion.",
+    "Melanin in the beetles' cuticles does not absorb ultraviolet radiation.",
+    "Field data have now confirmed that warmth is the main advantage that dark coloration gives the beetles.",
+    "Beetles on exposed slopes are, on average, no darker than beetles found on shaded north-facing slopes."
+   ],
+   "explanation": "The critics say UV damage has never been measured, so the shield hypothesis rests on an inference 'no less indirect' than the thermal one. They dispute the evidence for harm, not Odell's survey results or melanin's absorption of UV.",
+   "stimulus": "For decades, the darker coloration of beetles living at high altitude was explained by the thermal melanism hypothesis: dark bodies absorb more solar radiation, allowing insects in cold environments to reach active body temperatures sooner. The explanation is elegant, and laboratory measurements confirm that dark cuticles do warm faster under artificial light. Yet field ecologist Maren Odell has argued that the hypothesis has been accepted on the strength of its plausibility rather than its predictions. If warmth were the main benefit of darkness, Odell reasons, populations at the same altitude should be darker on shaded, north-facing slopes, where sunlight is scarce and every gain in absorption matters, than on sunny south-facing slopes. Her surveys of a ground beetle across eleven mountain ranges found the opposite pattern: the darkest individuals occurred on the most exposed slopes.\n\nOdell proposes that pigmentation in these beetles serves chiefly as a shield. The melanin that darkens the cuticle also absorbs ultraviolet radiation, which intensifies with altitude and is greatest where cover is least. On this view, the correlation between darkness and cold is incidental: high places are both colder and brighter, and the beetles are responding to brightness.\n\nOdell does not claim that thermal benefits are illusory. Her own data show that dark beetles on exposed slopes begin foraging earlier in the morning than pale ones do. Her point is narrower: a trait can confer an advantage without that advantage being the one that maintains it. Critics reply that ultraviolet damage to an insect protected by a hard cuticle has never been directly measured, and until it is, the shield hypothesis rests on an inference no less indirect than the one it seeks to replace.",
+   "passage_id": "AR1-P01"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 7,
+   "stem": "Renfrew's response to the executives' objection, as described in the last sentence, functions primarily to",
+   "key": "recast the expected loss of customers as support for his own thesis",
+   "wrong": [
+    "concede that voluntary retention is costly while arguing that the cost is only temporary",
+    "deny that removing exit barriers would cause any customers to leave",
+    "show that the objection misdescribes how voluntary retention would be calculated",
+    "argue that firms should stop measuring retention altogether"
+   ],
+   "explanation": "Renfrew treats the customers who would leave as exactly the ones whose loyalty was overstated, so the objection becomes support for his thesis. He neither denies the loss nor merely calls it temporary; he reinterprets it.",
+   "stimulus": "Managers commonly treat a high customer retention rate as evidence of satisfaction, and compensation schemes at many subscription firms reward executives accordingly. Economist Tobias Renfrew has argued that this practice confuses two quite different sources of retention. Some customers stay because the product serves them better than the alternatives; others stay because leaving is costly, because their records are stored in a proprietary format, say, or because cancelling requires navigating a deliberately tedious process. Retention figures cannot distinguish between these groups, and a firm that raises switching costs can therefore improve its retention rate while its customers grow steadily less content.\n\nRenfrew's concern is not merely that the measure is imprecise but that it is corruptible. Because raising switching costs is often cheaper than improving a product, a manager rewarded on retention alone has an incentive to pursue the former. The resulting loyalty is brittle: when a competitor offers to absorb the costs of switching, by importing a customer's records free of charge, for instance, a customer base that looked secure can erode quickly.\n\nRenfrew's proposed remedy is to track what he calls voluntary retention: the share of customers who renew during a period in which the firm has temporarily removed its exit barriers, for example by offering one-click cancellation and a full export of the customer's records. Some executives object that the remedy is self-defeating, since a firm that lowers its barriers even briefly will lose customers it would otherwise have kept. Renfrew regards this objection as a confirmation of his thesis rather than a refutation of it: the customers lost are precisely those whose loyalty the conventional measure had overstated.",
+   "passage_id": "AR1-P02"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 6,
+   "stem": "The passage implies which of the following about a subscription firm whose retention rate rises after it makes cancellation more difficult?",
+   "key": "Its customers may have become less satisfied even as its retention rate improved.",
+   "wrong": [
+    "Its customers must be more satisfied with its product than they were previously.",
+    "Its voluntary retention would be higher than its conventional retention rate.",
+    "It will lose customers as soon as any competitor offers a lower subscription price.",
+    "It must have improved its product less than its main competitors have done."
+   ],
+   "explanation": "The first paragraph says a firm raising switching costs can improve retention 'while its customers grow steadily less content'. Voluntary retention would be lower, not higher, and the passage ties erosion to competitors absorbing switching costs, not to lower prices.",
+   "stimulus": "Managers commonly treat a high customer retention rate as evidence of satisfaction, and compensation schemes at many subscription firms reward executives accordingly. Economist Tobias Renfrew has argued that this practice confuses two quite different sources of retention. Some customers stay because the product serves them better than the alternatives; others stay because leaving is costly, because their records are stored in a proprietary format, say, or because cancelling requires navigating a deliberately tedious process. Retention figures cannot distinguish between these groups, and a firm that raises switching costs can therefore improve its retention rate while its customers grow steadily less content.\n\nRenfrew's concern is not merely that the measure is imprecise but that it is corruptible. Because raising switching costs is often cheaper than improving a product, a manager rewarded on retention alone has an incentive to pursue the former. The resulting loyalty is brittle: when a competitor offers to absorb the costs of switching, by importing a customer's records free of charge, for instance, a customer base that looked secure can erode quickly.\n\nRenfrew's proposed remedy is to track what he calls voluntary retention: the share of customers who renew during a period in which the firm has temporarily removed its exit barriers, for example by offering one-click cancellation and a full export of the customer's records. Some executives object that the remedy is self-defeating, since a firm that lowers its barriers even briefly will lose customers it would otherwise have kept. Renfrew regards this objection as a confirmation of his thesis rather than a refutation of it: the customers lost are precisely those whose loyalty the conventional measure had overstated.",
+   "passage_id": "AR1-P02"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 6,
+   "stem": "According to the passage, Renfrew considers the conventional retention measure corruptible because",
+   "key": "managers can raise it more cheaply by trapping customers than by improving the product",
+   "wrong": [
+    "firms can choose which retention figures to report to investors and which to withhold",
+    "customers frequently misreport their own level of satisfaction when asked in surveys",
+    "competitors can easily copy the proprietary formats in which customer records are kept",
+    "retention is calculated in different ways by firms in different industries and markets"
+   ],
+   "explanation": "The second paragraph links corruptibility to incentives: raising switching costs is often cheaper than improving a product, so a manager rewarded on retention alone will tend to do the former. The other options name problems the passage never mentions.",
+   "stimulus": "Managers commonly treat a high customer retention rate as evidence of satisfaction, and compensation schemes at many subscription firms reward executives accordingly. Economist Tobias Renfrew has argued that this practice confuses two quite different sources of retention. Some customers stay because the product serves them better than the alternatives; others stay because leaving is costly, because their records are stored in a proprietary format, say, or because cancelling requires navigating a deliberately tedious process. Retention figures cannot distinguish between these groups, and a firm that raises switching costs can therefore improve its retention rate while its customers grow steadily less content.\n\nRenfrew's concern is not merely that the measure is imprecise but that it is corruptible. Because raising switching costs is often cheaper than improving a product, a manager rewarded on retention alone has an incentive to pursue the former. The resulting loyalty is brittle: when a competitor offers to absorb the costs of switching, by importing a customer's records free of charge, for instance, a customer base that looked secure can erode quickly.\n\nRenfrew's proposed remedy is to track what he calls voluntary retention: the share of customers who renew during a period in which the firm has temporarily removed its exit barriers, for example by offering one-click cancellation and a full export of the customer's records. Some executives object that the remedy is self-defeating, since a firm that lowers its barriers even briefly will lose customers it would otherwise have kept. Renfrew regards this objection as a confirmation of his thesis rather than a refutation of it: the customers lost are precisely those whose loyalty the conventional measure had overstated.",
+   "passage_id": "AR1-P02"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 6,
+   "stem": "Which of the following best states the main point of the passage?",
+   "key": "A common loyalty measure can be inflated in ways that hide dissatisfaction, and a remedy is proposed.",
+   "wrong": [
+    "Subscription firms should permanently eliminate switching costs to keep customers satisfied.",
+    "Executive pay at subscription firms should not be tied to any customer measure.",
+    "Competitors that absorb switching costs pose the greatest single threat to the customer base of subscription firms.",
+    "Voluntary retention is costlier for firms to measure than conventional retention but gives less accurate results."
+   ],
+   "explanation": "The passage argues that retention can be inflated by switching costs while satisfaction falls, then presents voluntary retention as the remedy. Permanent elimination of barriers and abolishing pay links go beyond the passage; competitor threat is only a supporting detail.",
+   "stimulus": "Managers commonly treat a high customer retention rate as evidence of satisfaction, and compensation schemes at many subscription firms reward executives accordingly. Economist Tobias Renfrew has argued that this practice confuses two quite different sources of retention. Some customers stay because the product serves them better than the alternatives; others stay because leaving is costly, because their records are stored in a proprietary format, say, or because cancelling requires navigating a deliberately tedious process. Retention figures cannot distinguish between these groups, and a firm that raises switching costs can therefore improve its retention rate while its customers grow steadily less content.\n\nRenfrew's concern is not merely that the measure is imprecise but that it is corruptible. Because raising switching costs is often cheaper than improving a product, a manager rewarded on retention alone has an incentive to pursue the former. The resulting loyalty is brittle: when a competitor offers to absorb the costs of switching, by importing a customer's records free of charge, for instance, a customer base that looked secure can erode quickly.\n\nRenfrew's proposed remedy is to track what he calls voluntary retention: the share of customers who renew during a period in which the firm has temporarily removed its exit barriers, for example by offering one-click cancellation and a full export of the customer's records. Some executives object that the remedy is self-defeating, since a firm that lowers its barriers even briefly will lose customers it would otherwise have kept. Renfrew regards this objection as a confirmation of his thesis rather than a refutation of it: the customers lost are precisely those whose loyalty the conventional measure had overstated.",
+   "passage_id": "AR1-P02"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 7,
+   "stem": "The primary purpose of the passage is to",
+   "key": "trace successive readings of a source and present a dispute about the latest",
+   "wrong": [
+    "argue that probate inventories are a more reliable source than guild membership rolls",
+    "defend the earlier view that women took little part in the trade",
+    "explain how the guild's charter shaped the inheritance rights of women in Haldren",
+    "show that the guild deliberately concealed the participation of women in its trade"
+   ],
+   "explanation": "The passage moves from the original reading of the rolls, to the revision that the rolls omit women, to Brule's further revision and her critics' reply. Brule never ranks the two sources; she argues that a standard of skepticism should be applied to both.",
+   "stimulus": "Historians of the weavers' guild of the medieval city of Haldren once concluded, from the guild's membership rolls, that women played almost no part in the trade: of roughly four thousand names recorded over two centuries, fewer than forty are female. More recent scholarship has treated this conclusion as an artifact of the source. Membership rolls recorded those who held the legal status of master, and the guild's charter restricted that status to heads of households. A woman who wove alongside her husband, or who ran a workshop after his death under his name, would leave no trace in the rolls however central her labor was.\n\nHistorian Annika Brule has pushed the revision further, in a direction some of her colleagues find uncomfortable. Drawing on probate inventories, which list the tools found in a household at the death of its head, she shows that looms were frequently recorded in households where the deceased had practiced an unrelated trade, such as a cooper or a baker. Brule infers that women in these households were weaving independently, outside the guild altogether, and that the guild's records describe not the trade but only the portion of it that the guild controlled.\n\nBrule's critics do not dispute her evidence so much as its interpretation. A loom in a baker's house, they note, might have been inherited and unused, or kept for weaving cloth for the household's own needs rather than for sale. Brule concedes that inventories cannot settle the question of sale, but observes that the same skepticism, applied to the membership rolls, would prevent historians from assuming that every listed master actually wove.",
+   "passage_id": "AR1-P03"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 6,
+   "stem": "Brule's observation in the last sentence of the passage suggests that her critics",
+   "key": "hold her sources to a standard of proof not applied to the guild's records",
+   "wrong": [
+    "rely on membership rolls that are much less trustworthy than the probate inventories",
+    "have shown that many listed masters did not in fact weave",
+    "accept that probate inventories can show whether cloth from a household was sold",
+    "have misread the number of looms recorded in the inventories of non-weaving trades"
+   ],
+   "explanation": "Brule says that applying the critics' skepticism to the rolls would stop historians assuming every listed master wove; the point is an inconsistent standard. She does not claim masters did not weave, nor that the rolls are less reliable.",
+   "stimulus": "Historians of the weavers' guild of the medieval city of Haldren once concluded, from the guild's membership rolls, that women played almost no part in the trade: of roughly four thousand names recorded over two centuries, fewer than forty are female. More recent scholarship has treated this conclusion as an artifact of the source. Membership rolls recorded those who held the legal status of master, and the guild's charter restricted that status to heads of households. A woman who wove alongside her husband, or who ran a workshop after his death under his name, would leave no trace in the rolls however central her labor was.\n\nHistorian Annika Brule has pushed the revision further, in a direction some of her colleagues find uncomfortable. Drawing on probate inventories, which list the tools found in a household at the death of its head, she shows that looms were frequently recorded in households where the deceased had practiced an unrelated trade, such as a cooper or a baker. Brule infers that women in these households were weaving independently, outside the guild altogether, and that the guild's records describe not the trade but only the portion of it that the guild controlled.\n\nBrule's critics do not dispute her evidence so much as its interpretation. A loom in a baker's house, they note, might have been inherited and unused, or kept for weaving cloth for the household's own needs rather than for sale. Brule concedes that inventories cannot settle the question of sale, but observes that the same skepticism, applied to the membership rolls, would prevent historians from assuming that every listed master actually wove.",
+   "passage_id": "AR1-P03"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 7,
+   "stem": "Which of the following, if true, would most strengthen Brule's inference about the looms found in non-weaving households?",
+   "key": "Those households' inventories often list more finished cloth than one household could use.",
+   "wrong": [
+    "Inventories of weaving masters typically list more looms than inventories of other trades.",
+    "The guild's charter was revised a century later to admit widows of masters as members.",
+    "Many of the looms in those households were described in the inventories as old or broken.",
+    "The bakers and coopers of Haldren were organized into guilds of their own at that time."
+   ],
+   "explanation": "The critics' main objection is that the looms may have been unused or used only for household cloth; evidence of cloth well beyond household needs points to production for sale. Old or broken looms would weaken her inference, and the charter revision and other guilds are irrelevant.",
+   "stimulus": "Historians of the weavers' guild of the medieval city of Haldren once concluded, from the guild's membership rolls, that women played almost no part in the trade: of roughly four thousand names recorded over two centuries, fewer than forty are female. More recent scholarship has treated this conclusion as an artifact of the source. Membership rolls recorded those who held the legal status of master, and the guild's charter restricted that status to heads of households. A woman who wove alongside her husband, or who ran a workshop after his death under his name, would leave no trace in the rolls however central her labor was.\n\nHistorian Annika Brule has pushed the revision further, in a direction some of her colleagues find uncomfortable. Drawing on probate inventories, which list the tools found in a household at the death of its head, she shows that looms were frequently recorded in households where the deceased had practiced an unrelated trade, such as a cooper or a baker. Brule infers that women in these households were weaving independently, outside the guild altogether, and that the guild's records describe not the trade but only the portion of it that the guild controlled.\n\nBrule's critics do not dispute her evidence so much as its interpretation. A loom in a baker's house, they note, might have been inherited and unused, or kept for weaving cloth for the household's own needs rather than for sale. Brule concedes that inventories cannot settle the question of sale, but observes that the same skepticism, applied to the membership rolls, would prevent historians from assuming that every listed master actually wove.",
+   "passage_id": "AR1-P03"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 6,
+   "stem": "The author mentions a woman who 'ran a workshop after his death under his name' primarily in order to",
+   "key": "show how a woman's weaving could go unrecorded in the membership rolls",
+   "wrong": [
+    "show that the charter allowed widows to become masters",
+    "provide evidence that women in Haldren often wove outside the guild altogether",
+    "suggest that the membership rolls overstate the number of masters in the guild",
+    "explain why so few female names are recorded in Haldren's probate inventories"
+   ],
+   "explanation": "The example supports the claim that the rolls recorded only legal masters, so a woman working under her husband's name left no trace. It is not Brule's evidence about weaving outside the guild, which comes later from the inventories.",
+   "stimulus": "Historians of the weavers' guild of the medieval city of Haldren once concluded, from the guild's membership rolls, that women played almost no part in the trade: of roughly four thousand names recorded over two centuries, fewer than forty are female. More recent scholarship has treated this conclusion as an artifact of the source. Membership rolls recorded those who held the legal status of master, and the guild's charter restricted that status to heads of households. A woman who wove alongside her husband, or who ran a workshop after his death under his name, would leave no trace in the rolls however central her labor was.\n\nHistorian Annika Brule has pushed the revision further, in a direction some of her colleagues find uncomfortable. Drawing on probate inventories, which list the tools found in a household at the death of its head, she shows that looms were frequently recorded in households where the deceased had practiced an unrelated trade, such as a cooper or a baker. Brule infers that women in these households were weaving independently, outside the guild altogether, and that the guild's records describe not the trade but only the portion of it that the guild controlled.\n\nBrule's critics do not dispute her evidence so much as its interpretation. A loom in a baker's house, they note, might have been inherited and unused, or kept for weaving cloth for the household's own needs rather than for sale. Brule concedes that inventories cannot settle the question of sale, but observes that the same skepticism, applied to the membership rolls, would prevent historians from assuming that every listed master actually wove.",
+   "passage_id": "AR1-P03"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 7,
+   "stem": "The author mentions that village children 'attend school alongside mainland children just as often' primarily in order to",
+   "key": "rule out a difference in exposure to mainland speech as the explanation for the contrast",
+   "wrong": [
+    "show that schooling has no influence at all on how children on the island pronounce their vowels",
+    "suggest that mainland children have begun to adopt the pronunciation used in the outlying villages",
+    "support the contact account's prediction about the speech of children from mainland families",
+    "explain why the vowel merger first appeared on the island roughly two generations ago"
+   ],
+   "explanation": "If village and town children have similar contact with mainland children yet differ sharply in the merger, contact alone cannot explain the difference, which clears the way for Asheby's identity account. The detail does not show schooling has no effect on speech in general.",
+   "stimulus": "Among speakers on the island of Velmar, older residents distinguish two vowel sounds that younger residents pronounce identically, so that the local words for 'net' and 'nut' have become homophones. The usual account of such mergers attributes them to contact: when speakers of a dialect lacking a distinction settle in a community, children exposed to both systems tend to adopt the simpler one. Velmar's mainland ferry service, introduced two generations ago, brought precisely such settlers, and the merger's timing appears to fit.\n\nLinguist Corin Asheby doubts that contact is the whole story. Her recordings show that the merger is most advanced not among children of mainland families, as the contact account would predict, but among children of long-established island families living in the island's single town. Children of island families in outlying villages, who attend school alongside mainland children just as often, retain the distinction far more frequently. Asheby argues that the merged pronunciation spread as a marker of town identity; mainland settlers merely supplied a model that town youths found useful for distinguishing themselves from villagers.\n\nAsheby's account has a notable implication. If the merger signals social affiliation rather than resulting from mere exposure, its course should be sensitive to shifts in that affiliation. She predicts that if the town's prestige declines, through the closure of its fish-processing plant, which now employs a third of its workers, for instance, village youths will have less reason to imitate town speech, and the merger will stall in the villages even if contact with mainland speakers continues to increase.",
+   "passage_id": "AR1-P04"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 6,
+   "stem": "It can be inferred that Asheby regards the mainland settlers as",
+   "key": "a source of the merged pronunciation, not the reason it spread",
+   "wrong": [
+    "the main cause of the merger among children in the island's town",
+    "irrelevant to any account of how the vowel merger came about",
+    "more likely than island families to keep the vowel distinction",
+    "responsible for the declining prestige of the island's town"
+   ],
+   "explanation": "Asheby says settlers 'merely supplied a model' that town youths adopted for reasons of identity, so they provided the form while social affiliation drove its spread. Calling them irrelevant overstates her view; calling them the main cause is the contact account she rejects.",
+   "stimulus": "Among speakers on the island of Velmar, older residents distinguish two vowel sounds that younger residents pronounce identically, so that the local words for 'net' and 'nut' have become homophones. The usual account of such mergers attributes them to contact: when speakers of a dialect lacking a distinction settle in a community, children exposed to both systems tend to adopt the simpler one. Velmar's mainland ferry service, introduced two generations ago, brought precisely such settlers, and the merger's timing appears to fit.\n\nLinguist Corin Asheby doubts that contact is the whole story. Her recordings show that the merger is most advanced not among children of mainland families, as the contact account would predict, but among children of long-established island families living in the island's single town. Children of island families in outlying villages, who attend school alongside mainland children just as often, retain the distinction far more frequently. Asheby argues that the merged pronunciation spread as a marker of town identity; mainland settlers merely supplied a model that town youths found useful for distinguishing themselves from villagers.\n\nAsheby's account has a notable implication. If the merger signals social affiliation rather than resulting from mere exposure, its course should be sensitive to shifts in that affiliation. She predicts that if the town's prestige declines, through the closure of its fish-processing plant, which now employs a third of its workers, for instance, village youths will have less reason to imitate town speech, and the merger will stall in the villages even if contact with mainland speakers continues to increase.",
+   "passage_id": "AR1-P04"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 6,
+   "stem": "Which of the following, if observed after the plant closed and the town's prestige declined, would most clearly conflict with Asheby's prediction?",
+   "key": "The merger kept spreading in the villages at its former rate.",
+   "wrong": [
+    "Contact between villagers and mainland speakers continued to grow.",
+    "Town youths continued to use the merged pronunciation as before.",
+    "The merger stopped spreading among the youths of the villages.",
+    "Several mainland families moved from the town to the villages."
+   ],
+   "explanation": "Asheby predicts that a drop in the town's prestige will make the merger stall in the villages even if contact rises; continued spread at the same rate contradicts that. Rising contact is explicitly allowed by her prediction, and a stall would confirm it.",
+   "stimulus": "Among speakers on the island of Velmar, older residents distinguish two vowel sounds that younger residents pronounce identically, so that the local words for 'net' and 'nut' have become homophones. The usual account of such mergers attributes them to contact: when speakers of a dialect lacking a distinction settle in a community, children exposed to both systems tend to adopt the simpler one. Velmar's mainland ferry service, introduced two generations ago, brought precisely such settlers, and the merger's timing appears to fit.\n\nLinguist Corin Asheby doubts that contact is the whole story. Her recordings show that the merger is most advanced not among children of mainland families, as the contact account would predict, but among children of long-established island families living in the island's single town. Children of island families in outlying villages, who attend school alongside mainland children just as often, retain the distinction far more frequently. Asheby argues that the merged pronunciation spread as a marker of town identity; mainland settlers merely supplied a model that town youths found useful for distinguishing themselves from villagers.\n\nAsheby's account has a notable implication. If the merger signals social affiliation rather than resulting from mere exposure, its course should be sensitive to shifts in that affiliation. She predicts that if the town's prestige declines, through the closure of its fish-processing plant, which now employs a third of its workers, for instance, village youths will have less reason to imitate town speech, and the merger will stall in the villages even if contact with mainland speakers continues to increase.",
+   "passage_id": "AR1-P04"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 7,
+   "stem": "The passage as a whole is primarily concerned with",
+   "key": "presenting an alternative to a standard account of a sound change and a testable consequence",
+   "wrong": [
+    "describing how a new ferry service changed the economy and the social life of an island community",
+    "arguing that contact between speakers of different dialects never results in the merger of vowel sounds",
+    "comparing the speech of older and younger residents in order to date a change in pronunciation",
+    "showing that schooling is the main channel by which dialect features spread"
+   ],
+   "explanation": "The passage sets out the contact account, presents Asheby's identity-based alternative, and ends with her prediction about the plant closure. Saying contact 'never' produces mergers is too strong; Asheby says contact is not 'the whole story'.",
+   "stimulus": "Among speakers on the island of Velmar, older residents distinguish two vowel sounds that younger residents pronounce identically, so that the local words for 'net' and 'nut' have become homophones. The usual account of such mergers attributes them to contact: when speakers of a dialect lacking a distinction settle in a community, children exposed to both systems tend to adopt the simpler one. Velmar's mainland ferry service, introduced two generations ago, brought precisely such settlers, and the merger's timing appears to fit.\n\nLinguist Corin Asheby doubts that contact is the whole story. Her recordings show that the merger is most advanced not among children of mainland families, as the contact account would predict, but among children of long-established island families living in the island's single town. Children of island families in outlying villages, who attend school alongside mainland children just as often, retain the distinction far more frequently. Asheby argues that the merged pronunciation spread as a marker of town identity; mainland settlers merely supplied a model that town youths found useful for distinguishing themselves from villagers.\n\nAsheby's account has a notable implication. If the merger signals social affiliation rather than resulting from mere exposure, its course should be sensitive to shifts in that affiliation. She predicts that if the town's prestige declines, through the closure of its fish-processing plant, which now employs a third of its workers, for instance, village youths will have less reason to imitate town speech, and the merger will stall in the villages even if contact with mainland speakers continues to increase.",
+   "passage_id": "AR1-P04"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 6,
+   "stem": "The primary purpose of the passage is to",
+   "key": "show how a survey was designed to test two hypotheses and why its result is not decisive",
+   "wrong": [
+    "argue that marcescence is an accident of development that gives trees no advantage of any kind",
+    "describe the costs that retaining dead leaves through winter imposes on deciduous trees",
+    "show that browsing by deer is the main pressure responsible for marcescence in oaks",
+    "compare the nutrient content of leaves shed in autumn with that of leaves shed in spring"
+   ],
+   "explanation": "The passage sets out the two hypotheses, shows how Lindqvist's survey tests their conflicting predictions, and ends with her caution that shade could explain the result. She raises the developmental explanation as a possibility, not as a conclusion, and she does not claim the browsing hypothesis is established.",
+   "stimulus": "Several deciduous trees retain their dead leaves through the winter, shedding them only when new growth begins in spring, a habit known as marcescence. Because withered leaves contribute nothing to photosynthesis and can catch snow heavy enough to break branches, botanists have long sought a benefit sufficient to offset these costs. Two proposals have dominated. The first holds that the dry leaves shield winter buds from browsing deer, which find the papery foliage unpalatable. The second holds that leaves dropped in spring rather than autumn decompose at the base of the tree just as roots resume absorbing nutrients, delivering a timely supply of nitrogen on poor soils.\n\nEcologist Petra Lindqvist has observed that the two proposals make conflicting predictions about where marcescence should be most common. If browsing is the pressure, retention should be concentrated on the lower branches, within reach of deer, and should be no more frequent on poor soils than on rich ones. If nutrient timing is the pressure, retention should occur throughout the crown, since leaves from upper branches fall to the same base, and should be most frequent where soils are poor. In a survey of oaks across a range of sites, Lindqvist found retention concentrated on lower branches and young trees, with no relation to soil quality.\n\nLindqvist cautions against treating the result as decisive. Young trees and lower branches differ from the rest of the crown in more than their accessibility to deer: they are also more shaded, and shade is known to delay the formation of the tissue layer at which a leaf separates from its stem. Her pattern, she notes, could thus reflect a developmental constraint rather than any benefit at all.",
+   "passage_id": "AR1-P05"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 6,
+   "stem": "According to the passage, the nutrient-timing hypothesis predicts that retention should occur throughout the crown because",
+   "key": "leaves from upper branches would reach the same roots as leaves from lower ones",
+   "wrong": [
+    "upper branches are just as exposed to browsing deer as the lower branches of the tree are",
+    "upper branches receive more sunlight and so form their separation layer later in autumn",
+    "leaves from upper branches decompose faster than leaves that fall from lower branches",
+    "trees on poor soils tend to grow taller crowns"
+   ],
+   "explanation": "The passage says retention should occur throughout the crown 'since leaves from upper branches fall to the same base', where they would deliver nutrients. Exposure to deer belongs to the other hypothesis, and the sunlight option reverses the passage's point about shade.",
+   "stimulus": "Several deciduous trees retain their dead leaves through the winter, shedding them only when new growth begins in spring, a habit known as marcescence. Because withered leaves contribute nothing to photosynthesis and can catch snow heavy enough to break branches, botanists have long sought a benefit sufficient to offset these costs. Two proposals have dominated. The first holds that the dry leaves shield winter buds from browsing deer, which find the papery foliage unpalatable. The second holds that leaves dropped in spring rather than autumn decompose at the base of the tree just as roots resume absorbing nutrients, delivering a timely supply of nitrogen on poor soils.\n\nEcologist Petra Lindqvist has observed that the two proposals make conflicting predictions about where marcescence should be most common. If browsing is the pressure, retention should be concentrated on the lower branches, within reach of deer, and should be no more frequent on poor soils than on rich ones. If nutrient timing is the pressure, retention should occur throughout the crown, since leaves from upper branches fall to the same base, and should be most frequent where soils are poor. In a survey of oaks across a range of sites, Lindqvist found retention concentrated on lower branches and young trees, with no relation to soil quality.\n\nLindqvist cautions against treating the result as decisive. Young trees and lower branches differ from the rest of the crown in more than their accessibility to deer: they are also more shaded, and shade is known to delay the formation of the tissue layer at which a leaf separates from its stem. Her pattern, she notes, could thus reflect a developmental constraint rather than any benefit at all.",
+   "passage_id": "AR1-P05"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 7,
+   "stem": "Which of the following findings would most seriously undermine the alternative explanation that Lindqvist raises in the last paragraph?",
+   "key": "Sunlit lower branches on mature trees retain dead leaves as often as shaded ones do.",
+   "wrong": [
+    "Deer browse more heavily on young oaks than on mature oaks in most of the surveyed sites.",
+    "Oaks growing on poor soils add height more slowly each year than oaks on rich soils.",
+    "Shaded branches produce fewer leaves in a season than branches that receive full sun.",
+    "The separation layer forms earlier in oaks than in most other deciduous tree species."
+   ],
+   "explanation": "Lindqvist's alternative is that shade delays the separation layer, producing retention without any benefit. If shading makes no difference to retention among comparable branches, that explanation loses force. Heavier browsing on young trees does not separate shade from accessibility, since young trees are both shaded and within reach.",
+   "stimulus": "Several deciduous trees retain their dead leaves through the winter, shedding them only when new growth begins in spring, a habit known as marcescence. Because withered leaves contribute nothing to photosynthesis and can catch snow heavy enough to break branches, botanists have long sought a benefit sufficient to offset these costs. Two proposals have dominated. The first holds that the dry leaves shield winter buds from browsing deer, which find the papery foliage unpalatable. The second holds that leaves dropped in spring rather than autumn decompose at the base of the tree just as roots resume absorbing nutrients, delivering a timely supply of nitrogen on poor soils.\n\nEcologist Petra Lindqvist has observed that the two proposals make conflicting predictions about where marcescence should be most common. If browsing is the pressure, retention should be concentrated on the lower branches, within reach of deer, and should be no more frequent on poor soils than on rich ones. If nutrient timing is the pressure, retention should occur throughout the crown, since leaves from upper branches fall to the same base, and should be most frequent where soils are poor. In a survey of oaks across a range of sites, Lindqvist found retention concentrated on lower branches and young trees, with no relation to soil quality.\n\nLindqvist cautions against treating the result as decisive. Young trees and lower branches differ from the rest of the crown in more than their accessibility to deer: they are also more shaded, and shade is known to delay the formation of the tissue layer at which a leaf separates from its stem. Her pattern, she notes, could thus reflect a developmental constraint rather than any benefit at all.",
+   "passage_id": "AR1-P05"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 7,
+   "stem": "The author mentions that withered leaves 'can catch snow heavy enough to break branches' primarily in order to",
+   "key": "identify a cost that any benefit of marcescence would have to outweigh",
+   "wrong": [
+    "explain why marcescence is concentrated on the lower branches of young oaks",
+    "suggest that marcescent trees are found mainly in regions with mild winters",
+    "suggest an additional benefit of retaining dead leaves",
+    "provide evidence against the hypothesis that leaf retention supplies nutrients"
+   ],
+   "explanation": "The sentence lists costs of keeping dead leaves to explain why botanists sought a benefit large enough to offset them. It is not evidence about where retention occurs or against either hypothesis.",
+   "stimulus": "Several deciduous trees retain their dead leaves through the winter, shedding them only when new growth begins in spring, a habit known as marcescence. Because withered leaves contribute nothing to photosynthesis and can catch snow heavy enough to break branches, botanists have long sought a benefit sufficient to offset these costs. Two proposals have dominated. The first holds that the dry leaves shield winter buds from browsing deer, which find the papery foliage unpalatable. The second holds that leaves dropped in spring rather than autumn decompose at the base of the tree just as roots resume absorbing nutrients, delivering a timely supply of nitrogen on poor soils.\n\nEcologist Petra Lindqvist has observed that the two proposals make conflicting predictions about where marcescence should be most common. If browsing is the pressure, retention should be concentrated on the lower branches, within reach of deer, and should be no more frequent on poor soils than on rich ones. If nutrient timing is the pressure, retention should occur throughout the crown, since leaves from upper branches fall to the same base, and should be most frequent where soils are poor. In a survey of oaks across a range of sites, Lindqvist found retention concentrated on lower branches and young trees, with no relation to soil quality.\n\nLindqvist cautions against treating the result as decisive. Young trees and lower branches differ from the rest of the crown in more than their accessibility to deer: they are also more shaded, and shade is known to delay the formation of the tissue layer at which a leaf separates from its stem. Her pattern, she notes, could thus reflect a developmental constraint rather than any benefit at all.",
+   "passage_id": "AR1-P05"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 4,
+   "stem": "The primary purpose of the passage is to",
+   "key": "explain why a change in how a company made its products did not hurt sales",
+   "wrong": [
+    "argue that all furniture makers should adopt made-to-order production methods",
+    "describe how the furniture industry has changed over the past several decades",
+    "compare the prices Hallcroft charges with those charged by its competitors",
+    "explain why customers prefer to buy inexpensive furniture on impulse"
+   ],
+   "explanation": "The passage opens with the expectation that made-to-order production would hurt sales and then explains why it did not. It does not recommend the method for all firms; the final paragraph notes its limits.",
+   "stimulus": "When the furniture maker Hallcroft moved from stocking finished sofas to building each one only after it was ordered, industry observers expected the change to hurt sales. Customers, they reasoned, would not wait six weeks for a sofa when competitors could deliver one within days. Hallcroft's sales instead rose modestly in the following two years.\n\nPart of the explanation lies in what made-to-order production allowed the firm to offer. Because no sofa was built in advance, Hallcroft could let customers choose among dozens of fabrics and several frame sizes without having to predict which combinations would sell. Under the old system, each additional option had multiplied the inventory the company needed to hold, and unpopular combinations had to be sold at steep discounts.\n\nThe change also altered Hallcroft's finances in ways customers never saw. Customers paid a deposit when ordering, so the company received cash before buying materials rather than months after. The money once tied up in warehouses of unsold sofas could be spent on other things, and the firm closed two of its three storage sites.\n\nThe approach has limits. Hallcroft's managers acknowledge that it works poorly for inexpensive items, which buyers tend to purchase on impulse and expect to take home immediately. The company still keeps a small stock of its cheapest chairs for that reason.",
+   "passage_id": "AR1-P06"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 4,
+   "stem": "According to the passage, under Hallcroft's old system, offering more fabric and size options",
+   "key": "increased the inventory the company needed to hold",
+   "wrong": [
+    "reduced the discounts needed to sell unpopular sofas",
+    "shortened the time customers waited for delivery",
+    "required customers to pay a deposit when ordering",
+    "allowed the company to close some storage sites"
+   ],
+   "explanation": "The second paragraph states that each additional option 'multiplied the inventory the company needed to hold'. Deposits and closing storage sites came with the new system, not the old one.",
+   "stimulus": "When the furniture maker Hallcroft moved from stocking finished sofas to building each one only after it was ordered, industry observers expected the change to hurt sales. Customers, they reasoned, would not wait six weeks for a sofa when competitors could deliver one within days. Hallcroft's sales instead rose modestly in the following two years.\n\nPart of the explanation lies in what made-to-order production allowed the firm to offer. Because no sofa was built in advance, Hallcroft could let customers choose among dozens of fabrics and several frame sizes without having to predict which combinations would sell. Under the old system, each additional option had multiplied the inventory the company needed to hold, and unpopular combinations had to be sold at steep discounts.\n\nThe change also altered Hallcroft's finances in ways customers never saw. Customers paid a deposit when ordering, so the company received cash before buying materials rather than months after. The money once tied up in warehouses of unsold sofas could be spent on other things, and the firm closed two of its three storage sites.\n\nThe approach has limits. Hallcroft's managers acknowledge that it works poorly for inexpensive items, which buyers tend to purchase on impulse and expect to take home immediately. The company still keeps a small stock of its cheapest chairs for that reason.",
+   "passage_id": "AR1-P06"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 5,
+   "stem": "It can be inferred from the passage that Hallcroft keeps a stock of its cheapest chairs because",
+   "key": "buyers of those chairs will not wait for one to be built",
+   "wrong": [
+    "those chairs are offered in more fabrics than its sofas",
+    "those chairs earn the company its highest profit margins",
+    "buyers of those chairs refuse to pay a deposit in advance",
+    "chairs cannot be produced by made-to-order methods at all"
+   ],
+   "explanation": "Inexpensive items are bought on impulse by customers who expect to take them home immediately, so a six-week wait would lose those sales. Nothing suggests chairs cannot be made to order; the issue is customer behavior.",
+   "stimulus": "When the furniture maker Hallcroft moved from stocking finished sofas to building each one only after it was ordered, industry observers expected the change to hurt sales. Customers, they reasoned, would not wait six weeks for a sofa when competitors could deliver one within days. Hallcroft's sales instead rose modestly in the following two years.\n\nPart of the explanation lies in what made-to-order production allowed the firm to offer. Because no sofa was built in advance, Hallcroft could let customers choose among dozens of fabrics and several frame sizes without having to predict which combinations would sell. Under the old system, each additional option had multiplied the inventory the company needed to hold, and unpopular combinations had to be sold at steep discounts.\n\nThe change also altered Hallcroft's finances in ways customers never saw. Customers paid a deposit when ordering, so the company received cash before buying materials rather than months after. The money once tied up in warehouses of unsold sofas could be spent on other things, and the firm closed two of its three storage sites.\n\nThe approach has limits. Hallcroft's managers acknowledge that it works poorly for inexpensive items, which buyers tend to purchase on impulse and expect to take home immediately. The company still keeps a small stock of its cheapest chairs for that reason.",
+   "passage_id": "AR1-P06"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 5,
+   "stem": "The third paragraph of the passage serves primarily to",
+   "key": "identify gains from the change that did not depend on customers' preferences",
+   "wrong": [
+    "explain why the company's sales rose after it changed its production method",
+    "describe a drawback of made-to-order production that managers acknowledge",
+    "show that customers objected to paying a deposit before their sofa was built",
+    "explain why industry observers expected the company's sales to decline"
+   ],
+   "explanation": "The paragraph opens by saying the change altered finances 'in ways customers never saw' and lists earlier cash and freed capital. The sales explanation is in the second paragraph, and the drawback appears in the fourth.",
+   "stimulus": "When the furniture maker Hallcroft moved from stocking finished sofas to building each one only after it was ordered, industry observers expected the change to hurt sales. Customers, they reasoned, would not wait six weeks for a sofa when competitors could deliver one within days. Hallcroft's sales instead rose modestly in the following two years.\n\nPart of the explanation lies in what made-to-order production allowed the firm to offer. Because no sofa was built in advance, Hallcroft could let customers choose among dozens of fabrics and several frame sizes without having to predict which combinations would sell. Under the old system, each additional option had multiplied the inventory the company needed to hold, and unpopular combinations had to be sold at steep discounts.\n\nThe change also altered Hallcroft's finances in ways customers never saw. Customers paid a deposit when ordering, so the company received cash before buying materials rather than months after. The money once tied up in warehouses of unsold sofas could be spent on other things, and the firm closed two of its three storage sites.\n\nThe approach has limits. Hallcroft's managers acknowledge that it works poorly for inexpensive items, which buyers tend to purchase on impulse and expect to take home immediately. The company still keeps a small stock of its cheapest chairs for that reason.",
+   "passage_id": "AR1-P06"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 4,
+   "stem": "Which of the following best expresses the main idea of the passage?",
+   "key": "Seed dormancy in desert annuals, though seemingly wasteful, guards against unpredictable rainfall.",
+   "wrong": [
+    "Desert annual plants produce many more seeds in wet years than they do in years of low or irregular rainfall.",
+    "Large seeds are more likely than small seeds to remain dormant in desert soils for many years at a time.",
+    "Most desert annual plants lose their entire seed output in years when the season turns dry after a storm.",
+    "Dormant seeds in desert soils are usually eaten or decay before they have any chance to germinate."
+   ],
+   "explanation": "The passage presents dormancy as apparently wasteful and then explains it as risk spreading against erratic rainfall, supported by a field prediction. The other options either misstate details or are not discussed.",
+   "stimulus": "In many desert annual plants, only a fraction of the seeds produced in a given year germinate the following season, even when conditions seem favorable; the rest remain dormant in the soil, sometimes for many years. At first glance this behavior looks wasteful. A seed that sprouts in a good year can grow, flower, and leave many offspring, while a dormant seed accomplishes nothing and risks being eaten or decaying.\n\nEcologists explain the pattern as a form of risk spreading. Desert rainfall varies unpredictably, and a season that begins with a promising storm may turn dry before plants can set seed. A plant whose seeds all germinated at once would lose its entire output in such a year. By holding some seeds in reserve, a plant gives up the maximum possible gain in good years in exchange for protection against total loss in bad ones.\n\nThis explanation makes a prediction that researchers have tested in a group of related desert species. Species that grow where rainfall is most erratic should hold a larger share of their seeds dormant than species where rainfall is more reliable. Field studies of the group have generally found this pattern, although the relationship is weaker among species whose seeds are large, perhaps because large seeds give seedlings enough stored food to survive a short dry spell.",
+   "passage_id": "AR1-P07"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 4,
+   "stem": "According to the passage, a desert annual whose seeds all germinated in the same season would risk",
+   "key": "losing all its output in a season that turns dry early",
+   "wrong": [
+    "producing seeds too large to survive a short dry spell",
+    "having its seeds eaten while they lay dormant in the soil",
+    "flowering before the first storm of the season arrives",
+    "competing for water with its own seeds still in the soil"
+   ],
+   "explanation": "The second paragraph says such a plant 'would lose its entire output' in a year that turns dry before plants set seed. Being eaten while dormant is a risk of dormancy, not of germinating all at once.",
+   "stimulus": "In many desert annual plants, only a fraction of the seeds produced in a given year germinate the following season, even when conditions seem favorable; the rest remain dormant in the soil, sometimes for many years. At first glance this behavior looks wasteful. A seed that sprouts in a good year can grow, flower, and leave many offspring, while a dormant seed accomplishes nothing and risks being eaten or decaying.\n\nEcologists explain the pattern as a form of risk spreading. Desert rainfall varies unpredictably, and a season that begins with a promising storm may turn dry before plants can set seed. A plant whose seeds all germinated at once would lose its entire output in such a year. By holding some seeds in reserve, a plant gives up the maximum possible gain in good years in exchange for protection against total loss in bad ones.\n\nThis explanation makes a prediction that researchers have tested in a group of related desert species. Species that grow where rainfall is most erratic should hold a larger share of their seeds dormant than species where rainfall is more reliable. Field studies of the group have generally found this pattern, although the relationship is weaker among species whose seeds are large, perhaps because large seeds give seedlings enough stored food to survive a short dry spell.",
+   "passage_id": "AR1-P07"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 5,
+   "stem": "The passage suggests that large seeds weaken the relationship between erratic rainfall and dormancy because large seeds",
+   "key": "help seedlings survive a brief dry period after they sprout",
+   "wrong": [
+    "stay dormant in the soil for more years than small seeds do",
+    "are less likely than small seeds to be eaten in the soil",
+    "germinate only in years when the rainfall is reliable",
+    "are produced mainly by species in reliable environments"
+   ],
+   "explanation": "The passage says large seeds may give seedlings 'enough stored food to survive a short dry spell', which reduces the danger that dormancy guards against. The other options are not supported by the passage.",
+   "stimulus": "In many desert annual plants, only a fraction of the seeds produced in a given year germinate the following season, even when conditions seem favorable; the rest remain dormant in the soil, sometimes for many years. At first glance this behavior looks wasteful. A seed that sprouts in a good year can grow, flower, and leave many offspring, while a dormant seed accomplishes nothing and risks being eaten or decaying.\n\nEcologists explain the pattern as a form of risk spreading. Desert rainfall varies unpredictably, and a season that begins with a promising storm may turn dry before plants can set seed. A plant whose seeds all germinated at once would lose its entire output in such a year. By holding some seeds in reserve, a plant gives up the maximum possible gain in good years in exchange for protection against total loss in bad ones.\n\nThis explanation makes a prediction that researchers have tested in a group of related desert species. Species that grow where rainfall is most erratic should hold a larger share of their seeds dormant than species where rainfall is more reliable. Field studies of the group have generally found this pattern, although the relationship is weaker among species whose seeds are large, perhaps because large seeds give seedlings enough stored food to survive a short dry spell.",
+   "passage_id": "AR1-P07"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 5,
+   "stem": "The second and third sentences of the first paragraph ('At first glance ... decaying') function primarily to",
+   "key": "present an apparent puzzle that the passage then resolves",
+   "wrong": [
+    "offer evidence that supports the risk-spreading explanation",
+    "describe the method used in the field studies of the species",
+    "refute a common explanation of dormancy among desert plants",
+    "explain why large seeds are less often dormant than small ones"
+   ],
+   "explanation": "These sentences describe why dormancy seems wasteful, setting up the risk-spreading explanation in the next paragraph. They present no evidence and refute no prior explanation.",
+   "stimulus": "In many desert annual plants, only a fraction of the seeds produced in a given year germinate the following season, even when conditions seem favorable; the rest remain dormant in the soil, sometimes for many years. At first glance this behavior looks wasteful. A seed that sprouts in a good year can grow, flower, and leave many offspring, while a dormant seed accomplishes nothing and risks being eaten or decaying.\n\nEcologists explain the pattern as a form of risk spreading. Desert rainfall varies unpredictably, and a season that begins with a promising storm may turn dry before plants can set seed. A plant whose seeds all germinated at once would lose its entire output in such a year. By holding some seeds in reserve, a plant gives up the maximum possible gain in good years in exchange for protection against total loss in bad ones.\n\nThis explanation makes a prediction that researchers have tested in a group of related desert species. Species that grow where rainfall is most erratic should hold a larger share of their seeds dormant than species where rainfall is more reliable. Field studies of the group have generally found this pattern, although the relationship is weaker among species whose seeds are large, perhaps because large seeds give seedlings enough stored food to survive a short dry spell.",
+   "passage_id": "AR1-P07"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 5,
+   "stem": "The primary purpose of the passage is to",
+   "key": "present a scholar's view that critics of a novelist ignore how his books first appeared",
+   "wrong": [
+    "argue that Penhallow's later novels are more carefully constructed than his earlier ones",
+    "describe how readers in the 1850s usually obtained and paid for new works of fiction",
+    "defend every structural feature of Penhallow's fiction against the charges of critics",
+    "compare Penhallow's methods of composition with those of other novelists of his time"
+   ],
+   "explanation": "The passage presents Marsh's argument that features criticized in Penhallow's novels reflect serial publication. 'Every structural feature' is wrong because Marsh explicitly says the format does not excuse every weakness.",
+   "stimulus": "The novels of Josiah Penhallow, which appeared in monthly installments over the 1850s, have long been criticized for their sprawling plots and abrupt shifts of focus. Readers coming to them in single volumes often find that characters introduced with great care vanish for hundreds of pages, and that chapters end with crises that are resolved almost casually at the start of the next.\n\nThe literary historian Odette Marsh argues that such features make sense once the novels are read as their first audience read them. Each installment had to hold the interest of readers who had waited a month for it and might not remember earlier details clearly. Penhallow therefore ended installments on suspenseful notes and often reintroduced characters with brief reminders of who they were. Marsh's examination of his surviving letters shows him adjusting his plans in response to sales: when one subplot was well received, he extended it, and characters in a subplot that sold poorly could disappear for months.\n\nMarsh does not claim that the serial format excuses every weakness in Penhallow's fiction. She grants that some of the later novels are carelessly constructed even by the standards of serial publication. Her point is that judging the novels as though they were designed to be read at a sitting misidentifies what Penhallow was trying to do.",
+   "passage_id": "AR1-P08"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 4,
+   "stem": "According to the passage, Marsh's study of Penhallow's letters shows that he",
+   "key": "changed his plans for a novel according to how its installments sold",
+   "wrong": [
+    "wrote each of his novels in full before its first installment appeared",
+    "received complaints from readers about characters who had vanished",
+    "disliked publishing his fiction in monthly installments in magazines",
+    "found that his later novels sold more poorly than his earlier ones"
+   ],
+   "explanation": "The letters show him 'adjusting his plans in response to sales', extending popular subplots and dropping characters from weak ones. Writing in full beforehand is inconsistent with that.",
+   "stimulus": "The novels of Josiah Penhallow, which appeared in monthly installments over the 1850s, have long been criticized for their sprawling plots and abrupt shifts of focus. Readers coming to them in single volumes often find that characters introduced with great care vanish for hundreds of pages, and that chapters end with crises that are resolved almost casually at the start of the next.\n\nThe literary historian Odette Marsh argues that such features make sense once the novels are read as their first audience read them. Each installment had to hold the interest of readers who had waited a month for it and might not remember earlier details clearly. Penhallow therefore ended installments on suspenseful notes and often reintroduced characters with brief reminders of who they were. Marsh's examination of his surviving letters shows him adjusting his plans in response to sales: when one subplot was well received, he extended it, and characters in a subplot that sold poorly could disappear for months.\n\nMarsh does not claim that the serial format excuses every weakness in Penhallow's fiction. She grants that some of the later novels are carelessly constructed even by the standards of serial publication. Her point is that judging the novels as though they were designed to be read at a sitting misidentifies what Penhallow was trying to do.",
+   "passage_id": "AR1-P08"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 5,
+   "stem": "Marsh would most likely agree with which of the following statements?",
+   "key": "Not every flaw in Penhallow's novels is due to the demands of serial publication.",
+   "wrong": [
+    "Penhallow's novels should be read today only in their original monthly installments.",
+    "Penhallow's earlier novels were more carelessly constructed than his later novels were.",
+    "Serial publication improved Penhallow's fiction in every respect.",
+    "Readers of single volumes are mistaken in finding that Penhallow's plots are sprawling."
+   ],
+   "explanation": "Marsh grants that some later novels are careless 'even by the standards of serial publication', so not every flaw is due to the format. She says nothing about how the novels must be read today, and she attributes carelessness to the later novels, not the earlier ones.",
+   "stimulus": "The novels of Josiah Penhallow, which appeared in monthly installments over the 1850s, have long been criticized for their sprawling plots and abrupt shifts of focus. Readers coming to them in single volumes often find that characters introduced with great care vanish for hundreds of pages, and that chapters end with crises that are resolved almost casually at the start of the next.\n\nThe literary historian Odette Marsh argues that such features make sense once the novels are read as their first audience read them. Each installment had to hold the interest of readers who had waited a month for it and might not remember earlier details clearly. Penhallow therefore ended installments on suspenseful notes and often reintroduced characters with brief reminders of who they were. Marsh's examination of his surviving letters shows him adjusting his plans in response to sales: when one subplot was well received, he extended it, and characters in a subplot that sold poorly could disappear for months.\n\nMarsh does not claim that the serial format excuses every weakness in Penhallow's fiction. She grants that some of the later novels are carelessly constructed even by the standards of serial publication. Her point is that judging the novels as though they were designed to be read at a sitting misidentifies what Penhallow was trying to do.",
+   "passage_id": "AR1-P08"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 4,
+   "stem": "The first paragraph of the passage primarily serves to",
+   "key": "describe features of the novels that the passage goes on to explain",
+   "wrong": [
+    "summarize the argument that Marsh makes about Penhallow's novels",
+    "present evidence drawn from Penhallow's surviving letters to publishers",
+    "explain why serial publication was popular among readers in the 1850s",
+    "argue that the characters in Penhallow's novels are poorly developed"
+   ],
+   "explanation": "The first paragraph sets out the criticized features (sprawling plots, vanishing characters, quickly resolved crises), which Marsh then explains. Her argument and the letters appear only in the second paragraph.",
+   "stimulus": "The novels of Josiah Penhallow, which appeared in monthly installments over the 1850s, have long been criticized for their sprawling plots and abrupt shifts of focus. Readers coming to them in single volumes often find that characters introduced with great care vanish for hundreds of pages, and that chapters end with crises that are resolved almost casually at the start of the next.\n\nThe literary historian Odette Marsh argues that such features make sense once the novels are read as their first audience read them. Each installment had to hold the interest of readers who had waited a month for it and might not remember earlier details clearly. Penhallow therefore ended installments on suspenseful notes and often reintroduced characters with brief reminders of who they were. Marsh's examination of his surviving letters shows him adjusting his plans in response to sales: when one subplot was well received, he extended it, and characters in a subplot that sold poorly could disappear for months.\n\nMarsh does not claim that the serial format excuses every weakness in Penhallow's fiction. She grants that some of the later novels are carelessly constructed even by the standards of serial publication. Her point is that judging the novels as though they were designed to be read at a sitting misidentifies what Penhallow was trying to do.",
+   "passage_id": "AR1-P08"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 4,
+   "stem": "According to the passage, most of the increase in participation after the change came from",
+   "key": "residents of neighborhoods already well represented",
+   "wrong": [
+    "residents of neighborhoods that had rarely been represented",
+    "residents who learned of hearings from plain-language notices",
+    "residents who lived near the locations of new bus stops",
+    "residents who had never commented before"
+   ],
+   "explanation": "Tamsin found that most of the increase came from 'the same few neighborhoods that had dominated the afternoon hearings'. Plain-language notices are her recommendation, not something already in place.",
+   "stimulus": "For years, the town council of Bramwell held its planning hearings at two o'clock on weekday afternoons, and attendance was thin. Officials assumed that the timing explained the low turnout: residents with daytime jobs simply could not come. When the council moved hearings to seven in the evening and began streaming them online with a way to submit comments, participation roughly tripled, and officials described the change as a clear success in the council's annual report.\n\nA study by sociologist Rhea Tamsin found, however, that the change had done less to broaden participation than the numbers suggested. Comparing the addresses of participants before and after the change, Tamsin found that most of the increase came from residents of the same few neighborhoods that had dominated the afternoon hearings; these residents now simply took part more often. Residents of neighborhoods that had rarely been represented remained largely absent.\n\nTamsin suggests that inconvenient timing was only one barrier. Many residents, she found in interviews, did not know that hearings affected matters they cared about, such as the location of new bus stops, because notices described agenda items in technical terms. She recommends that the council pair convenient scheduling with plain-language notices sent directly to the areas a decision would affect.",
+   "passage_id": "AR1-P09"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 5,
+   "stem": "Which of the following best states the main point of the passage?",
+   "key": "Rescheduling hearings raised turnout without making it much more representative.",
+   "wrong": [
+    "Residents with daytime jobs are the least likely group to attend hearings.",
+    "Streaming hearings online did more to raise turnout than evening scheduling.",
+    "Technical notices, not inconvenient timing, were the only reason for low attendance at the hearings.",
+    "The council should return its planning hearings to weekday afternoons to restore their former balance."
+   ],
+   "explanation": "The passage reports that turnout tripled but came mostly from already well-represented neighborhoods, and attributes the gap partly to unclear notices. The option about technical notices is too strong: Tamsin calls timing 'only one barrier', not no barrier.",
+   "stimulus": "For years, the town council of Bramwell held its planning hearings at two o'clock on weekday afternoons, and attendance was thin. Officials assumed that the timing explained the low turnout: residents with daytime jobs simply could not come. When the council moved hearings to seven in the evening and began streaming them online with a way to submit comments, participation roughly tripled, and officials described the change as a clear success in the council's annual report.\n\nA study by sociologist Rhea Tamsin found, however, that the change had done less to broaden participation than the numbers suggested. Comparing the addresses of participants before and after the change, Tamsin found that most of the increase came from residents of the same few neighborhoods that had dominated the afternoon hearings; these residents now simply took part more often. Residents of neighborhoods that had rarely been represented remained largely absent.\n\nTamsin suggests that inconvenient timing was only one barrier. Many residents, she found in interviews, did not know that hearings affected matters they cared about, such as the location of new bus stops, because notices described agenda items in technical terms. She recommends that the council pair convenient scheduling with plain-language notices sent directly to the areas a decision would affect.",
+   "passage_id": "AR1-P09"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 5,
+   "stem": "It can be inferred that Tamsin believes that further changes to the schedule of hearings, made without plainer notices, would",
+   "key": "do little to draw participants from underrepresented neighborhoods",
+   "wrong": [
+    "reduce participation from the neighborhoods that already take part",
+    "have no effect at all on the total number of people who participate",
+    "lead the council to make poorer decisions about where to place bus stops",
+    "cause residents to stop submitting comments through the online stream"
+   ],
+   "explanation": "Tamsin argues that timing was only one barrier and that many residents did not realize hearings concerned them, so scheduling changes alone would leave them absent. 'No effect at all' on total turnout is contradicted by the tripling after the first change.",
+   "stimulus": "For years, the town council of Bramwell held its planning hearings at two o'clock on weekday afternoons, and attendance was thin. Officials assumed that the timing explained the low turnout: residents with daytime jobs simply could not come. When the council moved hearings to seven in the evening and began streaming them online with a way to submit comments, participation roughly tripled, and officials described the change as a clear success in the council's annual report.\n\nA study by sociologist Rhea Tamsin found, however, that the change had done less to broaden participation than the numbers suggested. Comparing the addresses of participants before and after the change, Tamsin found that most of the increase came from residents of the same few neighborhoods that had dominated the afternoon hearings; these residents now simply took part more often. Residents of neighborhoods that had rarely been represented remained largely absent.\n\nTamsin suggests that inconvenient timing was only one barrier. Many residents, she found in interviews, did not know that hearings affected matters they cared about, such as the location of new bus stops, because notices described agenda items in technical terms. She recommends that the council pair convenient scheduling with plain-language notices sent directly to the areas a decision would affect.",
+   "passage_id": "AR1-P09"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 4,
+   "stem": "The author mentions 'the location of new bus stops' primarily in order to",
+   "key": "give an example of a stake residents did not know hearings involved",
+   "wrong": [
+    "show that the council had made transport decisions that residents opposed",
+    "explain why evening hearings drew more participants than afternoon ones",
+    "identify the agenda item that drew the most comments after the change",
+    "suggest that hearings be held near public transport"
+   ],
+   "explanation": "Bus stops illustrate the kind of decision residents cared about but did not connect with hearings because notices were technical. The passage does not say which item drew the most comments or that residents opposed any decision.",
+   "stimulus": "For years, the town council of Bramwell held its planning hearings at two o'clock on weekday afternoons, and attendance was thin. Officials assumed that the timing explained the low turnout: residents with daytime jobs simply could not come. When the council moved hearings to seven in the evening and began streaming them online with a way to submit comments, participation roughly tripled, and officials described the change as a clear success in the council's annual report.\n\nA study by sociologist Rhea Tamsin found, however, that the change had done less to broaden participation than the numbers suggested. Comparing the addresses of participants before and after the change, Tamsin found that most of the increase came from residents of the same few neighborhoods that had dominated the afternoon hearings; these residents now simply took part more often. Residents of neighborhoods that had rarely been represented remained largely absent.\n\nTamsin suggests that inconvenient timing was only one barrier. Many residents, she found in interviews, did not know that hearings affected matters they cared about, such as the location of new bus stops, because notices described agenda items in technical terms. She recommends that the council pair convenient scheduling with plain-language notices sent directly to the areas a decision would affect.",
+   "passage_id": "AR1-P09"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 5,
+   "stem": "The primary purpose of the passage is to",
+   "key": "show that describing an architect as a reviver of tradition needs qualification",
+   "wrong": [
+    "argue that the houses Okafor designed are poorly suited to the climate of the northern valleys",
+    "describe the farmhouses of the northern valleys in detail",
+    "explain why local stone was cheaper than brick for builders working in the northern valleys",
+    "criticize Okafor's admirers for overlooking her use of glass and her nearly flat roofs"
+   ],
+   "explanation": "The passage uses her notebooks and letters to show that she borrowed climate solutions, not appearance, and chose stone for cost, complicating the 'revival' description. It does not criticize the admirers or judge her houses unsuited to the climate.",
+   "stimulus": "The houses that architect Lena Okafor designed in the river valleys of the north are often praised for their use of local stone, and admirers have described her as reviving the building traditions of the region. Recent research into her working papers complicates this picture. Okafor's notebooks show that she studied the region's older farmhouses closely, but mainly to learn how their builders placed walls and windows to shelter rooms from the prevailing winds, not to copy their appearance.\n\nIndeed, her houses look little like the farmhouses she studied. The older buildings have small windows and steep roofs; Okafor's have broad expanses of glass on their sheltered sides and nearly flat roofs. What she took from local tradition was a set of solutions to problems of climate, which she then combined with materials and forms of her own time.\n\nThe use of local stone, the feature most often cited as evidence of her traditionalism, turns out to have had a practical origin as well. Her correspondence with clients reveals that she chose it chiefly because it was cheaper than brick, which had to be brought in from distant cities. Some of her admirers regard this discovery as diminishing her achievement. Others argue that it places her more firmly in the tradition they had credited her with, since the region's earlier builders had used stone for the same reason.",
+   "passage_id": "AR1-P10"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 4,
+   "stem": "According to the passage, Okafor studied the region's older farmhouses mainly to learn",
+   "key": "how their layout sheltered rooms from the prevailing winds",
+   "wrong": [
+    "which local building materials lasted longest in the region",
+    "how the steep roofs of the farmhouses had been constructed",
+    "what clients in the region expected a new house to look like",
+    "how much it cost to bring brick in from the distant cities"
+   ],
+   "explanation": "The notebooks show she studied how builders 'placed walls and windows to shelter rooms from the prevailing winds'. Her houses in fact have nearly flat roofs, so learning roof construction was not her aim.",
+   "stimulus": "The houses that architect Lena Okafor designed in the river valleys of the north are often praised for their use of local stone, and admirers have described her as reviving the building traditions of the region. Recent research into her working papers complicates this picture. Okafor's notebooks show that she studied the region's older farmhouses closely, but mainly to learn how their builders placed walls and windows to shelter rooms from the prevailing winds, not to copy their appearance.\n\nIndeed, her houses look little like the farmhouses she studied. The older buildings have small windows and steep roofs; Okafor's have broad expanses of glass on their sheltered sides and nearly flat roofs. What she took from local tradition was a set of solutions to problems of climate, which she then combined with materials and forms of her own time.\n\nThe use of local stone, the feature most often cited as evidence of her traditionalism, turns out to have had a practical origin as well. Her correspondence with clients reveals that she chose it chiefly because it was cheaper than brick, which had to be brought in from distant cities. Some of her admirers regard this discovery as diminishing her achievement. Others argue that it places her more firmly in the tradition they had credited her with, since the region's earlier builders had used stone for the same reason.",
+   "passage_id": "AR1-P10"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-02",
+   "diff": 5,
+   "stem": "The admirers described in the last sentence of the passage would most likely agree that",
+   "key": "earlier builders in the region chose stone mostly for its low cost",
+   "wrong": [
+    "Okafor's houses closely resemble the farmhouses that she studied",
+    "Okafor's reasons for choosing stone diminish what she achieved",
+    "brick was the traditional building material of the northern valleys",
+    "Okafor would have done better to build her houses in local brick"
+   ],
+   "explanation": "These admirers say cost-based choice places her in the tradition 'since the region's earlier builders had used stone for the same reason', meaning for its cheapness. Diminishment is the view of the other group of admirers.",
+   "stimulus": "The houses that architect Lena Okafor designed in the river valleys of the north are often praised for their use of local stone, and admirers have described her as reviving the building traditions of the region. Recent research into her working papers complicates this picture. Okafor's notebooks show that she studied the region's older farmhouses closely, but mainly to learn how their builders placed walls and windows to shelter rooms from the prevailing winds, not to copy their appearance.\n\nIndeed, her houses look little like the farmhouses she studied. The older buildings have small windows and steep roofs; Okafor's have broad expanses of glass on their sheltered sides and nearly flat roofs. What she took from local tradition was a set of solutions to problems of climate, which she then combined with materials and forms of her own time.\n\nThe use of local stone, the feature most often cited as evidence of her traditionalism, turns out to have had a practical origin as well. Her correspondence with clients reveals that she chose it chiefly because it was cheaper than brick, which had to be brought in from distant cities. Some of her admirers regard this discovery as diminishing her achievement. Others argue that it places her more firmly in the tradition they had credited her with, since the region's earlier builders had used stone for the same reason.",
+   "passage_id": "AR1-P10"
+  },
+  {
+   "kind": "mc",
+   "skill": "GM-VR-01",
+   "diff": 4,
+   "stem": "The second paragraph of the passage primarily serves to",
+   "key": "contrast the look of Okafor's houses with the farmhouses she studied",
+   "wrong": [
+    "explain the practical reasons behind Okafor's choice of local stone",
+    "present the views of admirers who praise Okafor's traditionalism",
+    "describe how Okafor learned about her clients' preferences in design",
+    "argue that flat roofs suit the northern climate better than steep roofs"
+   ],
+   "explanation": "The paragraph sets small windows and steep roofs against broad glass and flat roofs to show she did not copy appearance. The stone explanation comes in the third paragraph.",
+   "stimulus": "The houses that architect Lena Okafor designed in the river valleys of the north are often praised for their use of local stone, and admirers have described her as reviving the building traditions of the region. Recent research into her working papers complicates this picture. Okafor's notebooks show that she studied the region's older farmhouses closely, but mainly to learn how their builders placed walls and windows to shelter rooms from the prevailing winds, not to copy their appearance.\n\nIndeed, her houses look little like the farmhouses she studied. The older buildings have small windows and steep roofs; Okafor's have broad expanses of glass on their sheltered sides and nearly flat roofs. What she took from local tradition was a set of solutions to problems of climate, which she then combined with materials and forms of her own time.\n\nThe use of local stone, the feature most often cited as evidence of her traditionalism, turns out to have had a practical origin as well. Her correspondence with clients reveals that she chose it chiefly because it was cheaper than brick, which had to be brought in from distant cities. Some of her admirers regard this discovery as diminishing her achievement. Others argue that it places her more firmly in the tradition they had credited her with, since the region's earlier builders had used stone for the same reason.",
+   "passage_id": "AR1-P10"
+  }
+ ]
+}
