@@ -28,6 +28,8 @@ class Exam:
     content_dir: str
     stage: str = ""  # where it sits in the catalogue: see STAGES
     subject: str = ""  # which subject shelf
+    disclaimer: str = ""  # trademark and non-affiliation line shown with this exam
+    score_label: str = ""  # how the exam is scored, e.g. "400 to 1600" or "Pass or fail"
 
 
 class UnknownExam(ValueError):
@@ -38,7 +40,8 @@ class UnknownExam(ValueError):
 def all_exams() -> tuple[Exam, ...]:
     raw = json.loads(REGISTRY.read_text(encoding="utf-8"))["exams"]
     return tuple(Exam(e["id"], e["name"], e["short"], e["status"], bool(e["listed"]),
-                      e["content_dir"], e.get("stage", ""), e.get("subject", "")) for e in raw)
+                      e["content_dir"], e.get("stage", ""), e.get("subject", ""),
+                      e.get("disclaimer", ""), e.get("score_label", "")) for e in raw)
 
 
 def get(exam_id: str) -> Exam:

@@ -26,6 +26,15 @@ class Settings(BaseSettings):
     # Email: "console" prints to the log (development); "postmark" or "resend" sends for real.
     email_provider: str = "console"
     email_from: str = "Examutor <no-reply@mail.examutor.com>"
+    # Footer details printed in every email. Contact addresses default to the published ones; the
+    # legal name and postal address stay empty (and are left out) until Atif supplies them. The
+    # terms and privacy links are left out until those web pages exist. See docs/product/EMAILS.md.
+    support_email: str = "support@examutor.com"
+    privacy_email: str = "privacy@examutor.com"
+    legal_entity: str = ""
+    legal_address: str = ""
+    terms_url: str = ""
+    privacy_url: str = ""
     postmark_server_token: str = ""  # secret: set only through the environment, never committed
     resend_api_key: str = ""  # secret: set only through the environment, never committed
 

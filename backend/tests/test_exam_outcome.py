@@ -9,16 +9,21 @@ from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.core.email import FakeEmailSender
+from app.core.mail import ExamInfo, MailContext, catalog
 from app.modules.identity import service as identity_service
 from app.modules.identity.models import Enrolment
-from app.modules.identity.service import IdentityService, build_results_email
+from app.modules.identity.service import IdentityService
 from tests.test_account_types import register
 from tests.test_accounts import GOOD, link_token, sign_in
 
 
 def test_results_email_is_pure_optional_and_carries_no_token() -> None:
     link = "https://x.test/app/results?exam=cfa-l1"
-    subject, text = build_results_email("Ali", "CFA Level I", link)
+    exam = ExamInfo("cfa-l1", "CFA Level I", "CFA L1", "CFA is a registered trademark of CFA "
+                    "Institute, which is not affiliated with Examutor.")
+    ctx = MailContext.from_settings(get_settings())
+    msg = catalog.build(ctx, "exam_feedback", "a@x.test", nickname="Ali", exam=exam, link=link)
+    subject, text = msg.subject, msg.text
     assert "CFA Level I" in subject
     assert "optional" in text and "prefer not to say" in text
     assert link in text
