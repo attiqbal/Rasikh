@@ -16,12 +16,12 @@ WORKDIR /srv/examutor/backend
 COPY backend/pyproject.toml backend/uv.lock ./
 RUN uv sync --frozen --no-dev --no-install-project --no-cache --python /usr/local/bin/python3.12
 
-# The code reads content/exams.json (the exam registry) and content/sat (blueprint, lessons,
-# plans, traps, items) relative to the repo root, so keep the same layout:
-# /srv/examutor/{backend,content}.
+# The code reads content/exams.json (the exam registry) and every exam's folder (SAT, GRE, GMAT,
+# CFA: blueprint, lessons, plans, traps, items, decks, video catalogue) relative to the repo
+# root, so keep the same layout: /srv/examutor/{backend,content}. The whole folder is copied so a
+# new exam needs no change here (tests/test_deploy_content.py checks this).
 COPY backend/ ./
-COPY content/exams.json /srv/examutor/content/exams.json
-COPY content/sat /srv/examutor/content/sat
+COPY content/ /srv/examutor/content/
 
 RUN useradd --system --home /srv/examutor examutor
 USER examutor

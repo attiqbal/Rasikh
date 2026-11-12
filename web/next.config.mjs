@@ -2,9 +2,26 @@
 // first-party. Set EXAMUTOR_API_URL where the API runs.
 const api = process.env.EXAMUTOR_API_URL ?? "http://localhost:8000";
 
-// Basic security headers on every page. A full Content-Security-Policy is still to do (it has to
-// allow the Desmos calculator once its key arrives); see docs/project/AUDIT_2026-10-31.md.
+// Report-only Content-Security-Policy: browsers log what it would block (see the console) without
+// blocking anything. Once a week of real use shows no needed source is missing, and Desmos is
+// added to script-src and frame-src when its key arrives, change the header name to enforce it.
+// Next's own inline scripts need 'unsafe-inline' until nonces are wired in.
+const csp = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "media-src 'self' blob:",
+  "font-src 'self' data:",
+  "connect-src 'self'",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join("; ");
+
+// Basic security headers on every page; see docs/project/AUDIT_2026-10-31.md.
 const securityHeaders = [
+  { key: "Content-Security-Policy-Report-Only", value: csp },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },

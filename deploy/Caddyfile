@@ -28,7 +28,11 @@
 
 	# The browser calls /api/v1/... on this same address; send those straight to the API.
 	handle /api/v1/* {
-		reverse_proxy api:8000
+		# The API trusts X-Forwarded-For for rate limits, so Caddy always sets it itself from the
+		# real connection and never passes on a value the visitor sent.
+		reverse_proxy api:8000 {
+			header_up X-Forwarded-For {remote_host}
+		}
 	}
 
 	# Lecture videos (deploy/videos.sh puts them in /srv/examutor/videos on the
