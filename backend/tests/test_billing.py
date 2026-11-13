@@ -132,7 +132,7 @@ def test_codes_follow_their_dates_limits_and_packages(
     check = client.post("/api/v1/packages/check-code", json={"code": "half", "package_id": "prep"},
                         headers=csrf).json()
     assert check["discount_cents"] == 4950 and check["to_pay_cents"] == 4950
-    assert "Payments open at launch" in redeem("HALF").json()["detail"]
+    assert "Use Pay" in redeem("HALF").json()["detail"]
     assert client.post("/api/v1/packages/check-code",
                        json={"code": "TENOFF", "package_id": "sprint"},
                        headers=csrf).json()["to_pay_cents"] == 2900

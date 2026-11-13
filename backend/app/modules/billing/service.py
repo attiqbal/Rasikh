@@ -5,8 +5,8 @@ how much it takes off, whether it is still valid on today's server date (invaria
 student may use. A student is reached only through identity's ownership check (invariant 7).
 Using the same code twice for the same student returns the first result (invariant 6).
 
-No payment provider is connected yet, so a code can be used today only when it makes the
-package free. Codes for part of the price are checked and shown, and wait for checkout.
+A code that makes a package free is used here. A code for part of the price is applied at
+Stripe checkout (billing.payments).
 """
 
 import re
@@ -176,8 +176,8 @@ class BillingService:
         q = self.quote(code, package_id)
         if q.to_pay_cents > 0:
             raise BadRequest(
-                f"This code takes {_usd(q.discount_cents)} off {q.package.name}. Payments open "
-                "at launch, so for now only codes that make a package free can be used.")
+                f"This code takes {_usd(q.discount_cents)} off {q.package.name}. Use Pay to "
+                "buy it with the code applied.")
         claim = self.db.begin_nested()
         taken = self.db.execute(
             update(Voucher).where(Voucher.id == q.voucher.id,

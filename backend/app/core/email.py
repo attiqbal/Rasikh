@@ -23,6 +23,7 @@ class EmailMessage:
     text: str
     html: str | None = None
     stream: str = "outbound"  # transactional stream name at the provider
+    reply_to: str | None = None  # replies go here instead of the no-reply sender
 
 
 class EmailSender(Protocol):
@@ -67,6 +68,8 @@ class PostmarkEmailSender:
         }
         if message.html:
             payload["HtmlBody"] = message.html
+        if message.reply_to:
+            payload["ReplyTo"] = message.reply_to
         try:
             resp = self._client.post(
                 self.URL, json=payload, headers={"X-Postmark-Server-Token": self._token}
@@ -95,6 +98,8 @@ class ResendEmailSender:
         }
         if message.html:
             payload["html"] = message.html
+        if message.reply_to:
+            payload["reply_to"] = message.reply_to
         try:
             resp = self._client.post(
                 self.URL, json=payload, headers={"Authorization": f"Bearer {self._key}"}

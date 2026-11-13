@@ -79,7 +79,7 @@ Adults and Guardians agree to cover reasonable losses we suffer from their breac
 
 ## 16. Disputes and law
 16.1 Governing law: [JURISDICTION]. Courts: [VENUE]. Consumers keep any mandatory rights in their home country.
-16.2 First contact us at [SUPPORT EMAIL] and give us [30] days to resolve a complaint.
+16.2 First contact us at support@examutor.com and give us [30] days to resolve a complaint.
 16.3 [Arbitration and class-action waiver: **LAWYER** to decide whether to include; not recommended for a service used by minors without legal advice.]
 
 ## 17. Intellectual-property complaints
@@ -89,4 +89,4 @@ Send notices to [DESIGNATED AGENT / EMAIL]. We handle valid notices and remove i
 Entire agreement; severability; no waiver; assignment only with our consent except to a successor of the business; notices by email or in-app; headings are for convenience.
 
 ## 19. Contact
-Maiz AI Ltd (trading as Examutor), company number 17579512, 20 Wenlock Road, London, N1 7GU, England · [SUPPORT EMAIL] · Privacy requests: [PRIVACY EMAIL]
+Maiz AI Ltd (trading as Examutor), company number 17579512, 20 Wenlock Road, London, N1 7GU, England · support@examutor.com · Privacy requests: privacy@examutor.com

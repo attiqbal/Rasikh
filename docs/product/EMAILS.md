@@ -19,7 +19,7 @@ Built 2026-11-12. All customer and student email uses one branded layout in `bac
 | child_invite | live | After consent, to the child's own email |
 | exam_feedback | live | About 14 days after the exam date (off until enabled) |
 | welcome, password_changed, guardian_consent_received, child_joined, turning_18 | ready | Account and family events |
-| access_granted, purchase_receipt, refund_issued, plan_ending_soon | ready | Vouchers, Paddle payments, pass expiry |
+| access_granted, purchase_receipt, refund_issued, plan_ending_soon | ready | Vouchers, Stripe payments, pass expiry |
 | study_reminder, mock_report_ready | ready | Study plan and mock exams |
 | data_export_ready, deletion_requested, deletion_complete, support_reply | ready | Privacy requests and support |
 
@@ -33,4 +33,4 @@ Built 2026-11-12. All customer and student email uses one branded layout in `bac
 - Legal entity is Maiz AI Ltd (company 17579512, England and Wales), now the default. The registered office (20 Wenlock Road, London, N1 7GU) is the default `EXAMUTOR_LEGAL_ADDRESS`; many countries require a postal address in marketing email.
 - Terms 9.2 still says subscriptions renew; PRICING.md says one-time passes. Receipts follow PRICING.md.
 - Unsubscribe: study emails link to the account for preferences. Before sending them in bulk, add one-click List-Unsubscribe once the provider is chosen.
-- Welcome email and others need their triggers; payment emails need Paddle.
+- Welcome email and others need their triggers; payment emails come from Stripe payments (see docs/operations/PAYMENTS.md).

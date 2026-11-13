@@ -13,7 +13,7 @@ Every resource stays free for members: the question bank, the 102 lecture videos
 3. **Placement by diagnostic plus test date.** A free 35 to 45 minute starting check places the student; the test date picks the package length. The check is free so the recommendation comes before the payment.
 4. **Plans are versioned content.** Each package is a reviewed template in `content/sat/plans/`, filled in for each student by a deterministic `plan-v1` method. Template version and method version are stored on every enrolment (invariant 3). No LLM decides what is scheduled.
 5. **Guardian pays for 13 to 17.** The student can request a plan; the guardian gets an email, sees the price and terms, and pays. Students 18+ buy for themselves.
-6. **Payment provider: a merchant of record (Paddle or Lemon Squeezy) unless Atif already has a company that Stripe supports.** A merchant of record collects and pays sales tax and VAT worldwide, which a solo seller otherwise has to register for country by country. Code goes behind a `PaymentProvider` interface, so the choice can change later.
+6. **Payment provider: Stripe Checkout with Managed Payments (Stripe is the merchant of record), decided 2026-11-13; live since launch (see docs/operations/PAYMENTS.md).** Paddle and Lemon Squeezy were considered and not used. A merchant of record collects and pays sales tax and VAT worldwide, which a solo seller otherwise has to register for country by country. Code goes behind a `PaymentProvider` interface, so the choice can change later.
 7. **14-day refund, no questions asked** (draft, **LAWYER**). No score guarantee of any kind (invariant 9).
 8. **AI tutor stays a separate add-on** at launch, with an option to include it in Prep and Mastery once real costs are known (it is about USD 1 to 1.50 per active student a month at the assumed prices in PERSONALIZED_LEARNING.md). Payment never counts as AI consent.
 
@@ -184,11 +184,11 @@ Fees below are from memory of public pages and must be checked before signing up
 
 | Option | What it does | Fit |
 | --- | --- | --- |
-| **Paddle** (merchant of record) | Sells on our behalf; collects and pays VAT and sales tax; handles invoices, refunds and chargebacks; local prices | Best for a solo seller selling worldwide. Higher fee (about 5% + USD 0.50) |
-| **Lemon Squeezy** (merchant of record) | Same idea, simpler; owned by Stripe | Similar fit; check that it still onboards new sellers |
+| **Paddle** (merchant of record; considered, not used) | Sells on our behalf; collects and pays VAT and sales tax; handles invoices, refunds and chargebacks; local prices | Best for a solo seller selling worldwide. Higher fee (about 5% + USD 0.50) |
+| **Lemon Squeezy** (merchant of record; considered, not used) | Same idea, simpler; owned by Stripe | Similar fit; check that it still onboards new sellers |
 | **Stripe Checkout + Stripe Tax** | We are the seller; Stripe processes; Stripe Tax calculates tax but we register and file | Lowest fees (about 2.9% + USD 0.30 in the US); needs a company in a Stripe-supported country and tax registrations as sales grow. MVP_SCOPE.md names Stripe |
 
-Recommendation: a merchant of record unless Atif already has a company that Stripe supports and expects mostly US sales. Either way we use hosted checkout (no card fields on our site) and verify signed webhooks. Atif creates the account; Claude never holds the keys.
+Decision: Stripe Checkout with Managed Payments (Stripe as merchant of record). Either way we use hosted checkout (no card fields on our site) and verify signed webhooks. Atif creates the account; Claude never holds the keys.
 
 ## 11. Refund terms (draft, **LAWYER**)
 
@@ -212,7 +212,7 @@ Sizes are rough solo-engineer days, including tests.
 | 3 | Starting check and package suggestion (placement) | 2, personalized-learning item B | 3 |
 | 4 | Weekly re-plan job with stored reasons; missed-day and test-date rules | 2 | 3 |
 | 5 | `billing` module: `PaymentProvider` interface, fake provider for tests, entitlements table, webhook endpoint (signed, idempotent); `core/entitlements` reads it | none | 5 |
-| 6 | Real provider adapter (Paddle or Stripe, per decision D1) and checkout session | 5, D1, Atif's account | 3 |
+| 6 | Stripe adapter and checkout session (done, D1 decided) and checkout session | 5, D1, Atif's account | 3 |
 | 7 | Guardian purchase flow: "Ask my guardian" email, guardian checkout, grants per student profile | 5, 6 | 3 |
 | 8 | Web: pricing page, plan picker, Today view, calendar, weekly check-in, upgrade | 2, 4, 7 | 6 |
 | 9 | Mock debrief session generator and weekly report emails (student and guardian) | 2, email provider | 3 |
@@ -229,7 +229,7 @@ About 38 working days for 1 to 11. A private test can run with PRs 1 to 5 and 8 
 
 | # | Decision | Recommendation |
 | --- | --- | --- |
-| D1 | Payment provider | Merchant of record (Paddle) unless you have a Stripe-supported company and mainly US buyers |
+| D1 | Payment provider | Decided: Stripe with Managed Payments (2026-11-13) |
 | D2 | One-time passes or subscription | One-time passes |
 | D3 | Prices, and regional pricing | Moved to PRICING.md section 9 (P1 to P8) |
 | D4 | Are mocks fully free, or capped for free members (for example 1 a month) with plans scheduling more | Free but capped at 1 a month; plans include their scheduled mocks. This is the one exception to "everything free", so it is your call |

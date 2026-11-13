@@ -9,7 +9,7 @@ metadata:
 >
 > **Examutor notes**
 > - Add an Examutor lens: are CLAUDE.md invariants 1 to 9 still enforced and tested (server-side answer keys, timers, scores and entitlements; versioned methods; immutable published questions; idempotent writes; ownership checks; no PII in logs or prompts; no official-SAT claims)?
-> - Payments use Paddle webhooks; check signature verification and idempotency there.
+> - Payments use Stripe Checkout and signed Stripe webhooks; check signature verification and idempotency there.
 > - The audit is read-only. Deploying, DNS, credentials, production data and billing changes need Atif's approval.
 
 # Production Audit

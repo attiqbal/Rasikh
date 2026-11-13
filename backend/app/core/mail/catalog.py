@@ -405,8 +405,8 @@ CATALOG: dict[str, Template] = {
     "child_joined": Template(child_joined, "ready", "Child finishes sign-in, to the parent"),
     "turning_18": Template(turning_18, "ready", "About 30 days before a student turns 18"),
     "access_granted": Template(access_granted, "ready", "Voucher or admin grant activates a plan"),
-    "purchase_receipt": Template(purchase_receipt, "ready", "Payment confirmed (Paddle, later)"),
-    "refund_issued": Template(refund_issued, "ready", "Refund processed (Paddle, later)"),
+    "purchase_receipt": Template(purchase_receipt, "ready", "Payment confirmed (Stripe)"),
+    "refund_issued": Template(refund_issued, "ready", "Refund processed (Stripe)"),
     "plan_ending_soon": Template(plan_ending_soon, "ready", "A few days before a pass ends"),
     "study_reminder": Template(study_reminder, "ready", "Daily or weekly, if the learner opts in"),
     "mock_report_ready": Template(mock_report_ready, "ready", "A mock exam is finished"),
@@ -420,7 +420,8 @@ CATALOG: dict[str, Template] = {
 
 def to_message(ctx: MailContext, to: str, spec: Spec) -> EmailMessage:
     return EmailMessage(to=to, subject=spec.subject, text=render_text(spec, ctx.brand),
-                        html=render_html(spec, ctx.brand), stream=_stream(spec))
+                        html=render_html(spec, ctx.brand), stream=_stream(spec),
+                        reply_to=ctx.brand.support_email)
 
 
 def _stream(spec: Spec) -> str:

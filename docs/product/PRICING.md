@@ -52,7 +52,7 @@ All checked 2026-11-05 unless a date is given. Prices are as stated by the sourc
 
 Estimates for one student. Each line names its assumption; replace them with real numbers after launch.
 
-**Payment and tax.** A merchant of record such as Paddle charges 5% + USD 0.50 per sale ([dodopayments.com/blogs/paddle-fees-explained](https://dodopayments.com/blogs/paddle-fees-explained), 2026-03-21, a Paddle competitor; that page also estimates a 2 to 3% currency margin on foreign sales). In the UK and EU the shown price must include VAT (about 20%), so a USD 99 sale there nets about USD 82 before fees.
+**Payment and tax.** A merchant of record such as Paddle charges 5% + USD 0.50 per sale (we use Stripe Managed Payments instead; check its current fee in the Stripe dashboard before relying on these margins) ([dodopayments.com/blogs/paddle-fees-explained](https://dodopayments.com/blogs/paddle-fees-explained), 2026-03-21, a Paddle competitor; that page also estimates a 2 to 3% currency margin on foreign sales). In the UK and EU the shown price must include VAT (about 20%), so a USD 99 sale there nets about USD 82 before fees.
 
 **AI tutor.** Today's code defaults to Claude Opus 5.5 (`ai_gateway/provider.py`), with a daily cap of 30 AI turns (`ai_tutor_daily_cap`) and no monthly cap. Anthropic list prices per million tokens (input / output): Opus 5.5 USD 4 / 20, Sonnet 5.5 USD 2 / 10, Haiku 5.5 USD 0.10 / 0.50; cached input USD 0.20 on Opus and Sonnet. Assumed turn: 1,500 input tokens (1,000 of them the cached system prompt and rubric) and 700 output tokens (300 visible plus about 400 for the model's thinking).
 
@@ -79,7 +79,7 @@ So with only a daily cap, a heavy student on Opus costs more than the USD 9 they
 | Refund allowance (5% of price) | 1.95 | 4.95 | 7.95 |
 | **Left over** | **about 34 (87%)** | **about 88 (89%)** | **about 141 (89%)** |
 
-A 30% voucher still leaves the plans about 85%. At the 40% regional tier, Sprint (USD 15.60) still keeps about 85%, but Paddle's fixed USD 0.50 grows quickly as a share below that, which is one reason tier C stops at 40%. The real cost not in the table is **people time**: content review, support emails and refunds. That, plus about USD 100 a month of fixed costs, is what the margin pays for. Two Prep sales a month cover the fixed costs.
+A 30% voucher still leaves the plans about 85%. At the 40% regional tier, Sprint (USD 15.60) still keeps about 85%, but a fixed per-sale fee of about USD 0.50 grows quickly as a share below that, which is one reason tier C stops at 40%. The real cost not in the table is **people time**: content review, support emails and refunds. That, plus about USD 100 a month of fixed costs, is what the margin pays for. Two Prep sales a month cover the fixed costs.
 
 ## 3a. Graphing calculator (Desmos)
 
@@ -117,13 +117,13 @@ Atif decided on 2026-11-05: no founding package. Atif gives out voucher and disc
 - **Types of code:** percent off (for example 30% for early families, schools or partners), a fixed amount off, a free plan (scholarships, section 7, and testers), and a free month of the AI tutor or the Plus bundle.
 - **Each code sets:** what it applies to (any plan, one package, the AI add-on, the calculator), its value, its expiry date, total uses, and uses per family. It may be single-use (a code for one family) or shared (a code for a school or a campaign).
 - **Rules:** one code per order. A code does not stack with the second-child discount; the bigger discount applies. Codes never apply to an upgrade difference or a second try (already 50%). A refunded order frees the code's use again.
-- **Where it lives:** with a merchant of record, codes are created in the provider's dashboard (Paddle calls them discounts) and our webhook records the code on the order. An admin screen for creating codes is item 10 in STUDY_PLANS.md section 12, so Atif does not need the provider's dashboard for everyday codes.
+- **Where it lives:** with a merchant of record, codes are created in the provider's dashboard (we create them in our own vouchers table, not in Stripe, and the checkout records the code on the order). An admin screen for creating codes is item 10 in STUDY_PLANS.md section 12, so Atif does not need the provider's dashboard for everyday codes.
 - **Showing a discount:** the checkout shows "Code SCHOOL30: -USD 30". The pricing page never shows a crossed-out "was" price, because UK and EU consumer rules limit reference prices that nobody really paid (**LAWYER**).
 - **Tracking:** every order stores its code, so section 8 can compare families who used codes with those who didn't.
 
 ## 6. Regional prices
 
-Paddle and other merchants of record can show a different local price per country. Suggested tiers, by purchasing power:
+Merchants of record can show a different local price per country. Suggested tiers, by purchasing power:
 
 | Tier | Share of USD price | Example countries (to confirm against real sales) | Prep |
 | --- | --- | --- | --- |

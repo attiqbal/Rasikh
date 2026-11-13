@@ -106,6 +106,7 @@ const FOOTER: { title: string; links: { href: string; label: string }[] }[] = [
       { href: "/how-it-works", label: "How it works" },
       { href: "/how-it-works#faq", label: "FAQ" },
       { href: "/about", label: "About us" },
+      { href: "mailto:support@examutor.com", label: "Contact support" },
     ],
   },
 ];

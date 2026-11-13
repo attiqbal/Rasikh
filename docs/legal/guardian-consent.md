@@ -21,7 +21,7 @@ Each is its own switch, default **off**.
 - [ ] **Marketing email to me.** Product news and offers sent to the guardian only.
 
 ## Your rights
-- See, export, correct or delete the student's data, withdraw any consent, or close the account at any time from the guardian dashboard or by emailing [PRIVACY EMAIL].
+- See, export, correct or delete the student's data, withdraw any consent, or close the account at any time from the guardian dashboard or by emailing privacy@examutor.com.
 - Withdrawing consent for the core service ends the student's access; we will then delete the data on the schedule in the Data Retention Policy.
 - Declining optional choices will not reduce access to core features.
 - You may refuse consent; the student then cannot save data. A sample experience with no data saved may be offered.
@@ -36,6 +36,6 @@ At 18 the student takes over their own account: we email both the student and th
 Guardian email; time and method of confirmation; the version of this agreement and of the Terms and Privacy Policy shown; the state of each choice and every change to it. Kept for [6] years after the account closes as proof of consent.
 
 ## How you confirm
-Click the button in the email we sent to [GUARDIAN EMAIL]. The link works once and expires after [7] days. If you did not expect this email, do not click, and email [PRIVACY EMAIL] so we delete the pending account.
+Click the button in the email we sent to [GUARDIAN EMAIL]. The link works once and expires after [7] days. If you did not expect this email, do not click, and email privacy@examutor.com so we delete the pending account.
 
 **LAWYER:** confirm that confirmation through an emailed link is acceptable in the intended markets for 13 to 17-year-olds, whether stronger verification is needed for any feature, and how this works with school use. Under-13 consent is out of scope for the first release (US rules for under-13 use stricter methods).

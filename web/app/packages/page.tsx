@@ -39,11 +39,11 @@ export default async function Packages() {
     },
     {
       q: "How do voucher codes work?",
-      a: "Type the code in the box on this page or under Packages and codes in your account, and pick the student it is for. A code that covers the whole price unlocks the package straight away. A code for part of the price is kept for checkout.",
+      a: "Type the code in the box on this page or under Packages and codes in your account, and pick the student it is for. A code that covers the whole price unlocks the package straight away. A code for part of the price is taken off at checkout.",
     },
     {
       q: "When can I pay?",
-      a: `Payments open at launch, from ${usd(cheapest)}. Until then, plans are given with voucher codes.`,
+      a: `Now. Plans start from ${usd(cheapest)}. Sign in, open Packages and codes, pick the student and pay by card. Payment is handled by Stripe, so Examutor never sees your card details.`,
     },
     {
       q: "Do brothers and sisters get a discount?",
@@ -55,7 +55,7 @@ export default async function Packages() {
     },
     {
       q: "Can I get a refund?",
-      a: "The refund rules will be in our terms, published before payments open.",
+      a: "Write to support@examutor.com and we will look at every request. Your legal rights as a customer are not affected.",
     },
   ];
 

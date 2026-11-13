@@ -1,7 +1,7 @@
 """billing tables: the packages on sale, voucher codes, codes used, and what each student has.
 
-No payment provider is connected yet. Until one is, a student gets a package only from a code
-that makes it free or from the owner in Admin; both leave a grant here. Prices are whole cents
+A student gets a package from a paid Stripe checkout, from a code that makes it free, or from
+the owner in Admin; each leaves a grant here. A paid checkout is also recorded as an Order. Prices are whole cents
 in USD. A grant keeps a copy of what it gives and when it ends, so editing a package later never
 changes what a student already has.
 """
@@ -125,3 +125,46 @@ class Grant(Base):
                 "features": self.features, "source": self.source,
                 "starts_at": self.starts_at.isoformat(),
                 "ends_at": self.ends_at.isoformat() if self.ends_at else None}
+
+
+class Order(Base):
+    """One attempt to buy a package with Stripe Checkout. The webhook marks it paid (and only then
+    does the student get a grant), so a browser that never comes back still gets what it paid for."""
+
+    __tablename__ = "billing_orders"
+    __table_args__ = (
+        CheckConstraint("status in ('pending','paid','expired','failed','refunded','disputed')",
+                        name="status"),
+        CheckConstraint("amount_cents > 0 and price_cents >= amount_cents", name="amounts"),
+    )
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    user_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey("identity_users.id"))
+    # Kept (not cascaded) if the student is later deleted: this is a financial record.
+    student_profile_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid, ForeignKey("identity_student_profiles.id", ondelete="SET NULL"), index=True)
+    package_id: Mapped[str] = mapped_column(String(40), ForeignKey("billing_packages.id"))
+    package_name: Mapped[str] = mapped_column(String(60))
+    price_cents: Mapped[int] = mapped_column(Integer)  # list price when the order was made
+    discount_cents: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    amount_cents: Mapped[int] = mapped_column(Integer)  # what Stripe is asked to charge
+    currency: Mapped[str] = mapped_column(String(3))
+    voucher_id: Mapped[uuid.UUID | None] = mapped_column(Uuid, ForeignKey("billing_vouchers.id"))
+    status: Mapped[str] = mapped_column(String(10), default="pending", server_default="pending")
+    stripe_session_id: Mapped[str | None] = mapped_column(String(255), unique=True)
+    stripe_payment_intent: Mapped[str | None] = mapped_column(String(255), index=True)
+    grant_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid, ForeignKey("billing_grants.id", ondelete="SET NULL"))
+    created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
+    paid_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    ended_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # refund / dispute
+
+
+class StripeEvent(Base):
+    """Webhook events already handled, by Stripe's event id, so a re-delivery changes nothing."""
+
+    __tablename__ = "billing_stripe_events"
+
+    id: Mapped[str] = mapped_column(String(255), primary_key=True)
+    type: Mapped[str] = mapped_column(String(80))
+    received_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]

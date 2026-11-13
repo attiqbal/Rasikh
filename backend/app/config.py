@@ -25,7 +25,7 @@ class Settings(BaseSettings):
 
     # Email: "console" prints to the log (development); "postmark" or "resend" sends for real.
     email_provider: str = "console"
-    email_from: str = "Examutor <no-reply@mail.examutor.com>"
+    email_from: str = "Examutor <no-reply@examutor.com>"
     # Footer details printed in every email. Contact addresses default to the published ones; the
     # postal address stays empty (and is left out) until Atif supplies it. The
     # terms and privacy links are left out until those web pages exist. See docs/product/EMAILS.md.
@@ -36,6 +36,15 @@ class Settings(BaseSettings):
     legal_address: str = "20 Wenlock Road, London, N1 7GU, England"  # registered office
     terms_url: str = ""
     privacy_url: str = ""
+    # Stripe payments (docs/operations/PAYMENTS.md). Payments are open only when the secret key is
+    # set. All three are secrets or switches that come only from the environment.
+    stripe_secret_key: str = ""  # sk_test_... while testing, sk_live_... (or rk_live_...) to go live
+    stripe_webhook_secret: str = ""  # whsec_..., from the webhook endpoint in the Stripe dashboard
+    stripe_currency: str = "usd"  # package prices are whole USD cents (billing_packages)
+    # Stripe product tax code sent with every sale. Required while Managed Payments (Stripe as
+    # seller of record, which handles sales tax and VAT) is on. Default: pre-recorded online courses.
+    stripe_tax_code: str = "txcd_20060158"
+    stripe_automatic_tax: bool = False  # turn on only after Stripe Tax is set up on the account
     postmark_server_token: str = ""  # secret: set only through the environment, never committed
     resend_api_key: str = ""  # secret: set only through the environment, never committed
 

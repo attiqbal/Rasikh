@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CalendarClock, Gift, PartyPopper } from "lucide-react";
+import { CalendarClock, CreditCard, Gift, PartyPopper } from "lucide-react";
 import { ApiError, get, post } from "@/lib/api";
 import { useMe } from "@/lib/session";
 import { PageTitle } from "@/components/app-nav";
@@ -22,6 +22,7 @@ export default function MyPackages() {
   const students = me.students.filter((s) => s.consents.guardian_consent);
   const [packages, setPackages] = useState<SitePackage[]>([]);
   const [mine, setMine] = useState<Record<string, Mine>>({});
+  const justPaid = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("paid") === "1";
 
   async function load() {
     const all = await Promise.all(students.map(async (s) => [s.id, await get<Mine>(`/students/${s.id}/packages`)] as const));
@@ -30,6 +31,16 @@ export default function MyPackages() {
   useEffect(() => {
     void get<{ packages: SitePackage[] }>("/packages").then((r) => setPackages(r.packages));
     void load();
+    // Coming back from Stripe: the package arrives when Stripe's confirmation reaches us, usually
+    // within seconds, so look again a few times.
+    if (!justPaid) return;
+    let tries = 0;
+    const timer = window.setInterval(() => {
+      tries += 1;
+      void load();
+      if (tries >= 10) window.clearInterval(timer);
+    }, 3000);
+    return () => window.clearInterval(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -39,6 +50,12 @@ export default function MyPackages() {
         What each student has, and until when. Everything that is learning material stays free.
       </PageTitle>
 
+      {justPaid && (
+        <p role="status" className="flex items-center gap-2 rounded-[var(--radius-md)] bg-primary px-4 py-3 font-medium text-primary-foreground">
+          <PartyPopper aria-hidden className="size-5" /> Thank you. Your payment went through. The package shows below in a few seconds, and Stripe emails your receipt.
+        </p>
+      )}
+      <PayBox students={students} packages={packages} onDone={load} />
       <RedeemBox students={students} packages={packages} onDone={load} />
 
       {students.length === 0 && (
@@ -171,6 +188,102 @@ function RedeemBox({ students, packages, onDone }: { students: { id: string; nic
       )}
       <Button type="submit" disabled={busy || !code} className="sm:w-fit">
         {busy ? "Checking…" : "Use code"}
+      </Button>
+    </form>
+  );
+}
+
+type Checkout = { url?: string; free?: boolean; grant?: { name: string; ends_at: string | null } };
+
+/** Pay by card. The server sets the price and the code's discount; Stripe takes the payment. */
+function PayBox({ students, packages, onDone }: { students: { id: string; nickname: string }[]; packages: SitePackage[]; onDone: () => Promise<void> }) {
+  const sold = packages.filter((p) => p.kind !== "free");
+  const params = typeof window === "undefined" ? null : new URLSearchParams(window.location.search);
+  const [enabled, setEnabled] = useState(false);
+  const [pkg, setPkg] = useState(() => params?.get("package") ?? "");
+  const [sid, setSid] = useState(students[0]?.id ?? "");
+  const [code, setCode] = useState(() => (params?.get("code") ?? "").toUpperCase());
+  const [error, setError] = useState<string | null>(null);
+  const [done, setDone] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    void get<{ enabled: boolean }>("/payments/status").then((r) => setEnabled(r.enabled)).catch(() => setEnabled(false));
+  }, []);
+  const chosen = sold.find((p) => p.id === pkg) ?? sold.find((p) => p.highlight) ?? sold[0];
+
+  async function pay(e: React.FormEvent) {
+    e.preventDefault();
+    if (!chosen) return;
+    setError(null);
+    setDone(null);
+    setBusy(true);
+    try {
+      const r = await post<Checkout>(`/students/${sid}/checkout`, { package_id: chosen.id, code });
+      if (r.url) {
+        window.location.assign(r.url); // off to Stripe; the page is left on purpose
+        return;
+      }
+      setDone(`${r.grant?.name ?? chosen.name} is now on the account${r.grant?.ends_at ? `, until ${day(r.grant.ends_at)}` : ""}.`);
+      setCode("");
+      await onDone();
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : "Could not start the payment. Try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (students.length === 0 || !enabled || !chosen) return null;
+  return (
+    <form onSubmit={pay} className="flex flex-col gap-4 rounded-[var(--radius-lg)] border-2 border-primary p-5">
+      <div className="flex items-center gap-3">
+        <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
+          <CreditCard className="size-5" />
+        </span>
+        <span>
+          <span className="block font-semibold text-heading">Buy a package</span>
+          <span className="text-sm text-muted-foreground">Pay by card on Stripe's secure page. Have a code? Add it and the discount is taken off.</span>
+        </span>
+      </div>
+      <div className="grid gap-3 sm:grid-cols-3">
+        <label className="grid gap-1.5 text-sm font-medium text-heading">
+          Package
+          <select value={chosen.id} onChange={(e) => setPkg(e.target.value)} className="min-h-12 w-full min-w-0 rounded-full border-2 border-border bg-background px-4 text-heading">
+            {sold.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.name} ({usd(p.price_cents)}, {accessLength(p.access_days)})
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="grid gap-1.5 text-sm font-medium text-heading">
+          For
+          <select value={sid} onChange={(e) => setSid(e.target.value)} className="min-h-12 w-full min-w-0 rounded-full border-2 border-border bg-background px-4 text-heading">
+            {students.map((s) => (
+              <option key={s.id} value={s.id}>{s.nickname}</option>
+            ))}
+          </select>
+        </label>
+        <label className="grid gap-1.5 text-sm font-medium text-heading">
+          Code (optional)
+          <input
+            value={code}
+            onChange={(e) => setCode(e.target.value.toUpperCase())}
+            maxLength={40}
+            autoComplete="off"
+            spellCheck={false}
+            className="min-h-12 w-full min-w-0 rounded-full border-2 border-border bg-background px-4 font-mono uppercase tracking-wider text-heading"
+          />
+        </label>
+      </div>
+      <ErrorNote message={error} />
+      {done && (
+        <p role="status" className="flex items-center gap-2 rounded-[var(--radius-md)] bg-primary px-4 py-3 font-medium text-primary-foreground">
+          <PartyPopper aria-hidden className="size-5" /> {done}
+        </p>
+      )}
+      <Button type="submit" disabled={busy} className="sm:w-fit">
+        {busy ? "Opening Stripe…" : code ? `Pay with code, ${chosen.name}` : `Pay ${usd(chosen.price_cents)}`}
       </Button>
     </form>
   );

@@ -99,6 +99,8 @@ def test_resend_sender_and_provider_selection() -> None:
     assert seen["auth"] == "Bearer re_key"
     assert seen["body"] == {"from": "Examutor <n@x.com>", "to": ["a@b.com"], "subject": "Hi",
                             "text": "text", "html": "<p>text</p>"}
+    sender.send(EmailMessage("a@b.com", "Hi", "text", reply_to="support@examutor.com"))
+    assert seen["body"]["reply_to"] == "support@examutor.com"  # type: ignore[index]
     bad = ResendEmailSender("re_key", "x", httpx.Client(
         transport=httpx.MockTransport(lambda r: httpx.Response(403))))
     with pytest.raises(EmailDeliveryError):
