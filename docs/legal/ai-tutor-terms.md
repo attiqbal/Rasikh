@@ -3,7 +3,7 @@
 Version: draft-0.1
 
 ## 1. What it is
-An optional assistant that explains approved practice questions and gives hints. It runs on a third-party AI model ([AI PROVIDER]) through our gateway.
+An optional assistant that explains approved practice questions and gives hints. It runs on a third-party AI model (Anthropic) through our gateway.
 
 ## 2. Off by default; who can turn it on
 Off for everyone. A Guardian (for students under 18) or an adult student turns it on in Settings, and can turn it off at any time. It is never available during a mock exam.

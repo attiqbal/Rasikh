@@ -16,7 +16,7 @@ You are the parent or legal guardian of **[STUDENT NICKNAME]** (age band [13-15 
 ## Separate choices (each can be changed any time)
 Each is its own switch, default **off**.
 
-- [ ] **AI tutor.** Allow the student to use the AI tutor. Questions typed to the tutor and the relevant approved question text are sent to [AI PROVIDER]. See [AI Tutor Terms](ai-tutor-terms.md).
+- [ ] **AI tutor.** Allow the student to use the AI tutor. Questions typed to the tutor and the relevant approved question text are sent to Anthropic. See [AI Tutor Terms](ai-tutor-terms.md).
 - [ ] **Improve Examutor.** Allow de-identified response data to be used for long-term research to improve question quality and scoring (beyond what is needed to run the service).
 - [ ] **Marketing email to me.** Product news and offers sent to the guardian only.
 

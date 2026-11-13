@@ -4,12 +4,12 @@ Published list. We update it before adding a provider and notify Guardians [30] 
 
 | Purpose | Provider | Data they process | Location | Status |
 | --- | --- | --- | --- | --- |
-| Hosting and database | [TBD] | All service data, encrypted | [REGION] | Not chosen |
-| Email delivery | [TBD] | Email address, message content | [REGION] | Not chosen |
-| Payments | [TBD, for example a card processor] | Billing details (we do not see card numbers), plan | [REGION] | Not chosen |
-| AI tutor (optional) | [TBD] | Tutor question text and approved question content, no identifiers | [REGION] | Not chosen; off by default |
-| Error monitoring | [TBD] | Error traces with personal data scrubbed | [REGION] | Not chosen |
-| Calculator | Desmos | Runs in the browser, only when a key is set; confirm what it sends before launch. The built-in calculator is the local fallback and sends nothing | Browser / [REGION] | Pending |
+| Hosting and database | Oracle Cloud Infrastructure | All service data, encrypted | London, UK | In use |
+| Email delivery | Resend (sending); Cloudflare (receiving support mail) | Email address, message content | USA / global | In use |
+| Payments | Stripe (Managed Payments) | Guardian email, billing details (we do not see card numbers), package bought | UK / EU / USA | In use |
+| AI tutor (optional) | Anthropic | Tutor question text and approved question content, no identifiers | USA | In use; off unless a guardian turns it on |
+| Error monitoring | None | None | n/a | Not used |
+| Calculator | Desmos | Runs in the browser, only when a key is set; confirm what it sends before launch. The built-in calculator is the local fallback and sends nothing | Browser | Not enabled |
 
 For each provider we need: a signed data processing agreement, security review, instructions that forbid training on student data and secondary use, breach notice within [48] hours, deletion on termination, and a sub-processor list of their own. (**LAWYER**)
 

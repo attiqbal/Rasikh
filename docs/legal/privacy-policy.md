@@ -1,6 +1,6 @@
 # Privacy Policy (DRAFT, not legal advice, lawyer review required)
 
-Version: draft-0.1 · Effective date: [DATE] · Controller / operator: Maiz AI Ltd (trading as Examutor), registered in England and Wales, company number 17579512, registered office 20 Wenlock Road, London, N1 7GU, England · Privacy contact: privacy@examutor.com
+Version: draft-0.1 · Effective date: 14 November 2026 · Controller / operator: Maiz AI Ltd (trading as Examutor), registered in England and Wales, company number 17579512, registered office 20 Wenlock Road, London, N1 7GU, England · Privacy contact: privacy@examutor.com
 
 ## 1. Summary (shown at sign-up)
 - We collect only what we need to run SAT practice: an email, a password, your answers and results, and basic settings.
@@ -46,7 +46,7 @@ To make questions fairer and scoring more accurate, we analyse how all students 
 ## 8. Children and teens
 - Students must be 13 or older.
 - Under 18: a parent or legal guardian confirms by email link before the student can save data. We keep the guardian's email, the time, the method and the document versions.
-- Guardians may review, export, correct, restrict, or delete the student's data and withdraw consent at any time at [GUARDIAN PORTAL URL] or by emailing privacy@examutor.com. Withdrawing consent may end access to features that need it.
+- Guardians may review, export, correct, restrict, or delete the student's data and withdraw consent at any time in the guardian dashboard at https://examutor.com/app or by emailing privacy@examutor.com. Withdrawing consent may end access to features that need it.
 - We ask for no more data than needed. Optional fields are optional, and access does not depend on them.
 - No behavioural advertising, no public profiles, no leaderboards showing real names, and no features that push children to share more data.
 - Default settings are the most private ones.
@@ -58,7 +58,7 @@ See the [Data Retention and Deletion Policy](data-retention-policy.md). Summary:
 Depending on where you live (for example the EU/UK, California and other US states), you may have the right to: know what we hold; get a copy in a portable format; correct it; delete it; restrict or object to processing; withdraw consent; and complain to a regulator. Guardians exercise these for students under 18. We respond within [30] days (or the shorter time the law requires). We verify requests (the guardian's email link) to avoid giving data to the wrong person. We will not discriminate against anyone for exercising rights. **LAWYER:** add jurisdiction-specific notices (California, other states, EU/UK representative if needed).
 
 ## 11. International transfers
-Data is processed in [COUNTRY/REGION]. Where providers are outside your region, we use contractual safeguards such as standard contractual clauses (**LAWYER**).
+Our servers are in London, United Kingdom. Some providers (email, payments, and the optional AI tutor) process data outside the UK, for example in the United States. Where providers are outside your region, we use contractual safeguards such as standard contractual clauses (**LAWYER**).
 
 ## 12. Security
 Encryption in transit and at rest; hashed passwords (Argon2id); least-privilege access; separate production credentials; audit logs for admin access; no personal data or answers in logs; regular backups with tested restore; a documented incident process. See [Security Commitments](security-commitments.md). No system is perfectly secure.
@@ -77,4 +77,4 @@ We will post changes here and, for material changes, email guardians [30] days a
 
 ## 17. Contact
 Examutor is a trading name of Maiz AI Ltd, a company registered in England and Wales (company number 17579512). Maiz AI Ltd is the controller of the personal data described here. **ICO:** [data protection fee registration number: Maiz AI Ltd must pay the fee to the UK Information Commissioner's Office unless an exemption applies; confirm and fill in once done. Not yet confirmed.]
-privacy@examutor.com · Maiz AI Ltd (trading as Examutor), company number 17579512, 20 Wenlock Road, London, N1 7GU, England · [EU/UK REPRESENTATIVE or DPO if required: **LAWYER**]
+privacy@examutor.com · Maiz AI Ltd (trading as Examutor), company number 17579512, 20 Wenlock Road, London, N1 7GU, England

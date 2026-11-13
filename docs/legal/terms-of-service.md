@@ -1,6 +1,6 @@
 # Terms of Service (DRAFT, not legal advice, lawyer review required)
 
-Version: draft-0.1 · Effective date: [DATE] · Operator: Maiz AI Ltd, registered in England and Wales (company number 17579512), registered office 20 Wenlock Road, London, N1 7GU, England ("Examutor", "we", "us"). Examutor is a trading name of Maiz AI Ltd, and Maiz AI Ltd is the party you contract with.
+Version: draft-0.1 · Effective date: 14 November 2026 · Operator: Maiz AI Ltd, registered in England and Wales (company number 17579512), registered office 20 Wenlock Road, London, N1 7GU, England ("Examutor", "we", "us"). Examutor is a trading name of Maiz AI Ltd, and Maiz AI Ltd is the party you contract with.
 
 ## 1. Who these Terms are for
 1.1 Examutor is an online practice service for the Digital SAT. It offers practice questions, timed mock exams, explanations, progress reports and an optional AI tutor.
@@ -18,7 +18,7 @@ Version: draft-0.1 · Effective date: [DATE] · Operator: Maiz AI Ltd, registere
 ## 3. Accounts
 3.1 Provide accurate information and keep your credentials private. You are responsible for activity under your account, except where it results from our fault.
 3.2 One person per student profile. Do not share a profile to avoid limits or to take exams on someone else's behalf.
-3.3 Tell us promptly at [SECURITY EMAIL] if you suspect unauthorised access.
+3.3 Tell us promptly at support@examutor.com if you suspect unauthorised access.
 3.4 We may suspend an account to protect users or the service, or if these Terms are broken. We will tell you why unless the law or security prevents it.
 
 ## 4. Guardian responsibilities
@@ -49,8 +49,8 @@ Version: draft-0.1 · Effective date: [DATE] · Operator: Maiz AI Ltd, registere
 8.2 AI output can be wrong. The tutor never decides answer keys, scores, timing or routing; those are set by our own fixed rules. Check explanations against the official materials and your teacher.
 
 ## 9. Payments (when paid plans exist)
-9.1 Prices, billing period and what each plan includes are shown before purchase. Payments are handled by [PAYMENT PROCESSOR]; we do not receive card numbers.
-9.2 Subscriptions renew until cancelled; cancel in settings before the renewal date. [REFUND POLICY: **LAWYER**, consumer-law cooling-off rules vary by country.]
+9.1 Prices, billing period and what each plan includes are shown before purchase. Payments are handled by Stripe, which acts as the seller of record and collects any sales tax or VAT; we do not receive card numbers.
+9.2 Packages are one-time purchases for the access period shown at checkout. They do not renew automatically. If you want a refund, write to support@examutor.com and we will look at every request. Your legal rights as a customer, including any right to cancel or to a remedy for faulty digital content, are not affected.
 9.3 Access to paid features is decided by our servers from your subscription status.
 9.4 Taxes are added where required.
 
@@ -72,18 +72,18 @@ Our Privacy Policy explains how we handle personal information. It forms part of
 
 ## 14. Limit of liability
 14.1 To the extent permitted by law, we are not liable for indirect or consequential loss, lost opportunities, or loss of admission, scholarship or test results.
-14.2 Our total liability for any claim is limited to the greater of the amount paid in the 12 months before the claim and [USD 100]. **LAWYER** (enforceability varies, and limits cannot apply to death, personal injury, fraud or where the law forbids).
+14.2 Our total liability for any claim is limited to the greater of the amount paid in the 12 months before the claim and USD 100. **LAWYER** (enforceability varies, and limits cannot apply to death, personal injury, fraud or where the law forbids).
 
 ## 15. Indemnity
 Adults and Guardians agree to cover reasonable losses we suffer from their breach of section 5 or unlawful use of the service. **LAWYER** (indemnities from consumers are restricted in some places; consider removing).
 
 ## 16. Disputes and law
-16.1 Governing law: [JURISDICTION]. Courts: [VENUE]. Consumers keep any mandatory rights in their home country.
-16.2 First contact us at support@examutor.com and give us [30] days to resolve a complaint.
-16.3 [Arbitration and class-action waiver: **LAWYER** to decide whether to include; not recommended for a service used by minors without legal advice.]
+16.1 Governing law: the laws of England and Wales. Courts: the courts of England and Wales (consumers may also use the courts where they live). Consumers keep any mandatory rights in their home country.
+16.2 First contact us at support@examutor.com and give us 30 days to resolve a complaint.
+16.3 There is no arbitration or class-action waiver.
 
 ## 17. Intellectual-property complaints
-Send notices to [DESIGNATED AGENT / EMAIL]. We handle valid notices and remove infringing content. **LAWYER** (US DMCA agent registration).
+Send notices to support@examutor.com. We handle valid notices and remove infringing content. **LAWYER** (US DMCA agent registration).
 
 ## 18. General
 Entire agreement; severability; no waiver; assignment only with our consent except to a successor of the business; notices by email or in-app; headings are for convenience.

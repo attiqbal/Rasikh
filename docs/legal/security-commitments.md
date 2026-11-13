@@ -18,4 +18,4 @@
 4. Notice content: what happened, what data, what we've done, what they should do, contact.
 5. Fix the cause, write a post-incident review within [14] days, update the threat model.
 
-**Responsible disclosure:** [SECURITY EMAIL]; we acknowledge within [3] days and will not take legal action against good-faith research.
+**Responsible disclosure:** support@examutor.com; we acknowledge within [3] days and will not take legal action against good-faith research.
