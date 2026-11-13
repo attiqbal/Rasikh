@@ -309,6 +309,7 @@ test("sign-up offers two paths and the courses page lists the exams", async ({ p
   await expect(page.getByLabel("What should we call you?")).toBeVisible();
   await page.goto("/courses");
   await expect(page.getByRole("link", { name: /Digital SAT/ }).first()).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Site" }).getByRole("link", { name: "Courses" })).toHaveAttribute("aria-current", "page");
   await accessible(page, "courses");
 });
 

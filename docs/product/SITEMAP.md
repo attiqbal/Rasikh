@@ -18,7 +18,7 @@ a drop-down (hamburger) on phones, plus a "Start free" bar in the thumb zone.
 | About | `/about` | How we work, where we are, disclaimers |
 | Log in, Start free, Reset password | `/sign-in`, `/sign-up`, `/reset-password` | Account. Sign-up asks "I want to study" or "I'm a parent" (`?as=learner` / `?as=parent` skip the question); under-18s get a link to send a parent |
 
-Header menu (laid out like Mock Test Room's, 2026-11-05): logo as Home, Digital SAT, Try free,
+Header menu (laid out like Mock Test Room's, 2026-11-05; "Digital SAT" became "Courses" 2026-11-13): logo as Home, Courses, Try free,
 Packages, How it works, About, then Sign in and Start free (2026-11-10: the separate "Sign up" link
 went, it was the same page as Start free). Phones and tablets keep every link in a bottom tab bar
 (no hidden menu). Footer: Courses, Free, Account, Examutor columns with one link per destination
