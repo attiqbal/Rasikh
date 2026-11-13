@@ -1,6 +1,6 @@
 # Content Reviewer Agreement (DRAFT; for outside question reviewers)
 
-Parties: [LEGAL ENTITY NAME] ("Examutor") and [REVIEWER NAME] ("Reviewer"). Version: draft-0.1.
+Parties: Maiz AI Ltd (trading as Examutor, "Examutor") and [REVIEWER NAME] ("Reviewer"). Version: draft-0.1.
 
 1. **Services.** Reviewer independently solves and checks draft SAT-style questions using Examutor's checklist and records a verdict (accept, fix, reject) with reasons.
 2. **Independence and conflicts.** Reviewer must not review questions they wrote, and must disclose any employment with a test-prep competitor or College Board or any access to confidential College Board materials. Reviewer must not use or bring in confidential or copyrighted test content.

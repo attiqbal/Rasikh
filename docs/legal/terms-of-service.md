@@ -1,6 +1,6 @@
 # Terms of Service (DRAFT, not legal advice, lawyer review required)
 
-Version: draft-0.1 · Effective date: [DATE] · Operator: [LEGAL ENTITY NAME], [ADDRESS] ("Examutor", "we", "us")
+Version: draft-0.1 · Effective date: [DATE] · Operator: Maiz AI Ltd, registered in England and Wales (company number 17579512), registered office [REGISTERED OFFICE ADDRESS: still needed from Atif; not shown on the Certificate of Incorporation] ("Examutor", "we", "us"). Examutor is a trading name of Maiz AI Ltd, and Maiz AI Ltd is the party you contract with.
 
 ## 1. Who these Terms are for
 1.1 Examutor is an online practice service for the Digital SAT. It offers practice questions, timed mock exams, explanations, progress reports and an optional AI tutor.
@@ -89,4 +89,4 @@ Send notices to [DESIGNATED AGENT / EMAIL]. We handle valid notices and remove i
 Entire agreement; severability; no waiver; assignment only with our consent except to a successor of the business; notices by email or in-app; headings are for convenience.
 
 ## 19. Contact
-[LEGAL ENTITY NAME], [ADDRESS] · [SUPPORT EMAIL] · Privacy requests: [PRIVACY EMAIL]
+Maiz AI Ltd (trading as Examutor), company number 17579512, [REGISTERED OFFICE ADDRESS: still needed from Atif; not shown on the Certificate of Incorporation] · [SUPPORT EMAIL] · Privacy requests: [PRIVACY EMAIL]

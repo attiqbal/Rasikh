@@ -9,6 +9,8 @@ import { catalogue, courseHref, exams, liveExams } from "./catalogue.ts";
 
 /** The public address. EXAMUTOR_SITE_URL overrides it (a staging host, say); no trailing slash. */
 export const SITE_URL = (process.env.EXAMUTOR_SITE_URL || "https://examutor.com").replace(/\/+$/, "");
+/** The company behind the Examutor brand (Companies House, England and Wales). */
+export const OPERATOR = { name: "Maiz AI Ltd", number: "17579512" } as const;
 export const SITE_NAME = "Examutor";
 export const SITE_TAGLINE = "Online testing and tuition";
 export const SITE_DESCRIPTION =

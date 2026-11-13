@@ -3,6 +3,8 @@
 Version: draft-0.1 · Accepted by: parent or legal guardian, through the confirmation link emailed to them. This page is also shown in full on the confirmation screen.
 
 ## What you are agreeing to
+Examutor is a trading name of Maiz AI Ltd, a company registered in England and Wales (company number 17579512). Maiz AI Ltd is the data controller and the party you are agreeing with.
+
 You are the parent or legal guardian of **[STUDENT NICKNAME]** (age band [13-15 / 16-17]). You confirm that:
 
 1. **Authority.** You are the student's parent or legal guardian and can give this consent.

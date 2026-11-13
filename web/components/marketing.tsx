@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { ArrowRight, GraduationCap, Info, Package, Route, Sparkles } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { HeaderAccount } from "@/components/returning-visitor";
+import { OPERATOR } from "@/lib/site";
 
 // Shared chrome for the signed-out site: the floating pill header with its menu, the sitemap
 // footer, the phone call-to-action bar and the poster type pieces. See docs/product/SITEMAP.md.
@@ -144,6 +145,10 @@ export function SiteFooter() {
           Examutor
         </p>
         <div className="mt-8 max-w-3xl space-y-2 font-mono text-xs leading-relaxed">
+          <p>
+            Examutor is a trading name of {OPERATOR.name}, a company registered in England and Wales (company number{" "}
+            {OPERATOR.number}).
+          </p>
           <p>Practice content is original. Mock results are Examutor simulations, not official scores.</p>
           <p>
             SAT is a trademark registered by the College Board, which is not affiliated with and does not

@@ -27,11 +27,12 @@ class Settings(BaseSettings):
     email_provider: str = "console"
     email_from: str = "Examutor <no-reply@mail.examutor.com>"
     # Footer details printed in every email. Contact addresses default to the published ones; the
-    # legal name and postal address stay empty (and are left out) until Atif supplies them. The
+    # postal address stays empty (and is left out) until Atif supplies it. The
     # terms and privacy links are left out until those web pages exist. See docs/product/EMAILS.md.
     support_email: str = "support@examutor.com"
     privacy_email: str = "privacy@examutor.com"
-    legal_entity: str = ""
+    legal_entity: str = "Maiz AI Ltd"  # Examutor is its trading name
+    company_number: str = "17579512"  # Companies House, England and Wales
     legal_address: str = ""
     terms_url: str = ""
     privacy_url: str = ""

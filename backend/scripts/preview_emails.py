@@ -21,7 +21,8 @@ def main(out: Path) -> None:
     out.mkdir(parents=True, exist_ok=True)
     ctx = MailContext.from_settings(Settings(
         public_base_url="https://examutor.com",
-        legal_entity="[Legal entity name]", legal_address="[Postal address]",
+        legal_entity="Maiz AI Ltd", company_number="17579512",
+        legal_address="[Registered office address]",
         terms_url="https://examutor.com/terms", privacy_url="https://examutor.com/privacy"))
     # Point images at the local files so previews render offline.
     brand = ctx.brand.__class__(**{**ctx.brand.__dict__, "asset_base": PUBLIC.as_uri()})

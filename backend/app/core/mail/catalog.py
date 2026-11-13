@@ -33,7 +33,8 @@ class MailContext:
         base = s.public_base_url.rstrip("/")
         return cls(Brand(
             base_url=base, support_email=s.support_email, privacy_email=s.privacy_email,
-            legal_entity=s.legal_entity, legal_address=s.legal_address, terms_url=s.terms_url,
+            legal_entity=s.legal_entity, company_number=s.company_number,
+            legal_address=s.legal_address, terms_url=s.terms_url,
             privacy_url=s.privacy_url, preferences_url=f"{base}/app",
         ))
 

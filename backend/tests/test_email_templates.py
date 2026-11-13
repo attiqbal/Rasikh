@@ -106,9 +106,12 @@ def test_security_email_without_token_has_no_token_and_account_exists_links_sign
 
 def test_footer_legal_lines_appear_only_when_configured() -> None:
     plain = build(CTX, "deletion_complete", "a@x.test")
-    assert "Terms:" not in plain.text and "Ltd" not in plain.text
+    assert "Terms:" not in plain.text
+    assert ("Examutor is a trading name of Maiz AI Ltd, a company registered in England and Wales "
+            "(company number 17579512)") in plain.text
+    assert "Maiz AI Ltd" in plain.html
     full = MailContext.from_settings(Settings(
-        public_base_url="https://examutor.test", legal_entity="Example Ltd",
+        public_base_url="https://examutor.test", legal_entity="Example Ltd", company_number="",
         legal_address="1 High Street, London", terms_url="https://examutor.test/terms",
         privacy_url="https://examutor.test/privacy"))
     msg = build(full, "deletion_complete", "a@x.test")
