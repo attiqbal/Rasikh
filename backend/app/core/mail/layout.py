@@ -74,6 +74,7 @@ class Brand:
     support_email: str
     privacy_email: str
     legal_entity: str = ""
+    company_number: str = ""
     legal_address: str = ""
     terms_url: str = ""
     privacy_url: str = ""
@@ -183,7 +184,11 @@ def footer_lines(spec: Spec, brand: Brand) -> list[str]:
     if spec.estimate_notice:
         lines.append(NO_OFFICIAL_SCORE)
     lines.append(f"Questions? Write to {brand.support_email}. Privacy: {brand.privacy_email}.")
-    legal = " · ".join(x for x in (brand.legal_entity, brand.legal_address) if x)
+    entity = brand.legal_entity
+    if entity and brand.company_number:
+        entity = (f"Examutor is a trading name of {entity}, a company registered in England and "
+                  f"Wales (company number {brand.company_number})")
+    legal = " · ".join(x for x in (entity, brand.legal_address) if x)
     if legal:
         lines.append(legal)
     links = [f"{n}: {u}" for n, u in (("Terms", brand.terms_url),

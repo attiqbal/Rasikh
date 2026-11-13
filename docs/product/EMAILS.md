@@ -6,7 +6,7 @@ Built 2026-11-12. All customer and student email uses one branded layout in `bac
 - `layout.py` renders a `Spec` (heading, paragraphs, steps, facts, one button, callout) into inline-CSS HTML and a plain-text twin, so the two cannot drift. Poster palette (black, cream, lime, orange), phone width, dark mode, hidden preheader, bulletproof button, escaped input, no tracking pixels.
 - `catalog.py` holds one builder per email and the `CATALOG` table (status `live` = the app sends it today, `ready` = template waits for its feature).
 - Images are PNGs in `web/public/email/` (served at `/email/...`; email clients block SVG). Redraw with `python3 scripts/email/make_assets.py`. The images must be reachable at `EXAMUTOR_PUBLIC_BASE_URL` before real sending.
-- Footer: category reason, exam-specific non-affiliation line (from `content/exams.json`), the "estimates, never official scores, we never ask for your official score" line on mock-report emails, support and privacy addresses, and legal name, address, Terms and Privacy links when configured (`EXAMUTOR_LEGAL_ENTITY`, `_LEGAL_ADDRESS`, `_TERMS_URL`, `_PRIVACY_URL`, `_SUPPORT_EMAIL`, `_PRIVACY_EMAIL`).
+- Footer: category reason, exam-specific non-affiliation line (from `content/exams.json`), the "estimates, never official scores, we never ask for your official score" line on mock-report emails, support and privacy addresses, and legal name, address, Terms and Privacy links when configured (`EXAMUTOR_LEGAL_ENTITY` (default Maiz AI Ltd), `EXAMUTOR_COMPANY_NUMBER` (default 17579512), `_LEGAL_ADDRESS`, `_TERMS_URL`, `_PRIVACY_URL`, `_SUPPORT_EMAIL`, `_PRIVACY_EMAIL`).
 - Study emails use the provider's `broadcast` stream; everything else is transactional.
 
 ## The emails
@@ -30,7 +30,7 @@ Built 2026-11-12. All customer and student email uses one branded layout in `bac
 
 ## Open points
 - Terms and Privacy pages do not exist on the web app yet, so the footer links stay off until `EXAMUTOR_TERMS_URL` / `_PRIVACY_URL` are set.
-- Legal entity name and postal address are not in the repo; many countries require a postal address in marketing email.
+- Legal entity is Maiz AI Ltd (company 17579512, England and Wales), now the default. The registered office (20 Wenlock Road, London, N1 7GU) is the default `EXAMUTOR_LEGAL_ADDRESS`; many countries require a postal address in marketing email.
 - Terms 9.2 still says subscriptions renew; PRICING.md says one-time passes. Receipts follow PRICING.md.
 - Unsubscribe: study emails link to the account for preferences. Before sending them in bulk, add one-click List-Unsubscribe once the provider is chosen.
 - Welcome email and others need their triggers; payment emails need Paddle.
