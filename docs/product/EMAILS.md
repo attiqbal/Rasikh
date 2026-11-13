@@ -30,7 +30,7 @@ Built 2026-11-12. All customer and student email uses one branded layout in `bac
 
 ## Open points
 - Terms and Privacy pages do not exist on the web app yet, so the footer links stay off until `EXAMUTOR_TERMS_URL` / `_PRIVACY_URL` are set.
-- Legal entity is Maiz AI Ltd (company 17579512, England and Wales), now the default. The registered office address is still needed: set `EXAMUTOR_LEGAL_ADDRESS` in deploy/.env; many countries require a postal address in marketing email.
+- Legal entity is Maiz AI Ltd (company 17579512, England and Wales), now the default. The registered office (20 Wenlock Road, London, N1 7GU) is the default `EXAMUTOR_LEGAL_ADDRESS`; many countries require a postal address in marketing email.
 - Terms 9.2 still says subscriptions renew; PRICING.md says one-time passes. Receipts follow PRICING.md.
 - Unsubscribe: study emails link to the account for preferences. Before sending them in bulk, add one-click List-Unsubscribe once the provider is chosen.
 - Welcome email and others need their triggers; payment emails need Paddle.

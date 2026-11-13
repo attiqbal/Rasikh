@@ -33,7 +33,7 @@ class Settings(BaseSettings):
     privacy_email: str = "privacy@examutor.com"
     legal_entity: str = "Maiz AI Ltd"  # Examutor is its trading name
     company_number: str = "17579512"  # Companies House, England and Wales
-    legal_address: str = ""
+    legal_address: str = "20 Wenlock Road, London, N1 7GU, England"  # registered office
     terms_url: str = ""
     privacy_url: str = ""
     postmark_server_token: str = ""  # secret: set only through the environment, never committed

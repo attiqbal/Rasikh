@@ -2,7 +2,7 @@
 
 **Status: drafts written by Claude for Atif, 2026-10-30. Not legal advice. Not reviewed by a lawyer. Do not publish or ask real people to accept them until a qualified lawyer in your jurisdiction has reviewed them.** They exist so the product, the data model and the consent flow can be built against concrete text, and so a lawyer starts from a full draft instead of a blank page.
 
-**Operator (2026-11-13):** Examutor is a trading name of Maiz AI Ltd, a company registered in England and Wales, company number 17579512 (Certificate of Incorporation, Companies House, 13 Nov 2026). Filled into the Terms, Privacy Policy, Guardian Consent, Reviewer Agreement and footer notice. Still needed from Atif: the registered office address, ICO data protection fee registration number, and governing-law wording confirmed by the lawyer.
+**Operator (2026-11-13):** Examutor is a trading name of Maiz AI Ltd, a company registered in England and Wales, company number 17579512 (Certificate of Incorporation, Companies House, 13 Nov 2026). Filled into the Terms, Privacy Policy, Guardian Consent, Reviewer Agreement and footer notice. Registered office: 20 Wenlock Road, London, N1 7GU, England. Still needed from Atif: ICO data protection fee registration number, and governing-law wording confirmed by the lawyer.
 
 Placeholders in `[SQUARE BRACKETS]` must be filled in (company name, address, governing law, contact emails, provider names). Anything marked **LAWYER** is a point where legal judgement is needed.
 

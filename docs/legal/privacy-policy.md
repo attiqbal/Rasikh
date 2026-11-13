@@ -1,6 +1,6 @@
 # Privacy Policy (DRAFT, not legal advice, lawyer review required)
 
-Version: draft-0.1 · Effective date: [DATE] · Controller / operator: Maiz AI Ltd (trading as Examutor), registered in England and Wales, company number 17579512, registered office [REGISTERED OFFICE ADDRESS: still needed from Atif; not shown on the Certificate of Incorporation] · Privacy contact: [PRIVACY EMAIL]
+Version: draft-0.1 · Effective date: [DATE] · Controller / operator: Maiz AI Ltd (trading as Examutor), registered in England and Wales, company number 17579512, registered office 20 Wenlock Road, London, N1 7GU, England · Privacy contact: [PRIVACY EMAIL]
 
 ## 1. Summary (shown at sign-up)
 - We collect only what we need to run SAT practice: an email, a password, your answers and results, and basic settings.
@@ -77,4 +77,4 @@ We will post changes here and, for material changes, email guardians [30] days a
 
 ## 17. Contact
 Examutor is a trading name of Maiz AI Ltd, a company registered in England and Wales (company number 17579512). Maiz AI Ltd is the controller of the personal data described here. **ICO:** [data protection fee registration number: Maiz AI Ltd must pay the fee to the UK Information Commissioner's Office unless an exemption applies; confirm and fill in once done. Not yet confirmed.]
-[PRIVACY EMAIL] · Maiz AI Ltd (trading as Examutor), company number 17579512, [REGISTERED OFFICE ADDRESS: still needed from Atif; not shown on the Certificate of Incorporation] · [EU/UK REPRESENTATIVE or DPO if required: **LAWYER**]
+[PRIVACY EMAIL] · Maiz AI Ltd (trading as Examutor), company number 17579512, 20 Wenlock Road, London, N1 7GU, England · [EU/UK REPRESENTATIVE or DPO if required: **LAWYER**]
