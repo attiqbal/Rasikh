@@ -81,7 +81,7 @@ test.describe("signed out", () => {
     expect(sitemap).not.toContain("/app/");
     const llms = await request.get("/llms.txt");
     expect(llms.headers()["content-type"]).toContain("text/markdown");
-    expect(await llms.text()).toContain("not affiliated with and does not endorse Examutor");
+    expect(await llms.text()).toContain("None of them is affiliated with or endorses Examutor");
     await page.goto("/courses/sat");
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/courses\/sat$/);
     await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
