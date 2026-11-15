@@ -8,7 +8,7 @@ import { OPERATOR } from "@/lib/site";
 // footer, the phone call-to-action bar and the poster type pieces. See docs/product/SITEMAP.md.
 
 export const SITE_MENU = [
-  { href: "/courses/sat", label: "Digital SAT", short: "SAT", icon: GraduationCap },
+  { href: "/courses", label: "Courses", short: "Courses", icon: GraduationCap },
   { href: "/#look-inside", label: "Try free", short: "Try free", icon: Sparkles },
   { href: "/packages", label: "Packages", short: "Packages", icon: Package },
   { href: "/how-it-works", label: "How it works", short: "How", icon: Route },
@@ -16,8 +16,8 @@ export const SITE_MENU = [
 ] as const;
 
 /**
- * The floating pill header. Like Mock Test Room's: the logo is Home, the menu leads with the
- * course, then the free try-out and Packages, with Sign in and the main action on the right. Phones keep every link visible in a bottom tab bar instead of a hidden menu.
+ * The floating pill header. Like Mock Test Room's: the logo is Home, the menu leads with
+ * Courses, then the free try-out and Packages, with Sign in and the main action on the right. Phones keep every link visible in a bottom tab bar instead of a hidden menu.
  */
 export function SiteHeader({ current }: { current?: string }) {
   return (
@@ -80,9 +80,9 @@ const FOOTER: { title: string; links: { href: string; label: string }[] }[] = [
   {
     title: "Courses",
     links: [
+      { href: "/courses", label: "All courses" },
       { href: "/courses/sat", label: "Digital SAT" },
       { href: "/courses/sat#format", label: "Test format" },
-      { href: "/courses", label: "All courses" },
     ],
   },
   {
