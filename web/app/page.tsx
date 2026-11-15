@@ -132,7 +132,7 @@ export default function Home() {
                 </li>
               ))}
               <li>
-                <CourseCard name="More exams" short="Next" tagline="New courses are added one at a time, after the first is finished." scale="" live={false} href="/courses" />
+                <CourseCard name="More exams" short="Next" tagline="New courses are added one at a time, once each is ready." scale="" live={false} href="/courses" />
               </li>
             </ul>
           </div>

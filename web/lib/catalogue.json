@@ -318,6 +318,543 @@
    "subject": "academic-skills"
   }
  ],
+ "outlines": {
+  "gre": {
+   "exam": "gre",
+   "total_minutes": 118,
+   "sections": [
+    {
+     "id": "analytical_writing",
+     "name": "Analytical writing",
+     "minutes": 30,
+     "questions": null,
+     "domains": [
+      {
+       "name": "Analyze an Issue",
+       "skills": [
+        {
+         "id": "GRE-AW-01",
+         "name": "Analyze an Issue essay",
+         "description": "Write a focused, supported essay taking a position on a general issue.",
+         "lesson": {
+          "title": "Analyze an Issue: planning and writing the essay",
+          "summary": "Use the 30 minutes in three stages, take a clear and qualified position, and tie every example back to your claim.",
+          "minutes": 12
+         },
+         "videos": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "verbal_reasoning",
+     "name": "Verbal reasoning",
+     "minutes": 41,
+     "questions": 27,
+     "domains": [
+      {
+       "name": "Text Completion and Sentence Equivalence",
+       "skills": [
+        {
+         "id": "GRE-VR-01",
+         "name": "Text completion, one blank",
+         "description": "Choose the word that fits the logic of a one-sentence passage.",
+         "lesson": {
+          "title": "Text completion with one blank",
+          "summary": "Find the clue and the signal word, predict your own word, then match it to the options.",
+          "minutes": 9
+         },
+         "videos": 1
+        },
+        {
+         "id": "GRE-VR-02",
+         "name": "Text completion, two or three blanks",
+         "description": "Fill several blanks so the whole passage stays consistent.",
+         "lesson": {
+          "title": "Text completion with two or three blanks",
+          "summary": "Start with the blank that has the strongest clue, then let each answer constrain the next, and reread the whole passage.",
+          "minutes": 10
+         },
+         "videos": 2
+        },
+        {
+         "id": "GRE-VR-03",
+         "name": "Sentence equivalence",
+         "description": "Pick the two options that complete one sentence with the same meaning.",
+         "lesson": {
+          "title": "Sentence equivalence",
+          "summary": "Find the pair of words that make two sentences mean the same thing.",
+          "minutes": 8
+         },
+         "videos": 1
+        },
+        {
+         "id": "GRE-VR-07",
+         "name": "Vocabulary building",
+         "description": "Learn high-frequency college-level words in context, with roots, affixes and word families.",
+         "lesson": {
+          "title": "Building GRE vocabulary",
+          "summary": "Learn words in context and in families, decode new words with roots, and watch for secondary meanings and look-alikes.",
+          "minutes": 9
+         },
+         "videos": 1
+        }
+       ]
+      },
+      {
+       "name": "Reading Comprehension",
+       "skills": [
+        {
+         "id": "GRE-VR-04",
+         "name": "Main idea and detail",
+         "description": "Find what a passage is mainly about and what it states directly.",
+         "lesson": {
+          "title": "Reading comprehension: main idea and detail",
+          "summary": "Map each paragraph's job, state the main point in your own sentence, and answer detail questions by going back to the exact lines.",
+          "minutes": 10
+         },
+         "videos": 2
+        },
+        {
+         "id": "GRE-VR-05",
+         "name": "Inference and author's purpose",
+         "description": "Work out what must follow from a passage and why the author wrote a sentence or paragraph.",
+         "lesson": {
+          "title": "Reading comprehension: inference and author's purpose",
+          "summary": "Choose the inference that must be true from the text, and name what a sentence does for the argument rather than what it says.",
+          "minutes": 10
+         },
+         "videos": 2
+        },
+        {
+         "id": "GRE-VR-06",
+         "name": "Argument evaluation",
+         "description": "Strengthen, weaken or find the assumption in a short argument.",
+         "lesson": {
+          "title": "Argument evaluation: strengthen, weaken, assumption",
+          "summary": "Split the argument into evidence and conclusion, find the gap between them, and choose the option that acts on that gap.",
+          "minutes": 11
+         },
+         "videos": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "quantitative_reasoning",
+     "name": "Quantitative reasoning",
+     "minutes": 47,
+     "questions": 27,
+     "domains": [
+      {
+       "name": "Arithmetic",
+       "skills": [
+        {
+         "id": "GRE-QR-01",
+         "name": "Arithmetic and number properties",
+         "description": "Integers, factors, multiples, remainders, powers and roots.",
+         "lesson": {
+          "title": "Number properties: factors, remainders and units digits",
+          "summary": "Use prime factorization, the remainder form n = dq + r, and units-digit cycles instead of brute force.",
+          "minutes": 10
+         },
+         "videos": 2
+        },
+        {
+         "id": "GRE-QR-02",
+         "name": "Ratio, percent and rates",
+         "description": "Percent change, ratios, proportion and rate problems.",
+         "lesson": {
+          "title": "Successive percent changes",
+          "summary": "Why +20% then -25% is not -5%, and how to find the original value.",
+          "minutes": 8
+         },
+         "videos": 2
+        },
+        {
+         "id": "GRE-QR-07",
+         "name": "Fractions, decimals and estimation",
+         "description": "Compare, add and simplify fractions and decimals; estimate to check results; sequences.",
+         "lesson": {
+          "title": "Fractions, decimals, estimation and sequences",
+          "summary": "Compare fractions by cross-multiplying, simplify before you compute, keep full precision until the end, and use the arithmetic-sequence formulas.",
+          "minutes": 10
+         },
+         "videos": 1
+        }
+       ]
+      },
+      {
+       "name": "Algebra",
+       "skills": [
+        {
+         "id": "GRE-QR-03",
+         "name": "Equations, inequalities and absolute value",
+         "description": "Solve linear equations, inequalities and absolute value equations.",
+         "lesson": {
+          "title": "Equations, inequalities and absolute value",
+          "summary": "Solve linear equations cleanly, flip an inequality only when you must, and always split an absolute value into two cases.",
+          "minutes": 10
+         },
+         "videos": 1
+        },
+        {
+         "id": "GRE-QR-04",
+         "name": "Exponents and functions",
+         "description": "Laws of exponents, evaluate and compare functions.",
+         "lesson": {
+          "title": "Exponents and functions",
+          "summary": "Rewrite powers with a common base, factor out the smallest power, and plug inputs into functions with brackets.",
+          "minutes": 10
+         },
+         "videos": 1
+        },
+        {
+         "id": "GRE-QR-08",
+         "name": "Rates, work and word problems",
+         "description": "Translate distance, work, mixture and interest situations into equations.",
+         "lesson": {
+          "title": "Rates, work and word problems",
+          "summary": "Turn a story into rate × time = amount, add rates rather than times, and track totals for mixtures and averages.",
+          "minutes": 11
+         },
+         "videos": 2
+        },
+        {
+         "id": "GRE-QR-09",
+         "name": "Quantitative comparison strategy",
+         "description": "Compare two quantities without computing both: simplify, test values, and know when the answer is 'cannot be determined'.",
+         "lesson": {
+          "title": "Quantitative comparison strategy",
+          "summary": "Compare instead of compute: simplify both columns safely, test a full set of cases, and know when the answer must be D.",
+          "minutes": 10
+         },
+         "videos": 2
+        },
+        {
+         "id": "GRE-QR-11",
+         "name": "Coordinate geometry and function graphs",
+         "description": "Slope, lines, distance, and reading graphs of functions.",
+         "lesson": {
+          "title": "Coordinate geometry and function graphs",
+          "summary": "Find slope as rise over run in a fixed order, write the line, and read intercepts from the right axis.",
+          "minutes": 10
+         },
+         "videos": 1
+        }
+       ]
+      },
+      {
+       "name": "Geometry",
+       "skills": [
+        {
+         "id": "GRE-QR-05",
+         "name": "Geometry",
+         "description": "Perimeter, area, right triangles, circles and angles.",
+         "lesson": {
+          "title": "Geometry: triangles, circles and angles",
+          "summary": "Draw and label your own figure, find the hidden right triangle, and match the formula to what is asked.",
+          "minutes": 11
+         },
+         "videos": 1
+        }
+       ]
+      },
+      {
+       "name": "Data analysis",
+       "skills": [
+        {
+         "id": "GRE-QR-06",
+         "name": "Statistics, counting and probability",
+         "description": "Mean, median, combinations, permutations and simple probability.",
+         "lesson": {
+          "title": "Statistics, counting and probability",
+          "summary": "Decide whether order matters, use the complement for \"at least one\", and weight averages by group size.",
+          "minutes": 12
+         },
+         "videos": 2
+        },
+        {
+         "id": "GRE-QR-10",
+         "name": "Data interpretation sets",
+         "description": "Read tables and graphs, compute percent and ratio from displayed data.",
+         "lesson": {
+          "title": "Data interpretation sets",
+          "summary": "Read the title, units and legend before any number, then pick the right base for each percent or ratio.",
+          "minutes": 10
+         },
+         "videos": 1
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "totals": {
+    "skills": 19,
+    "lessons": 19,
+    "videos": 31
+   }
+  },
+  "gmat": {
+   "exam": "gmat",
+   "total_minutes": 135,
+   "sections": [
+    {
+     "id": "quantitative_reasoning",
+     "name": "Quantitative reasoning",
+     "minutes": 45,
+     "questions": 21,
+     "domains": [
+      {
+       "name": "Arithmetic",
+       "skills": [
+        {
+         "id": "GM-QR-01",
+         "name": "Number properties and counting",
+         "description": "Divisibility, multiples, factors and counting integers that meet a condition.",
+         "lesson": {
+          "title": "Number properties: factor first, count carefully",
+          "summary": "Break numbers into primes, count multiples with a formula, and use the lowest common multiple when two conditions meet.",
+          "minutes": 10
+         },
+         "videos": 2
+        },
+        {
+         "id": "GM-QR-02",
+         "name": "Percents, ratios and rates",
+         "description": "Successive percent changes, ratios, combined rates and work problems.",
+         "lesson": {
+          "title": "Combined rates and work",
+          "summary": "Add rates, never times, and use them for pipes, machines and people working together.",
+          "minutes": 8
+         },
+         "videos": 2
+        },
+        {
+         "id": "GM-QR-05",
+         "name": "Counting, probability and statistics",
+         "description": "Combinations, arrangements, simple probability, mean, median and range.",
+         "lesson": {
+          "title": "Counting, probability and statistics",
+          "summary": "Decide whether order matters, count the complement for 'at least', and sort before taking a median.",
+          "minutes": 12
+         },
+         "videos": 1
+        },
+        {
+         "id": "GM-QR-06",
+         "name": "Mental maths and estimation",
+         "description": "Fast arithmetic without a calculator: benchmarks, simplifying, approximating.",
+         "lesson": {
+          "title": "Mental maths: simplify, then estimate",
+          "summary": "Cancel before you multiply, round to friendly numbers when the options are far apart, and split awkward percents.",
+          "minutes": 9
+         },
+         "videos": 1
+        }
+       ]
+      },
+      {
+       "name": "Algebra",
+       "skills": [
+        {
+         "id": "GM-QR-03",
+         "name": "Equations and inequalities",
+         "description": "Solve systems, quadratics and ranges for expressions.",
+         "lesson": {
+          "title": "Equations and inequalities: the shortest path",
+          "summary": "Combine equations to get what is asked, factor quadratics and keep both roots, and find ranges from the corner values.",
+          "minutes": 11
+         },
+         "videos": 1
+        },
+        {
+         "id": "GM-QR-04",
+         "name": "Word problems and rates",
+         "description": "Translate distance, mixture, interest and age situations into equations.",
+         "lesson": {
+          "title": "Word problems: translate, then solve",
+          "summary": "Name the unknown, write one equation per fact, and use totals for averages, mixtures and ages.",
+          "minutes": 11
+         },
+         "videos": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "verbal_reasoning",
+     "name": "Verbal reasoning",
+     "minutes": 45,
+     "questions": 23,
+     "domains": [
+      {
+       "name": "Reading Comprehension",
+       "skills": [
+        {
+         "id": "GM-VR-01",
+         "name": "Main idea and structure",
+         "description": "Identify a passage's main point and what a part of it does.",
+         "lesson": {
+          "title": "Main idea and structure: read for the argument",
+          "summary": "Map each part of a passage by its job, then pick the answer that matches the author's point at the right scope.",
+          "minutes": 10
+         },
+         "videos": 1
+        },
+        {
+         "id": "GM-VR-02",
+         "name": "Inference and detail",
+         "description": "Decide what a passage states or implies.",
+         "lesson": {
+          "title": "Inference and detail: stay inside the text",
+          "summary": "Find the lines that answer a detail question, and for an inference choose the answer the passage forces, not one it merely allows.",
+          "minutes": 9
+         },
+         "videos": 1
+        }
+       ]
+      },
+      {
+       "name": "Critical Reasoning",
+       "skills": [
+        {
+         "id": "GM-VR-03",
+         "name": "Assumption",
+         "description": "Name the unstated premise an argument needs.",
+         "lesson": {
+          "title": "Assumptions: find the gap",
+          "summary": "Separate premise from conclusion, name the jump between them, and confirm your choice with the negation test.",
+          "minutes": 10
+         },
+         "videos": 1
+        },
+        {
+         "id": "GM-VR-04",
+         "name": "Strengthen and weaken",
+         "description": "Choose the fact that most supports or undermines a conclusion.",
+         "lesson": {
+          "title": "Strengthen and weaken: move the conclusion",
+          "summary": "Find the conclusion and its gap, then choose the fact that makes the gap smaller (strengthen) or wider (weaken).",
+          "minutes": 10
+         },
+         "videos": 3
+        },
+        {
+         "id": "GM-VR-05",
+         "name": "Flaws and evaluation",
+         "description": "Name the reasoning error in an argument.",
+         "lesson": {
+          "title": "Flaws and evaluation: name the error",
+          "summary": "Learn the handful of common reasoning errors so you can name the one an argument commits, and pick the question that would test it.",
+          "minutes": 10
+         },
+         "videos": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "data_insights",
+     "name": "Data insights",
+     "minutes": 45,
+     "questions": 20,
+     "domains": [
+      {
+       "name": "Data Sufficiency",
+       "skills": [
+        {
+         "id": "GM-DI-01",
+         "name": "Data sufficiency",
+         "description": "Decide whether the given statements are enough to answer a question.",
+         "lesson": {
+          "title": "Data sufficiency: judge, don't solve",
+          "summary": "Decide whether the statements give enough information, without finishing the calculation.",
+          "minutes": 9
+         },
+         "videos": 3
+        }
+       ]
+      },
+      {
+       "name": "Table Analysis",
+       "skills": [
+        {
+         "id": "GM-DI-02",
+         "name": "Table analysis",
+         "description": "Sort and read a data table to judge statements.",
+         "lesson": {
+          "title": "Table analysis: sort, compute, judge",
+          "summary": "Read the statement first, sort by the column it needs, and compute the derived measure it actually asks about.",
+          "minutes": 10
+         },
+         "videos": 1
+        }
+       ]
+      },
+      {
+       "name": "Graphics Interpretation",
+       "skills": [
+        {
+         "id": "GM-DI-03",
+         "name": "Graphics interpretation",
+         "description": "Read a chart or graph and complete statements using menus.",
+         "lesson": {
+          "title": "Graphics interpretation: read the axes before the shapes",
+          "summary": "Check scale, start point and series, then read values off the chart and choose the drop-down that fits.",
+          "minutes": 9
+         },
+         "videos": 1
+        }
+       ]
+      },
+      {
+       "name": "Two-Part Analysis",
+       "skills": [
+        {
+         "id": "GM-DI-04",
+         "name": "Two-part analysis",
+         "description": "Choose one value for each of two linked parts.",
+         "lesson": {
+          "title": "Two-part analysis: find the link",
+          "summary": "Write down the relationship that ties the two parts together and test candidates as pairs.",
+          "minutes": 9
+         },
+         "videos": 1
+        }
+       ]
+      },
+      {
+       "name": "Multi-Source Reasoning",
+       "skills": [
+        {
+         "id": "GM-DI-05",
+         "name": "Multi-source reasoning",
+         "description": "Combine information from several tabs of text, tables and charts.",
+         "lesson": {
+          "title": "Multi-source reasoning: map the tabs, then combine",
+          "summary": "Note what each tab holds, find the rule that changes the answer, and pull facts from every tab the question needs.",
+          "minutes": 11
+         },
+         "videos": 1
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "totals": {
+    "skills": 16,
+    "lessons": 16,
+    "videos": 25
+   }
+  }
+ },
  "sections": [
   {
    "id": "reading_writing",

@@ -51,9 +51,19 @@ export type LearningPath = {
   /** How the digital SAT works and test-day skills: the Mock tab's tracker. */
   exam_guide: { title: string; summary: string; units: PathUnit[] };
 };
+/** A course other than the SAT: its sections, domains and skills, from its own blueprint. */
+export type OutlineSkill = { id: string; name: string; description: string; lesson: { title: string; summary: string; minutes: number } | null; videos: number };
+export type OutlineSection = { id: string; name: string; minutes: number | null; questions: number | null; domains: { name: string; skills: OutlineSkill[] }[] };
+export type ExamOutline = {
+  exam: string;
+  total_minutes: number | null;
+  sections: OutlineSection[];
+  totals: { skills: number; lessons: number; videos: number };
+};
 export type Catalogue = {
   path: LearningPath;
   exams: CatalogueExam[];
+  outlines: Record<string, ExamOutline>;
   sections: CatalogueSection[];
   orientation: { title: string; seconds: number }[];
   totals: { skills: number; lessons: number; videos: number };
@@ -71,6 +81,14 @@ export function examName(id: string): string {
   return exams.find((e) => e.id === id)?.name ?? id.toUpperCase();
 }
 
+/** The outline of a live course other than the SAT (GRE, GMAT), or undefined. */
+export const outlineOf = (id: string): ExamOutline | undefined => catalogue.outlines[id];
+
+/** Short name of an exam id ("GRE"); falls back to the id. */
+export function examShort(id: string): string {
+  return exams.find((e) => e.id === id)?.short ?? id.toUpperCase();
+}
+
 /** Public course page of an exam. */
 export const courseHref = (id: string) => `/courses/${id}`;
 
@@ -85,7 +103,17 @@ export function skillInfo(id: string) {
 
 /** Readable name for a skill id such as "MATH-ALG-01"; falls back to the id itself. */
 export function skillName(id: string): string {
-  return bySkill.get(id)?.name ?? id;
+  return bySkill.get(id)?.name ?? otherSkillNames.get(id) ?? id;
+}
+// Skills of the other live courses (GRE, GMAT), by id.
+const otherSkillNames = new Map(
+  Object.values(catalogue.outlines ?? {}).flatMap((o) => o.sections.flatMap((s) => s.domains.flatMap((d) => d.skills.map((k) => [k.id, k.name] as const)))),
+);
+
+/** Seconds a question the real test allows in a section of a course (minutes over questions), or null. */
+export function sectionPace(exam: string, section: string): number | null {
+  const s = (exam === "sat" ? catalogue.sections : outlineOf(exam)?.sections)?.find((x) => x.id === section);
+  return s && s.minutes && s.questions ? Math.round((s.minutes * 60) / s.questions) : null;
 }
 
 /** Skills in course order, for "next lesson" links. */

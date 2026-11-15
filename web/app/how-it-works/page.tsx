@@ -58,7 +58,7 @@ const menu: { icon: ReactNode; title: string; body: string }[] = [
   { icon: <Home />, title: "Home", body: "Only what to do now: your daily set, the one skill to work on next and today's study plan tasks." },
   { icon: <PlayCircle />, title: "Learn", body: "Every topic in order, each lesson with its videos, and the trap guide." },
   { icon: <Target />, title: "Practice", body: "Quick sets, the skill map, flashcards, your common traps and the Spot the trap game." },
-  { icon: <Timer />, title: "Mock", body: "Full timed mocks or a relaxed practice mode, a results breakdown, and short videos on how the digital SAT works." },
+  { icon: <Timer />, title: "Mock", body: "Full timed mocks or a relaxed practice mode, a results breakdown, and a short guide to how your test works." },
 ];
 
 const promises: { icon: ReactNode; title: string; body: string }[] = [

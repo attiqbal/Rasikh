@@ -5,7 +5,7 @@ import { catalogue, courseHref, exams } from "@/lib/catalogue";
 import { MyCourses } from "@/components/my-courses";
 import { ClosingCta, PageHero, SectionTitle, SitePage } from "@/components/marketing";
 
-export const metadata: Metadata = pageMeta("/courses", "Courses", "Exam courses with practice tests, mock exams, lessons, videos, a tutor and a study plan. The Digital SAT is live now.");
+export const metadata: Metadata = pageMeta("/courses", "Courses", "Exam courses with practice tests, mock exams, lessons, videos, a tutor and a study plan. The Digital SAT, the GRE and the GMAT are live now.");
 
 // Signed-out course list. Each exam in content/exams.json that is live, or planned and listed,
 // gets a card; every course follows the same Test, Learn, Practise, Re-test shape

@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 import { ArrowRight, GraduationCap, Info, Package, Route, Sparkles } from "lucide-react";
 import { Logo } from "@/components/logo";
-import { HeaderAccount } from "@/components/returning-visitor";
-import { OPERATOR } from "@/lib/site";
+import { HeaderAccount, TabBarAccount } from "@/components/returning-visitor";
+import { courseHref, liveExams } from "@/lib/catalogue";
+import { DISCLAIMER, OPERATOR } from "@/lib/site";
 
 // Shared chrome for the signed-out site: the floating pill header with its menu, the sitemap
 // footer, the phone call-to-action bar and the poster type pieces. See docs/product/SITEMAP.md.
@@ -65,10 +66,7 @@ export function SiteTabBar({ current }: { current?: string }) {
           </li>
         ))}
         <li>
-          <a href="/sign-up" className="flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl bg-primary text-[11px] font-semibold text-primary-foreground">
-            <ArrowRight aria-hidden className="size-5" />
-            Start free
-          </a>
+          <TabBarAccount />
         </li>
       </ul>
     </nav>
@@ -81,8 +79,7 @@ const FOOTER: { title: string; links: { href: string; label: string }[] }[] = [
     title: "Courses",
     links: [
       { href: "/courses", label: "All courses" },
-      { href: "/courses/sat", label: "Digital SAT" },
-      { href: "/courses/sat#format", label: "Test format" },
+      ...liveExams.map((e) => ({ href: courseHref(e.id), label: e.name })),
     ],
   },
   {
@@ -109,6 +106,15 @@ const FOOTER: { title: string; links: { href: string; label: string }[] }[] = [
       { href: "mailto:support@examutor.com", label: "Contact support" },
     ],
   },
+  {
+    title: "Legal",
+    links: [
+      { href: "/legal/terms", label: "Terms of service" },
+      { href: "/legal/privacy", label: "Privacy policy" },
+      { href: "/legal/cookies", label: "Cookies" },
+      { href: "/legal", label: "All legal documents" },
+    ],
+  },
 ];
 
 /** Sitemap footer with the giant wordmark and the small print in mono, as on Mock Test Room. */
@@ -116,7 +122,7 @@ export function SiteFooter() {
   return (
     <footer className="band-dark border-t border-hairline px-4 pb-32 pt-14 text-sm text-muted-foreground lg:pb-12">
       <div className="mx-auto max-w-6xl sm:px-2 lg:px-4">
-        <div className="grid gap-10 md:grid-cols-[1.2fr_repeat(4,1fr)]">
+        <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-[1.2fr_repeat(5,1fr)]">
           <div className="text-heading">
             <a href="/" aria-label="Examutor home" className="inline-block">
               <Logo />
@@ -150,11 +156,7 @@ export function SiteFooter() {
             Examutor is a trading name of {OPERATOR.name}, a company registered in England and Wales (company number{" "}
             {OPERATOR.number}).
           </p>
-          <p>Practice content is original. Mock results are Examutor simulations, not official scores.</p>
-          <p>
-            SAT is a trademark registered by the College Board, which is not affiliated with and does not
-            endorse Examutor.
-          </p>
+          <p>Practice content is original. {DISCLAIMER}</p>
         </div>
       </div>
     </footer>

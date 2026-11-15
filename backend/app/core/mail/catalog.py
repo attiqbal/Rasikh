@@ -34,8 +34,11 @@ class MailContext:
         return cls(Brand(
             base_url=base, support_email=s.support_email, privacy_email=s.privacy_email,
             legal_entity=s.legal_entity, company_number=s.company_number,
-            legal_address=s.legal_address, terms_url=s.terms_url,
-            privacy_url=s.privacy_url, preferences_url=f"{base}/app",
+            legal_address=s.legal_address,
+            # The site's own legal pages unless a setting points somewhere else.
+            terms_url=s.terms_url or f"{base}/legal/terms",
+            privacy_url=s.privacy_url or f"{base}/legal/privacy",
+            preferences_url=f"{base}/app",
         ))
 
     def url(self, path: str) -> str:

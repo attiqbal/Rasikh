@@ -24,7 +24,7 @@ export function MyCourses() {
         {rows.map(({ student, exam }) => (
           <li key={`${student.id}-${exam}`}>
             <a
-              href={`/app/s/${student.id}`}
+              href={`/app/s/${student.id}?course=${exam}`}
               className="group flex min-h-16 items-center justify-between gap-3 rounded-[var(--radius-lg)] bg-card p-5 ring-2 ring-transparent transition hover:ring-primary"
             >
               <span className="flex flex-col">

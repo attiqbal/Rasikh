@@ -9,7 +9,9 @@ export class ApiError extends Error {
     public detail: unknown,
   ) {
     super(
-      typeof detail === "string"
+      Array.isArray(detail)
+        ? "Check the form and try again."
+        : typeof detail === "string"
         ? detail
         : typeof (detail as { message?: unknown } | undefined)?.message === "string"
           ? (detail as { message: string }).message
@@ -28,6 +30,16 @@ export const csrf = {
   set: (v: string) => window.localStorage.setItem(CSRF_KEY, v),
   clear: () => window.localStorage.removeItem(CSRF_KEY),
 };
+
+/**
+ * The message for a failed one-time email link (confirm email, reset password, consent, invite).
+ * A link cut short by an email app fails validation, which would otherwise read as a form error.
+ */
+export function linkError(err: unknown): string {
+  if (!(err instanceof ApiError)) return "We could not reach Examutor. Check your connection and open the link again.";
+  if (err.status === 422 && Array.isArray(err.detail)) return "This link is incomplete. Open it again from the email, or copy the whole address.";
+  return err.message;
+}
 
 export function newKey(prefix = "k"): string {
   return `${prefix}-${crypto.randomUUID()}`;
@@ -51,10 +63,7 @@ export async function api<T>(method: string, path: string, opts: Opts = {}): Pro
   const data = await res.json().catch(() => undefined);
   if (!res.ok) {
     const detail = data?.detail;
-    throw new ApiError(
-      res.status,
-      Array.isArray(detail) ? "Check the form and try again." : (detail ?? "Something went wrong."),
-    );
+    throw new ApiError(res.status, detail ?? "Something went wrong.");
   }
   return data as T;
 }

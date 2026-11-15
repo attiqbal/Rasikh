@@ -143,6 +143,22 @@
 
 .pb-safe { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
 
+/* The floating tutor button. It sits above the phone tab bar, and climbs above a page's sticky
+   action bar (Check answer, Continue) so it never covers the button a student needs next. */
+.tutor-dock { bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+body:has([data-action-bar]) .tutor-dock { bottom: calc(9.5rem + env(safe-area-inset-bottom)); }
+@media (min-width: 768px) {
+  .tutor-dock { bottom: 1.5rem; }
+  body:has([data-action-bar]) .tutor-dock { bottom: 6.5rem; }
+}
+
+/* Long display headings (a deck or lesson name) stay inside a phone screen: a little smaller, and
+   a word too long for one line breaks instead of running off the side. */
+h1, h2, h3 { overflow-wrap: break-word; }
+@media (max-width: 480px) {
+  h1.text-5xl { font-size: clamp(2rem, 11.5vw, 3rem); hyphens: auto; }
+}
+
 /* Installed app (docs/product/PWA.md): full screen, so keep clear of the notch and rounded
    corners when a phone is turned sideways. The status bar is solid black (app/layout.tsx), so
    nothing sits under it at the top. */

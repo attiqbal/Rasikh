@@ -96,15 +96,19 @@ class PracticeService:
         self.db.flush()
         return pset
 
-    def daily_set(self, user: User, student_id: UUID, today: date, count: int) -> PracticeSet:
-        """Today's "Daily" set: the same one is returned however often it is asked for."""
+    def daily_set(self, user: User, student_id: UUID, today: date, count: int,
+                  exam: str = "sat") -> PracticeSet:
+        """Today's "Daily" set of one course: the same one is returned however often it is asked
+        for. A student on two courses gets one set a day in each."""
         profile = self.identity.owned_profile(user, student_id)
+        of_exam = PracticeSet.selection["exam"].astext  # only stored for courses other than SAT
         existing = self.db.scalar(select(PracticeSet).where(
             PracticeSet.student_profile_id == profile.id,
-            PracticeSet.selection["daily"].astext == today.isoformat()))
+            PracticeSet.selection["daily"].astext == today.isoformat(),
+            of_exam.is_(None) if exam == "sat" else of_exam == exam))
         if existing is not None:
             return existing
-        return self.create_set(user, student_id, qb.Selection(), count, daily=today)
+        return self.create_set(user, student_id, qb.Selection(exam=exam), count, daily=today)
 
     def owned_set(self, user: User, set_id: UUID) -> PracticeSet:
         pset = self.db.get(PracticeSet, set_id)
@@ -217,12 +221,13 @@ class PracticeService:
         by_skill: dict[str, dict[str, int]] = {}
         times: list[int] = []
         allowed: list[int] = []
+        targets = pace.targets(str(pset.selection.get("exam") or "sat"))
         for item in items:
             qv = self._version(item)
             if item.answered_at is not None and item.time_ms is not None:
                 times.append(item.time_ms)
                 section = getattr(getattr(qv, "question", None), "section", None)
-                allowed.append(pace.targets().get(str(section), 0))
+                allowed.append(targets.get(str(section), 0))
             skill = qv.content.get("skill_id") or self._skill(qv)
             row = by_skill.setdefault(str(skill), {"answered": 0, "correct": 0, "total": 0})
             row["total"] += 1

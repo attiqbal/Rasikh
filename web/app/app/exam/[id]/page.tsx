@@ -7,7 +7,7 @@ import { enqueue, flush, readQueue } from "@/lib/outbox";
 import { AskExaminer } from "@/components/exam/ask-examiner";
 import { Calculator } from "@/components/exam/calculator";
 import { AnswerEntry, QuestionBody } from "@/components/question-view";
-import { Button, ErrorNote } from "@/components/ui";
+import { Button, ErrorNote, useTabTitle } from "@/components/ui";
 import { GmatModule } from "@/components/exam/gmat-module";
 import { CALCULATOR_SECTIONS, sectionName } from "@/lib/sections";
 
@@ -20,6 +20,7 @@ function clock(ms: number) {
 export default function ExamRun({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const [state, setState] = useState<ExamState | null>(null);
+  useTabTitle("Mock exam");
   const [error, setError] = useState<string | null>(null);
   const [offset, setOffset] = useState(0); // server time minus browser time, in ms
   const [now, setNow] = useState(() => Date.now());

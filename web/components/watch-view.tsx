@@ -8,7 +8,7 @@ import { GuideFrame, LearnFrame, useLearnData } from "@/components/learn-tracker
 import { VideoStage } from "@/components/video";
 import { useTutorPage } from "@/components/tutor-dock";
 import { Crumbs } from "@/components/app-nav";
-import { ErrorNote } from "@/components/ui";
+import { ErrorNote, useTabTitle } from "@/components/ui";
 
 const GROUP_NAME: Record<string, string> = {
   test_day: "Test-day skills", basics: "Basics", trap: "Trap shorts", app: "How to use Examutor", promo: "About Examutor", start: "How the test works",
@@ -40,6 +40,7 @@ export function WatchView({ id, label, area }: { id: string; label: string; area
   const askLesson = place?.unit.steps.find((s) => s.kind === "lesson");
   useTutorPage(askLesson && askLesson.kind === "lesson" ? { studentId: id, lessonId: askLesson.lessonId } : null);
   const heading = place ? place.unit.title : GROUP_NAME[all.get(current)?.group ?? ""] ?? "Videos";
+  useTabTitle(all.get(current)?.title ?? heading);
 
   // Exam-guide videos belong to the Mock tab: old Learn links move there.
   useEffect(() => {
@@ -58,6 +59,7 @@ export function WatchView({ id, label, area }: { id: string; label: string; area
   const after = place && lastKey ? stepAfter(view, lastKey) : null;
   const content = (
       <div className="flex flex-col gap-4">
+        <h1 className="sr-only">{all.get(current)?.title ?? heading}</h1>
         <Crumbs trail={[area === "mock" ? { label: "Mock", href: `/app/s/${id}/mock` } : { label: "Learn", href: `/app/s/${id}/lessons` }, { label: heading }]} />
         <VideoStage
           studentId={id}

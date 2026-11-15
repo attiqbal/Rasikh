@@ -4,6 +4,7 @@ import { use, useCallback, useEffect, useState } from "react";
 import { ApiError, get, post, put, type PlanDay, type PlanState, type PlanSummary, type PlanTask } from "@/lib/api";
 import { Button, Card, ErrorNote } from "@/components/ui";
 import { PageTitle } from "@/components/app-nav";
+import { useCourse } from "@/components/course";
 
 const tz = () => Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
 
@@ -81,6 +82,7 @@ function Day({ id, day, label, onToggle }: { id: string; day: PlanDay; label: st
 
 export default function StudyPlan({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
+  const course = useCourse();
   const [state, setState] = useState<PlanState | null>(null);
   const [plans, setPlans] = useState<PlanSummary[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -113,9 +115,30 @@ export default function StudyPlan({ params }: { params: Promise<{ id: string }> 
   }
   const toggle = (t: PlanTask) => act(() => put(`${url}/tasks/${t.key}`, { done: !t.done }));
   const start = (planId: string) => act(() => post(`${url}?tz=${encodeURIComponent(tz())}`, { plan_id: planId }));
-  const end = () => act(() => post(`${url}/end`));
+  const end = () => {
+    // Ending cannot be undone from here: the ticked tasks and the schedule go with it.
+    if (!window.confirm("End this plan? Your schedule and ticked tasks will be cleared. Your practice history and skill map stay.")) return;
+    return act(() => post(`${url}/end`));
+  };
 
   if (!state) return error ? <ErrorNote message={error} /> : <p>Loading…</p>;
+
+  if (!state.enrolled && !course.isSat) {
+    return (
+      <div className="flex flex-col gap-5">
+        <PageTitle back={{ label: "Home", href: `/app/s/${id}` }} title="Study plans">
+          A day-by-day course to your test date.
+        </PageTitle>
+        <Card className="flex flex-col gap-3">
+          <p className="font-semibold text-heading">Study plans for the {course.name} are on the way.</p>
+          <p className="text-sm text-muted-foreground">
+            Until then, Home picks the skill to work on next, and the Daily 10, lessons and full mocks for the {course.short} are all open.
+          </p>
+          <a href={`/app/s/${id}`} className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 font-semibold text-primary-foreground">Back to Home</a>
+        </Card>
+      </div>
+    );
+  }
 
   if (!state.enrolled) {
     return (

@@ -1,5 +1,6 @@
 "use client";
 
+import { examOfId } from "@/lib/courses";
 import { useState } from "react";
 import { ApiError, get, newKey, post, type PracticeSet } from "@/lib/api";
 import { Button } from "./ui";
@@ -74,7 +75,7 @@ export function TutorPanel({
     if (!link.student_id || !link.skill_id) return;
     setBusy(true);
     try {
-      const set = await post<PracticeSet>(`/students/${link.student_id}/practice-sets`, { skill_id: link.skill_id, count: 3 }, newKey("tutor-more"));
+      const set = await post<PracticeSet>(`/students/${link.student_id}/practice-sets`, { skill_id: link.skill_id, count: 3, exam: examOfId(link.skill_id) }, newKey("tutor-more"));
       window.location.href = `/app/practice/${set.id}`;
     } catch (e) {
       setNote(e instanceof ApiError ? e.message : "Could not start more practice.");

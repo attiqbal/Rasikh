@@ -13,15 +13,18 @@ a drop-down (hamburger) on phones, plus a "Start free" bar in the thumb zone.
 | Courses | `/courses` | Every live exam (and planned ones Atif chose to list), same Test, Learn, Practise, Re-test shape |
 | Home | `/` | Short and routing (2026-11-05): hero, Pick your course (score-scale cards), one merged "What you get · How it works" strip (Test, Learn, Practise, Re-test, each tool marked Plan or Add-on when not free, each linking to its page), "Look inside" demo, learner/parent ways in. No prices or FAQ here |
 | Digital SAT course | `/courses/sat` | Test format, every skill with its lesson title, minutes and video count, getting-started videos |
-| How it works | `/how-it-works` | Test, learn, practise, re-test loop; the five in-app tabs; our promises; devices; the general FAQ (`#faq`) |
+| GRE and GMAT courses | `/courses/gre`, `/courses/gmat` | One page per live course other than the SAT (`web/app/courses/[exam]`), built from that course's outline in the catalogue: format, sections, every skill with its lesson. "Start free" carries the course to sign-up (`/sign-up?course=gre`) |
+| How it works | `/how-it-works` | Test, learn, practise, re-test loop; the four in-app tabs; our promises; devices; the general FAQ (`#faq`) |
 | Packages | `/packages` (`/plans` redirects) | Free starter, Sprint, Prep, Mastery cards with prices from the API (Admin edits them), voucher code box, add-ons, free vs plan table, FAQ |
 | About | `/about` | How we work, where we are, disclaimers |
-| Log in, Start free, Reset password | `/sign-in`, `/sign-up`, `/reset-password` | Account. Sign-up asks "I want to study" or "I'm a parent" (`?as=learner` / `?as=parent` skip the question); under-18s get a link to send a parent |
+| Log in, Start free, Reset password | `/sign-in`, `/sign-up`, `/reset-password` | Account. Sign-up asks "I want to study" or "I'm a parent" (`?as=learner` / `?as=parent` skip the question); under-18s get a link to send a parent. A learner picks their course (`?course=` preselects it). `?package=` (from a package card) is remembered on the device, so the first sign-in opens Packages and codes with that package chosen |
+| Legal | `/legal`, `/legal/<slug>` | Terms, Privacy, Cookies, Guardian Consent, Student Notice, AI Tutor Terms, Data Retention, Subprocessors. Generated from `docs/legal/*.md` by `web/scripts/build-legal.mjs` into `web/lib/legal.json` (`npm run legal`; `npm test` fails when stale). Linked from sign-up, the child invite, the footer and email footers |
+| Not found | any other address | `web/app/not-found.tsx`: branded 404 with links to Home, the courses, Packages and the account |
 
 Header menu (laid out like Mock Test Room's, 2026-11-05; "Digital SAT" became "Courses" 2026-11-13): logo as Home, Courses, Try free,
 Packages, How it works, About, then Sign in and Start free (2026-11-10: the separate "Sign up" link
 went, it was the same page as Start free). Phones and tablets keep every link in a bottom tab bar
-(no hidden menu). Footer: Courses, Free, Account, Examutor columns with one link per destination
+(no hidden menu; signed in, its last slot reads "My area" instead of "Start free"). Footer: Courses (every live course), Free, Account, Examutor and Legal columns with one link per destination
 (2026-11-10: duplicates removed), the giant EXAMUTOR wordmark and the small print. Logo: `web/components/logo.tsx` (also `app/icon.svg`).
 
 Search engines and AI agents: every public page sets its own title, description, canonical link
@@ -44,7 +47,18 @@ There are no sub-menus: a page one level down (Skill map, Flashcards, My traps, 
 guide, Study plan) shows a "← Practice" style back link in its title. The account button (top
 right) switches student and holds Study plan, "Your family" or "Account and settings", Packages and
 codes, Admin (owner), Help and Sign out. Everything hides during a mock (focus mode). The Tutor chat
-button is a small round button on phones so it never covers a page's buttons.
+button is a small round button on phones; it moves up above a page's sticky action bar (any
+element marked `data-action-bar`: Check answer, Continue) so it never covers the next button.
+
+**Courses (2026-11-15).** A student can hold several courses (SAT, GRE, GMAT). The account menu
+lists them: tap one to switch, or "Add <course>" to enrol in another live course. The four tabs,
+Skill map, Flashcards and the Daily 10 all show the current course (`web/components/course.tsx`,
+`web/lib/courses.ts`). The course is taken from the address when it names one (a lesson or video
+id such as `LESSON-GRE-...`, or `?course=gre`), otherwise the one last opened on this device,
+otherwise the student's first course. Courses other than the SAT get their learning path from
+the catalogue outline (a subject per section, a unit per domain); unit checks, the trap tools, the
+exam guide videos and study plans are SAT-only for now and are hidden elsewhere. Each page names
+its browser tab ("Practice | Examutor").
 
 Flashcards (`/app/s/<id>/cards`) go one level further, each with a back link: a deck
 (`/cards/<deck>`), a study session (`/cards/study`), a deck quiz (`/cards/quiz/<id>`) and Your

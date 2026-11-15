@@ -93,3 +93,31 @@ def test_bad_time_zone_and_other_guardians(client: TestClient, mail: FakeEmailSe
     csrf_b = sign_in(client, "b@example.com")
     assert client.get(f"/api/v1/students/{sid}/progress").status_code == 404
     assert client.post(f"/api/v1/students/{sid}/daily-set", headers=csrf_b).status_code == 404
+
+
+def test_each_course_has_its_own_daily_set(
+    client: TestClient, mail: FakeEmailSender, session: Session
+) -> None:
+    """The Daily 10 of the GRE holds GRE questions and is a different set from the SAT's."""
+    from app.modules.curriculum import exams
+    from app.modules.question_bank import importer
+    from app.modules.question_bank.models import QuestionVersion
+    from tests.test_practice import _bank
+    _bank(session)
+    importer.import_items(session, importer.load_dir(exams.content_dir("gre") / "items"), "gre")
+    session.query(QuestionVersion).filter(
+        QuestionVersion.question_id.like("GRE-%"),
+        QuestionVersion.status != "retired").update({"status": "approved"})
+    session.flush()
+    sid, csrf = consented_student(client, mail)
+    base = f"/api/v1/students/{sid}"
+    sat = client.post(f"{base}/daily-set", headers=csrf).json()
+    gre = client.post(f"{base}/daily-set?exam=gre", headers=csrf).json()
+    again = client.post(f"{base}/daily-set?exam=gre", headers=csrf).json()
+    assert gre["id"] == again["id"] != sat["id"]
+    assert gre["selection"]["exam"] == "gre" and "exam" not in sat["selection"]
+    assert all(i["question"]["question_id"].startswith("GRE-") for i in gre["items"])
+    assert not any(i["question"]["question_id"].startswith("GRE-") for i in sat["items"])
+    # Asking for the SAT's again still returns the SAT's.
+    assert client.post(f"{base}/daily-set", headers=csrf).json()["id"] == sat["id"]
+    assert client.post(f"{base}/daily-set?exam=nope", headers=csrf).status_code == 404

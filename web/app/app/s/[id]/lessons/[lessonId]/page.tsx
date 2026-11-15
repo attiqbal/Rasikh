@@ -5,10 +5,11 @@ import { CheckCircle2, XCircle } from "lucide-react";
 import { ApiError, get, newKey, post, put, type Lesson, type LessonBlock, type PracticeItem, type PracticeSet } from "@/lib/api";
 import { AnswerEntry, QuestionBody } from "@/components/question-view";
 import { Bar } from "@/components/progress";
-import { Button, Card, ErrorNote } from "@/components/ui";
+import { Button, Card, ErrorNote, useTabTitle } from "@/components/ui";
 import { VideoStage } from "@/components/video";
 import { useTutorPage } from "@/components/tutor-dock";
 import { LearnFrame, useLearnData } from "@/components/learn-tracker";
+import { examOfId } from "@/lib/courses";
 import { stepAfter } from "@/lib/learning-path";
 import { Crumbs } from "@/components/app-nav";
 import { skillInfo, skillOrder } from "@/lib/catalogue";
@@ -22,6 +23,7 @@ const needsWork = (b: { type: string } | undefined) => b?.type === "worked_examp
 export default function LessonPlayer({ params }: { params: Promise<{ id: string; lessonId: string }> }) {
   const { id, lessonId } = use(params);
   const [lesson, setLesson] = useState<Lesson | null>(null);
+  useTabTitle(lesson?.title ?? "Lesson");
   const [index, setIndex] = useState(0);
   useTutorPage({ studentId: id, lessonId, block: lesson ? Math.min(index, Math.max(lesson.blocks.length - 1, 0)) : 0 });
   const [ready, setReady] = useState(true);
@@ -70,7 +72,7 @@ export default function LessonPlayer({ params }: { params: Promise<{ id: string;
     setStarting(true);
     setError(null);
     try {
-      const set = await post<PracticeSet>(`/students/${id}/practice-sets`, { skill_id: lesson.skill_id, count: 10 }, newKey("lesson-skill"));
+      const set = await post<PracticeSet>(`/students/${id}/practice-sets`, { skill_id: lesson.skill_id, count: 10, exam: examOfId(lesson.skill_id) }, newKey("lesson-skill"));
       window.location.href = `/app/practice/${set.id}`;
     } catch (e) {
       setError(e instanceof ApiError ? e.message : "Could not start practice.");
@@ -190,7 +192,7 @@ export default function LessonPlayer({ params }: { params: Promise<{ id: string;
       )}
       <ErrorNote message={error} />
       <BlockView key={`${lesson.lesson_id}-${index}`} block={block} skillId={lesson.skill_id} studentId={id} onReady={setReady} />
-      <div className="sticky bottom-[4.75rem] z-10 md:bottom-0 -mx-4 bg-background/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6">
+      <div data-action-bar="" className="sticky bottom-[4.75rem] z-10 md:bottom-0 -mx-4 bg-background/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6">
         <Button className="w-full" onClick={advance} disabled={!ready}>
           {last ? "Finish lesson" : "Continue"}
         </Button>
@@ -256,7 +258,7 @@ function Checkpoint({ block, skillId, studentId, onReady }: { block: LessonBlock
 
   useEffect(() => onReady(!!set?.items[0]?.answered), [set, onReady]);
   useEffect(() => {
-    post<PracticeSet>(`/students/${studentId}/practice-sets`, { skill_id: skillId, count: 1 }, sessionKey)
+    post<PracticeSet>(`/students/${studentId}/practice-sets`, { skill_id: skillId, count: 1, exam: examOfId(skillId) }, sessionKey)
       .then(setSet)
       .catch((e) => setError(e instanceof ApiError ? e.message : "Could not load a question. You can continue."));
   }, [studentId, skillId, sessionKey]);

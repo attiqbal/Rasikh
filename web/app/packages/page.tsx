@@ -47,7 +47,11 @@ export default async function Packages() {
     },
     {
       q: "Do brothers and sisters get a discount?",
-      a: "Yes. The second and every later child on the same parent account gets 30% off a plan and the AI tutor.",
+      a: "Yes. The second and every later child on the same parent account gets 30% off a plan and the AI tutor. Write to support@examutor.com from your account email before you pay and we send you a code that takes it off.",
+    },
+    {
+      q: "Which courses do the study plans cover?",
+      a: "The day-by-day study plans are written for the Digital SAT today. Plans for the GRE and the GMAT are on the way; until then every lesson, practice set and mock exam for those courses is free.",
     },
     {
       q: "Who pays for students under 18?",
@@ -55,7 +59,7 @@ export default async function Packages() {
     },
     {
       q: "Can I get a refund?",
-      a: "Write to support@examutor.com and we will look at every request. Your legal rights as a customer are not affected.",
+      a: "Yes, ask. Write to support@examutor.com from the email on your account, say which package you bought, and we reply to every request. Packages are single payments that never renew, so there is nothing to cancel. Your legal rights as a customer are not affected; the details are in our terms of service at examutor.com/legal/terms.",
     },
   ];
 

@@ -120,6 +120,10 @@ def test_video_progress_is_owned_and_needs_consent(
 def test_pace_targets_come_from_the_test_design() -> None:
     from app.modules.assessment import pace
     assert pace.targets() == {"reading_writing": 71, "math": 95}
+    # Each course has its own pace; a course with no timed sections (CFA sessions) has none.
+    assert pace.targets("gre") == {"verbal_reasoning": 91, "quantitative_reasoning": 104}
+    assert pace.targets("gmat") == {
+        "quantitative_reasoning": 129, "verbal_reasoning": 117, "data_insights": 135}
     assert pace.median_seconds([]) is None
     assert pace.median_seconds([30_000, 50_000, 90_000]) == 50
 
@@ -147,5 +151,8 @@ def test_pace_by_skill_and_in_the_set_summary(
     assert out["targets"]["math"] == 95
     assert out["skills"]["MATH-ALG-01"]["timed"] == 3
     assert out["skills"]["MATH-ALG-01"]["median_seconds"] == 80
+    gre = client.get(f"/api/v1/students/{sid}/pace?exam=gre").json()
+    assert gre["targets"] == {"verbal_reasoning": 91, "quantitative_reasoning": 104}
+    assert client.get(f"/api/v1/students/{sid}/pace?exam=nope").status_code == 404
     consented_student(client, mail, "b@example.com")  # now signed in as another guardian
     assert client.get(f"/api/v1/students/{sid}/pace").status_code == 404

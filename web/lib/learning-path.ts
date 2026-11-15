@@ -127,7 +127,8 @@ export function buildPath(
       steps,
       done: steps.filter((s) => s.status === "done").length,
       total: steps.length,
-      check: unitCheckSize(u.skills.length),
+      // Unit checks exist on the server for hand-built paths only (their units carry basics or a path version).
+      check: path === learningPath ? unitCheckSize(u.skills.length) : 0,
     };
   };
 

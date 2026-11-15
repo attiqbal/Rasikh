@@ -3,7 +3,7 @@
 import { SECTION_NAMES } from "@/lib/sections";
 import { use, useEffect, useState } from "react";
 import { ApiError, get, type Report } from "@/lib/api";
-import { Card, ErrorNote } from "@/components/ui";
+import { Card, ErrorNote, useTabTitle } from "@/components/ui";
 import { Crumbs } from "@/components/app-nav";
 import { RichText } from "@/components/rich-text";
 import { Bar } from "@/components/progress";
@@ -15,6 +15,7 @@ const NAMES = SECTION_NAMES;
 export default function ReportPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const [rep, setRep] = useState<Report | null>(null);
+  useTabTitle("Mock results");
   const [error, setError] = useState<string | null>(null);
   const [only, setOnly] = useState<"all" | "wrong">("wrong");
   const student = useCurrentStudent();

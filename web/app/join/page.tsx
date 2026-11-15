@@ -2,9 +2,9 @@
 
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { ApiError, csrf, get, post, type Me } from "@/lib/api";
+import { ApiError, csrf, get, linkError, post, type Me } from "@/lib/api";
 import { homeFor } from "@/lib/current-student";
-import { Button, ErrorNote, Field, Shell } from "@/components/ui";
+import { Button, ErrorNote, PasswordField, Shell } from "@/components/ui";
 import { GoogleButton } from "@/components/google-button";
 
 // A child opens the invite their parent sent to their own email and chooses how to sign in:
@@ -28,7 +28,7 @@ function Inner() {
     }
     post<Invite>("/invites/peek", { token })
       .then(setInvite)
-      .catch((e) => setBad(e instanceof ApiError ? e.message : "Something went wrong."));
+      .catch((e) => setBad(linkError(e)));
   }, [token]);
 
   async function submit(e: React.FormEvent) {
@@ -49,6 +49,13 @@ function Inner() {
     return (
       <Shell title="Join Examutor">
         <p role="alert">{bad}</p>
+        <p className="text-sm text-muted-foreground">
+          Invites work once. Ask your parent or guardian to send a new one from their Examutor account, or sign in if you
+          have already joined.
+        </p>
+        <a href="/sign-in" className="inline-flex min-h-11 items-center font-semibold text-primary underline">
+          Sign in
+        </a>
       </Shell>
     );
   }
@@ -69,14 +76,18 @@ function Inner() {
       {!existing && (
         <label className="flex items-start gap-3 text-sm">
           <input type="checkbox" className="mt-1 size-5" checked={terms} onChange={(e) => setTerms(e.target.checked)} />
-          <span>I accept the terms of service and have read the privacy policy.</span>
+          <span>
+            I accept the{" "}
+            <a href="/legal/terms" target="_blank" rel="noopener" className="font-semibold text-primary underline">terms of service</a>{" "}
+            and have read the{" "}
+            <a href="/legal/privacy" target="_blank" rel="noopener" className="font-semibold text-primary underline">privacy policy</a>.
+          </span>
         </label>
       )}
       <GoogleButton start={{ intent: "accept_invite", token, accepted_terms: terms }} disabled={!existing && !terms} />
       <form onSubmit={submit} className="flex flex-col gap-4">
-        <Field
+        <PasswordField
           label={existing ? "Your Examutor password" : "Or choose a password"}
-          type="password"
           autoComplete={existing ? "current-password" : "new-password"}
           required
           minLength={existing ? undefined : 15}

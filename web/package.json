@@ -9,6 +9,8 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "test": "node --test lib/*.test.ts",
+    "catalogue": "node scripts/build-catalogue.mjs",
+    "legal": "node scripts/build-legal.mjs",
     "e2e": "playwright test"
   },
   "dependencies": {

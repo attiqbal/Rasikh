@@ -6,7 +6,7 @@ Not legal advice; this is the list of facts a reviewer should be able to rely on
 ## Not published yet (do first)
 | Item | Status |
 | --- | --- |
-| Terms of Service and Privacy Policy pages | **Not on the website.** Sign-up says "I accept the terms of service and have read the privacy policy" but links nowhere. The `docs/legal` drafts are still marked draft-0.1 and carry reviewer notes. |
+| Terms of Service and Privacy Policy pages | Built on 2026-11-15 (`/legal/terms`, `/legal/privacy` and six more), linked from sign-up, the child invite and the footer; live once deployed. Still labelled version draft-0.1; reviewer notes moved to `REVIEW-NOTES.md`. |
 | Guardian consent text | Shown in the consent flow; confirm it matches `guardian-consent.md`. |
 
 ## Data and retention

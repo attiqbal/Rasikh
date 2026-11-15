@@ -2,6 +2,7 @@
 export const SECTION_NAMES: Record<string, string> = {
   reading_writing: "Reading and Writing",
   math: "Math",
+  analytical_writing: "Analytical Writing",
   verbal_reasoning: "Verbal Reasoning",
   quantitative_reasoning: "Quantitative Reasoning",
   data_insights: "Data Insights",

@@ -6,6 +6,7 @@ import { Meter, useLearnData, useUnitCheck } from "@/components/learn-tracker";
 import { ContinueCard, LinkRow, UnitCard, VideoShelf } from "@/components/path-cards";
 import { ErrorNote } from "@/components/ui";
 import { PageTitle } from "@/components/app-nav";
+import { useCourse } from "@/components/course";
 
 // The Learn hub: concepts only. Each subject's units in teaching order (foundation videos, then
 // lessons, then a unit check). How the test itself works lives on the Mock tab; building speed
@@ -14,6 +15,7 @@ export default function Lessons({ params }: { params: Promise<{ id: string }> })
   const { id } = use(params);
   const { lessons, view, error } = useLearnData(id);
   const check = useUnitCheck(id);
+  const course = useCourse();
 
   if (error && !lessons) return <ErrorNote message={error} />;
   if (!lessons) return <p>Loading…</p>;
@@ -23,8 +25,11 @@ export default function Lessons({ params }: { params: Promise<{ id: string }> })
   const next = view.next;
   return (
     <div className="flex flex-col gap-8">
-      <PageTitle title="Learn">
-        Every topic in the order that builds a strong base, with a short check after each unit. {done} of {total} steps done.
+      <PageTitle title="Learn" eyebrow={course.enrolled.length > 1 || !course.isSat ? course.name : undefined}>
+        {course.isSat
+          ? "Every topic in the order that builds a strong base, with a short check after each unit."
+          : `Every ${course.short} skill, section by section, each with a step-by-step lesson and practice.`}{" "}
+        {done} of {total} steps done.
       </PageTitle>
 
       {next && <ContinueCard step={next} unit={units.find((u) => u.steps.includes(next))} />}
@@ -34,7 +39,7 @@ export default function Lessons({ params }: { params: Promise<{ id: string }> })
         <Subject key={s.id} subject={s} nextKey={next?.key} checking={check.busy} onCheck={check.start} />
       ))}
 
-      <section aria-labelledby="library" className="flex flex-col gap-3">
+      {course.isSat && <section aria-labelledby="library" className="flex flex-col gap-3">
         <h2 id="library" className="font-display text-3xl">Traps</h2>
         <LinkRow href="/app/traps" name="Trap guide" blurb="Every kind of wrong answer the test sets, and how to see it coming." />
         <VideoShelf
@@ -43,7 +48,7 @@ export default function Lessons({ params }: { params: Promise<{ id: string }> })
           videos={lessons.library?.trap ?? []}
           href={(l) => watchHref(id, l)}
         />
-      </section>
+      </section>}
     </div>
   );
 }

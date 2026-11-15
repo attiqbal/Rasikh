@@ -34,8 +34,8 @@ class Settings(BaseSettings):
     legal_entity: str = "Maiz AI Ltd"  # Examutor is its trading name
     company_number: str = "17579512"  # Companies House, England and Wales
     legal_address: str = "20 Wenlock Road, London, N1 7GU, England"  # registered office
-    terms_url: str = ""
-    privacy_url: str = ""
+    terms_url: str = ""  # empty: <public_base_url>/legal/terms, the site's own page
+    privacy_url: str = ""  # empty: <public_base_url>/legal/privacy
     # Stripe payments (docs/operations/PAYMENTS.md). Payments are open only when the secret key is
     # set. All three are secrets or switches that come only from the environment.
     stripe_secret_key: str = ""  # sk_test_... while testing, sk_live_... (or rk_live_...) to go live

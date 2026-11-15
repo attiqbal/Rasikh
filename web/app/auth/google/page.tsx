@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ApiError, csrf, get, post, type Me } from "@/lib/api";
-import { homeFor } from "@/lib/current-student";
+import { afterFreshSignIn } from "@/lib/landing";
 import { Shell } from "@/components/ui";
 
 // Google sends the person back here with ?code=&state=. The server checks both and signs in.
@@ -23,7 +23,7 @@ function Inner() {
     post<{ csrf_token: string }>("/auth/google/finish", { code, state })
       .then(async (r) => {
         csrf.set(r.csrf_token);
-        window.location.replace(homeFor(await get<Me>("/me").catch(() => null)));
+        window.location.replace(afterFreshSignIn(null, await get<Me>("/me").catch(() => null)));
       })
       .catch((e) =>
         setProblem(e instanceof ApiError ? { message: e.message, code: e.code } : { message: "Something went wrong. Try again." }),

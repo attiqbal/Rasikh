@@ -2,8 +2,8 @@
 
 import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { ApiError, post } from "@/lib/api";
-import { Button, ErrorNote, Field, Shell } from "@/components/ui";
+import { ApiError, linkError, post } from "@/lib/api";
+import { Button, ErrorNote, Field, PasswordField, Shell } from "@/components/ui";
 
 function Inner() {
   const token = useSearchParams().get("token");
@@ -20,7 +20,7 @@ function Inner() {
       else await post("/auth/password-reset/request", { email });
       setDone(true);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Something went wrong.");
+      setError(token ? linkError(err) : err instanceof ApiError ? err.message : "We could not reach Examutor. Check your connection and try again.");
     }
   }
 
@@ -38,7 +38,7 @@ function Inner() {
     <Shell title={token ? "Choose a new password" : "Reset your password"}>
       <form onSubmit={submit} className="flex flex-col gap-4">
         {token ? (
-          <Field label="New password" type="password" autoComplete="new-password" required minLength={15} hint="At least 15 characters." value={password} onChange={(e) => setPassword(e.target.value)} />
+          <PasswordField label="New password" autoComplete="new-password" required minLength={15} hint="At least 15 characters." value={password} onChange={(e) => setPassword(e.target.value)} />
         ) : (
           <Field label="Email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
         )}

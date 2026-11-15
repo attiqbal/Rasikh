@@ -31,7 +31,7 @@ export default function OpenGraphImage() {
             Online testing and tuition: practice tests, mock exams, lessons, videos and a tutor.
           </div>
         </div>
-        <div style={{ display: "flex", fontSize: 26, color: "#A3A3A3" }}>First course: the Digital SAT · examutor.com</div>
+        <div style={{ display: "flex", fontSize: 26, color: "#A3A3A3" }}>Digital SAT · GRE · GMAT · examutor.com</div>
       </div>
     ),
     size,
