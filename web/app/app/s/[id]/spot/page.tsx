@@ -4,7 +4,7 @@ import { use, useCallback, useEffect, useRef, useState } from "react";
 import { CheckCircle2, XCircle } from "lucide-react";
 import { ApiError, get, newKey, post, put, type SpotRound } from "@/lib/api";
 import { Choices, QuestionBody } from "@/components/question-view";
-import { Button, Card, ErrorNote } from "@/components/ui";
+import { Button, Card, ErrorNote, useTabTitle } from "@/components/ui";
 import { DraftNote, SafetyCard } from "@/components/traps";
 import { BackLink } from "@/components/app-nav";
 
@@ -13,6 +13,7 @@ import { BackLink } from "@/components/app-nav";
 export default function SpotTheTrap({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const [round, setRound] = useState<SpotRound | null>(null);
+  useTabTitle("Spot the trap");
   const [pick, setPick] = useState<string | null>(null);
   const [guesses, setGuesses] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
@@ -165,7 +166,7 @@ export default function SpotTheTrap({ params }: { params: Promise<{ id: string }
           <p>{round.feedback.explanation}</p>
         </Card>
       )}
-      <div className="sticky bottom-[4.75rem] z-10 -mx-4 bg-background/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6">
+      <div data-action-bar="" className="sticky bottom-[4.75rem] z-10 -mx-4 bg-background/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6 md:bottom-0">
         {!round.answered ? (
           <Button className="w-full" onClick={answer} disabled={!pick || busy}>Check answer</Button>
         ) : !round.named ? (

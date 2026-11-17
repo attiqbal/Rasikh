@@ -1,25 +1,23 @@
 "use client";
 
 import { use, useEffect, useState, type ReactNode } from "react";
-import { Check, ClipboardCheck, Crosshair, Gauge, Layers, ShieldAlert, Timer } from "lucide-react";
+import { Check, ClipboardCheck, Crosshair, Gauge, Layers, PenLine, ShieldAlert, Timer } from "lucide-react";
 import { ApiError, get, newKey, post, type PracticeSet, type SkillRow } from "@/lib/api";
-import { learningPath, skillInfo } from "@/lib/catalogue";
+import { skillName } from "@/lib/catalogue";
+import { hasEssay, practiceSections, unitCheckSubjects } from "@/lib/courses";
 import { unitCheckSize } from "@/lib/learning-path";
+import { useCourse } from "@/components/course";
 import { PageTitle } from "@/components/app-nav";
 import { Button, Card, ErrorNote } from "@/components/ui";
-import { PaceChip, PracticeFrame, usePace, useTimedSet, useUnitCheck } from "@/components/learn-tracker";
-
-const SECTIONS = [
-  { value: "", label: "Mixed" },
-  { value: "reading_writing", label: "Reading and Writing" },
-  { value: "math", label: "Math" },
-];
+import { PaceChip, PracticeFrame, paceLine, usePace, useTimedSet, useUnitCheck } from "@/components/learn-tracker";
 
 // The Practice hub is about speed and accuracy: timed sets at test pace, the skills where you
 // are slowest, unit checks, and doors to flashcards and trap drills. Concepts live on Learn;
 // how the test works lives on Mock.
 export default function PracticeHub({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
+  const course = useCourse();
+  const sections = [{ value: "", label: "Mixed" }, ...practiceSections(course.exam)];
   const [section, setSection] = useState("");
   const [count, setCount] = useState(10);
   const [timed, setTimed] = useState(true);
@@ -29,20 +27,21 @@ export default function PracticeHub({ params }: { params: Promise<{ id: string }
   const { pace, skills } = usePace(id);
   const drill = useTimedSet(id);
   const unitCheck = useUnitCheck(id);
+  const checks = unitCheckSubjects(course.exam);
 
   useEffect(() => {
     // Due now: misses (from practice and mocks) plus cards due in the study decks.
     Promise.all([
       get<{ cards: unknown[] }>(`/students/${id}/flashcards/due`).then((r) => r.cards.length).catch(() => 0),
-      get<{ totals: { due: number } }>(`/students/${id}/decks`).then((r) => r.totals.due).catch(() => 0),
+      get<{ totals: { due: number } }>(`/students/${id}/decks${course.q}`).then((r) => r.totals.due).catch(() => 0),
     ]).then(([misses, decks]) => setDue(misses + decks));
-  }, [id]);
+  }, [id, course.q]);
 
   async function start(body: Record<string, unknown>, scope: string) {
     setBusy(true);
     setError(null);
     try {
-      const set = await post<PracticeSet>(`/students/${id}/practice-sets`, body, newKey(scope));
+      const set = await post<PracticeSet>(`/students/${id}/practice-sets`, { exam: course.exam, ...body }, newKey(scope));
       window.location.href = `/app/practice/${set.id}`;
     } catch (err) {
       if (err instanceof ApiError && err.code === "exam_running") {
@@ -80,8 +79,10 @@ export default function PracticeHub({ params }: { params: Promise<{ id: string }
               body={due ? `${due} due now` : "Words, formulas, traps"}
               badge={due ?? 0}
             />
-            <Tool href={`/app/s/${id}/traps`} icon={<ShieldAlert />} title="My traps" body="Your trip-ups" />
-            <Tool href={`/app/s/${id}/spot`} icon={<Crosshair />} title="Spot the trap" body="Quick game" />
+            {hasEssay(course.exam) && <Tool href={`/app/s/${id}/writing`} icon={<PenLine />} title="Essay practice" body="30 minutes, 20 prompts" />}
+            {/* The trap guide and its game are written for the SAT's question types. */}
+            {course.isSat && <Tool href={`/app/s/${id}/traps`} icon={<ShieldAlert />} title="My traps" body="Your trip-ups" />}
+            {course.isSat && <Tool href={`/app/s/${id}/spot`} icon={<Crosshair />} title="Spot the trap" body="Quick game" />}
           </ul>
         </nav>
         <ErrorNote message={error ?? drill.error ?? unitCheck.error} />
@@ -95,7 +96,7 @@ export default function PracticeHub({ params }: { params: Promise<{ id: string }
             <label className="block">
               <span className="mb-1 block text-sm font-medium">Section</span>
               <select className="min-h-11 w-full rounded-sm border border-border bg-background px-3 text-heading" value={section} onChange={(e) => setSection(e.target.value)}>
-                {SECTIONS.map((o) => (
+                {sections.map((o) => (
                   <option key={o.value} value={o.value}>{o.label}</option>
                 ))}
               </select>
@@ -114,7 +115,7 @@ export default function PracticeHub({ params }: { params: Promise<{ id: string }
             <span className="flex-1 text-sm">
               <span className="font-semibold text-heading">Timed at test pace</span>
               <span className="block text-xs text-muted-foreground">
-                A clock on each question: about {target("reading_writing")} s in Reading and Writing, {target("math")} s in Math.
+                A clock on each question: {paceLine(course.path, pace?.targets)}.
               </span>
             </span>
           </label>
@@ -171,10 +172,10 @@ export default function PracticeHub({ params }: { params: Promise<{ id: string }
           )}
         </section>
 
-        <section aria-labelledby="unit-checks" className="flex flex-col gap-3">
+        {checks.length > 0 && <section aria-labelledby="unit-checks" className="flex flex-col gap-3">
           <h2 id="unit-checks" className="font-display text-3xl">Unit checks</h2>
           <p className="text-sm text-muted-foreground">A mixed set across one unit of topics, to see what has stuck.</p>
-          {learningPath.subjects.map((s) => (
+          {checks.map((s) => (
             <div key={s.id} className="flex flex-col gap-2">
               <p className="eyebrow text-primary">{s.name}</p>
               <ul className="grid gap-2 sm:grid-cols-2">
@@ -189,7 +190,7 @@ export default function PracticeHub({ params }: { params: Promise<{ id: string }
                       <span className="min-w-0 flex-1">
                         <span className="block font-semibold text-heading">{unitCheck.busy === u.id ? "Starting…" : u.title}</span>
                         <span className="block text-xs text-muted-foreground">
-                          {unitCheckSize(u.skills.length)} questions · {u.skills.map((k) => skillInfo(k)?.name ?? k).slice(0, 2).join(", ")}{u.skills.length > 2 ? "…" : ""}
+                          {unitCheckSize(u.skills.length)} questions · {u.skills.slice(0, 2).map(skillName).join(", ")}{u.skills.length > 2 ? "…" : ""}
                         </span>
                       </span>
                     </button>
@@ -198,7 +199,7 @@ export default function PracticeHub({ params }: { params: Promise<{ id: string }
               </ul>
             </div>
           ))}
-        </section>
+        </section>}
 
       </div>
     </PracticeFrame>

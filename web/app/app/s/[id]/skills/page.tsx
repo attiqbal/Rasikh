@@ -3,9 +3,10 @@
 import { use, useEffect, useState } from "react";
 import { ApiError, get, newKey, post, type PracticeSet, type SkillLevel, type SkillMap, type SkillRow } from "@/lib/api";
 import { Ring } from "@/components/progress";
-import { Card, ErrorNote } from "@/components/ui";
+import { Card, ErrorNote, plural } from "@/components/ui";
 import { PageTitle } from "@/components/app-nav";
 import { PaceChip, PracticeFrame, useLearnData, usePace } from "@/components/learn-tracker";
+import { useCourse } from "@/components/course";
 
 const LEVELS: Record<SkillLevel, { label: string; fill: number; stroke: string }> = {
   not_started: { label: "Not started", fill: 0, stroke: "stroke-muted" },
@@ -23,18 +24,19 @@ export default function Skills({ params }: { params: Promise<{ id: string }> }) 
   const [busy, setBusy] = useState<string | null>(null);
   const path = useLearnData(id);
   const { pace } = usePace(id);
+  const { exam, q } = useCourse();
 
   useEffect(() => {
-    get<SkillMap>(`/students/${id}/skills`)
+    get<SkillMap>(`/students/${id}/skills${q}`)
       .then(setMap)
       .catch((e) => setError(e instanceof ApiError ? e.message : "Could not load the skill map."));
-  }, [id]);
+  }, [id, q]);
 
   async function practise(skill: SkillRow) {
     setBusy(skill.skill_id);
     setError(null);
     try {
-      const set = await post<PracticeSet>(`/students/${id}/practice-sets`, { skill_id: skill.skill_id, count: 10 }, newKey("skill"));
+      const set = await post<PracticeSet>(`/students/${id}/practice-sets`, { skill_id: skill.skill_id, count: 10, exam }, newKey("skill"));
       window.location.href = `/app/practice/${set.id}`;
     } catch (e) {
       setError(e instanceof ApiError ? e.message : "Could not start practice.");
@@ -81,21 +83,22 @@ export default function Skills({ params }: { params: Promise<{ id: string }> }) 
                     return (
                       <li key={s.skill_id} className="flex flex-col gap-1">
                         <button
-                          onClick={() => practise(s)}
+                          // An essay skill has a lesson and prompts but no question sets: it opens the essay page.
+                          onClick={() => (s.questions === 0 ? (window.location.href = `/app/s/${id}/writing`) : practise(s))}
                           disabled={busy !== null}
-                          aria-label={`${s.name}: ${lv.label}. Practise this skill.`}
+                          aria-label={s.questions === 0 ? `${s.name}: open essay practice.` : `${s.name}: ${lv.label}. Practise this skill.`}
                           className="flex w-full flex-1 flex-col items-center gap-2 rounded-lg border border-border bg-card p-3 text-center"
                         >
                           <Ring value={lv.fill} max={3} size={64} thickness={6} stroke={lv.stroke}>
                             <span className="text-xs font-semibold tabular-nums">{s.answered}</span>
                           </Ring>
                           <span className="text-sm font-semibold leading-tight">{s.name}</span>
-                          <span className="text-xs text-muted-foreground">{lv.label} · {s.questions} questions</span>
-                          <PaceChip seconds={pace?.skills[s.skill_id]?.median_seconds} target={pace?.targets[s.section] ?? (s.section === "math" ? 95 : 71)} />
+                          <span className="text-xs text-muted-foreground">{s.questions === 0 ? "Lesson and essay prompts" : `${lv.label} · ${s.questions} questions`}</span>
+                          {s.questions > 0 && <PaceChip seconds={pace?.skills[s.skill_id]?.median_seconds} target={pace?.targets[s.section] ?? (s.section === "math" ? 95 : 71)} />}
                         </button>
                         {s.lesson_id && (
                           <a href={`/app/s/${id}/lessons/${s.lesson_id}`} className="block min-h-6 text-center text-xs font-semibold text-primary underline">
-                            Lesson{s.videos ? ` + ${s.videos} videos` : ""}
+                            Lesson{s.videos ? ` + ${plural(s.videos, "video")}` : ""}
                           </a>
                         )}
                       </li>

@@ -18,10 +18,14 @@ Built 2026-11-12. All customer and student email uses one branded layout in `bac
 | guardian_consent | live | Parent adds a student under 18 |
 | child_invite | live | After consent, to the child's own email |
 | exam_feedback | live | About 14 days after the exam date (off until enabled) |
-| welcome, password_changed, guardian_consent_received, child_joined, turning_18 | ready | Account and family events |
+| turning_18 | live | About 30 days before the month a student turns 18, to the guardian and the student |
+| inactivity_warning | live | An account unused for about 23 months, a month before it closes |
+| account_closed | live | The account is closed, by its owner or after 24 months unused |
+| deletion_complete | live | A closed account's data has been deleted (14 days after closing) |
+| welcome, password_changed, guardian_consent_received, child_joined | ready | Account and family events |
 | access_granted, purchase_receipt, refund_issued, plan_ending_soon | ready | Vouchers, Stripe payments, pass expiry |
 | study_reminder, mock_report_ready | ready | Study plan and mock exams |
-| data_export_ready, deletion_requested, deletion_complete, support_reply | ready | Privacy requests and support |
+| data_export_ready, deletion_requested, support_reply | ready | Privacy requests and support |
 
 "Ready" templates are tested and previewed but not called yet; each feature wires its own call through `IdentityService._deliver`.
 

@@ -36,7 +36,7 @@ test("llms.txt lists every public page, the disclaimer and the FAQ", () => {
   const txt = llmsTxt();
   assert.ok(txt.startsWith("# Examutor\n\n> "));
   for (const p of PUBLIC_PAGES) assert.ok(txt.includes(`](${abs(p.path)})`), p.path);
-  assert.match(txt, /not affiliated with and does not endorse Examutor/);
+  assert.match(txt, /None of them is affiliated with or endorses Examutor/);
   assert.match(txt, /not official scores/);
   for (const f of FAQS) assert.ok(txt.includes(`### ${f.q}`));
   assert.ok(!/\/app\/s\//.test(txt));

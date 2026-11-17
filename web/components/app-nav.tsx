@@ -1,11 +1,14 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { ArrowLeft, Check, ChevronDown, Home, PlayCircle, Target, Timer, type LucideIcon } from "lucide-react";
-import { ApiError, csrf, post, type Student } from "@/lib/api";
+import { useState } from "react";
+import { useTabTitle } from "@/components/ui";
+import { ArrowLeft, Check, ChevronDown, Home, PlayCircle, Plus, Target, Timer, type LucideIcon } from "lucide-react";
+import { ApiError, csrf, post, put, type Student } from "@/lib/api";
 import { useMe } from "@/lib/session";
 import { studentHref, useCurrentStudent } from "@/lib/current-student";
-import { examName, exams } from "@/lib/catalogue";
+import { examName, liveExams } from "@/lib/catalogue";
+import { switchCourse, useCourse } from "@/components/course";
 import { Logo } from "@/components/logo";
 import { InstallMenuItem } from "@/components/pwa";
 import { forgetDevice } from "@/lib/offline-sync";
@@ -120,6 +123,9 @@ function AccountMenu({ student }: { student: Student | null }) {
           <li>
             <a href="/app/packages" className="flex min-h-11 items-center rounded-full px-4 hover:bg-[#333]">Packages and codes</a>
           </li>
+          <li>
+            <a href="/app/privacy" className="flex min-h-11 items-center rounded-full px-4 hover:bg-[#333]">Privacy and data</a>
+          </li>
           {me.role === "admin" && (
             <li>
               <a href="/app/admin" className="flex min-h-11 items-center rounded-full px-4 font-medium text-primary hover:bg-[#333]">Admin</a>
@@ -142,31 +148,66 @@ function AccountMenu({ student }: { student: Student | null }) {
 }
 
 /**
- * The student's courses (one per exam in content/exams.json). Everything in the app is the SAT
- * course today; when a second exam goes live this list lets a student move between courses, and
- * "More courses" leads to the public catalogue (docs/architecture/ADDING_AN_EXAM.md).
+ * The student's courses (one per exam in content/exams.json). The one on show has a tick; another
+ * opens with a tap and is remembered on this device. Live courses the student does not have yet
+ * can be added here: opening a course is free, and progress in the others is untouched.
  */
 function CourseSwitcher({ student }: { student: Student }) {
+  const course = useCourse();
+  const { reload } = useMe();
+  const [busy, setBusy] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
   const courses = student.exams.length ? student.exams : ["sat"];
-  const more = exams.some((e) => !courses.includes(e.id));
+  const more = liveExams.filter((e) => !courses.includes(e.id));
+
+  async function add(exam: string) {
+    setBusy(exam);
+    setError(null);
+    try {
+      await put(`/students/${student.id}/enrolments`, { exam });
+      await reload();
+      switchCourse(student.id, exam);
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message : "Could not add the course. Try again.");
+      setBusy(null);
+    }
+  }
+
   return (
     <>
       <p className="eyebrow px-4 pb-1 pt-2 text-muted-foreground">Course</p>
       <ul>
-        {courses.map((id, i) => (
-          <li key={id}>
-            <span className="flex min-h-11 items-center justify-between rounded-full px-4" aria-current={i === 0 ? "true" : undefined}>
-              {examName(id)}
-              {i === 0 && <Check aria-hidden className="size-4 text-primary" />}
-            </span>
+        {courses.map((id) => {
+          const current = id === course.exam;
+          return (
+            <li key={id}>
+              <button
+                type="button"
+                onClick={() => !current && switchCourse(student.id, id)}
+                aria-current={current ? "true" : undefined}
+                className={`flex min-h-11 w-full items-center justify-between rounded-full px-4 text-left ${current ? "font-semibold text-heading" : "hover:bg-[#333]"}`}
+              >
+                {examName(id)}
+                {current && <Check aria-label="Current course" className="size-4 text-primary" />}
+              </button>
+            </li>
+          );
+        })}
+        {more.map((e) => (
+          <li key={e.id}>
+            <button
+              type="button"
+              onClick={() => add(e.id)}
+              disabled={busy !== null}
+              className="flex min-h-11 w-full items-center gap-2 rounded-full px-4 text-left text-muted-foreground hover:bg-[#333] hover:text-heading disabled:opacity-50"
+            >
+              <Plus aria-hidden className="size-4" />
+              {busy === e.id ? "Adding…" : `Add ${e.name}`}
+            </button>
           </li>
         ))}
-        {more && (
-          <li>
-            <a href="/courses" className="flex min-h-11 items-center rounded-full px-4 text-muted-foreground hover:bg-[#333]">More courses</a>
-          </li>
-        )}
       </ul>
+      {error && <p role="alert" className="px-4 pb-1 text-xs text-danger">{error}</p>}
       <hr className="my-2 border-hairline" />
     </>
   );
@@ -231,6 +272,8 @@ export function PageTitle({ eyebrow, back, title, children }: {
   title: string;
   children?: React.ReactNode;
 }) {
+  // Each page names its browser tab ("Practice | Examutor"), so several open tabs can be told apart.
+  useTabTitle(title);
   return (
     <div className="flex flex-col gap-2">
       {back ? <BackLink {...back} /> : eyebrow && <p className="eyebrow text-muted-foreground">{eyebrow}</p>}
@@ -260,7 +303,7 @@ export function AppMain({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const wide = WIDE.test(path);
   return (
-    <div className={`mx-auto min-h-dvh px-4 pb-[calc(7rem+env(safe-area-inset-bottom))] pt-4 sm:px-6 md:pb-16 ${wide ? "max-w-3xl lg:max-w-6xl" : "max-w-3xl"}`}>
+    <div className={`mx-auto min-h-dvh px-4 pb-[calc(9.5rem+env(safe-area-inset-bottom))] pt-4 sm:px-6 md:pb-16 ${wide ? "max-w-3xl lg:max-w-6xl" : "max-w-3xl"}`}>
       {children}
     </div>
   );

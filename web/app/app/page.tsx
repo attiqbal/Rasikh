@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ApiError, newKey, post } from "@/lib/api";
 import { useMe } from "@/lib/session";
-import { Button, Card, ErrorNote, Field } from "@/components/ui";
+import { Button, Card, CourseSelect, ErrorNote, Field } from "@/components/ui";
 import { PageTitle } from "@/components/app-nav";
 import { StudentCard } from "@/components/family";
 
@@ -47,6 +47,7 @@ function AddChild({ onDone }: { onDone: () => Promise<void> }) {
   const [birth, setBirth] = useState("");
   const [band, setBand] = useState("16-17");
   const [timing, setTiming] = useState("standard");
+  const [exam, setExam] = useState("sat");
   const [error, setError] = useState<string | null>(null);
   const [key] = useState(() => newKey("student"));
 
@@ -60,7 +61,7 @@ function AddChild({ onDone }: { onDone: () => Promise<void> }) {
           nickname,
           age_band: band,
           timing_profile: timing,
-          exam: "sat",
+          exam,
           ...(email.trim() ? { email: email.trim() } : {}),
           ...(birth ? { birth_date: birth } : {}),
         },
@@ -80,6 +81,7 @@ function AddChild({ onDone }: { onDone: () => Promise<void> }) {
           get their own sign-in (a password or Google) that opens their profile on your account.
         </p>
         <Field label="Nickname" required maxLength={40} value={nickname} onChange={(e) => setNickname(e.target.value)} />
+        <CourseSelect value={exam} onChange={setExam} label="Which test are they preparing for?" />
         <Field
           label="Their email (optional)"
           type="email"
@@ -124,13 +126,14 @@ function AddChild({ onDone }: { onDone: () => Promise<void> }) {
 function StudyYourself({ onDone }: { onDone: () => Promise<void> }) {
   const [open, setOpen] = useState(false);
   const [nickname, setNickname] = useState("");
+  const [exam, setExam] = useState("sat");
   const [error, setError] = useState<string | null>(null);
   const [key] = useState(() => newKey("self"));
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
     try {
-      await post("/students", { nickname, age_band: "18+", for_self: true, exam: "sat" }, key);
+      await post("/students", { nickname, age_band: "18+", for_self: true, exam }, key);
       await onDone();
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Could not set that up.");
@@ -152,6 +155,7 @@ function StudyYourself({ onDone }: { onDone: () => Promise<void> }) {
         <h2 className="font-display text-2xl leading-[0.95]">Study yourself</h2>
         <p className="text-sm text-muted-foreground">Your own lessons, practice and mocks, on this account.</p>
         <Field label="What should we call you?" required maxLength={40} value={nickname} onChange={(e) => setNickname(e.target.value)} />
+        <CourseSelect value={exam} onChange={setExam} />
         <ErrorNote message={error} />
         <Button>Start studying</Button>
       </form>

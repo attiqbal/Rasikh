@@ -4,9 +4,11 @@ import { use, useEffect, useState } from "react";
 import { CalendarCheck, Check } from "lucide-react";
 import { ApiError, get, newKey, post, type PlanState, type PracticeSet, type SkillMap, type SkillRow } from "@/lib/api";
 import { useMe } from "@/lib/session";
+import { useCourse } from "@/components/course";
+import { examQuery } from "@/lib/courses";
 import { DailyCard } from "@/components/streak";
 import { LiveExam } from "@/components/live-exam";
-import { Button, Card, ErrorNote } from "@/components/ui";
+import { Button, Card, ErrorNote, plural, useTabTitle } from "@/components/ui";
 
 const tz = () => Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
 
@@ -16,30 +18,45 @@ const tz = () => Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
 export default function Today({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const { me } = useMe();
+  const course = useCourse();
   const student = me.students.find((s) => s.id === id);
-  if (!student) return <p>Student not found.</p>;
+  useTabTitle(student ? "Home" : "Student not found");
+  if (!student) return <StudentNotFound />;
   return (
     <div className="flex flex-col gap-5">
       <div>
-        <p className="eyebrow text-muted-foreground">Home</p>
-        <h1 className="font-display text-6xl uppercase leading-[0.85] tracking-[-0.04em]">{student.nickname}</h1>
+        {/* Students with more than one course see which one this page is about. */}
+        <p className="eyebrow text-muted-foreground">Home{course.enrolled.length > 1 || !course.isSat ? ` · ${course.name}` : ""}</p>
+        <h1 className="break-words font-display text-6xl uppercase leading-[0.85] tracking-[-0.04em]">{student.nickname}</h1>
       </div>
       <LiveExam studentId={id} />
-      <DailyCard studentId={id} />
+      <DailyCard studentId={id} exam={course.exam} />
       <NextSkill id={id} />
-      <PlanToday id={id} />
+      {/* Study plans are built from the SAT course's lessons and mocks for now. */}
+      <PlanToday id={id} exam={course.exam} />
+    </div>
+  );
+}
+
+/** An address with a student this account does not have (an old link, or another account's). */
+function StudentNotFound() {
+  return (
+    <div className="flex flex-col items-start gap-3">
+      <h1 className="font-display text-4xl uppercase leading-[0.9]">Student not found</h1>
+      <p className="text-muted-foreground">This link is for a student who is not on this account. Check you are signed in with the right email.</p>
+      <a href="/app" className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 font-semibold text-primary-foreground">Go to your account</a>
     </div>
   );
 }
 
 /** Today's tasks from the study plan, or an invitation to pick one. Hidden if plans are off. */
-function PlanToday({ id }: { id: string }) {
+function PlanToday({ id, exam }: { id: string; exam: string }) {
   const [state, setState] = useState<PlanState | null>(null);
   useEffect(() => {
-    get<PlanState>(`/students/${id}/study-plan?tz=${encodeURIComponent(tz())}`)
+    get<PlanState>(`/students/${id}/study-plan?tz=${encodeURIComponent(tz())}${examQuery(exam, "&")}`)
       .then(setState)
       .catch(() => setState(null));
-  }, [id]);
+  }, [id, exam]);
   if (!state) return null;
   if (!state.enrolled) {
     return (
@@ -103,21 +120,22 @@ const LEVEL: Record<SkillRow["level"], string> = {
 
 /** The skill-map pick: practise it now or read its lesson first. */
 function NextSkill({ id }: { id: string }) {
+  const { exam, q } = useCourse();
   const [skill, setSkill] = useState<SkillRow | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
-    get<SkillMap>(`/students/${id}/skills`)
+    get<SkillMap>(`/students/${id}/skills${q}`)
       .then((m) => setSkill(m.skills.find((s) => s.skill_id === m.focus) ?? null))
       .catch(() => setSkill(null));
-  }, [id]);
+  }, [id, q]);
   if (!skill) return null;
   async function practise() {
     if (!skill) return;
     setBusy(true);
     setError(null);
     try {
-      const set = await post<PracticeSet>(`/students/${id}/practice-sets`, { skill_id: skill.skill_id, count: 10 }, newKey("next-skill"));
+      const set = await post<PracticeSet>(`/students/${id}/practice-sets`, { skill_id: skill.skill_id, count: 10, exam }, newKey("next-skill"));
       window.location.href = `/app/practice/${set.id}`;
     } catch (e) {
       setError(e instanceof ApiError ? e.message : "Could not start practice.");
@@ -137,7 +155,7 @@ function NextSkill({ id }: { id: string }) {
         <Button onClick={practise} disabled={busy}>{busy ? "Starting…" : "Practise 10 questions"}</Button>
         {skill.lesson_id && (
           <a href={`/app/s/${id}/lessons/${skill.lesson_id}`} className="inline-flex min-h-11 items-center justify-center rounded-full border-2 border-primary px-5 font-semibold">
-            Open the lesson{skill.videos ? ` and ${skill.videos} videos` : ""}
+            Open the lesson{skill.videos ? ` and ${plural(skill.videos, "video")}` : ""}
           </a>
         )}
       </div>

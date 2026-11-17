@@ -59,6 +59,9 @@ SAMPLES: list[tuple[str, str, dict[str, Any]]] = [
                            "link": "https://examutor.com/app/results?exam=gmat"}),
     ("data_export_ready", "", {"link": "https://examutor.com/app"}),
     ("deletion_requested", "", {"link": "https://examutor.com/app"}),
+    ("account_closed", "asked", {"delete_on": "1 December 2026"}),
+    ("account_closed", "inactive", {"delete_on": "1 December 2026", "inactive": True}),
+    ("inactivity_warning", "", {"close_on": "17 December 2026"}),
     ("deletion_complete", "", {}),
     ("support_reply", "", {"name": "Amina", "case_ref": "SUP-2041",
                            "reply": "Thank you for writing in.\n\nWe have added 10 extra "

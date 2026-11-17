@@ -5,7 +5,7 @@ import { Check, Minus, Plus } from "lucide-react";
 import { AddOnRows, PackageCards } from "@/components/packages";
 import { CodeBox } from "@/components/code-box";
 import { ClosingCta, SitePage } from "@/components/marketing";
-import { loadPackages, usd } from "@/lib/packages";
+import { loadOffer, usd } from "@/lib/packages";
 
 export const metadata: Metadata = pageMeta("/packages", "Packages and prices", "Start free. Sprint, Prep and Mastery study plans are one payment, never a subscription. Add the AI tutor or use a voucher code.");
 
@@ -25,7 +25,7 @@ const rows: { label: string; free: boolean; plan: boolean }[] = [
 ];
 
 export default async function Packages() {
-  const packages = await loadPackages();
+  const { packages, siblingsPercent } = await loadOffer();
   const plans = packages.filter((p) => p.kind === "plan");
   const cheapest = plans.length ? Math.min(...plans.map((p) => p.price_cents)) : 0;
   const faqs = [
@@ -45,9 +45,16 @@ export default async function Packages() {
       q: "When can I pay?",
       a: `Now. Plans start from ${usd(cheapest)}. Sign in, open Packages and codes, pick the student and pay by card. Payment is handled by Stripe, so Examutor never sees your card details.`,
     },
+    // Only shown while the owner has the siblings discount switched on in Admin.
+    ...(siblingsPercent > 0
+      ? [{
+          q: "Is there a siblings discount?",
+          a: `Yes, and you do not need a code. Once one student on a parent account has bought a study plan or the AI tutor, every other student on the same account gets ${siblingsPercent}% off any study plan and any AI tutor package. The lower price shows when you pick that student under Packages and codes, and it is taken off by itself when you pay. A parent who studies on the same account counts too. It cannot be added to a voucher code: if you use a code, the bigger of the two discounts applies.`,
+        }]
+      : []),
     {
-      q: "Do brothers and sisters get a discount?",
-      a: "Yes. The second and every later child on the same parent account gets 30% off a plan and the AI tutor.",
+      q: "Which courses do the study plans cover?",
+      a: "All three: the Digital SAT, the GRE and the GMAT each have their own Sprint, Prep and Mastery plan. One package covers the plan for the course you are studying, and the lessons, practice sets and mock exams it schedules stay free.",
     },
     {
       q: "Who pays for students under 18?",
@@ -55,7 +62,7 @@ export default async function Packages() {
     },
     {
       q: "Can I get a refund?",
-      a: "Write to support@examutor.com and we will look at every request. Your legal rights as a customer are not affected.",
+      a: "Yes, ask. Write to support@examutor.com from the email on your account, say which package you bought, and we reply to every request. Packages are single payments that never renew, so there is nothing to cancel. Your legal rights as a customer are not affected; the details are in our terms of service at examutor.com/legal/terms.",
     },
   ];
 

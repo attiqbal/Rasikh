@@ -36,7 +36,7 @@ export function StreakChip({ n }: { n: number }) {
 const DAY = ["S", "M", "T", "W", "T", "F", "S"];
 
 // Streak, this week and the daily goal, plus one tap into today's "Daily 10".
-export function DailyCard({ studentId }: { studentId: string }) {
+export function DailyCard({ studentId, exam = "sat" }: { studentId: string; exam?: string }) {
   const p = useProgress(studentId);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -47,7 +47,7 @@ export function DailyCard({ studentId }: { studentId: string }) {
     setBusy(true);
     setError(null);
     try {
-      const set = await post<PracticeSet>(`/students/${studentId}/daily-set?tz=${encodeURIComponent(tz())}`);
+      const set = await post<PracticeSet>(`/students/${studentId}/daily-set?tz=${encodeURIComponent(tz())}${exam === "sat" ? "" : `&exam=${exam}`}`);
       window.location.href = `/app/practice/${set.id}`;
     } catch (e) {
       setError(e instanceof ApiError ? e.message : "Could not start today's set.");

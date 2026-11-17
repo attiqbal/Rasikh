@@ -8,7 +8,7 @@ from uuid import UUID
 from sqlalchemy.orm import Session
 
 from app.modules.assessment.service import skill_results
-from app.modules.curriculum import exams
+from app.modules.curriculum import exams, learning_path
 from app.modules.learn import mastery
 from app.modules.question_bank.service import skills_of
 
@@ -42,8 +42,9 @@ def skill_map(db: Session, student_id: UUID,
             "skill_id": info.skill_id, "name": info.name, "section": info.section,
             "domain": info.domain, "level": mastery.level(res), "answered": len(res),
             "recent_accuracy": mastery.accuracy(res)})
+    skip = learning_path.essay_skills(exam)
     return {"mastery_version": mastery.MASTERY_VERSION, "skills": skills,
-            "focus": _focus(skills)}
+            "focus": _focus([s for s in skills if s["skill_id"] not in skip])}
 
 
 def _focus(skills: list[dict[str, Any]]) -> str | None:

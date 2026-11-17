@@ -5,6 +5,7 @@ import { History, Layers, Play } from "lucide-react";
 import { ApiError, get } from "@/lib/api";
 import { byKind, qs, type DeckList } from "@/lib/decks";
 import { PageTitle } from "@/components/app-nav";
+import { useCourse } from "@/components/course";
 import { Card, ErrorNote } from "@/components/ui";
 import { Chips, DeckTile, StageBar, StageLegend } from "@/components/flashcards";
 
@@ -12,7 +13,10 @@ import { Chips, DeckTile, StageBar, StageLegend } from "@/components/flashcards"
 // exam you study, grouped by kind. Sits under Practice; no new tab.
 export default function Flashcards({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
-  const [exam, setExam] = useState<string | null>(null);
+  const course = useCourse();
+  // The decks of the course on show, unless another exam is picked with the chips below.
+  const [picked, setExam] = useState<string | null>(null);
+  const exam = picked ?? course.exam;
   const [data, setData] = useState<DeckList | null>(null);
   const [misses, setMisses] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);

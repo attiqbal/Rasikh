@@ -1,14 +1,14 @@
-# Privacy Policy (DRAFT, not legal advice, lawyer review required)
+# Privacy Policy
 
-Version: draft-0.1 · Effective date: 14 November 2026 · Controller / operator: Maiz AI Ltd (trading as Examutor), registered in England and Wales, company number 17579512, registered office 20 Wenlock Road, London, N1 7GU, England · Privacy contact: privacy@examutor.com
+Version: 1.0 · Effective date: 17 November 2026 · Controller / operator: Maiz AI Ltd (trading as Examutor), registered in England and Wales, company number 17579512, registered office 20 Wenlock Road, London, N1 7GU, England · Privacy contact: privacy@examutor.com
 
 ## 1. Summary (shown at sign-up)
-- We collect only what we need to run SAT practice: an email, a password, your answers and results, and basic settings.
+- We collect only what we need to run your test practice: an email, a password, your answers and results, and basic settings.
 - Students are 13 or older. A parent or guardian must confirm before a student under 18 saves anything.
 - We do not sell personal information, show ads, or use tracking or advertising cookies.
 - The AI tutor is off unless a guardian (or an adult student) turns it on.
 - Guardians can see, export and delete data at any time.
-- Scores are Examutor estimates, not official SAT scores.
+- Scores are Examutor estimates, not official test scores.
 
 ## 2. Who this covers
 Guardians, students, and visitors. Students are 13 to 17 (with guardian consent) or 18 and over. We do not knowingly collect data from anyone under 13. If you think a child under 13 has an account, contact us and we will delete it.
@@ -29,16 +29,16 @@ Guardians, students, and visitors. Students are 13 to 17 (with guardian consent)
 | Payment status and plan (via payment processor) | Billing, access to paid features | Contract; legal obligation | If paid |
 | Technical logs: IP address, device/browser type, request time, error codes | Security, abuse prevention, fixing bugs | Legitimate interests | Yes |
 
-We do **not** collect: date of birth beyond the age band, home address, phone number, school, government ID, precise location, biometrics, contacts, photos, microphone or camera data, official SAT scores, or advertising identifiers. If a future feature needs any of these we will ask separately first.
+We do **not** collect: date of birth beyond the age band, home address, phone number, school, government ID, precise location, biometrics, contacts, photos, microphone or camera data, official test scores, or advertising identifiers. If a future feature needs any of these we will ask separately first.
 
 ## 4. How we use data
 To provide and secure the service; mark answers, route modules and calculate estimates using fixed, versioned rules; show reports; send service emails (verification, receipts, security, important changes); provide support; prevent abuse; meet legal duties; and, only where allowed in section 7, improve questions and scoring. Decisions about answer keys, timing, routing, scores and access are made by deterministic code, not by AI, and not by profiling for advertising.
 
 ## 5. Sharing
-We share data only with service providers that process it for us under contract (list in [Subprocessors](subprocessors.md)), such as hosting, email, payments, error monitoring and (if enabled) the AI provider. We may also disclose data if required by law, to protect safety or rights, or in a business transfer (with notice, and the new owner must honour this policy). We do not sell or share personal information for advertising. We do not allow providers to use student data to train their own models; contracts must say so (**LAWYER**).
+We share data only with service providers that process it for us under contract (list in [Subprocessors](subprocessors.md)), such as hosting, email, payments and (if enabled) the AI provider. We may also disclose data if required by law, to protect safety or rights, or in a business transfer (with notice, and the new owner must honour this policy). We do not sell or share personal information for advertising. We do not allow providers to use student data to train their own models; contracts must say so.
 
 ## 6. The AI tutor
-Off by default. If turned on by a guardian (or adult student), the text of the student's question and the relevant approved question content are sent to our AI provider to produce a reply. We do not send the student's name, email or account identifiers. Tutor conversations are kept for [90] days, then deleted or de-identified, unless the user deletes them sooner. See [AI Tutor Terms](ai-tutor-terms.md). The tutor is never used to decide scores or answers.
+Off by default. If turned on by a guardian (or adult student), the text of the student's question and the relevant approved question content are sent to our AI provider to produce a reply. We do not send the student's name, email or account identifiers. Tutor conversations are kept for 90 days, then deleted or de-identified, unless the user deletes them sooner. See [AI Tutor Terms](ai-tutor-terms.md). The tutor is never used to decide scores or answers.
 
 ## 7. Improving the service with responses (optional)
 To make questions fairer and scoring more accurate, we analyse how all students answer: for example which questions are too easy or confusing. This uses de-identified or pseudonymous response data (no names or emails) and is done in aggregate. Basic item-quality checks use only what is needed to run the service. Anything beyond that, such as long-term research use, is a separate opt-in for the guardian (or adult student), can be switched off at any time, and stops future use (it cannot undo analysis already combined into aggregate statistics). Changes to scoring methods are versioned; old reports are not rewritten.
@@ -52,13 +52,13 @@ To make questions fairer and scoring more accurate, we analyse how all students 
 - Default settings are the most private ones.
 
 ## 9. Retention
-See the [Data Retention and Deletion Policy](data-retention-policy.md). Summary: active accounts, as long as needed; closed accounts, personal data deleted within [30] days (backups within [35] more); consent records [6] years; billing records as the law requires; de-identified statistics may be kept.
+See the [Data Retention and Deletion Policy](data-retention-policy.md). Summary: active accounts, as long as needed; closed accounts, personal data deleted within 30 days (backups within 35 more); consent records 6 years; billing records as the law requires; de-identified statistics may be kept.
 
 ## 10. Your rights
-Depending on where you live (for example the EU/UK, California and other US states), you may have the right to: know what we hold; get a copy in a portable format; correct it; delete it; restrict or object to processing; withdraw consent; and complain to a regulator. Guardians exercise these for students under 18. We respond within [30] days (or the shorter time the law requires). We verify requests (the guardian's email link) to avoid giving data to the wrong person. We will not discriminate against anyone for exercising rights. **LAWYER:** add jurisdiction-specific notices (California, other states, EU/UK representative if needed).
+Depending on where you live (for example the EU/UK, California and other US states), you may have the right to: know what we hold; get a copy in a portable format; correct it; delete it; restrict or object to processing; withdraw consent; and complain to a regulator. Guardians exercise these for students under 18. We respond within 30 days (or the shorter time the law requires). We verify requests (the guardian's email link) to avoid giving data to the wrong person. We will not discriminate against anyone for exercising rights.
 
 ## 11. International transfers
-Our servers are in London, United Kingdom. Some providers (email, payments, and the optional AI tutor) process data outside the UK, for example in the United States. Where providers are outside your region, we use contractual safeguards such as standard contractual clauses (**LAWYER**).
+Our servers are in London, United Kingdom. Some providers (email, payments, and the optional AI tutor) process data outside the UK, for example in the United States. Where providers are outside your region, we use contractual safeguards such as standard contractual clauses.
 
 ## 12. Security
 Encryption in transit and at rest; hashed passwords (Argon2id); least-privilege access; separate production credentials; audit logs for admin access; no personal data or answers in logs; regular backups with tested restore; a documented incident process. See [Security Commitments](security-commitments.md). No system is perfectly secure.
@@ -73,8 +73,8 @@ Only essential cookies and local storage (login, security, saved settings, offli
 Estimates, routing and recommendations are computed by fixed rules from your answers. They are not legal or similarly significant decisions. You may ask for an explanation of how a result was calculated.
 
 ## 16. Changes
-We will post changes here and, for material changes, email guardians [30] days ahead and ask for fresh consent where required.
+We will post changes here and, for material changes, email guardians 30 days ahead and ask for fresh consent where required.
 
 ## 17. Contact
-Examutor is a trading name of Maiz AI Ltd, a company registered in England and Wales (company number 17579512). Maiz AI Ltd is the controller of the personal data described here. **ICO:** [data protection fee registration number: Maiz AI Ltd must pay the fee to the UK Information Commissioner's Office unless an exemption applies; confirm and fill in once done. Not yet confirmed.]
+Examutor is a trading name of Maiz AI Ltd, a company registered in England and Wales (company number 17579512). Maiz AI Ltd is the controller of the personal data described here.
 privacy@examutor.com · Maiz AI Ltd (trading as Examutor), company number 17579512, 20 Wenlock Road, London, N1 7GU, England

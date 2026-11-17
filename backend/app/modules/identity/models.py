@@ -50,6 +50,11 @@ class User(Base):
     email_verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
     closed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # Retention (docs/legal/data-retention-policy.md): the last day the account was used, when
+    # the "your account will close" warning went out, and when a closed account was erased.
+    last_active_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    inactivity_warned_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    purged_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 Index("uq_identity_users_email_lower", func.lower(User.email), unique=True)
@@ -88,6 +93,11 @@ class StudentProfile(Base):
     invite_email: Mapped[str | None] = mapped_column(String(320))
     created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # Turning 18 (docs/legal/guardian-consent.md): when the notice went out, and whether the
+    # student asked to keep the guardian linked once they take over their own account.
+    turning_18_notified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    keep_guardian_linked: Mapped[bool] = mapped_column(Boolean, default=False,
+                                                       server_default="false")
 
 
 class Enrolment(Base):

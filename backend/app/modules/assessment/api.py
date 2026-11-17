@@ -85,10 +85,10 @@ def create_set(
             if u is None or not plan:
                 raise NotFound
             pset = practice.create_set(
-                who.user, student_id, Selection(), sum(n for _, n in plan),
-                mix=[(Selection(skill_id=s), n) for s, n in plan],
+                who.user, student_id, Selection(exam=u.exam), sum(n for _, n in plan),
+                mix=[(Selection(skill_id=s, exam=u.exam), n) for s, n in plan],
                 unit={"unit_id": u.unit_id, "unit_check": learning_path.UNIT_CHECK_VERSION,
-                      "path_version": learning_path.version()})
+                      "path_version": learning_path.version(u.exam)})
         else:
             pick = Selection(body.section, body.domain, body.skill_id, exam=body.exam)
             pset = practice.create_set(who.user, student_id, pick, body.count, timed=body.timed)
@@ -114,11 +114,16 @@ def create_set(
 
 @router.post("/students/{student_id}/daily-set")
 def daily_set(student_id: UUID, who: Me, practice: Practice,
-              tz: Annotated[str, Query(max_length=64)] = "UTC") -> dict[str, Any]:
-    """Today's Daily 10 for the student's local day. Asking again returns the same set."""
+              tz: Annotated[str, Query(max_length=64)] = "UTC",
+              exam: Annotated[str, Query(max_length=16)] = "sat") -> dict[str, Any]:
+    """Today's Daily 10 of one course for the student's local day. Asking again returns the same
+    set."""
     try:
         today = datetime.now(UTC).astimezone(ZoneInfo(tz)).date()
-        return practice.view(practice.daily_set(who.user, student_id, today, DAILY_COUNT))
+        exam = exams.get(exam).id
+        return practice.view(practice.daily_set(who.user, student_id, today, DAILY_COUNT, exam))
+    except exams.UnknownExam as exc:
+        raise HTTPException(404, "Not found") from exc
     except (ZoneInfoNotFoundError, ValueError) as exc:
         raise HTTPException(422, "Unknown time zone.") from exc
     except NotFound as exc:
@@ -164,10 +169,13 @@ def student_pace(
     student_id: UUID, who: Me,
     identity: Annotated[IdentityService, Depends(get_identity)],
     db: Annotated[Session, Depends(get_db)],
+    exam: Annotated[str, Query(max_length=16)] = "sat",
 ) -> dict[str, Any]:
-    """Seconds per question by skill (last 10 practice answers) and the test's pace."""
+    """Seconds per question by skill (last 10 practice answers) and the pace of one course's
+    test."""
     try:
         profile = identity.owned_profile(who.user, student_id)
-    except NotFound as exc:
+        exam = exams.get(exam).id
+    except (NotFound, exams.UnknownExam) as exc:
         raise HTTPException(404, "Not found") from exc
-    return pace.student_pace(db, profile.id)
+    return pace.student_pace(db, profile.id, exam)

@@ -2,7 +2,7 @@
 
 import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { ApiError, post } from "@/lib/api";
+import { linkError, post } from "@/lib/api";
 import { Button, ErrorNote, Shell } from "@/components/ui";
 
 function Inner() {
@@ -16,7 +16,7 @@ function Inner() {
       const r = await post<{ student: string }>("/students/consent/confirm", { token });
       setStudent(r.student);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Something went wrong.");
+      setError(linkError(err));
     }
   }
 
@@ -38,7 +38,7 @@ function Inner() {
       <p>
         By confirming, you agree, as parent or guardian, to Examutor collecting your student&apos;s
         practice answers and timings to run practice and mock exams and to show progress. We never
-        sell data and never ask for an official SAT score. AI tutoring, research use and marketing
+        sell data and never ask for an official test score. AI tutoring, research use and marketing
         are separate switches and stay off until you turn them on.
       </p>
       <ErrorNote message={error} />

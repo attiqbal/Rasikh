@@ -1,10 +1,12 @@
-# Legal documents (drafts for lawyer review)
+# Legal documents
 
-**Status: drafts written by Claude for Atif, 2026-10-30. Not legal advice. Not reviewed by a lawyer. Do not publish or ask real people to accept them until a qualified lawyer in your jurisdiction has reviewed them.** They exist so the product, the data model and the consent flow can be built against concrete text, and so a lawyer starts from a full draft instead of a blank page.
+**Status: version 1.0, approved by Examutor's lawyer (confirmed by Atif on 2026-11-17).** The eight public documents are published on the website under `/legal/` and the consent records store the same version label (`backend/app/modules/identity/service.py`). The first drafts were written by Claude for Atif on 2026-10-30. A material change to a published document needs a new version number in the document and in the code together, and people who accepted the old version are asked again where the change affects them. The three unpublished documents (content and score notice, security commitments, reviewer agreement) are still working drafts.
 
 **Operator (2026-11-13):** Examutor is a trading name of Maiz AI Ltd, a company registered in England and Wales, company number 17579512 (Certificate of Incorporation, Companies House, 13 Nov 2026). Filled into the Terms, Privacy Policy, Guardian Consent, Reviewer Agreement and footer notice. Registered office: 20 Wenlock Road, London, N1 7GU, England. Still needed from Atif: ICO data protection fee registration number, and governing-law wording confirmed by the lawyer.
 
-Placeholders in `[SQUARE BRACKETS]` must be filled in (company name, address, governing law, contact emails, provider names). Anything marked **LAWYER** is a point where legal judgement is needed.
+**Published (2026-11-15, version 1.0 from 2026-11-17):** documents 1 to 6, 8 and 9 are shown on the website under `/legal/` (Terms, Privacy, Guardian Consent, Student Notice, AI Tutor Terms, Data Retention, Subprocessors, Cookies). `web/scripts/build-legal.mjs` turns these files into `web/lib/legal.json`, and `npm test` fails if the two drift apart, so edit the text here and run `npm run legal` in `web/`. The reviewer's notes that used to be marked **LAWYER** inside the text are in [REVIEW-NOTES.md](REVIEW-NOTES.md). Atif reported on 2026-11-12 that his lawyer has checked the documents; the version label stays `draft-0.1` until he confirms the final wording.
+
+In the unpublished documents, placeholders in `[SQUARE BRACKETS]` must still be filled in and anything marked **LAWYER** is a point where legal judgement is needed.
 
 ## Set of documents
 

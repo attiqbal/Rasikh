@@ -5,10 +5,17 @@
 # live on a private Docker network with no published ports.
 name: examutor
 
+# Where the containers' logs go. The deploy scripts pick "journald" (the server journal, which
+# keeps 90 days: deploy/install-jobs.sh) when the journal is running, otherwise Docker's "local"
+# files, which rotate by size. Access logs hold IP addresses, so they must not pile up for ever.
+x-logging: &logging
+  driver: ${EXAMUTOR_LOG_DRIVER:-local}
+
 services:
   caddy:
     image: caddy:2.10-alpine
     restart: unless-stopped
+    logging: *logging
     ports:
       - "80:80"
       - "443:443"
@@ -33,6 +40,7 @@ services:
         NEXT_PUBLIC_DESMOS_API_KEY: ${NEXT_PUBLIC_DESMOS_API_KEY:-}
     image: examutor-web:latest
     restart: unless-stopped
+    logging: *logging
     depends_on:
       api: { condition: service_healthy }
 
@@ -42,6 +50,7 @@ services:
       dockerfile: deploy/api.Dockerfile
     image: examutor-api:latest
     restart: unless-stopped
+    logging: *logging
     env_file: .env
     environment:
       EXAMUTOR_DATABASE_URL: postgresql+psycopg://examutor:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in deploy/.env}@postgres:5432/examutor
@@ -62,6 +71,7 @@ services:
   postgres:
     image: postgres:16
     restart: unless-stopped
+    logging: *logging
     environment:
       POSTGRES_USER: examutor
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -76,6 +86,7 @@ services:
   redis:
     image: redis:7-alpine
     restart: unless-stopped
+    logging: *logging
     # Only rate-limit counters live here; nothing needs to survive a restart.
     command: ["redis-server", "--save", "", "--appendonly", "no"]
     healthcheck:

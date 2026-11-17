@@ -48,6 +48,31 @@ def test_unit_check_size_is_fixed_by_code() -> None:
         ("MATH-PSD-01", 5), ("MATH-PSD-02", 5)]
 
 
+@pytest.mark.parametrize("exam", ["gre", "gmat"])
+def test_other_courses_teach_every_skill_once_with_unit_checks(exam: str) -> None:
+    known = {s.skill_id for s in skills.catalogue(exam)}
+    units = learning_path.units(exam)
+    assert sorted(s for u in units for s in u.skills) == sorted(known)
+    assert all(u.exam == exam and not u.basics for u in units)
+    for u in units:
+        assert learning_path.unit(u.unit_id) == u  # found by id alone, from any course
+        plan = learning_path.unit_check_plan(u)
+        if not u.check:
+            assert plan == []
+            continue
+        assert [s for s, _ in plan] == list(u.skills)
+        assert all(n >= 2 for _, n in plan) and 10 <= sum(n for _, n in plan) <= 20
+    assert learning_path.version(exam).startswith(f"{exam}-learning-path-")
+
+
+def test_unit_ids_are_unique_across_courses_and_the_essay_unit_has_no_check() -> None:
+    ids = [u.unit_id for e in ("sat", "gre", "gmat") for u in learning_path.units(e)]
+    assert len(ids) == len(set(ids))
+    essay = learning_path.unit("GRE-W1")
+    assert essay is not None and not essay.check
+    assert learning_path.unit_check_plan(essay) == []
+
+
 @pytest.mark.usefixtures("bank")
 def test_a_unit_check_draws_only_from_the_unit_skills(
     client: TestClient, mail: FakeEmailSender, session: Session
@@ -120,6 +145,10 @@ def test_video_progress_is_owned_and_needs_consent(
 def test_pace_targets_come_from_the_test_design() -> None:
     from app.modules.assessment import pace
     assert pace.targets() == {"reading_writing": 71, "math": 95}
+    # Each course has its own pace; a course with no timed sections (CFA sessions) has none.
+    assert pace.targets("gre") == {"verbal_reasoning": 91, "quantitative_reasoning": 104}
+    assert pace.targets("gmat") == {
+        "quantitative_reasoning": 129, "verbal_reasoning": 117, "data_insights": 135}
     assert pace.median_seconds([]) is None
     assert pace.median_seconds([30_000, 50_000, 90_000]) == 50
 
@@ -147,5 +176,8 @@ def test_pace_by_skill_and_in_the_set_summary(
     assert out["targets"]["math"] == 95
     assert out["skills"]["MATH-ALG-01"]["timed"] == 3
     assert out["skills"]["MATH-ALG-01"]["median_seconds"] == 80
+    gre = client.get(f"/api/v1/students/{sid}/pace?exam=gre").json()
+    assert gre["targets"] == {"verbal_reasoning": 91, "quantitative_reasoning": 104}
+    assert client.get(f"/api/v1/students/{sid}/pace?exam=nope").status_code == 404
     consented_student(client, mail, "b@example.com")  # now signed in as another guardian
     assert client.get(f"/api/v1/students/{sid}/pace").status_code == 404

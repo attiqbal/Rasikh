@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Me } from "./api.ts";
-import { afterSignIn, homeFor, safeNext } from "./landing.ts";
+import { afterFreshSignIn, afterSignIn, homeFor, safeNext, wantedPackage } from "./landing.ts";
 
 const student = (id: string, is_self: boolean, consent = true) =>
   ({ id, is_self, consents: { guardian_consent: consent } }) as unknown as Me["students"][number];
@@ -33,4 +33,29 @@ test("an already signed-in visitor on the sign-in page goes back where they were
   assert.equal(afterSignIn("/app/practice", learner), "/app/practice");
   assert.equal(afterSignIn("https://evil.example", learner), "/app/s/s1");
   assert.equal(afterSignIn(null, learner), "/app/s/s1");
+});
+
+test("a package picked before sign-up opens the payment page once, after the first sign-in", () => {
+  const store = new Map<string, string>();
+  (globalThis as { window?: unknown }).window = {
+    localStorage: {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => void store.set(k, v),
+      removeItem: (k: string) => void store.delete(k),
+    },
+  };
+  try {
+    const learner = me("learner", [student("s1", true)]);
+    wantedPackage.set("prep");
+    assert.equal(afterFreshSignIn("/app/s/s1/plan", learner), "/app/s/s1/plan"); // the page they came from wins
+    assert.equal(afterFreshSignIn(null, learner), "/app/packages?package=prep");
+    assert.equal(afterFreshSignIn(null, learner), "/app/s/s1"); // used once
+    wantedPackage.set("../evil?x=1");
+    assert.equal(afterFreshSignIn(null, learner), "/app/s/s1");
+    wantedPackage.set("prep");
+    assert.equal(afterFreshSignIn(null, null), "/app"); // not signed in: nothing is used up
+    assert.equal(wantedPackage.take(), "prep");
+  } finally {
+    delete (globalThis as { window?: unknown }).window;
+  }
 });

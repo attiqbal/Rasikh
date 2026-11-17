@@ -37,7 +37,8 @@ class FakeStripe:
         self.created: list[dict[str, Any]] = []
         self.fail = False
 
-    def create_checkout_session(self, params: dict[str, Any], idempotency_key: str) -> dict[str, Any]:
+    def create_checkout_session(
+            self, params: dict[str, Any], idempotency_key: str) -> dict[str, Any]:
         if self.fail:
             raise StripeError("down")
         self.created.append(params)
@@ -150,7 +151,8 @@ def test_checkout_rejects_free_unknown_and_other_peoples_students(
     assert buy(client, sid, csrf, "free").status_code == 409
     assert buy(client, sid, csrf, "nope_pkg").status_code == 409
     assert buy(client, str(uuid.uuid4()), csrf).status_code == 404
-    assert client.post(f"/api/v1/students/{sid}/checkout", json={"package_id": "prep"}).status_code in (401, 403)
+    r = client.post(f"/api/v1/students/{sid}/checkout", json={"package_id": "prep"})
+    assert r.status_code in (401, 403)
 
 
 def test_stripe_outage_gives_a_plain_error_and_no_grant(
@@ -163,7 +165,8 @@ def test_stripe_outage_gives_a_plain_error_and_no_grant(
 
 # ----------------------------------------------------------------------------- webhook
 def make_order(client: TestClient, mail: FakeEmailSender, stripe: FakeStripe, package: str = "prep",
-               code: str = "", email: str = "parent@example.com") -> tuple[str, dict[str, str], str, str]:
+               code: str = "", email: str = "parent@example.com",
+               ) -> tuple[str, dict[str, str], str, str]:
     sid, csrf = consented_student(client, mail, email)
     r = buy(client, sid, csrf, package, code)
     assert r.status_code == 200, r.text
@@ -200,8 +203,10 @@ def test_wrong_amount_or_currency_or_unpaid_never_grants(
     assert send(client, completed(cs, order_id, 100)).json() == {"received": "mismatch"}
     assert session.scalars(select(Order)).one().status == "failed"
     sid2, csrf2, order2, cs2 = make_order(client, mail, stripe, email="other@example.com")
-    assert send(client, completed(cs2, order2, 9900, status="unpaid")).json() == {"received": "waiting"}
-    assert send(client, completed(cs2, order2, 9900, currency="eur")).json() == {"received": "mismatch"}
+    unpaid = completed(cs2, order2, 9900, status="unpaid")
+    assert send(client, unpaid).json() == {"received": "waiting"}
+    euros = completed(cs2, order2, 9900, currency="eur")
+    assert send(client, euros).json() == {"received": "mismatch"}
     assert not session.scalars(select(Grant).where(Grant.source == "payment")).all()
 
 
@@ -211,7 +216,8 @@ def test_events_for_other_products_on_the_same_stripe_account_are_ignored(
     ev = completed("cs_maiz_1", str(uuid.uuid4()), 5000)
     ev["data"]["object"]["metadata"] = {"order": "maiz"}
     assert send(client, ev).json() == {"received": "ignored"}
-    assert send(client, {"id": "evt_z", "type": "customer.created", "data": {"object": {}}}).json() == {"received": "ignored"}
+    other = {"id": "evt_z", "type": "customer.created", "data": {"object": {}}}
+    assert send(client, other).json() == {"received": "ignored"}
 
 
 def test_full_refund_takes_the_package_back_but_a_part_refund_does_not(
@@ -245,7 +251,8 @@ def test_part_price_code_is_applied_at_checkout_and_counted_only_when_paid(
     client: TestClient, mail: FakeEmailSender, stripe: FakeStripe, session: Session
 ) -> None:
     acsrf = admin_csrf(client, mail, session)
-    make_code(client, acsrf, code="TEN-OFF", kind="percent", value=10, package_ids=["prep"], max_uses=3)
+    make_code(client, acsrf, code="TEN-OFF", kind="percent", value=10, package_ids=["prep"],
+              max_uses=3)
     client.post("/api/v1/auth/logout", headers=acsrf)
     sid, csrf, order_id, cs = make_order(client, mail, stripe, code="ten-off")
     assert stripe.created[0]["line_items"][0]["price_data"]["unit_amount"] == 8910
@@ -274,11 +281,13 @@ def test_tax_and_local_currency_do_not_block_a_real_payment(
     pre-tax amount in the original currency."""
     assert stripe.created == []
     sid, csrf, order_id, cs = make_order(client, mail, stripe)
-    assert stripe.created[0]["line_items"][0]["price_data"]["product_data"]["tax_code"] == "txcd_20060158"
+    product = stripe.created[0]["line_items"][0]["price_data"]["product_data"]
+    assert product["tax_code"] == "txcd_20060158"
     ev = completed(cs, order_id, 11880, currency="gbp")  # total with VAT, in pounds
     obj = ev["data"]["object"]
     obj["amount_subtotal"] = 7900
-    obj["currency_conversion"] = {"amount_subtotal": 9900, "source_currency": "usd", "fx_rate": "0.8"}
+    obj["currency_conversion"] = {"amount_subtotal": 9900, "source_currency": "usd",
+                                  "fx_rate": "0.8"}
     assert send(client, ev).json() == {"received": "paid"}
     assert session.scalars(select(Order)).one().status == "paid"
 

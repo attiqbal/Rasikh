@@ -6,6 +6,15 @@ cd "$DEPLOY_DIR"
 
 say() { printf '\n==> %s\n' "$*"; }
 die() { printf '!! %s\n' "$*" >&2; exit 1; }
+# Container logs go to the server journal, which keeps 90 days (install-jobs.sh). On a host
+# without a running journal they stay in Docker's own files, capped in size instead.
+if [ -z "${EXAMUTOR_LOG_DRIVER:-}" ]; then
+  if command -v systemctl >/dev/null && systemctl is-active --quiet systemd-journald 2>/dev/null; then
+    export EXAMUTOR_LOG_DRIVER=journald
+  else
+    export EXAMUTOR_LOG_DRIVER=local
+  fi
+fi
 dc() { docker compose --project-directory "$DEPLOY_DIR" -f "$DEPLOY_DIR/compose.yml" "$@"; }
 
 need_root() { [ "$(id -u)" -eq 0 ] || die "Run this with sudo."; }

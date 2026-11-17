@@ -1,6 +1,6 @@
 "use client";
 
-import { use, useCallback, useEffect, useMemo, useState } from "react";
+import { use, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CheckCircle2, XCircle } from "lucide-react";
 import { ApiError, get, post, put, type PracticeItem, type PracticeSet, type TrapCard } from "@/lib/api";
 import { AnswerEntry, QuestionBody } from "@/components/question-view";
@@ -8,8 +8,9 @@ import { RichText } from "@/components/rich-text";
 import { Bar, Ring } from "@/components/progress";
 import { TutorPanel } from "@/components/tutor-panel";
 import { SafetyCard } from "@/components/traps";
-import { Button, Card, ErrorNote } from "@/components/ui";
-import { catalogue, learningPath, skillName } from "@/lib/catalogue";
+import { Button, Card, ErrorNote, useTabTitle } from "@/components/ui";
+import { learningPath, sectionPace, skillName } from "@/lib/catalogue";
+import { sectionName } from "@/lib/sections";
 import { useCurrentStudent } from "@/lib/current-student";
 
 type Summary = {
@@ -21,10 +22,8 @@ type Summary = {
 };
 
 /** Seconds per question the real test allows in a section (same rule as the server's pace-v1). */
-const testPace = (section: string) => {
-  const s = catalogue.sections.find((x) => x.id === section);
-  return s ? Math.round((s.minutes * 60) / s.questions) : 80;
-};
+const testPace = (set: PracticeSet, section: string) =>
+  sectionPace(typeof set.selection?.exam === "string" ? set.selection.exam : "sat", section) ?? 80;
 
 /** Explanation split into short steps the student reveals one at a time. */
 function steps(text: string): string[] {
@@ -35,6 +34,7 @@ function steps(text: string): string[] {
 export default function PracticeRun({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const [set, setSet] = useState<PracticeSet | null>(null);
+  useTabTitle(set ? setTitle(set) : "Practice");
   const [index, setIndex] = useState(0);
   const [draft, setDraft] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -75,6 +75,15 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
     };
   }, [id, missedAt]);
 
+  // On a phone the result lands below the fold: bring it into view once it is on the page.
+  const feedbackRef = useRef<HTMLDivElement>(null);
+  const [justChecked, setJustChecked] = useState<number | null>(null);
+  useEffect(() => {
+    if (justChecked === null) return;
+    feedbackRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    setJustChecked(null);
+  }, [justChecked]);
+
   const check = useCallback(async () => {
     if (!set || !item || item.answered || !draft || busy) return;
     setError(null);
@@ -93,6 +102,7 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
             : i,
         ),
       });
+      setJustChecked(item.position);
     } catch (e) {
       setError(e instanceof ApiError ? e.message : "Could not save that answer.");
     } finally {
@@ -155,7 +165,7 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
   // Before checking, the button stays in reach at the bottom; once the answer is shown it sits
   // in the page right under the explanation, so it never covers it.
   const actionBar = (
-  <div className={item.answered ? "py-1" : "sticky bottom-[4.75rem] z-10 -mx-4 bg-background/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6"}>
+  <div data-action-bar={item.answered ? undefined : ""} className={item.answered ? "py-1" : "sticky bottom-[4.75rem] z-10 -mx-4 bg-background/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6 md:bottom-0"}>
     {item.answered && frontier > index + 1 ? (
       <Button className="w-full" onClick={() => go(frontier)}>Back to question {frontier + 1}</Button>
     ) : item.answered ? (
@@ -182,7 +192,7 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
         </p>
         <Bar value={answeredCount} max={set.items.length} label="Questions answered" />
         {set.selection?.timed === true && !item.answered && (
-          <PaceClock key={item.position} since={shownAt} target={testPace(q.section)} />
+          <PaceClock key={item.position} since={shownAt} target={testPace(set, q.section)} />
         )}
         <QuestionNav items={set.items} index={index} frontier={frontier} onGo={go} />
       </div>
@@ -203,6 +213,7 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
       {!item.answered && draft && <ConfidencePicker value={confidence} onPick={setConfidence} />}
       <ErrorNote message={error} />
       {item.answered && (
+        <div ref={feedbackRef} className="scroll-mb-32 scroll-mt-24">
         <Card className="animate-rise flex flex-col gap-3">
           <p className="flex items-center gap-2 font-display text-2xl leading-[0.95]" role="status">
             {item.correct ? (
@@ -239,6 +250,7 @@ export default function PracticeRun({ params }: { params: Promise<{ id: string }
             </div>
           )}
         </Card>
+        </div>
       )}
       {item.answered && actionBar}
       <TutorPanel key={`${item.position}-${item.answered}`} setId={id} position={item.position} answered={item.answered} />
@@ -279,10 +291,9 @@ function setTitle(set: PracticeSet): string {
   }
   if (typeof sel.exercise_id === "string") return `Video practice · ${typeof sel.skill_id === "string" ? skillName(sel.skill_id) : ""}`;
   if (typeof sel.daily === "string") return "Daily set";
-  if (sel.timed === true) return `Timed · ${typeof sel.skill_id === "string" ? skillName(sel.skill_id) : sel.section === "math" ? "Math" : sel.section === "reading_writing" ? "Reading and Writing" : "Mixed"}`;
+  if (sel.timed === true) return `Timed · ${typeof sel.skill_id === "string" ? skillName(sel.skill_id) : typeof sel.section === "string" ? sectionName(sel.section) : "Mixed"}`;
   if (typeof sel.skill_id === "string") return skillName(sel.skill_id);
-  if (sel.section === "math") return "Math practice";
-  if (sel.section === "reading_writing") return "Reading and Writing practice";
+  if (typeof sel.section === "string") return `${sectionName(sel.section)} practice`;
   return "Mixed practice";
 }
 
@@ -373,9 +384,11 @@ function Done({ summary }: { summary: Summary; studentSet: PracticeSet }) {
             {summary.pace.median_seconds} s <span className="text-muted-foreground">a question</span>
           </p>
           <p className="text-sm text-muted-foreground">
-            {summary.pace.median_seconds <= summary.pace.target_seconds
-              ? `Within the test's pace of about ${summary.pace.target_seconds} s. Keep accuracy up at this speed.`
-              : `The test allows about ${summary.pace.target_seconds} s. Try a timed set on these skills to close the gap.`}
+            {summary.pace.median_seconds > summary.pace.target_seconds
+              ? `The test allows about ${summary.pace.target_seconds} s. Try a timed set on these skills to close the gap.`
+              : pct >= 70
+                ? `Within the test's pace of about ${summary.pace.target_seconds} s. Keep accuracy up at this speed.`
+                : `The test allows about ${summary.pace.target_seconds} s, so you have time in hand. Slow down, read each question to the end, and aim for accuracy first.`}
           </p>
         </Card>
       )}

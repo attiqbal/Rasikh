@@ -9,7 +9,9 @@ export class ApiError extends Error {
     public detail: unknown,
   ) {
     super(
-      typeof detail === "string"
+      Array.isArray(detail)
+        ? "Check the form and try again."
+        : typeof detail === "string"
         ? detail
         : typeof (detail as { message?: unknown } | undefined)?.message === "string"
           ? (detail as { message: string }).message
@@ -28,6 +30,16 @@ export const csrf = {
   set: (v: string) => window.localStorage.setItem(CSRF_KEY, v),
   clear: () => window.localStorage.removeItem(CSRF_KEY),
 };
+
+/**
+ * The message for a failed one-time email link (confirm email, reset password, consent, invite).
+ * A link cut short by an email app fails validation, which would otherwise read as a form error.
+ */
+export function linkError(err: unknown): string {
+  if (!(err instanceof ApiError)) return "We could not reach Examutor. Check your connection and open the link again.";
+  if (err.status === 422 && Array.isArray(err.detail)) return "This link is incomplete. Open it again from the email, or copy the whole address.";
+  return err.message;
+}
 
 export function newKey(prefix = "k"): string {
   return `${prefix}-${crypto.randomUUID()}`;
@@ -51,10 +63,7 @@ export async function api<T>(method: string, path: string, opts: Opts = {}): Pro
   const data = await res.json().catch(() => undefined);
   if (!res.ok) {
     const detail = data?.detail;
-    throw new ApiError(
-      res.status,
-      Array.isArray(detail) ? "Check the form and try again." : (detail ?? "Something went wrong."),
-    );
+    throw new ApiError(res.status, detail ?? "Something went wrong.");
   }
   return data as T;
 }
@@ -88,12 +97,16 @@ export type Student = {
   signs_in_here?: boolean;
   /** For the guardian only: the child's own sign-in. */
   sign_in?: ChildSignIn;
+  /** This account decides about the student's data: the guardian, or the student from 18. */
+  controlled_by_me?: boolean;
+  /** For a child's own sign-in: they asked to keep the guardian linked after turning 18. */
+  keep_guardian_linked?: boolean;
 };
 /** "after_consent": the invite goes out when the parent confirms consent. */
 export type ChildSignIn = { status: "none" | "after_consent" | "invited" | "active"; email: string | null };
 /** "learner" lands on their own study area; "parent" on the family dashboard. */
 export type AccountType = "parent" | "learner";
-export type Me = { id: string; email: string; role: string; account_type: AccountType; students: Student[] };
+export type Me = { id: string; email: string; role: string; account_type: AccountType; has_password?: boolean; students: Student[] };
 
 export type Question = {
   question_id: string;
@@ -372,12 +385,14 @@ export type PlanSummary = {
 };
 export type PlanTask = {
   key: string;
-  type: "video" | "reading" | "practice" | "spot_trap" | "flashcards" | "mock" | "mock_review" | "focus";
+  type: "video" | "reading" | "practice" | "spot_trap" | "flashcards" | "mock" | "mock_review" | "focus" | "unit_check" | "essay";
   title: string;
   minutes: number;
   done: boolean;
   ref?: string;
   skill_id?: string | null;
+  unit_id?: string;
+  section?: string;
   skills?: { skill_id: string; name: string; level: string }[];
 };
 export type PlanDay = {

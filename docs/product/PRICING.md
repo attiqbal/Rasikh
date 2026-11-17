@@ -107,6 +107,7 @@ Atif decided on 2026-11-05 that the Desmos calculator is a paid extra.
 
 - Each child needs their own plan, because a plan is one student's schedule.
 - **Second and later child: 30% off** plans and the AI add-on, applied at checkout for children on the same parent account. Cost to serve is per student, so the discount still leaves over 80%.
+- **How it is applied (built 2026-11-17, rule `siblings-discount-v1`, `backend/app/modules/billing/siblings.py`):** the "siblings discount" is taken off by the server at payment, with no code. The first student of the family is the one with the family's earliest paid order for a study plan or the AI tutor, and always pays the list price. Every other student on the same parent account gets the percent off any study plan and any AI tutor package. It never stacks with a voucher: the bigger discount applies and a losing code is not used up. A refunded first order no longer counts. The owner sets the percent (30 by default, 0 switches it off) in Admin under Packages. Each order records which discount it used and the rule version.
 - A parent studying for themselves (the "for self" profile from the family accounts work) counts as a family member for the discount.
 - No "family unlimited" bundle at launch: it is hard to price before we know how many families have 2 or more children taking the SAT in the same year.
 

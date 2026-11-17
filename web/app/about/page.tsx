@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/site";
+import { DISCLAIMER, pageMeta } from "@/lib/site";
 import { ClosingCta, PageHero, SecondaryButton, SectionTitle, SitePage } from "@/components/marketing";
 
 export const metadata: Metadata = pageMeta("/about", "About", "Examutor is made for the student who knew it, got it wrong anyway, and wants to know why.");
@@ -85,12 +85,12 @@ export default function About() {
         <div className="mx-auto max-w-3xl text-center">
           <SectionTitle id="now-title" eyebrow="Where we are">Early, on purpose</SectionTitle>
           <p className="mt-8 leading-relaxed text-foreground">
-            Examutor is in private testing. The Digital SAT is first, and more exams come once it is right. Prices and our
-            legal terms will be published before we open to everyone.
+            Examutor is open, and everything you need to study is free. The Digital SAT came first; the GRE and the GMAT
+            followed, and more exams come once each one is right. Our <a href="/packages" className="font-medium text-primary underline underline-offset-4">prices</a> and{" "}
+            <a href="/legal" className="font-medium text-primary underline underline-offset-4">legal terms</a> are public.
           </p>
           <p className="mt-6 text-sm text-muted-foreground">
-            Examutor is not affiliated with or endorsed by the College Board. SAT is a trademark registered by the College
-            Board. Mock results are Examutor estimates, not official scores.
+            {DISCLAIMER}
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <SecondaryButton href="/how-it-works">How it works</SecondaryButton>

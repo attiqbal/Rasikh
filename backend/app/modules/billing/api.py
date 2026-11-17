@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 from app.api.deps import Principal, check_origin, current_principal, get_db, get_identity
 from app.core import idempotency
 from app.modules.billing import service as bs
+from app.modules.billing import siblings
 from app.modules.billing.service import BillingService
 from app.modules.identity import service as identity_service
 from app.modules.identity.service import IdentityService
@@ -76,6 +77,10 @@ class VoucherIn(BaseModel):
     active: bool = True
 
 
+class SiblingsIn(BaseModel):
+    percent: Annotated[int, Field(ge=0, le=siblings.MAX_PERCENT)]
+
+
 class GiveIn(BaseModel):
     package_id: Slug
 
@@ -85,7 +90,7 @@ class GiveIn(BaseModel):
 def list_packages(billing: Billing) -> dict[str, Any]:
     """The Packages page. Public: no sign-in needed to see what is offered."""
     return {"packages": [bs.package_dict(p) for p in billing.packages()], "currency": "USD",
-            "payments": "off"}
+            "payments": "off", "siblings_discount_percent": siblings.percent(billing.db)}
 
 
 @router.post("/packages/check-code")
@@ -143,6 +148,24 @@ def admin_save_packages(body: PackagesIn, who: Me, billing: Billing) -> dict[str
     except Exception as exc:
         raise _errors(exc) from exc
     return {"packages": [bs.package_dict(p) for p in saved], "features": bs.FEATURES}
+
+
+@router.get("/admin/siblings-discount")
+def admin_siblings(who: Me, billing: Billing) -> dict[str, Any]:
+    try:
+        return billing.siblings_discount(who.user)
+    except Exception as exc:
+        raise _errors(exc) from exc
+
+
+@router.put("/admin/siblings-discount")
+def admin_set_siblings(body: SiblingsIn, who: Me, billing: Billing) -> dict[str, Any]:
+    """The percent off for the second and later student of a family; 0 switches it off. Saving
+    the same percent twice gives the same result (invariant 6)."""
+    try:
+        return billing.set_siblings_discount(who.user, body.percent)
+    except Exception as exc:
+        raise _errors(exc) from exc
 
 
 @router.get("/admin/vouchers")

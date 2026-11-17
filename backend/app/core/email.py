@@ -1,8 +1,8 @@
 """Email sending behind a small interface so the provider can change by configuration.
 
 `ConsoleEmailSender` (development) logs only the recipient and subject, never the body, because
-bodies carry one-time links (invariant 8). `PostmarkEmailSender` and `ResendEmailSender` call
-those providers' HTTP APIs.
+bodies carry one-time links (invariant 8); outside development it logs neither.
+`PostmarkEmailSender` and `ResendEmailSender` call those providers' HTTP APIs.
 """
 
 import logging
@@ -34,9 +34,19 @@ class EmailDeliveryError(RuntimeError):
     pass
 
 
+@dataclass
 class ConsoleEmailSender:
+    """No provider: the email is only noted in the log. The address and subject (which can hold
+    a nickname) are shown in development only; on a server the log says just that an email was
+    not sent, so no personal data reaches the logs (invariant 8)."""
+
+    show_details: bool = True
+
     def send(self, message: EmailMessage) -> None:
-        log.info("email to=%s subject=%s (body not logged)", message.to, message.subject)
+        if self.show_details:
+            log.info("email to=%s subject=%s (body not logged)", message.to, message.subject)
+        else:
+            log.info("email not sent: no email provider is set (stream=%s)", message.stream)
 
 
 @dataclass
@@ -121,5 +131,5 @@ def build_email_sender(settings: Settings | None = None) -> EmailSender:
             raise RuntimeError("EXAMUTOR_RESEND_API_KEY is required for resend")
         return ResendEmailSender(s.resend_api_key, s.email_from)
     if s.email_provider == "console":
-        return ConsoleEmailSender()
+        return ConsoleEmailSender(show_details=s.env == "development")
     raise RuntimeError(f"unknown email provider {s.email_provider!r}")

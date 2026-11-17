@@ -1,0 +1,108 @@
+{
+ "path_version": "gre-learning-path-v1",
+ "note": "The GRE in teaching order: per section, units from foundations to the question types built on them, each followed by a unit check (a mixed practice set over the unit's skills). Every skill appears in exactly one unit. The essay unit has a lesson and prompts but no unit check, because it has no question sets. Checked by backend/tests/test_learning_path.py.",
+ "subjects": [
+  {
+   "id": "verbal_reasoning",
+   "name": "Verbal Reasoning",
+   "goal": "Build the vocabulary first, then fill blanks with it, then read passages and arguments.",
+   "units": [
+    {
+     "id": "GRE-V1",
+     "title": "Words and blanks",
+     "summary": "Learn words the way the test uses them, then text completion with one to three blanks and sentence equivalence.",
+     "basics": [],
+     "skills": [
+      "GRE-VR-07",
+      "GRE-VR-01",
+      "GRE-VR-02",
+      "GRE-VR-03"
+     ]
+    },
+    {
+     "id": "GRE-V2",
+     "title": "Reading passages",
+     "summary": "Find the main idea and the detail, infer what the author means, then judge short arguments.",
+     "basics": [],
+     "skills": [
+      "GRE-VR-04",
+      "GRE-VR-05",
+      "GRE-VR-06"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quantitative_reasoning",
+   "name": "Quantitative Reasoning",
+   "goal": "Number sense first, then algebra, then geometry and data, and last the comparison format that uses all of them.",
+   "units": [
+    {
+     "id": "GRE-Q1",
+     "title": "Number foundations",
+     "summary": "Fractions, decimals and estimation, number properties, then ratio, percent and rates.",
+     "basics": [],
+     "skills": [
+      "GRE-QR-07",
+      "GRE-QR-01",
+      "GRE-QR-02"
+     ]
+    },
+    {
+     "id": "GRE-Q2",
+     "title": "Algebra",
+     "summary": "Equations and inequalities, exponents and functions, word problems, then graphs in the coordinate plane.",
+     "basics": [],
+     "skills": [
+      "GRE-QR-03",
+      "GRE-QR-04",
+      "GRE-QR-08",
+      "GRE-QR-11"
+     ]
+    },
+    {
+     "id": "GRE-Q3",
+     "title": "Geometry and data",
+     "summary": "Shapes and solids, statistics, counting and probability, then sets of questions on one chart or table.",
+     "basics": [],
+     "skills": [
+      "GRE-QR-05",
+      "GRE-QR-06",
+      "GRE-QR-10"
+     ]
+    },
+    {
+     "id": "GRE-Q4",
+     "title": "Quantitative comparison",
+     "summary": "The GRE's own format: decide which quantity is greater without working out more than you need.",
+     "basics": [],
+     "skills": [
+      "GRE-QR-09"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "analytical_writing",
+   "name": "Analytical Writing",
+   "goal": "One 30-minute essay: take a position on an issue and defend it.",
+   "units": [
+    {
+     "id": "GRE-W1",
+     "title": "The Issue essay",
+     "summary": "How the essay is scored, a plan you can reuse, and prompts to write against the clock.",
+     "basics": [],
+     "skills": [
+      "GRE-AW-01"
+     ],
+     "check": false
+    }
+   ]
+  }
+ ],
+ "exam_guide": {
+  "title": "The GRE",
+  "summary": "",
+  "units": []
+ }
+}

@@ -43,6 +43,17 @@ export function SendSignedInHome() {
   return null;
 }
 
+/** The last slot of the phone tab bar: Start free, or the study area for someone signed in. */
+export function TabBarAccount() {
+  const me = useSignedIn();
+  return (
+    <a href={me ? homeFor(me) : "/sign-up"} className="flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl bg-primary text-[11px] font-semibold text-primary-foreground">
+      <ArrowRight aria-hidden className="size-5" />
+      {me ? "My area" : "Start free"}
+    </a>
+  );
+}
+
 /** Header buttons: Sign in and Start free (the sign-up page), or one "My study area" link when signed in. */
 export function HeaderAccount() {
   const me = useSignedIn();

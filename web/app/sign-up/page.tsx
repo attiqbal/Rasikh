@@ -1,13 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { wantedPackage } from "@/lib/landing";
 import { GraduationCap, Users, type LucideIcon } from "lucide-react";
 import { ApiError, post, type AccountType } from "@/lib/api";
-import { Button, ErrorNote, Field, Shell } from "@/components/ui";
+import { Button, CourseSelect, ErrorNote, Field, PasswordField, Shell } from "@/components/ui";
+import { liveExams } from "@/lib/catalogue";
 import { GoogleButton } from "@/components/google-button";
 
 // Two ways in (docs/architecture/ACCOUNTS.md): study for yourself, or sign up as a parent and
-// add your children. `?as=learner` or `?as=parent` skips the first step.
+// add your children. `?as=learner` or `?as=parent` skips the first step, and `?course=gre` (from
+// a course page) starts a learner on that course instead of the Digital SAT.
 
 const PATHS: { type: AccountType; icon: LucideIcon; title: string; body: string }[] = [
   {
@@ -27,10 +30,17 @@ const PATHS: { type: AccountType; icon: LucideIcon; title: string; body: string 
 export default function SignUp() {
   const [as, setAs] = useState<AccountType | null>(null);
   const [under18, setUnder18] = useState(false);
+  const [course, setCourse] = useState("sat");
   useEffect(() => {
-    const q = new URLSearchParams(window.location.search).get("as");
+    const query = new URLSearchParams(window.location.search);
+    const q = query.get("as");
     if (q === "learner" || q === "parent") setAs(q);
-    if (new URLSearchParams(window.location.search).get("ask") === "parent") setUnder18(true);
+    if (query.get("ask") === "parent") setUnder18(true);
+    const c = query.get("course");
+    if (c && liveExams.some((e) => e.id === c)) setCourse(c);
+    // Came from a package on the Packages page: remember it, so the first sign-in opens the
+    // payment page with it chosen.
+    wantedPackage.set(query.get("package"));
   }, []);
 
   if (under18) return <AskAParent onBack={() => setUnder18(false)} />;
@@ -58,7 +68,7 @@ export default function SignUp() {
         </ul>
         <p className="text-sm text-muted-foreground">
           Under 18?{" "}
-          <button onClick={() => setUnder18(true)} className="font-semibold text-primary underline">
+          <button onClick={() => setUnder18(true)} className="inline-flex min-h-11 items-center font-semibold text-primary underline">
             Ask a parent to sign you up
           </button>
         </p>
@@ -66,10 +76,10 @@ export default function SignUp() {
       </Shell>
     );
   }
-  return <SignUpForm as={as} onBack={() => setAs(null)} />;
+  return <SignUpForm as={as} course={course} onCourse={setCourse} onBack={() => setAs(null)} />;
 }
 
-function SignUpForm({ as, onBack }: { as: AccountType; onBack: () => void }) {
+function SignUpForm({ as, course, onCourse, onBack }: { as: AccountType; course: string; onCourse: (exam: string) => void; onBack: () => void }) {
   const learner = as === "learner";
   const [nickname, setNickname] = useState("");
   const [email, setEmail] = useState("");
@@ -91,7 +101,7 @@ function SignUpForm({ as, onBack }: { as: AccountType; onBack: () => void }) {
         accepted_terms: terms,
         is_adult: adult,
         account_type: as,
-        ...(learner ? { nickname, exam: "sat" } : {}),
+        ...(learner ? { nickname, exam: course } : {}),
       });
       setDone(true);
     } catch (err) {
@@ -118,7 +128,7 @@ function SignUpForm({ as, onBack }: { as: AccountType; onBack: () => void }) {
     <Shell title={learner ? "Create your account" : "Create a parent account"}>
       <p className="text-muted-foreground">
         {learner
-          ? "Your own account to learn, practise and take mocks. You start with the Digital SAT course."
+          ? "Your own account to learn, practise and take mocks. It is free to start."
           : "You hold the account and add each child. We email you to confirm consent for every child aged 13 to 17."}{" "}
         <button onClick={onBack} className="font-semibold text-primary underline">
           Change
@@ -136,10 +146,10 @@ function SignUpForm({ as, onBack }: { as: AccountType; onBack: () => void }) {
             onChange={(e) => setNickname(e.target.value)}
           />
         )}
+        {learner && <CourseSelect value={course} onChange={onCourse} />}
         <Field label="Your email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
-        <Field
+        <PasswordField
           label="Password"
-          type="password"
           autoComplete="new-password"
           required
           minLength={15}
@@ -153,9 +163,15 @@ function SignUpForm({ as, onBack }: { as: AccountType; onBack: () => void }) {
         </label>
         <label className="flex items-start gap-3 text-sm">
           <input type="checkbox" className="mt-1 size-5" checked={terms} onChange={(e) => setTerms(e.target.checked)} />
-          <span>I accept the terms of service and have read the privacy policy.</span>
+          <span>
+            I accept the{" "}
+            <a href="/legal/terms" target="_blank" rel="noopener" className="font-semibold text-primary underline">terms of service</a>{" "}
+            and have read the{" "}
+            <a href="/legal/privacy" target="_blank" rel="noopener" className="font-semibold text-primary underline">privacy policy</a>.
+          </span>
         </label>
         <ErrorNote message={error} />
+        {(!terms || !adult) && <p className="text-sm text-muted-foreground">Tick both boxes to continue.</p>}
         <Button disabled={busy || !terms || !adult}>{busy ? "Creating…" : "Create account"}</Button>
       </form>
       <GoogleButton
@@ -166,7 +182,7 @@ function SignUpForm({ as, onBack }: { as: AccountType; onBack: () => void }) {
           account_type: as,
           accepted_terms: terms,
           is_adult: adult,
-          ...(learner ? { nickname, exam: "sat" } : {}),
+          ...(learner ? { nickname, exam: course } : {}),
         }}
       />
       <SignInLink />
@@ -209,7 +225,7 @@ function SignInLink() {
   return (
     <p className="text-sm">
       Already have an account?{" "}
-      <a href="/sign-in" className="font-semibold text-primary underline">
+      <a href="/sign-in" className="inline-flex min-h-11 items-center font-semibold text-primary underline">
         Sign in
       </a>
     </p>

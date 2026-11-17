@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CalendarClock, CreditCard, Gift, PartyPopper } from "lucide-react";
+import { CalendarClock, CreditCard, Gift, PartyPopper, Users } from "lucide-react";
 import { ApiError, get, post } from "@/lib/api";
 import { useMe } from "@/lib/session";
 import { PageTitle } from "@/components/app-nav";
@@ -13,7 +13,8 @@ import { accessLength, usd, type SitePackage } from "@/lib/packages";
 // shows the answer in plain words.
 
 type Grant = { id: string; package_id: string; name: string; source: string; starts_at: string; ends_at: string | null };
-type Mine = { current: Grant[]; past: Grant[]; features: string[] };
+type Offer = { percent: number; applies: boolean; prices: Record<string, { discount_cents: number; to_pay_cents: number }> };
+type Mine = { current: Grant[]; past: Grant[]; features: string[]; siblings_discount?: Offer };
 
 const day = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
 
@@ -55,7 +56,7 @@ export default function MyPackages() {
           <PartyPopper aria-hidden className="size-5" /> Thank you. Your payment went through. The package shows below in a few seconds, and Stripe emails your receipt.
         </p>
       )}
-      <PayBox students={students} packages={packages} onDone={load} />
+      <PayBox students={students} packages={packages} offers={Object.fromEntries(Object.entries(mine).map(([id, m]) => [id, m.siblings_discount]))} onDone={load} />
       <RedeemBox students={students} packages={packages} onDone={load} />
 
       {students.length === 0 && (
@@ -196,7 +197,7 @@ function RedeemBox({ students, packages, onDone }: { students: { id: string; nic
 type Checkout = { url?: string; free?: boolean; grant?: { name: string; ends_at: string | null } };
 
 /** Pay by card. The server sets the price and the code's discount; Stripe takes the payment. */
-function PayBox({ students, packages, onDone }: { students: { id: string; nickname: string }[]; packages: SitePackage[]; onDone: () => Promise<void> }) {
+function PayBox({ students, packages, offers, onDone }: { students: { id: string; nickname: string }[]; packages: SitePackage[]; offers: Record<string, Offer | undefined>; onDone: () => Promise<void> }) {
   const sold = packages.filter((p) => p.kind !== "free");
   const params = typeof window === "undefined" ? null : new URLSearchParams(window.location.search);
   const [enabled, setEnabled] = useState(false);
@@ -210,6 +211,11 @@ function PayBox({ students, packages, onDone }: { students: { id: string; nickna
     void get<{ enabled: boolean }>("/payments/status").then((r) => setEnabled(r.enabled)).catch(() => setEnabled(false));
   }, []);
   const chosen = sold.find((p) => p.id === pkg) ?? sold.find((p) => p.highlight) ?? sold[0];
+  // The siblings discount for the chosen student, as the server worked it out. The server sets
+  // the amount again at payment, so this is only what the page shows.
+  const offer = offers[sid]?.applies ? offers[sid] : undefined;
+  const family = (id: string) => offer?.prices[id];
+  const toPay = chosen ? (family(chosen.id)?.to_pay_cents ?? chosen.price_cents) : 0;
 
   async function pay(e: React.FormEvent) {
     e.preventDefault();
@@ -251,7 +257,7 @@ function PayBox({ students, packages, onDone }: { students: { id: string; nickna
           <select value={chosen.id} onChange={(e) => setPkg(e.target.value)} className="min-h-12 w-full min-w-0 rounded-full border-2 border-border bg-background px-4 text-heading">
             {sold.map((p) => (
               <option key={p.id} value={p.id}>
-                {p.name} ({usd(p.price_cents)}, {accessLength(p.access_days)})
+                {p.name} ({usd(family(p.id)?.to_pay_cents ?? p.price_cents)}, {accessLength(p.access_days)})
               </option>
             ))}
           </select>
@@ -276,6 +282,18 @@ function PayBox({ students, packages, onDone }: { students: { id: string; nickna
           />
         </label>
       </div>
+      {offer && (
+        <p role="status" className="flex items-start gap-2 rounded-[var(--radius-md)] bg-background px-4 py-3 text-sm text-heading">
+          <Users aria-hidden className="mt-0.5 size-4 shrink-0 text-primary" />
+          <span>
+            Siblings discount: {students.find((s) => s.id === sid)?.nickname ?? "This student"} gets {offer.percent}% off study plans and the AI tutor.
+            {family(chosen.id)
+              ? ` ${chosen.name} is ${usd(toPay)} instead of ${usd(chosen.price_cents)}.`
+              : ` It does not apply to ${chosen.name}.`}
+            {" "}It is taken off by itself. If you add a code, the bigger of the two is used.
+          </span>
+        </p>
+      )}
       <ErrorNote message={error} />
       {done && (
         <p role="status" className="flex items-center gap-2 rounded-[var(--radius-md)] bg-primary px-4 py-3 font-medium text-primary-foreground">
@@ -283,7 +301,7 @@ function PayBox({ students, packages, onDone }: { students: { id: string; nickna
         </p>
       )}
       <Button type="submit" disabled={busy} className="sm:w-fit">
-        {busy ? "Opening Stripe…" : code ? `Pay with code, ${chosen.name}` : `Pay ${usd(chosen.price_cents)}`}
+        {busy ? "Opening Stripe…" : code ? `Pay with code, ${chosen.name}` : `Pay ${usd(toPay)}`}
       </Button>
     </form>
   );

@@ -292,6 +292,7 @@ def me(who: Me, identity: Identity) -> dict[str, Any]:
     return {
         "id": str(who.user.id), "email": who.user.email, "role": who.user.role,
         "account_type": who.user.account_type,
+        "has_password": who.user.password_hash is not None,
         "students": [_student_for(identity, who.user, p)
                      for p in identity.list_students(who.user)],
     }
@@ -310,6 +311,11 @@ def _student_for(identity: IdentityService, who: User, p: Any) -> dict[str, Any]
     out = _student(identity, p)
     out["managed_by_me"] = p.guardian_user_id == who.id
     out["signs_in_here"] = p.login_user_id == who.id
+    # Who decides about this student's data: the guardian, or the student from the age of 18.
+    out["controlled_by_me"] = out["managed_by_me"] or (
+        out["signs_in_here"] and p.age_band == "18+")
+    if out["signs_in_here"] and not out["managed_by_me"]:
+        out["keep_guardian_linked"] = p.keep_guardian_linked
     if out["managed_by_me"] and not out["is_self"]:
         out["sign_in"] = identity.login_state(p)
     return out
@@ -365,6 +371,14 @@ def _guardian(identity: IdentityService, who: Principal, student_id: UUID) -> No
         raise HTTPException(404, "Not found") from exc
 
 
+def _controls(identity: IdentityService, who: Principal, student_id: UUID) -> None:
+    """Consents, export and delete: the guardian's, or the student's own from the age of 18."""
+    try:
+        identity.controlled_profile(who.user, student_id)
+    except NotFound as exc:
+        raise HTTPException(404, "Not found") from exc
+
+
 @router.put("/students/{student_id}/sign-in")
 def invite_child(student_id: UUID, body: ChildLoginIn, request: Request, who: Me,
                  identity: Identity, limiter: Limiter) -> dict[str, Any]:
@@ -392,7 +406,7 @@ def remove_child_sign_in(student_id: UUID, who: Me, identity: Identity) -> dict[
 @router.put("/students/{student_id}/consents/{kind}")
 def set_consent(student_id: UUID, kind: str, body: ConsentIn, who: Me,
                 identity: Identity) -> dict[str, Any]:
-    _guardian(identity, who, student_id)
+    _controls(identity, who, student_id)
     try:
         identity.set_optional_consent(who.user, student_id, kind, body.granted)
     except InvalidInput as exc:
@@ -438,14 +452,8 @@ def report_outcome(student_id: UUID, exam: str, body: OutcomeIn, who: Me,
     return {"exam": exam, "outcome": row.outcome}
 
 
-@router.get("/students/{student_id}/export")
-def export_student(student_id: UUID, who: Me, identity: Identity) -> dict[str, Any]:
-    _guardian(identity, who, student_id)
-    return identity.export_student(who.user, student_id)
-
-
 @router.delete("/students/{student_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_student(student_id: UUID, who: Me, identity: Identity) -> None:
-    _guardian(identity, who, student_id)
+    _controls(identity, who, student_id)
     tutor.erase_student(identity.db, student_id)  # no foreign key there, so no cascade
     identity.delete_student(who.user, student_id)

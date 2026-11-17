@@ -21,12 +21,12 @@ from app.db import Base, created_at_col, uuid_pk
 
 
 class Enrollment(Base):
-    """One plan on one student's calendar. At most one is active per student at a time."""
+    """One plan on one student's calendar. At most one is active per student and course."""
 
     __tablename__ = "study_planner_enrollments"
     __table_args__ = (
         CheckConstraint("status in ('active','completed','cancelled')", name="status"),
-        Index("uq_study_planner_one_active", "student_profile_id", unique=True,
+        Index("uq_study_planner_one_active", "student_profile_id", "exam", unique=True,
               postgresql_where=text("status = 'active'")),
     )
 
@@ -34,6 +34,7 @@ class Enrollment(Base):
     student_profile_id: Mapped[uuid.UUID] = mapped_column(
         Uuid, ForeignKey("identity_student_profiles.id", ondelete="CASCADE"), index=True
     )
+    exam: Mapped[str] = mapped_column(String(16), default="sat", server_default="sat")
     plan_id: Mapped[str] = mapped_column(String(40))
     plan_version: Mapped[int] = mapped_column(Integer)
     schedule_version: Mapped[str] = mapped_column(String(40))

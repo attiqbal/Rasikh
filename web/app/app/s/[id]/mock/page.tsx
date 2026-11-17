@@ -3,11 +3,12 @@
 import { use, useState } from "react";
 import { Calculator, Clock, Coffee, DoorOpen, Laptop, ListChecks } from "lucide-react";
 import { ApiError, newKey, post, type ExamState } from "@/lib/api";
-import { catalogue } from "@/lib/catalogue";
+import { catalogue, outlineOf } from "@/lib/catalogue";
+import { sectionName } from "@/lib/sections";
+import { useCourse } from "@/components/course";
 import { PageTitle } from "@/components/app-nav";
 import { LiveExam } from "@/components/live-exam";
 import { GmatStart } from "@/components/exam/gmat-start";
-import { useCurrentStudent } from "@/lib/current-student";
 import { Button, Card, ErrorNote } from "@/components/ui";
 import { useLearnData } from "@/components/learn-tracker";
 import { ContinueCard, UnitCard, VideoShelf } from "@/components/path-cards";
@@ -16,44 +17,50 @@ import { watchHref } from "@/lib/learning-path";
 // The Mock hub: the full mock first (mock or practice mode), then the exam guide that gets a
 // student familiar with the digital SAT (how the test is built, the on-screen tools, pacing,
 // test-day skills). The guide's own videos keep the side tracker; this page is the list itself.
-export default function MockHub({ params, searchParams }: {
-  params: Promise<{ id: string }>; searchParams: Promise<{ exam?: string }>;
-}) {
+export default function MockHub({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
-  const { exam: examParam } = use(searchParams);
-  const student = useCurrentStudent();
-  // GMAT runs on its own engine (one question at a time); SAT keeps the page below.
-  const gmat = examParam === "gmat" || student?.exams?.[0] === "gmat";
+  const course = useCourse();
+  // GMAT runs on its own engine (one question at a time); the SAT and the GRE share the page below.
+  const gmat = course.exam === "gmat";
   const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-  const sections = catalogue.sections;
-  const total = sections.reduce((n, s) => n + s.minutes, 0) + 10;
-  const otherExam = examParam === "gre" || student?.exams?.[0] === "gre" ? "gre" : gmat ? "gmat" : "sat";
-  const { lessons, view } = useLearnData(id, otherExam);
+  const [busy, setBusy] = useState<"mock" | "practice" | null>(null);
+  const otherExam = course.exam;
+  // What the mock is made of: the SAT's two sections of two modules with a break between, or
+  // another course's sections from its own blueprint.
+  const outline = outlineOf(course.exam);
+  const parts: { id: string; name: string; detail: string }[] = outline
+    ? outline.sections.filter((s) => s.questions).map((s) => ({ id: s.id, name: sectionName(s.id), detail: `2 parts · ${s.questions} questions · ${s.minutes} min` }))
+    : catalogue.sections.map((s) => ({ id: s.id, name: s.name, detail: `${s.modules} modules · ${s.questions} questions · ${s.minutes} min` }));
+  // The mock holds the question sections; an essay task (GRE Analytical Writing) is practised from its lesson.
+  const essay = outline?.sections.find((s) => !s.questions);
+  const total = outline
+    ? outline.sections.filter((s) => s.questions).reduce((n, s) => n + (s.minutes ?? 0), 0)
+    : catalogue.sections.reduce((n, s) => n + s.minutes, 0) + 10;
+  const { lessons, view } = useLearnData(id);
   const guide = view.guide;
 
   async function start(mode: "mock" | "practice") {
-    setBusy(true);
+    setBusy(mode);
     setError(null);
     try {
-      const exam = await post<ExamState>(`/students/${id}/exams`, { mode }, newKey("exam"));
+      const exam = await post<ExamState>(`/students/${id}/exams`, { mode, exam: course.exam }, newKey("exam"));
       window.location.href = `/app/exam/${exam.id}`;
     } catch (err) {
       if (err instanceof ApiError && err.code === "exam_running") {
         window.location.href = `/app/exam/${(err.detail as { id: string }).id}`;
         return;
       }
-      setError(err instanceof ApiError ? err.message : "Something went wrong.");
-      setBusy(false);
+      setError(err instanceof ApiError ? err.message : "Could not start the mock. Check your connection and try again.");
+      setBusy(null);
     }
   }
 
   return (
     <div className="flex flex-col gap-6">
       <PageTitle eyebrow="Mock" title="Mock exams">
-        {gmat
-          ? "A full test that runs like test day, with a breakdown of every question."
-          : "A full test that runs like test day, with a breakdown of every question. New to the digital SAT? The short videos below show how it works."}
+        {course.isSat
+          ? "A full test that runs like test day, with a breakdown of every question. New to the digital SAT? The short videos below show how it works."
+          : `A full ${course.short} test that runs like test day, with a breakdown of every question.`}
       </PageTitle>
       <LiveExam studentId={id} />
       <ErrorNote message={error} />
@@ -61,9 +68,9 @@ export default function MockHub({ params, searchParams }: {
       {!gmat && <Card className="flex flex-col gap-4">
         <h2 className="font-display text-2xl leading-[0.95]">Full mock exam</h2>
         <ol className="flex flex-col gap-2 text-sm">
-          {sections.map((s, i) => (
+          {parts.map((s, i) => (
             <li key={s.id} className="flex flex-col gap-2">
-              {i > 0 && (
+              {i > 0 && course.isSat && (
                 <span className="flex items-center justify-between gap-3 rounded-md border border-dashed border-border px-4 py-3">
                   <span className="flex items-center gap-2"><Coffee aria-hidden className="size-4" /> Break</span>
                   <span className="text-muted-foreground">10 min</span>
@@ -71,20 +78,21 @@ export default function MockHub({ params, searchParams }: {
               )}
               <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-md bg-muted px-4 py-3">
                 <span className="font-semibold text-heading">{i + 1}. {s.name}</span>
-                <span className="text-muted-foreground">{s.modules} modules · {s.questions} questions · {s.minutes} min</span>
+                <span className="text-muted-foreground">{s.detail}</span>
               </span>
             </li>
           ))}
         </ol>
         <p className="text-sm text-muted-foreground">
-          About {Math.floor(total / 60)} hours {total % 60} minutes in all. The second module of each section gets
+          About {Math.floor(total / 60)} hour{Math.floor(total / 60) === 1 ? "" : "s"} {total % 60} minutes in all. The second {course.isSat ? "module" : "part"} of each section gets
           easier or harder depending on how the first one went.
+          {essay && <>{" "}The {sectionName(essay.id)} essay is not part of the mock: <a className="font-semibold text-primary underline underline-offset-4" href={`/app/s/${id}/writing`}>write it against the clock here</a>.</>}
         </p>
-        <Button onClick={() => start("mock")} disabled={busy}>Start a mock exam</Button>
-        <Button variant="ghost" onClick={() => start("practice")} disabled={busy}>
-          Start in practice mode (breaks can be skipped)
+        <Button onClick={() => start("mock")} disabled={busy !== null}>{busy === "mock" ? "Building your mock…" : "Start a mock exam"}</Button>
+        <Button variant="ghost" onClick={() => start("practice")} disabled={busy !== null}>
+          {busy === "practice" ? "Building your mock…" : course.isSat ? "Start in practice mode (breaks can be skipped)" : "Start in practice mode (relaxed)"}
         </Button>
-        <p className="text-sm text-muted-foreground">Examutor simulation; not an official SAT score.</p>
+        <p className="text-sm text-muted-foreground">Examutor simulation; not an official {course.short} score.</p>
       </Card>}
       <Card className="flex flex-col gap-3">
         <h2 className="font-display text-2xl leading-[0.95]">Before you start</h2>
@@ -94,7 +102,9 @@ export default function MockHub({ params, searchParams }: {
           <Tip icon={<Calculator />}>
             {gmat
               ? "Data Insights has an on-screen calculator. Quantitative and Verbal do not, as on the real test."
-              : "Math has a calculator and a formula list on screen. Reading and Writing has a highlighter and line reader."}
+              : course.exam === "gre"
+                ? "Quantitative Reasoning has an on-screen calculator, as on the real test."
+                : "Math has a calculator and a formula list on screen. Reading and Writing has a highlighter and line reader."}
           </Tip>
           <Tip icon={<DoorOpen />}>Need to stop? Leave for now and resume from here, or end the test. An ended test is not scored.</Tip>
           <Tip icon={<ListChecks />}>Afterwards you get counts by section, module and skill, with every question explained.</Tip>

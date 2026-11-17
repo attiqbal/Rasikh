@@ -34,15 +34,16 @@ class Settings(BaseSettings):
     legal_entity: str = "Maiz AI Ltd"  # Examutor is its trading name
     company_number: str = "17579512"  # Companies House, England and Wales
     legal_address: str = "20 Wenlock Road, London, N1 7GU, England"  # registered office
-    terms_url: str = ""
-    privacy_url: str = ""
+    terms_url: str = ""  # empty: <public_base_url>/legal/terms, the site's own page
+    privacy_url: str = ""  # empty: <public_base_url>/legal/privacy
     # Stripe payments (docs/operations/PAYMENTS.md). Payments are open only when the secret key is
     # set. All three are secrets or switches that come only from the environment.
-    stripe_secret_key: str = ""  # sk_test_... while testing, sk_live_... (or rk_live_...) to go live
+    stripe_secret_key: str = ""  # sk_test_... while testing, sk_live_... or rk_live_... to go live
     stripe_webhook_secret: str = ""  # whsec_..., from the webhook endpoint in the Stripe dashboard
     stripe_currency: str = "usd"  # package prices are whole USD cents (billing_packages)
     # Stripe product tax code sent with every sale. Required while Managed Payments (Stripe as
-    # seller of record, which handles sales tax and VAT) is on. Default: pre-recorded online courses.
+    # seller of record, which handles sales tax and VAT) is on.
+    # Default: pre-recorded online courses.
     stripe_tax_code: str = "txcd_20060158"
     stripe_automatic_tax: bool = False  # turn on only after Stripe Tax is set up on the account
     postmark_server_token: str = ""  # secret: set only through the environment, never committed
@@ -75,6 +76,10 @@ class Settings(BaseSettings):
 
     # Feedback emails that ask how an exam went (passed, not passed, prefer not to say). Off until
     # an email provider is chosen; the job in identity.service only sends when this is true.
+    # The nightly privacy job (app/privacy/job.py). Off: it only reports what it would delete,
+    # changes nothing and sends nothing. On (set at public launch, with the owner's go-ahead): it
+    # deletes what docs/legal/data-retention-policy.md says must go.
+    retention_enabled: bool = False
     result_email_enabled: bool = False
     result_email_days_after_exam: int = 14
 

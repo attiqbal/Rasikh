@@ -1,6 +1,6 @@
-# AI Tutor Terms and Consent (DRAFT, not legal advice, lawyer review required)
+# AI Tutor Terms and Consent
 
-Version: draft-0.1
+Version: 1.0
 
 ## 1. What it is
 An optional assistant that explains approved practice questions and gives hints. It runs on a third-party AI model (Anthropic) through our gateway.
@@ -11,15 +11,15 @@ Off for everyone. A Guardian (for students under 18) or an adult student turns i
 ## 3. What is sent to the provider
 - The text of the question typed to the tutor and the relevant approved question, passage and explanation.
 - A random session id. **Not** sent: name, email, account id, age, school, location, scores, or other answers.
-- Our contract with the provider must say: no training on this data, no retention beyond [30] days for abuse monitoring or less if available, processing only on our instructions, and deletion on request. (**LAWYER**, verify before choosing a provider.)
+- Our contract with the provider must say: no training on this data, no retention beyond 30 days for abuse monitoring or less if available, processing only on our instructions, and deletion on request.
 
 ## 4. What we keep
-Tutor conversations are stored against the student's profile for [90] days so the student can look back, then deleted or fully de-identified. Users can delete a conversation any time. Samples may be reviewed by trained staff to check quality and safety only with the separate "Improve Examutor" opt-in, with identifiers removed.
+Tutor conversations are stored against the student's profile for 90 days so the student can look back, then deleted or fully de-identified. Users can delete a conversation any time. Samples may be reviewed by trained staff to check quality and safety only with the separate "Improve Examutor" opt-in, with identifiers removed.
 
 ## 5. Limits and safety
 - AI can be wrong, biased or out of date. Do not rely on it for facts you must be sure of.
 - The tutor never sets answer keys, scores, routing, timing or access; fixed code does.
-- The tutor is told to stay on SAT study topics, not give medical, legal or personal advice, and to refuse unsafe requests. If a student writes about self-harm, abuse or danger, the tutor shows a supportive message with a pointer to trusted adults and local crisis lines, and does not continue the topic. (**LAWYER** and child-safety review required before launch; decide whether and how a guardian is told.)
+- The tutor is told to stay on study topics, not give medical, legal or personal advice, and to refuse unsafe requests. If a student writes about self-harm, abuse or danger, the tutor shows a supportive message with a pointer to trusted adults and local crisis lines, and does not continue the topic.
 - Do not enter personal details. We filter obvious emails and phone numbers before sending where possible.
 - No attempts to jailbreak, harass, or generate harmful content. We may suspend the tutor for misuse.
 
@@ -27,4 +27,4 @@ Tutor conversations are stored against the student's profile for [90] days so th
 By switching the tutor on, the Guardian (or adult student) confirms they have read this page and the Privacy Policy and consent to the data use in sections 3 and 4. Withdrawal is immediate for future use; past conversations are deleted on request.
 
 ## 7. Changes of provider
-Adding or changing the AI provider requires updating the [Subprocessors](subprocessors.md) list and giving Guardians [30] days' notice, and a new opt-in if data handling gets worse.
+Adding or changing the AI provider requires updating the [Subprocessors](subprocessors.md) list and giving Guardians 30 days' notice, and a new opt-in if data handling gets worse.

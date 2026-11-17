@@ -104,9 +104,10 @@ def test_security_email_without_token_has_no_token_and_account_exists_links_sign
     assert "token=" not in msg.text and "https://examutor.test/sign-in" in msg.text
 
 
-def test_footer_legal_lines_appear_only_when_configured() -> None:
+def test_footer_links_the_sites_legal_pages_unless_configured_otherwise() -> None:
     plain = build(CTX, "deletion_complete", "a@x.test")
-    assert "Terms:" not in plain.text
+    assert "Terms: https://examutor.test/legal/terms" in plain.text
+    assert "https://examutor.test/legal/privacy" in plain.text
     assert ("Examutor is a trading name of Maiz AI Ltd, a company registered in England and Wales "
             "(company number 17579512)") in plain.text
     assert "Maiz AI Ltd" in plain.html

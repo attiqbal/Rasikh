@@ -341,6 +341,7 @@ function Packages() {
         Everything about a package is set here: its name, price in USD, how long it lasts, what it unlocks and the lines students read.
         A change applies to new codes and purchases from the moment you save. Anything a student already has keeps its own end date.
       </p>
+      <SiblingsDiscount />
       {groups.map((g) => (
         <section key={g.title} className="flex flex-col gap-3">
           <h2 className="font-display text-3xl uppercase leading-none">{g.title}</h2>
@@ -523,6 +524,65 @@ function CodesUsed() {
         </tbody>
       </table>
     </div>
+  );
+}
+
+// ---------------------------------------------------------- Siblings discount
+type Siblings = { percent: number; rule: string; max_percent: number };
+
+/** The percent the second and later student of a family gets off. The server applies it at
+ *  payment (billing/siblings.py); this card only sets the number. */
+function SiblingsDiscount() {
+  const [data, error, load] = useLoad<Siblings>("/admin/siblings-discount");
+  const [value, setValue] = useState("");
+  const [msg, setMsg] = useState<string | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  useEffect(() => {
+    if (data) setValue(String(data.percent));
+  }, [data]);
+  if (!data) return error ? <ErrorNote message={error} /> : null;
+  const n = Number(value);
+  const valid = value.trim() !== "" && Number.isInteger(n) && n >= 0 && n <= data.max_percent;
+
+  async function save(e: React.FormEvent) {
+    e.preventDefault();
+    setErr(null);
+    setMsg(null);
+    try {
+      const r = await put<Siblings>("/admin/siblings-discount", { percent: n });
+      setMsg(r.percent === 0 ? "Saved. The siblings discount is switched off." : `Saved. Brothers and sisters now get ${r.percent}% off.`);
+      await load();
+    } catch (e2) {
+      setErr(e2 instanceof ApiError ? e2.message : "Could not save.");
+    }
+  }
+
+  return (
+    <form onSubmit={save} className={`${panel} flex flex-col gap-3`}>
+      <h2 className="font-display text-3xl uppercase leading-none">Siblings discount</h2>
+      <p className="text-sm text-muted-foreground">
+        Taken off by itself at payment. The first student of a family to buy a study plan or the AI tutor pays the full price.
+        Every other student on the same parent account gets this percent off any study plan and any AI tutor package.
+        It never adds to a voucher code: the bigger of the two is used. Set 0 to switch it off.
+      </p>
+      <div className="flex flex-wrap items-end gap-3">
+        <L label="Percent off">
+          <input
+            value={value}
+            onChange={(e) => setValue(e.target.value)}
+            inputMode="numeric"
+            aria-describedby="siblings-range"
+            className={`${input} w-28`}
+          />
+        </L>
+        <Button type="submit" disabled={!valid || n === data.percent}>Save</Button>
+        <span id="siblings-range" className="pb-3 text-sm text-muted-foreground">
+          0 to {data.max_percent}. Now: {data.percent === 0 ? "switched off" : `${data.percent}%`}.
+        </span>
+      </div>
+      <ErrorNote message={err} />
+      {msg && <p role="status" className="text-sm text-primary">{msg}</p>}
+    </form>
   );
 }
 

@@ -5,6 +5,7 @@ import type { Video } from "@/lib/api";
 import type { Step, UnitView } from "@/lib/learning-path";
 import { Mastery, Meter, StatusIcon } from "@/components/learn-tracker";
 import { minutes } from "@/components/video";
+import { plural } from "@/components/ui";
 
 // Cards shared by the Learn hub (concept units) and the Mock hub (the exam guide).
 
@@ -18,7 +19,7 @@ export function ContinueCard({ step, unit, label }: { step: Step; unit?: UnitVie
       <span className="flex-1">
         <span className="block text-xs font-bold uppercase tracking-wide">{started ? "Continue where you left off" : (label ?? "Up next")}{unit ? ` · ${unit.title}` : ""}</span>
         <span className="block font-display text-3xl leading-[0.95]">{step.title}</span>
-        <span className="mt-1 block text-sm">{step.kind === "video" ? `Video · ${minutes(step.seconds)}` : `Lesson · ${step.videos} videos and practice`}</span>
+        <span className="mt-1 block text-sm">{step.kind === "video" ? `Video · ${minutes(step.seconds)}` : `Lesson · ${plural(step.videos, "video")} and practice`}</span>
       </span>
       <ArrowRight aria-hidden className="size-7 shrink-0 transition-transform group-hover:translate-x-1" />
     </a>
@@ -89,7 +90,7 @@ export function StepTile({ step, wide = false }: { step: Step; wide?: boolean })
           <span className="block text-xs text-muted-foreground">
             {step.kind === "video"
               ? `Video · ${minutes(step.seconds)}`
-              : `${step.videos} videos${step.videosWatched ? ` (${step.videosWatched} watched)` : ""} · lesson · practice${step.status === "doing" ? " · in progress" : ""}`}
+              : `${plural(step.videos, "video")}${step.videosWatched ? ` (${step.videosWatched} watched)` : ""} · lesson · practice${step.status === "doing" ? " · in progress" : ""}`}
           </span>
         </span>
         {step.kind === "lesson" ? <Mastery level={step.level} className="h-4" /> : <PlayCircle aria-hidden className="size-5 shrink-0 text-muted-foreground" />}

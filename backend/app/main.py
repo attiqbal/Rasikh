@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 
+from app.api.privacy import router as privacy_router
 from app.api.tutor import router as tutor_router
 from app.config import get_settings
 from app.modules.assessment.api import router as practice_router
@@ -24,6 +25,7 @@ app.include_router(learn_router)
 app.include_router(traps_router)
 app.include_router(decks_router)
 app.include_router(tutor_router)
+app.include_router(privacy_router)
 app.include_router(study_plan_router)
 app.include_router(billing_router)
 app.include_router(payments_router)

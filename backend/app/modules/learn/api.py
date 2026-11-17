@@ -17,7 +17,7 @@ from app.core import idempotency
 from app.modules.assessment.service import answers_per_day
 from app.modules.curriculum import exams, videos
 from app.modules.identity.service import IdentityService, NotFound
-from app.modules.learn import lessons, progress, skills
+from app.modules.learn import lessons, progress, skills, writing
 from app.modules.learn.flashcards import FlashcardService
 from app.modules.learn.models import LessonProgress, VideoProgress
 from app.modules.question_bank.service import count_by_skill
@@ -159,6 +159,24 @@ def _video(v: videos.Video, settings: Settings,
     return {**videos.public(v, settings),
             "watched": bool(row and row.completed_at),
             "seconds_watched": row.seconds_watched if row else 0}
+
+
+@router.get("/students/{student_id}/writing")
+def writing_task(student_id: UUID, who: Me,
+                 identity: Annotated[IdentityService, Depends(get_identity)],
+                 settings: Annotated[Settings, Depends(get_settings)],
+                 exam: Annotated[str, Query(max_length=16)] = "gre") -> dict[str, Any]:
+    """The essay prompts and self-check list of a course's writing task. The essay itself is
+    written and kept on the student's device; nothing about it is stored here."""
+    try:
+        identity.owned_profile(who.user, student_id)
+        exams.get(exam)
+    except (NotFound, exams.UnknownExam) as exc:
+        raise HTTPException(404, "Not found") from exc
+    task = writing.task(settings, exam)
+    if task is None or not task["prompts"]:
+        raise HTTPException(404, "This course has no writing task.")
+    return task
 
 
 @router.get("/students/{student_id}/lessons")

@@ -45,17 +45,28 @@ export const LAUNCH_PACKAGES: SitePackage[] = [
   p("ai_mastery", "addon", "AI tutor with Mastery", "", "For the whole Mastery plan", 4900, 240, ["ai_tutor"], ["Up to 300 AI replies a month"], 13),
 ];
 
-/** Server-side: the live list from the API, refreshed every minute; the launch list if it is down. */
-export async function loadPackages(): Promise<SitePackage[]> {
+/** The percent in docs/product/PRICING.md; the owner changes it in Admin (0 switches it off). */
+export const LAUNCH_SIBLINGS_PERCENT = 30;
+
+/** Server-side: the live list and the siblings discount from the API, refreshed every minute; the
+ *  launch values if it is down. */
+export async function loadOffer(): Promise<{ packages: SitePackage[]; siblingsPercent: number }> {
   const api = process.env.EXAMUTOR_API_URL ?? "http://localhost:8000";
   try {
     const res = await fetch(`${api}/api/v1/packages`, { next: { revalidate: 60 }, signal: AbortSignal.timeout(3000) });
     if (!res.ok) throw new Error(String(res.status));
-    const data = (await res.json()) as { packages: SitePackage[] };
-    return data.packages.length ? data.packages : LAUNCH_PACKAGES;
+    const data = (await res.json()) as { packages: SitePackage[]; siblings_discount_percent?: number };
+    return {
+      packages: data.packages.length ? data.packages : LAUNCH_PACKAGES,
+      siblingsPercent: data.siblings_discount_percent ?? LAUNCH_SIBLINGS_PERCENT,
+    };
   } catch {
-    return LAUNCH_PACKAGES;
+    return { packages: LAUNCH_PACKAGES, siblingsPercent: LAUNCH_SIBLINGS_PERCENT };
   }
+}
+
+export async function loadPackages(): Promise<SitePackage[]> {
+  return (await loadOffer()).packages;
 }
 
 /** "39", "9.50" */

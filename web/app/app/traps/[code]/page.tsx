@@ -3,7 +3,7 @@
 import { use, useEffect, useState } from "react";
 import { ShieldCheck } from "lucide-react";
 import { ApiError, get, type TrapPage } from "@/lib/api";
-import { Card, ErrorNote } from "@/components/ui";
+import { Card, ErrorNote, useTabTitle } from "@/components/ui";
 import { DraftNote } from "@/components/traps";
 import { Crumbs } from "@/components/app-nav";
 import { VideoCard } from "@/components/video";
@@ -14,6 +14,7 @@ import { useCurrentStudent } from "@/lib/current-student";
 export default function TrapDetail({ params }: { params: Promise<{ code: string }> }) {
   const { code } = use(params);
   const [trap, setTrap] = useState<TrapPage | null>(null);
+  useTabTitle(trap?.name ?? "Trap guide");
   const [error, setError] = useState<string | null>(null);
   const [open, setOpen] = useState<number[]>([]);
   const student = useCurrentStudent();

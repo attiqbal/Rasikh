@@ -2,14 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { ApiError, csrf, get, post, type Me } from "@/lib/api";
-import { afterSignIn } from "@/lib/landing";
-import { Button, ErrorNote, Field, Shell } from "@/components/ui";
+import { afterFreshSignIn, afterSignIn } from "@/lib/landing";
+import { Button, ErrorNote, Field, PasswordField, Shell } from "@/components/ui";
 import { GoogleButton } from "@/components/google-button";
 
 export default function SignIn() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [unconfirmed, setUnconfirmed] = useState(false);
   const [busy, setBusy] = useState(false);
 
   // Already signed in (the sign-in lasts 30 days): skip the form and carry on. Only when this
@@ -30,9 +31,10 @@ export default function SignIn() {
       csrf.set(r.csrf_token);
       // Back to the page that sent you here (only pages inside the app), else your home.
       const next = new URLSearchParams(window.location.search).get("next");
-      window.location.href = afterSignIn(next, await get<Me>("/me").catch(() => null));
+      window.location.href = afterFreshSignIn(next, await get<Me>("/me").catch(() => null));
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Could not sign in. Try again.");
+      setError(err instanceof ApiError ? err.message : "Could not sign in. Check your connection and try again.");
+      setUnconfirmed(err instanceof ApiError && err.status === 403);
       setBusy(false);
     }
   }
@@ -42,15 +44,22 @@ export default function SignIn() {
       <GoogleButton start={{ intent: "sign_in" }} />
       <form onSubmit={submit} className="flex flex-col gap-4">
         <Field label="Email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
-        <Field label="Password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+        <PasswordField label="Password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
         <ErrorNote message={error} />
+        {unconfirmed && (
+          <p className="text-sm text-muted-foreground">
+            The confirmation email can take a minute and may be in your spam folder. If the link has expired,{" "}
+            <a href="/reset-password" className="font-semibold text-primary underline">reset your password</a>: that email
+            confirms your address too.
+          </p>
+        )}
         <Button disabled={busy}>{busy ? "Signing in…" : "Sign in"}</Button>
       </form>
-      <p className="flex flex-col gap-1 text-sm">
-        <a href="/reset-password" className="font-semibold text-primary underline">
+      <p className="flex flex-col text-sm">
+        <a href="/reset-password" className="inline-flex min-h-11 items-center font-semibold text-primary underline">
           Forgot your password?
         </a>
-        <a href="/sign-up" className="font-semibold text-primary underline">
+        <a href="/sign-up" className="inline-flex min-h-11 items-center font-semibold text-primary underline">
           Create an account
         </a>
       </p>

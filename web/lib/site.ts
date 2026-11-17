@@ -5,7 +5,9 @@
 // Rules (CLAUDE.md invariant 9): no official-score claims, no College Board affiliation, no
 // ratings or reviews we do not have. Every claim here must also be true on the page itself.
 import type { Metadata } from "next";
-import { catalogue, courseHref, exams, liveExams } from "./catalogue.ts";
+import { catalogue, courseHref, exams, liveExams, outlineOf } from "./catalogue.ts";
+import { legalDocs, legalHref } from "./legal.ts";
+import { sectionName } from "./sections.ts";
 
 /** The public address. EXAMUTOR_SITE_URL overrides it (a staging host, say); no trailing slash. */
 export const SITE_URL = (process.env.EXAMUTOR_SITE_URL || "https://examutor.com").replace(/\/+$/, "");
@@ -14,9 +16,9 @@ export const OPERATOR = { name: "Maiz AI Ltd", number: "17579512" } as const;
 export const SITE_NAME = "Examutor";
 export const SITE_TAGLINE = "Online testing and tuition";
 export const SITE_DESCRIPTION =
-  "Practice tests, timed mock exams, lessons, short videos and a tutor in one place, with a study plan that adapts to your results. First course: the Digital SAT.";
+  "Practice tests, timed mock exams, lessons, short videos and a tutor in one place, with a study plan that adapts to your results. Courses for the Digital SAT, the GRE and the GMAT.";
 export const DISCLAIMER =
-  "SAT is a trademark registered by the College Board, which is not affiliated with and does not endorse Examutor. Mock results are Examutor estimates, not official scores.";
+  "SAT is a trademark registered by the College Board, GRE is a registered trademark of ETS and GMAT is a trademark of GMAC. None of them is affiliated with or endorses Examutor. Mock results are Examutor estimates, not official scores.";
 
 export const abs = (path: string) => (path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`);
 
@@ -32,10 +34,12 @@ export const PUBLIC_PAGES: PublicPage[] = [
     summary: `${e.tagline} Test format, every skill with its lesson and videos, and the mock exams.`,
     priority: 0.9,
   })),
-  { path: "/how-it-works", title: "How it works", summary: "The test, learn, practise, re-test loop, the five app tabs, our promises and the FAQ.", priority: 0.7 },
+  { path: "/how-it-works", title: "How it works", summary: "The test, learn, practise, re-test loop, the four app tabs, our promises and the FAQ.", priority: 0.7 },
   { path: "/packages", title: "Packages and prices", summary: "What is free, the Sprint, Prep and Mastery study plans, the AI tutor add-on and voucher codes.", priority: 0.7 },
   { path: "/about", title: "About", summary: "Who Examutor is for and why it exists.", priority: 0.5 },
   { path: "/sign-up", title: "Sign up", summary: "Free account for a learner or a parent.", priority: 0.4 },
+  { path: "/legal", title: "Legal", summary: "Terms of service, privacy policy, cookie notice and the other documents that cover an account.", priority: 0.3 },
+  ...legalDocs.map((d) => ({ path: legalHref(d.slug), title: d.title, summary: d.summary, priority: 0.2 })),
 ];
 
 /** Paths crawlers must not index: the signed-in app, the API and one-time email links. */
@@ -64,7 +68,7 @@ export type Faq = { q: string; a: string };
 export const FAQS: Faq[] = [
   {
     q: "What is Examutor?",
-    a: "An online testing and tuition service. You take practice tests and mock exams, learn from lessons, videos and a tutor, and follow a plan that adapts to your results. Our first course is for the Digital SAT.",
+    a: "An online testing and tuition service. You take practice tests and mock exams, learn from lessons, videos and a tutor, and follow a plan that adapts to your results. Courses are open for the Digital SAT, the GRE General Test and the GMAT Focus Edition.",
   },
   {
     q: "What can I use for free?",
@@ -79,8 +83,8 @@ export const FAQS: Faq[] = [
     a: "Yes. Sign up as a parent, add each child and confirm by email. Your family dashboard shows each child's streak, skills and study plan, and you choose settings such as the AI tutor for each one.",
   },
   {
-    q: "Is this the official SAT?",
-    a: "No. Examutor is an independent practice service and is not affiliated with or endorsed by the College Board. Our mock results are Examutor estimates, not official scores.",
+    q: "Is this the official test?",
+    a: "No. Examutor is an independent practice service and is not affiliated with or endorsed by the College Board (SAT), ETS (GRE) or GMAC (GMAT). Our mock results are Examutor estimates, not official scores.",
   },
   {
     q: "Who writes the questions and lessons?",
@@ -125,19 +129,25 @@ export function siteJsonLd(): Json {
 export function courseJsonLd(examId: string): Json {
   const exam = exams.find((e) => e.id === examId);
   if (!exam) throw new Error(`unknown exam ${examId}`);
-  const { totals, sections } = catalogue;
+  // The SAT's outline is the catalogue itself; other live courses carry their own.
+  const outline = outlineOf(exam.id);
+  const totals = outline?.totals ?? catalogue.totals;
+  const teaches = outline
+    ? outline.sections.flatMap((s) => s.domains.map((d) => `${sectionName(s.id)}: ${d.name}`))
+    : catalogue.sections.flatMap((s) => s.domains.map((d) => `${s.name}: ${d.name}`));
+  const extras = outline ? "practice questions" : "short videos and practice questions";
   return {
     "@context": "https://schema.org",
     "@type": "Course",
     "@id": `${abs(courseHref(exam.id))}#course`,
     name: `${exam.name} preparation course`,
-    description: `${exam.tagline} ${totals.skills} skills, each with a step-by-step lesson, short videos and practice questions, plus timed mock exams. ${exam.disclaimer}`,
+    description: `${exam.tagline} ${totals.skills} skills, each with a step-by-step lesson, ${extras}, plus timed mock exams. ${exam.disclaimer}`,
     url: abs(courseHref(exam.id)),
     inLanguage: "en",
     isAccessibleForFree: true,
-    educationalLevel: "High school",
+    educationalLevel: exam.id === "sat" ? "High school" : "Graduate admissions",
     audience: { "@type": "EducationalAudience", educationalRole: "student", audienceType: exam.audience },
-    teaches: sections.flatMap((s) => s.domains.map((d) => `${s.name}: ${d.name}`)),
+    teaches,
     provider: { "@type": "EducationalOrganization", "@id": ORG_ID, name: SITE_NAME, url: abs("/") },
     hasCourseInstance: { "@type": "CourseInstance", courseMode: "online" },
     offers: { "@type": "Offer", category: "Free", price: 0, priceCurrency: "USD", url: abs("/sign-up") },
@@ -194,6 +204,17 @@ export function llmsTxt(): string {
       lines.push(`- ${subj.name}: ${subj.units.map((u) => u.title).join(", ")}.`);
     }
     lines.push("", `Exam guide (Mock tab), ${path.exam_guide.title}: ${path.exam_guide.summary}`);
+    lines.push("");
+  }
+  for (const e of liveExams.slice(1)) {
+    const o = outlineOf(e.id);
+    if (!o) continue;
+    lines.push(`## ${e.name} course outline`, "");
+    lines.push(`${o.totals.skills} skills and ${o.totals.lessons} lessons.`, "");
+    for (const sec of o.sections) {
+      lines.push(`- ${sectionName(sec.id)}: ${sec.questions ? `${sec.questions} questions, ` : ""}${sec.minutes} minutes.`);
+      for (const d of sec.domains) lines.push(`  - ${d.name}: ${d.skills.map((k) => k.name).join("; ")}.`);
+    }
     lines.push("");
   }
   lines.push("## What you get", "");
