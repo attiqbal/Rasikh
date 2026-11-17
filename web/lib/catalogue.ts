@@ -43,8 +43,8 @@ export type CatalogueExam = {
   subject?: string;
 };
 export type PathVideo = { label: string; title: string; seconds: number };
-export type PathUnit = { id: string; title: string; summary: string; basics: PathVideo[]; skills: string[] };
-export type PathSubject = { id: "math" | "reading_writing"; name: string; goal: string; units: PathUnit[] };
+export type PathUnit = { id: string; title: string; summary: string; basics: PathVideo[]; skills: string[]; /** false: no unit check (an essay unit). */ check?: boolean };
+export type PathSubject = { id: string; name: string; goal: string; units: PathUnit[] };
 export type LearningPath = {
   version: string;
   subjects: PathSubject[];
@@ -62,6 +62,7 @@ export type ExamOutline = {
 };
 export type Catalogue = {
   path: LearningPath;
+  paths: Record<string, LearningPath>;
   exams: CatalogueExam[];
   outlines: Record<string, ExamOutline>;
   sections: CatalogueSection[];
@@ -126,3 +127,5 @@ export function lessonHref(studentId: string, skillId: string): string {
 
 /** The order Examutor teaches in: subjects, then units, foundations first (content/sat/learning_path.json). */
 export const learningPath: LearningPath = catalogue.path;
+/** Hand-built paths of the other live courses, by exam id. */
+export const coursePaths: Record<string, LearningPath> = catalogue.paths ?? {};

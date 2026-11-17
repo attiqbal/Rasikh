@@ -9,7 +9,7 @@ import { Button, Card, ErrorNote, useTabTitle } from "@/components/ui";
 import { VideoStage } from "@/components/video";
 import { useTutorPage } from "@/components/tutor-dock";
 import { LearnFrame, useLearnData } from "@/components/learn-tracker";
-import { examOfId } from "@/lib/courses";
+import { examOfId, isEssaySkill } from "@/lib/courses";
 import { stepAfter } from "@/lib/learning-path";
 import { Crumbs } from "@/components/app-nav";
 import { skillInfo, skillOrder } from "@/lib/catalogue";
@@ -66,6 +66,8 @@ export default function LessonPlayer({ params }: { params: Promise<{ id: string;
       setReady(!needsWork(lesson.blocks[target]));
     }
   }, [lesson, last, index, id, lessonId]);
+
+  const essay = lesson ? isEssaySkill(lesson.skill_id) : false;
 
   async function practiseSkill() {
     if (!lesson) return;
@@ -127,7 +129,7 @@ export default function LessonPlayer({ params }: { params: Promise<{ id: string;
                 <p className="eyebrow text-primary">That is every video in this lesson</p>
                 <div className="grid gap-2 sm:grid-cols-2">
                   {!lesson.completed && <Button variant="ghost" onClick={() => setView("read")}>Read the lesson</Button>}
-                  <Button onClick={practiseSkill} disabled={starting}>{starting ? "Starting…" : "Practise 10 questions"}</Button>
+                  {essay ? <a href={`/app/s/${id}/writing`} className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 font-semibold text-primary-foreground">Write a timed essay</a> : <Button onClick={practiseSkill} disabled={starting}>{starting ? "Starting…" : "Practise 10 questions"}</Button>}
                   {after && (
                     <a href={after.href} className="inline-flex min-h-11 items-center justify-center rounded-full border-2 border-hairline px-5 font-semibold hover:border-primary sm:col-span-2">
                       Up next: {after.title}
@@ -141,9 +143,9 @@ export default function LessonPlayer({ params }: { params: Promise<{ id: string;
         <Card className="flex flex-col gap-3">
           <h2 className="font-display text-2xl leading-[0.95]">More practice</h2>
           <p className="text-sm text-muted-foreground">
-            {lesson.questions} questions on this skill in the bank. Each set mixes ones you have not seen yet.
+            {essay ? "Twenty essay prompts with a 30-minute timer and a checklist to judge your essay by." : `${lesson.questions} questions on this skill in the bank. Each set mixes ones you have not seen yet.`}
           </p>
-          <Button onClick={practiseSkill} disabled={starting}>{starting ? "Starting…" : "Practise 10 questions"}</Button>
+          {essay ? <a href={`/app/s/${id}/writing`} className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 font-semibold text-primary-foreground">Write a timed essay</a> : <Button onClick={practiseSkill} disabled={starting}>{starting ? "Starting…" : "Practise 10 questions"}</Button>}
         </Card>
         <Related id={id} skillId={lesson.skill_id} />
       </div>,
@@ -156,7 +158,7 @@ export default function LessonPlayer({ params }: { params: Promise<{ id: string;
         <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">Lesson done</h1>
         <p>{lesson.title}</p>
         <ErrorNote message={error} />
-        <Button onClick={practiseSkill} disabled={starting}>{starting ? "Starting…" : "Practise this skill (10 questions)"}</Button>
+        {essay ? <a href={`/app/s/${id}/writing`} className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 font-semibold text-primary-foreground">Write a timed essay</a> : <Button onClick={practiseSkill} disabled={starting}>{starting ? "Starting…" : "Practise this skill (10 questions)"}</Button>}
         {lesson.videos.length > 0 && (
           <Button variant="ghost" onClick={() => setView("watch")}>Videos and practice sets</Button>
         )}
@@ -203,8 +205,24 @@ export default function LessonPlayer({ params }: { params: Promise<{ id: string;
 
 function BlockView({ block, skillId, studentId, onReady }: { block: LessonBlock; skillId: string; studentId: string; onReady: (v: boolean) => void }) {
   if (block.type === "worked_example") return <Worked block={block} onReady={onReady} />;
+  if (block.type === "checkpoint" && isEssaySkill(skillId)) return <EssayCheckpoint block={block} studentId={studentId} onReady={onReady} />;
   if (block.type === "checkpoint") return <Checkpoint block={block} skillId={skillId} studentId={studentId} onReady={onReady} />;
   return <Reading block={block} onReady={onReady} />;
+}
+
+/** An essay skill has no question to draw: its checkpoint sends the student to the timed essay page. */
+function EssayCheckpoint({ block, studentId, onReady }: { block: LessonBlock; studentId: string; onReady: (v: boolean) => void }) {
+  useEffect(() => onReady(true), [onReady]);
+  return (
+    <Card className="animate-rise flex flex-col gap-3">
+      {block.title && <h1 className="font-display text-5xl uppercase leading-[0.85] tracking-[-0.04em]">{block.title}</h1>}
+      <p className="text-lg leading-relaxed">{block.prompt}</p>
+      <a href={`/app/s/${studentId}/writing`} className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 font-semibold text-primary-foreground">
+        Open essay practice
+      </a>
+      <p className="text-sm text-muted-foreground">Twenty prompts, a 30-minute timer and a checklist to judge your essay by. You can also carry on with the lesson and come back.</p>
+    </Card>
+  );
 }
 
 function Reading({ block, onReady }: { block: LessonBlock; onReady: (v: boolean) => void }) {

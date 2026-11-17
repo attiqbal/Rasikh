@@ -1,0 +1,3324 @@
+{
+ "plan_id": "mastery",
+ "exam": "gmat",
+ "version": 1,
+ "template_method": "course-plan-template-v1",
+ "status": "draft",
+ "title": "Mastery: 6-month course",
+ "days": 182,
+ "target_minutes_per_day": 35,
+ "summary": "Twenty-six weeks, five days a week, about 35 minutes a day. Every skill over three days (learn, apply, sharpen) with spaced flashcards, a unit check after every unit, then a long second pass on your weakest skills. Seven full mocks.",
+ "best_for": "Your test is 5 to 7 months away, or you want to build the foundations properly.",
+ "mocks": 7,
+ "weeks": [
+  {
+   "week": 1,
+   "skills": [
+    "GM-QR-06"
+   ],
+   "days": [
+    {
+     "day": 1,
+     "kind": "mock",
+     "tasks": [
+      {
+       "type": "mock",
+       "number": 1,
+       "title": "Full mock exam 1 (three timed sections, with the break)",
+       "minutes": 145,
+       "key": "d001-1"
+      }
+     ],
+     "minutes": 145
+    },
+    {
+     "day": 2,
+     "kind": "review",
+     "tasks": [
+      {
+       "type": "mock_review",
+       "number": 1,
+       "title": "Review mock 1: sort every miss into its bin and redo it cold",
+       "minutes": 40,
+       "key": "d002-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d002-2"
+      }
+     ],
+     "minutes": 48
+    },
+    {
+     "day": 3,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GM-QR-06",
+       "title": "Lesson: Mental maths and estimation",
+       "minutes": 12,
+       "key": "d003-1"
+      },
+      {
+       "type": "practice",
+       "skill_id": "GM-QR-06",
+       "questions": 10,
+       "timed": false,
+       "title": "Practice: Mental maths and estimation (10 questions)",
+       "minutes": 21,
+       "key": "d003-2"
+      }
+     ],
+     "minutes": 33
+    },
+    {
+     "day": 4,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GM-QR-06",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Mental maths and estimation (15 questions)",
+       "minutes": 32,
+       "key": "d004-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d004-2"
+      }
+     ],
+     "minutes": 40
+    },
+    {
+     "day": 5,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GM-QR-06",
+       "questions": 12,
+       "timed": true,
+       "title": "Timed: Mental maths and estimation (12 questions)",
+       "minutes": 26,
+       "key": "d005-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d005-2"
+      }
+     ],
+     "minutes": 34
+    },
+    {
+     "day": 6,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    },
+    {
+     "day": 7,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "skills": [
+    "GM-VR-01",
+    "GM-DI-01"
+   ],
+   "days": [
+    {
+     "day": 8,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GM-VR-01",
+       "title": "Lesson: Main idea and structure",
+       "minutes": 12,
+       "key": "d008-1"
+      },
+      {
+       "type": "practice",
+       "skill_id": "GM-VR-01",
+       "questions": 10,
+       "timed": false,
+       "title": "Practice: Main idea and structure (10 questions)",
+       "minutes": 20,
+       "key": "d008-2"
+      }
+     ],
+     "minutes": 32
+    },
+    {
+     "day": 9,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GM-VR-01",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Main idea and structure (15 questions)",
+       "minutes": 29,
+       "key": "d009-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d009-2"
+      }
+     ],
+     "minutes": 37
+    },
+    {
+     "day": 10,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GM-VR-01",
+       "questions": 12,
+       "timed": true,
+       "title": "Timed: Main idea and structure (12 questions)",
+       "minutes": 23,
+       "key": "d010-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d010-2"
+      }
+     ],
+     "minutes": 31
+    },
+    {
+     "day": 11,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GM-DI-01",
+       "title": "Lesson: Data sufficiency",
+       "minutes": 12,
+       "key": "d011-1"
+      },
+      {
+       "type": "practice",
+       "skill_id": "GM-DI-01",
+       "questions": 10,
+       "timed": false,
+       "title": "Practice: Data sufficiency (10 questions)",
+       "minutes": 22,
+       "key": "d011-2"
+      }
+     ],
+     "minutes": 34
+    },
+    {
+     "day": 12,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GM-DI-01",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Data sufficiency (15 questions)",
+       "minutes": 34,
+       "key": "d012-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d012-2"
+      }
+     ],
+     "minutes": 42
+    },
+    {
+     "day": 13,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    },
+    {
+     "day": 14,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "skills": [
+    "GM-DI-01",
+    "GM-QR-01"
+   ],
+   "days": [
+    {
+     "day": 15,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GM-DI-01",
+       "questions": 12,
+       "timed": true,
+       "title": "Timed: Data sufficiency (12 questions)",
+       "minutes": 27,
+       "key": "d015-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d015-2"
+      }
+     ],
+     "minutes": 35
+    },
+    {
+     "day": 16,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "unit_check",
+       "unit_id": "GM-D1",
+       "questions": 10,
+       "title": "Unit check: Data sufficiency (10 mixed questions)",
+       "minutes": 22,
+       "key": "d016-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d016-2"
+      }
+     ],
+     "minutes": 30
+    },
+    {
+     "day": 17,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GM-QR-01",
+       "title": "Lesson: Number properties and counting",
+       "minutes": 12,
+       "key": "d017-1"
+      },
+      {
+       "type": "practice",
+       "skill_id": "GM-QR-01",
+       "questions": 10,
+       "timed": false,
+       "title": "Practice: Number properties and counting (10 questions)",
+       "minutes": 21,
+       "key": "d017-2"
+      }
+     ],
+     "minutes": 33
+    },
+    {
+     "day": 18,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GM-QR-01",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Number properties and counting (15 questions)",
+       "minutes": 32,
+       "key": "d018-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d018-2"
+      }
+     ],
+     "minutes": 40
+    },
+    {
+     "day": 19,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GM-QR-01",
+       "questions": 12,
+       "timed": true,
+       "title": "Timed: Number properties and counting (12 questions)",
+       "minutes": 26,
+       "key": "d019-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d019-2"
+      }
+     ],
+     "minutes": 34
+    },
+    {
+     "day": 20,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    },
+    {
+     "day": 21,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "skills": [
+    "GM-VR-02",
+    "GM-DI-02"
+   ],
+   "days": [
+    {
+     "day": 22,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GM-VR-02",
+       "title": "Lesson: Inference and detail",
+       "minutes": 12,
+       "key": "d022-1"
+      },
+      {
+       "type": "practice",
+       "skill_id": "GM-VR-02",
+       "questions": 10,
+       "timed": false,
+       "title": "Practice: Inference and detail (10 questions)",
+       "minutes": 20,
+       "key": "d022-2"
+      }
+     ],
+     "minutes": 32
+    },
+    {
+     "day": 23,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GM-VR-02",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Inference and detail (15 questions)",
+       "minutes": 29,
+       "key": "d023-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d023-2"
+      }
+     ],
+     "minutes": 37
+    },
+    {
+     "day": 24,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GM-VR-02",
+       "questions": 12,
+       "timed": true,
+       "title": "Timed: Inference and detail (12 questions)",
+       "minutes": 23,
+       "key": "d024-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d024-2"
+      }
+     ],
+     "minutes": 31
+    },
+    {
+     "day": 25,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "unit_check",
+       "unit_id": "GM-V1",
+       "questions": 10,
+       "title": "Unit check: Reading comprehension (10 mixed questions)",
+       "minutes": 20,
+       "key": "d025-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d025-2"
+      }
+     ],
+     "minutes": 28
+    },
+    {
+     "day": 26,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GM-DI-02",
+       "title": "Lesson: Table analysis",
+       "minutes": 12,
+       "key": "d026-1"
+      },
+      {
+       "type": "practice",
+       "skill_id": "GM-DI-02",
+       "questions": 10,
+       "timed": false,
+       "title": "Practice: Table analysis (10 questions)",
+       "minutes": 22,
+       "key": "d026-2"
+      }
+     ],
+     "minutes": 34
+    },
+    {
+     "day": 27,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    },
+    {
+     "day": 28,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 5,
+   "skills": [
+    "GM-DI-02",
+    "GM-QR-02"
+   ],
+   "days": [
+    {
+     "day": 29,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GM-DI-02",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Table analysis (15 questions)",
+       "minutes": 34,
+       "key": "d029-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d029-2"
+      }
+     ],
+     "minutes": 42
+    },
+    {
+     "day": 30,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GM-DI-02",
+       "questions": 12,
+       "timed": true,
+       "title": "Timed: Table analysis (12 questions)",
+       "minutes": 27,
+       "key": "d030-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d030-2"
+      }
+     ],
+     "minutes": 35
+    },
+    {
+     "day": 31,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GM-QR-02",
+       "title": "Lesson: Percents, ratios and rates",
+       "minutes": 12,
+       "key": "d031-1"
+      },
+      {
+       "type": "practice",
+       "skill_id": "GM-QR-02",
+       "questions": 10,
+       "timed": false,
+       "title": "Practice: Percents, ratios and rates (10 questions)",
+       "minutes": 21,
+       "key": "d031-2"
+      }
+     ],
+     "minutes": 33
+    },
+    {
+     "day": 32,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GM-QR-02",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Percents, ratios and rates (15 questions)",
+       "minutes": 32,
+       "key": "d032-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d032-2"
+      }
+     ],
+     "minutes": 40
+    },
+    {
+     "day": 33,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GM-QR-02",
+       "questions": 12,
+       "timed": true,
+       "title": "Timed: Percents, ratios and rates (12 questions)",
+       "minutes": 26,
+       "key": "d033-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d033-2"
+      }
+     ],
+     "minutes": 34
+    },
+    {
+     "day": 34,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    },
+    {
+     "day": 35,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 6,
+   "skills": [
+    "GM-VR-03"
+   ],
+   "days": [
+    {
+     "day": 36,
+     "kind": "mock",
+     "tasks": [
+      {
+       "type": "mock",
+       "number": 2,
+       "title": "Full mock exam 2 (three timed sections, with the break)",
+       "minutes": 145,
+       "key": "d036-1"
+      }
+     ],
+     "minutes": 145
+    },
+    {
+     "day": 37,
+     "kind": "review",
+     "tasks": [
+      {
+       "type": "mock_review",
+       "number": 2,
+       "title": "Review mock 2: sort every miss into its bin and redo it cold",
+       "minutes": 40,
+       "key": "d037-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d037-2"
+      }
+     ],
+     "minutes": 48
+    },
+    {
+     "day": 38,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "unit_check",
+       "unit_id": "GM-Q1",
+       "questions": 12,
+       "title": "Unit check: Number sense (12 mixed questions)",
+       "minutes": 26,
+       "key": "d038-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d038-2"
+      }
+     ],
+     "minutes": 34
+    },
+    {
+     "day": 39,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GM-VR-03",
+       "title": "Lesson: Assumption",
+       "minutes": 12,
+       "key": "d039-1"
+      },
+      {
+       "type": "practice",
+       "skill_id": "GM-VR-03",
+       "questions": 10,
+       "timed": false,
+       "title": "Practice: Assumption (10 questions)",
+       "minutes": 20,
+       "key": "d039-2"
+      }
+     ],
+     "minutes": 32
+    },
+    {
+     "day": 40,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GM-VR-03",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Assumption (15 questions)",
+       "minutes": 29,
+       "key": "d040-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d040-2"
+      }
+     ],
+     "minutes": 37
+    },
+    {
+     "day": 41,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    },
+    {
+     "day": 42,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 7,
+   "skills": [
+    "GM-VR-03",
+    "GM-DI-03"
+   ],
+   "days": [
+    {
+     "day": 43,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GM-VR-03",
+       "questions": 12,
+       "timed": true,
+       "title": "Timed: Assumption (12 questions)",
+       "minutes": 23,
+       "key": "d043-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d043-2"
+      }
+     ],
+     "minutes": 31
+    },
+    {
+     "day": 44,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GM-DI-03",
+       "title": "Lesson: Graphics interpretation",
+       "minutes": 12,
+       "key": "d044-1"
+      },
+      {
+       "type": "practice",
+       "skill_id": "GM-DI-03",
+       "questions": 10,
+       "timed": false,
+       "title": "Practice: Graphics interpretation (10 questions)",
+       "minutes": 22,
+       "key": "d044-2"
+      }
+     ],
+     "minutes": 34
+    },
+    {
+     "day": 45,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GM-DI-03",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Graphics interpretation (15 questions)",
+       "minutes": 34,
+       "key": "d045-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d045-2"
+      }
+     ],
+     "minutes": 42
+    },
+    {
+     "day": 46,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GM-DI-03",
+       "questions": 12,
+       "timed": true,
+       "title": "Timed: Graphics interpretation (12 questions)",
+       "minutes": 27,
+       "key": "d046-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d046-2"
+      }
+     ],
+     "minutes": 35
+    },
+    {
+     "day": 47,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "unit_check",
+       "unit_id": "GM-D2",
+       "questions": 10,
+       "title": "Unit check: Tables and graphs (10 mixed questions)",
+       "minutes": 22,
+       "key": "d047-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d047-2"
+      }
+     ],
+     "minutes": 30
+    },
+    {
+     "day": 48,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    },
+    {
+     "day": 49,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 8,
+   "skills": [
+    "GM-QR-03",
+    "GM-VR-04"
+   ],
+   "days": [
+    {
+     "day": 50,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GM-QR-03",
+       "title": "Lesson: Equations and inequalities",
+       "minutes": 12,
+       "key": "d050-1"
+      },
+      {
+       "type": "practice",
+       "skill_id": "GM-QR-03",
+       "questions": 10,
+       "timed": false,
+       "title": "Practice: Equations and inequalities (10 questions)",
+       "minutes": 21,
+       "key": "d050-2"
+      }
+     ],
+     "minutes": 33
+    },
+    {
+     "day": 51,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GM-QR-03",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Equations and inequalities (15 questions)",
+       "minutes": 32,
+       "key": "d051-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d051-2"
+      }
+     ],
+     "minutes": 40
+    },
+    {
+     "day": 52,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GM-QR-03",
+       "questions": 12,
+       "timed": true,
+       "title": "Timed: Equations and inequalities (12 questions)",
+       "minutes": 26,
+       "key": "d052-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d052-2"
+      }
+     ],
+     "minutes": 34
+    },
+    {
+     "day": 53,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GM-VR-04",
+       "title": "Lesson: Strengthen and weaken",
+       "minutes": 12,
+       "key": "d053-1"
+      },
+      {
+       "type": "practice",
+       "skill_id": "GM-VR-04",
+       "questions": 10,
+       "timed": false,
+       "title": "Practice: Strengthen and weaken (10 questions)",
+       "minutes": 20,
+       "key": "d053-2"
+      }
+     ],
+     "minutes": 32
+    },
+    {
+     "day": 54,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GM-VR-04",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Strengthen and weaken (15 questions)",
+       "minutes": 29,
+       "key": "d054-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d054-2"
+      }
+     ],
+     "minutes": 37
+    },
+    {
+     "day": 55,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    },
+    {
+     "day": 56,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 9,
+   "skills": [
+    "GM-VR-04",
+    "GM-DI-04",
+    "GM-QR-04"
+   ],
+   "days": [
+    {
+     "day": 57,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GM-VR-04",
+       "questions": 12,
+       "timed": true,
+       "title": "Timed: Strengthen and weaken (12 questions)",
+       "minutes": 23,
+       "key": "d057-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d057-2"
+      }
+     ],
+     "minutes": 31
+    },
+    {
+     "day": 58,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GM-DI-04",
+       "title": "Lesson: Two-part analysis",
+       "minutes": 12,
+       "key": "d058-1"
+      },
+      {
+       "type": "practice",
+       "skill_id": "GM-DI-04",
+       "questions": 10,
+       "timed": false,
+       "title": "Practice: Two-part analysis (10 questions)",
+       "minutes": 22,
+       "key": "d058-2"
+      }
+     ],
+     "minutes": 34
+    },
+    {
+     "day": 59,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GM-DI-04",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Two-part analysis (15 questions)",
+       "minutes": 34,
+       "key": "d059-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d059-2"
+      }
+     ],
+     "minutes": 42
+    },
+    {
+     "day": 60,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GM-DI-04",
+       "questions": 12,
+       "timed": true,
+       "title": "Timed: Two-part analysis (12 questions)",
+       "minutes": 27,
+       "key": "d060-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d060-2"
+      }
+     ],
+     "minutes": 35
+    },
+    {
+     "day": 61,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GM-QR-04",
+       "title": "Lesson: Word problems and rates",
+       "minutes": 12,
+       "key": "d061-1"
+      },
+      {
+       "type": "practice",
+       "skill_id": "GM-QR-04",
+       "questions": 10,
+       "timed": false,
+       "title": "Practice: Word problems and rates (10 questions)",
+       "minutes": 21,
+       "key": "d061-2"
+      }
+     ],
+     "minutes": 33
+    },
+    {
+     "day": 62,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    },
+    {
+     "day": 63,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 10,
+   "skills": [
+    "GM-QR-04",
+    "GM-VR-05"
+   ],
+   "days": [
+    {
+     "day": 64,
+     "kind": "mock",
+     "tasks": [
+      {
+       "type": "mock",
+       "number": 3,
+       "title": "Full mock exam 3 (three timed sections, with the break)",
+       "minutes": 145,
+       "key": "d064-1"
+      }
+     ],
+     "minutes": 145
+    },
+    {
+     "day": 65,
+     "kind": "review",
+     "tasks": [
+      {
+       "type": "mock_review",
+       "number": 3,
+       "title": "Review mock 3: sort every miss into its bin and redo it cold",
+       "minutes": 40,
+       "key": "d065-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d065-2"
+      }
+     ],
+     "minutes": 48
+    },
+    {
+     "day": 66,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GM-QR-04",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Word problems and rates (15 questions)",
+       "minutes": 32,
+       "key": "d066-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d066-2"
+      }
+     ],
+     "minutes": 40
+    },
+    {
+     "day": 67,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GM-QR-04",
+       "questions": 12,
+       "timed": true,
+       "title": "Timed: Word problems and rates (12 questions)",
+       "minutes": 26,
+       "key": "d067-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d067-2"
+      }
+     ],
+     "minutes": 34
+    },
+    {
+     "day": 68,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GM-VR-05",
+       "title": "Lesson: Flaws and evaluation",
+       "minutes": 12,
+       "key": "d068-1"
+      },
+      {
+       "type": "practice",
+       "skill_id": "GM-VR-05",
+       "questions": 10,
+       "timed": false,
+       "title": "Practice: Flaws and evaluation (10 questions)",
+       "minutes": 20,
+       "key": "d068-2"
+      }
+     ],
+     "minutes": 32
+    },
+    {
+     "day": 69,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    },
+    {
+     "day": 70,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 11,
+   "skills": [
+    "GM-VR-05",
+    "GM-DI-05"
+   ],
+   "days": [
+    {
+     "day": 71,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GM-VR-05",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Flaws and evaluation (15 questions)",
+       "minutes": 29,
+       "key": "d071-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d071-2"
+      }
+     ],
+     "minutes": 37
+    },
+    {
+     "day": 72,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GM-VR-05",
+       "questions": 12,
+       "timed": true,
+       "title": "Timed: Flaws and evaluation (12 questions)",
+       "minutes": 23,
+       "key": "d072-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d072-2"
+      }
+     ],
+     "minutes": 31
+    },
+    {
+     "day": 73,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "unit_check",
+       "unit_id": "GM-V2",
+       "questions": 12,
+       "title": "Unit check: Critical reasoning (12 mixed questions)",
+       "minutes": 23,
+       "key": "d073-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d073-2"
+      }
+     ],
+     "minutes": 31
+    },
+    {
+     "day": 74,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GM-DI-05",
+       "title": "Lesson: Multi-source reasoning",
+       "minutes": 12,
+       "key": "d074-1"
+      },
+      {
+       "type": "practice",
+       "skill_id": "GM-DI-05",
+       "questions": 10,
+       "timed": false,
+       "title": "Practice: Multi-source reasoning (10 questions)",
+       "minutes": 22,
+       "key": "d074-2"
+      }
+     ],
+     "minutes": 34
+    },
+    {
+     "day": 75,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GM-DI-05",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Multi-source reasoning (15 questions)",
+       "minutes": 34,
+       "key": "d075-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d075-2"
+      }
+     ],
+     "minutes": 42
+    },
+    {
+     "day": 76,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    },
+    {
+     "day": 77,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 12,
+   "skills": [
+    "GM-DI-05",
+    "GM-QR-05"
+   ],
+   "days": [
+    {
+     "day": 78,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GM-DI-05",
+       "questions": 12,
+       "timed": true,
+       "title": "Timed: Multi-source reasoning (12 questions)",
+       "minutes": 27,
+       "key": "d078-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d078-2"
+      }
+     ],
+     "minutes": 35
+    },
+    {
+     "day": 79,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "unit_check",
+       "unit_id": "GM-D3",
+       "questions": 10,
+       "title": "Unit check: Multi-step data (10 mixed questions)",
+       "minutes": 22,
+       "key": "d079-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d079-2"
+      }
+     ],
+     "minutes": 30
+    },
+    {
+     "day": 80,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GM-QR-05",
+       "title": "Lesson: Counting, probability and statistics",
+       "minutes": 12,
+       "key": "d080-1"
+      },
+      {
+       "type": "practice",
+       "skill_id": "GM-QR-05",
+       "questions": 10,
+       "timed": false,
+       "title": "Practice: Counting, probability and statistics (10 questions)",
+       "minutes": 21,
+       "key": "d080-2"
+      }
+     ],
+     "minutes": 33
+    },
+    {
+     "day": 81,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GM-QR-05",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Counting, probability and statistics (15 questions)",
+       "minutes": 32,
+       "key": "d081-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d081-2"
+      }
+     ],
+     "minutes": 40
+    },
+    {
+     "day": 82,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GM-QR-05",
+       "questions": 12,
+       "timed": true,
+       "title": "Timed: Counting, probability and statistics (12 questions)",
+       "minutes": 26,
+       "key": "d082-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d082-2"
+      }
+     ],
+     "minutes": 34
+    },
+    {
+     "day": 83,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    },
+    {
+     "day": 84,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 13,
+   "skills": [],
+   "days": [
+    {
+     "day": 85,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "unit_check",
+       "unit_id": "GM-Q2",
+       "questions": 12,
+       "title": "Unit check: Algebra and counting (12 mixed questions)",
+       "minutes": 26,
+       "key": "d085-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d085-2"
+      }
+     ],
+     "minutes": 34
+    },
+    {
+     "day": 86,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 51,
+       "key": "d086-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d086-2"
+      }
+     ],
+     "minutes": 59
+    },
+    {
+     "day": 87,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "quantitative_reasoning",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Quantitative Reasoning (15 questions)",
+       "minutes": 32,
+       "key": "d087-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d087-2"
+      }
+     ],
+     "minutes": 40
+    },
+    {
+     "day": 88,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 51,
+       "key": "d088-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d088-2"
+      }
+     ],
+     "minutes": 59
+    },
+    {
+     "day": 89,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "verbal_reasoning",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Verbal Reasoning (15 questions)",
+       "minutes": 29,
+       "key": "d089-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d089-2"
+      }
+     ],
+     "minutes": 37
+    },
+    {
+     "day": 90,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    },
+    {
+     "day": 91,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 14,
+   "skills": [],
+   "days": [
+    {
+     "day": 92,
+     "kind": "mock",
+     "tasks": [
+      {
+       "type": "mock",
+       "number": 4,
+       "title": "Full mock exam 4 (three timed sections, with the break)",
+       "minutes": 145,
+       "key": "d092-1"
+      }
+     ],
+     "minutes": 145
+    },
+    {
+     "day": 93,
+     "kind": "review",
+     "tasks": [
+      {
+       "type": "mock_review",
+       "number": 4,
+       "title": "Review mock 4: sort every miss into its bin and redo it cold",
+       "minutes": 40,
+       "key": "d093-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d093-2"
+      }
+     ],
+     "minutes": 48
+    },
+    {
+     "day": 94,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 51,
+       "key": "d094-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d094-2"
+      }
+     ],
+     "minutes": 59
+    },
+    {
+     "day": 95,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "data_insights",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Data Insights (15 questions)",
+       "minutes": 34,
+       "key": "d095-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d095-2"
+      }
+     ],
+     "minutes": 42
+    },
+    {
+     "day": 96,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 51,
+       "key": "d096-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d096-2"
+      }
+     ],
+     "minutes": 59
+    },
+    {
+     "day": 97,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    },
+    {
+     "day": 98,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 15,
+   "skills": [],
+   "days": [
+    {
+     "day": 99,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "quantitative_reasoning",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Quantitative Reasoning (15 questions)",
+       "minutes": 32,
+       "key": "d099-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d099-2"
+      }
+     ],
+     "minutes": 40
+    },
+    {
+     "day": 100,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 51,
+       "key": "d100-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d100-2"
+      }
+     ],
+     "minutes": 59
+    },
+    {
+     "day": 101,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "verbal_reasoning",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Verbal Reasoning (15 questions)",
+       "minutes": 29,
+       "key": "d101-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d101-2"
+      }
+     ],
+     "minutes": 37
+    },
+    {
+     "day": 102,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 51,
+       "key": "d102-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d102-2"
+      }
+     ],
+     "minutes": 59
+    },
+    {
+     "day": 103,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "data_insights",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Data Insights (15 questions)",
+       "minutes": 34,
+       "key": "d103-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d103-2"
+      }
+     ],
+     "minutes": 42
+    },
+    {
+     "day": 104,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    },
+    {
+     "day": 105,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 16,
+   "skills": [],
+   "days": [
+    {
+     "day": 106,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 51,
+       "key": "d106-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d106-2"
+      }
+     ],
+     "minutes": 59
+    },
+    {
+     "day": 107,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "quantitative_reasoning",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Quantitative Reasoning (15 questions)",
+       "minutes": 32,
+       "key": "d107-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d107-2"
+      }
+     ],
+     "minutes": 40
+    },
+    {
+     "day": 108,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 51,
+       "key": "d108-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d108-2"
+      }
+     ],
+     "minutes": 59
+    },
+    {
+     "day": 109,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "verbal_reasoning",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Verbal Reasoning (15 questions)",
+       "minutes": 29,
+       "key": "d109-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d109-2"
+      }
+     ],
+     "minutes": 37
+    },
+    {
+     "day": 110,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 51,
+       "key": "d110-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d110-2"
+      }
+     ],
+     "minutes": 59
+    },
+    {
+     "day": 111,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    },
+    {
+     "day": 112,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 17,
+   "skills": [],
+   "days": [
+    {
+     "day": 113,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "data_insights",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Data Insights (15 questions)",
+       "minutes": 34,
+       "key": "d113-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d113-2"
+      }
+     ],
+     "minutes": 42
+    },
+    {
+     "day": 114,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 51,
+       "key": "d114-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d114-2"
+      }
+     ],
+     "minutes": 59
+    },
+    {
+     "day": 115,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "quantitative_reasoning",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Quantitative Reasoning (15 questions)",
+       "minutes": 32,
+       "key": "d115-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d115-2"
+      }
+     ],
+     "minutes": 40
+    },
+    {
+     "day": 116,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 51,
+       "key": "d116-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d116-2"
+      }
+     ],
+     "minutes": 59
+    },
+    {
+     "day": 117,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "verbal_reasoning",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Verbal Reasoning (15 questions)",
+       "minutes": 29,
+       "key": "d117-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d117-2"
+      }
+     ],
+     "minutes": 37
+    },
+    {
+     "day": 118,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    },
+    {
+     "day": 119,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 18,
+   "skills": [],
+   "days": [
+    {
+     "day": 120,
+     "kind": "mock",
+     "tasks": [
+      {
+       "type": "mock",
+       "number": 5,
+       "title": "Full mock exam 5 (three timed sections, with the break)",
+       "minutes": 145,
+       "key": "d120-1"
+      }
+     ],
+     "minutes": 145
+    },
+    {
+     "day": 121,
+     "kind": "review",
+     "tasks": [
+      {
+       "type": "mock_review",
+       "number": 5,
+       "title": "Review mock 5: sort every miss into its bin and redo it cold",
+       "minutes": 40,
+       "key": "d121-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d121-2"
+      }
+     ],
+     "minutes": 48
+    },
+    {
+     "day": 122,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 51,
+       "key": "d122-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d122-2"
+      }
+     ],
+     "minutes": 59
+    },
+    {
+     "day": 123,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "data_insights",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Data Insights (15 questions)",
+       "minutes": 34,
+       "key": "d123-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d123-2"
+      }
+     ],
+     "minutes": 42
+    },
+    {
+     "day": 124,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 51,
+       "key": "d124-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d124-2"
+      }
+     ],
+     "minutes": 59
+    },
+    {
+     "day": 125,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    },
+    {
+     "day": 126,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 19,
+   "skills": [],
+   "days": [
+    {
+     "day": 127,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "quantitative_reasoning",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Quantitative Reasoning (15 questions)",
+       "minutes": 32,
+       "key": "d127-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d127-2"
+      }
+     ],
+     "minutes": 40
+    },
+    {
+     "day": 128,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 51,
+       "key": "d128-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d128-2"
+      }
+     ],
+     "minutes": 59
+    },
+    {
+     "day": 129,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "verbal_reasoning",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Verbal Reasoning (15 questions)",
+       "minutes": 29,
+       "key": "d129-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d129-2"
+      }
+     ],
+     "minutes": 37
+    },
+    {
+     "day": 130,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 51,
+       "key": "d130-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d130-2"
+      }
+     ],
+     "minutes": 59
+    },
+    {
+     "day": 131,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "data_insights",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Data Insights (15 questions)",
+       "minutes": 34,
+       "key": "d131-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d131-2"
+      }
+     ],
+     "minutes": 42
+    },
+    {
+     "day": 132,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    },
+    {
+     "day": 133,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 20,
+   "skills": [],
+   "days": [
+    {
+     "day": 134,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 51,
+       "key": "d134-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d134-2"
+      }
+     ],
+     "minutes": 59
+    },
+    {
+     "day": 135,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "quantitative_reasoning",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Quantitative Reasoning (15 questions)",
+       "minutes": 32,
+       "key": "d135-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d135-2"
+      }
+     ],
+     "minutes": 40
+    },
+    {
+     "day": 136,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 51,
+       "key": "d136-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d136-2"
+      }
+     ],
+     "minutes": 59
+    },
+    {
+     "day": 137,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "verbal_reasoning",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Verbal Reasoning (15 questions)",
+       "minutes": 29,
+       "key": "d137-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d137-2"
+      }
+     ],
+     "minutes": 37
+    },
+    {
+     "day": 138,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 51,
+       "key": "d138-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d138-2"
+      }
+     ],
+     "minutes": 59
+    },
+    {
+     "day": 139,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    },
+    {
+     "day": 140,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 21,
+   "skills": [],
+   "days": [
+    {
+     "day": 141,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "data_insights",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Data Insights (15 questions)",
+       "minutes": 34,
+       "key": "d141-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d141-2"
+      }
+     ],
+     "minutes": 42
+    },
+    {
+     "day": 142,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 51,
+       "key": "d142-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d142-2"
+      }
+     ],
+     "minutes": 59
+    },
+    {
+     "day": 143,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "quantitative_reasoning",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Quantitative Reasoning (15 questions)",
+       "minutes": 32,
+       "key": "d143-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d143-2"
+      }
+     ],
+     "minutes": 40
+    },
+    {
+     "day": 144,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 51,
+       "key": "d144-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d144-2"
+      }
+     ],
+     "minutes": 59
+    },
+    {
+     "day": 145,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "verbal_reasoning",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Verbal Reasoning (15 questions)",
+       "minutes": 29,
+       "key": "d145-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d145-2"
+      }
+     ],
+     "minutes": 37
+    },
+    {
+     "day": 146,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    },
+    {
+     "day": 147,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 22,
+   "skills": [],
+   "days": [
+    {
+     "day": 148,
+     "kind": "mock",
+     "tasks": [
+      {
+       "type": "mock",
+       "number": 6,
+       "title": "Full mock exam 6 (three timed sections, with the break)",
+       "minutes": 145,
+       "key": "d148-1"
+      }
+     ],
+     "minutes": 145
+    },
+    {
+     "day": 149,
+     "kind": "review",
+     "tasks": [
+      {
+       "type": "mock_review",
+       "number": 6,
+       "title": "Review mock 6: sort every miss into its bin and redo it cold",
+       "minutes": 40,
+       "key": "d149-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d149-2"
+      }
+     ],
+     "minutes": 48
+    },
+    {
+     "day": 150,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 51,
+       "key": "d150-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d150-2"
+      }
+     ],
+     "minutes": 59
+    },
+    {
+     "day": 151,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "data_insights",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Data Insights (15 questions)",
+       "minutes": 34,
+       "key": "d151-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d151-2"
+      }
+     ],
+     "minutes": 42
+    },
+    {
+     "day": 152,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 51,
+       "key": "d152-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d152-2"
+      }
+     ],
+     "minutes": 59
+    },
+    {
+     "day": 153,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    },
+    {
+     "day": 154,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 23,
+   "skills": [],
+   "days": [
+    {
+     "day": 155,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "quantitative_reasoning",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Quantitative Reasoning (15 questions)",
+       "minutes": 32,
+       "key": "d155-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d155-2"
+      }
+     ],
+     "minutes": 40
+    },
+    {
+     "day": 156,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 51,
+       "key": "d156-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d156-2"
+      }
+     ],
+     "minutes": 59
+    },
+    {
+     "day": 157,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "verbal_reasoning",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Verbal Reasoning (15 questions)",
+       "minutes": 29,
+       "key": "d157-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d157-2"
+      }
+     ],
+     "minutes": 37
+    },
+    {
+     "day": 158,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 51,
+       "key": "d158-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d158-2"
+      }
+     ],
+     "minutes": 59
+    },
+    {
+     "day": 159,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "data_insights",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Data Insights (15 questions)",
+       "minutes": 34,
+       "key": "d159-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d159-2"
+      }
+     ],
+     "minutes": 42
+    },
+    {
+     "day": 160,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    },
+    {
+     "day": 161,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 24,
+   "skills": [],
+   "days": [
+    {
+     "day": 162,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 51,
+       "key": "d162-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d162-2"
+      }
+     ],
+     "minutes": 59
+    },
+    {
+     "day": 163,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "quantitative_reasoning",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Quantitative Reasoning (15 questions)",
+       "minutes": 32,
+       "key": "d163-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d163-2"
+      }
+     ],
+     "minutes": 40
+    },
+    {
+     "day": 164,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 51,
+       "key": "d164-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d164-2"
+      }
+     ],
+     "minutes": 59
+    },
+    {
+     "day": 165,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "verbal_reasoning",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Verbal Reasoning (15 questions)",
+       "minutes": 29,
+       "key": "d165-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d165-2"
+      }
+     ],
+     "minutes": 37
+    },
+    {
+     "day": 166,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 51,
+       "key": "d166-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d166-2"
+      }
+     ],
+     "minutes": 59
+    },
+    {
+     "day": 167,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    },
+    {
+     "day": 168,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 25,
+   "skills": [],
+   "days": [
+    {
+     "day": 169,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "data_insights",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Data Insights (15 questions)",
+       "minutes": 34,
+       "key": "d169-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d169-2"
+      }
+     ],
+     "minutes": 42
+    },
+    {
+     "day": 170,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 51,
+       "key": "d170-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d170-2"
+      }
+     ],
+     "minutes": 59
+    },
+    {
+     "day": 171,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "quantitative_reasoning",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Quantitative Reasoning (15 questions)",
+       "minutes": 32,
+       "key": "d171-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d171-2"
+      }
+     ],
+     "minutes": 40
+    },
+    {
+     "day": 172,
+     "kind": "mock",
+     "tasks": [
+      {
+       "type": "mock",
+       "number": 7,
+       "title": "Full mock exam 7 (three timed sections, with the break)",
+       "minutes": 145,
+       "key": "d172-1"
+      }
+     ],
+     "minutes": 145
+    },
+    {
+     "day": 173,
+     "kind": "review",
+     "tasks": [
+      {
+       "type": "mock_review",
+       "number": 7,
+       "title": "Review mock 7: sort every miss into its bin and redo it cold",
+       "minutes": 40,
+       "key": "d173-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d173-2"
+      }
+     ],
+     "minutes": 48
+    },
+    {
+     "day": 174,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    },
+    {
+     "day": 175,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 26,
+   "skills": [],
+   "days": [
+    {
+     "day": 176,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 51,
+       "key": "d176-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d176-2"
+      }
+     ],
+     "minutes": 59
+    },
+    {
+     "day": 177,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "verbal_reasoning",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Verbal Reasoning (15 questions)",
+       "minutes": 29,
+       "key": "d177-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d177-2"
+      }
+     ],
+     "minutes": 37
+    },
+    {
+     "day": 178,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 51,
+       "key": "d178-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d178-2"
+      }
+     ],
+     "minutes": 59
+    },
+    {
+     "day": 179,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "data_insights",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Data Insights (15 questions)",
+       "minutes": 34,
+       "key": "d179-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d179-2"
+      }
+     ],
+     "minutes": 42
+    },
+    {
+     "day": 180,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 51,
+       "key": "d180-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d180-2"
+      }
+     ],
+     "minutes": 59
+    },
+    {
+     "day": 181,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    },
+    {
+     "day": 182,
+     "kind": "light",
+     "tasks": [
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d182-1"
+      }
+     ],
+     "minutes": 8
+    }
+   ]
+  }
+ ]
+}

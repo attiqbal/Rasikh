@@ -2,7 +2,7 @@
 // hand-built path (content/sat/learning_path.json); every other live course gets one made from
 // its outline: a subject per section, a unit per domain. Pure functions, tested in
 // courses.test.ts; the React side is components/course.tsx.
-import { examName, examShort, learningPath, outlineOf, type LearningPath } from "./catalogue.ts";
+import { coursePaths, examName, examShort, learningPath, outlineOf, type LearningPath } from "./catalogue.ts";
 import { sectionName } from "./sections.ts";
 
 export const DEFAULT_COURSE = "sat";
@@ -48,16 +48,20 @@ export const sectionShort = (id: string) => SHORT[id] ?? sectionName(id);
 
 const paths = new Map<string, LearningPath>();
 
-/** The learning path of a course. Only the SAT's has foundation videos, unit checks and a guide. */
+/**
+ * The learning path of a course: hand-built (content/<exam>/learning_path.json) where there is
+ * one, else made from the outline (a subject per section, a unit per domain, no unit checks).
+ */
 export function pathFor(exam: string): LearningPath {
   if (exam === DEFAULT_COURSE) return learningPath;
+  if (coursePaths[exam]) return coursePaths[exam];
   const cached = paths.get(exam);
   if (cached) return cached;
   const outline = outlineOf(exam);
   const path: LearningPath = {
     version: `outline-${exam}`,
     subjects: (outline?.sections ?? []).map((s) => ({
-      id: s.id as LearningPath["subjects"][number]["id"],
+      id: s.id,
       name: sectionName(s.id),
       goal: `${s.domains.map((d) => d.name).join(", ")}.`,
       units: s.domains.map((d, i) => ({
@@ -74,8 +78,17 @@ export function pathFor(exam: string): LearningPath {
   return path;
 }
 
-/** Only the SAT's hand-built units have a unit check on the server (unit-check-v1). */
-export const hasUnitChecks = (exam: string) => exam === DEFAULT_COURSE;
+/** Outline-made paths start with "outline-"; only hand-built units have a unit check on the server. */
+export const isHandBuilt = (path: LearningPath) => !path.version.startsWith("outline-");
+/** Whether a course has unit checks (unit-check-v1): the SAT and every course with a hand-built path. */
+export const hasUnitChecks = (exam: string) => isHandBuilt(pathFor(exam));
+
+/** An essay skill (a unit with no unit check): it has a lesson and prompts but no question sets. */
+export function isEssaySkill(skillId: string): boolean {
+  return pathFor(examOfId(skillId)).subjects.some((s) => s.units.some((u) => u.check === false && u.skills.includes(skillId)));
+}
+/** Whether a course has a timed essay task (the GRE's Analyze an Issue). */
+export const hasEssay = (exam: string) => pathFor(exam).subjects.some((s) => s.units.some((u) => u.check === false));
 
 /** Sections a practice set can be drawn from, for the Quick set picker. Essay sections have none. */
 export function practiceSections(exam: string): { value: string; label: string }[] {

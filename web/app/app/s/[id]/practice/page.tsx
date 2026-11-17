@@ -1,10 +1,10 @@
 "use client";
 
 import { use, useEffect, useState, type ReactNode } from "react";
-import { Check, ClipboardCheck, Crosshair, Gauge, Layers, ShieldAlert, Timer } from "lucide-react";
+import { Check, ClipboardCheck, Crosshair, Gauge, Layers, PenLine, ShieldAlert, Timer } from "lucide-react";
 import { ApiError, get, newKey, post, type PracticeSet, type SkillRow } from "@/lib/api";
 import { skillInfo } from "@/lib/catalogue";
-import { hasUnitChecks, practiceSections } from "@/lib/courses";
+import { hasEssay, hasUnitChecks, practiceSections } from "@/lib/courses";
 import { unitCheckSize } from "@/lib/learning-path";
 import { useCourse } from "@/components/course";
 import { PageTitle } from "@/components/app-nav";
@@ -78,6 +78,7 @@ export default function PracticeHub({ params }: { params: Promise<{ id: string }
               body={due ? `${due} due now` : "Words, formulas, traps"}
               badge={due ?? 0}
             />
+            {hasEssay(course.exam) && <Tool href={`/app/s/${id}/writing`} icon={<PenLine />} title="Essay practice" body="30 minutes, 20 prompts" />}
             {/* The trap guide and its game are written for the SAT's question types. */}
             {course.isSat && <Tool href={`/app/s/${id}/traps`} icon={<ShieldAlert />} title="My traps" body="Your trip-ups" />}
             {course.isSat && <Tool href={`/app/s/${id}/spot`} icon={<Crosshair />} title="Spot the trap" body="Quick game" />}

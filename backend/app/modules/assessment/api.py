@@ -85,10 +85,10 @@ def create_set(
             if u is None or not plan:
                 raise NotFound
             pset = practice.create_set(
-                who.user, student_id, Selection(), sum(n for _, n in plan),
-                mix=[(Selection(skill_id=s), n) for s, n in plan],
+                who.user, student_id, Selection(exam=u.exam), sum(n for _, n in plan),
+                mix=[(Selection(skill_id=s, exam=u.exam), n) for s, n in plan],
                 unit={"unit_id": u.unit_id, "unit_check": learning_path.UNIT_CHECK_VERSION,
-                      "path_version": learning_path.version()})
+                      "path_version": learning_path.version(u.exam)})
         else:
             pick = Selection(body.section, body.domain, body.skill_id, exam=body.exam)
             pset = practice.create_set(who.user, student_id, pick, body.count, timed=body.timed)

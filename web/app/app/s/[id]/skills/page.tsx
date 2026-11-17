@@ -83,10 +83,10 @@ export default function Skills({ params }: { params: Promise<{ id: string }> }) 
                     return (
                       <li key={s.skill_id} className="flex flex-col gap-1">
                         <button
-                          onClick={() => practise(s)}
-                          // An essay skill has a lesson and prompts but no question sets to draw from.
-                          disabled={busy !== null || s.questions === 0}
-                          aria-label={s.questions === 0 ? `${s.name}: learn it from its lesson.` : `${s.name}: ${lv.label}. Practise this skill.`}
+                          // An essay skill has a lesson and prompts but no question sets: it opens the essay page.
+                          onClick={() => (s.questions === 0 ? (window.location.href = `/app/s/${id}/writing`) : practise(s))}
+                          disabled={busy !== null}
+                          aria-label={s.questions === 0 ? `${s.name}: open essay practice.` : `${s.name}: ${lv.label}. Practise this skill.`}
                           className="flex w-full flex-1 flex-col items-center gap-2 rounded-lg border border-border bg-card p-3 text-center"
                         >
                           <Ring value={lv.fill} max={3} size={64} thickness={6} stroke={lv.stroke}>

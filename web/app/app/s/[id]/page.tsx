@@ -5,6 +5,7 @@ import { CalendarCheck, Check } from "lucide-react";
 import { ApiError, get, newKey, post, type PlanState, type PracticeSet, type SkillMap, type SkillRow } from "@/lib/api";
 import { useMe } from "@/lib/session";
 import { useCourse } from "@/components/course";
+import { examQuery } from "@/lib/courses";
 import { DailyCard } from "@/components/streak";
 import { LiveExam } from "@/components/live-exam";
 import { Button, Card, ErrorNote, plural, useTabTitle } from "@/components/ui";
@@ -32,7 +33,7 @@ export default function Today({ params }: { params: Promise<{ id: string }> }) {
       <DailyCard studentId={id} exam={course.exam} />
       <NextSkill id={id} />
       {/* Study plans are built from the SAT course's lessons and mocks for now. */}
-      {course.isSat && <PlanToday id={id} />}
+      <PlanToday id={id} exam={course.exam} />
     </div>
   );
 }
@@ -49,13 +50,13 @@ function StudentNotFound() {
 }
 
 /** Today's tasks from the study plan, or an invitation to pick one. Hidden if plans are off. */
-function PlanToday({ id }: { id: string }) {
+function PlanToday({ id, exam }: { id: string; exam: string }) {
   const [state, setState] = useState<PlanState | null>(null);
   useEffect(() => {
-    get<PlanState>(`/students/${id}/study-plan?tz=${encodeURIComponent(tz())}`)
+    get<PlanState>(`/students/${id}/study-plan?tz=${encodeURIComponent(tz())}${examQuery(exam, "&")}`)
       .then(setState)
       .catch(() => setState(null));
-  }, [id]);
+  }, [id, exam]);
   if (!state) return null;
   if (!state.enrolled) {
     return (

@@ -51,7 +51,7 @@ export default async function Packages() {
     },
     {
       q: "Which courses do the study plans cover?",
-      a: "The day-by-day study plans are written for the Digital SAT today. Plans for the GRE and the GMAT are on the way; until then every lesson, practice set and mock exam for those courses is free.",
+      a: "All three: the Digital SAT, the GRE and the GMAT each have their own Sprint, Prep and Mastery plan. One package covers the plan for the course you are studying, and the lessons, practice sets and mock exams it schedules stay free.",
     },
     {
       q: "Who pays for students under 18?",

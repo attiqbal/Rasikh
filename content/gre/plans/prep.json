@@ -1,0 +1,1878 @@
+{
+ "plan_id": "prep",
+ "exam": "gre",
+ "version": 1,
+ "template_method": "course-plan-template-v1",
+ "status": "draft",
+ "title": "Prep: 3-month course",
+ "days": 91,
+ "target_minutes_per_day": 45,
+ "summary": "Thirteen weeks, six days a week, about 45 minutes a day. Every skill gets a learn day and a sharpen day, every unit ends with a unit check, then a second pass on your weakest skills. Five full mocks.",
+ "best_for": "Your test is about 3 months away: the standard full preparation.",
+ "mocks": 5,
+ "weeks": [
+  {
+   "week": 1,
+   "skills": [
+    "GRE-VR-07",
+    "GRE-QR-07"
+   ],
+   "days": [
+    {
+     "day": 1,
+     "kind": "mock",
+     "tasks": [
+      {
+       "type": "mock",
+       "number": 1,
+       "title": "Full mock exam 1: Verbal and Quant, two timed parts each",
+       "minutes": 90,
+       "key": "d001-1"
+      }
+     ],
+     "minutes": 90
+    },
+    {
+     "day": 2,
+     "kind": "review",
+     "tasks": [
+      {
+       "type": "mock_review",
+       "number": 1,
+       "title": "Review mock 1: sort every miss into its bin and redo it cold",
+       "minutes": 40,
+       "key": "d002-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d002-2"
+      }
+     ],
+     "minutes": 48
+    },
+    {
+     "day": 3,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GRE-VR-07",
+       "title": "Lesson: Vocabulary building",
+       "minutes": 12,
+       "key": "d003-1"
+      },
+      {
+       "type": "practice",
+       "skill_id": "GRE-VR-07",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Vocabulary building (15 questions)",
+       "minutes": 23,
+       "key": "d003-2"
+      }
+     ],
+     "minutes": 35
+    },
+    {
+     "day": 4,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GRE-VR-07",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Vocabulary building (15 questions)",
+       "minutes": 23,
+       "key": "d004-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d004-2"
+      }
+     ],
+     "minutes": 31
+    },
+    {
+     "day": 5,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GRE-QR-07",
+       "title": "Lesson: Fractions, decimals and estimation",
+       "minutes": 12,
+       "key": "d005-1"
+      },
+      {
+       "type": "practice",
+       "skill_id": "GRE-QR-07",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Fractions, decimals and estimation (15 questions)",
+       "minutes": 26,
+       "key": "d005-2"
+      }
+     ],
+     "minutes": 38
+    },
+    {
+     "day": 6,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GRE-QR-07",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Fractions, decimals and estimation (15 questions)",
+       "minutes": 26,
+       "key": "d006-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d006-2"
+      }
+     ],
+     "minutes": 34
+    },
+    {
+     "day": 7,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "skills": [
+    "GRE-AW-01",
+    "GRE-QR-01",
+    "GRE-VR-01"
+   ],
+   "days": [
+    {
+     "day": 8,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GRE-AW-01",
+       "title": "Lesson: Analyze an Issue essay",
+       "minutes": 12,
+       "key": "d008-1"
+      },
+      {
+       "type": "essay",
+       "skill_id": "GRE-AW-01",
+       "title": "Write a timed Issue essay (30 minutes), then check it against the list",
+       "minutes": 35,
+       "key": "d008-2"
+      }
+     ],
+     "minutes": 47
+    },
+    {
+     "day": 9,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "essay",
+       "skill_id": "GRE-AW-01",
+       "title": "Write a timed Issue essay (30 minutes), then check it against the list",
+       "minutes": 35,
+       "key": "d009-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d009-2"
+      }
+     ],
+     "minutes": 43
+    },
+    {
+     "day": 10,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GRE-QR-01",
+       "title": "Lesson: Arithmetic and number properties",
+       "minutes": 12,
+       "key": "d010-1"
+      },
+      {
+       "type": "practice",
+       "skill_id": "GRE-QR-01",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Arithmetic and number properties (15 questions)",
+       "minutes": 26,
+       "key": "d010-2"
+      }
+     ],
+     "minutes": 38
+    },
+    {
+     "day": 11,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GRE-QR-01",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Arithmetic and number properties (15 questions)",
+       "minutes": 26,
+       "key": "d011-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d011-2"
+      }
+     ],
+     "minutes": 34
+    },
+    {
+     "day": 12,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GRE-VR-01",
+       "title": "Lesson: Text completion, one blank",
+       "minutes": 12,
+       "key": "d012-1"
+      },
+      {
+       "type": "practice",
+       "skill_id": "GRE-VR-01",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Text completion, one blank (15 questions)",
+       "minutes": 23,
+       "key": "d012-2"
+      }
+     ],
+     "minutes": 35
+    },
+    {
+     "day": 13,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GRE-VR-01",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Text completion, one blank (15 questions)",
+       "minutes": 23,
+       "key": "d013-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d013-2"
+      }
+     ],
+     "minutes": 31
+    },
+    {
+     "day": 14,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "skills": [
+    "GRE-QR-02",
+    "GRE-QR-03",
+    "GRE-VR-02"
+   ],
+   "days": [
+    {
+     "day": 15,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GRE-QR-02",
+       "title": "Lesson: Ratio, percent and rates",
+       "minutes": 12,
+       "key": "d015-1"
+      },
+      {
+       "type": "practice",
+       "skill_id": "GRE-QR-02",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Ratio, percent and rates (15 questions)",
+       "minutes": 26,
+       "key": "d015-2"
+      }
+     ],
+     "minutes": 38
+    },
+    {
+     "day": 16,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GRE-QR-02",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Ratio, percent and rates (15 questions)",
+       "minutes": 26,
+       "key": "d016-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d016-2"
+      }
+     ],
+     "minutes": 34
+    },
+    {
+     "day": 17,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "unit_check",
+       "unit_id": "GRE-Q1",
+       "questions": 12,
+       "title": "Unit check: Number foundations (12 mixed questions)",
+       "minutes": 21,
+       "key": "d017-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d017-2"
+      }
+     ],
+     "minutes": 29
+    },
+    {
+     "day": 18,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GRE-QR-03",
+       "title": "Lesson: Equations, inequalities and absolute value",
+       "minutes": 12,
+       "key": "d018-1"
+      },
+      {
+       "type": "practice",
+       "skill_id": "GRE-QR-03",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Equations, inequalities and absolute value (15 questions)",
+       "minutes": 26,
+       "key": "d018-2"
+      }
+     ],
+     "minutes": 38
+    },
+    {
+     "day": 19,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GRE-QR-03",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Equations, inequalities and absolute value (15 questions)",
+       "minutes": 26,
+       "key": "d019-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d019-2"
+      }
+     ],
+     "minutes": 34
+    },
+    {
+     "day": 20,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GRE-VR-02",
+       "title": "Lesson: Text completion, two or three blanks",
+       "minutes": 12,
+       "key": "d020-1"
+      },
+      {
+       "type": "practice",
+       "skill_id": "GRE-VR-02",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Text completion, two or three blanks (15 questions)",
+       "minutes": 23,
+       "key": "d020-2"
+      }
+     ],
+     "minutes": 35
+    },
+    {
+     "day": 21,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "skills": [
+    "GRE-VR-02",
+    "GRE-QR-04",
+    "GRE-VR-03"
+   ],
+   "days": [
+    {
+     "day": 22,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GRE-VR-02",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Text completion, two or three blanks (15 questions)",
+       "minutes": 23,
+       "key": "d022-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d022-2"
+      }
+     ],
+     "minutes": 31
+    },
+    {
+     "day": 23,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GRE-QR-04",
+       "title": "Lesson: Exponents and functions",
+       "minutes": 12,
+       "key": "d023-1"
+      },
+      {
+       "type": "practice",
+       "skill_id": "GRE-QR-04",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Exponents and functions (15 questions)",
+       "minutes": 26,
+       "key": "d023-2"
+      }
+     ],
+     "minutes": 38
+    },
+    {
+     "day": 24,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GRE-QR-04",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Exponents and functions (15 questions)",
+       "minutes": 26,
+       "key": "d024-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d024-2"
+      }
+     ],
+     "minutes": 34
+    },
+    {
+     "day": 25,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GRE-VR-03",
+       "title": "Lesson: Sentence equivalence",
+       "minutes": 12,
+       "key": "d025-1"
+      },
+      {
+       "type": "practice",
+       "skill_id": "GRE-VR-03",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Sentence equivalence (15 questions)",
+       "minutes": 23,
+       "key": "d025-2"
+      }
+     ],
+     "minutes": 35
+    },
+    {
+     "day": 26,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GRE-VR-03",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Sentence equivalence (15 questions)",
+       "minutes": 23,
+       "key": "d026-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d026-2"
+      }
+     ],
+     "minutes": 31
+    },
+    {
+     "day": 27,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "unit_check",
+       "unit_id": "GRE-V1",
+       "questions": 12,
+       "title": "Unit check: Words and blanks (12 mixed questions)",
+       "minutes": 18,
+       "key": "d027-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d027-2"
+      }
+     ],
+     "minutes": 26
+    },
+    {
+     "day": 28,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 5,
+   "skills": [
+    "GRE-QR-08",
+    "GRE-QR-11"
+   ],
+   "days": [
+    {
+     "day": 29,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GRE-QR-08",
+       "title": "Lesson: Rates, work and word problems",
+       "minutes": 12,
+       "key": "d029-1"
+      },
+      {
+       "type": "practice",
+       "skill_id": "GRE-QR-08",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Rates, work and word problems (15 questions)",
+       "minutes": 26,
+       "key": "d029-2"
+      }
+     ],
+     "minutes": 38
+    },
+    {
+     "day": 30,
+     "kind": "mock",
+     "tasks": [
+      {
+       "type": "mock",
+       "number": 2,
+       "title": "Full mock exam 2: Verbal and Quant, two timed parts each",
+       "minutes": 90,
+       "key": "d030-1"
+      }
+     ],
+     "minutes": 90
+    },
+    {
+     "day": 31,
+     "kind": "review",
+     "tasks": [
+      {
+       "type": "mock_review",
+       "number": 2,
+       "title": "Review mock 2: sort every miss into its bin and redo it cold",
+       "minutes": 40,
+       "key": "d031-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d031-2"
+      }
+     ],
+     "minutes": 48
+    },
+    {
+     "day": 32,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GRE-QR-08",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Rates, work and word problems (15 questions)",
+       "minutes": 26,
+       "key": "d032-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d032-2"
+      }
+     ],
+     "minutes": 34
+    },
+    {
+     "day": 33,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GRE-QR-11",
+       "title": "Lesson: Coordinate geometry and function graphs",
+       "minutes": 12,
+       "key": "d033-1"
+      },
+      {
+       "type": "practice",
+       "skill_id": "GRE-QR-11",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Coordinate geometry and function graphs (15 questions)",
+       "minutes": 26,
+       "key": "d033-2"
+      }
+     ],
+     "minutes": 38
+    },
+    {
+     "day": 34,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GRE-QR-11",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Coordinate geometry and function graphs (15 questions)",
+       "minutes": 26,
+       "key": "d034-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d034-2"
+      }
+     ],
+     "minutes": 34
+    },
+    {
+     "day": 35,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 6,
+   "skills": [
+    "GRE-VR-04",
+    "GRE-QR-05",
+    "GRE-VR-05"
+   ],
+   "days": [
+    {
+     "day": 36,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "unit_check",
+       "unit_id": "GRE-Q2",
+       "questions": 12,
+       "title": "Unit check: Algebra (12 mixed questions)",
+       "minutes": 21,
+       "key": "d036-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d036-2"
+      }
+     ],
+     "minutes": 29
+    },
+    {
+     "day": 37,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GRE-VR-04",
+       "title": "Lesson: Main idea and detail",
+       "minutes": 12,
+       "key": "d037-1"
+      },
+      {
+       "type": "practice",
+       "skill_id": "GRE-VR-04",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Main idea and detail (15 questions)",
+       "minutes": 23,
+       "key": "d037-2"
+      }
+     ],
+     "minutes": 35
+    },
+    {
+     "day": 38,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GRE-VR-04",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Main idea and detail (15 questions)",
+       "minutes": 23,
+       "key": "d038-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d038-2"
+      }
+     ],
+     "minutes": 31
+    },
+    {
+     "day": 39,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GRE-QR-05",
+       "title": "Lesson: Geometry",
+       "minutes": 12,
+       "key": "d039-1"
+      },
+      {
+       "type": "practice",
+       "skill_id": "GRE-QR-05",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Geometry (15 questions)",
+       "minutes": 26,
+       "key": "d039-2"
+      }
+     ],
+     "minutes": 38
+    },
+    {
+     "day": 40,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GRE-QR-05",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Geometry (15 questions)",
+       "minutes": 26,
+       "key": "d040-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d040-2"
+      }
+     ],
+     "minutes": 34
+    },
+    {
+     "day": 41,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GRE-VR-05",
+       "title": "Lesson: Inference and author's purpose",
+       "minutes": 12,
+       "key": "d041-1"
+      },
+      {
+       "type": "practice",
+       "skill_id": "GRE-VR-05",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Inference and author's purpose (15 questions)",
+       "minutes": 23,
+       "key": "d041-2"
+      }
+     ],
+     "minutes": 35
+    },
+    {
+     "day": 42,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 7,
+   "skills": [
+    "GRE-VR-05",
+    "GRE-QR-06",
+    "GRE-QR-10"
+   ],
+   "days": [
+    {
+     "day": 43,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GRE-VR-05",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Inference and author's purpose (15 questions)",
+       "minutes": 23,
+       "key": "d043-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d043-2"
+      }
+     ],
+     "minutes": 31
+    },
+    {
+     "day": 44,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GRE-QR-06",
+       "title": "Lesson: Statistics, counting and probability",
+       "minutes": 12,
+       "key": "d044-1"
+      },
+      {
+       "type": "practice",
+       "skill_id": "GRE-QR-06",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Statistics, counting and probability (15 questions)",
+       "minutes": 26,
+       "key": "d044-2"
+      }
+     ],
+     "minutes": 38
+    },
+    {
+     "day": 45,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GRE-QR-06",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Statistics, counting and probability (15 questions)",
+       "minutes": 26,
+       "key": "d045-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d045-2"
+      }
+     ],
+     "minutes": 34
+    },
+    {
+     "day": 46,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GRE-QR-10",
+       "title": "Lesson: Data interpretation sets",
+       "minutes": 12,
+       "key": "d046-1"
+      },
+      {
+       "type": "practice",
+       "skill_id": "GRE-QR-10",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Data interpretation sets (15 questions)",
+       "minutes": 26,
+       "key": "d046-2"
+      }
+     ],
+     "minutes": 38
+    },
+    {
+     "day": 47,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GRE-QR-10",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Data interpretation sets (15 questions)",
+       "minutes": 26,
+       "key": "d047-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d047-2"
+      }
+     ],
+     "minutes": 34
+    },
+    {
+     "day": 48,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "unit_check",
+       "unit_id": "GRE-Q3",
+       "questions": 12,
+       "title": "Unit check: Geometry and data (12 mixed questions)",
+       "minutes": 21,
+       "key": "d048-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d048-2"
+      }
+     ],
+     "minutes": 29
+    },
+    {
+     "day": 49,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 8,
+   "skills": [
+    "GRE-VR-06",
+    "GRE-QR-09"
+   ],
+   "days": [
+    {
+     "day": 50,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GRE-VR-06",
+       "title": "Lesson: Argument evaluation",
+       "minutes": 12,
+       "key": "d050-1"
+      },
+      {
+       "type": "practice",
+       "skill_id": "GRE-VR-06",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Argument evaluation (15 questions)",
+       "minutes": 23,
+       "key": "d050-2"
+      }
+     ],
+     "minutes": 35
+    },
+    {
+     "day": 51,
+     "kind": "mock",
+     "tasks": [
+      {
+       "type": "mock",
+       "number": 3,
+       "title": "Full mock exam 3: Verbal and Quant, two timed parts each",
+       "minutes": 90,
+       "key": "d051-1"
+      }
+     ],
+     "minutes": 90
+    },
+    {
+     "day": 52,
+     "kind": "review",
+     "tasks": [
+      {
+       "type": "mock_review",
+       "number": 3,
+       "title": "Review mock 3: sort every miss into its bin and redo it cold",
+       "minutes": 40,
+       "key": "d052-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d052-2"
+      }
+     ],
+     "minutes": 48
+    },
+    {
+     "day": 53,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GRE-VR-06",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Argument evaluation (15 questions)",
+       "minutes": 23,
+       "key": "d053-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d053-2"
+      }
+     ],
+     "minutes": 31
+    },
+    {
+     "day": 54,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "unit_check",
+       "unit_id": "GRE-V2",
+       "questions": 12,
+       "title": "Unit check: Reading passages (12 mixed questions)",
+       "minutes": 18,
+       "key": "d054-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d054-2"
+      }
+     ],
+     "minutes": 26
+    },
+    {
+     "day": 55,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "reading",
+       "skill_id": "GRE-QR-09",
+       "title": "Lesson: Quantitative comparison strategy",
+       "minutes": 12,
+       "key": "d055-1"
+      },
+      {
+       "type": "practice",
+       "skill_id": "GRE-QR-09",
+       "questions": 15,
+       "timed": false,
+       "title": "Practice: Quantitative comparison strategy (15 questions)",
+       "minutes": 26,
+       "key": "d055-2"
+      }
+     ],
+     "minutes": 38
+    },
+    {
+     "day": 56,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 9,
+   "skills": [
+    "GRE-QR-09"
+   ],
+   "days": [
+    {
+     "day": 57,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "practice",
+       "skill_id": "GRE-QR-09",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed: Quantitative comparison strategy (15 questions)",
+       "minutes": 26,
+       "key": "d057-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d057-2"
+      }
+     ],
+     "minutes": 34
+    },
+    {
+     "day": 58,
+     "kind": "learn",
+     "tasks": [
+      {
+       "type": "unit_check",
+       "unit_id": "GRE-Q4",
+       "questions": 10,
+       "title": "Unit check: Quantitative comparison (10 mixed questions)",
+       "minutes": 17,
+       "key": "d058-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d058-2"
+      }
+     ],
+     "minutes": 25
+    },
+    {
+     "day": 59,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 39,
+       "key": "d059-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d059-2"
+      }
+     ],
+     "minutes": 47
+    },
+    {
+     "day": 60,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "verbal_reasoning",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Verbal Reasoning (15 questions)",
+       "minutes": 23,
+       "key": "d060-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d060-2"
+      }
+     ],
+     "minutes": 31
+    },
+    {
+     "day": 61,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 39,
+       "key": "d061-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d061-2"
+      }
+     ],
+     "minutes": 47
+    },
+    {
+     "day": 62,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "quantitative_reasoning",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Quantitative Reasoning (15 questions)",
+       "minutes": 26,
+       "key": "d062-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d062-2"
+      }
+     ],
+     "minutes": 34
+    },
+    {
+     "day": 63,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 10,
+   "skills": [],
+   "days": [
+    {
+     "day": 64,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 39,
+       "key": "d064-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d064-2"
+      }
+     ],
+     "minutes": 47
+    },
+    {
+     "day": 65,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "verbal_reasoning",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Verbal Reasoning (15 questions)",
+       "minutes": 23,
+       "key": "d065-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d065-2"
+      }
+     ],
+     "minutes": 31
+    },
+    {
+     "day": 66,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 39,
+       "key": "d066-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d066-2"
+      }
+     ],
+     "minutes": 47
+    },
+    {
+     "day": 67,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "essay",
+       "skill_id": "GRE-AW-01",
+       "title": "Write a timed Issue essay (30 minutes), then check it against the list",
+       "minutes": 35,
+       "key": "d067-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d067-2"
+      }
+     ],
+     "minutes": 43
+    },
+    {
+     "day": 68,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 39,
+       "key": "d068-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d068-2"
+      }
+     ],
+     "minutes": 47
+    },
+    {
+     "day": 69,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "verbal_reasoning",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Verbal Reasoning (15 questions)",
+       "minutes": 23,
+       "key": "d069-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d069-2"
+      }
+     ],
+     "minutes": 31
+    },
+    {
+     "day": 70,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 11,
+   "skills": [],
+   "days": [
+    {
+     "day": 71,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 39,
+       "key": "d071-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d071-2"
+      }
+     ],
+     "minutes": 47
+    },
+    {
+     "day": 72,
+     "kind": "mock",
+     "tasks": [
+      {
+       "type": "mock",
+       "number": 4,
+       "title": "Full mock exam 4: Verbal and Quant, two timed parts each",
+       "minutes": 90,
+       "key": "d072-1"
+      }
+     ],
+     "minutes": 90
+    },
+    {
+     "day": 73,
+     "kind": "review",
+     "tasks": [
+      {
+       "type": "mock_review",
+       "number": 4,
+       "title": "Review mock 4: sort every miss into its bin and redo it cold",
+       "minutes": 40,
+       "key": "d073-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d073-2"
+      }
+     ],
+     "minutes": 48
+    },
+    {
+     "day": 74,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "quantitative_reasoning",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Quantitative Reasoning (15 questions)",
+       "minutes": 26,
+       "key": "d074-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d074-2"
+      }
+     ],
+     "minutes": 34
+    },
+    {
+     "day": 75,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 39,
+       "key": "d075-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d075-2"
+      }
+     ],
+     "minutes": 47
+    },
+    {
+     "day": 76,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "verbal_reasoning",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Verbal Reasoning (15 questions)",
+       "minutes": 23,
+       "key": "d076-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d076-2"
+      }
+     ],
+     "minutes": 31
+    },
+    {
+     "day": 77,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 12,
+   "skills": [],
+   "days": [
+    {
+     "day": 78,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 39,
+       "key": "d078-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d078-2"
+      }
+     ],
+     "minutes": 47
+    },
+    {
+     "day": 79,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "essay",
+       "skill_id": "GRE-AW-01",
+       "title": "Write a timed Issue essay (30 minutes), then check it against the list",
+       "minutes": 35,
+       "key": "d079-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d079-2"
+      }
+     ],
+     "minutes": 43
+    },
+    {
+     "day": 80,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 39,
+       "key": "d080-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d080-2"
+      }
+     ],
+     "minutes": 47
+    },
+    {
+     "day": 81,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "verbal_reasoning",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Verbal Reasoning (15 questions)",
+       "minutes": 23,
+       "key": "d081-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d081-2"
+      }
+     ],
+     "minutes": 31
+    },
+    {
+     "day": 82,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 39,
+       "key": "d082-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d082-2"
+      }
+     ],
+     "minutes": 47
+    },
+    {
+     "day": 83,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "quantitative_reasoning",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Quantitative Reasoning (15 questions)",
+       "minutes": 26,
+       "key": "d083-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d083-2"
+      }
+     ],
+     "minutes": 34
+    },
+    {
+     "day": 84,
+     "kind": "rest",
+     "tasks": [],
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "week": 13,
+   "skills": [],
+   "days": [
+    {
+     "day": 85,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 39,
+       "key": "d085-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d085-2"
+      }
+     ],
+     "minutes": 47
+    },
+    {
+     "day": 86,
+     "kind": "mock",
+     "tasks": [
+      {
+       "type": "mock",
+       "number": 5,
+       "title": "Full mock exam 5: Verbal and Quant, two timed parts each",
+       "minutes": 90,
+       "key": "d086-1"
+      }
+     ],
+     "minutes": 90
+    },
+    {
+     "day": 87,
+     "kind": "review",
+     "tasks": [
+      {
+       "type": "mock_review",
+       "number": 5,
+       "title": "Review mock 5: sort every miss into its bin and redo it cold",
+       "minutes": 40,
+       "key": "d087-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d087-2"
+      }
+     ],
+     "minutes": 48
+    },
+    {
+     "day": 88,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "practice",
+       "section": "verbal_reasoning",
+       "questions": 15,
+       "timed": true,
+       "title": "Timed mixed set: Verbal Reasoning (15 questions)",
+       "minutes": 23,
+       "key": "d088-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d088-2"
+      }
+     ],
+     "minutes": 31
+    },
+    {
+     "day": 89,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "focus",
+       "choose": "weakest_skills",
+       "count": 3,
+       "questions": 8,
+       "title": "Focus: your 3 weakest skills (8 questions each)",
+       "minutes": 39,
+       "key": "d089-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d089-2"
+      }
+     ],
+     "minutes": 47
+    },
+    {
+     "day": 90,
+     "kind": "focus",
+     "tasks": [
+      {
+       "type": "essay",
+       "skill_id": "GRE-AW-01",
+       "title": "Write a timed Issue essay (30 minutes), then check it against the list",
+       "minutes": 35,
+       "key": "d090-1"
+      },
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d090-2"
+      }
+     ],
+     "minutes": 43
+    },
+    {
+     "day": 91,
+     "kind": "light",
+     "tasks": [
+      {
+       "type": "flashcards",
+       "title": "Flashcards due today",
+       "minutes": 8,
+       "key": "d091-1"
+      }
+     ],
+     "minutes": 8
+    }
+   ]
+  }
+ ]
+}

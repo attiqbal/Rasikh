@@ -86,7 +86,7 @@ export default function MockHub({ params }: { params: Promise<{ id: string }> })
         <p className="text-sm text-muted-foreground">
           About {Math.floor(total / 60)} hour{Math.floor(total / 60) === 1 ? "" : "s"} {total % 60} minutes in all. The second {course.isSat ? "module" : "part"} of each section gets
           easier or harder depending on how the first one went.
-          {essay ? ` The ${sectionName(essay.id)} essay is not part of the mock: practise it from its lesson on the Learn tab.` : ""}
+          {essay && <>{" "}The {sectionName(essay.id)} essay is not part of the mock: <a className="font-semibold text-primary underline underline-offset-4" href={`/app/s/${id}/writing`}>write it against the clock here</a>.</>}
         </p>
         <Button onClick={() => start("mock")} disabled={busy !== null}>{busy === "mock" ? "Building your mock…" : "Start a mock exam"}</Button>
         <Button variant="ghost" onClick={() => start("practice")} disabled={busy !== null}>

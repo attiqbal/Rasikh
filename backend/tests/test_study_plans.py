@@ -205,3 +205,86 @@ def test_ending_a_plan_lets_the_student_switch(client: TestClient, mail: FakeEma
     client.post(url, json={"plan_id": "sprint"}, headers=csrf)
     assert client.post(f"{url}/end", headers=csrf).json() == {"enrolled": False}
     assert client.post(url, json={"plan_id": "prep"}, headers=csrf).status_code == 201
+
+
+# ---------------------------------------------------------------- other courses (GRE, GMAT)
+COURSES = ("gre", "gmat")
+
+
+@pytest.mark.parametrize("exam", COURSES)
+@pytest.mark.parametrize("plan_id", PLANS)
+def test_course_plans_teach_every_skill_and_check_every_unit(exam: str, plan_id: str) -> None:
+    from app.modules.curriculum import learning_path
+
+    plan = templates.get(plan_id, exam)
+    assert plan is not None and plan.exam == exam
+    days, mocks = PLANS[plan_id]
+    assert plan.days == days and [d["day"] for d in plan.all_days()] == list(range(1, days + 1))
+    tasks = [t for d in plan.all_days() for t in d["tasks"]]
+    skills = {s["skill_id"] for s in json.loads(
+        (templates.plan_dir(exam).parent / "blueprint/skills.json").read_text())["skills"]}
+    essay = learning_path.essay_skills(exam)
+    assert {t["skill_id"] for t in tasks if t["type"] == "reading"} == skills  # a lesson each
+    assert {t["skill_id"] for t in tasks if t["type"] == "practice" and "skill_id" in t} == (
+        skills - essay)
+    assert {t["skill_id"] for t in tasks if t["type"] == "essay"} == set(essay)
+    checks = [t["unit_id"] for t in tasks if t["type"] == "unit_check"]
+    assert sorted(checks) == sorted(u.unit_id for u in learning_path.units(exam) if u.check)
+    assert not any(t["type"] in ("video", "spot_trap") for t in tasks)  # lessons carry the teaching
+    assert sum(t["type"] == "mock" for t in tasks) == mocks == plan.raw["mocks"]
+    assert sum(t["type"] == "mock_review" for t in tasks) == mocks
+    assert plan.all_days()[0]["kind"] == "mock"  # every plan starts with the diagnostic mock
+    # the same tier ids in every course: one package covers the plan of the course you study
+    assert [p.plan_id for p in templates.load_all(exam)] == ["sprint", "prep", "mastery"]
+
+
+def test_committed_course_plans_match_their_generator() -> None:
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[2]
+    r = subprocess.run(  # noqa: S603 - fixed arguments, our own script
+        [sys.executable, str(root / "scripts/plans/build_course_plans.py"), "--check"],
+        capture_output=True, text=True, check=False)
+    assert r.returncode == 0, r.stderr
+
+
+@pytest.mark.usefixtures("plans_on")
+def test_a_student_can_follow_one_plan_per_course(
+    client: TestClient, mail: FakeEmailSender
+) -> None:
+    sid, csrf = consented_student(client, mail)
+    url = f"/api/v1/students/{sid}/study-plan"
+    assert [p["exam"] for p in client.get("/api/v1/study-plans?exam=gre").json()["plans"]] == (
+        ["gre"] * 3)
+    assert client.get("/api/v1/study-plans/prep?exam=gmat").json()["exam"] == "gmat"
+    assert client.post(url, json={"plan_id": "sprint"}, headers=csrf).status_code == 201
+    r = client.post(url, json={"plan_id": "prep", "exam": "gre"}, headers=csrf)
+    assert r.status_code == 201, r.text
+    assert r.json()["exam"] == "gre" and r.json()["plan_id"] == "prep"
+    # each course keeps its own plan, tasks and progress
+    assert client.get(url).json()["plan_id"] == "sprint"
+    gre = client.get(f"{url}?exam=gre").json()
+    assert gre["plan_id"] == "prep" and gre["today"]["kind"] == "mock"
+    key = gre["today"]["tasks"][0]["key"]
+    assert client.put(f"{url}/tasks/{key}?exam=gre", json={"done": True},
+                      headers=csrf).status_code == 200
+    assert client.get(f"{url}?exam=gre").json()["progress"]["done"] == 1
+    assert client.get(url).json()["progress"]["done"] == 0
+    # a second GRE plan is refused until the first is ended; ending it leaves the SAT plan alone
+    assert client.post(url, json={"plan_id": "sprint", "exam": "gre"},
+                       headers=csrf).status_code == 409
+    assert client.post(f"{url}/end?exam=gre", headers=csrf).json() == {"enrolled": False}
+    assert client.get(f"{url}?exam=gre").json() == {"enrolled": False}
+    assert client.get(url).json()["plan_id"] == "sprint"
+    # focus days pick from the course's own skills and never the essay, which has no questions
+    client.post(url, json={"plan_id": "prep", "exam": "gre"}, headers=csrf)
+    focus = [t for w in range(1, 14)
+             for d in client.get(f"{url}/weeks/{w}?exam=gre").json()["days"]
+             for t in d["tasks"] if t["type"] == "focus"]
+    assert focus and all(s["skill_id"].startswith("GRE-") and s["skill_id"] != "GRE-AW-01"
+                         for t in focus for s in t["skills"])
+    for bad in ("cfa-l1", "nope"):  # planned or unknown courses have no plans
+        assert client.get(f"/api/v1/study-plans?exam={bad}").status_code == 404
+        assert client.get(f"{url}?exam={bad}").status_code == 404

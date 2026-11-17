@@ -1,0 +1,104 @@
+{
+ "path_version": "gmat-learning-path-v1",
+ "note": "The GMAT Focus Edition in teaching order: per section, units from foundations to the question types built on them, each followed by a unit check (a mixed practice set over the unit's skills). Every skill appears in exactly one unit. Checked by backend/tests/test_learning_path.py.",
+ "subjects": [
+  {
+   "id": "quantitative_reasoning",
+   "name": "Quantitative Reasoning",
+   "goal": "No calculator here, so mental maths comes first, then number properties, algebra and counting.",
+   "units": [
+    {
+     "id": "GM-Q1",
+     "title": "Number sense",
+     "summary": "Mental maths and estimation, number properties, then percents, ratios and rates.",
+     "basics": [],
+     "skills": [
+      "GM-QR-06",
+      "GM-QR-01",
+      "GM-QR-02"
+     ]
+    },
+    {
+     "id": "GM-Q2",
+     "title": "Algebra and counting",
+     "summary": "Equations and inequalities, word problems and rates, then counting, probability and statistics.",
+     "basics": [],
+     "skills": [
+      "GM-QR-03",
+      "GM-QR-04",
+      "GM-QR-05"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "verbal_reasoning",
+   "name": "Verbal Reasoning",
+   "goal": "Read for structure first, then take arguments apart.",
+   "units": [
+    {
+     "id": "GM-V1",
+     "title": "Reading comprehension",
+     "summary": "Map the passage, find its main idea, then answer inference and detail questions from the text.",
+     "basics": [],
+     "skills": [
+      "GM-VR-01",
+      "GM-VR-02"
+     ]
+    },
+    {
+     "id": "GM-V2",
+     "title": "Critical reasoning",
+     "summary": "Find the assumption, then strengthen, weaken and evaluate the argument built on it.",
+     "basics": [],
+     "skills": [
+      "GM-VR-03",
+      "GM-VR-04",
+      "GM-VR-05"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "data_insights",
+   "name": "Data Insights",
+   "goal": "Data sufficiency logic first, then tables and graphs, then the questions that mix several sources.",
+   "units": [
+    {
+     "id": "GM-D1",
+     "title": "Data sufficiency",
+     "summary": "Decide whether you could answer, without answering: the rules and the common traps.",
+     "basics": [],
+     "skills": [
+      "GM-DI-01"
+     ]
+    },
+    {
+     "id": "GM-D2",
+     "title": "Tables and graphs",
+     "summary": "Sort a table to test statements, then read charts and complete statements about them.",
+     "basics": [],
+     "skills": [
+      "GM-DI-02",
+      "GM-DI-03"
+     ]
+    },
+    {
+     "id": "GM-D3",
+     "title": "Multi-step data",
+     "summary": "Two-part answers, and questions that draw on several tabs of information.",
+     "basics": [],
+     "skills": [
+      "GM-DI-04",
+      "GM-DI-05"
+     ]
+    }
+   ]
+  }
+ ],
+ "exam_guide": {
+  "title": "The GMAT",
+  "summary": "",
+  "units": []
+ }
+}

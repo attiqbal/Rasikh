@@ -48,6 +48,31 @@ def test_unit_check_size_is_fixed_by_code() -> None:
         ("MATH-PSD-01", 5), ("MATH-PSD-02", 5)]
 
 
+@pytest.mark.parametrize("exam", ["gre", "gmat"])
+def test_other_courses_teach_every_skill_once_with_unit_checks(exam: str) -> None:
+    known = {s.skill_id for s in skills.catalogue(exam)}
+    units = learning_path.units(exam)
+    assert sorted(s for u in units for s in u.skills) == sorted(known)
+    assert all(u.exam == exam and not u.basics for u in units)
+    for u in units:
+        assert learning_path.unit(u.unit_id) == u  # found by id alone, from any course
+        plan = learning_path.unit_check_plan(u)
+        if not u.check:
+            assert plan == []
+            continue
+        assert [s for s, _ in plan] == list(u.skills)
+        assert all(n >= 2 for _, n in plan) and 10 <= sum(n for _, n in plan) <= 20
+    assert learning_path.version(exam).startswith(f"{exam}-learning-path-")
+
+
+def test_unit_ids_are_unique_across_courses_and_the_essay_unit_has_no_check() -> None:
+    ids = [u.unit_id for e in ("sat", "gre", "gmat") for u in learning_path.units(e)]
+    assert len(ids) == len(set(ids))
+    essay = learning_path.unit("GRE-W1")
+    assert essay is not None and not essay.check
+    assert learning_path.unit_check_plan(essay) == []
+
+
 @pytest.mark.usefixtures("bank")
 def test_a_unit_check_draws_only_from_the_unit_skills(
     client: TestClient, mail: FakeEmailSender, session: Session

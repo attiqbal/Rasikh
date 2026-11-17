@@ -381,12 +381,14 @@ export type PlanSummary = {
 };
 export type PlanTask = {
   key: string;
-  type: "video" | "reading" | "practice" | "spot_trap" | "flashcards" | "mock" | "mock_review" | "focus";
+  type: "video" | "reading" | "practice" | "spot_trap" | "flashcards" | "mock" | "mock_review" | "focus" | "unit_check" | "essay";
   title: string;
   minutes: number;
   done: boolean;
   ref?: string;
   skill_id?: string | null;
+  unit_id?: string;
+  section?: string;
   skills?: { skill_id: string; name: string; level: string }[];
 };
 export type PlanDay = {

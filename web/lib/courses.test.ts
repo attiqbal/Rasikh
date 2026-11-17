@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { liveExams, outlineOf } from "./catalogue.ts";
+import { buildPath } from "./learning-path.ts";
 import { examOfId, examOfPath, examQuery, hasUnitChecks, pathFor, practiceSections, resolveCourse } from "./courses.ts";
 
 test("lesson, skill and video ids name their course", () => {
@@ -43,9 +44,14 @@ test("every live course has a path that lists each of its skills once", () => {
   assert.equal(pathFor("gre"), pathFor("gre"), "paths are built once");
 });
 
-test("only the SAT has unit checks, and essay sections are not practice sections", () => {
-  assert.equal(hasUnitChecks("sat"), true);
-  assert.equal(hasUnitChecks("gre"), false);
+test("every live course has unit checks, except for its essay unit; essay sections are not practice sections", () => {
+  for (const e of liveExams) assert.equal(hasUnitChecks(e.id), true, e.id);
+  const gre = buildPath("s1", null, null, pathFor("gre"));
+  const units = gre.subjects.flatMap((s) => s.units);
+  assert.equal(units.find((u) => u.id === "GRE-W1")?.check, 0, "the essay unit has no check");
+  assert.ok(units.filter((u) => u.id !== "GRE-W1").every((u) => u.check >= 10 && u.check <= 20));
+  const gmat = buildPath("s1", null, null, pathFor("gmat"));
+  assert.ok(gmat.subjects.flatMap((s) => s.units).every((u) => u.check >= 10 && u.check <= 20));
   assert.deepEqual(practiceSections("sat").map((s) => s.value), ["reading_writing", "math"]);
   assert.deepEqual(practiceSections("gre").map((s) => s.value), ["verbal_reasoning", "quantitative_reasoning"]);
   assert.deepEqual(practiceSections("gmat").map((s) => s.value), ["quantitative_reasoning", "verbal_reasoning", "data_insights"]);
