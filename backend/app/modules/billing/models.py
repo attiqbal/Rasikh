@@ -138,6 +138,8 @@ class Order(Base):
         CheckConstraint("status in ('pending','paid','expired','failed','refunded','disputed')",
                         name="status"),
         CheckConstraint("amount_cents > 0 and price_cents >= amount_cents", name="amounts"),
+        CheckConstraint("discount_kind is null or discount_kind in ('voucher','siblings')",
+                        name="discount_kind"),
     )
 
     id: Mapped[uuid.UUID] = uuid_pk()
@@ -152,6 +154,10 @@ class Order(Base):
     amount_cents: Mapped[int] = mapped_column(Integer)  # what Stripe is asked to charge
     currency: Mapped[str] = mapped_column(String(3))
     voucher_id: Mapped[uuid.UUID | None] = mapped_column(Uuid, ForeignKey("billing_vouchers.id"))
+    # Which discount the order used ('voucher' or 'siblings'; never both) and, for a rule decided
+    # by code, the version of that rule (invariant 3).
+    discount_kind: Mapped[str | None] = mapped_column(String(10))
+    discount_rule: Mapped[str | None] = mapped_column(String(40))
     status: Mapped[str] = mapped_column(String(10), default="pending", server_default="pending")
     stripe_session_id: Mapped[str | None] = mapped_column(String(255), unique=True)
     stripe_payment_intent: Mapped[str | None] = mapped_column(String(255), index=True)
@@ -160,6 +166,19 @@ class Order(Base):
     created_at: Mapped[datetime] = created_at_col()  # type: ignore[assignment]
     paid_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     ended_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # refund / dispute
+
+
+class Setting(Base):
+    """A billing setting the owner changes in Admin (for example the siblings discount)."""
+
+    __tablename__ = "billing_settings"
+
+    key: Mapped[str] = mapped_column(String(40), primary_key=True)
+    value: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    updated_by: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid, ForeignKey("identity_users.id", ondelete="SET NULL"))
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
 
 
 class StripeEvent(Base):

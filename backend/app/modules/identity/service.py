@@ -631,6 +631,19 @@ class IdentityService:
             raise NotFound
         return profile
 
+    def family_profile_ids(self, profile: StudentProfile) -> list[UUID]:
+        """Every student of the same family account as `profile` (itself included): the students
+        a parent looks after, plus the parent's own profile when they study on that account. A
+        learner with no parent account is a family of one."""
+        head = profile.guardian_user_id or profile.login_user_id
+        return list(self.db.scalars(
+            select(StudentProfile.id).where(
+                (StudentProfile.guardian_user_id == head)
+                | (StudentProfile.login_user_id == head),
+                StudentProfile.deleted_at.is_(None),
+            ).order_by(StudentProfile.created_at)
+        ))
+
     def list_students(self, user: User) -> list[StudentProfile]:
         return list(self.db.scalars(
             select(StudentProfile).where(

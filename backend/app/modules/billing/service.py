@@ -20,7 +20,8 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.modules.admin_audit import service as audit
-from app.modules.billing.models import Grant, Package, Redemption, Voucher
+from app.modules.billing import siblings
+from app.modules.billing.models import Grant, Package, Redemption, Setting, Voucher
 from app.modules.identity.models import StudentProfile, User
 from app.modules.identity.service import IdentityService
 
@@ -160,7 +161,10 @@ class BillingService:
         for g in grants:
             (past if g.ends_at is not None and g.ends_at <= at else current).append(g.as_dict())
         return {"current": current, "past": past,
-                "features": sorted(active_features(self.db, profile.id))}
+                "features": sorted(active_features(self.db, profile.id)),
+                "siblings_discount": siblings.offer(
+                    self.db, profile.id, self.identity.family_profile_ids(profile),
+                    self.packages())}
 
     def redeem(self, user: User, student_id: UUID, raw_code: str,
                package_id: str) -> tuple[dict[str, Any], bool]:
@@ -237,6 +241,22 @@ class BillingService:
             "all_codes": len(vouchers),
             "revenue_cents": 0, "payments": "off",
         }
+
+    def siblings_discount(self, user: User) -> dict[str, Any]:
+        self._admin(user)
+        return {"percent": siblings.percent(self.db), "rule": siblings.RULE,
+                "max_percent": siblings.MAX_PERCENT}
+
+    def set_siblings_discount(self, user: User, percent: int) -> dict[str, Any]:
+        """Set the percent (0 switches the discount off). Saving the same value twice changes
+        nothing (invariant 6)."""
+        self._admin(user)
+        before = siblings.percent(self.db)
+        if percent != before or self.db.get(Setting, siblings.KEY) is None:
+            siblings.set_percent(self.db, percent, user.id)
+            audit.record(self.db, user.id, "billing.siblings_discount_set", "billing_settings",
+                         siblings.KEY, {"from": before, "to": percent})
+        return self.siblings_discount(user)
 
     def save_packages(self, user: User, rows: list[dict[str, Any]]) -> list[Package]:
         """Edit packages in place and add new ones. Students keep what they already have."""

@@ -39,4 +39,12 @@ The **Admin** link appears in the account menu. Every Admin call checks the role
 Seeded by migration 0013 from docs/product/PRICING.md, approved by Atif 2026-11-05 without the
 founding offer (he gives vouchers and codes instead): Free starter; Sprint USD 39 / 45 days;
 Prep USD 99 / 120 days (highlighted); Mastery USD 159 / 240 days; AI tutor USD 9 for a month, or
-12 / 29 / 49 with a plan. Second child 30% off is in the FAQ and applies once checkout exists.
+12 / 29 / 49 with a plan.
+
+## Siblings discount
+
+Admin, Packages tab, first card. One number: the percent that the second and every later student
+of a family gets off a study plan or an AI tutor package (30 at launch; 0 switches it off and
+removes the question from the public Packages page within a minute). The server takes it off at
+payment by itself; nobody types a code. The rule is in docs/product/PRICING.md section 4. Every
+change is written to the audit log (`billing.siblings_discount_set`).

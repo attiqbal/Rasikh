@@ -17,10 +17,11 @@ from sqlalchemy.orm import Session
 from app.config import Settings
 from app.modules.admin_audit import service as audit
 from app.modules.billing import service as bs
+from app.modules.billing import siblings
 from app.modules.billing.models import Grant, Order, Package, Redemption, StripeEvent, Voucher
 from app.modules.billing.service import BadRequest, BillingService
 from app.modules.billing.stripe_client import StripeApi, StripeError
-from app.modules.identity.models import User
+from app.modules.identity.models import StudentProfile, User
 from app.modules.identity.service import IdentityService
 
 log = logging.getLogger("examutor.payments")
@@ -74,6 +75,12 @@ class PaymentsService:
             if quote.to_pay_cents == 0:
                 grant, _ = self.billing.redeem(user, student_id, code, pkg.id)
                 return {"free": True, "grant": grant}
+        # The siblings discount never stacks with a code: the bigger of the two applies, and a
+        # code that loses is not used up.
+        kind = "voucher" if voucher else None
+        family_off = self._siblings_discount(profile, pkg)
+        if family_off and family_off >= discount:
+            voucher, discount, kind = None, family_off, "siblings"
         amount = pkg.price_cents - discount
         if amount < MIN_CHARGE_CENTS:
             raise BadRequest("This package has no price set yet.")
@@ -82,7 +89,8 @@ class PaymentsService:
                       package_name=pkg.name, price_cents=pkg.price_cents,
                       discount_cents=discount, amount_cents=amount,
                       currency=self.settings.stripe_currency,
-                      voucher_id=voucher.id if voucher else None)
+                      voucher_id=voucher.id if voucher else None, discount_kind=kind,
+                      discount_rule=siblings.RULE if kind == "siblings" else None)
         self.db.add(order)
         self.db.flush()
         base = self.settings.public_base_url.rstrip("/")
@@ -116,8 +124,19 @@ class PaymentsService:
             raise PaymentsUnavailable from exc
         order.stripe_session_id = session["id"]
         audit.record(self.db, user.id, "billing.checkout_started", "student_profile",
-                     str(profile.id), {"package": pkg.id, "amount_cents": amount})
-        return {"url": session["url"], "order_id": str(order.id)}
+                     str(profile.id), {"package": pkg.id, "amount_cents": amount,
+                                       "discount": kind, "discount_cents": discount})
+        return {"url": session["url"], "order_id": str(order.id), "price_cents": pkg.price_cents,
+                "discount_cents": discount, "discount_kind": kind, "amount_cents": amount}
+
+    def _siblings_discount(self, profile: StudentProfile, pkg: Package) -> int:
+        pct = siblings.percent(self.db)
+        if pct <= 0 or not siblings.covers(pkg):
+            return 0
+        family = self.identity.family_profile_ids(profile)
+        if not siblings.qualifies(self.db, profile.id, family):
+            return 0
+        return siblings.discount_cents(pkg, pct)
 
     # ------------------------------------------------------------------- webhook
     def handle_event(self, event: dict[str, Any]) -> str:

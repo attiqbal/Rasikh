@@ -7,7 +7,8 @@ returned to a success page.
 1. Signed-in parent opens **Packages and codes**, picks package and student (optional voucher code),
    presses **Pay**. `POST /api/v1/students/{id}/checkout`.
 2. The server checks ownership and guardian consent, takes the price from `billing_packages`, applies
-   the code's discount, stores an **order** (`billing_orders`, `pending`) and asks Stripe for a Checkout
+   the code's discount or the siblings discount (whichever is bigger, never both; the rule is in
+   `billing/siblings.py` and `docs/product/PRICING.md` section 4), stores an **order** (`billing_orders`, `pending`) and asks Stripe for a Checkout
    Session. The browser is sent to Stripe's page. A code that covers the whole price skips Stripe.
 3. Stripe calls `POST /api/v1/payments/stripe/webhook`. The signature (`Stripe-Signature`, HMAC-SHA256,
    5-minute tolerance) is verified; each event id is handled once (`billing_stripe_events`).
