@@ -54,7 +54,8 @@ class PaymentsService:
             raise PaymentsUnavailable
         profile = self.identity.owned_profile(user, student_id)
         if not self.identity.has_consent(profile.id, "guardian_consent"):
-            raise BadRequest("A guardian needs to confirm this student before a package can be bought.")
+            raise BadRequest(
+                "A guardian needs to confirm this student before a package can be bought.")
         pkg = self.db.get(Package, package_id)
         if pkg is None or not pkg.active or pkg.kind == "free":
             raise BadRequest("Choose a package first.")

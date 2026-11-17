@@ -76,7 +76,8 @@ def checkout(student_id: UUID, body: CheckoutIn, request: Request, who: Me, paym
     try:
         return payments.checkout(who.user, student_id, body.package_id, body.code)
     except pay.PaymentsUnavailable as exc:
-        raise HTTPException(503, "Payments are not available right now. Please try again soon.") from exc
+        raise HTTPException(
+            503, "Payments are not available right now. Please try again soon.") from exc
     except (identity_service.NotFound, bs.NotFound) as exc:
         raise HTTPException(404, "Not found") from exc
     except bs.BadRequest as exc:

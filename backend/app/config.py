@@ -38,11 +38,12 @@ class Settings(BaseSettings):
     privacy_url: str = ""  # empty: <public_base_url>/legal/privacy
     # Stripe payments (docs/operations/PAYMENTS.md). Payments are open only when the secret key is
     # set. All three are secrets or switches that come only from the environment.
-    stripe_secret_key: str = ""  # sk_test_... while testing, sk_live_... (or rk_live_...) to go live
+    stripe_secret_key: str = ""  # sk_test_... while testing, sk_live_... or rk_live_... to go live
     stripe_webhook_secret: str = ""  # whsec_..., from the webhook endpoint in the Stripe dashboard
     stripe_currency: str = "usd"  # package prices are whole USD cents (billing_packages)
     # Stripe product tax code sent with every sale. Required while Managed Payments (Stripe as
-    # seller of record, which handles sales tax and VAT) is on. Default: pre-recorded online courses.
+    # seller of record, which handles sales tax and VAT) is on.
+    # Default: pre-recorded online courses.
     stripe_tax_code: str = "txcd_20060158"
     stripe_automatic_tax: bool = False  # turn on only after Stripe Tax is set up on the account
     postmark_server_token: str = ""  # secret: set only through the environment, never committed

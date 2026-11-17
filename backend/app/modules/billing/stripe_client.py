@@ -25,7 +25,8 @@ class BadSignature(Exception):
 
 
 class StripeApi(Protocol):
-    def create_checkout_session(self, params: dict[str, Any], idempotency_key: str) -> dict[str, Any]: ...
+    def create_checkout_session(
+        self, params: dict[str, Any], idempotency_key: str) -> dict[str, Any]: ...
     def retrieve_checkout_session(self, session_id: str) -> dict[str, Any]: ...
 
 
@@ -73,7 +74,8 @@ class HttpStripe:
                               f"{err.get('code') or err.get('type') or 'unknown'}")
         return body  # type: ignore[no-any-return]
 
-    def create_checkout_session(self, params: dict[str, Any], idempotency_key: str) -> dict[str, Any]:
+    def create_checkout_session(
+            self, params: dict[str, Any], idempotency_key: str) -> dict[str, Any]:
         return self._call("POST", "/checkout/sessions", flatten(params), idempotency_key)
 
     def retrieve_checkout_session(self, session_id: str) -> dict[str, Any]:

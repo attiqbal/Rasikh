@@ -1,7 +1,8 @@
 """billing tables: the packages on sale, voucher codes, codes used, and what each student has.
 
 A student gets a package from a paid Stripe checkout, from a code that makes it free, or from
-the owner in Admin; each leaves a grant here. A paid checkout is also recorded as an Order. Prices are whole cents
+the owner in Admin; each leaves a grant here. A paid checkout is also recorded as an Order. Prices
+are whole cents
 in USD. A grant keeps a copy of what it gives and when it ends, so editing a package later never
 changes what a student already has.
 """
@@ -129,7 +130,8 @@ class Grant(Base):
 
 class Order(Base):
     """One attempt to buy a package with Stripe Checkout. The webhook marks it paid (and only then
-    does the student get a grant), so a browser that never comes back still gets what it paid for."""
+    does the student get a grant), so a browser that never comes back still gets what it paid
+    for."""
 
     __tablename__ = "billing_orders"
     __table_args__ = (
