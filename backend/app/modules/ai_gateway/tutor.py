@@ -63,7 +63,7 @@ CRISIS_REPLY = ("I'm really glad you said something. This is bigger than a study
 CRISIS_SUGGESTIONS = (Suggestion("I'm OK, back to the question", "back to the question"),)
 __all__ = ["CRISIS_REPLY", "GroundedContext", "LessonContext", "SkillHelp", "Suggestion",
            "TrapNote", "TutorGateway", "TutorReply", "erase_student", "fixed_hint",
-           "hint_source", "mask_personal_data"]
+           "hint_source", "mask_personal_data", "purge_expired"]
 
 
 @dataclass(frozen=True)
@@ -291,6 +291,13 @@ class TutorGateway:
             student_message=message or None, reply=text, expires_at=now + RETENTION))
         self.db.flush()
         return TutorReply(text, source, outcome, prompt_version)
+
+
+def purge_expired(db: Session, at: datetime) -> int:
+    """Delete tutor records past their 90 days (the daily retention job calls this)."""
+    result = db.execute(delete(TutorInteraction).where(TutorInteraction.expires_at <= at))
+    db.flush()
+    return int(getattr(result, "rowcount", 0) or 0)
 
 
 def erase_student(db: Session, student_id: UUID) -> int:

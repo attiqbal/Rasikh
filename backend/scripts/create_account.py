@@ -8,9 +8,12 @@ sending them, so nothing bypasses the usual checks, consent records or audit log
   python -m scripts.create_account create <email> <student nickname> [13-15|16-17|18+]
   python -m scripts.create_account reset-password <email>
   python -m scripts.create_account make-admin <email>
+  python -m scripts.create_account reopen <email>
 
 The password is generated, shown once, and only its hash is stored. make-admin opens Admin
 (packages, prices and voucher codes) to an existing account; it is recorded in the audit log.
+reopen undoes a closed account while its data is still there (14 days from closing), for someone
+who wrote to support from the account's address; it is recorded in the audit log too.
 """
 
 import re
@@ -25,6 +28,7 @@ from app.core.email import FakeEmailSender
 from app.db import make_engine
 from app.modules.admin_audit import service as audit
 from app.modules.identity.models import User
+from app.modules.identity.retention import AccountRetention
 from app.modules.identity.service import IdentityService, normalise_email
 
 WORDS = ("amber", "brisk", "cedar", "delta", "ember", "fable", "grove", "harbor", "indigo",
@@ -88,6 +92,17 @@ def make_admin(db: Session, email: str) -> None:
         audit.record(db, None, "identity.made_admin", "user", str(user.id), {"by": "server"})
 
 
+def reopen(db: Session, settings: Settings, email: str) -> None:
+    """Reopen an account that was closed and not yet erased."""
+    user = db.scalar(select(User).where(User.email == normalise_email(email)))
+    if user is None:
+        raise SystemExit(f"No account for {email} (a closed account is erased after 14 days).")
+    try:
+        AccountRetention(IdentityService(db, FakeEmailSender(), settings)).reopen(user)
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
+
+
 def main(argv: list[str]) -> None:
     usage = __doc__.split("\n\n")[2] if __doc__ else ""
     if len(argv) < 2:
@@ -98,6 +113,11 @@ def main(argv: list[str]) -> None:
             make_admin(db, argv[1])
             db.commit()
             print(f"\n  {normalise_email(argv[1])} can now open Admin (sign out and in again).\n")
+            return
+        if argv[0] == "reopen" and len(argv) == 2:
+            reopen(db, settings, argv[1])
+            db.commit()
+            print(f"\n  {normalise_email(argv[1])} is open again and can sign in.\n")
             return
         if argv[0] == "create" and len(argv) in (3, 4):
             password = create(db, settings, argv[1], argv[2], *argv[3:])

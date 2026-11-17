@@ -213,7 +213,8 @@ def turning_18(ctx: MailContext, *, student: str, is_guardian: bool, days: int =
         category="account", icon="family",
         preheader="At 18 the learner takes over their own account.",
         heading="A change at age 18", greeting=_hi("" if is_guardian else s),
-        paragraphs=(f"{who} 18 in about {_days(days)}. At 18 the learner takes over their own "
+        paragraphs=(f"{who} 18 {f'in about {_days(days)}' if days > 0 else 'this month'}. "
+                    "At 18 the learner takes over their own "
                     "account and reviews its settings. Guardian control then ends unless the "
                     "learner asks to keep the guardian linked.",),
         button=Button("Review settings", ctx.url("/app")),
@@ -363,6 +364,43 @@ def deletion_requested(ctx: MailContext, *, link: str, subject_of: str = "your a
     )
 
 
+def account_closed(ctx: MailContext, *, delete_on: str, inactive: bool = False) -> Spec:
+    why = ("This account has not been used for 24 months, so we have closed it, as our "
+           "retention policy says." if inactive else
+           "As you asked, your Examutor account is closed. Nobody can sign in to it now.")
+    return Spec(
+        kind="account_closed", subject="Your Examutor account is closed",
+        category="security", icon="shield",
+        preheader=f"Its personal data is deleted on {delete_on}.",
+        heading="Your account is closed", greeting="Hello,",
+        paragraphs=(why,
+                    f"We delete the account and its students' data on {delete_on}. Records the "
+                    "law requires us to keep, such as tax and billing records, remain only for "
+                    "that purpose."),
+        facts=(("Data deleted on", delete_on),),
+        note=("Changed your mind?", f"Write to {ctx.brand.support_email} from this email "
+              f"address before {delete_on} and we reopen the account with everything in it."),
+        after=("We email you once more when the data has been deleted.",),
+    )
+
+
+def inactivity_warning(ctx: MailContext, *, close_on: str) -> Spec:
+    return Spec(
+        kind="inactivity_warning", subject="Your Examutor account closes soon unless you sign in",
+        category="account", icon="shield",
+        preheader=f"Sign in before {close_on} to keep it.",
+        heading="Do you still want your account?", greeting="Hello,",
+        paragraphs=("Nobody has signed in to this Examutor account for almost two years. We "
+                    "keep personal data only while an account is in use, so an account that "
+                    "stays unused for 24 months is closed and its data deleted.",
+                    f"To keep the account, sign in once before {close_on}. Nothing else is "
+                    "needed."),
+        facts=(("Closes on", close_on),),
+        button=Button("Sign in", ctx.url("/sign-in")),
+        after=("If you no longer need the account you can ignore this email.",),
+    )
+
+
 def deletion_complete(ctx: MailContext) -> Spec:
     return Spec(
         kind="deletion_complete", subject="Your Examutor data has been deleted",
@@ -406,7 +444,7 @@ CATALOG: dict[str, Template] = {
                                           "Parent confirms consent"),
     "child_invite": Template(child_invite, "live", "After consent, to the child's own email"),
     "child_joined": Template(child_joined, "ready", "Child finishes sign-in, to the parent"),
-    "turning_18": Template(turning_18, "ready", "About 30 days before a student turns 18"),
+    "turning_18": Template(turning_18, "live", "About 30 days before a student turns 18"),
     "access_granted": Template(access_granted, "ready", "Voucher or admin grant activates a plan"),
     "purchase_receipt": Template(purchase_receipt, "ready", "Payment confirmed (Stripe)"),
     "refund_issued": Template(refund_issued, "ready", "Refund processed (Stripe)"),
@@ -416,7 +454,12 @@ CATALOG: dict[str, Template] = {
     "exam_feedback": Template(exam_feedback, "live", "About 14 days after the exam date"),
     "data_export_ready": Template(data_export_ready, "ready", "A data export is prepared"),
     "deletion_requested": Template(deletion_requested, "ready", "Deletion asked for"),
-    "deletion_complete": Template(deletion_complete, "ready", "Deletion finished"),
+    "account_closed": Template(account_closed, "live",
+                               "The account is closed (by its owner, or unused for 24 months)"),
+    "inactivity_warning": Template(inactivity_warning, "live",
+                                   "An account unused for 23 months, a month before it closes"),
+    "deletion_complete": Template(deletion_complete, "live",
+                                  "A closed account's data has been deleted"),
     "support_reply": Template(support_reply, "ready", "Staff reply to a support case"),
 }
 

@@ -185,7 +185,17 @@ class IdentityService:
             user.password_hash = security.hash_password(password)
         return self._new_session(user)
 
+    @staticmethod
+    def _touch(user: User, t: datetime) -> None:
+        """Remember that the account is in use (at most twice a day). Signing in also cancels a
+        pending "your account will close" warning."""
+        if user.last_active_at is None or t - user.last_active_at > timedelta(hours=12):
+            user.last_active_at = t
+        if user.inactivity_warned_at is not None:
+            user.inactivity_warned_at = None
+
     def _new_session(self, user: User) -> IssuedSession:
+        self._touch(user, now())
         token, csrf = security.new_token(), security.new_token()
         expires = now() + timedelta(days=self.settings.session_ttl_days)
         self.db.add(AuthSession(user_id=user.id, token_hash=security.token_hash(token),
@@ -207,6 +217,7 @@ class IdentityService:
             raise AuthError
         if t - sess.last_seen_at > timedelta(minutes=1):
             sess.last_seen_at = t
+        self._touch(user, t)
         return user, sess
 
     def logout(self, token: str) -> None:
@@ -321,7 +332,7 @@ class IdentityService:
                              granted: bool) -> None:
         if kind not in OPTIONAL_CONSENTS:
             raise InvalidInput("Unknown consent.")
-        profile = self.guardian_profile(guardian, profile_id)
+        profile = self.controlled_profile(guardian, profile_id)
         if kind == "ai_tutor" and granted and not self.has_consent(profile.id, "guardian_consent"):
             raise InvalidInput("Confirm guardian consent first.")
         self._record_consent(guardian.id, profile.id, kind, granted, "in_app")
@@ -623,6 +634,15 @@ class IdentityService:
             raise NotFound
         return profile
 
+    def controlled_profile(self, user: User, profile_id: UUID) -> StudentProfile:
+        """Who decides about a student's data (consents, export, delete): the guardian, or the
+        student themself once they are 18 or older (docs/legal/guardian-consent.md)."""
+        profile = self.owned_profile(user, profile_id)
+        adult_self = profile.age_band == "18+" and profile.login_user_id == user.id
+        if profile.guardian_user_id != user.id and not adult_self:
+            raise NotFound
+        return profile
+
     def owned_profile(self, user: User, profile_id: UUID) -> StudentProfile:
         """Ownership check for every learner resource (invariant 7)."""
         profile = self.db.get(StudentProfile, profile_id)
@@ -654,7 +674,7 @@ class IdentityService:
         ))
 
     def export_student(self, guardian: User, profile_id: UUID) -> dict[str, Any]:
-        profile = self.guardian_profile(guardian, profile_id)
+        profile = self.controlled_profile(guardian, profile_id)
         consents = self.db.scalars(
             select(ConsentRecord).where(ConsentRecord.student_profile_id == profile.id)
             .order_by(ConsentRecord.seq)
@@ -675,7 +695,7 @@ class IdentityService:
         }
 
     def delete_student(self, guardian: User, profile_id: UUID) -> None:
-        profile = self.guardian_profile(guardian, profile_id)
+        profile = self.controlled_profile(guardian, profile_id)
         audit.record(self.db, guardian.id, "student_deleted", "student_profile", str(profile.id))
         self.db.delete(profile)  # exam data cascades; consent records are kept per the policy
         self.db.flush()
