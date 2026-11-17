@@ -41,13 +41,8 @@ elif command -v ufw >/dev/null; then
 fi
 echo "On Oracle Cloud you must ALSO allow 80 and 443 in the VCN security list (see the runbook)."
 
-say "Nightly database backup"
-cat > /etc/cron.d/examutor-backup <<CRON
-# Examutor: nightly Postgres backup, keeps 14 days in /var/backups/examutor
-15 3 * * * root $DEPLOY_DIR/backup.sh >> /var/log/examutor-backup.log 2>&1
-CRON
-chmod 644 /etc/cron.d/examutor-backup
-mkdir -p /var/backups/examutor && chmod 700 /var/backups/examutor
+say "Scheduled jobs: nightly backup and privacy retention, monthly restore test, 90-day logs"
+bash "$DEPLOY_DIR/install-jobs.sh"
 mkdir -p /srv/examutor/videos && chmod 755 /srv/examutor/videos   # lecture videos (deploy/videos.sh)
 
 say "Done. Next: sudo deploy/setup-env.sh"

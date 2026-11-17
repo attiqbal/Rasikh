@@ -76,6 +76,10 @@ class Settings(BaseSettings):
 
     # Feedback emails that ask how an exam went (passed, not passed, prefer not to say). Off until
     # an email provider is chosen; the job in identity.service only sends when this is true.
+    # The nightly privacy job (app/privacy/job.py). Off: it only reports what it would delete,
+    # changes nothing and sends nothing. On (set at public launch, with the owner's go-ahead): it
+    # deletes what docs/legal/data-retention-policy.md says must go.
+    retention_enabled: bool = False
     result_email_enabled: bool = False
     result_email_days_after_exam: int = 14
 

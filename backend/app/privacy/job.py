@@ -7,7 +7,9 @@
                                            (used after restoring a backup, so that data deleted
                                            since the backup does not come back)
 
-On the server, cron runs it once a night through deploy/retention.sh. Every step is safe to
+On the server, cron runs it once a night through deploy/retention.sh. Until the owner sets
+EXAMUTOR_RETENTION_ENABLED=true it runs in report-only mode: it prints what it would do, changes
+nothing and sends no email ("mode": "report_only" in the output). Every step is safe to
 repeat, and a step that fails is reported and does not stop the others. The output holds counts
 and ids only, never an email address or a name (invariant 8).
 """
@@ -110,6 +112,12 @@ def redelete(db: Session, mailer: EmailSender, settings: Settings,
     return {"students_deleted_again": students, "accounts_erased_again": accounts_done}
 
 
+def report_only(settings: Settings, argv: list[str]) -> bool:
+    """Deleting is switched on by the owner (EXAMUTOR_RETENTION_ENABLED=true). Until then, and
+    with --dry-run, the job reports what it would do and changes nothing."""
+    return "--dry-run" in argv or not settings.retention_enabled
+
+
 def main(argv: list[str]) -> int:
     logging.basicConfig(level=logging.INFO)
     settings = get_settings()
@@ -123,11 +131,11 @@ def main(argv: list[str]) -> int:
             result: dict[str, Any] = redelete(db, build_email_sender(), settings, entries)
         else:
             # A dry run must not send real emails: collect them instead.
-            dry = "--dry-run" in argv
+            dry = report_only(settings, argv)
             result = run(db, FakeEmailSender() if dry else build_email_sender(), settings)
-        if "--dry-run" in argv:
+            result["mode"] = "report_only" if dry else "live"
+        if report_only(settings, argv) and "--redelete" not in argv:
             db.rollback()
-            result["dry_run"] = True
         else:
             db.commit()
     print(json.dumps(result, sort_keys=True))

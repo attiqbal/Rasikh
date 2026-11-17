@@ -385,3 +385,9 @@ def test_the_server_log_never_shows_who_an_email_was_for(
     with caplog.at_level(logging.INFO, logger="examutor.email"):
         ConsoleEmailSender(show_details=False).send(message)
     assert "someone@example.com" not in caplog.text and "Sam" not in caplog.text
+
+
+def test_the_job_only_reports_until_the_owner_switches_deleting_on() -> None:
+    assert job.report_only(Settings(), []) is True
+    assert job.report_only(Settings(retention_enabled=True), []) is False
+    assert job.report_only(Settings(retention_enabled=True), ["--dry-run"]) is True

@@ -123,6 +123,9 @@ function AccountMenu({ student }: { student: Student | null }) {
           <li>
             <a href="/app/packages" className="flex min-h-11 items-center rounded-full px-4 hover:bg-[#333]">Packages and codes</a>
           </li>
+          <li>
+            <a href="/app/privacy" className="flex min-h-11 items-center rounded-full px-4 hover:bg-[#333]">Privacy and data</a>
+          </li>
           {me.role === "admin" && (
             <li>
               <a href="/app/admin" className="flex min-h-11 items-center rounded-full px-4 font-medium text-primary hover:bg-[#333]">Admin</a>

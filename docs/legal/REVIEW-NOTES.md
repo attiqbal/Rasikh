@@ -39,7 +39,7 @@ places together whenever the text changes.
 - **Guardian consent:** confirm that an emailed confirmation link is acceptable for 13 to 17-year-olds in the intended markets, whether any feature needs stronger verification, and how this works with school use. Under-13 consent is out of scope.
 - **AI tutor 3:** verify the provider contract (no training, retention of 30 days or less, processing only on our instructions, deletion on request).
 - **AI tutor 5:** child-safety review of the self-harm and danger response; decide whether and how a guardian is told.
-- **Data retention:** the timings were proposals; confirm them for each market. `CLAIMS-TO-VERIFY.md` lists where the product does not yet match them (backups are kept 14 days, not 35; no automatic purge of closed or inactive accounts).
+- **Data retention:** the timings were proposals; confirm them for each market. Since 2026-11-17 the product matches them (see `CLAIMS-TO-VERIFY.md` and `docs/operations/PRIVACY_OPERATIONS.md`).
 - **Subprocessors:** for each provider we need a signed data processing agreement, a security review, instructions that forbid training on student data and secondary use, breach notice within 48 hours, deletion on termination, and their own sub-processor list. The data map is `docs/security/DATA_MAP.md`; keep both in step.
 - **Content and score notice:** advertising and consumer-protection rules for marketing claims.
 - **Reviewer agreement 8:** worker classification.

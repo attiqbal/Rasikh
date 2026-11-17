@@ -97,12 +97,16 @@ export type Student = {
   signs_in_here?: boolean;
   /** For the guardian only: the child's own sign-in. */
   sign_in?: ChildSignIn;
+  /** This account decides about the student's data: the guardian, or the student from 18. */
+  controlled_by_me?: boolean;
+  /** For a child's own sign-in: they asked to keep the guardian linked after turning 18. */
+  keep_guardian_linked?: boolean;
 };
 /** "after_consent": the invite goes out when the parent confirms consent. */
 export type ChildSignIn = { status: "none" | "after_consent" | "invited" | "active"; email: string | null };
 /** "learner" lands on their own study area; "parent" on the family dashboard. */
 export type AccountType = "parent" | "learner";
-export type Me = { id: string; email: string; role: string; account_type: AccountType; students: Student[] };
+export type Me = { id: string; email: string; role: string; account_type: AccountType; has_password?: boolean; students: Student[] };
 
 export type Question = {
   question_id: string;
