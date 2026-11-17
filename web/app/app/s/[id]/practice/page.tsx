@@ -3,8 +3,8 @@
 import { use, useEffect, useState, type ReactNode } from "react";
 import { Check, ClipboardCheck, Crosshair, Gauge, Layers, PenLine, ShieldAlert, Timer } from "lucide-react";
 import { ApiError, get, newKey, post, type PracticeSet, type SkillRow } from "@/lib/api";
-import { skillInfo } from "@/lib/catalogue";
-import { hasEssay, hasUnitChecks, practiceSections } from "@/lib/courses";
+import { skillName } from "@/lib/catalogue";
+import { hasEssay, practiceSections, unitCheckSubjects } from "@/lib/courses";
 import { unitCheckSize } from "@/lib/learning-path";
 import { useCourse } from "@/components/course";
 import { PageTitle } from "@/components/app-nav";
@@ -27,6 +27,7 @@ export default function PracticeHub({ params }: { params: Promise<{ id: string }
   const { pace, skills } = usePace(id);
   const drill = useTimedSet(id);
   const unitCheck = useUnitCheck(id);
+  const checks = unitCheckSubjects(course.exam);
 
   useEffect(() => {
     // Due now: misses (from practice and mocks) plus cards due in the study decks.
@@ -171,10 +172,10 @@ export default function PracticeHub({ params }: { params: Promise<{ id: string }
           )}
         </section>
 
-        {hasUnitChecks(course.exam) && <section aria-labelledby="unit-checks" className="flex flex-col gap-3">
+        {checks.length > 0 && <section aria-labelledby="unit-checks" className="flex flex-col gap-3">
           <h2 id="unit-checks" className="font-display text-3xl">Unit checks</h2>
           <p className="text-sm text-muted-foreground">A mixed set across one unit of topics, to see what has stuck.</p>
-          {course.path.subjects.map((s) => (
+          {checks.map((s) => (
             <div key={s.id} className="flex flex-col gap-2">
               <p className="eyebrow text-primary">{s.name}</p>
               <ul className="grid gap-2 sm:grid-cols-2">
@@ -189,7 +190,7 @@ export default function PracticeHub({ params }: { params: Promise<{ id: string }
                       <span className="min-w-0 flex-1">
                         <span className="block font-semibold text-heading">{unitCheck.busy === u.id ? "Starting…" : u.title}</span>
                         <span className="block text-xs text-muted-foreground">
-                          {unitCheckSize(u.skills.length)} questions · {u.skills.map((k) => skillInfo(k)?.name ?? k).slice(0, 2).join(", ")}{u.skills.length > 2 ? "…" : ""}
+                          {unitCheckSize(u.skills.length)} questions · {u.skills.slice(0, 2).map(skillName).join(", ")}{u.skills.length > 2 ? "…" : ""}
                         </span>
                       </span>
                     </button>

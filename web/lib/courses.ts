@@ -83,6 +83,14 @@ export const isHandBuilt = (path: LearningPath) => !path.version.startsWith("out
 /** Whether a course has unit checks (unit-check-v1): the SAT and every course with a hand-built path. */
 export const hasUnitChecks = (exam: string) => isHandBuilt(pathFor(exam));
 
+/** The subjects of a course with only the units that have a unit check (an essay unit has none). */
+export function unitCheckSubjects(exam: string): LearningPath["subjects"] {
+  if (!hasUnitChecks(exam)) return [];
+  return pathFor(exam).subjects
+    .map((s) => ({ ...s, units: s.units.filter((u) => u.check !== false) }))
+    .filter((s) => s.units.length > 0);
+}
+
 /** An essay skill (a unit with no unit check): it has a lesson and prompts but no question sets. */
 export function isEssaySkill(skillId: string): boolean {
   return pathFor(examOfId(skillId)).subjects.some((s) => s.units.some((u) => u.check === false && u.skills.includes(skillId)));
