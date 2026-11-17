@@ -3,12 +3,15 @@
 On 2026-11-15 the eight public documents were made ready to show on the website (`/legal/...`, built
 from these files by `web/scripts/build-legal.mjs`). The notes that used to sit inside the text as
 **LAWYER** markers were moved here so the published pages carry only the terms themselves. Nothing
-was dropped. The wording changes below were made by Claude and need the reviewer's confirmation.
+was dropped. The wording changes below were made by Claude before the lawyer's review.
 
-The version label is still `draft-0.1` in every document and in the consent records
-(`backend/app/modules/identity/service.py`). Change both together when the final text is signed off.
+Atif confirmed on 2026-11-17 that the lawyer has approved the documents. The version label is now
+`1.0` in every published document and in the consent records
+(`backend/app/modules/identity/service.py`), effective 17 November 2026. Consent records made during
+private testing keep the label `draft-0.1` they were given at the time. Change the label in both
+places together whenever the text changes.
 
-## Wording changed on 2026-11-15 (confirm)
+## Wording changed on 2026-11-15
 | Document | Change | Why |
 | --- | --- | --- |
 | Terms 1.1 | "practice service for the Digital SAT" now names the Digital SAT, the GRE and the GMAT, and lists lessons | The site sells all three courses |

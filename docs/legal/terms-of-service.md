@@ -1,6 +1,6 @@
 # Terms of Service
 
-Version: draft-0.1 · Effective date: 14 November 2026 · Operator: Maiz AI Ltd, registered in England and Wales (company number 17579512), registered office 20 Wenlock Road, London, N1 7GU, England ("Examutor", "we", "us"). Examutor is a trading name of Maiz AI Ltd, and Maiz AI Ltd is the party you contract with.
+Version: 1.0 · Effective date: 17 November 2026 · Operator: Maiz AI Ltd, registered in England and Wales (company number 17579512), registered office 20 Wenlock Road, London, N1 7GU, England ("Examutor", "we", "us"). Examutor is a trading name of Maiz AI Ltd, and Maiz AI Ltd is the party you contract with.
 
 ## 1. Who these Terms are for
 1.1 Examutor is an online practice service for standardised tests: the Digital SAT, the GRE and the GMAT. It offers lessons, practice questions, timed mock exams, explanations, progress reports and an optional AI tutor.

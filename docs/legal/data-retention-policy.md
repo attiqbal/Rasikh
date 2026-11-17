@@ -1,6 +1,6 @@
 # Data Retention and Deletion Policy
 
-Version: draft-0.1
+Version: 1.0
 
 ## Principles
 Keep personal data only as long as a stated purpose needs it. Delete or de-identify afterwards. Automate deletion.

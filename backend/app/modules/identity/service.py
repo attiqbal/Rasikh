@@ -33,10 +33,10 @@ from app.modules.identity.models import (
     User,
 )
 
-TERMS_VERSION = "draft-0.1"
-PRIVACY_VERSION = "draft-0.1"
-GUARDIAN_CONSENT_VERSION = "draft-0.1"
-AI_TUTOR_VERSION = "draft-0.1"
+TERMS_VERSION = "1.0"
+PRIVACY_VERSION = "1.0"
+GUARDIAN_CONSENT_VERSION = "1.0"
+AI_TUTOR_VERSION = "1.0"
 DOC_VERSIONS = {
     "terms": TERMS_VERSION,
     "privacy": PRIVACY_VERSION,

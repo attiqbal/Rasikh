@@ -1,6 +1,6 @@
 # AI Tutor Terms and Consent
 
-Version: draft-0.1
+Version: 1.0
 
 ## 1. What it is
 An optional assistant that explains approved practice questions and gives hints. It runs on a third-party AI model (Anthropic) through our gateway.

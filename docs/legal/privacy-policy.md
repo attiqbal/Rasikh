@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Version: draft-0.1 · Effective date: 14 November 2026 · Controller / operator: Maiz AI Ltd (trading as Examutor), registered in England and Wales, company number 17579512, registered office 20 Wenlock Road, London, N1 7GU, England · Privacy contact: privacy@examutor.com
+Version: 1.0 · Effective date: 17 November 2026 · Controller / operator: Maiz AI Ltd (trading as Examutor), registered in England and Wales, company number 17579512, registered office 20 Wenlock Road, London, N1 7GU, England · Privacy contact: privacy@examutor.com
 
 ## 1. Summary (shown at sign-up)
 - We collect only what we need to run your test practice: an email, a password, your answers and results, and basic settings.
