@@ -22,14 +22,16 @@ NOW = datetime(2026, 11, 11, 9, 0, tzinfo=UTC)
 # -- content ---------------------------------------------------------------------------------
 
 @pytest.mark.parametrize("exam", ["sat", "gre", "gmat"])
-def test_every_exam_has_original_draft_decks_that_parse(exam: str) -> None:
+def test_every_live_exam_has_released_original_decks_that_parse(exam: str) -> None:
     found = decks.all_decks(exam)
     assert len(found) >= 3
     kinds = {d.kind for d in found}
     assert len(kinds) >= 2  # more than one kind of deck per exam
     for d in found:
         assert d.exam == exam and len(d.cards) >= 10
-        assert d.status == "draft"  # nothing is approved until a human reviews it
+        # Released on Atif's approval of 2026-12-03 (content/<exam>/review/release-2026-12-03.json).
+        assert d.status == "approved"
+    assert decks.visible(exam, False) == found
 
 
 @pytest.mark.parametrize("exam", ["cfa-l1", "cfa-l2", "cfa-l3"])
@@ -122,10 +124,12 @@ def drafts_on() -> Iterator[None]:
 
 
 @pytest.mark.usefixtures("session")
-def test_drafts_are_hidden_by_default(client: TestClient, mail: FakeEmailSender) -> None:
+def test_released_decks_show_by_default(client: TestClient, mail: FakeEmailSender) -> None:
+    # Drafts stay hidden (see the CFA test above); the SAT decks are released, so they show
+    # without the private-test switch, and none is labelled a draft.
     sid, _ = consented_student(client, mail)
     r = client.get(f"/api/v1/students/{sid}/decks").json()
-    assert r["exam"] == "sat" and r["decks"] == []
+    assert r["exam"] == "sat" and r["decks"] and not any(d["draft"] for d in r["decks"])
 
 
 @pytest.mark.usefixtures("session", "drafts_on")
@@ -133,7 +137,7 @@ def test_study_review_and_progress(client: TestClient, mail: FakeEmailSender) ->
     sid, csrf = consented_student(client, mail)
     listing = client.get(f"/api/v1/students/{sid}/decks").json()
     assert {d["id"] for d in listing["decks"]} >= {"sat-words", "sat-math-facts"}
-    assert all(d["draft"] for d in listing["decks"])
+    assert not any(d["draft"] for d in listing["decks"])  # released 2026-12-03
     session = client.get(f"/api/v1/students/{sid}/study", params={"deck": "sat-words"}).json()
     assert len(session["cards"]) == 10  # new cards are capped per session
     card = session["cards"][0]
