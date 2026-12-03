@@ -183,12 +183,12 @@
   },
   {
    "question_id": "EX-M-ALG01-0004",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "2(x + k) = 2x + 20\n\nIn the given equation, k is a constant. If the equation has infinitely many solutions, what is the value of k?",
    "correct_answer": "D",
@@ -216,10 +216,12 @@
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -238,7 +240,7 @@
     "B": "m-slip",
     "C": "m-extra"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG01-0005",
@@ -479,12 +481,12 @@
   },
   {
    "question_id": "EX-M-ALG01-0009",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "student_produced_response",
    "stem": "3(x + k) = 3x + 24\n\nIn the given equation, k is a constant. If the equation has infinitely many solutions, what is the value of k?",
    "correct_answer": "8",
@@ -504,10 +506,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -521,7 +525,7 @@
     "Distribute: 3x + 3k = 3x + 24.",
     "Infinitely many solutions require 3k = 24, so k = 8."
    ],
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG01-0010",
@@ -749,12 +753,12 @@
   },
   {
    "question_id": "EX-M-ALG01-0014",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "student_produced_response",
    "stem": "4(x + k) = 4x + 48\n\nIn the given equation, k is a constant. If the equation has infinitely many solutions, what is the value of k?",
    "correct_answer": "12",
@@ -774,10 +778,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -791,7 +797,7 @@
     "Distribute: 4x + 4k = 4x + 48.",
     "Infinitely many solutions require 4k = 48, so k = 12."
    ],
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG01-0015",
@@ -1005,12 +1011,12 @@
   },
   {
    "question_id": "EX-M-ALG01-0019",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "9(x + k) = 9x + 27\n\nIn the given equation, k is a constant. If the equation has infinitely many solutions, what is the value of k?",
    "correct_answer": "A",
@@ -1038,10 +1044,12 @@
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -1060,7 +1068,7 @@
     "C": "m-sign",
     "D": "m-slip"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG01-0020",
@@ -1287,12 +1295,12 @@
   },
   {
    "question_id": "EX-M-ALG01-0024",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "4(x + k) = 4x + 28\n\nIn the given equation, k is a constant. If the equation has infinitely many solutions, what is the value of k?",
    "correct_answer": "C",
@@ -1320,10 +1328,12 @@
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -1342,7 +1352,7 @@
     "B": "m-slip",
     "D": "m-factor"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG01-0025",
@@ -1570,12 +1580,12 @@
   },
   {
    "question_id": "EX-M-ALG01-0029",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "student_produced_response",
    "stem": "3(x + k) = 3x + 30\n\nIn the given equation, k is a constant. If the equation has infinitely many solutions, what is the value of k?",
    "correct_answer": "10",
@@ -1595,10 +1605,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -1612,7 +1624,7 @@
     "Distribute: 3x + 3k = 3x + 30.",
     "Infinitely many solutions require 3k = 30, so k = 10."
    ],
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG01-0030",
@@ -1840,12 +1852,12 @@
   },
   {
    "question_id": "EX-M-ALG01-0034",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "student_produced_response",
    "stem": "8(x + k) = 8x + 56\n\nIn the given equation, k is a constant. If the equation has infinitely many solutions, what is the value of k?",
    "correct_answer": "7",
@@ -1866,10 +1878,12 @@
     "key_verified_by": "sympy",
     "difficulty_author": 5,
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -1883,7 +1897,7 @@
     "Distribute: 8x + 8k = 8x + 56.",
     "Infinitely many solutions require 8k = 56, so k = 7."
    ],
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG01-0035",
@@ -2110,12 +2124,12 @@
   },
   {
    "question_id": "EX-M-ALG01-0039",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "8(x + k) = 8x + 72\n\nIn the given equation, k is a constant. If the equation has infinitely many solutions, what is the value of k?",
    "correct_answer": "B",
@@ -2143,10 +2157,12 @@
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -2165,7 +2181,7 @@
     "C": "m-slip",
     "D": "m-slip"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG01-0040",
@@ -2393,12 +2409,12 @@
   },
   {
    "question_id": "EX-M-ALG01-0044",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "student_produced_response",
    "stem": "8(x + k) = 8x + 24\n\nIn the given equation, k is a constant. If the equation has infinitely many solutions, what is the value of k?",
    "correct_answer": "3",
@@ -2418,10 +2434,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -2435,7 +2453,7 @@
     "Distribute: 8x + 8k = 8x + 24.",
     "Infinitely many solutions require 8k = 24, so k = 3."
    ],
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG01-0045",
@@ -2663,12 +2681,12 @@
   },
   {
    "question_id": "EX-M-ALG01-0049",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "student_produced_response",
    "stem": "7(x + k) = 7x + 56\n\nIn the given equation, k is a constant. If the equation has infinitely many solutions, what is the value of k?",
    "correct_answer": "8",
@@ -2688,10 +2706,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -2705,7 +2725,7 @@
     "Distribute: 7x + 7k = 7x + 56.",
     "Infinitely many solutions require 7k = 56, so k = 8."
    ],
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG01-0050",
@@ -2932,12 +2952,12 @@
   },
   {
    "question_id": "EX-M-ALG01-0054",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "2(x + k) = 2x + 4\n\nIn the given equation, k is a constant. If the equation has infinitely many solutions, what is the value of k?",
    "correct_answer": "C",
@@ -2965,10 +2985,12 @@
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -2987,7 +3009,7 @@
     "B": "m-sign",
     "D": "m-factor"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG01-0055",
@@ -3228,12 +3250,12 @@
   },
   {
    "question_id": "EX-M-ALG01-0059",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "2(x + k) = 2x + 10\n\nIn the given equation, k is a constant. If the equation has infinitely many solutions, what is the value of k?",
    "correct_answer": "A",
@@ -3261,10 +3283,12 @@
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -3283,7 +3307,7 @@
     "C": "m-factor",
     "D": "m-slip"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG01-0060",
@@ -3523,12 +3547,12 @@
   },
   {
    "question_id": "EX-M-ALG01-0064",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "5(x + k) = 5x + 25\n\nIn the given equation, k is a constant. If the equation has infinitely many solutions, what is the value of k?",
    "correct_answer": "C",
@@ -3556,10 +3580,12 @@
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -3578,7 +3604,7 @@
     "B": "m-slip",
     "D": "m-slip"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG01-0065",
@@ -3748,12 +3774,12 @@
   },
   {
    "question_id": "EX-M-ALG01-0068",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "3(x + k) = 3x + 33\n\nIn the given equation, k is a constant. If the equation has infinitely many solutions, what is the value of k?",
    "correct_answer": "A",
@@ -3782,10 +3808,12 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_author": 5,
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -3804,7 +3832,7 @@
     "C": "m-slip",
     "D": "m-factor"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG01-0069",
@@ -4044,12 +4072,12 @@
   },
   {
    "question_id": "EX-M-ALG01-0073",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "student_produced_response",
    "stem": "8(x + k) = 8x + 48\n\nIn the given equation, k is a constant. If the equation has infinitely many solutions, what is the value of k?",
    "correct_answer": "6",
@@ -4069,10 +4097,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -4086,7 +4116,7 @@
     "Distribute: 8x + 8k = 8x + 48.",
     "Infinitely many solutions require 8k = 48, so k = 6."
    ],
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG01-0074",
@@ -4313,12 +4343,12 @@
   },
   {
    "question_id": "EX-M-ALG01-0078",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "student_produced_response",
    "stem": "9(x + k) = 9x + 63\n\nIn the given equation, k is a constant. If the equation has infinitely many solutions, what is the value of k?",
    "correct_answer": "7",
@@ -4339,10 +4369,12 @@
     "key_verified_by": "sympy",
     "difficulty_author": 5,
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -4356,7 +4388,7 @@
     "Distribute: 9x + 9k = 9x + 63.",
     "Infinitely many solutions require 9k = 63, so k = 7."
    ],
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG01-0079",
@@ -4570,12 +4602,12 @@
   },
   {
    "question_id": "EX-M-ALG01-0083",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "6(x + k) = 6x + 36\n\nIn the given equation, k is a constant. If the equation has infinitely many solutions, what is the value of k?",
    "correct_answer": "C",
@@ -4604,10 +4636,12 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_author": 5,
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -4626,7 +4660,7 @@
     "B": "m-slip",
     "D": "m-factor"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG01-0084",
@@ -5164,12 +5198,12 @@
   },
   {
    "question_id": "EX-M-ALG02-0003",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Tickets to a school play cost $25 for adults and $8 for students. A total of $629 was collected. If a is the number of adult tickets sold and s is the number of student tickets sold, which equation represents this situation?",
    "correct_answer": "C",
@@ -5196,10 +5230,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -5218,7 +5254,7 @@
     "B": "m-setup",
     "D": "m-setup"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG02-0004",
@@ -5400,12 +5436,12 @@
   },
   {
    "question_id": "EX-M-ALG02-0007",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Tickets to a school play cost $18 for adults and $5 for students. A total of $343 was collected. If a is the number of adult tickets sold and s is the number of student tickets sold, which equation represents this situation?",
    "correct_answer": "B",
@@ -5432,10 +5468,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -5454,7 +5492,7 @@
     "C": "m-setup",
     "D": "m-setup"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG02-0008",
@@ -5623,12 +5661,12 @@
   },
   {
    "question_id": "EX-M-ALG02-0011",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 3,
+   "difficulty_initial": 2,
    "answer_type": "multiple_choice",
    "stem": "Tickets to a school play cost $14 for adults and $4 for students. A total of $396 was collected. If a is the number of adult tickets sold and s is the number of student tickets sold, which equation represents this situation?",
    "correct_answer": "C",
@@ -5656,10 +5694,12 @@
     "key_verified_by": "sympy",
     "difficulty_author": 4,
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 3,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -5678,7 +5718,7 @@
     "B": "m-setup",
     "D": "m-setup"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG02-0012",
@@ -5860,12 +5900,12 @@
   },
   {
    "question_id": "EX-M-ALG02-0015",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Tickets to a school play cost $22 for adults and $10 for students. A total of $420 was collected. If a is the number of adult tickets sold and s is the number of student tickets sold, which equation represents this situation?",
    "correct_answer": "D",
@@ -5892,10 +5932,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -5914,7 +5956,7 @@
     "B": "m-setup",
     "C": "m-setup"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG02-0016",
@@ -6083,12 +6125,12 @@
   },
   {
    "question_id": "EX-M-ALG02-0019",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 3,
+   "difficulty_initial": 2,
    "answer_type": "multiple_choice",
    "stem": "Tickets to a school play cost $12 for adults and $5 for students. A total of $205 was collected. If a is the number of adult tickets sold and s is the number of student tickets sold, which equation represents this situation?",
    "correct_answer": "A",
@@ -6116,10 +6158,12 @@
     "key_verified_by": "sympy",
     "difficulty_author": 4,
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 3,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -6138,7 +6182,7 @@
     "C": "m-setup",
     "D": "m-setup"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG02-0020",
@@ -6320,12 +6364,12 @@
   },
   {
    "question_id": "EX-M-ALG02-0023",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Tickets to a school play cost $16 for adults and $4 for students. A total of $188 was collected. If a is the number of adult tickets sold and s is the number of student tickets sold, which equation represents this situation?",
    "correct_answer": "D",
@@ -6352,10 +6396,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -6374,7 +6420,7 @@
     "B": "m-setup",
     "C": "m-setup"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG02-0024",
@@ -6543,12 +6589,12 @@
   },
   {
    "question_id": "EX-M-ALG02-0027",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Tickets to a school play cost $8 for adults and $3 for students. A total of $219 was collected. If a is the number of adult tickets sold and s is the number of student tickets sold, which equation represents this situation?",
    "correct_answer": "A",
@@ -6575,10 +6621,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -6597,7 +6645,7 @@
     "C": "m-setup",
     "D": "m-setup"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG02-0028",
@@ -6766,12 +6814,12 @@
   },
   {
    "question_id": "EX-M-ALG02-0031",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Tickets to a school play cost $23 for adults and $11 for students. A total of $329 was collected. If a is the number of adult tickets sold and s is the number of student tickets sold, which equation represents this situation?",
    "correct_answer": "C",
@@ -6798,10 +6846,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -6820,7 +6870,7 @@
     "B": "m-setup",
     "D": "m-setup"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG02-0032",
@@ -6989,12 +7039,12 @@
   },
   {
    "question_id": "EX-M-ALG02-0035",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Tickets to a school play cost $18 for adults and $4 for students. A total of $216 was collected. If a is the number of adult tickets sold and s is the number of student tickets sold, which equation represents this situation?",
    "correct_answer": "A",
@@ -7021,10 +7071,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -7043,7 +7095,7 @@
     "C": "m-setup",
     "D": "m-setup"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG02-0036",
@@ -7212,12 +7264,12 @@
   },
   {
    "question_id": "EX-M-ALG02-0039",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Tickets to a school play cost $16 for adults and $8 for students. A total of $264 was collected. If a is the number of adult tickets sold and s is the number of student tickets sold, which equation represents this situation?",
    "correct_answer": "B",
@@ -7244,10 +7296,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -7266,7 +7320,7 @@
     "C": "m-setup",
     "D": "m-setup"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG02-0040",
@@ -7448,12 +7502,12 @@
   },
   {
    "question_id": "EX-M-ALG02-0043",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 3,
+   "difficulty_initial": 2,
    "answer_type": "multiple_choice",
    "stem": "Tickets to a school play cost $17 for adults and $10 for students. A total of $577 was collected. If a is the number of adult tickets sold and s is the number of student tickets sold, which equation represents this situation?",
    "correct_answer": "B",
@@ -7481,10 +7535,12 @@
     "key_verified_by": "sympy",
     "difficulty_author": 4,
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 3,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -7503,7 +7559,7 @@
     "C": "m-setup",
     "D": "m-setup"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG02-0044",
@@ -7672,12 +7728,12 @@
   },
   {
    "question_id": "EX-M-ALG02-0047",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 3,
+   "difficulty_initial": 2,
    "answer_type": "multiple_choice",
    "stem": "Tickets to a school play cost $19 for adults and $7 for students. A total of $310 was collected. If a is the number of adult tickets sold and s is the number of student tickets sold, which equation represents this situation?",
    "correct_answer": "B",
@@ -7705,10 +7761,12 @@
     "key_verified_by": "sympy",
     "difficulty_author": 4,
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 3,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -7727,7 +7785,7 @@
     "C": "m-setup",
     "D": "m-setup"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG02-0048",
@@ -7909,12 +7967,12 @@
   },
   {
    "question_id": "EX-M-ALG02-0051",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Tickets to a school play cost $19 for adults and $3 for students. A total of $464 was collected. If a is the number of adult tickets sold and s is the number of student tickets sold, which equation represents this situation?",
    "correct_answer": "B",
@@ -7941,10 +7999,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -7963,7 +8023,7 @@
     "C": "m-setup",
     "D": "m-setup"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG02-0052",
@@ -8145,12 +8205,12 @@
   },
   {
    "question_id": "EX-M-ALG02-0055",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 3,
+   "difficulty_initial": 2,
    "answer_type": "multiple_choice",
    "stem": "Tickets to a school play cost $19 for adults and $12 for students. A total of $401 was collected. If a is the number of adult tickets sold and s is the number of student tickets sold, which equation represents this situation?",
    "correct_answer": "D",
@@ -8178,10 +8238,12 @@
     "key_verified_by": "sympy",
     "difficulty_author": 4,
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 3,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -8200,7 +8262,7 @@
     "B": "m-setup",
     "C": "m-setup"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG02-0056",
@@ -8322,12 +8384,12 @@
   },
   {
    "question_id": "EX-M-ALG02-0058",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Tickets to a school play cost $25 for adults and $3 for students. A total of $217 was collected. If a is the number of adult tickets sold and s is the number of student tickets sold, which equation represents this situation?",
    "correct_answer": "B",
@@ -8354,10 +8416,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -8376,7 +8440,7 @@
     "C": "m-setup",
     "D": "m-setup"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG02-0059",
@@ -8558,12 +8622,12 @@
   },
   {
    "question_id": "EX-M-ALG02-0062",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Tickets to a school play cost $17 for adults and $11 for students. A total of $457 was collected. If a is the number of adult tickets sold and s is the number of student tickets sold, which equation represents this situation?",
    "correct_answer": "A",
@@ -8590,10 +8654,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -8612,7 +8678,7 @@
     "C": "m-setup",
     "D": "m-setup"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG02-0063",
@@ -8794,12 +8860,12 @@
   },
   {
    "question_id": "EX-M-ALG02-0066",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Tickets to a school play cost $17 for adults and $3 for students. A total of $214 was collected. If a is the number of adult tickets sold and s is the number of student tickets sold, which equation represents this situation?",
    "correct_answer": "B",
@@ -8826,10 +8892,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -8848,7 +8916,7 @@
     "C": "m-setup",
     "D": "m-setup"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG02-0067",
@@ -9017,12 +9085,12 @@
   },
   {
    "question_id": "EX-M-ALG02-0070",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Tickets to a school play cost $14 for adults and $7 for students. A total of $385 was collected. If a is the number of adult tickets sold and s is the number of student tickets sold, which equation represents this situation?",
    "correct_answer": "A",
@@ -9049,10 +9117,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -9071,7 +9141,7 @@
     "C": "m-setup",
     "D": "m-setup"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG02-0071",
@@ -9253,12 +9323,12 @@
   },
   {
    "question_id": "EX-M-ALG02-0074",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Tickets to a school play cost $12 for adults and $12 for students. A total of $468 was collected. If a is the number of adult tickets sold and s is the number of student tickets sold, which equation represents this situation?",
    "correct_answer": "A",
@@ -9285,10 +9355,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -9307,7 +9379,7 @@
     "C": "m-setup",
     "D": "m-setup"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG02-0075",
@@ -9489,12 +9561,12 @@
   },
   {
    "question_id": "EX-M-ALG02-0078",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-02",
-   "difficulty_initial": 3,
+   "difficulty_initial": 2,
    "answer_type": "multiple_choice",
    "stem": "Tickets to a school play cost $22 for adults and $5 for students. A total of $340 was collected. If a is the number of adult tickets sold and s is the number of student tickets sold, which equation represents this situation?",
    "correct_answer": "B",
@@ -9522,10 +9594,12 @@
     "key_verified_by": "sympy",
     "difficulty_author": 4,
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 3,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -9544,7 +9618,7 @@
     "C": "m-setup",
     "D": "m-setup"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG02-0079",
@@ -9770,12 +9844,12 @@
   },
   {
    "question_id": "EX-M-ALG03-0003",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Line s is y = (2/3)x + 6. A second line is perpendicular to s. What is the second line's slope?",
    "correct_answer": "C",
@@ -9802,10 +9876,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -9824,7 +9900,7 @@
     "B": "m-rule",
     "D": "m-rule"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG03-0004",
@@ -9991,12 +10067,12 @@
   },
   {
    "question_id": "EX-M-ALG03-0007",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Line s is y = (3/2)x + 5. A second line is perpendicular to s. What is the second line's slope?",
    "correct_answer": "D",
@@ -10023,10 +10099,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -10045,7 +10123,7 @@
     "B": "m-rule",
     "C": "m-rule"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG03-0008",
@@ -10225,12 +10303,12 @@
   },
   {
    "question_id": "EX-M-ALG03-0011",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Line s is y = (4/5)x + 8. A second line is perpendicular to s. What is the second line's slope?",
    "correct_answer": "A",
@@ -10257,10 +10335,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -10279,7 +10359,7 @@
     "C": "m-rule",
     "D": "m-rule"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG03-0012",
@@ -10446,12 +10526,12 @@
   },
   {
    "question_id": "EX-M-ALG03-0015",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Line s is y = (5/3)x + 8. A second line is perpendicular to s. What is the second line's slope?",
    "correct_answer": "B",
@@ -10478,10 +10558,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -10500,7 +10582,7 @@
     "C": "m-rule",
     "D": "m-rule"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG03-0016",
@@ -10667,12 +10749,12 @@
   },
   {
    "question_id": "EX-M-ALG03-0019",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Line s is y = (1/2)x + 1. A second line is perpendicular to s. What is the second line's slope?",
    "correct_answer": "C",
@@ -10700,10 +10782,12 @@
     "key_verified_by": "sympy",
     "difficulty_author": 5,
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -10722,7 +10806,7 @@
     "B": "m-rule",
     "D": "m-rule"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG03-0020",
@@ -10902,12 +10986,12 @@
   },
   {
    "question_id": "EX-M-ALG03-0023",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Line s is y = (2/3)x + 2. A second line is perpendicular to s. What is the second line's slope?",
    "correct_answer": "A",
@@ -10934,10 +11018,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -10956,7 +11042,7 @@
     "C": "m-rule",
     "D": "m-rule"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG03-0024",
@@ -11066,12 +11152,12 @@
   },
   {
    "question_id": "EX-M-ALG03-0026",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Line s is y = 2x + 6. A second line is perpendicular to s. What is the second line's slope?",
    "correct_answer": "D",
@@ -11099,10 +11185,12 @@
     "key_verified_by": "sympy",
     "difficulty_author": 5,
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -11121,7 +11209,7 @@
     "B": "m-rule",
     "C": "m-rule"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG03-0027",
@@ -11438,12 +11526,12 @@
   },
   {
    "question_id": "EX-M-ALG03-0033",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Line s is y = (5/6)x + 2. A second line is perpendicular to s. What is the second line's slope?",
    "correct_answer": "B",
@@ -11470,10 +11558,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -11492,7 +11582,7 @@
     "C": "m-rule",
     "D": "m-rule"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG03-0034",
@@ -11659,12 +11749,12 @@
   },
   {
    "question_id": "EX-M-ALG03-0037",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Line s is y = (5/2)x + 9. A second line is perpendicular to s. What is the second line's slope?",
    "correct_answer": "D",
@@ -11691,10 +11781,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -11713,7 +11805,7 @@
     "B": "m-rule",
     "C": "m-rule"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG03-0038",
@@ -11880,12 +11972,12 @@
   },
   {
    "question_id": "EX-M-ALG03-0041",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Line s is y = (4/3)x + 5. A second line is perpendicular to s. What is the second line's slope?",
    "correct_answer": "B",
@@ -11913,10 +12005,12 @@
     "key_verified_by": "sympy",
     "difficulty_author": 5,
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -11935,7 +12029,7 @@
     "C": "m-rule",
     "D": "m-rule"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG03-0042",
@@ -12454,12 +12548,12 @@
   },
   {
    "question_id": "EX-M-ALG03-0051",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Line s is y = 2x + 3. A second line is perpendicular to s. What is the second line's slope?",
    "correct_answer": "C",
@@ -12486,10 +12580,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -12508,7 +12604,7 @@
     "B": "m-rule",
     "D": "m-rule"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG03-0052",
@@ -12688,12 +12784,12 @@
   },
   {
    "question_id": "EX-M-ALG03-0055",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Line s is y = (5/3)x + 2. A second line is perpendicular to s. What is the second line's slope?",
    "correct_answer": "D",
@@ -12720,10 +12816,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -12742,7 +12840,7 @@
     "B": "m-rule",
     "C": "m-rule"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG03-0056",
@@ -12909,12 +13007,12 @@
   },
   {
    "question_id": "EX-M-ALG03-0059",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Line s is y = (6/5)x + 5. A second line is perpendicular to s. What is the second line's slope?",
    "correct_answer": "D",
@@ -12941,10 +13039,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -12963,7 +13063,7 @@
     "B": "m-rule",
     "C": "m-rule"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG03-0060",
@@ -13130,12 +13230,12 @@
   },
   {
    "question_id": "EX-M-ALG03-0063",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Line s is y = (4/3)x + 4. A second line is perpendicular to s. What is the second line's slope?",
    "correct_answer": "C",
@@ -13162,10 +13262,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -13184,7 +13286,7 @@
     "B": "m-rule",
     "D": "m-rule"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG03-0064",
@@ -13294,12 +13396,12 @@
   },
   {
    "question_id": "EX-M-ALG03-0066",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Line s is y = (4/3)x + 3. A second line is perpendicular to s. What is the second line's slope?",
    "correct_answer": "B",
@@ -13326,10 +13428,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -13348,7 +13452,7 @@
     "C": "m-rule",
     "D": "m-rule"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG03-0067",
@@ -13528,12 +13632,12 @@
   },
   {
    "question_id": "EX-M-ALG03-0070",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Line s is y = (5/2)x + 5. A second line is perpendicular to s. What is the second line's slope?",
    "correct_answer": "B",
@@ -13560,10 +13664,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -13582,7 +13688,7 @@
     "C": "m-rule",
     "D": "m-rule"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG04-0001",
@@ -13691,12 +13797,12 @@
   },
   {
    "question_id": "EX-M-ALG04-0003",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "student_produced_response",
    "stem": "4x + 3y = 8\n12x + 9y = k\n\nHere k is a constant, and the two equations have infinitely many common solutions. What is k?",
    "correct_answer": "24",
@@ -13716,10 +13822,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -13733,7 +13841,7 @@
     "The second left side is 3 times the first.",
     "The equations describe the same line only if k = 3 * 8 = 24."
    ],
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG04-0004",
@@ -13901,12 +14009,12 @@
   },
   {
    "question_id": "EX-M-ALG04-0007",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "student_produced_response",
    "stem": "3x + 6y = 6\n9x + 18y = k\n\nHere k is a constant, and the two equations have infinitely many common solutions. What is k?",
    "correct_answer": "18",
@@ -13927,10 +14035,12 @@
     "key_verified_by": "sympy",
     "difficulty_author": 5,
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -13944,7 +14054,7 @@
     "The second left side is 3 times the first.",
     "The equations describe the same line only if k = 3 * 6 = 18."
    ],
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG04-0008",
@@ -14112,12 +14222,12 @@
   },
   {
    "question_id": "EX-M-ALG04-0011",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "4x + 4y = 12\n16x + 16y = k\n\nHere k is a constant, and the two equations have infinitely many common solutions. What is k?",
    "correct_answer": "B",
@@ -14146,10 +14256,12 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_author": 5,
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -14168,7 +14280,7 @@
     "C": "m-slip",
     "D": "m-slip"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG04-0012",
@@ -14336,12 +14448,12 @@
   },
   {
    "question_id": "EX-M-ALG04-0015",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "student_produced_response",
    "stem": "3x + 5y = 12\n6x + 10y = k\n\nHere k is a constant, and the two equations have infinitely many common solutions. What is k?",
    "correct_answer": "24",
@@ -14362,10 +14474,12 @@
     "key_verified_by": "sympy",
     "difficulty_author": 5,
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -14379,7 +14493,7 @@
     "The second left side is 2 times the first.",
     "The equations describe the same line only if k = 2 * 12 = 24."
    ],
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG04-0016",
@@ -14547,12 +14661,12 @@
   },
   {
    "question_id": "EX-M-ALG04-0019",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "5x + 3y = 5\n20x + 12y = k\n\nHere k is a constant, and the two equations have infinitely many common solutions. What is k?",
    "correct_answer": "A",
@@ -14580,10 +14694,12 @@
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -14602,7 +14718,7 @@
     "C": "m-slip",
     "D": "m-slip"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG04-0020",
@@ -14711,12 +14827,12 @@
   },
   {
    "question_id": "EX-M-ALG04-0022",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "4x + 4y = 7\n16x + 16y = k\n\nHere k is a constant, and the two equations have infinitely many common solutions. What is k?",
    "correct_answer": "A",
@@ -14745,10 +14861,12 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_author": 5,
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -14767,7 +14885,7 @@
     "C": "m-factor",
     "D": "m-slip"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG04-0023",
@@ -14909,12 +15027,12 @@
   },
   {
    "question_id": "EX-M-ALG04-0026",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "6x + 5y = 11\n24x + 20y = k\n\nHere k is a constant, and the two equations have infinitely many common solutions. What is k?",
    "correct_answer": "C",
@@ -14942,10 +15060,12 @@
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -14964,7 +15084,7 @@
     "B": "m-factor",
     "D": "m-slip"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG04-0027",
@@ -15145,12 +15265,12 @@
   },
   {
    "question_id": "EX-M-ALG04-0030",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "3x + 7y = 2\n6x + 14y = k\n\nHere k is a constant, and the two equations have infinitely many common solutions. What is k?",
    "correct_answer": "C",
@@ -15179,10 +15299,12 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_author": 5,
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -15201,7 +15323,7 @@
     "B": "m-slip",
     "D": "m-slip"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG04-0031",
@@ -15356,12 +15478,12 @@
   },
   {
    "question_id": "EX-M-ALG04-0034",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "student_produced_response",
    "stem": "2x + 6y = 4\n4x + 12y = k\n\nHere k is a constant, and the two equations have infinitely many common solutions. What is k?",
    "correct_answer": "8",
@@ -15381,10 +15503,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -15398,7 +15522,7 @@
     "The second left side is 2 times the first.",
     "The equations describe the same line only if k = 2 * 4 = 8."
    ],
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG04-0035",
@@ -15540,12 +15664,12 @@
   },
   {
    "question_id": "EX-M-ALG04-0038",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "6x + 6y = 5\n12x + 12y = k\n\nHere k is a constant, and the two equations have infinitely many common solutions. What is k?",
    "correct_answer": "A",
@@ -15573,10 +15697,12 @@
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -15595,7 +15721,7 @@
     "C": "m-factor",
     "D": "m-slip"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG04-0039",
@@ -15776,12 +15902,12 @@
   },
   {
    "question_id": "EX-M-ALG04-0042",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "student_produced_response",
    "stem": "3x + 3y = 3\n12x + 12y = k\n\nHere k is a constant, and the two equations have infinitely many common solutions. What is k?",
    "correct_answer": "12",
@@ -15801,10 +15927,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -15818,7 +15946,7 @@
     "The second left side is 4 times the first.",
     "The equations describe the same line only if k = 4 * 3 = 12."
    ],
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG04-0043",
@@ -15999,12 +16127,12 @@
   },
   {
    "question_id": "EX-M-ALG04-0046",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "student_produced_response",
    "stem": "2x + 5y = 9\n8x + 20y = k\n\nHere k is a constant, and the two equations have infinitely many common solutions. What is k?",
    "correct_answer": "36",
@@ -16025,10 +16153,12 @@
     "key_verified_by": "sympy",
     "difficulty_author": 5,
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -16042,7 +16172,7 @@
     "The second left side is 4 times the first.",
     "The equations describe the same line only if k = 4 * 9 = 36."
    ],
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG04-0047",
@@ -16210,12 +16340,12 @@
   },
   {
    "question_id": "EX-M-ALG04-0050",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "student_produced_response",
    "stem": "4x + 2y = 9\n8x + 4y = k\n\nHere k is a constant, and the two equations have infinitely many common solutions. What is k?",
    "correct_answer": "18",
@@ -16235,10 +16365,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -16252,7 +16384,7 @@
     "The second left side is 2 times the first.",
     "The equations describe the same line only if k = 2 * 9 = 18."
    ],
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG04-0051",
@@ -16407,12 +16539,12 @@
   },
   {
    "question_id": "EX-M-ALG04-0054",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "6x + 5y = 2\n18x + 15y = k\n\nHere k is a constant, and the two equations have infinitely many common solutions. What is k?",
    "correct_answer": "D",
@@ -16440,10 +16572,12 @@
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -16462,7 +16596,7 @@
     "B": "m-factor",
     "C": "m-slip"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG04-0055",
@@ -16617,12 +16751,12 @@
   },
   {
    "question_id": "EX-M-ALG04-0058",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "student_produced_response",
    "stem": "6x + 6y = 6\n12x + 12y = k\n\nHere k is a constant, and the two equations have infinitely many common solutions. What is k?",
    "correct_answer": "12",
@@ -16642,10 +16776,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -16659,7 +16795,7 @@
     "The second left side is 2 times the first.",
     "The equations describe the same line only if k = 2 * 6 = 12."
    ],
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG04-0059",
@@ -16781,12 +16917,12 @@
   },
   {
    "question_id": "EX-M-ALG04-0061",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "student_produced_response",
    "stem": "5x + 3y = 4\n10x + 6y = k\n\nHere k is a constant, and the two equations have infinitely many common solutions. What is k?",
    "correct_answer": "8",
@@ -16806,10 +16942,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -16823,7 +16961,7 @@
     "The second left side is 2 times the first.",
     "The equations describe the same line only if k = 2 * 4 = 8."
    ],
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG04-0062",
@@ -16978,12 +17116,12 @@
   },
   {
    "question_id": "EX-M-ALG04-0065",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "student_produced_response",
    "stem": "5x + 3y = 5\n10x + 6y = k\n\nHere k is a constant, and the two equations have infinitely many common solutions. What is k?",
    "correct_answer": "10",
@@ -17003,10 +17141,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -17020,7 +17160,7 @@
     "The second left side is 2 times the first.",
     "The equations describe the same line only if k = 2 * 5 = 10."
    ],
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG04-0066",
@@ -17188,12 +17328,12 @@
   },
   {
    "question_id": "EX-M-ALG04-0069",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-04",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "7x + 7y = 4\n28x + 28y = k\n\nHere k is a constant, and the two equations have infinitely many common solutions. What is k?",
    "correct_answer": "A",
@@ -17222,10 +17362,12 @@
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_author": 5,
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -17244,7 +17386,7 @@
     "C": "m-sign",
     "D": "m-slip"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG04-0070",
@@ -17426,12 +17568,12 @@
   },
   {
    "question_id": "EX-M-ALG05-0003",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which of the following ordered pairs (x, y) is a solution to the inequality 3x + y < 27?",
    "correct_answer": "D",
@@ -17458,10 +17600,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -17481,7 +17625,7 @@
     "B": "m-rule",
     "C": "m-rule"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG05-0004",
@@ -17710,12 +17854,12 @@
   },
   {
    "question_id": "EX-M-ALG05-0008",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which of the following ordered pairs (x, y) is a solution to the inequality 3x + 4y < 22?",
    "correct_answer": "C",
@@ -17742,10 +17886,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -17765,7 +17911,7 @@
     "B": "m-rule",
     "D": "m-rule"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG05-0009",
@@ -17862,12 +18008,12 @@
   },
   {
    "question_id": "EX-M-ALG05-0011",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which of the following ordered pairs (x, y) is a solution to the inequality 4x + 3y < 29?",
    "correct_answer": "C",
@@ -17894,10 +18040,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -17917,7 +18065,7 @@
     "B": "m-rule",
     "D": "m-rule"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG05-0012",
@@ -18040,12 +18188,12 @@
   },
   {
    "question_id": "EX-M-ALG05-0014",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which of the following ordered pairs (x, y) is a solution to the inequality 3x + 3y < 14?",
    "correct_answer": "C",
@@ -18072,10 +18220,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -18095,7 +18245,7 @@
     "B": "m-rule",
     "D": "m-rule"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG05-0015",
@@ -18205,12 +18355,12 @@
   },
   {
    "question_id": "EX-M-ALG05-0017",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which of the following ordered pairs (x, y) is a solution to the inequality 4x + 4y < 30?",
    "correct_answer": "A",
@@ -18237,10 +18387,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -18260,7 +18412,7 @@
     "C": "m-rule",
     "D": "m-rule"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG05-0018",
@@ -18489,12 +18641,12 @@
   },
   {
    "question_id": "EX-M-ALG05-0022",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which of the following ordered pairs (x, y) is a solution to the inequality 2x + y < 19?",
    "correct_answer": "B",
@@ -18521,10 +18673,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -18544,7 +18698,7 @@
     "C": "m-rule",
     "D": "m-rule"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG05-0023",
@@ -18654,12 +18808,12 @@
   },
   {
    "question_id": "EX-M-ALG05-0025",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which of the following ordered pairs (x, y) is a solution to the inequality 2x + 4y < 16?",
    "correct_answer": "D",
@@ -18686,10 +18840,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -18709,7 +18865,7 @@
     "B": "m-rule",
     "C": "m-rule"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG05-0026",
@@ -18806,12 +18962,12 @@
   },
   {
    "question_id": "EX-M-ALG05-0028",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which of the following ordered pairs (x, y) is a solution to the inequality 3x + y < 10?",
    "correct_answer": "C",
@@ -18838,10 +18994,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -18861,7 +19019,7 @@
     "B": "m-rule",
     "D": "m-rule"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG05-0029",
@@ -18958,12 +19116,12 @@
   },
   {
    "question_id": "EX-M-ALG05-0031",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which of the following ordered pairs (x, y) is a solution to the inequality 2x + 4y < 28?",
    "correct_answer": "C",
@@ -18990,10 +19148,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -19013,7 +19173,7 @@
     "B": "m-rule",
     "D": "m-rule"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG05-0032",
@@ -19123,12 +19283,12 @@
   },
   {
    "question_id": "EX-M-ALG05-0034",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which of the following ordered pairs (x, y) is a solution to the inequality 3x + y < 19?",
    "correct_answer": "D",
@@ -19155,10 +19315,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -19178,7 +19340,7 @@
     "B": "m-rule",
     "C": "m-rule"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG05-0035",
@@ -19275,12 +19437,12 @@
   },
   {
    "question_id": "EX-M-ALG05-0037",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 3,
+   "difficulty_initial": 2,
    "answer_type": "multiple_choice",
    "stem": "Which of the following ordered pairs (x, y) is a solution to the inequality 3x + 3y < 22?",
    "correct_answer": "D",
@@ -19308,10 +19470,12 @@
     "key_verified_by": "sympy",
     "difficulty_author": 4,
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 3,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -19331,7 +19495,7 @@
     "B": "m-rule",
     "C": "m-rule"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG05-0038",
@@ -19441,12 +19605,12 @@
   },
   {
    "question_id": "EX-M-ALG05-0040",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Algebra",
    "skill_id": "MATH-ALG-05",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which of the following ordered pairs (x, y) is a solution to the inequality 3x + 3y < 28?",
    "correct_answer": "B",
@@ -19473,10 +19637,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -19496,7 +19662,7 @@
     "C": "m-rule",
     "D": "m-rule"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-ALG03H-0001",

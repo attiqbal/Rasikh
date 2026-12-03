@@ -34,3 +34,8 @@ AI tutor gateway with a stub provider (consent and add-on checks, no tutor durin
 - `PUT /practice-sets/{id}/items/{n}` takes an optional `confidence` (`sure`, `think` or `guess`), stored with the answer and returned with it. The app shows an optional "How sure are you?" tap once a choice is made; a confident miss gets a short "worth a second look" note.
 - Each practice item records `hint_level_used` (the highest hint level asked for before answering, stored or AI; asking again changes nothing) and `tutor_used` (any AI tutor turn on that question). Both are returned in the set view.
 - Study aids only: correctness is decided exactly as before, and none of these feed scoring, routing or `mastery-v1`. The approved `mastery-v2` (half evidence after a level 3 hint) will read `hint_level_used` in a later PR.
+
+## Set builder (2026-12-03)
+
+The Quick set card on the Practice tab is a builder: section, skill, level and number of questions. `POST /students/{id}/practice-sets` takes `level` (`easy`, `medium`, `hard`); the server maps it to difficulty bands (`practice.LEVELS`: 1 to 3, 4 to 5, 6 to 7, rule `practice-level-v1`, the same split the mock engine uses) and stores `level`, `level_version` and `in_level` on the set. Questions at the level come first; when the level runs short the set is topped up from the others and the practice page says so, so a set is never empty and never claims a level it does not have. The app words levels as "Easier" and "Harder": bands are estimates until real answers calibrate them.
+

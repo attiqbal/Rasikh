@@ -1006,13 +1006,13 @@
   },
   {
    "question_id": "EX-RW-CAS1-0022",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "A",
@@ -1037,10 +1037,12 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -1050,7 +1052,7 @@
     "C": "irr",
     "D": "irr"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0023",
@@ -2651,13 +2653,13 @@
   },
   {
    "question_id": "EX-RW-CAS3-0003",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim made by the author of Text 1?",
    "correct_answer": "C",
@@ -2683,10 +2685,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 6,
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -2696,7 +2700,7 @@
     "B": "ovr",
     "D": "ovr"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS3-0004",
@@ -3668,13 +3672,13 @@
   },
   {
    "question_id": "EX-RW-CAS1-0058",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "C",
@@ -3700,10 +3704,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 5,
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -3713,17 +3719,17 @@
     "B": "opp",
     "D": "opp"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0059",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "A",
@@ -3749,10 +3755,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 5,
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -3762,7 +3770,7 @@
     "C": "irr",
     "D": "irr"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0060",
@@ -3815,13 +3823,13 @@
   },
   {
    "question_id": "EX-RW-CAS1-0061",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "D",
@@ -3847,10 +3855,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 6,
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -3860,17 +3870,17 @@
     "B": "word",
     "C": "opp"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0062",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "B",
@@ -3896,10 +3906,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 6,
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -3909,7 +3921,7 @@
     "C": "opp",
     "D": "irr"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0012",
@@ -4200,13 +4212,13 @@
   },
   {
    "question_id": "EX-RW-CAS2-0018",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which choice best describes the overall structure of the text?",
    "correct_answer": "A",
@@ -4232,10 +4244,12 @@
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_author": 6,
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -4245,7 +4259,7 @@
     "C": "rev",
     "D": "rev"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS3-0009",
@@ -5108,13 +5122,13 @@
   },
   {
    "question_id": "EX-RW-CAS1-0076",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-01",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which choice completes the text with the most logical and precise word or phrase?",
    "correct_answer": "A",
@@ -5139,10 +5153,12 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -5152,7 +5168,7 @@
     "C": "word",
     "D": "opp"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS1-0077",
@@ -5640,13 +5656,13 @@
   },
   {
    "question_id": "EX-RW-CAS2-0026",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which choice best describes the function of the sentence that begins 'Yet the archive' in the text as a whole?",
    "correct_answer": "B",
@@ -5671,10 +5687,12 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -5684,17 +5702,17 @@
     "C": "det",
     "D": "det"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0027",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which choice best describes the function of the sentence that begins 'The first reviewers' in the text as a whole?",
    "correct_answer": "B",
@@ -5719,10 +5737,12 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -5732,17 +5752,17 @@
     "C": "det",
     "D": "det"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0028",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Which choice best describes the function of the sentence that begins 'Consider, for example' in the text as a whole?",
    "correct_answer": "B",
@@ -5767,10 +5787,12 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -5780,7 +5802,7 @@
     "C": "det",
     "D": "unsup"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0029",
@@ -5832,13 +5854,13 @@
   },
   {
    "question_id": "EX-RW-CAS2-0030",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "Which choice best describes the function of the sentence that begins 'Perhaps the most striking' in the text as a whole?",
    "correct_answer": "A",
@@ -5863,10 +5885,12 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -5876,17 +5900,17 @@
     "C": "part",
     "D": "det"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0031",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "Which choice best describes the function of the sentence that begins 'Taken together' in the text as a whole?",
    "correct_answer": "B",
@@ -5911,10 +5935,12 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -5924,7 +5950,7 @@
     "C": "part",
     "D": "unsup"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0019",
@@ -6024,13 +6050,13 @@
   },
   {
    "question_id": "EX-RW-CAS2-0021",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which choice best states the main purpose of the text?",
    "correct_answer": "D",
@@ -6055,10 +6081,12 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -6068,17 +6096,17 @@
     "B": "unsup",
     "C": "det"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0022",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Which choice best describes the relationship between sentences 1 and 2?",
    "correct_answer": "B",
@@ -6103,10 +6131,12 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -6116,17 +6146,17 @@
     "C": "unsup",
     "D": "rev"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0023",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Which choice best describes the overall structure of the text?",
    "correct_answer": "A",
@@ -6151,10 +6181,12 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -6164,17 +6196,17 @@
     "C": "det",
     "D": "ovr"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0024",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Which choice best describes the function of sentence 2 in the text as a whole?",
    "correct_answer": "C",
@@ -6199,10 +6231,12 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -6212,17 +6246,17 @@
     "B": "rev",
     "D": "unsup"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0025",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-02",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "Which choice best states the main purpose of the text?",
    "correct_answer": "B",
@@ -6247,10 +6281,12 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -6260,17 +6296,17 @@
     "C": "det",
     "D": "unsup"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS3-0014",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim made by the author of Text 1?",
    "correct_answer": "B",
@@ -6295,10 +6331,12 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -6308,17 +6346,17 @@
     "C": "rev",
     "D": "ovr"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS3-0015",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim made by the author of Text 1?",
    "correct_answer": "B",
@@ -6343,10 +6381,12 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -6356,17 +6396,17 @@
     "C": "ovr",
     "D": "unsup"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS3-0016",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim made by the author of Text 1?",
    "correct_answer": "A",
@@ -6391,10 +6431,12 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -6404,17 +6446,17 @@
     "C": "rev",
     "D": "unsup"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS3-0017",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "Which choice best describes the relationship between the two texts?",
    "correct_answer": "B",
@@ -6439,10 +6481,12 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -6452,17 +6496,17 @@
     "C": "rev",
     "D": "unsup"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS3-0018",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
-   "difficulty_initial": 6,
+   "difficulty_initial": 5,
    "answer_type": "multiple_choice",
    "stem": "Based on the texts, how would the author of Text 2 most likely respond to the claim made by the author of Text 1?",
    "correct_answer": "B",
@@ -6487,10 +6531,12 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 6,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -6500,7 +6546,7 @@
     "C": "ovr",
     "D": "ovr"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS3-0101",
@@ -6744,13 +6790,13 @@
   },
   {
    "question_id": "EX-RW-CAS3-0106",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "tier": "exam_grade",
    "section": "reading_writing",
    "domain": "Craft and Structure",
    "skill_id": "RW-CAS-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "Which choice best describes the relationship between the two texts?",
    "correct_answer": "D",
@@ -6775,10 +6821,12 @@
    "validation_results": {
     "key_verified_by": "author-check; needs independent blind solve",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -6788,7 +6836,7 @@
     "B": "rev",
     "C": "part"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-RW-CAS2-0201",

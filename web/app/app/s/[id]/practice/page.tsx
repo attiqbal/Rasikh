@@ -6,6 +6,7 @@ import { ApiError, get, newKey, post, type PracticeSet, type SkillRow } from "@/
 import { skillName } from "@/lib/catalogue";
 import { hasEssay, practiceSections, unitCheckSubjects } from "@/lib/courses";
 import { unitCheckSize } from "@/lib/learning-path";
+import { LEVEL_OPTIONS, type Level } from "@/lib/practice-level";
 import { useCourse } from "@/components/course";
 import { PageTitle } from "@/components/app-nav";
 import { Button, Card, ErrorNote } from "@/components/ui";
@@ -19,6 +20,8 @@ export default function PracticeHub({ params }: { params: Promise<{ id: string }
   const course = useCourse();
   const sections = [{ value: "", label: "Mixed" }, ...practiceSections(course.exam)];
   const [section, setSection] = useState("");
+  const [skill, setSkill] = useState("");
+  const [level, setLevel] = useState<Level | "">("");
   const [count, setCount] = useState(10);
   const [timed, setTimed] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -62,6 +65,9 @@ export default function PracticeHub({ params }: { params: Promise<{ id: string }
     .sort((a, b) => b.p.median_seconds / target(b.s.section) - a.p.median_seconds / target(a.s.section))
     .slice(0, 3);
   const focus = skills?.skills.find((s) => s.skill_id === skills.focus) ?? null;
+  // The builder's skill list follows the section chosen; a skill from another section is dropped.
+  const skillChoices = (skills?.skills ?? []).filter((s) => !section || s.section === section);
+  const chosenSkill = skillChoices.some((s) => s.skill_id === skill) ? skill : "";
 
   return (
     <PracticeFrame studentId={id}>
@@ -91,12 +97,30 @@ export default function PracticeHub({ params }: { params: Promise<{ id: string }
           <div className="flex items-center gap-3">
             <span aria-hidden className="grid size-11 place-items-center rounded-full bg-primary text-primary-foreground"><Timer className="size-5" /></span>
             <h2 className="font-display text-2xl leading-[0.95]">Quick set</h2>
+            <p className="ml-auto text-xs text-muted-foreground">Build your own</p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block">
               <span className="mb-1 block text-sm font-medium">Section</span>
               <select className="min-h-11 w-full rounded-sm border border-border bg-background px-3 text-heading" value={section} onChange={(e) => setSection(e.target.value)}>
                 {sections.map((o) => (
+                  <option key={o.value} value={o.value}>{o.label}</option>
+                ))}
+              </select>
+            </label>
+            <label className="block">
+              <span className="mb-1 block text-sm font-medium">Skill</span>
+              <select className="min-h-11 w-full rounded-sm border border-border bg-background px-3 text-heading" value={chosenSkill} onChange={(e) => setSkill(e.target.value)}>
+                <option value="">Any skill</option>
+                {skillChoices.map((s) => (
+                  <option key={s.skill_id} value={s.skill_id}>{s.name}</option>
+                ))}
+              </select>
+            </label>
+            <label className="block">
+              <span className="mb-1 block text-sm font-medium">Level</span>
+              <select className="min-h-11 w-full rounded-sm border border-border bg-background px-3 text-heading" value={level} onChange={(e) => setLevel(e.target.value as Level | "")}>
+                {LEVEL_OPTIONS.map((o) => (
                   <option key={o.value} value={o.value}>{o.label}</option>
                 ))}
               </select>
@@ -119,7 +143,7 @@ export default function PracticeHub({ params }: { params: Promise<{ id: string }
               </span>
             </span>
           </label>
-          <Button onClick={() => start({ count, ...(section ? { section } : {}), ...(timed ? { timed: true } : {}) }, "practice")} disabled={busy}>
+          <Button onClick={() => start({ count, ...(section ? { section } : {}), ...(chosenSkill ? { skill_id: chosenSkill } : {}), ...(level ? { level } : {}), ...(timed ? { timed: true } : {}) }, "practice")} disabled={busy}>
             {timed ? "Start timed practice" : "Start practice"}
           </Button>
         </Card>

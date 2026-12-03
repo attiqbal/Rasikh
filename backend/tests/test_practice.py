@@ -6,6 +6,7 @@ from collections.abc import Iterator
 
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from app.config import Settings, get_settings
@@ -283,3 +284,50 @@ def test_a_question_says_which_section_it_belongs_to(
         pset = new_set(client, sid, csrf, key=f"section-{section}", section=section, count=2)
         got = client.get(f"/api/v1/practice-sets/{pset['id']}").json()["items"]
         assert {i["question"]["section"] for i in got} == {section}
+
+
+def _levels(session: Session, pset: dict[str, object]) -> list[int]:
+    """Difficulty band (1-7) of each question in a set, read from the bank."""
+    ids = [i["question"]["question_id"] for i in pset["items"]]  # type: ignore[union-attr,index]
+    rows = dict(session.execute(text(
+        "select question_id, max(difficulty) from question_bank_question_versions "
+        "where question_id = any(:ids) group by question_id"), {"ids": ids}).all())
+    return [int(rows[q]) for q in ids]
+
+
+@pytest.mark.usefixtures("bank")
+def test_the_set_builder_serves_the_level_asked_for(
+    client: TestClient, mail: FakeEmailSender, session: Session
+) -> None:
+    sid, csrf = consented_student(client, mail)
+    for n, (level, low, high) in enumerate((("easy", 1, 3), ("medium", 4, 5))):
+        pset = new_set(client, sid, csrf, key=f"builder-{n}", section="math",
+                       skill_id="MATH-ALG-01", level=level, count=3)
+        sel = pset["selection"]
+        assert sel["level"] == level and sel["level_version"] == "practice-level-v1"  # type: ignore[index]
+        assert sel["difficulty"] == [low, high]  # type: ignore[index]
+        bands = _levels(session, pset)
+        assert sel["in_level"] == sum(low <= b <= high for b in bands)  # type: ignore[index]
+        if sel["in_level"] == 3:  # type: ignore[index]
+            assert all(low <= b <= high for b in bands)
+
+
+@pytest.mark.usefixtures("bank")
+def test_a_level_that_runs_short_is_topped_up_and_the_set_says_so(
+    client: TestClient, mail: FakeEmailSender, session: Session
+) -> None:
+    sid, csrf = consented_student(client, mail)
+    # The test bank holds easy and medium questions only, so "harder" cannot be filled.
+    pset = new_set(client, sid, csrf, section="math", level="hard", count=4)
+    assert all(b <= 5 for b in _levels(session, pset))
+    assert len(pset["items"]) == 4  # type: ignore[arg-type]
+    assert pset["selection"]["in_level"] == 0  # type: ignore[index]
+
+
+@pytest.mark.usefixtures("bank")
+def test_the_set_builder_rejects_an_unknown_level(client: TestClient,
+                                                  mail: FakeEmailSender) -> None:
+    sid, csrf = consented_student(client, mail)
+    r = client.post(f"/api/v1/students/{sid}/practice-sets", json={"level": "expert"},
+                    headers={"Idempotency-Key": "builder-bad", **csrf})
+    assert r.status_code == 422

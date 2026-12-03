@@ -2,7 +2,7 @@
 
 import random
 from datetime import UTC, datetime
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 from uuid import UUID
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -49,6 +49,8 @@ class NewSet(BaseModel):
     unit_id: str | None = Field(default=None, max_length=16)
     # The course the questions come from (content/exams.json id); the SAT unless stated.
     exam: str = Field(default="sat", max_length=16)
+    # Set builder: easier, medium or harder questions (practice.LEVELS decides the bands).
+    level: Literal["easy", "medium", "hard"] | None = None
     # A timed set shows a per-question clock at test pace. A study aid: marking is unchanged.
     timed: bool = False
 
@@ -91,7 +93,8 @@ def create_set(
                       "path_version": learning_path.version(u.exam)})
         else:
             pick = Selection(body.section, body.domain, body.skill_id, exam=body.exam)
-            pset = practice.create_set(who.user, student_id, pick, body.count, timed=body.timed)
+            pset = practice.create_set(who.user, student_id, pick, body.count, timed=body.timed,
+                                       level=body.level)
         return 201, practice.view(pset)
 
     try:

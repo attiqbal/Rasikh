@@ -33,7 +33,7 @@ Effort: S under a day, M a few days, L a week or more. "Done" means it is on mai
 | --- | --- | --- | --- | --- | --- |
 | 1 | Auto-renewal and refund fine print, guarantees nobody can claim | UWorld, PrepScholar, Princeton, Kaplan | One-time passes, no renewal, no score guarantee, ask-for-refund | Done in billing. Now said plainly on a public page | This branch (S) |
 | 2 | Too many hours of video, no way to go faster | TTP, Magoosh, Schweser | Short videos, practice after each; speed picker 0.75x to 2x remembered per device | This branch (S) |
-| 3 | Third-party questions harder or odder than the real test | Magoosh, Gregmat, Manhattan, TTP | Show a difficulty mix per mock, label items "harder than test day" where known, recalibrate from real attempts. We cannot claim official difficulty (invariant 9) | Partly: difficulty bands exist; 723 SAT re-tags wait on Atif | M |
+| 3 | Third-party questions harder or odder than the real test | Magoosh, Gregmat, Manhattan, TTP | Show a difficulty mix per mock, label items "harder than test day" where known, recalibrate from real attempts. We cannot claim official difficulty (invariant 9) | This branch: 723 re-tags applied, level filter in the set builder. A per-mock difficulty mix is still open | M |
 | 4 | Practice on topics not yet taught | Magoosh | Learning path unlocks practice after the lesson; keep it that way | Done (learning path) | none |
 | 5 | Mock pool runs out, mocks repeat | Magoosh | Mock capacity script exists; publish the count of unseen forms on the mock start page | Partly | S |
 | 6 | No error log / pacing analytics | TTP praised its error tracker; Acely sells pacing | Mistakes become flashcards; time per question, pacing advice and the trend across mocks | This branch | M |
@@ -76,14 +76,16 @@ Effort: S under a day, M a few days, L a week or more. "Done" means it is on mai
 * Checks run 2026-12-03: backend ruff, mypy, import-linter clean; mock, GMAT, answer-hiding and new pacing tests pass (the full backend suite takes over 15 minutes and was not run in full). Web typecheck, 88 unit tests, build and all 23 browser tests pass, including new ones for the trend, the pacing card and `/why-examutor`, each with an accessibility scan.
 * Screenshots: `/mnt/project-files/design/mock-pacing-2026-12-03/`.
 
-Not built, and why: difficulty mix and the practice set builder wait on the 723 held SAT re-tags (a content decision); hard-item depth and CFA Level III marking need reviewed content; the AI tutor sale needs the provider and cap decision; video transcripts need the caption files from the video pipeline.
+* **723 SAT difficulty re-tags applied** (Atif's decision on 2026-12-03, `scripts/review/retag_held.py`): each approved item moved one band lower as a new version, recorded in `content/sat/review/approvals-2026-12-03.json`. Only the band changed; a test checks every question against a fingerprint taken before the change. Effect on mocks (`scripts/bank/mock_capacity.py`): SAT full mocks from approved items go from 19 to 16, because 185 items left the hard band (Reading and Writing hard 439 to 389, Math hard 653 to 518). More hard Reading and Writing items would win these back.
+* **Practice set builder** (complaint 3, missing feature 2): the Quick set card now takes section, skill, level (Easier, Medium, Harder) and number of questions. When a level runs short the set is topped up and says so.
+
+Not built, and why: hard-item depth and CFA Level III marking need reviewed content; the AI tutor sale needs the provider and cap decision; video transcripts need the caption files from the video pipeline.
 
 No PR and no deploy, per the standing rule.
 
 ## 7. Open questions for Atif
 
 1. Is the "what we do not have yet" list on `/why-examutor` the tone you want, or should it be dropped?
-2. Approve the 723 SAT difficulty re-tags so the set builder and honest difficulty mix can ship?
 
 ## Sources (read 2026-12-03)
 

@@ -8287,12 +8287,12 @@
   },
   {
    "question_id": "EX-M-GEO03-0003",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "student_produced_response",
    "stem": "For an acute angle x, sin(23 degrees) = cos(x degrees). What is the value of x?",
    "correct_answer": "67",
@@ -8312,10 +8312,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -8329,16 +8331,16 @@
     "sin(t) = cos(90 - t).",
     "x = 90 - 23 = 67."
    ],
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0004",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A 45-45-90 right triangle has legs of length 4. What is the length of its hypotenuse?",
    "correct_answer": "B",
@@ -8365,10 +8367,12 @@
    "validation_results": {
     "key_verified_by": "formula",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -8387,16 +8391,16 @@
     "C": "m-formula",
     "D": "m-formula"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0005",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "An angle measures 30 degrees. What is the measure of the angle in radians?",
    "correct_answer": "A",
@@ -8423,10 +8427,12 @@
    "validation_results": {
     "key_verified_by": "formula",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -8445,7 +8451,7 @@
     "C": "m-unit",
     "D": "m-unit"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0006",
@@ -8551,12 +8557,12 @@
   },
   {
    "question_id": "EX-M-GEO03-0008",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "For an acute angle x, sin(25 degrees) = cos(x degrees). What is the value of x?",
    "correct_answer": "D",
@@ -8584,10 +8590,12 @@
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -8606,16 +8614,16 @@
     "B": "m-factor",
     "C": "m-slip"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0009",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "In a 30-60-90 right triangle, the shorter leg has length 2. What is the length of the hypotenuse?",
    "correct_answer": "A",
@@ -8642,10 +8650,12 @@
    "validation_results": {
     "key_verified_by": "formula",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -8664,7 +8674,7 @@
     "C": "m-formula",
     "D": "m-formula"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0010",
@@ -8783,12 +8793,12 @@
   },
   {
    "question_id": "EX-M-GEO03-0012",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "student_produced_response",
    "stem": "For an acute angle x, sin(75 degrees) = cos(x degrees). What is the value of x?",
    "correct_answer": "15",
@@ -8808,10 +8818,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -8825,16 +8837,16 @@
     "sin(t) = cos(90 - t).",
     "x = 90 - 75 = 15."
    ],
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0013",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 3,
+   "difficulty_initial": 2,
    "answer_type": "multiple_choice",
    "stem": "In a 30-60-90 right triangle, the shorter leg has length 4. What is the length of the hypotenuse?",
    "correct_answer": "C",
@@ -8862,10 +8874,12 @@
     "key_verified_by": "formula",
     "difficulty_author": 4,
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 3,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -8884,16 +8898,16 @@
     "B": "m-formula",
     "D": "m-formula"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0014",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "An angle measures 150 degrees. What is the measure of the angle in radians?",
    "correct_answer": "B",
@@ -8920,10 +8934,12 @@
    "validation_results": {
     "key_verified_by": "formula",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -8942,7 +8958,7 @@
     "C": "m-unit",
     "D": "m-unit"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0015",
@@ -9048,12 +9064,12 @@
   },
   {
    "question_id": "EX-M-GEO03-0017",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "student_produced_response",
    "stem": "For an acute angle x, sin(46 degrees) = cos(x degrees). What is the value of x?",
    "correct_answer": "44",
@@ -9073,10 +9089,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -9090,16 +9108,16 @@
     "sin(t) = cos(90 - t).",
     "x = 90 - 46 = 44."
    ],
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0018",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "In a 30-60-90 right triangle, the shorter leg has length 6. What is the length of the hypotenuse?",
    "correct_answer": "A",
@@ -9126,10 +9144,12 @@
    "validation_results": {
     "key_verified_by": "formula",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -9148,16 +9168,16 @@
     "C": "m-formula",
     "D": "m-formula"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0019",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "An angle measures 180 degrees. What is the measure of the angle in radians?",
    "correct_answer": "D",
@@ -9184,10 +9204,12 @@
    "validation_results": {
     "key_verified_by": "formula",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -9206,7 +9228,7 @@
     "B": "m-unit",
     "C": "m-unit"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0020",
@@ -9312,12 +9334,12 @@
   },
   {
    "question_id": "EX-M-GEO03-0022",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "For an acute angle x, sin(24 degrees) = cos(x degrees). What is the value of x?",
    "correct_answer": "A",
@@ -9345,10 +9367,12 @@
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -9367,16 +9391,16 @@
     "C": "m-slip",
     "D": "m-factor"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0023",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A 45-45-90 right triangle has legs of length 6. What is the length of its hypotenuse?",
    "correct_answer": "C",
@@ -9403,10 +9427,12 @@
    "validation_results": {
     "key_verified_by": "formula",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -9425,16 +9451,16 @@
     "B": "m-formula",
     "D": "m-formula"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0024",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "An angle measures 60 degrees. What is the measure of the angle in radians?",
    "correct_answer": "C",
@@ -9461,10 +9487,12 @@
    "validation_results": {
     "key_verified_by": "formula",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -9483,7 +9511,7 @@
     "B": "m-unit",
     "D": "m-unit"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0025",
@@ -9602,12 +9630,12 @@
   },
   {
    "question_id": "EX-M-GEO03-0027",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "For an acute angle x, sin(59 degrees) = cos(x degrees). What is the value of x?",
    "correct_answer": "D",
@@ -9635,10 +9663,12 @@
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -9657,7 +9687,7 @@
     "B": "m-extra",
     "C": "m-slip"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0028",
@@ -9776,12 +9806,12 @@
   },
   {
    "question_id": "EX-M-GEO03-0030",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "For an acute angle x, sin(67 degrees) = cos(x degrees). What is the value of x?",
    "correct_answer": "D",
@@ -9809,10 +9839,12 @@
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -9831,16 +9863,16 @@
     "B": "m-slip",
     "C": "m-factor"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0031",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A 45-45-90 right triangle has legs of length 2. What is the length of its hypotenuse?",
    "correct_answer": "B",
@@ -9867,10 +9899,12 @@
    "validation_results": {
     "key_verified_by": "formula",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -9889,7 +9923,7 @@
     "C": "m-formula",
     "D": "m-formula"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0032",
@@ -9951,12 +9985,12 @@
   },
   {
    "question_id": "EX-M-GEO03-0033",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "student_produced_response",
    "stem": "For an acute angle x, sin(74 degrees) = cos(x degrees). What is the value of x?",
    "correct_answer": "16",
@@ -9976,10 +10010,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -9993,16 +10029,16 @@
     "sin(t) = cos(90 - t).",
     "x = 90 - 74 = 16."
    ],
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0034",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "In a 30-60-90 right triangle, the shorter leg has length 10. What is the length of the hypotenuse?",
    "correct_answer": "C",
@@ -10029,10 +10065,12 @@
    "validation_results": {
     "key_verified_by": "formula",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -10051,7 +10089,7 @@
     "B": "m-formula",
     "D": "m-formula"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0035",
@@ -10100,12 +10138,12 @@
   },
   {
    "question_id": "EX-M-GEO03-0036",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "For an acute angle x, sin(32 degrees) = cos(x degrees). What is the value of x?",
    "correct_answer": "A",
@@ -10133,10 +10171,12 @@
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -10155,16 +10195,16 @@
     "C": "m-slip",
     "D": "m-factor"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0037",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "An angle measures 135 degrees. What is the measure of the angle in radians?",
    "correct_answer": "D",
@@ -10192,10 +10232,12 @@
     "key_verified_by": "formula",
     "difficulty_author": 5,
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -10214,7 +10256,7 @@
     "B": "m-unit",
     "C": "m-unit"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0038",
@@ -10276,12 +10318,12 @@
   },
   {
    "question_id": "EX-M-GEO03-0039",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "For an acute angle x, sin(56 degrees) = cos(x degrees). What is the value of x?",
    "correct_answer": "A",
@@ -10309,10 +10351,12 @@
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -10331,16 +10375,16 @@
     "C": "m-factor",
     "D": "m-extra"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0040",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 3,
+   "difficulty_initial": 2,
    "answer_type": "multiple_choice",
    "stem": "In a 30-60-90 right triangle, the shorter leg has length 12. What is the length of the hypotenuse?",
    "correct_answer": "A",
@@ -10368,10 +10412,12 @@
     "key_verified_by": "formula",
     "difficulty_author": 4,
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 3,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -10390,7 +10436,7 @@
     "C": "m-formula",
     "D": "m-formula"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0041",
@@ -10451,12 +10497,12 @@
   },
   {
    "question_id": "EX-M-GEO03-0042",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "student_produced_response",
    "stem": "For an acute angle x, sin(69 degrees) = cos(x degrees). What is the value of x?",
    "correct_answer": "21",
@@ -10476,10 +10522,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -10493,16 +10541,16 @@
     "sin(t) = cos(90 - t).",
     "x = 90 - 69 = 21."
    ],
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0043",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "In a 30-60-90 right triangle, the shorter leg has length 8. What is the length of the hypotenuse?",
    "correct_answer": "A",
@@ -10529,10 +10577,12 @@
    "validation_results": {
     "key_verified_by": "formula",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -10551,7 +10601,7 @@
     "C": "m-formula",
     "D": "m-formula"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0044",
@@ -10612,12 +10662,12 @@
   },
   {
    "question_id": "EX-M-GEO03-0045",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "For an acute angle x, sin(57 degrees) = cos(x degrees). What is the value of x?",
    "correct_answer": "D",
@@ -10645,10 +10695,12 @@
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -10667,16 +10719,16 @@
     "B": "m-slip",
     "C": "m-slip"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0046",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A 45-45-90 right triangle has legs of length 7. What is the length of its hypotenuse?",
    "correct_answer": "A",
@@ -10703,10 +10755,12 @@
    "validation_results": {
     "key_verified_by": "formula",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -10725,7 +10779,7 @@
     "C": "m-formula",
     "D": "m-formula"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0047",
@@ -10774,12 +10828,12 @@
   },
   {
    "question_id": "EX-M-GEO03-0048",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "student_produced_response",
    "stem": "For an acute angle x, sin(62 degrees) = cos(x degrees). What is the value of x?",
    "correct_answer": "28",
@@ -10799,10 +10853,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -10816,16 +10872,16 @@
     "sin(t) = cos(90 - t).",
     "x = 90 - 62 = 28."
    ],
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0049",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "An angle measures 45 degrees. What is the measure of the angle in radians?",
    "correct_answer": "D",
@@ -10852,10 +10908,12 @@
    "validation_results": {
     "key_verified_by": "formula",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -10874,7 +10932,7 @@
     "B": "m-unit",
     "C": "m-unit"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0050",
@@ -10923,12 +10981,12 @@
   },
   {
    "question_id": "EX-M-GEO03-0051",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "For an acute angle x, sin(68 degrees) = cos(x degrees). What is the value of x?",
    "correct_answer": "B",
@@ -10956,10 +11014,12 @@
     "key_verified_by": "sympy",
     "distractors": "auto-generated numeric slips; not item-specific",
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -10978,16 +11038,16 @@
     "C": "m-factor",
     "D": "m-extra"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0052",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 3,
+   "difficulty_initial": 2,
    "answer_type": "multiple_choice",
    "stem": "A 45-45-90 right triangle has legs of length 5. What is the length of its hypotenuse?",
    "correct_answer": "C",
@@ -11015,10 +11075,12 @@
     "key_verified_by": "formula",
     "difficulty_author": 4,
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 3,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -11037,7 +11099,7 @@
     "B": "m-formula",
     "D": "m-formula"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0053",
@@ -11099,12 +11161,12 @@
   },
   {
    "question_id": "EX-M-GEO03-0054",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "student_produced_response",
    "stem": "For an acute angle x, sin(28 degrees) = cos(x degrees). What is the value of x?",
    "correct_answer": "62",
@@ -11124,10 +11186,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -11141,16 +11205,16 @@
     "sin(t) = cos(90 - t).",
     "x = 90 - 28 = 62."
    ],
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0055",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "An angle measures 120 degrees. What is the measure of the angle in radians?",
    "correct_answer": "D",
@@ -11178,10 +11242,12 @@
     "key_verified_by": "formula",
     "difficulty_author": 5,
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -11200,7 +11266,7 @@
     "B": "m-unit",
     "C": "m-unit"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0056",
@@ -11319,12 +11385,12 @@
   },
   {
    "question_id": "EX-M-GEO03-0058",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "student_produced_response",
    "stem": "For an acute angle x, sin(55 degrees) = cos(x degrees). What is the value of x?",
    "correct_answer": "35",
@@ -11344,10 +11410,12 @@
    "validation_results": {
     "key_verified_by": "sympy",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -11361,16 +11429,16 @@
     "sin(t) = cos(90 - t).",
     "x = 90 - 55 = 35."
    ],
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0059",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-03",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A 45-45-90 right triangle has legs of length 8. What is the length of its hypotenuse?",
    "correct_answer": "B",
@@ -11397,10 +11465,12 @@
    "validation_results": {
     "key_verified_by": "formula",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -11419,7 +11489,7 @@
     "C": "m-formula",
     "D": "m-formula"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO03-0060",
@@ -11600,12 +11670,12 @@
   },
   {
    "question_id": "EX-M-GEO04-0003",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A circle has a radius of 3. What is the length of an arc that measures 60 degrees?",
    "correct_answer": "C",
@@ -11633,10 +11703,12 @@
     "key_verified_by": "formula",
     "difficulty_author": 5,
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -11655,7 +11727,7 @@
     "B": "m-asked",
     "D": "m-formula"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0004",
@@ -11836,12 +11908,12 @@
   },
   {
    "question_id": "EX-M-GEO04-0007",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A circle has a radius of 9. What is the length of an arc that measures 120 degrees?",
    "correct_answer": "D",
@@ -11868,10 +11940,12 @@
    "validation_results": {
     "key_verified_by": "formula",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -11890,7 +11964,7 @@
     "B": "m-asked",
     "C": "m-formula"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0008",
@@ -12071,12 +12145,12 @@
   },
   {
    "question_id": "EX-M-GEO04-0011",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A circle has a radius of 7. What is the length of an arc that measures 120 degrees?",
    "correct_answer": "A",
@@ -12103,10 +12177,12 @@
    "validation_results": {
     "key_verified_by": "formula",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -12125,7 +12201,7 @@
     "C": "m-asked",
     "D": "m-formula"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0012",
@@ -12306,12 +12382,12 @@
   },
   {
    "question_id": "EX-M-GEO04-0015",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A circle has a radius of 8. What is the length of an arc that measures 45 degrees?",
    "correct_answer": "A",
@@ -12339,10 +12415,12 @@
     "key_verified_by": "formula",
     "difficulty_author": 5,
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -12361,7 +12439,7 @@
     "C": "m-asked",
     "D": "m-formula"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0016",
@@ -12470,12 +12548,12 @@
   },
   {
    "question_id": "EX-M-GEO04-0018",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
-   "difficulty_initial": 4,
+   "difficulty_initial": 3,
    "answer_type": "multiple_choice",
    "stem": "A circle has a radius of 10. What is the length of an arc that measures 120 degrees?",
    "correct_answer": "D",
@@ -12503,10 +12581,12 @@
     "key_verified_by": "formula",
     "difficulty_author": 5,
     "difficulty_basis": "reviewed",
+    "difficulty_before_audit": 4,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -12525,7 +12605,7 @@
     "B": "m-asked",
     "C": "m-formula"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0019",
@@ -12705,12 +12785,12 @@
   },
   {
    "question_id": "EX-M-GEO04-0022",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A circle has a radius of 12. What is the length of an arc that measures 90 degrees?",
    "correct_answer": "C",
@@ -12737,10 +12817,12 @@
    "validation_results": {
     "key_verified_by": "formula",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -12759,7 +12841,7 @@
     "B": "m-asked",
     "D": "m-formula"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0023",
@@ -12940,12 +13022,12 @@
   },
   {
    "question_id": "EX-M-GEO04-0026",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A circle has a radius of 6. What is the length of an arc that measures 45 degrees?",
    "correct_answer": "D",
@@ -12972,10 +13054,12 @@
    "validation_results": {
     "key_verified_by": "formula",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -12994,7 +13078,7 @@
     "B": "m-asked",
     "C": "m-formula"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0027",
@@ -13161,12 +13245,12 @@
   },
   {
    "question_id": "EX-M-GEO04-0030",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A circle has a radius of 3. What is the length of an arc that measures 120 degrees?",
    "correct_answer": "C",
@@ -13193,10 +13277,12 @@
    "validation_results": {
     "key_verified_by": "formula",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -13215,7 +13301,7 @@
     "B": "m-asked",
     "D": "m-formula"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0031",
@@ -13395,12 +13481,12 @@
   },
   {
    "question_id": "EX-M-GEO04-0034",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A circle has a radius of 9. What is the length of an arc that measures 45 degrees?",
    "correct_answer": "D",
@@ -13427,10 +13513,12 @@
    "validation_results": {
     "key_verified_by": "formula",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -13449,7 +13537,7 @@
     "B": "m-asked",
     "C": "m-formula"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0035",
@@ -13630,12 +13718,12 @@
   },
   {
    "question_id": "EX-M-GEO04-0038",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "section": "math",
    "domain": "Geometry and Trigonometry",
    "skill_id": "MATH-GEO-04",
-   "difficulty_initial": 5,
+   "difficulty_initial": 4,
    "answer_type": "multiple_choice",
    "stem": "A circle has a radius of 12. What is the length of an arc that measures 180 degrees?",
    "correct_answer": "B",
@@ -13662,10 +13750,12 @@
    "validation_results": {
     "key_verified_by": "formula",
     "difficulty_basis": "author",
+    "difficulty_before_audit": 5,
+    "difficulty_review": "audit-2026-11-11-blind-solve-minus-one",
     "approval": {
-     "approval_id": "delegated-2026-10-31",
-     "date": "2026-10-31",
-     "method": "delegated-ai-review-v1",
+     "approval_id": "retag-2026-12-03",
+     "date": "2026-12-03",
+     "method": "difficulty-retag-v1",
      "provisional": true
     }
    },
@@ -13684,7 +13774,7 @@
     "C": "m-formula",
     "D": "m-extra"
    },
-   "reviewer": "Atif (delegated, AI-verified)"
+   "reviewer": "Atif (approved 2026-12-03, AI-verified)"
   },
   {
    "question_id": "EX-M-GEO04-0039",

@@ -6,7 +6,7 @@ belongs to one student and is reachable only by that student's owners (inv. 7).
 """
 
 import random
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime
 from typing import Any
 from uuid import UUID
@@ -25,6 +25,11 @@ from app.modules.scoring import marking
 MAX_SET_SIZE = 20
 MAX_TIME_MS = 60 * 60 * 1000
 CONFIDENCE = ("sure", "think", "guess")
+# Set builder levels: the difficulty bands (1-7) each one asks for. The same split the mock
+# engine uses (easy 1-3, medium 4-5, hard 6-7). Bands are estimates until real answers calibrate
+# them, so the app words these as "easier" and "harder", never as a score level.
+LEVELS: dict[str, tuple[int, int]] = {"easy": (1, 3), "medium": (4, 5), "hard": (6, 7)}
+LEVEL_VERSION = "practice-level-v1"
 
 
 class ConsentRequired(Exception):
@@ -54,7 +59,8 @@ class PracticeService:
                    count: int, daily: date | None = None,
                    exercise_id: str | None = None,
                    mix: list[tuple[qb.Selection, int]] | None = None,
-                   unit: dict[str, str] | None = None, timed: bool = False) -> PracticeSet:
+                   unit: dict[str, str] | None = None, timed: bool = False,
+                   level: str | None = None) -> PracticeSet:
         """A new set. With `mix`, questions are drawn per (selection, count) and interleaved,
         which is how a unit check covers every skill of a learning-path unit."""
         profile = self.identity.owned_profile(user, student_id)
@@ -62,6 +68,11 @@ class PracticeService:
             raise ConsentRequired
         if not 1 <= count <= MAX_SET_SIZE:
             raise BadAnswer(f"Choose between 1 and {MAX_SET_SIZE} questions.")
+        if level is not None:
+            if level not in LEVELS:
+                raise BadAnswer("Choose easier, medium or harder questions.")
+            low, high = LEVELS[level]
+            selection = replace(selection, difficulty_min=low, difficulty_max=high)
         seen = set(self.db.scalars(
             select(PracticeItem.question_version_id)
             .join(PracticeSet, PracticeSet.id == PracticeItem.practice_set_id)
@@ -85,6 +96,12 @@ class PracticeService:
             **({"difficulty": [selection.difficulty_min, selection.difficulty_max]}
                if selection.difficulty_min or selection.difficulty_max else {}),
             **({"exercise_id": exercise_id} if exercise_id else {}),
+            # How many of the questions are at the level asked for: when that level runs short
+            # the set is topped up from the others, and the app says so.
+            **({"level": level, "level_version": LEVEL_VERSION,
+                "in_level": sum(1 for v in versions
+                                if LEVELS[level][0] <= v.difficulty <= LEVELS[level][1])}
+               if level else {}),
             **(unit or {}),
             **({"timed": True, "pace_version": pace.PACE_VERSION} if timed else {}),
             **({"daily": daily.isoformat()} if daily else {})})

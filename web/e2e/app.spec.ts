@@ -435,3 +435,23 @@ test("why examutor page answers common complaints and says what is missing", asy
   await expect(page.getByRole("heading", { name: "What we do not have yet" })).toBeVisible();
   await accessible(page, "why examutor");
 });
+
+// The set builder: skill, level and number of questions. The seeded bank has no harder
+// questions, so the set is topped up from the other levels and says so.
+test("build a practice set by skill and level", async ({ page }) => {
+  const student = await openStudent(page);
+  await page.goto(`${student}/practice`);
+  await expect(page.getByRole("heading", { name: "Quick set" })).toBeVisible();
+  await page.getByRole("combobox", { name: "Section", exact: true }).selectOption("math");
+  const skill = page.getByRole("combobox", { name: "Skill", exact: true });
+  await expect(skill.locator("option")).not.toHaveCount(1); // the skill list has loaded
+  await skill.selectOption({ index: 1 });
+  await page.getByRole("combobox", { name: "Level", exact: true }).selectOption("hard");
+  await page.getByRole("combobox", { name: "Questions", exact: true }).selectOption("5");
+  await accessible(page, "set builder");
+  await page.getByRole("button", { name: "Start timed practice" }).click();
+  await page.waitForURL("**/app/practice/**");
+  await expect(page.getByText("Question 1 of 5")).toBeVisible();
+  await expect(page.getByText(/· Harder$/)).toBeVisible();
+  await expect(page.getByText(/There are no harder questions left for this choice/)).toBeVisible();
+});
