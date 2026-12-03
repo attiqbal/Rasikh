@@ -38,6 +38,7 @@ export const PUBLIC_PAGES: PublicPage[] = [
   { path: "/why-examutor", title: "Why Examutor", summary: "What students dislike about test prep, and what Examutor does instead, plus what we do not have yet.", priority: 0.6 },
   { path: "/packages", title: "Packages and prices", summary: "What is free, the Sprint, Prep and Mastery study plans, the AI tutor add-on and voucher codes.", priority: 0.7 },
   { path: "/about", title: "About", summary: "Who Examutor is for and why it exists.", priority: 0.5 },
+  { path: "/tools/financial-calculator", title: "Free financial calculator", summary: "Time value of money, NPV and IRR, bonds, loans and statistics in the browser, no sign-up.", priority: 0.4 },
   { path: "/sign-up", title: "Sign up", summary: "Free account for a learner or a parent.", priority: 0.4 },
   { path: "/legal", title: "Legal", summary: "Terms of service, privacy policy, cookie notice and the other documents that cover an account.", priority: 0.3 },
   ...legalDocs.map((d) => ({ path: legalHref(d.slug), title: d.title, summary: d.summary, priority: 0.2 })),

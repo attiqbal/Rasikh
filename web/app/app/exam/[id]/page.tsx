@@ -35,7 +35,9 @@ export default function ExamRun({ params }: { params: Promise<{ id: string }> })
       setState(s);
       setOnline(true);
     } catch (e) {
-      if (e instanceof ApiError) setError(e.message);
+      // A mock that does not exist (a bad or old link) or is not this account's: say so plainly,
+      // not the generic form message the API's 422/404/403 would otherwise show.
+      if (e instanceof ApiError) setError([403, 404, 422].includes(e.status) ? "We could not find this mock exam. It may be an old link, or it belongs to another account." : e.message);
       else setOnline(false);
     }
   }, [id]);
@@ -90,7 +92,14 @@ export default function ExamRun({ params }: { params: Promise<{ id: string }> })
     }
   }, [state, id]);
 
-  if (error && !state) return <ErrorNote message={error} />;
+  if (error && !state) {
+    return (
+      <main id="main" className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-4 px-4 text-center">
+        <ErrorNote message={error} />
+        <a href="/app/exam" className="font-medium text-primary underline underline-offset-4">Back to mock exams</a>
+      </main>
+    );
+  }
   if (!state) return <p className="p-6">Loading…</p>;
   if (state.status === "abandoned") return <Ended state={state} />;
   if (state.status === "break") {
@@ -330,7 +339,7 @@ function Module({ id, state, serverNow, online, pending, onState, onQueued }: {
       {alert5 && <p role="status" className="bg-muted px-3 py-1 text-center text-sm">5 minutes remaining.</p>}
       {calc && <Calculator onClose={() => setCalc(false)} desmosAllowed={state.features?.desmos === true} />}
 
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-5">
+      <main id="main" className="mx-auto w-full max-w-3xl flex-1 px-4 py-5">
         {view === "question" && q && (
           <div className="flex flex-col gap-5">
             <div className="flex items-center justify-between">

@@ -130,7 +130,7 @@ export function GmatModule({ id, state, left, clock, onState, header }: {
       </div>
       {calc && <Calculator onClose={() => setCalc(false)} desmosAllowed={false} />}
 
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-5">
+      <main id="main" className="mx-auto w-full max-w-3xl flex-1 px-4 py-5">
         {current && (
           <div className="flex flex-col gap-5">
             <div className="flex items-center justify-between">

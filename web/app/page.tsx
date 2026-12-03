@@ -94,7 +94,7 @@ export default function Home() {
       <SendSignedInHome />
       <SiteHeader current="/" />
 
-      <main>
+      <main id="main">
         {/* Hero: what this is, in one line, and the two ways to start. */}
         <section className="band-dark -mt-20 px-4 pb-16 pt-32 text-center sm:px-6 md:pb-24 md:pt-40" aria-labelledby="hero-title">
           <p className="eyebrow inline-flex items-center gap-2 rounded-full border-2 border-primary px-4 py-2 text-heading">

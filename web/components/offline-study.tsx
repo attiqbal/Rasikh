@@ -56,7 +56,7 @@ export function OfflineStudy() {
   const saved = deck ? new Date(deck.saved_at).toLocaleDateString(undefined, { day: "numeric", month: "short" }) : null;
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-2xl flex-col gap-5 px-4 pb-safe pt-6">
+    <main id="main" className="mx-auto flex min-h-dvh max-w-2xl flex-col gap-5 px-4 pb-safe pt-6">
       <Logo />
       <div className="flex flex-col gap-2">
         <p className="eyebrow flex items-center gap-2 text-warning">

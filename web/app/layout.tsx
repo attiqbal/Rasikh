@@ -35,6 +35,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${archivoBlack.variable} ${inter.variable}`}>
       <body className="min-h-dvh">
+        {/* Keyboard and screen-reader users can jump past the header and menus (WCAG 2.4.1). */}
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-primary focus:px-5 focus:py-3 focus:font-semibold focus:text-primary-foreground"
+        >
+          Skip to content
+        </a>
         {children}
         <PwaSetup />
       </body>

@@ -74,7 +74,7 @@ export default function WhyExamutor() {
           <ul className="mt-10 grid gap-3 text-heading">
             <li className="rounded-[28px] bg-card p-6">We are new, so there is no long record of reviews. Try the free plan before you pay for anything.</li>
             <li className="rounded-[28px] bg-card p-6">Our questions are written for Examutor. We never copy official questions, and the official practice tests from each exam body are still worth taking.</li>
-            <li className="rounded-[28px] bg-card p-6">No live classes and no private tutors. The tutor is an AI, and it is never available during a mock.</li>
+            <li className="rounded-[28px] bg-card p-6">No live classes and no private tutors. The tutor is software: a built-in tutor for everyone and an optional AI tutor, and neither is available during a mock.</li>
             <li className="rounded-[28px] bg-card p-6">Mock results are Examutor estimates, not official scores, and we do not promise a score.</li>
           </ul>
           <div className="mt-12 flex flex-wrap justify-center gap-3">

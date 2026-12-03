@@ -120,6 +120,8 @@ export default function StudyPlan({ params }: { params: Promise<{ id: string }> 
       await load();
     } catch (e) {
       setError(e instanceof ApiError ? e.message : "Something went wrong.");
+      // The message shows at the top of the page; on a phone the button pressed is far below it.
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
     setBusy(false);
   }

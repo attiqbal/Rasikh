@@ -302,9 +302,12 @@ const WIDE = /^\/app\/s\/[^/]+\/((lessons|mock)\/.|watch|skills|practice)/;
 export function AppMain({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const wide = WIDE.test(path);
+  const className = `mx-auto min-h-dvh px-4 pb-[calc(9.5rem+env(safe-area-inset-bottom))] pt-4 sm:px-6 md:pb-16 ${wide ? "max-w-3xl lg:max-w-6xl" : "max-w-3xl"}`;
+  // A running mock draws its own <main> (one per page), so the app's frame stays a plain box there.
+  if (inExam(path)) return <div className={className}>{children}</div>;
   return (
-    <div className={`mx-auto min-h-dvh px-4 pb-[calc(9.5rem+env(safe-area-inset-bottom))] pt-4 sm:px-6 md:pb-16 ${wide ? "max-w-3xl lg:max-w-6xl" : "max-w-3xl"}`}>
+    <main id="main" className={className}>
       {children}
-    </div>
+    </main>
   );
 }
