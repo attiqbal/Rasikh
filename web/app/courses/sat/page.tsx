@@ -65,7 +65,7 @@ export default function SatCourse() {
               A calculator and a formula list are on screen for the whole Math section, as on test day.
             </Fact>
             <Fact icon={<Clock />} title="A fair clock">
-              Our server keeps the time, so a slow phone or a closed tab never steals or adds minutes.
+              Our server keeps the time, so a slow phone cannot change it. It keeps running if you close the tab.
             </Fact>
           </ul>
         </div>
