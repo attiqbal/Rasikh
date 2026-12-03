@@ -90,7 +90,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: "Who writes the questions and lessons?",
-    a: "Every question and lesson is original and reviewed by people before it reaches you. Answer keys, timers and scores are set by our own checked rules, never by AI.",
+    a: "Every question and lesson is original, developed from careful research into the real test and cross-examined by independent reviews before it reaches you. Marking, timers and scores come from fixed, checked rules on our server, never from an AI.",
   },
   {
     q: "Can I use it on my phone?",
@@ -177,7 +177,7 @@ export function llmsTxt(): string {
   lines.push(`# ${SITE_NAME}`, "");
   lines.push(`> ${SITE_TAGLINE}. ${SITE_DESCRIPTION}`, "");
   lines.push(
-    "Examutor is an independent practice service. Every question and lesson is original and reviewed by people. Answer keys, timers and scores are set by fixed, checked rules on our server, never by AI. Students are 13 or older; a parent or guardian consents for students aged 13 to 17.",
+    "Examutor is an independent practice service. Every question and lesson is original, developed from careful research into the real test and cross-examined by independent reviews before release. Marking, timers and scores come from fixed, checked rules on our server, never from an AI. Students are 13 or older; a parent or guardian consents for students aged 13 to 17.",
     "",
     DISCLAIMER,
     "",

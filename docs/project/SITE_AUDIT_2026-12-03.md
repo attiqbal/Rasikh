@@ -120,4 +120,30 @@ Checks after the fixes: typecheck clean, 91 of 91 unit tests, the build passes, 
 - **Page weight:** first-load JS is 103 to 150 kB on every route. Fonts are self-hosted with `swap`. The home page is about 110 kB of HTML.
 - **Question keys:** all spot-checked keys were correct. The checks covered SAT linear systems, inequality counting and mean, GRE circle area and median, GMAT critical reasoning and word problems, and CFA credit default swaps and family governance.
 
+
+## D. Atif's decisions (3 December 2026, 21:20 UTC) and what was done
+
+1. **"Checked by people" claims reworded.** The new wording is "developed from careful research into the real test and cross-examined by independent reviews before release" on /how-it-works, its FAQ, /courses/sat and llms.txt. While there, "answer keys ... never by AI" became "marking, timers and scores come from fixed, checked rules on our server, never from an AI", which is the accurate version: the keys were written with AI help, but no AI marks anything.
+2. **Switching the AI tutor on.** The step-by-step guide was given in the thread. `docs/ai/AI_GATEWAY.md` now explains the `off` and `all` access values and the restart command.
+3. **Refunds and the 14-day consent, done.**
+   - Checkout has a required tick box: "Start my access straight away. I understand that once it starts I lose my 14-day right to cancel, and that a package more than 20% used cannot be refunded."
+   - The server refuses a paid checkout without the tick. A code that covers the whole price needs none.
+   - Each order keeps the version of the wording that was ticked (`start_now_terms = start-now-refund-v1`, migration 0028). It is also sent to Stripe in the order's metadata.
+   - Terms are now version 1.1. 9.2 covers access starting now and losing the 14-day right. 9.3 is the refund rule, with "20% used" defined: 20% of the access period has passed, or 20% of what the package includes has been used (study-plan days or AI tutor replies), whichever comes first. Faulty-content remedies are kept.
+   - The /packages FAQ answer was changed to match.
+   - The lawyer should glance at 9.2 and 9.3.
+4. **Stripe.** Left as is. When the new Stripe account comes, only the keys in `deploy/.env` change.
+5. **Draft content released.**
+   - 140 items were released by `scripts/review/release_content_2026_12_03.py`, method `owner-release-v1`. They are SAT 28 lessons, 3 plans, 5 decks and 30 tutor playbooks; GRE 19 lessons, 3 plans, 6 decks and 20 essay prompts; GMAT 16 lessons, 3 plans and 7 decks.
+   - Each file now records the approver, the date and the method. The full lists are in `content/<exam>/review/release-2026-12-03.json`.
+   - CFA (not live) and the 236 newest draft questions were not touched. The questions still go through the key check.
+   - Flashcards now show without the private-test switch.
+   - After this commit is deployed, `EXAMUTOR_SERVE_UNREVIEWED_ITEMS` can be set to `false` (see GO_LIVE Part 4).
+6. **The security policy now blocks.**
+   - The Content-Security-Policy is enforced instead of report-only.
+   - Every public and app page, plus a practice answer and a lesson, was loaded in a browser with it on. Nothing was refused.
+   - A browser test now checks this on every run.
+   - Desmos is added to the policy automatically when its key is set at build time, and the calculator falls back to the built-in one if Desmos is blocked.
+   - HSTS `includeSubDomains` is still not set. Add it only once you are sure no examutor.com subdomain needs plain http.
+
 Screenshots from this audit are in `/mnt/project-files/audit/2026-12-03/`.

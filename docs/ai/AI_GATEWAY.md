@@ -52,11 +52,12 @@ Only Claude (Anthropic) is wired in so far; another provider is one more adapter
 ```
 EXAMUTOR_AI_PROVIDER=anthropic
 EXAMUTOR_AI_API_KEY=<the key, from the provider's console>   # secret: never commit or log it
-EXAMUTOR_AI_MODEL=                                             # empty = claude-opus-5-5
-EXAMUTOR_AI_TUTOR_ACCESS=all                                   # private test; "paid" once billing exists
+EXAMUTOR_AI_MODEL=                                             # empty = claude-opus-5-5; claude-sonnet-5-5 costs less
+EXAMUTOR_AI_TUTOR_ACCESS=off                                   # off = only students who bought or were given the AI tutor; all = everyone (private test)
 ```
 
-Then restart the API (`deploy/deploy.sh --no-pull` on the server). A missing key falls back to the
+Then restart the API: `cd /opt/examutor/deploy && sudo docker compose up -d --no-deps api` (or
+`deploy/deploy.sh --no-pull`). A missing key falls back to the
 built-in tutor with a warning in the log rather than an error. Each student still needs the
 guardian's "Allow the AI tutor" tick. Replies are requested as JSON matching
 `{"reply", "stated_answer"}`; a refusal, cut-off reply or API error shows the built-in answer.

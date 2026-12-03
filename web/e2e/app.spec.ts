@@ -71,6 +71,23 @@ test.describe("signed out", () => {
     await page.waitForURL("**/packages");
   });
 
+  // The Content-Security-Policy is enforced (2026-12-03): the page must load without the browser
+  // refusing anything, and a keyboard user's first Tab reaches the skip link.
+  test("the security policy is enforced and refuses nothing the site needs", async ({ page }) => {
+    await page.addInitScript(() => {
+      (window as unknown as { refused: string[] }).refused = [];
+      document.addEventListener("securitypolicyviolation", (e) =>
+        (window as unknown as { refused: string[] }).refused.push(`${e.violatedDirective} ${e.blockedURI}`));
+    });
+    const res = await page.goto("/");
+    expect(res?.headers()["content-security-policy"]).toContain("default-src 'self'");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await page.goto("/courses/sat");
+    expect(await page.evaluate(() => (window as unknown as { refused: string[] }).refused)).toEqual([]);
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
+  });
+
   // Crawlers are never signed in.
   test("crawlers and AI agents get robots.txt, sitemap.xml, llms.txt and page metadata", async ({ page, request }) => {
     const robots = await (await request.get("/robots.txt")).text();

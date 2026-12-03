@@ -62,8 +62,8 @@ const menu: { icon: ReactNode; title: string; body: string }[] = [
 ];
 
 const promises: { icon: ReactNode; title: string; body: string }[] = [
-  { icon: <ShieldCheck />, title: "Original, reviewed questions", body: "Every question and lesson is written for Examutor and checked by people before students see it." },
-  { icon: <Clock />, title: "A fair clock", body: "Timers, answer keys and scores are set by our own checked rules on our server. Never by AI." },
+  { icon: <ShieldCheck />, title: "Researched, cross-examined questions", body: "Every question and lesson is developed for Examutor from careful research into the real test, then cross-examined by independent reviews before students see it." },
+  { icon: <Clock />, title: "A fair clock", body: "Timers, marking and scores come from fixed, checked rules on our server. Never from an AI." },
   { icon: <Brain />, title: "A tutor that teaches", body: "The AI tutor gives hints and explains reviewed solutions. It is never available during a mock." },
   { icon: <UserCheck />, title: "Guardians in control", body: "Students aged 13 to 17 need a guardian's consent. The AI tutor is a separate choice the guardian makes." },
   { icon: <Lock />, title: "Only what we need", body: "We ask for an age range, never a birth date, and we never show ads." },

@@ -128,8 +128,9 @@ export default function SatCourse() {
 
       <section className="band-dark px-4 pt-16 text-center text-sm text-muted-foreground sm:px-6">
         <p className="mx-auto max-w-2xl">
-          All questions and lessons are written by Examutor and reviewed by people. None are copied from College Board
-          material. Mock results are Examutor estimates, not official SAT scores.
+          All questions and lessons are original to Examutor, developed with careful research into the real test and
+          cross-examined by independent reviews before release. None are copied from College Board material. Mock results
+          are Examutor estimates, not official SAT scores.
         </p>
       </section>
       <ClosingCta title="Start with a free check" />

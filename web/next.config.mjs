@@ -2,18 +2,24 @@
 // first-party. Set EXAMUTOR_API_URL where the API runs.
 const api = process.env.EXAMUTOR_API_URL ?? "http://localhost:8000";
 
-// Report-only Content-Security-Policy: browsers log what it would block (see the console) without
-// blocking anything. Once a week of real use shows no needed source is missing, and Desmos is
-// added to script-src and frame-src when its key arrives, change the header name to enforce it.
-// Next's own inline scripts need 'unsafe-inline' until nonces are wired in.
+// Content-Security-Policy, enforced since 2026-12-03 (it was report-only, but with no report
+// address nothing ever came back). Every page was checked in a browser with it switched on and
+// nothing was refused: the site loads only its own scripts, styles, fonts, images and videos.
+// Stripe Checkout and Google sign-in are full-page moves to their sites, which this policy does
+// not limit. Next's own inline scripts need 'unsafe-inline' until nonces are wired in.
+// Desmos is allowed only when its key is set at build time (it is read at build, like the key);
+// if it is ever refused, the calculator falls back to the built-in one by itself.
+const desmos = process.env.NEXT_PUBLIC_DESMOS_API_KEY ? " https://www.desmos.com https://*.desmos.com" : "";
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  `script-src 'self' 'unsafe-inline'${desmos}`,
+  `style-src 'self' 'unsafe-inline'${desmos}`,
+  `img-src 'self' data: blob:${desmos}`,
   "media-src 'self' blob:",
-  "font-src 'self' data:",
-  "connect-src 'self'",
+  `font-src 'self' data:${desmos}`,
+  `connect-src 'self'${desmos}`,
+  "worker-src 'self' blob:",
+  "object-src 'none'",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -21,7 +27,7 @@ const csp = [
 
 // Basic security headers on every page; see docs/project/AUDIT_2026-10-31.md.
 const securityHeaders = [
-  { key: "Content-Security-Policy-Report-Only", value: csp },
+  { key: "Content-Security-Policy", value: csp },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
