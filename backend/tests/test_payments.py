@@ -17,6 +17,7 @@ from sqlalchemy.orm import Session
 from app.config import Settings, get_settings
 from app.core.email import FakeEmailSender
 from app.main import app
+from app.modules.billing import payments as pay
 from app.modules.billing import payments_api
 from app.modules.billing.models import Grant, Order, Voucher
 from app.modules.billing.stripe_client import (
@@ -84,9 +85,10 @@ def completed(session_id: str, order_id: str, amount: int, event_id: str | None 
 
 
 def buy(client: TestClient, sid: str, csrf: dict[str, str], package: str = "prep",
-        code: str = "") -> Any:
+        code: str = "", start_now: bool = True) -> Any:
     return client.post(f"/api/v1/students/{sid}/checkout",
-                       json={"package_id": package, "code": code}, headers=csrf)
+                       json={"package_id": package, "code": code, "start_now": start_now},
+                       headers=csrf)
 
 
 # ---------------------------------------------------------------- unit: the Stripe client
@@ -142,6 +144,18 @@ def test_checkout_uses_the_server_price_and_returns_a_stripe_url(
     order = session.scalars(select(Order)).one()
     assert order.status == "pending" and order.amount_cents == 9900
     assert not session.scalars(select(Grant).where(Grant.source == "payment")).all()  # nothing yet
+    # The start-now and refund wording the buyer ticked is kept with the order and sent to Stripe.
+    assert order.start_now_terms == pay.START_NOW_TERMS
+    assert stripe.created[0]["metadata"]["start_now_terms"] == pay.START_NOW_TERMS
+
+
+def test_paying_needs_the_start_now_tick_but_a_free_code_does_not(
+    client: TestClient, mail: FakeEmailSender, stripe: FakeStripe, session: Session
+) -> None:
+    sid, csrf = consented_student(client, mail, "parent@example.com")
+    r = buy(client, sid, csrf, "prep", start_now=False)
+    assert r.status_code == 409 and "Tick the box" in r.json()["detail"]
+    assert not stripe.created and not session.scalars(select(Order)).all()
 
 
 def test_checkout_rejects_free_unknown_and_other_peoples_students(
@@ -270,7 +284,8 @@ def test_full_price_code_skips_stripe_and_grants_free(
     make_code(client, acsrf, code="FREE-1", package_ids=["prep"])
     client.post("/api/v1/auth/logout", headers=acsrf)
     sid, csrf = consented_student(client, mail, "parent@example.com")
-    r = buy(client, sid, csrf, "prep", "FREE-1")
+    # Nothing is paid, so the start-now tick is not needed.
+    r = buy(client, sid, csrf, "prep", "FREE-1", start_now=False)
     assert r.status_code == 200 and r.json()["free"] is True and not stripe.created
 
 

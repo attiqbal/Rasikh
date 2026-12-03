@@ -207,6 +207,10 @@ function PayBox({ students, packages, offers, onDone }: { students: { id: string
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // UK and EU buyers have 14 days to cancel digital content unless they ask for access to start
+  // now and accept losing that right. The server refuses a paid checkout without this tick and
+  // keeps the wording's version with the order (START_NOW_TERMS in backend billing/payments.py).
+  const [startNow, setStartNow] = useState(false);
   useEffect(() => {
     void get<{ enabled: boolean }>("/payments/status").then((r) => setEnabled(r.enabled)).catch(() => setEnabled(false));
   }, []);
@@ -224,7 +228,7 @@ function PayBox({ students, packages, offers, onDone }: { students: { id: string
     setDone(null);
     setBusy(true);
     try {
-      const r = await post<Checkout>(`/students/${sid}/checkout`, { package_id: chosen.id, code });
+      const r = await post<Checkout>(`/students/${sid}/checkout`, { package_id: chosen.id, code, start_now: startNow });
       if (r.url) {
         window.location.assign(r.url); // off to Stripe; the page is left on purpose
         return;
@@ -300,6 +304,22 @@ function PayBox({ students, packages, offers, onDone }: { students: { id: string
           <PartyPopper aria-hidden className="size-5" /> {done}
         </p>
       )}
+      <label className="flex items-start gap-3 text-sm text-heading">
+        <input
+          type="checkbox"
+          required
+          checked={startNow}
+          onChange={(e) => setStartNow(e.target.checked)}
+          className="mt-0.5 size-5 shrink-0"
+        />
+        <span>
+          Start my access straight away. I understand that once it starts I lose my 14-day right to cancel, and that a
+          package more than 20% used cannot be refunded.{" "}
+          <a href="/legal/terms#9-payments" className="font-medium text-primary underline underline-offset-4">
+            Refund terms
+          </a>
+        </span>
+      </label>
       <Button type="submit" disabled={busy} className="sm:w-fit">
         {busy ? "Opening Stripe…" : code ? `Pay with code, ${chosen.name}` : `Pay ${usd(toPay)}`}
       </Button>

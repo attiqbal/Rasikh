@@ -51,7 +51,7 @@ only reports).
 | Payments by Stripe, card numbers never reach us | OK: hosted Stripe Checkout. |
 | Stripe is seller of record and handles tax/VAT | True while Managed Payments is on; **lawyer should confirm the terms wording** against Stripe's Managed Payments terms. |
 | Packages are one-time, no auto-renewal | OK (Checkout mode=payment). The old text said subscriptions renew; removed. |
-| Refunds: "write to support@, we look at every request" | Matches the packages FAQ. **UK consumer law:** a 14-day cancellation right applies unless the buyer expressly consents to immediate digital delivery and acknowledges losing it. There is no such consent step at checkout today. Ask the lawyer whether Stripe's flow covers it. |
+| Refunds: refunded if no more than 20% of the package is used (Terms 1.1, 9.3) | Atif's decision 2026-12-03. Matches the packages FAQ. **UK consumer law:** the 14-day cancellation right for digital content ends once supply starts only if the buyer expressly asked for it to start and acknowledged losing the right. Since 2026-12-03 the checkout has a required tick box for exactly that, and the order keeps the wording's version (`start_now_terms`, `start-now-refund-v1`). Lawyer to glance at the 9.2/9.3 wording and the "20% used" definition. |
 | Package access is removed on full refund or dispute | OK (webhook revokes the grant). Partial refunds keep access. |
 | Liability capped at the greater of 12 months' payments and USD 100 | Needs lawyer confirmation. |
 

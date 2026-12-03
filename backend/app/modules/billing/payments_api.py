@@ -61,6 +61,9 @@ Payments = Annotated[PaymentsService, Depends(get_payments)]
 class CheckoutIn(BaseModel):
     package_id: Slug
     code: Annotated[str, Field(max_length=40)] = ""
+    # The buyer ticked "start my access now" (and the refund wording) on the checkout form.
+    # Needed for any order that goes to Stripe; a code that covers the whole price needs none.
+    start_now: bool = False
 
 
 @router.get("/payments/status")
@@ -74,7 +77,7 @@ def checkout(student_id: UUID, body: CheckoutIn, request: Request, who: Me, paym
              limiter: Annotated[RateLimiter, Depends(get_limiter)]) -> dict[str, Any]:
     limit(request, limiter, "checkout", str(who.user.id), 20, 3600)
     try:
-        return payments.checkout(who.user, student_id, body.package_id, body.code)
+        return payments.checkout(who.user, student_id, body.package_id, body.code, body.start_now)
     except pay.PaymentsUnavailable as exc:
         raise HTTPException(
             503, "Payments are not available right now. Please try again soon.") from exc

@@ -158,6 +158,9 @@ class Order(Base):
     # by code, the version of that rule (invariant 3).
     discount_kind: Mapped[str | None] = mapped_column(String(10))
     discount_rule: Mapped[str | None] = mapped_column(String(40))
+    # The version of the start-now and refund wording the buyer ticked at checkout
+    # (payments.START_NOW_TERMS), kept with the financial record as proof (invariant 3).
+    start_now_terms: Mapped[str | None] = mapped_column(String(40))
     status: Mapped[str] = mapped_column(String(10), default="pending", server_default="pending")
     stripe_session_id: Mapped[str | None] = mapped_column(String(255), unique=True)
     stripe_payment_intent: Mapped[str | None] = mapped_column(String(255), index=True)

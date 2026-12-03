@@ -33,7 +33,7 @@ from app.modules.identity.models import (
     User,
 )
 
-TERMS_VERSION = "1.0"
+TERMS_VERSION = "1.1"  # 1.1 (2026-12-03): start-now and refund terms, 9.2 and 9.3
 PRIVACY_VERSION = "1.0"
 GUARDIAN_CONSENT_VERSION = "1.0"
 AI_TUTOR_VERSION = "1.0"

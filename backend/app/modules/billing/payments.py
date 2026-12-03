@@ -27,6 +27,11 @@ from app.modules.identity.service import IdentityService
 log = logging.getLogger("examutor.payments")
 
 MIN_CHARGE_CENTS = 50  # Stripe's smallest charge in USD
+# The wording the buyer ticks before paying: access starts now, so the 14-day right to cancel
+# digital content ends once it starts (UK Consumer Contracts Regulations 2013, reg. 37), and a
+# package more than 20% used is not refunded (Terms 9.2 and 9.3). A change to that wording gets a
+# new version here, in the web checkout and in the Terms together.
+START_NOW_TERMS = "start-now-refund-v1"
 
 
 class PaymentsUnavailable(Exception):
@@ -48,7 +53,7 @@ class PaymentsService:
 
     # ------------------------------------------------------------------- checkout
     def checkout(self, user: User, student_id: UUID, package_id: str,
-                 raw_code: str | None) -> dict[str, Any]:
+                 raw_code: str | None, start_now: bool = False) -> dict[str, Any]:
         """Start a payment. Returns {"url": ...} to send the browser to Stripe, or, when a code
         makes the package free, {"free": True, "grant": ...} (no payment is needed)."""
         if not self.enabled:
@@ -84,13 +89,16 @@ class PaymentsService:
         amount = pkg.price_cents - discount
         if amount < MIN_CHARGE_CENTS:
             raise BadRequest("This package has no price set yet.")
+        if not start_now:
+            raise BadRequest("Tick the box to start access straight away before you pay.")
 
         order = Order(user_id=user.id, student_profile_id=profile.id, package_id=pkg.id,
                       package_name=pkg.name, price_cents=pkg.price_cents,
                       discount_cents=discount, amount_cents=amount,
                       currency=self.settings.stripe_currency,
                       voucher_id=voucher.id if voucher else None, discount_kind=kind,
-                      discount_rule=siblings.RULE if kind == "siblings" else None)
+                      discount_rule=siblings.RULE if kind == "siblings" else None,
+                      start_now_terms=START_NOW_TERMS)
         self.db.add(order)
         self.db.flush()
         base = self.settings.public_base_url.rstrip("/")
@@ -110,7 +118,8 @@ class PaymentsService:
                     },
                 },
             }],
-            "metadata": {"app": "examutor", "order_id": str(order.id)},
+            "metadata": {"app": "examutor", "order_id": str(order.id),
+                         "start_now_terms": START_NOW_TERMS},
             "payment_intent_data": {"metadata": {"app": "examutor", "order_id": str(order.id)}},
             "success_url": f"{base}/app/packages?paid=1",
             "cancel_url": f"{base}/packages?cancelled=1",
@@ -125,7 +134,8 @@ class PaymentsService:
         order.stripe_session_id = session["id"]
         audit.record(self.db, user.id, "billing.checkout_started", "student_profile",
                      str(profile.id), {"package": pkg.id, "amount_cents": amount,
-                                       "discount": kind, "discount_cents": discount})
+                                       "discount": kind, "discount_cents": discount,
+                                       "start_now_terms": START_NOW_TERMS})
         return {"url": session["url"], "order_id": str(order.id), "price_cents": pkg.price_cents,
                 "discount_cents": discount, "discount_kind": kind, "amount_cents": amount}
 
