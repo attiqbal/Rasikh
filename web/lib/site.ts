@@ -35,6 +35,7 @@ export const PUBLIC_PAGES: PublicPage[] = [
     priority: 0.9,
   })),
   { path: "/how-it-works", title: "How it works", summary: "The test, learn, practise, re-test loop, the four app tabs, our promises and the FAQ.", priority: 0.7 },
+  { path: "/why-examutor", title: "Why Examutor", summary: "What students dislike about test prep, and what Examutor does instead, plus what we do not have yet.", priority: 0.6 },
   { path: "/packages", title: "Packages and prices", summary: "What is free, the Sprint, Prep and Mastery study plans, the AI tutor add-on and voucher codes.", priority: 0.7 },
   { path: "/about", title: "About", summary: "Who Examutor is for and why it exists.", priority: 0.5 },
   { path: "/sign-up", title: "Sign up", summary: "Free account for a learner or a parent.", priority: 0.4 },

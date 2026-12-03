@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { SPEEDS, readSpeed, saveSpeed } from "@/lib/video-speed";
 import { Captions, CheckCircle2, ChevronLeft, ChevronRight, Clapperboard, ListVideo, PlayCircle, Target } from "lucide-react";
 import { ApiError, newKey, post, put, type PracticeSet, type Video } from "@/lib/api";
 import { Button, Card, ErrorNote } from "@/components/ui";
@@ -137,7 +138,12 @@ export function VideoStage({ studentId, playlist, current, onSelect, heading, af
   const { busy, error, start } = useStartExercise(studentId);
   const report = useWatchProgress(studentId, video, (v) => onWatched?.(v));
   const ref = useRef<HTMLVideoElement>(null);
+  const [speed, setSpeed] = useState(1);
+  useEffect(() => setSpeed(readSpeed()), []);
   useEffect(() => setBroken(false), [current]);
+  useEffect(() => {
+    if (ref.current) ref.current.playbackRate = speed;
+  }, [speed, current]);
   if (!video) return null;
   const playable = video.status === "ready" && video.src && !broken;
   const prev = playlist[index - 1];
@@ -155,6 +161,7 @@ export function VideoStage({ studentId, playlist, current, onSelect, heading, af
             className="aspect-video w-full bg-black"
             onError={() => setBroken(true)}
             onLoadedMetadata={(e) => {
+              e.currentTarget.playbackRate = speed;
               const at = video.seconds_watched ?? 0;
               if (!video.watched && at > 5 && at < video.seconds - 5) e.currentTarget.currentTime = at;
             }}
@@ -192,6 +199,22 @@ export function VideoStage({ studentId, playlist, current, onSelect, heading, af
         </div>
         <h2 className="font-display text-3xl leading-[0.95] sm:text-4xl">{video.title}</h2>
         <p className="text-sm text-muted-foreground">Video {index + 1} of {playlist.length} · {heading}</p>
+        {playable && (
+          <div role="group" aria-label="Playback speed" className="flex flex-wrap items-center gap-2">
+            <span className="text-sm text-muted-foreground">Speed</span>
+            {SPEEDS.map((s) => (
+              <button
+                key={s}
+                type="button"
+                aria-pressed={s === speed}
+                onClick={() => { setSpeed(s); saveSpeed(s); }}
+                className={`min-h-9 rounded-full border px-3 text-sm font-medium ${s === speed ? "border-primary bg-primary text-primary-foreground" : "border-hairline text-heading"}`}
+              >
+                {s}×
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       <ErrorNote message={error} />
