@@ -23,7 +23,7 @@ from sqlalchemy.orm import Session
 
 from app.config import Settings
 from app.core import entitlements
-from app.modules.assessment import adaptive, forms
+from app.modules.assessment import adaptive, forms, mock_pace
 from app.modules.assessment.models import (
     ExamAttempt,
     ExamForm,
@@ -599,23 +599,65 @@ class ExamService:
             ScoreReport.exam_attempt_id == attempt.id))
         assert rep is not None  # noqa: S101 - written in the same step as 'scored'
         review: list[dict[str, Any]] = []
+        timed: list[mock_pace.Timed] = []
         for module in self._modules(attempt):
             responses = {r.question_version_id: r for r in self.db.scalars(select(Response).where(
                 Response.module_attempt_id == module.id))}
-            adaptive_section = self._state(module) is not None
-            for number, (item, qv) in enumerate(self._served_items(module), start=1):
+            state = self._state(module)
+            adaptive_section = state is not None
+            served = self._served_items(module)
+            # This module's own allowance per question (extended time included).
+            target = mock_pace.target_seconds(
+                (module.deadline_at - module.started_at).total_seconds(),
+                state["questions"] if state is not None else len(served))
+            for number, (item, qv) in enumerate(served, start=1):
                 r = responses.get(qv.id)
+                seconds = mock_pace.seconds_of(r.dwell_ms) if r and r.answer else None
+                correct = bool(r and r.is_correct)
+                timed.append({"section": module.section, "seconds": seconds, "target": target,
+                              "correct": correct})
                 review.append({
                     "section": module.section, "module_no": module.module_no,
                     "position": item.position, "counted": not item.is_pretest,
                     **({"number": number} if adaptive_section else {}),
                     "your_answer": r.answer if r else None,
-                    "correct": bool(r and r.is_correct),
+                    "correct": correct,
+                    "seconds": seconds, "pace": mock_pace.label(seconds, target),
                     "question": qb.public_view(qv), "feedback": qb.feedback_view(qv)})
         return {"id": str(attempt.id), "mode": attempt.mode, "counts": rep.counts,
                 "estimate": rep.estimate, "score_method_version": rep.score_method_version,
                 "routing_policy_version": rep.routing_policy_version,
-                "label": self._label(attempt), "review": review}
+                "label": self._label(attempt), "pacing": mock_pace.summarise(timed),
+                "review": review}
+
+    def history(self, user: User, student_id: UUID, exam_code: str | None = None,
+                limit: int = 20) -> dict[str, Any]:
+        """The student's finished mocks, oldest first, with exact counts: the trend.
+
+        Only scored attempts appear (an ended or restarted test is never scored). Counts are
+        the stored score report's, so the trend can never disagree with a report.
+        """
+        profile = self.identity.owned_profile(user, student_id)
+        query = select(ExamAttempt).where(
+            ExamAttempt.student_profile_id == profile.id, ExamAttempt.status == "scored")
+        if exam_code is not None:
+            query = query.where(ExamAttempt.exam_code == exam_code)
+        attempts = list(self.db.scalars(
+            query.order_by(ExamAttempt.submitted_at.desc(), ExamAttempt.created_at.desc())
+            .limit(limit)))
+        mocks: list[dict[str, Any]] = []
+        for attempt in reversed(attempts):
+            rep = self.db.scalar(select(ScoreReport).where(
+                ScoreReport.exam_attempt_id == attempt.id)
+                .order_by(ScoreReport.created_at.desc()).limit(1))
+            if rep is None:
+                continue
+            finished = attempt.submitted_at or attempt.created_at
+            mocks.append({"id": str(attempt.id), "exam": attempt.exam_code, "mode": attempt.mode,
+                          "finished_at": finished.isoformat(), "estimate": rep.estimate,
+                          "score_method_version": rep.score_method_version,
+                          **mock_pace.trend_row(rep.counts)})
+        return {"trend_version": mock_pace.MOCK_PACE_VERSION, "mocks": mocks}
 
 
 class NoForm(Exception):

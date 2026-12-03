@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Bookmark, CalculatorIcon } from "lucide-react";
 import { ApiError, get, post, put, type ExamQuestion, type ExamState } from "@/lib/api";
 import { enqueue, flush } from "@/lib/outbox";
@@ -40,12 +40,18 @@ export function GmatModule({ id, state, left, clock, onState, header }: {
   const review = ad.phase === "review";
   const current = review ? questions.find((x) => x.position === open) : questions.find((x) => x.position === ad.current);
   const answer = current ? (review ? current.answer : (draft ?? current.answer)) : null;
+  // When the question on screen appeared, for the pacing report (a study aid, not the clock).
+  const shownAt = useRef(Date.now());
+  const shownPosition = current?.position;
+  useEffect(() => {
+    shownAt.current = Date.now();
+  }, [shownPosition]);
 
   async function save(q: ExamQuestion, patch: Partial<ExamQuestion>): Promise<Save | null> {
     const merged = { ...q, ...patch, revision: q.revision + 1 };
     const body = {
       section: mod.section, module_no: mod.module_no, answer: merged.answer, revision: merged.revision,
-      flagged: merged.flagged, eliminated: merged.eliminated, dwell_ms: 0,
+      flagged: merged.flagged, eliminated: merged.eliminated, dwell_ms: Math.max(0, Date.now() - shownAt.current),
     };
     try {
       const r = await put<Save>(`/exams/${id}/items/${q.position}`, body);

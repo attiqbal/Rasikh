@@ -36,7 +36,7 @@ Effort: S under a day, M a few days, L a week or more. "Done" means it is on mai
 | 3 | Third-party questions harder or odder than the real test | Magoosh, Gregmat, Manhattan, TTP | Show a difficulty mix per mock, label items "harder than test day" where known, recalibrate from real attempts. We cannot claim official difficulty (invariant 9) | Partly: difficulty bands exist; 723 SAT re-tags wait on Atif | M |
 | 4 | Practice on topics not yet taught | Magoosh | Learning path unlocks practice after the lesson; keep it that way | Done (learning path) | none |
 | 5 | Mock pool runs out, mocks repeat | Magoosh | Mock capacity script exists; publish the count of unseen forms on the mock start page | Partly | S |
-| 6 | No error log / pacing analytics | TTP praised its error tracker; Acely sells pacing | Mistakes become flashcards. Missing: time per question and a trend across mocks in the report | Not built | M |
+| 6 | No error log / pacing analytics | TTP praised its error tracker; Acely sells pacing | Mistakes become flashcards; time per question, pacing advice and the trend across mocks | This branch | M |
 | 7 | Score drop between practice and real day | Bluebook | Test-day simulation (strict clock, break rules, tools). Add a "test-day checklist" and conditions nudge | Partly | S |
 | 8 | Explanations that do not teach | Schweser, some PR | Reason for every choice, tutor retells simply | Done for SAT; GRE/GMAT/CFA depth varies | M |
 | 9 | Level III constructed-response feedback weak | UWorld CFA | Essay marking exists as practice mark; needs a qualified reviewer pass before CFA is called ready | Blocked on reviewer | L |
@@ -69,7 +69,14 @@ Effort: S under a day, M a few days, L a week or more. "Done" means it is on mai
 
 * `/why-examutor` public page: eight complaints, what we do, and a "what we do not have yet" list. No rival named; in the sitemap, footer and `llms.txt`.
 * Video speed picker (0.75x, 1x, 1.25x, 1.5x, 2x), remembered per device, with a unit test.
-* Gates run: `npm run typecheck`, `npm test` (84 passed) and `npm run build` pass. Backend untouched.
+* **Mock pacing report** (item 6 and missing feature 1): "Where your time went" on every mock report. Per section: your usual time on a question against what the test allows, rushed misses, slow misses, slow-but-right, and one line of advice. Each reviewed question shows its time. Works for SAT, GRE, GMAT and CFA mocks. Rule `mock-pace-v1`; time never changes a mark.
+* **Your mocks so far** (trend across mocks): the Mock tab lists every finished mock with exact counts, the change from the mock before in percentage points, and a link back to its report. Before this there was no way back to an old report.
+* **Official tests named, not fought** (missing feature 4): the Mock tab tells students to also take the exam body's own practice tests and to save one for the last week.
+* GMAT mocks now record time per question (they sent none before), and time on a question is added up over every visit instead of the longest visit.
+* Checks run 2026-12-03: backend ruff, mypy, import-linter clean; mock, GMAT, answer-hiding and new pacing tests pass (the full backend suite takes over 15 minutes and was not run in full). Web typecheck, 88 unit tests, build and all 23 browser tests pass, including new ones for the trend, the pacing card and `/why-examutor`, each with an accessibility scan.
+* Screenshots: `/mnt/project-files/design/mock-pacing-2026-12-03/`.
+
+Not built, and why: difficulty mix and the practice set builder wait on the 723 held SAT re-tags (a content decision); hard-item depth and CFA Level III marking need reviewed content; the AI tutor sale needs the provider and cap decision; video transcripts need the caption files from the video pipeline.
 
 No PR and no deploy, per the standing rule.
 
@@ -77,7 +84,6 @@ No PR and no deploy, per the standing rule.
 
 1. Is the "what we do not have yet" list on `/why-examutor` the tone you want, or should it be dropped?
 2. Approve the 723 SAT difficulty re-tags so the set builder and honest difficulty mix can ship?
-3. OK to build the pacing report next (item 4.1)?
 
 ## Sources (read 2026-12-03)
 

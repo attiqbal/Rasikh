@@ -4,7 +4,7 @@ import random
 from typing import Annotated, Any
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Response, status
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, Response, status
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
@@ -98,6 +98,17 @@ def start_exam(
 def current_exam(student_id: UUID, who: Me, exam: Exam) -> dict[str, Any]:
     try:
         return {"exam": exam.current(who.user, student_id)}
+    except NotFound as exc:
+        raise _not_found(exc) from exc
+
+
+@router.get("/students/{student_id}/exams/history")
+def exam_history(student_id: UUID, who: Me, exam: Exam,
+                 exam_code: Annotated[str | None, Query(alias="exam", pattern=r"^[a-z0-9-]{1,16}$")]
+                 = None) -> dict[str, Any]:
+    """Finished mocks, oldest first, for the trend on the Mock tab. Read-only."""
+    try:
+        return exam.history(who.user, student_id, exam_code)
     except NotFound as exc:
         raise _not_found(exc) from exc
 
