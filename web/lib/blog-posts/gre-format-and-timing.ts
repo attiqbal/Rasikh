@@ -1,0 +1,55 @@
+import type { BlogPost } from "../blog.ts";
+
+export const post: BlogPost = {
+  slug: "gre-format-and-timing",
+  title: "GRE General Test format: sections, timing and scoring",
+  metaTitle: "GRE format and timing: the shorter General Test",
+  description: "The GRE General Test in about 1 hour 58 minutes: one essay, two Verbal parts and two Quantitative parts, how the second part adapts, and the score scales.",
+  exam: "gre",
+  audience: "Graduate school applicants new to the GRE",
+  published: "2026-12-03",
+  updated: "2026-12-03",
+  keyPoints: [
+    "The General Test takes about 1 hour 58 minutes: one essay task, then Verbal Reasoning and Quantitative Reasoning.",
+    "Verbal and Quantitative each have two timed parts. How you do in part 1 sets how hard part 2 is.",
+    "Verbal and Quantitative are each scored from 130 to 170; Analytical Writing is scored from 0 to 6 in half-point steps.",
+    "Inside a part you can skip, mark and return to questions, and change answers until time ends.",
+  ],
+  blocks: [
+    { t: "p", text: "The GRE General Test is built differently from the SAT, and differently again from the GMAT. If you are used to question-by-question adaptive tests, the GRE's approach will feel more familiar to a paper exam, with one important twist." },
+    { t: "h2", text: "The layout" },
+    { t: "table", head: ["Measure", "Parts", "Questions", "Minutes"], rows: [
+      ["Analytical Writing", "1 task: Analyze an Issue", "1 essay", "30"],
+      ["Verbal Reasoning", "Part 1, then part 2", "12, then 15 (27)", "18, then 23 (41)"],
+      ["Quantitative Reasoning", "Part 1, then part 2", "12, then 15 (27)", "21, then 26 (47)"],
+    ] },
+    { t: "p", text: "That adds up to 118 minutes. The Analytical Writing task comes first. Verbal and Quantitative follow." },
+    { t: "h2", text: "How the adaptive part works" },
+    { t: "p", text: "The GRE adapts between parts, not between questions. Part 1 of each measure is of average difficulty. Your performance in part 1 decides whether part 2 is easier, average or harder. Your score then reflects the number of questions you answered correctly across both parts and the difficulty of part 2." },
+    { t: "p", text: "Because adaptation happens only between parts, you can move freely inside a part: skip a question, mark it, return to it and change your answer until the part's time runs out. That is a real advantage when you manage time well." },
+    { t: "h2", text: "Question types" },
+    { t: "ul", items: [
+      "**Verbal:** text completion, sentence equivalence and reading comprehension, including questions where you select a sentence in the passage.",
+      "**Quantitative:** quantitative comparison, multiple choice (one or several answers), numeric entry and data-interpretation sets.",
+      "Some questions ask for more than one correct answer. All of them need to be right to count.",
+    ] },
+    { t: "h2", text: "Scores" },
+    { t: "ul", items: [
+      "Verbal Reasoning: 130 to 170, in one-point steps.",
+      "Quantitative Reasoning: 130 to 170, in one-point steps.",
+      "Analytical Writing: 0 to 6, in half-point steps.",
+    ] },
+    { t: "p", text: "Scores for the two reasoning measures are reported separately and are not added together. What counts as a good score depends on the programmes you are applying to, so check what each one publishes." },
+    { t: "h2", text: "What to practise first" },
+    { t: "ol", items: [
+      "Do a timed part-1-sized set (12 questions) in each of Verbal and Quantitative to learn your natural pace: about 90 seconds a question in Verbal part 1 and about 105 in Quantitative part 1.",
+      "Learn the question types so that none of them surprises you on the day.",
+      "Practise a 30-minute essay with a plan: spend the first five minutes outlining.",
+    ] },
+    { t: "note", text: "Always check the official ETS pages before you register, because formats and rules can change. Examutor is independent and is not affiliated with or endorsed by ETS; GRE is a registered trademark of ETS." },
+    { t: "p", text: "For the maths side, see [what the GRE Quantitative section tests](/blog/gre-quant-whats-tested). If you are weighing the GRE against the GMAT, read [GRE or GMAT: how to choose](/blog/gre-or-gmat)." },
+  ],
+  sources: [{ label: "ETS: GRE General Test structure", url: "https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html" }],
+  related: ["gre-quant-whats-tested", "gre-or-gmat", "learn-from-your-mistakes"],
+  cta: { label: "See the GRE course", href: "/courses/gre" },
+};

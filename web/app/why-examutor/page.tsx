@@ -5,7 +5,7 @@ import { ClosingCta, PageHero, PrimaryButton, SecondaryButton, SectionTitle, Sit
 export const metadata: Metadata = pageMeta(
   "/why-examutor",
   "Why Examutor",
-  "What students and parents say they dislike about test prep (auto-renewing plans, hidden refund rules, hundreds of video hours, questions that feel nothing like the real test) and what Examutor does instead.",
+  "What students and parents say they dislike about test prep, such as auto-renewing plans and hidden refund rules, and what Examutor does instead.",
 );
 
 // Written from themes that recur in public reviews of prep products (forums, review sites, app

@@ -15,8 +15,10 @@ import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, pageMeta, siteJsonLd } from 
 // Copy is draft for review (docs/product/DESIGN_SYSTEM.md section 6.1). Keep the College Board
 // disclaimers (CLAUDE.md invariant 9).
 
-const HOME_TITLE = `${SITE_NAME} | ${SITE_TAGLINE}: practice tests, mock exams and lessons`;
-const home = pageMeta("/", HOME_TITLE, SITE_DESCRIPTION);
+const HOME_TITLE = `${SITE_NAME}: SAT, GRE and GMAT practice tests and mock exams`;
+// Search results show about 155 characters, so the page description is shorter than SITE_DESCRIPTION.
+const HOME_DESCRIPTION = "Free SAT, GRE and GMAT practice tests, timed mock exams, lessons, short videos and a tutor, with a study plan that adapts to your results.";
+const home = pageMeta("/", HOME_TITLE, HOME_DESCRIPTION);
 export const metadata: Metadata = {
   ...home,
   // The home page's title stands alone, without the " | Examutor" template.

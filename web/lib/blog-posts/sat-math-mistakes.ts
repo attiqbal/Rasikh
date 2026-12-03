@@ -1,0 +1,38 @@
+import type { BlogPost } from "../blog.ts";
+
+export const post: BlogPost = {
+  slug: "sat-math-mistakes",
+  title: "Five avoidable mistakes in SAT Math (and a check for each)",
+  metaTitle: "SAT Math: 5 avoidable mistakes and how to fix them",
+  description: "Solving for the wrong quantity, percent changes, units, typed answers and skipping checks: five habits that cost SAT Math points, with worked examples.",
+  exam: "sat",
+  audience: "Students who \"knew the math\" but still lost points",
+  published: "2026-12-03",
+  updated: "2026-12-03",
+  keyPoints: [
+    "Many missed Math questions come from habits, not from missing knowledge.",
+    "Five common ones: solving for the wrong quantity, chaining percent changes, mixing units, typing an answer in the wrong form and not checking.",
+    "Each has a ten-second check. The examples are written for this guide.",
+  ],
+  blocks: [
+    { t: "p", text: "Look back at your last practice test and find the questions you missed that you could have solved. Chances are good that the reason was one of the habits below." },
+    { t: "h2", text: "1. Solving for the wrong thing" },
+    { t: "p", text: "**Example:** If 3x + 6 = 21, what is the value of 2x?" },
+    { t: "p", text: "Subtract 6 to get 3x = 15, so x = 5. But the question asks for 2x, which is 10. Many students stop at 5, because 5 is also on the answer list. **Check:** before you start, underline what the question asks for. Before you answer, look at it again." },
+    { t: "h2", text: "2. Chaining percent changes" },
+    { t: "p", text: "**Example:** A price rises by 20% and then falls by 20%. How does the final price compare to the original?" },
+    { t: "p", text: "It is not the same. Multiply: 1.20 × 0.80 = 0.96, so the final price is 4% lower. The second change is applied to the new price, not the original. **Check:** turn each percent change into a multiplier and multiply them." },
+    { t: "h2", text: "3. Mixing units" },
+    { t: "p", text: "**Example:** A car travels 150 miles in 2.5 hours. How many miles does it travel in 30 minutes at the same speed?" },
+    { t: "p", text: "The speed is 150 ÷ 2.5 = 60 miles per hour. Thirty minutes is 0.5 hours, so the car covers 30 miles. Using 30 as the number of hours would give a wildly wrong answer. **Check:** write the unit next to every number and make them match before you calculate." },
+    { t: "h2", text: "4. Entering a student-produced response badly" },
+    { t: "p", text: "Some questions have no answer choices. You type the answer. The test accepts only certain forms and shows a preview of what you entered. **Check:** read the preview, and follow the entry rules in the test directions. Practise typing answers during your preparation so it is not new on test day." },
+    { t: "h2", text: "5. Not checking" },
+    { t: "p", text: "A calculator is allowed on all of Math, and the test app includes a graphing one. Use it to check, not only to compute. Substitute your answer back into the equation. Graph two lines to see where they cross. For multiple-choice questions, trying the answer choices can be faster than solving." },
+    { t: "h2", text: "Build the habit" },
+    { t: "p", text: "Before you submit any practice answer, run one line in your head: \"What was I asked for, and does my answer make sense?\" It costs a few seconds per question. Keep track of which habit trips you up, using the idea in [learn from your mistakes](/blog/learn-from-your-mistakes)." },
+  ],
+  sources: [{ label: "College Board: Math on the SAT", url: "https://satsuite.collegeboard.org/sat/whats-on-the-test/math/overview" }],
+  related: ["learn-from-your-mistakes", "sat-time-per-question", "sat-reading-writing-mistakes"],
+  cta: { label: "Practise SAT Math skill by skill", href: "/courses/sat" },
+};
